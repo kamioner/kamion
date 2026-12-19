@@ -8572,3 +8572,4 @@ B-6902 · 20 przypadków NUnit. Dalej po przygotowaniu próby: dotnet run --proj
 B-6902 · Offline 91/91, GIS 77/77, C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g93-b6902-s25/WYNIKI.md. Unity UNVERIFIED. Po odbiorze fali: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B6902Tests'
 B-7503 · Model pionowej tarczy i CargoFit. Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/ClockDialCradle.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g99-b7503-s25/proba/
 B-7503 · 22 przypadki NUnit przygotowane. Dalej po utworzeniu próby: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g99-b7503-s25/proba -c Release
+B-7503 · .NET 61/61, GIS 77/77. Unity UNVERIFIED. Po odbiorze fali: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B7503Tests'
