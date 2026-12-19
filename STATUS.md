@@ -8623,3 +8623,5 @@ tile-podlaskie-109-063-r3-s25 — Staging prywatny z kontrolą SHA przez zarejes
 tile-podlaskie-109-063-r3-s25 — build_region offline z indeksami fali. Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-109-063 --check-route
 
 tile-podlaskie-109-063-r3-s25 — Oś kontrolna W-N i kamery. Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-109-063 --check-route
+
+tile-podlaskie-109-063-r3-s25 — Kontrola W-N i N-W. Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-109-063 --context --refresh-restrictions
