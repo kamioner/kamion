@@ -189,3 +189,15 @@ Przy odbiorze kolejnej rundy porównaj pole `commit` manifestu z wynikiem `git r
 ### Kontrola przed importem 117-079 R3 (runda 41)
 
 Na 19.12 junction prowadzi do paczki głównej 5632fc87a4b6bdce772cc231da067299906f69fd. Druga dostępna rewizja b1db569c03728fe5cf42e8ebb7ce19e67ac2dfd5 również nie odpowiada HEAD z rundy 39. Po wznowieniu porównaj pełny SHA dostawy z polem commit w wybranym manifeście przed odczytem stage. Przy braku zgodności wstrzymaj import.
+
+### Odbiór R3 z rundy 42
+
+Przez junction kafla na C otwórz na F plik revisions/<commit>/manifest.json. Dla każdej paczki sprawdź według punktów 2–4 wszystkie 131 GLB, w tym 130 w world. Kolumna Data wskazuje katalog zawierający raw/derived i Regions. Trasę wybierz z routes.
+
+| Kafel | commit | Data | Katalog trasy |
+|---|---|---|---|
+| 079-085 | 068a50a60086586fec161222955680d77345a1fa | Data | evidence |
+| 092-155 | 63278aa7d916ad33a1b280c14d8bd15adb55ef3c | stage/Data | stage/game |
+| 104-151 | d730ee477a59352079f7dcaf746ef9efc54de1df | Data | game |
+
+W dwóch ostatnich kaflach końcowy commit zmienił wyłącznie STATUS.md. Przed odbiorem 079-085 sprawdź połączenie z 080-085 według ADR 0783. Dla 104-151 pozostaw wyłączony tranzyt zgodnie z ADR 0887.
