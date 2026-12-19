@@ -1,3 +1,12 @@
+## codex-g119-b9506-s25 · B-9506 Dostęp do stojaków
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md oraz docs/owner/BACKLOG-S114.md. Jedyna zależność projektowa: `game/Assets/_Project/Gameplay/CargoFit.cs` (tylko odczyt).
+- Krok 2. Zapisano `game/Assets/_Project/Gameplay/PotteryRunAccess.cs` (czysty C# w `Game.Gameplay`, stos monotoniczny O(n), CargoFit przed walidacją, odróżnienie `InvalidData` od `Infeasible`, brak mutacji wejścia) oraz `PotteryRunAccess.cs.meta` (GUID `9a73fe4327e14333b65350548cc35a97`).
+- Krok 3. Zapisano `game/Assets/_Project/Tests/EditMode/B9506Tests.cs` (7 przypadków NUnit w `Game.Tests.EditMode.B9506Tests`) oraz `B9506Tests.cs.meta` (GUID `a5bb34ed3fc749d8a9a7ac429a8223fc`).
+- Krok 4. Offline `.NET SDK 10.0.404` (`LangVersion=9.0`, `TreatWarningsAsErrors=true`): `artifacts/codex-g119-b9506-s25/proba/proba.csproj` skompilował kopie `CargoFit.cs`, `PotteryRunAccess.cs` i `B9506Tests.cs` z 0 błędów i 0 ostrzeżeń (`build.log`); runner offline (`NUnitShim.cs` + `Program.cs`) zaliczył 7/7 przypadków i 2403 asercje (`offline.log`).
+- Krok 5. Unikalność GUID-ów potwierdzona w `game/Assets/_Project` (`guid.log`: oba po 1 trafieniu). Testy budżetowe GIS przez `wgpy.cmd`: `77 passed in 963.72s (0:16:03)` (`gis.log`, exit 0). Raport: `artifacts/codex-g119-b9506-s25/WYNIKI.md` (skopiowany do repo głównego). Unity `UNVERIFIED` (D107).
+- Następny krok dla lidera: `git merge --no-ff codex-g119-b9506-s25`, potem zbiorczy odbiór EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 7 przypadków `Game.Tests.EditMode.B9506Tests` w XML).
+
 ## codex-g110-b8608-s25 · B-8608 Dodatkowy odbiór
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md oraz docs/owner/BACKLOG-S105.md. Brak LibraryRunDetour i B8608Tests. Jedyna zależność zewnętrzna: CargoFit.cs (tylko odczyt).
