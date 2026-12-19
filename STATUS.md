@@ -8585,3 +8585,6 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 
 B-7307: Model Relocate, walidacja ID i CargoFit, dwa GUID sprawdzone w Git. Kontakt pozostaje do zmiany celu wydanej palety.
 Następnie: Get-Content game/Assets/_Project/Gameplay/BalloonMeetRoute.cs
+
+B-7307: 5 przypadków NUnit EditMode przygotowanych do D107. Następna próba offline po skopiowaniu źródeł.
+dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g97-b7307-s25/proba
