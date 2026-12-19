@@ -8573,3 +8573,6 @@ B-6902 · Offline 91/91, GIS 77/77, C:/Users/matma/Documents/Claude/kamion/artif
 
 B-7508: Model trzech grafików, walidacja i bramka CargoFit. BACKLOG-S94 brak na bazie a259c23.
 Dalej: Get-Content game/Assets/_Project/Gameplay/ClockDialCrew.cs przed przygotowaniem B7508Tests.
+
+B-7508: 7 przypadków NUnit EditMode, kopie źródeł i projekt SDK gotowe.
+Dalej po dodaniu Program.cs: dotnet run --project artifacts/codex-g99-b7508-s25/proba -c Release
