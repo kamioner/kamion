@@ -8810,3 +8810,6 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
 
 B-9510. Dodano Match, walidację i dobór w seriach. Przed zmianą 0 plików modelu i testów B9510.
 Dalej: git status --short i dodanie B9510Tests.cs.
+
+B-9510. 6 przypadków NUnit, 23 asercje. Kopie do próby offline.
+Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g119-b9510-s25/proba
