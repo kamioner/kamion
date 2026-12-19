@@ -8709,3 +8709,4 @@ tile-podlaskie-107-155-r3-s25 — check-route OK. Dalej: C:\Users\matma\Document
 tile-podlaskie-107-155-r3-s25 — build_world exit 0. Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-107-155
 tile-podlaskie-107-155-r3-s25 — export exit 0. Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-107-155-r3-s25/export.log
 tile-podlaskie-107-155-r3-s25 — edges exit 0. Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-107-155-r3-s25/edges.log
+tile-podlaskie-107-155-r3-s25 — obstacles exit 0. Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-107-155-r3-s25/obstacles.log
