@@ -8564,3 +8564,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-6511: CinemaRain i meta. Sprawdzono D102-D107, brak BACKLOG-S84. Walidacja wszystkich sal, remis ordinal.
 Następnie: Get-Content game/Assets/_Project/Gameplay/CinemaRain.cs | Select-String 'public' (testy B6511).
+
+B-6511: przygotowano 7 przypadków NUnit EditMode i meta. Unity UNVERIFIED.
+Następnie: dotnet new console -o artifacts/codex-g89-b6511-s25/proba --no-restore
