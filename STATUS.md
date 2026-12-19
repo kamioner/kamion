@@ -8597,3 +8597,6 @@ Następnie przygotować B8002Tests i kopie do próby: dotnet run --project C:/Us
 
 B-8002 — Game.Tests.EditMode.B8002Tests, .NET 10 i NUnit 3.14 offline: 6/6, 54 asercje.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-8002 — GIS 77/77, raport artifacts/codex-g104-b8002-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B8002Tests, 6 przypadków).
