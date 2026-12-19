@@ -8829,3 +8829,6 @@ D107 Unity UNVERIFIED. Lider przy odbiorze fali po zajęciu slotu: `pwsh scripts
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 oraz docs/owner/BACKLOG-S114.md. Brak PotteryRunClosing i B9515Tests. Jedyna zależność projektowa: CargoFit.cs (tylko odczyt). GUID-y przygotowane: `6c506833b89043fabb3b203d4cfb5719`, `d651b657749947158bbef52681f96a6b`.
 - Następny krok: zapisać `game/Assets/_Project/Gameplay/PotteryRunClosing.cs` oraz `.meta`.
+
+- Krok 2. Zapisano PotteryRunClosing.cs (GUID `6c506833b89043fabb3b203d4cfb5719`). Doba `[d*1440, (d+1)*1440)`, sumy opłaconych kursów i zwrotów osobno, saldo może być ujemne. CargoFit przed walidacją. InvalidData vs Infeasible. Wejście bez mutacji.
+- Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9515Tests.cs` oraz `.meta`.
