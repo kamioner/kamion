@@ -8914,3 +8914,4 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 ## B-9909 codex-g123-b9909-s25
 Po git merge main (601f6d29dd) brak wcześniejszego modelu i testów. Następnie git add game/Assets/_Project/Gameplay/FloorballDockWindow.cs* STATUS.md
 Model z walidacją i sortowaniem kopii rezerwacji gotowy. Następnie git add game/Assets/_Project/Tests/EditMode/B9909Tests.cs* STATUS.md
+Dodano 6 przypadków NUnit B9909Tests. Następnie dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g123-b9909-s25/proba -c Release
