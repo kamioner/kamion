@@ -94,3 +94,6 @@ Przeczytaj evidence/WYNIKI.md autora. W izolowanym projekcie odtwórz Data/raw/d
 ## Runda produkty24 z 18 grudnia
 
 Przez junction w artifacts/produkty-podlasie wybierz podlaskie-063-102/revisions/1c9295153dc1bcd900d0d636e9e03699b15190f9 albo katalog główny podlaskie-066-110. Przyjmij manifest.json z wybranego katalogu. Zastosuj punkty 2–5 powyżej do Data/raw/derived i Data/Regions w tej samej paczce. Trasa pierwszego kafla to evidence/podlaskie-063-102_route18.bytes. Przy imporcie nadaj jej nazwę podlaskie-063-102_route.bytes. Dla drugiego wybierz evidence/podlaskie-066-110_route.bytes (kopia local ma identyczny SHA-256). Rewizje 063-107 i 097-072 z tej rundy zawierają tylko materiały diagnostyczne. Wymagają uzupełnienia wejść prep5.
+## Odbiór produktów z rundy 25
+
+W artifacts/codex-podlasie-produkty25-s25/WYNIKI.md odczytaj kolumnę „Manifest w katalogu kafla”. Otwórz tę ścieżkę przez junction artifacts/produkty-podlasie/<kafel> i zastosuj kroki 1–5. Dla 067-109 szukaj Data pod artifacts/tile-podlaskie-067-109-s25/products, dla 070-120 pod artifacts/tile-podlaskie-070-120-s25/private. Modele z art-source/world/landmarks są źródłami poza zestawem 130 GLB. Dla 067-112 użyj evidence/nav18.bytes jako podlaskie-067-112_route.bytes, dla 103-080 wybierz trasę z evidence/r2. Sześć rewizji z glb równym 0 pomiń przy imporcie.
