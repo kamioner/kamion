@@ -8849,3 +8849,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 ## B-9802 · codex-g122-b9802-s25
 Przeczytano CLAUDE.md, AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107, BACKLOG-S117.md oraz CargoFit.cs. Dodano model `Game.Gameplay.VolleyballPostSleeves` (guid `bf04ebad2be84e2fbecd57816a628894`) oraz testy NUnit `Game.Tests.EditMode.B9802Tests` (7 przypadków, guid `996f4e700a624940aa3847e5cf6957d4`).
 Następny krok: `dotnet build C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g122-b9802-s25\proba -c Release -warnaserror` oraz uruchomienie asercji offline.
+Próba offline .NET SDK 10.0.404 (`LangVersion 9.0`, `Release -warnaserror`): 0 błędów, 0 ostrzeżeń; `7/7 PASS`, `133` asercji. GUID unikalne (`guid.log`), SHA-256 kopii w `proba/` zgodne (`sha256.log`). Dowody w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g122-b9802-s25\WYNIKI.md`. Unity `UNVERIFIED` (odbiór zbiorczy D107); GIS pytest pominięte (brak zmian GIS, zakaz zadań w tle w agy / limit 10 s).
+Następny krok dla lidera: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` i kontrola XML dla `Game.Tests.EditMode.B9802Tests`.
