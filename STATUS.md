@@ -8594,3 +8594,5 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-7907 — PaneRescueGate, 4 stany operacji po CargoFit, walidacja całej trasy. BACKLOG-S98 brak.
 Dalej: New-Item -ItemType Directory -Force artifacts/codex-g103-b7907-s25/proba
+B-7907 — 7 metod NUnit Game.Tests.EditMode.B7907Tests do odbioru D107.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/PaneRescueGate.cs artifacts/codex-g103-b7907-s25/proba
