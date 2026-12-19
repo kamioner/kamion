@@ -1,3 +1,11 @@
+## codex-g122-b9813-s25 · B-9813 Odbiór uszkodzonych piłek
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S117.md oraz CargoFit.cs. Brak VolleyballBallRepair i B9813Tests. Wygenerowano unikalne GUID-y dla obu plików `.meta`.
+- Krok 2. Zapisano `game/Assets/_Project/Gameplay/VolleyballBallRepair.cs` i `.meta` (GUID `ec7af499c3624467b6dc170ee5c8dc05`). Grupowanie zwrotów według `(WorkshopId, FaultTypeId)` (ordinal), w obrębie grupy po `(ReportedMinute, Id ordinal)`. Zamykanie partii po osiągnięciu limitu sztuk danego warsztatu bez tworzenia pustych partii. Bramka `CargoFit.Check(CargoFit.Feature.Pallets, declared)` przed walidacją. Rozróżnienie `Unknown`, `Incompatible`, `InvalidData`, `Empty`, `Partial`, `Complete`. Arytmetyka `checked`.
+- Krok 3. Zapisano `game/Assets/_Project/Tests/EditMode/B9813Tests.cs` i `.meta` (GUID `1cc063f622a94b1ab50a2c59ae070dd9`), 8 przypadków NUnit EditMode. Unity nie uruchamiano (D107).
+- Krok 4. Offline `.NET SDK 10.0.404` (`LangVersion=9.0`, `TreatWarningsAsErrors=true`): `build.log` 0 ostrzeżeń / 0 błędów (3,22 s); `offline.log` `8/8` przypadków PASS, `182` asercji. SHA-256 kopii zgodne (`sha256.log`). Testów budżetowych GIS nie uruchamiano (brak zmian GIS/świata). Raport: `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g122-b9813-s25\WYNIKI.md`. Unity `UNVERIFIED` (D107).
+- Następny krok dla lidera: `git merge --no-ff codex-g122-b9813-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 8 przypadków `Game.Tests.EditMode.B9813Tests`).
+
 ## codex-g121-b9715-s25 · B-9715 Kursy na przełomie dnia
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S116.md oraz CargoFit.cs. Brak TableTennisNightLedger i B9715Tests.
