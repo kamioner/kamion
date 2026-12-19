@@ -8576,3 +8576,6 @@ Następnie: dotnet new console -o artifacts/codex-g95-b7111-s25/proba --no-resto
 
 B-7111: NUnit offline 28/28, 145 asercji, kompilacja bez ostrzeżeń. GUID unikalne.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-7111: GIS 77/77, WYNIKI.md i próba w artifacts/codex-g95-b7111-s25, kopia zweryfikowana SHA-256. Unity UNVERIFIED.
+Następnie lider zbiorczo po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
