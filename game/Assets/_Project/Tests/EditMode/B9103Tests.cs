@@ -66,7 +66,8 @@ namespace Game.Tests.EditMode
             // Ten sam model rozbity na dwie linie ląduje w jednej skrzyni.
             var sameModel = Demand(new DemandLine("A", 5), new DemandLine("A", 5));
             var single = Calculate(Pallets, models, sameModel).Result;
-            Assert.AreEqual(1, single.Plans.Count);
+            Assert.AreEqual(2, single.Plans.Count); // A (z zapotrzebowaniem) + B (bez, po ID ordinal)
+            Assert.AreEqual("A", single.Plans[0].ModelId);
             Assert.AreEqual(1, single.Plans[0].Cases);
             Assert.AreEqual(0, single.Plans[0].FreeSlots);
             Assert.AreEqual(1, single.TotalCases);
@@ -168,8 +169,8 @@ namespace Game.Tests.EditMode
                 Assert.AreEqual(first.Result.Plans[i].FreeSlots, second.Result.Plans[i].FreeSlots);
             }
 
-            // Kolejność zdarzeń: B przed A; model bez zapotrzebowania dopiero na końcu.
-            Assert.AreEqual(3, first.Result.Plans.Count);
+            // Kolejność zdarzeń: B przed A (oba modele mają zapotrzebowanie).
+            Assert.AreEqual(2, first.Result.Plans.Count);
             Assert.AreEqual("B", first.Result.Plans[0].ModelId);
             Assert.AreEqual(8, first.Result.Plans[0].Items);   // 7 + 1
             Assert.AreEqual(2, first.Result.Plans[0].Cases);   // ceil(8/6)
