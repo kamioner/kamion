@@ -8807,3 +8807,9 @@ Dodano testy NUnit `Game.Tests.EditMode.B8607Tests` (8 przypadków, guid `56fc3c
 Następnie: zbudować i uruchomić próbę offline w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g110-b8607-s25\proba` przez .NET SDK.
 Próba offline .NET SDK 10.0.404 (`Release -warnaserror`): 0 błędów, 0 ostrzeżeń, `8/8 PASS`, `119/119` asercji. GIS pytest: `77 passed in 221.96s`. Raport i logi w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g110-b8607-s25\WYNIKI.md`. Unity `UNVERIFIED` (odbiór zbiorczy D107).
 Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
+
+## codex-g115-b9102-s25 · B-9102 Wybór sali (EventHireHall)
+
+- Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 (docs/11_DECYZJE_WLASCICIELA.md) i BACKLOG-S110. Wzorce: ShuttleHallRelay (bramka CargoFit, remisy po ID ordinal) i ApiaryBackhaul (Status: Unknown/Incompatible/InvalidData/NoSolution).
+- Krok 2. Zapisano `game/Assets/_Project/Gameplay/EventHireHall.cs` (GUID c23a69d07470469f869f70cedcd01a3e) — wymagane pole = suma sztuk × cm², dostępne = pole sali − strefa obsługi, równość wystarcza, wybór min nieużytego pola, remisy po ID ordinal, przepełnienia przez checked → InvalidData, wejście nie jest mutowane. Commit 0095d41ef7. Zapisano `game/Assets/_Project/Tests/EditMode/B9102Tests.cs` (GUID bc909c929c2547c7892a6dd13de7154e), 6 przypadków NUnit.
+- Następny krok: próba offline — `dotnet run --project artifacts/codex-g115-b9102-s25/proba/Proba.csproj -c Release` (log do artifacts/codex-g115-b9102-s25/proba/proba.log).
