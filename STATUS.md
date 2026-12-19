@@ -1,3 +1,11 @@
+## codex-g122-b9807-s25 · B-9807 Taśma na linie kortu
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S117.md oraz CargoFit.cs. Brak VolleyballLineTape i B9807Tests.
+- Krok 2. Zapisano `game/Assets/_Project/Gameplay/VolleyballLineTape.cs` i `.meta` (GUID `62333229d3154f8494375199c7bdeb62`, unikalny). Liczenie całych obwodów kortu po odjęciu uszkodzonych końców z rzazem tylko między obwodami (ostatni obwód może kończyć się na krawędzi rolki), suma i braki do zamówienia, CargoFit.Check(Pallets, declared) przed walidacją, arytmetyka `checked` bez przepełnienia dla dużych `long`, sortowanie rolek po ID ordinal.
+- Krok 3. Zapisano `game/Assets/_Project/Tests/EditMode/B9807Tests.cs` i `.meta` (GUID `f9919d6d3a594e7a9aa38e243f1ed13e`, unikalny), 6 przypadków NUnit EditMode. Unity nie uruchamiano (D107).
+- Krok 4. Offline `.NET SDK 10.0.404` (`LangVersion=9.0`, `TreatWarningsAsErrors=true`, `proba.csproj` + `NUnitShim.cs` uruchamiający dokładną kopię `B9807Tests.cs`): `build.log` 0 ostrzeżeń / 0 błędów (1,68 s); `offline.log` `6/6` przypadków PASS, `157` asercji. SHA-256 kopii zgodne (`sha256.log`), GUID-y unikalne (`guid.log`). Testy GIS nie uruchamiane (brak zmian GIS/świata oraz zakaz uruchamiania długich zadań w tle). Raport: `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g122-b9807-s25\WYNIKI.md`. Unity `UNVERIFIED` (D107).
+- Następny krok dla lidera: `git merge --no-ff codex-g122-b9807-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 6 przypadków `Game.Tests.EditMode.B9807Tests`).
+
 ## codex-g121-b9715-s25 · B-9715 Kursy na przełomie dnia
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S116.md oraz CargoFit.cs. Brak TableTennisNightLedger i B9715Tests.
