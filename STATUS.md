@@ -8569,3 +8569,5 @@ B-5905 · GIS 77/77, raport artifacts/codex-g83-b5905-s25/WYNIKI.md. Unity UNVER
 Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5905Tests'
 B-6904 · Model w gramach, CargoFit, walidacja tar i ID. Sprawdzono 2 GUID.
 Dalej: Get-Content game/Assets/_Project/Tests/EditMode/S24CargoFitTests.cs
+B-6904 · NUnit Game.Tests.EditMode.B6904Tests, 11 przypadków do odbioru.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/FlaxOilScale.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g93-b6904-s25/proba
