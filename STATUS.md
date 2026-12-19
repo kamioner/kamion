@@ -8616,3 +8616,5 @@ B-8414 | Model kaucji i bramka Pallets. Saldo obejmuje niewypłacone grosze.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/MicrofilmDeposit.cs
 B-8414 | 5 przypadków NUnit EditMode przygotowanych do D107.
 Następny krok: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g108-b8414-s25\proba
+B-8414 | Offline 33/33, budżety 77/77, kompilacja NUnit OK. Unity UNVERIFIED do odbioru D107 (Game.Tests.B8414Tests, 5 przypadków).
+Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g108-b8414-s25\WYNIKI.md
