@@ -8706,3 +8706,4 @@ tile-podlaskie-107-154-r3-s25 — region offline 71 wezlow 77 krawedzi 132 budyn
 tile-podlaskie-107-154-r3-s25 — QA lokalna 9 wezlow w obu kierunkach. Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-107-154 --context --refresh-restrictions
 tile-podlaskie-107-154-r3-s25 — wznowienie po merge main. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-107-154 -CacheRoot F:\kamion-archiwum\cache-prep\podlaskie-107-154 -CheckOnly
 tile-podlaskie-107-154-r3-s25 — CheckOnly 12 OK, 0 luk NMT. Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-107-154 --context --refresh-restrictions
+tile-podlaskie-107-154-r3-s25 — szew S i PRG sprawdzone, obejrzano ortho.png. Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-107-154-r3-s25/world.log -Tail 10
