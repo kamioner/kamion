@@ -8597,3 +8597,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/OrchardCrownClearance.cs (
 
 B-8104 • Przygotowano 6 przypadków NUnit EditMode bez uruchamiania Unity.
 Następnie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g105-b8104-s25\proba -c Release (po przygotowaniu kopii).
+
+B-8104 • .NET 40/40, GIS 77/77. Raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g105-b8104-s25/WYNIKI.md. Unity UNVERIFIED.
+Następnie lider w odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (po zajęciu slotu, sprawdzić 6 przypadków w XML).
