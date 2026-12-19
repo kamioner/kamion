@@ -8564,3 +8564,4 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 Produkty30. 13 scalonych R2 z exit=0, cztery E bez statusu. Następnie `uv run --no-project python artifacts/codex-podlasie-produkty30-s25/batch.py final.csv`.
 Produkty30. Usunięto 13 worktree i gałęzi po kontroli kopii. Cache do usunięcia 0. Dalej `Get-Content artifacts/codex-podlasie-produkty30-s25/removed.csv`.
+Produkty30. Raport i instrukcja odbioru gotowe. Lider: `Get-Content artifacts/codex-podlasie-produkty30-s25/WYNIKI.md`.

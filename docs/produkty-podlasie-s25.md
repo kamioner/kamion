@@ -43,3 +43,8 @@ Pomiń 092-135 (tylko raport autora) i 107-070 (teren bez świata i trasy). Dla 
 Sprawdź commit z removed.csv i sumy z manifest.json przez junction kafla. Do odbioru wybierz 29 paczek z glb 130. Pozostałe 10 pomiń przy imporcie, w tym 097-142 bez dopuszczalnej trasy. Odtwórz w izolowanym projekcie Data/raw/derived/<kafel> i Data/Regions/<kafel>/generated. Dla 064-104 i 089-147 oba katalogi leżą pod stage/Data. Na 089-147 wybierz world_manifest.json z generated. Dla 064-104 przed odbiorem rozstrzygnij limit osi DK63 z ADR 0710.
 
 Trasy są w evidence. Na 094-138 użyj route.bytes, na 089-138 final_route.bytes po korekcie (obie kopie mają ten sam SHA-256), na pozostałych wybierz <kafel>_route.bytes. Na 086-144 sprawdź zgłoszenia edge_closures_check z raportu autora. Przed aktywacją wykonaj punkty 4 i 5.
+## Produkty30, rewizje R2 z 19 grudnia
+
+Otwórz artifacts/produkty-podlasie/<kafel> i potwierdź cel F:/kamion-archiwum/produkty-podlasie/<kafel>. W removed.csv z raportu produkty30 ostatnia kolumna wskazuje manifest względem junctionu. Dla 089-153 leży w katalogu głównym, dla pozostałych w revisions/<pełny SHA>/manifest.json. Sprawdź commit z trzeciej kolumny oraz rozmiar i SHA-256 każdego pliku względem katalogu manifestu.
+
+Pomiń sześć audytów z glb równym 0. Dla siedmiu światów odtwórz Data/raw/derived/<kafel> i Data/Regions/<kafel>/generated w izolowanym projekcie. Importuj modele według generated/world_manifest.json. Trasę <kafel>_route.bytes weź z local dla 088-151 i 089-153, dla pozostałych z evidence. Sprawdź ograniczenia w WYNIKI.md autora i wykonaj kontrole odbiorowe, w tym szew 071-083.
