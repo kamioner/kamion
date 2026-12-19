@@ -8573,3 +8573,6 @@ B-6902 · Offline 91/91, GIS 77/77, C:/Users/matma/Documents/Claude/kamion/artif
 
 B-7109: model sprawdza CargoFit i część wspólną 2 ustawień, bez arytmetyki wymiarów.
 Następnie: dotnet new console -o artifacts/codex-g95-b7109-s25/proba --no-restore
+
+B-7109: przygotowano 7 przypadków NUnit i kopie do próby SDK.
+Następnie: dotnet build artifacts/codex-g95-b7109-s25/proba
