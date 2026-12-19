@@ -8564,3 +8564,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-6512 Model CinemaCircuit porównuje 2 trasy, sprawdza CargoFit, okna i przepełnienie. Brak BACKLOG-S84 na gałęzi.
 Następnie: Get-Content game/Assets/_Project/Gameplay/CinemaCircuit.cs
+
+B-6512 Przygotowano 8 przypadków NUnit EditMode. Unity UNVERIFIED.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/CinemaCircuit.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g89-b6512-s25\proba
