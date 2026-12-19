@@ -8564,3 +8564,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-6809: model BerryDetour, walidacja i porównanie wstawień do sortowni. BACKLOG-S87 brak na gałęzi.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/BerryDetour.cs # przypadki NUnit
+
+B-6809: 11 przypadków NUnit EditMode, oba GUID wygenerowane.
+Następny krok: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g92-b6809-s25/proba --no-restore
