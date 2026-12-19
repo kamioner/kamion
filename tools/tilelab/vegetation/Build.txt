@@ -1,0 +1,381 @@
+using Game.World.Import;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using static Game.World.Import.MiniJson;
+
+public static class Build
+{
+    static Texture2D LoadMap(string path, bool linear, bool clamp = false, bool mipmap = true, bool repeatU = false)
+    {
+        var dst = "Assets/" + (repeatU ? "UC_" : clamp ? "C_" : "R_") + (linear ? "L_" : "S_") + Path.GetFileName(path);
+        if (!File.Exists(dst)) File.Copy(path, dst, true);
+        AssetDatabase.ImportAsset(dst, ImportAssetOptions.ForceUpdate);
+        var importer = (TextureImporter)AssetImporter.GetAtPath(dst);
+        importer.sRGBTexture = !linear;
+        importer.mipmapEnabled = mipmap;
+        importer.mipMapsPreserveCoverage = !linear && (clamp || repeatU);
+        importer.alphaTestReferenceValue = 0.42f;
+        if (repeatU)
+        {
+            importer.wrapModeU = TextureWrapMode.Repeat;
+            importer.wrapModeV = TextureWrapMode.Clamp;
+        }
+        else
+        {
+            importer.wrapMode = clamp ? TextureWrapMode.Clamp : TextureWrapMode.Repeat;
+        }
+        importer.filterMode = FilterMode.Bilinear;
+        importer.maxTextureSize = (clamp || repeatU) ? 4096 : 1024;
+        importer.textureCompression = TextureImporterCompression.Uncompressed;
+        importer.SaveAndReimport();
+        var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(dst);
+        if (!tex) throw new Exception("Missing texture " + path);
+        return tex;
+    }
+
+    static Texture2D LoadLibMap(string relative, bool linear)
+    {
+        var src = Path.Combine("library", relative).Replace('\\', '/');
+        var dst = "Assets/Prop_" + Path.GetFileName(src);
+        File.Copy(src, dst, true);
+        AssetDatabase.ImportAsset(dst, ImportAssetOptions.ForceUpdate);
+        var importer = (TextureImporter)AssetImporter.GetAtPath(dst);
+        importer.sRGBTexture = !linear;
+        importer.mipmapEnabled = true;
+        importer.wrapMode = TextureWrapMode.Repeat;
+        importer.SaveAndReimport();
+        var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(dst);
+        if (!tex) throw new Exception("Missing map " + relative);
+        return tex;
+    }
+
+    static void SaveAsset(UnityEngine.Object asset, string path)
+    {
+        if (AssetDatabase.LoadAssetAtPath<UnityEngine.Object>(path) != null)
+            AssetDatabase.DeleteAsset(path);
+        AssetDatabase.CreateAsset(asset, path);
+    }
+
+    static Mesh BuildNodeMesh(GlbReader.MeshNode node, string name, out List<string> matNames)
+    {
+        var points = new List<Vector3>();
+        var normals = new List<Vector3>();
+        var uvs = new List<Vector2>();
+        var uv1s = new List<Vector2>();
+        var sub = new List<int[]>();
+        matNames = new List<string>();
+        bool hasUv1 = node.Primitives.Any(p => p.Uv1 != null);
+        foreach (var part in node.Primitives)
+        {
+            if (part.Uv0 == null) throw new Exception(name + " missing UV0");
+            int start = points.Count;
+            points.AddRange(part.Positions);
+            if (part.Normals != null) normals.AddRange(part.Normals);
+            else for (int i = 0; i < part.Positions.Length; i++) normals.Add(Vector3.up);
+            uvs.AddRange(part.Uv0);
+            if (hasUv1)
+            {
+                if (part.Uv1 != null) uv1s.AddRange(part.Uv1);
+                else for (int i = 0; i < part.Positions.Length; i++) uv1s.Add(Vector2.zero);
+            }
+            var indices = new int[part.Indices.Length];
+            for (int i = 0; i < part.Indices.Length; i++) indices[i] = start + part.Indices[i];
+            sub.Add(indices);
+            matNames.Add(part.Material ?? (name + "_default"));
+        }
+        var mesh = new Mesh { name = name, indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };
+        mesh.SetVertices(points);
+        mesh.SetNormals(normals);
+        mesh.SetUVs(0, uvs);
+        if (hasUv1) mesh.SetUVs(1, uv1s);
+        mesh.subMeshCount = sub.Count;
+        for (int s = 0; s < sub.Count; s++) mesh.SetTriangles(sub[s], s);
+        mesh.RecalculateBounds();
+        mesh.RecalculateTangents();
+        SaveAsset(mesh, "Assets/M_" + name.Replace('.', '_') + ".asset");
+        return mesh;
+    }
+
+    static Color LinearToGammaColor(List<object> arr)
+    {
+        if (arr == null || arr.Count < 3) return Color.white;
+        return new Color(
+            Mathf.LinearToGammaSpace((float)Num(arr[0])),
+            Mathf.LinearToGammaSpace((float)Num(arr[1])),
+            Mathf.LinearToGammaSpace((float)Num(arr[2])),
+            1f);
+    }
+
+    static void Props(TileLab.TileProbe probe)
+    {
+        var names = new HashSet<string>(File.ReadAllLines("veg_props.txt").Where(x => !string.IsNullOrWhiteSpace(x)));
+        var manifest = Obj(Parse(File.ReadAllText("library/manifest.json")));
+        var materials = Obj(manifest.Get("materials"));
+        var shader = AssetDatabase.LoadAssetAtPath<Shader>("Assets/Props.shader");
+        var meshes = new List<Mesh>();
+        var mats = new List<Material>();
+        var starts = new List<int>();
+        var cache = new Dictionary<string, Material>();
+        foreach (var path in File.ReadAllLines("libs.txt"))
+        {
+            var lib = GlbReader.Load(path);
+            foreach (var item in lib.Nodes)
+            {
+                if (!names.Remove(item.Name)) continue;
+                var node = lib.Find(item.Name + ".lod1") ?? item;
+                starts.Add(mats.Count);
+                var mesh = BuildNodeMesh(node, item.Name, out var matNames);
+                foreach (var key in matNames)
+                {
+                    if (!cache.TryGetValue(key, out var material))
+                    {
+                        if (!materials.ContainsKey(key)) throw new Exception("No library maps for " + key);
+                        var rec = Obj(materials[key]);
+                        material = new Material(shader) { enableInstancing = true, name = key };
+                        material.SetTexture("_MainTex", LoadLibMap(Str(rec.Get("albedo")), false));
+                        material.SetTexture("_BumpMap", LoadLibMap(Str(rec.Get("normal")), true));
+                        material.SetTexture("_RoughMap", LoadLibMap(Str(rec.Get("rough")), true));
+                        material.SetFloat("_Metallic", (float)Num(rec.Get("metallic")));
+                        bool mask = Str(rec.Get("alpha_mode")) == "MASK";
+                        material.SetFloat("_Cutoff", mask ? (float)Num(rec.Get("alpha_cutoff")) : 0f);
+                        SaveAsset(material, "Assets/Mat_" + key.Replace('/', '_') + ".mat");
+                        cache[key] = material;
+                    }
+                    mats.Add(material);
+                }
+                meshes.Add(mesh);
+            }
+        }
+        if (names.Count > 0) throw new Exception("Missing props " + string.Join(",", names));
+        probe.props = meshes.ToArray();
+        probe.propMaterials = mats.ToArray();
+        probe.propMaterialStart = starts.ToArray();
+    }
+
+    static Material MakeTreeCardMat(string matName, string texKey, Shader cardShader, Color tint,
+        bool isLeaf, bool isFloor, Vector4 fadeIn, Vector4 fadeOut, string assetSuffix)
+    {
+        string png = "Assets/" + texKey + ".png";
+        if (!File.Exists(png)) throw new Exception("Missing tree texture: " + png);
+        var tex = LoadMap(png, linear: false, clamp: isLeaf, mipmap: true);
+        var mat = new Material(cardShader) { enableInstancing = true, name = matName + assetSuffix };
+        mat.SetTexture("_MainTex", tex);
+        mat.SetColor("_Tint", isLeaf ? tint : Color.white);
+        mat.SetFloat("_Cutoff", isLeaf ? (isFloor ? 0.40f : 0.45f) : 0f);
+        mat.SetFloat("_Transmission", isLeaf ? 0.25f : 0f);
+        mat.SetFloat("_CrownShade", isLeaf ? (isFloor ? 0.20f : 0.35f) : 0f);
+        mat.SetVector("_TreeVar", isLeaf ? new Vector4(0.10f, 0.04f, isFloor ? 0f : 0.16f, 1.4f) : Vector4.zero);
+        mat.SetVector("_FadeIn", fadeIn);
+        mat.SetVector("_FadeOut", fadeOut);
+        mat.SetFloat("_IsVerge", 0f);
+        mat.SetFloat("_CullMode", isLeaf ? 0f : 2f);
+        SaveAsset(mat, "Assets/TMat_" + (matName + assetSuffix).Replace('.', '_') + ".mat");
+        return mat;
+    }
+
+    static void Trees(TileLab.TileProbe probe)
+    {
+        var treeNames = File.ReadAllLines("veg_trees.txt").Where(x => !string.IsNullOrWhiteSpace(x)).ToArray();
+        var meta = Obj(Parse(File.ReadAllText("tree_meta_lab.json")));
+        var lib = GlbReader.Load("Assets/trees.glb");
+        var lib2 = GlbReader.Load("Assets/trees_lod2.glb");
+        var cardShader = AssetDatabase.LoadAssetAtPath<Shader>("Assets/VegCard.shader");
+        var impShader = AssetDatabase.LoadAssetAtPath<Shader>("Assets/VegImpostor.shader");
+
+        var defs = new List<TileLab.TileProbe.TreeProtoDef>();
+        var allMats = new List<Material>();
+        var matCache = new Dictionary<string, Material>();
+
+        Material GetMat(string key, Func<Material> make)
+        {
+            if (!matCache.TryGetValue(key, out var m)) { m = make(); matCache[key] = m; }
+            return m;
+        }
+
+        foreach (var name in treeNames)
+        {
+            var rec = Obj(meta[name]);
+            float href = (float)Num(rec.Get("href_m"));
+            float views = (float)Num(rec.Get("impostor_views"));
+            bool hasImp = rec.Get("has_impostor") is bool b && b;
+            bool isFloor = name.StartsWith("tree_floor", StringComparison.Ordinal);
+            bool isShrub = name.StartsWith("tree_shrub", StringComparison.Ordinal);
+            Color tint = LinearToGammaColor(rec.Get("tint") as List<object>);
+
+            // PC High LOD distances (m, cross-fade band = last 25%).
+            float e0 = isFloor ? 37.5f : (isShrub ? 18f : 30f);
+            float e1 = isFloor ? 135f : (isShrub ? 60f : 90f);
+            float e2 = isShrub ? 450f : 1000f;
+            float f0s = e0 * 0.75f, f1s = e1 * 0.75f;
+
+            var lod0Node = lib.Find(name) ?? throw new Exception("Missing LOD0 in trees.glb: " + name);
+            var lod1Node = lib.Find(name + ".lod1") ?? lod0Node;
+            var lodMeshes = new List<Mesh>();
+            var lodMatStarts = new List<int>();
+
+            // LOD0
+            var m0 = BuildNodeMesh(lod0Node, name + "_lod0", out var mn0);
+            lodMatStarts.Add(allMats.Count);
+            foreach (var mn in mn0)
+            {
+                bool isLeaf = mn.StartsWith("leaves_", StringComparison.Ordinal);
+                var fadeOut = (!isFloor && isLeaf) ? new Vector4(f0s, e0, 1f, 0f) : Vector4.zero;
+                string ck = $"{name}_l0_{mn}";
+                var mat = GetMat(ck, () => MakeTreeCardMat(mn, mn, cardShader, tint, isLeaf, isFloor, Vector4.zero, fadeOut, $"_{name}_l0"));
+                allMats.Add(mat);
+            }
+            lodMeshes.Add(m0);
+
+            // LOD1
+            var m1 = BuildNodeMesh(lod1Node, name + "_lod1", out var mn1);
+            lodMatStarts.Add(allMats.Count);
+            foreach (var mn in mn1)
+            {
+                bool isLeaf = mn.StartsWith("leaves_", StringComparison.Ordinal);
+                var fadeIn = (!isFloor && isLeaf) ? new Vector4(f0s, e0, 1f, 0f) : Vector4.zero;
+                var fadeOut = (hasImp && !isFloor) ? new Vector4(f1s, e1, 1f, 0f) : Vector4.zero;
+                string ck = $"{name}_l1_{mn}";
+                var mat = GetMat(ck, () => MakeTreeCardMat(mn, mn, cardShader, tint, isLeaf, isFloor, fadeIn, fadeOut, $"_{name}_l1"));
+                allMats.Add(mat);
+            }
+            lodMeshes.Add(m1);
+
+            // LOD2 impostor (exact baked metre quad from trees_lod2.glb + normal/sky-vis map)
+            if (hasImp)
+            {
+                var lod2Node = lib2.Find(name + ".lod2") ?? throw new Exception("Missing LOD2 in trees_lod2.glb: " + name);
+                var m2 = BuildNodeMesh(lod2Node, name + "_lod2", out _);
+                lodMatStarts.Add(allMats.Count);
+                var impTex = LoadMap($"Assets/impostor_{name}.png", linear: false, clamp: true, mipmap: true);
+                var nrmTex = LoadMap($"Assets/impostor_{name}_n.png", linear: true, clamp: true, mipmap: true);
+                var imat = new Material(impShader) { enableInstancing = true, name = "imp_" + name };
+                imat.SetTexture("_MainTex", impTex);
+                imat.SetTexture("_NormalOcc", nrmTex);
+                imat.SetColor("_Tint", tint);
+                imat.SetFloat("_Views", views);
+                imat.SetFloat("_Cutoff", 0.45f);
+                imat.SetFloat("_Transmission", 0.25f);
+                imat.SetFloat("_VisAmb", 0.55f);
+                imat.SetFloat("_VisSun", 0.30f);
+                imat.SetVector("_TreeVar", new Vector4(0.10f, 0.04f, 0f, 1.4f));
+                imat.SetVector("_FadeIn", new Vector4(f1s, e1, 1f, 0f));
+                imat.SetVector("_FadeOut", Vector4.zero);
+                SaveAsset(imat, "Assets/TImp_" + name + ".mat");
+                allMats.Add(imat);
+                lodMeshes.Add(m2);
+            }
+
+            defs.Add(new TileLab.TileProbe.TreeProtoDef
+            {
+                name = name,
+                href = href,
+                sink = isFloor ? 0.0f : 0.15f,
+                castShadow = !isFloor,
+                isFloor = isFloor,
+                lods = lodMeshes.ToArray(),
+                matStarts = lodMatStarts.ToArray(),
+                lodEndM = hasImp ? new[] { e0, e1, e2 } : new[] { e0, e1 },
+                fadeBand = 0.25f
+            });
+            Debug.Log($"TREE {name} href={href:F2} lods={lodMeshes.Count} tris0={m0.triangles.Length/3} tris1={m1.triangles.Length/3} imp={hasImp} tint=({tint.r:F2},{tint.g:F2},{tint.b:F2})");
+        }
+
+        probe.trees = defs.ToArray();
+        probe.treeMaterials = allMats.ToArray();
+    }
+
+    static void FarForest(TileLab.TileProbe probe)
+    {
+        var ff = GlbReader.Load("Assets/far_field.glb");
+        var ffShader = AssetDatabase.LoadAssetAtPath<Shader>("Assets/FarForest.shader");
+        var atlas = LoadMap("Assets/forest_edge_mixed_far_atlas.png", linear: false, clamp: true, mipmap: true, repeatU: true);
+        var nrm = LoadMap("Assets/forest_edge_mixed_far_atlas_n.png", linear: true, clamp: true, mipmap: true, repeatU: true);
+        var mat = new Material(ffShader) { name = "FarForestMat" };
+        mat.SetTexture("_MainTex", atlas);
+        mat.SetTexture("_NormalOcc", nrm);
+        mat.SetFloat("_Cutoff", 0.42f);
+        SaveAsset(mat, "Assets/FarForestMat.mat");
+
+        var meshes = new List<Mesh>();
+        foreach (var node in ff.Nodes)
+        {
+            var points = new List<Vector3>();
+            var normals = new List<Vector3>();
+            var uv0 = new List<Vector2>();
+            var uv1 = new List<Vector2>();
+            var indices = new List<int>();
+            foreach (var part in node.Primitives)
+            {
+                if (part.Material != "forest_edge_mixed_far_atlas") continue;
+                int start = points.Count;
+                points.AddRange(part.Positions);
+                if (part.Normals != null) normals.AddRange(part.Normals);
+                else for (int i = 0; i < part.Positions.Length; i++) normals.Add(Vector3.up);
+                uv0.AddRange(part.Uv0);
+                if (part.Uv1 != null) uv1.AddRange(part.Uv1);
+                else for (int i = 0; i < part.Positions.Length; i++) uv1.Add(Vector2.zero);
+                foreach (int ix in part.Indices) indices.Add(start + ix);
+            }
+            if (indices.Count == 0) continue;
+            var mesh = new Mesh { name = "far_" + node.Name, indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };
+            mesh.SetVertices(points);
+            mesh.SetNormals(normals);
+            mesh.SetUVs(0, uv0);
+            mesh.SetUVs(1, uv1);
+            mesh.SetTriangles(indices, 0);
+            mesh.RecalculateBounds();
+            SaveAsset(mesh, "Assets/Far_" + node.Name + ".asset");
+            meshes.Add(mesh);
+            Debug.Log($"FAR {node.Name} verts={points.Count} tris={indices.Count/3}");
+        }
+        probe.farMeshes = meshes.ToArray();
+        probe.farMaterial = mat;
+    }
+
+    public static void Run()
+    {
+        var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene);
+        var p = new GameObject("Probe").AddComponent<TileLab.TileProbe>();
+        Props(p);
+        Trees(p);
+        FarForest(p);
+
+        // Verge flora material (shared verge_tufts.png atlas)
+        var cardShader = AssetDatabase.LoadAssetAtPath<Shader>("Assets/VegCard.shader");
+        var vergeTex = LoadMap("Assets/verge_tufts.png", linear: false, clamp: true, mipmap: true);
+        p.vergeMaterial = new Material(cardShader) { name = "VergeTuftsMat" };
+        p.vergeMaterial.SetTexture("_MainTex", vergeTex);
+        p.vergeMaterial.SetColor("_Tint", Color.white);
+        p.vergeMaterial.SetFloat("_Cutoff", 0.42f);
+        p.vergeMaterial.SetFloat("_Transmission", 0.25f);
+        p.vergeMaterial.SetFloat("_CrownShade", 0.0f);
+        p.vergeMaterial.SetVector("_TreeVar", Vector4.zero);
+        p.vergeMaterial.SetVector("_FadeIn", Vector4.zero);
+        p.vergeMaterial.SetVector("_FadeOut", Vector4.zero);
+        p.vergeMaterial.SetFloat("_IsVerge", 1.0f);
+        p.vergeMaterial.SetFloat("_CullMode", 0f);
+        SaveAsset(p.vergeMaterial, "Assets/VergeTuftsMat.mat");
+
+        p.ground = AssetDatabase.GetBuiltinExtraResource<Material>("Default-Material.mat");
+        p.wall = new Material(AssetDatabase.LoadAssetAtPath<Shader>("Assets/Ground.shader"));
+        SaveAsset(p.wall, "Assets/Ground.mat");
+        p.sky = new Material(AssetDatabase.LoadAssetAtPath<Shader>("Assets/Sky.shader"));
+        p.clouds = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/T_ClearClouds.png");
+        SaveAsset(p.sky, "Assets/Sky.mat");
+        p.wall.SetTexture("_Grass", AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Grass.png"));
+        p.asphalt = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Asphalt.jpg");
+        p.gravelMap = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Gravel.jpg");
+
+        EditorSceneManager.SaveScene(scene, "Assets/Diagnostic.unity");
+        var report = BuildPipeline.BuildPlayer(new[] { "Assets/Diagnostic.unity" },
+            "out/Diagnostic.exe", BuildTarget.StandaloneWindows64, BuildOptions.None);
+        if (report.summary.result != UnityEditor.Build.Reporting.BuildResult.Succeeded)
+            throw new Exception("Build failed: " + report.summary.result);
+        Debug.Log($"BUILD OK bytes={report.summary.totalSize}");
+    }
+}

@@ -1,0 +1,94 @@
+        public Texture2D asphalt, gravelMap;
+        void Update() { if (Time.realtimeSinceStartup > 120) Application.Quit(2); }
+        Material Mat(Color c) {
+            var m = new Material(ground); m.color = c; m.SetFloat("_Glossiness", 0); return m;
+        }
+
+        IEnumerator Start() {
+            var args = Environment.GetCommandLineArgs();
+            int arg = Array.IndexOf(args, "-tileLab");
+            output = args[arg + 1];
+            string prefix = Path.Combine(output, "after");
+            QualitySettings.SetQualityLevel(Array.IndexOf(QualitySettings.names, "High"));
+            QualitySettings.vSyncCount = 0;
+            Application.targetFrameRate = -1;
+            var cam = new GameObject("Camera").AddComponent<Camera>();
+            cam.clearFlags = CameraClearFlags.SolidColor;
+            cam.farClipPlane = 3500;
+            var sun = new GameObject("Sun").AddComponent<Light>();
+            sun.type = LightType.Directional;
+            var fields = wall;
+            road = Mat(new Color(.29f, .29f, .3f));
+            wall = Mat(new Color(.79f, .75f, .63f));
+            roof = Mat(new Color(.28f, .22f, .2f));
+            ground = fields;
+            road.mainTexture = asphalt;
+            road.color = Color.white * .59f; // WORKING_VALUE, gamma lab
+            PrepareTrees();
+            yield return null;
+
+            using var input = new BinaryReader(new MemoryStream(File.ReadAllBytes(Path.Combine(output, "detail.ktl"))));
+            input.ReadUInt32(); // magic KTLR
+            long roadStart = input.BaseStream.Position;
+            int edgeCount = input.ReadInt32();
+            CaptureRoadSpans(input, roadStart + 4, edgeCount);
+            input.BaseStream.Position = roadStart;
+
+            total.Start();
+            yield return Generate(input, true, true);
+            BuildVergeFlora();
+            BuildFarForest();
+            total.Stop();
+
+            File.WriteAllText(prefix + ".txt", FormattableString.Invariant(
+                $"load_ms={total.Elapsed.TotalMilliseconds:F3} max_slice_ms={worst:F3} stage={worstStage} yields={frames} verge_cards={vergeCards} verge_tris={vergeTris} far_tris={farTris} tier={QualitySettings.names[QualitySettings.GetQualityLevel()]} screen={Screen.width}x{Screen.height} gpu={SystemInfo.graphicsDeviceName}"));
+            foreach (var peak in peaks)
+                Debug.Log(FormattableString.Invariant($"stage={peak.Key} peak_ms={peak.Value:F4}"));
+
+            var times = new List<string> { "weather,camera,ms" };
+            var camStats = new List<string> { "weather,camera,lod0,lod1,lod2,fadePairs,treeTris,propTris,draws" };
+            foreach (string weather in new[] { "clear", "overcast" }) {
+                bool clear = weather == "clear";
+                Weather(clear, cam, sun);
+                input.BaseStream.Seek(-72, SeekOrigin.End);
+                foreach (string id in new[] { "polna", "fields", "above" }) {
+                    cam.transform.position = transform.position + new Vector3(input.ReadSingle(), input.ReadSingle(), input.ReadSingle());
+                    float yaw = input.ReadSingle();
+                    cam.transform.rotation = Quaternion.Euler(-input.ReadSingle(), yaw, 0);
+                    cam.fieldOfView = input.ReadSingle();
+                    for (int i = 0; i < 45; i++) yield return null;
+                    ScreenCapture.CaptureScreenshot(prefix + "-" + weather + "-" + id + ".png");
+                    for (int i = 0; i < 15; i++) yield return null;
+                    camStats.Add(FormattableString.Invariant($"{weather},{id},{statLod0},{statLod1},{statLod2},{statFadePairs},{statTreeTris},{statPropTris},{statDraws}"));
+                    Debug.Log(FormattableString.Invariant($"CAM {weather} {id} lod0={statLod0} lod1={statLod1} lod2={statLod2} fade={statFadePairs} treeTris={statTreeTris} propTris={statPropTris} draws={statDraws}"));
+                    for (int i = 0; i < 15; i++) yield return null;
+                    for (int i = 0; i < 180; i++) {
+                        yield return null;
+                        times.Add(FormattableString.Invariant($"{weather},{id},{Time.unscaledDeltaTime * 1000:F4}"));
+                    }
+                }
+            }
+
+            // LOD sweep on dk65_polna maple (440.8, 127.3, 524.5) at clear weather to verify zero popping across 0->1->2.
+            Weather(true, cam, sun);
+            Vector3 maple = new Vector3(440.8f, 127.3f, 524.5f);
+            float[] sweepDists = new[] { 12f, 22f, 26f, 35f, 65f, 78f, 98f };
+            Vector3 sweepDir = new Vector3(0.84f, 0f, -0.54f).normalized; // along Polna view direction
+            foreach (float dist in sweepDists) {
+                Vector3 pos = maple + sweepDir * dist;
+                pos.y = maple.y + 3.2f;
+                cam.transform.position = pos;
+                cam.transform.LookAt(maple + Vector3.up * 5.2f);
+                cam.fieldOfView = 50f;
+                for (int i = 0; i < 20; i++) yield return null;
+                ScreenCapture.CaptureScreenshot(Path.Combine(output, $"sweep-{dist:F0}m.png"));
+                for (int i = 0; i < 10; i++) yield return null;
+                Debug.Log(FormattableString.Invariant($"SWEEP {dist:F0}m lod0={statLod0} lod1={statLod1} lod2={statLod2} fade={statFadePairs}"));
+            }
+
+            File.WriteAllLines(prefix + ".csv", times);
+            File.WriteAllLines(Path.Combine(output, "cam-stats.csv"), camStats);
+            Application.Quit();
+        }
+    }
+}
