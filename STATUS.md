@@ -8618,3 +8618,6 @@ B-8405 — .NET 26/26, GIS 77/77, raport artifacts/codex-g108-b8405-s25/WYNIKI.m
 
 ## tile-podlaskie-092-155-r3-s25 — ADR 0903 i 0960, coverage OK, CheckOnly 8 plików
 Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-092-155 -CacheRoot F:\kamion-archiwum/cache-prep/podlaskie-092-155 -DetachDerived
+
+## tile-podlaskie-092-155-r3-s25 — Staging prywatny po DetachDerived, 8 SHA OK
+Następnie: C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-092-155
