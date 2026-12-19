@@ -1,0 +1,133 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0033",
+   "look_at": [
+    972.021,
+    935.048,
+    150.583
+   ],
+   "note": "driver eye 2.5 m, control route s = 33 m of 196 m (unnamed)",
+   "pos": [
+    1006.331,
+    885.94,
+    152.381
+   ],
+   "route_s_m": 32.624,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0098",
+   "look_at": [
+    938.294,
+    990.879,
+    150.267
+   ],
+   "note": "driver eye 2.5 m, control route s = 98 m of 196 m (unnamed)",
+   "pos": [
+    970.719,
+    940.424,
+    151.781
+   ],
+   "route_s_m": 97.871,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0163",
+   "look_at": [
+    919.931,
+    1024.0,
+    150.67
+   ],
+   "note": "driver eye 2.5 m, control route s = 163 m of 196 m (unnamed)",
+   "pos": [
+    937.28,
+    996.317,
+    151.566
+   ],
+   "route_s_m": 163.118,
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 299.316,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    -811.174,
+    151.45
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -1003.163,
+    -779.397,
+    151.537
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    858.445,
+    152.097
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    1001.543,
+    889.099,
+    152.048
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    619.245,
+    -1023.0,
+    156.581
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    610.935,
+    -986.92,
+    156.338
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    919.931,
+    1023.0,
+    151.603
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    938.357,
+    990.766,
+    151.216
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "podlaskie-104-074",
+ "schema": "truck-sim-pl/control-cameras/1"
+}
