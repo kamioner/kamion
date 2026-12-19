@@ -130,3 +130,6 @@ Dla 097-122 oba katalogi danych odtwórz spod artifacts/r2/Data, dla pozostałyc
 ## Gdy w raporcie nie ma nowych paczek
 
 W rundzie produkty32 wszystkie 12 gałęzi miało exit=0, lecz żadna nie była scalona. Przy ponownym użyciu numeru kafla istniejący junction może nadal prowadzić do poprzedniego wydania. Do importu nowej wersji poczekaj na raport z potwierdzeniem kopii i porównaj pełny identyfikator commit w wybranym manifest.json z SHA gałęzi źródłowej zapisanym przy archiwizacji. Kod zakończenia zadania autora nie potwierdza dostawy na F.
+## Dwie rewizje tego samego kafla
+
+Dla 062-099 istnieją gałęzie pierwotna i R2. Przed importem ustal z liderem SHA wybranej rewizji. Odczytaj manifest.json przez junction w artifacts/produkty-podlasie i porównaj pole commit z tym SHA. Jeśli magazyn zawiera inną wersję, zachowaj ją i wstrzymaj import do czasu dostarczenia właściwej paczki. Po potwierdzeniu rewizji wykonaj kontrole i import z punktów 1–5.
