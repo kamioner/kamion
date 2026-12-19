@@ -8610,3 +8610,6 @@ Następny krok: dotnet new console -o artifacts/codex-g107-b8314-s25/proba --no-
 
 B-8314 · 8/8 przypadków, 41 asercji NUnit offline (.NET 10), GUID unikalne w Assets.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-8314 · GIS 77/77. Raport i logi w artifacts/codex-g107-b8314-s25. Unity UNVERIFIED.
+Następny krok lidera po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
