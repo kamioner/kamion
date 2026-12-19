@@ -2,7 +2,7 @@
 
 Wynik: przygotowano i zlecono 15 kart B-9901–9915. Na gałęzi ostatni backlog to S115 (B-9601–9615), w całości zarezerwowany. S116 i B-9701–9715 należą do triage121, S117 i B-9801–9815 do triage122. Zaproponowałem S118 dla fikcyjnego turnieju unihokeja na Podlasiu. Przed pisaniem kart zarezerwowałem B-9901–9915. Wszystkie 15 modeli `Floorball*` są wolne w worktree.
 
-Gałąź `codex-game-triage123-s25`. SHA po kartach: `9488444154`. Main w chwili sprawdzenia: `00ebd64dd0`. D107: bez Unity. D102 wpisane w S118 i w każdą kartę.
+Gałąź `codex-game-triage123-s25`. SHA po zleceniu kart: `1aeb15cdf6`. Main w chwili sprawdzenia: `00ebd64dd0`. D107: bez Unity. D102 wpisane w S118 i w każdą kartę.
 
 ## Liczby przed / po
 
