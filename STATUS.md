@@ -8617,3 +8617,6 @@ Dalej `wgpy.cmd tools/worldgen/ingest.py --region podlaskie-090-150`
 
 ### tile-podlaskie-090-150-r3-s25 — Indeks offline, 609 węzłów i 2623 budynki
 Dalej `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-090-150 --check-route`
+
+### tile-podlaskie-090-150-r3-s25 — DW662 NS 22 i SN 26 węzłów, kamery szwów
+Dalej `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-090-150 --context --refresh-restrictions`
