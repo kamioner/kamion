@@ -8597,3 +8597,6 @@ Następnie: git add game/Assets/_Project/Gameplay/OrienteerDeposit.cs* STATUS.md
 
 B-8014 • Model rozlicza 3 stany sztuki, kontroluje sumę i limit kaucji. Brak stawki daje MissingTariff.
 Następnie: git add game/Assets/_Project/Tests/EditMode/B8014Tests.cs* STATUS.md
+
+B-8014 • Przygotowano 11 przypadków NUnit EditMode.
+Następnie: dotnet run --project artifacts/codex-g104-b8014-s25/proba -c Release
