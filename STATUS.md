@@ -8564,3 +8564,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-6614 WIP: DomeDetour, 3 kryteria wyboru, CargoFit i walidacja. BACKLOG-S85 brak w gałęzi.
 Dalej: dotnet new console -o artifacts/codex-g90-b6614-s25/proba --no-restore
+
+B-6614 WIP: 7 przypadków NUnit EditMode, projekt SDK w proba.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/DomeDetour.cs,game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Tests/EditMode/B6614Tests.cs artifacts/codex-g90-b6614-s25/proba
