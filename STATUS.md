@@ -8570,3 +8570,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 produkty31 — 14 scalonych R2 z exit=0, 12 istniejących katalogów na F. Pomiar w before.csv.
 Następnie: uv run --no-project python C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-produkty31-s25\batch.py final.csv
+
+produkty31 — 6 paczek zweryfikowanych i usuniętych, trwa E. 097-122 ma osobny staging artifacts/r2, zachowany do ponownej kontroli.
+Następnie: uv run --no-project python C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-produkty31-s25\retry.py retry.csv
