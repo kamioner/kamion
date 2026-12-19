@@ -8654,3 +8654,6 @@ Następnie `Get-FileHash 'C:/Users/matma/Documents/Claude/kamion/artifacts/produ
 
 ## codex-game-triage116-s25 — rezerwacja B-9201–9215 w lead-s25, CargoFit zgodny z main 8424b7cf56.
 Następnie: git status --short -- docs/owner/BACKLOG-S111.md
+
+## codex-game-triage116-s25 — S111, 15 modeli i prób granicznych.
+Następnie: Get-Content docs/owner/BACKLOG-S111.md -Encoding UTF8
