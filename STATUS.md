@@ -8591,3 +8591,6 @@ Następnie: dotnet build C:\Users\matma\Documents\Claude\kamion\artifacts\codex-
 
 B-7701 | Przygotowano Game.Tests.B7701Tests, 10 przypadków do odbioru.
 Następnie: dotnet build C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g101-b7701-s25/proba --disable-build-servers
+
+B-7701 | Offline 55/55 asercji, GIS 77/77. Raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g101-b7701-s25/WYNIKI.md. Unity UNVERIFIED.
+Następnie (lider, zbiorczo): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
