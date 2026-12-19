@@ -8609,3 +8609,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/ArchiveScanGap.cs (przygot
 
 B-8313 — 6 przypadków NUnit EditMode, w tym powrót i nadmiarowy skan. Unity UNVERIFIED (D107).
 Następnie: dotnet run --project artifacts/codex-g107-b8313-s25/proba -c Release (po przygotowaniu kopii).
+
+B-8313 — .NET Release 53/53 asercje offline, GIS 77/77. Raport artifacts/codex-g107-b8313-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po integracji i zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (6 przypadków Game.Tests.EditMode.B8313Tests w XML).
