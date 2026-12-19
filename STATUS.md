@@ -8566,3 +8566,5 @@ B-6510 | Baza fc8c2f65, brak modelu i testów. CargoFit zwraca Status, SDK 10.0.
 Następnie: git diff --check -- game/Assets/_Project/Gameplay/CinemaSlot.cs
 B-6510 | CinemaSlot.Find scala godziny i blokady na kopiach, sprawdza długość przed dodawaniem.
 Następnie: dotnet build artifacts/codex-g89-b6510-s25/proba
+B-6510 | 7 przypadków NUnit, kompilacja kopii .NET 10 bez ostrzeżeń i błędów.
+Następnie: dotnet run --project artifacts/codex-g89-b6510-s25/proba --no-build
