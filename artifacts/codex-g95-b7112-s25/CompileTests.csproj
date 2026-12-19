@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>9</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="proba/CargoFit.cs;proba/KilnTileCracks.cs;../../game/Assets/_Project/Tests/EditMode/B7112Tests.cs"/>
+    <Reference Include="nunit.framework" HintPath="$(USERPROFILE)/.nuget/packages/nunit/3.14.0/lib/netstandard2.0/nunit.framework.dll"/>
+  </ItemGroup>
+</Project>
