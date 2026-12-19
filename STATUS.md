@@ -8717,3 +8717,6 @@ Dalej dla lidera po zajęciu slotu, kontrola XML Game.Tests.EditMode.B9404Tests:
 
 ### tile-podlaskie-079-085-r3-s25 — scalono main, zachowano oba dzienniki
 Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+### tile-podlaskie-079-085-r3-s25 — 75 testów OK, 2 pominięte (tests.log)
+Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-079-085 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-079-085-r3-s25/route_obstacles.json
