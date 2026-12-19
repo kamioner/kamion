@@ -8609,3 +8609,6 @@ Następnie przygotować NUnit i próbę SDK: Copy-Item game/Assets/_Project/Game
 
 B-8308 — 8 przypadków Game.Tests.EditMode.B8308Tests, bez uruchamiania Unity.
 Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g107-b8308-s25/proba -c Release
+
+B-8308 — .NET Release 66/66 asercji, GIS 77/77. Raport C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g107-b8308-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B8308Tests, 8 przypadków).
