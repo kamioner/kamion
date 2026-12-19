@@ -8623,3 +8623,6 @@ Następnie: Get-Content Data/Regions/podlaskie-067-106/roads.graph.json
 
 ## tile-podlaskie-067-106-r3-s25 — S61 oba kierunki zgodne z ADR 0705, check-route S do N 4 węzły OK
 Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-067-106 --context --refresh-restrictions
+
+## tile-podlaskie-067-106-r3-s25 — build_world zakończony
+Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-067-106
