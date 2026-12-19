@@ -8920,3 +8920,6 @@ Po integracji przez lidera następny krok na gałęzi zadania: git merge main
 
 KTL 006 — merge 6b5cafdda7, nadal brak export_batch.py i check_offline.py. Q4 05–09 poza HEAD.
 Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+KTL 006 — 77 PASS w 122,19 s, lz4 4.4.5 zainstalowany. 0 plików partii, 100 bez klasyfikacji. Raport artifacts/codex-ktl-eksport-006-s25/WYNIKI.md.
+Po integracji Q4 05–09 i etap3-plan przez lidera następny krok na gałęzi zadania — git merge main
