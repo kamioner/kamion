@@ -8570,3 +8570,5 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-7410 • Model rozlicza skany w kolejności, braki według kodu ordinal. D102–107 przeczytane, brak BACKLOG-S93.
 Następny krok po napisaniu testów: git diff --check
+B-7410 • 7 przypadków NUnit. CargoFit poprzedza walidację, skany czytane raz.
+Następny krok: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g98-b7410-s25/proba

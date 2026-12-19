@@ -50,6 +50,9 @@ namespace Game.Gameplay
         public static (CargoFit.Verdict Verdict, Report Result) Check(
             CargoFit.Feature? declared, IReadOnlyList<Entry> manifest, IReadOnlyList<Entry> scans)
         {
+            var verdict = CargoFit.Check(CargoFit.Feature.Pallets, declared).Status;
+            if (verdict != CargoFit.Verdict.Compatible) return (verdict, null);
+
             if (manifest == null) throw new ArgumentNullException(nameof(manifest));
             if (scans == null) throw new ArgumentNullException(nameof(scans));
             if (manifest.Count == 0) throw new ArgumentException("Empty manifest.", nameof(manifest));
@@ -62,15 +65,12 @@ namespace Game.Gameplay
                     throw new ArgumentException("Duplicate crate code.", nameof(manifest));
             }
 
-            var verdict = CargoFit.Check(CargoFit.Feature.Pallets, declared).Status;
-            foreach (var scan in scans) Validate(scan, nameof(scans));
-            if (verdict != CargoFit.Verdict.Compatible) return (verdict, null);
-
             // The first observation fixes the address. Re-scans cannot erase a misdelivery.
             var seen = new HashSet<string>(StringComparer.Ordinal);
             var receipts = new List<Receipt>();
             foreach (var scan in scans)
             {
+                Validate(scan, nameof(scans));
                 bool known = destinations.TryGetValue(scan.Code, out var expected);
                 var status = !seen.Add(scan.Code) ? Outcome.Duplicate
                     : !known ? Outcome.UnknownCode
