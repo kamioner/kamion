@@ -8769,3 +8769,5 @@ tile-podlaskie-094-159-r3-s25 raport WYNIKI.md, player oczekuje. Dalej: Get-Cont
 tile-podlaskie-094-159-r3-s25 Archiwum F:/kamion-archiwum/produkty-podlasie/podlaskie-094-159/revisions/4793ed1dfe0e834a4c931fd311d9106799c82c45/manifest.json, 322 pliki, 1506455153 B. Rozmiary i SHA-256 sprawdzone przez istniejący junction. Usunięto prywatne produkty i cache (1606248071 B). Dalej: Get-Content F:/kamion-archiwum/produkty-podlasie/podlaskie-094-159/revisions/4793ed1dfe0e834a4c931fd311d9106799c82c45/manifest.json
 B-9607 Model gotowy. Przed zmianą brak modelu i testów. Następnie sprawdzenie testów po dodaniu pliku.
 Dalej: git diff --check
+B-9607 Dodano 5 przypadków NUnit. Następna próba po przygotowaniu kopii.
+Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g120-b9607-s25\proba
