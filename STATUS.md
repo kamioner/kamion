@@ -6,6 +6,9 @@
 - Krok 2. Zapisano `tools/pcperf/ktl_gate.py`. Próby syntetyczne: PASS równości, FAIL regresji p95, INVALID przerwanej trasy, FAIL kafla > 2 MB, PASS pętli 12 (45 kafli), FAIL pomiaru informational. Kody CLI 0/1/2. To nie jest pomiar playera.
 - Następny krok: slot heavy, potem `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 
+- Krok 3. pcperf 914/914, GIS 77/77. Slot heavy zwolniony. #12 nietknięty (exe SHA-256 fbd073ca…). Odbiór playerów UNVERIFIED. Raport: `artifacts/ktl-20/WYNIKI.md`.
+- Następny krok dla lidera: `git merge --no-ff codex-ktl-20-ktl_gate-s25`, potem dwa playery i `tools/pcperf/ktl_gate.py ab.json --loop 12`.
+
 ## codex-b916-s25 · profil jakości Gate 3
 
 - Krok 1. Przeczytano reguły, rundę 259 i ADR 0246. Kod, historia, HANDOVER i raporty potwierdzają otwarte B-916. Parser wybiera pierwszy BEGIN z logu, a weryfikator pomija tier manifestu.
