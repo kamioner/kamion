@@ -8576,3 +8576,6 @@ Następny krok: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/
 
 B-7114: Przygotowano NUnit i projekt offline z kopiami.
 Następny krok: dotnet test artifacts/codex-g95-b7114-s25/proba --logger 'console;verbosity=detailed'
+
+B-7114: Offline 15/15, 41 asercji, budżety 77/77. Raport i logi gotowe. Unity UNVERIFIED do odbioru fali.
+Następny krok lidera po odbiorze: Select-String -Path <plik-EditMode.xml> -Pattern 'Game.Tests.EditMode.B7114Tests'
