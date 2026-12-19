@@ -8588,3 +8588,6 @@ Następnie dopisać NUnit i sprawdzić: git diff --check
 
 B-7303 — 8 przypadków NUnit EditMode, kopie w proba.
 Następnie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g97-b7303-s25\proba
+
+B-7303 — .NET 37/37, budżety 77/77. Raport artifacts/codex-g97-b7303-s25/WYNIKI.md. Unity UNVERIFIED.
+Następnie lider w odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
