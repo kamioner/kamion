@@ -8702,3 +8702,6 @@ Dalej dla lidera po zajęciu slotu, kontrola XML Game.Tests.EditMode.B9404Tests:
 
 Podlasie 42 — E ma 4 scalone kafle, 3 z exit=0. Pomijam 117-079 (exit=1).
 Dalej: git diff --name-only tile-podlaskie-104-151-r3-s25^ tile-podlaskie-104-151-r3-s25
+
+Podlasie 42 — 3 paczki F zweryfikowane, 393 GLB i 3 KRTG. Dwie paczki zastane, 079-085 nowa.
+Dalej: pwsh scripts/cli-jobs/rmwt.ps1 -Names tile-podlaskie-079-085-r3-s25
