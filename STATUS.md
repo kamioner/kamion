@@ -8597,3 +8597,6 @@ Następnie przygotować NUnit i sprawdzić plik poleceniem Get-Content game/Asse
 
 B-8004 — przygotowano 7 przypadków Game.Tests.EditMode.B8004Tests.
 Po skopiowaniu źródeł i utworzeniu projektu: dotnet run --project artifacts/codex-g104-b8004-s25/proba
+
+B-8004 — offline 7/7, 29 asercji, GIS 77/77. Raport artifacts/codex-g104-b8004-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B8004Tests).
