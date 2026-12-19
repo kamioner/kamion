@@ -1,3 +1,9 @@
+## codex-g122-b9805-s25 · B-9805 Stanowiska sędziowskie
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md oraz docs/owner/BACKLOG-S117.md. Wzorzec fali 122: karta siostrzana codex-g122-b9801-s25 (proba .NET + NUnitShim). Jedyna zależność: CargoFit.cs (tylko odczyt).
+- Krok 2. Zapisano `game/Assets/_Project/Gameplay/VolleyballRefereeStand.cs` (GUID `59e70a8874cf419b91d69c6c346ae575`) i `game/Assets/_Project/Tests/EditMode/B9805Tests.cs` (GUID `f52c77b4654f4998aa0d29a297c43c28`), oba GUID-y unikalne w repo. Commit `cba5ffd149`. Model: każdej hali w kolejności wejścia wolne stanowisko o najmniejszej wystarczającej wysokości (równa pasuje), remis po ID ordinal; hale bez stanowiska wypisane; CargoFit.Check(Pallets) przed walidacją, Unknown/Incompatible = werdykt bez wyniku; wysokości tylko porównywane (brak przepełnień), mm.
+- Następny krok: `dotnet build "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g122-b9805-s25\artifacts\codex-g122-b9805-s25\proba\proba.csproj" -c Release -warnaserror` i `dotnet run --project ... -c Release --no-build` (asercje offline, logi do artifacts).
+
 ## codex-g115-b9113-s25 · B-9113 Dopłata za opóźnienie
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 oraz docs/owner/BACKLOG-S110.md. Brak EventHireOvertime i B9113Tests. Wzorzec S110: czysty C# bez CargoFit, minuty całkowite, grosze, InvalidData vs NoSolution.
