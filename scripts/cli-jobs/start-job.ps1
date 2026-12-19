@@ -7,6 +7,11 @@ $R = 'C:\Users\matma\Documents\Claude\kamion'; Set-Location $R
 $o = "$R\artifacts\$Name"; New-Item -ItemType Directory -Force $o | Out-Null
 $wt = "$R\.claude\worktrees\$Name"
 if (-not (Test-Path $wt)) {
+    # worktree może być na innym dysku (D:/E: kamion-wt) — weź ścieżkę z git worktree list
+    $hit = git -C $R worktree list --porcelain | Select-String -Pattern '^worktree ' | ForEach-Object { $_.Line.Substring(9) } | Where-Object { (Split-Path $_ -Leaf) -eq $Name } | Select-Object -First 1
+    if ($hit) { $wt = $hit -replace '/', '\' }
+}
+if (-not (Test-Path $wt)) {
     $a = @('-NoProfile','-File','scripts/new-agent-worktree.ps1','-Name',$Name); if ($CopyDerived) { $a += '-CopyDerived' }
     pwsh @a *> "$o\worktree.log"
 }
