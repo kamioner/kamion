@@ -8663,3 +8663,4 @@ SHA, glTF 2 i KRTG OK dla trzech rewizji, dry-run D zgodny. 109-063 tylko do wzn
 Usunięto tile-podlaskie-108-063-r3-s25 po weryfikacji. Zmiana D 6183026688 B. Dalej: git worktree list
 Usunięto tile-podlaskie-109-063-r3-s25 po weryfikacji. Zmiana D 6182871040 B. Dalej: git worktree list
 Usunięto tile-podlaskie-115-121-r3-s25 po weryfikacji. Zmiana D 6186024960 B. Dalej: git worktree list
+Runda 37 zakończona. 77 testów OK, brak cache w 86 zakończonych worktree. Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-produkty37-s25/WYNIKI.md
