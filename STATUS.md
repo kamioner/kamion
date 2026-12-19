@@ -8916,3 +8916,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 - Dalej: git diff --no-index -- /dev/null game/Assets/_Project/Tests/EditMode/B9903Tests.cs (kontrola nowych testów).
 - Dodano 5 przypadków NUnit B9903Tests z próbą graniczną i trzema werdyktami.
 - Dalej: dotnet run --project artifacts/codex-g123-b9903-s25/proba
+- B-9903 offline 22/22, GIS 77/77, GUID unikalne. Raport artifacts/codex-g123-b9903-s25/WYNIKI.md. Unity UNVERIFIED (D107).
+- Lider po scaleniu i zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B9903Tests, 5 przypadków).
