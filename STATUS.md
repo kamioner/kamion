@@ -4,6 +4,8 @@
 - Następny krok: `cd artifacts/codex-g115-b9103-s25/proba && dotnet build -c Release -warnaserror` i run offline, log do artifacts.
 - Krok 2. Proba offline .NET 10: kompilacja 0 błędów/0 ostrzeżeń (-warnaserror), run 8/8 PASS, 100 asercji (log: artifacts/codex-g115-b9103-s25/proba/offline.log). GIS budżetowe 77/77 passed (gis.log). Unity nie uruchamiano (D107).
 - Następny krok: WYNIKI.md w artifacts/codex-g115-b9103-s25, kopia dowodów do main artifacts, końcowy commit.
+- Krok 3. WYNIKI.md zapisane (SHA, SHA-256 plików, komendy, logi, 8 przypadków / 100 asercji, Unity UNVERIFIED); dowody skopiowane do `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g115-b9103-s25\`. Koniec zadania.
+- Następny krok dla lidera: `git merge --no-ff codex-g115-b9103-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
 
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
 
