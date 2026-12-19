@@ -200,7 +200,8 @@ namespace Game.Tests.EditMode
             AssertPair(max.Output.Pairs[0], "one", "tiny", 4, 4, 0);
             Assert.AreEqual("max", max.Output.Pairs[1].TableId);
             Assert.AreEqual("cap", max.Output.Pairs[1].BandId);
-            Assert.AreEqual(maxHalf, max.Output.Pairs[1].PerimeterMm);
+            Assert.AreEqual(long.MaxValue - 1L, max.Output.Pairs[1].PerimeterMm);
+            Assert.AreEqual(1L, max.Output.Pairs[1].SurplusMm);
         }
 
         private static void AssertPair(
