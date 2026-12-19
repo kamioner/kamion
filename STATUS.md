@@ -8910,3 +8910,7 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 - Następny krok: `dotnet build` + `dotnet run` próby offline w `artifacts/codex-g126-b10205-s25/proba` (kopie modelu i CargoFit), logi, SHA-256, commit WIP.
 - Krok 4. Próba offline `.NET SDK 10.0.404` (`net10.0`, `LangVersion=9.0`, `TreatWarningsAsErrors=true`) w `artifacts/codex-g126-b10205-s25/proba`: `build.log` exit 0, 0 ostrzeżeń / 0 błędów (3,07 s); `offline.log` exit 0, **8/8 PASS, 124 asercje**. Kopie SHA-256 zgodne z repo (`sha256.log`), GUID-y po razie w `*.meta` (`guid.log`). WYNIKI.md: `artifacts/codex-g126-b10205-s25/WYNIKI.md` + kopia do `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g126-b10205-s25\`. Unity nie uruchamiano (D107) — UNVERIFIED do zbiorczego odbioru. Testy GIS nie uruchamiane (brak zmian GIS/świata).
 - Następny krok dla lidera: `git merge --no-ff codex-g126-b10205-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 8 przypadków `Game.Tests.EditMode.B10205Tests`).
+
+## codex-ktl-eksport-006-s25
+Scalono main do 601f6d29dd. Lista 100 kafli w artifacts/codex-ktl-eksport-006-s25/tiles.txt. Brak export_batch.py.
+Następny krok: git branch --no-merged HEAD --list 'codex-ktl-q4-*-s25' codex-etap3-plan-s25
