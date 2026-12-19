@@ -8669,3 +8669,6 @@ Następny krok lidera po zajęciu slotu przy odbiorze fali: pwsh scripts/test.ps
 
 B-8911 — model zbiórki, cztery wyniki skanu i lista braków ordinal. Baza 1727242.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/CycleStageSignSweep.cs
+
+B-8911 — 5 przypadków NUnit EditMode, kopie źródeł do próby offline.
+Następny krok: dotnet build C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g113-b8911-s25\proba\proba.csproj -p:OutputType=Library
