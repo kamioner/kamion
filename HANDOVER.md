@@ -529,6 +529,7 @@ aw\derived\<kafel> /MIR` dla każdego przebudowanego kafla; przed reimportem spr
 - 22.11 01:2x (s24) :17 — 4 agentów wznowionych po limicie pracuje.
 - 22.11 :xx (s24) **Scalony monuments-s24 (ADR 0325)**: figura Zygmunta Augusta (2380 tris, kryza/korona/łańcuchy/płaszcz bez rąk — jak rzeźba; twarz toporna, w cieniu ciemna), bruk Placu Czarnieckiego: granit w romby z czerwonymi pasami (krata 2,255 m / 53,75° z ortofoto), tekstury +16,6 MB High; EditMode 1412/0. Kafle NIE synchronizowane (fala 6 przebudowuje bez tego kodu → knyszyn/tykocin do przebudowy po fali). Do usunięcia ręcznie: C:\artifacts\monuments-s24 (rendery Blendera poza repo, blokada zabezpieczeń). Pozostali: regen-wave-6, road-surface, banks-verges.
 - 22.11 :17 (s24) — 3 agentów w toku (fala 6/build #4, road-surface, banks-verges).
+- **19.12 17:44 (auto-merge)** scalono 28, pominięto 0 (konflikty).
 - **19.12 17:25 (lider s25):** Grok, Mistral i Helium oddały 28 zleceń, wszystkie z exit=0. 27 ma WYNIKI. Jakość jest porównywalna z Codexem (testy offline .NET przechodzą). Przerabiają szybko, więc kolejki queue-grok/mistral/helium trzeba dokarmiać z queue.txt. Planiści 121–126 w kolejce.
 - **19.12 17:00 (auto-merge)** scalono 12, pominięto 0 (konflikty).
 - **19.12 16:34 (auto-merge)** scalono 10, pominięto 2 (konflikty).
