@@ -6,3 +6,5 @@ Przygotowano 7 przypadków NUnit. Unity UNVERIFIED.
 Następnie: Copy-Item game/Assets/_Project/Tests/EditMode/B6715Tests.cs artifacts/codex-g91-b6715-s25/proba
 Offline 7/7, 50/50, GIS 77/77. Raport WYNIKI.md. Odbiór Unity po stronie lidera.
 Następnie (lider, zbiorczo po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+Usunięto pusty wiersz końcowy projektu próby.
+Kontrola: git diff --check 06b961b HEAD
