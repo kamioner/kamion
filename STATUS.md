@@ -8807,3 +8807,7 @@ Dodano testy NUnit `Game.Tests.EditMode.B8607Tests` (8 przypadków, guid `56fc3c
 Następnie: zbudować i uruchomić próbę offline w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g110-b8607-s25\proba` przez .NET SDK.
 Próba offline .NET SDK 10.0.404 (`Release -warnaserror`): 0 błędów, 0 ostrzeżeń, `8/8 PASS`, `119/119` asercji. GIS pytest: `77 passed in 221.96s`. Raport i logi w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g110-b8607-s25\WYNIKI.md`. Unity `UNVERIFIED` (odbiór zbiorczy D107).
 Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
+
+### B-9110 · codex-g115-b9110-s25
+Sprawdzono CLAUDE.md, AGENT-RULES.md, docs/06, D102–D107 i BACKLOG-S110.md. Dodano model `Game.Gameplay.EventHireSwap` (`EventHireSwap.cs` + `.meta`, guid `d7576f40786449fba6bde87171f96d38`, unikalny wg `git grep`).
+Następny krok: `git add game/Assets/_Project/Tests/EditMode/B9110Tests.cs game/Assets/_Project/Tests/EditMode/B9110Tests.cs.meta`
