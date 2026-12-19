@@ -6,6 +6,9 @@
 - Krok 2. Zapisano LibraryRunSwap.cs (GUID 00da8dd214c64c6db7083481d8f4fc18). Wydanie przed odbiorem; szczyt od startu; pierwszy postój ponad pojemność (−1 = start). Okno [od, do), koniec obsługi na granicy dopuszczalny. CargoFit przed walidacją.
 - Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B8613Tests.cs` oraz `.meta`.
 
+- Krok 3. Zapisano B8613Tests.cs (GUID 2c6c8cb6f49b4d60b4690a157f29a6b3), 8 przypadków NUnit. Unity nie uruchamiano.
+- Następny krok: skopiować model do `artifacts/codex-g110-b8613-s25/proba` i `dotnet build artifacts/codex-g110-b8613-s25/proba -c Release -warnaserror`.
+
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S115. Brak ShuttleCourtRelease i B9611Tests. Model: pierwsza minuta kompletu kategorii kortu po odbiorach częściowych; niegotowe z brakami. CargoFit tylko odczyt.
