@@ -8585,3 +8585,6 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 
 B-7211 • Model rozdziela dwa kierunki, braki i obce ID. Konflikt lokalizacji odrzuca dane.
 Następnie: Get-Content game/Assets/_Project/Gameplay/VeloPartsSwap.cs
+
+B-7211 • Przygotowano 7 przypadków NUnit. Oba GUID występują po jednym razie w game.
+Następnie: New-Item -ItemType Directory -Force artifacts/codex-g96-b7211-s25/proba
