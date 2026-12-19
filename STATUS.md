@@ -8813,3 +8813,6 @@ Następny krok — przygotować testy na podstawie `Get-Content game/Assets/_Pro
 
 B-9007 — Game.Tests.B9007Tests, 11 przypadków EditMode, kopie źródeł i projekt SDK w dowodach.
 Następny krok — `dotnet build artifacts/codex-g114-b9007-s25/proba -p:OutputType=Library` i próba offline.
+
+B-9007 — SDK 10.0.404, 0 błędów i ostrzeżeń, offline 78/78 asercji, GIS 77/77. Unity UNVERIFIED (D107).
+Następny krok dla lidera po zbiorczym odbiorze — `Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.B9007Tests'` (11 przypadków).
