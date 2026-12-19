@@ -8654,3 +8654,4 @@ Następnie `Get-FileHash 'C:/Users/matma/Documents/Claude/kamion/artifacts/produ
 WIP produkty35. Pięć scalonych R3, 117-079 exit=1 pominięty. Trzy paczki na F, 090-150 do skopiowania. Dalej git worktree list --porcelain.
 WIP produkty35. Dodano rewizję 090-150 na F. Cztery junctiony i 1392 pliki sprawdzone, SHA i nagłówki OK. Dalej pwsh scripts/cli-jobs/rmwt.ps1 -Names tile-podlaskie-082-058-r3-s25.
 WIP produkty35. Usunięto 4 worktree i gałęzie po sprawdzeniu SHA. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+WIP produkty35. Cache 0/84, testy 77/77. Raport i dowody przekazane. Lider sprawdza E poleceniem Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-117-079-r3-s25\cli.status
