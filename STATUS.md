@@ -8585,3 +8585,6 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 
 B-7208 Model pakowania z kontrolą CargoFit i opcjonalnym stanem skrzyń. Następnie przygotować testy i wykonać
 `dotnet run --project artifacts/codex-g96-b7208-s25/proba`
+
+B-7208 Dodano 7 przypadków NUnit EditMode. Następna komenda po przygotowaniu kopii offline
+`dotnet run --project artifacts/codex-g96-b7208-s25/proba`
