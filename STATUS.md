@@ -8597,3 +8597,6 @@ Następny krok: Get-Content docs/owner/BACKLOG-S97.md -Encoding utf8
 
 G103 • S98, 15 modeli kursu naprawczego bez zależności od S74.
 Następny krok: rg '^## B-' docs/owner/BACKLOG-S98.md
+
+G103 • 15 kart, 60 ścieżek. Brak trafień w main i 119 katalogach zadań.
+Następny krok: Get-Content artifacts/codex-game-triage103-s25/sciezki.txt
