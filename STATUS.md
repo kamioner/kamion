@@ -8606,3 +8606,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-8401: model wyboru rolek, zakresy domkniete, bramka Pallets i walidacja. Start 63e56829.
 Dalej: Get-Content game/Assets/_Project/Gameplay/MicrofilmReelPick.cs (przeglad przed testami B8401Tests).
+
+B-8401: przygotowano 7 przypadkow NUnit EditMode. Unity UNVERIFIED wg D107.
+Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g108-b8401-s25/proba -c Release (po przygotowaniu kopii).
