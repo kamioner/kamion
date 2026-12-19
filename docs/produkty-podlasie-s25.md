@@ -63,3 +63,6 @@ Z routes wybierz dokładnie <id>_route.bytes. Dla 082-082 pomiń final.bytes, dl
 ## Runda 16
 
 W 15 paczkach z list.csv rundy 16 wybierz wyłącznie 130 GLB z katalogu kończącego się na Data/raw/derived/<kafel>/world. Dla 089-078 wejdź do artifacts/tile-podlaskie-089-078-s25/cache, pomiń 184 pliki z art-source w liczniku glb. Dla 103-150 wejdź do artifacts/tile-podlaskie-103-150-s25/product i pomiń manifest sąsiada 103-151. Wybierz manifest własnego regionu zgodny z sumami plików. Dla 102-146 trasa leży w nav. Przy kilku trasach sprawdź nazwę kafla i SHA z rewizją commit. Pozostałe 10 paczek bez świata służy do wznowienia pracy.
+Przy odbiorze odróżniaj katalog zlecenia artifacts/tile-podlaskie-XXX-YYY-s25 od paczki w magazynie. Sam task.md i obecność gałęzi w historii main nie potwierdzają wykonania zadania. Przed przeniesieniem wymagaj exit=0 w cli.status tego zlecenia. Przy braku statusu pozostaw worktree i gałąź do wyjaśnienia.
+
+Dla 085-058 użyj głównego manifest.json do importu świata. supplement-18/manifest.json opisuje wyłącznie dodatkowe wejścia GUGiK. Ich ścieżki licz względem supplement-18.
