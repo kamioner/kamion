@@ -8570,3 +8570,4 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-6911 · Model kierunkowy i walidacja. Dalej: Get-Content game/Assets/_Project/Gameplay/FlaxOilStops.cs i przygotowanie B6911Tests.
 B-6911 · 7 przypadków NUnit. Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g93-b6911-s25\proba
+B-6911 · 50/50 offline, GIS 77/77. Raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g93-b6911-s25\WYNIKI.md. Unity UNVERIFIED. Po odbiorze fali: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B6911Tests'
