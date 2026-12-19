@@ -8914,3 +8914,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 ## B-10215 codex-g126-b10215-s25
 Po fast-forward c0d24d55de dodano model i walidacje. Doba 0 od minuty 0.
 Dalej: git add game/Assets/_Project/Tests/EditMode/B10215Tests.cs game/Assets/_Project/Tests/EditMode/B10215Tests.cs.meta po napisaniu testow.
+Dodano 6 przypadkow B10215Tests i meta.
+Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g126-b10215-s25\proba
