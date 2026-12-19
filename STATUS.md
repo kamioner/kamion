@@ -1,3 +1,9 @@
+## codex-g115-b9106-s25 · B-9106 Wolna rampa
+
+- Krok 1. Przeczytano CLAUDE.md, AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md i BACKLOG-S110.md. Brak EventHireBay.cs i B9106Tests.cs w repo. Model czysty C# bez zależności zewnętrznych i bez CargoFit.
+- Krok 2. Zapisano `game/Assets/_Project/Gameplay/EventHireBay.cs` oraz `.meta` (GUID `5571d4bc87224bd3b85ab0eec7b104bf`). Scalanie przedziałów `[od, do)`, najwcześniejszy start pełnego rozładunku w godzinach pracy po przyjeździe, remisy po ID ordinal, rozróżnienie `InvalidData` / `NoBayAvailable` / `Scheduled`, kontrola zakresów/odwołań/duplikatów/przepełnień.
+- Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9106Tests.cs` oraz `.meta`.
+
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S115. Brak ShuttleCourtRelease i B9611Tests. Model: pierwsza minuta kompletu kategorii kortu po odbiorach częściowych; niegotowe z brakami. CargoFit tylko odczyt.
