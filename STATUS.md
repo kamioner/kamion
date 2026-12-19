@@ -2,7 +2,8 @@
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S122.md (B-10313) oraz CargoFit.cs. Wzorzec: ArcheryTimerCustody.cs + B10213Tests.cs (fala 126) i VolleyballWhistleCustody.cs. Brak MarketHeaterCustody i B10313Tests w tym worktree.
 - Krok 2. Zapisano `game/Assets/_Project/Gameplay/MarketHeaterCustody.cs` + `.meta` (GUID `87c286991cab4484ab0d0f2c734c3b02`) oraz `game/Assets/_Project/Tests/EditMode/B10313Tests.cs` + `.meta` (GUID `3622fedfca704dc9af0c35fe2938e74b`), 6 przypadków NUnit. Replay z manifestu i przekazań auto/stoiska/baza; ta sama minuta = kolejność wejścia; SenderMismatch = indeks + ostatni stan; CargoFit przed walidacją; InvalidData vs SenderMismatch. Unity nie uruchamiano (D107).
-- Następny krok: próba offline .NET — `dotnet run --project artifacts/codex-g126-b10313-s25/proba -c Release` oraz kompilacja `B10313Tests.cs`, potem pytest GIS przez wgpy.cmd, WYNIKI.md.
+- Krok 3 (weryfikacja offline, D107 — Unity nieuruchamiany): `dotnet run --project artifacts/codex-g126-b10313-s25/proba -c Release` → `PASS 6 cases, 51 assertions` (offline.log); `dotnet build artifacts/codex-g126-b10313-s25/CompileTests.csproj -c Release` → 0 błędów / 0 ostrzeżeń; `dotnet test artifacts/codex-g126-b10313-s25/RunTests.csproj -c Release` → 6/6 PASS; pytest GIS przez wgpy.cmd → `77 passed in 197.95s`. SHA-256 w sha256.txt, GUID-y unikalne (guid.log). Raport: `artifacts/codex-g126-b10313-s25/WYNIKI.md`.
+- Następny krok dla lidera: `git merge --no-ff codex-g126-b10313-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 6 przypadków `Game.Tests.EditMode.B10313Tests`; Unity UNVERIFIED do odbioru fali).
 
 ## codex-g123-b9905-s25 · B-9905 Kaski na rozgrzewkę
 
