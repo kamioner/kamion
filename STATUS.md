@@ -8868,3 +8868,10 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 
 - Krok 5. GIS przez `cmd //c "C:/.../wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py"` → 77 passed in 87,79 s (`gis.log`). Napisano `artifacts/codex-g121-b9711-s25/WYNIKI.md` + `sha256.txt` (SHA-256 kodu i proby). Unity UNVERIFIED (D107).
 - Następny krok dla lidera: `git merge --no-ff codex-g121-b9711-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 7 przypadków `Game.Tests.EditMode.B9711Tests`).
+
+## codex-g123-b9904-s25 · B-9904 Cięcie band
+
+- Przeczytano `CLAUDE.md`, `docs/owner/AGENT-RULES.md`, `docs/06_GRAFIKA_ANTI_AI_SLOP.md`, D102–D107 w `docs/11_DECYZJE_WLASCICIELA.md`, `docs/owner/BACKLOG-S118.md` oraz `CargoFit.cs`. Potwierdzono brak `FloorballBoardCuts.cs` i `B9904Tests.cs`.
+- Dodano model `Game.Gameplay.FloorballBoardCuts` (`game/Assets/_Project/Gameplay/FloorballBoardCuts.cs` + `.meta`, GUID `3855512d2d2f4360ac27c0f551944cc7`) oraz testy NUnit EditMode `Game.Tests.EditMode.B9904Tests` (`game/Assets/_Project/Tests/EditMode/B9904Tests.cs` + `.meta`, GUID `0b8764b843454af4bf4913089ac5e864`, 7 przypadków). `CargoFit.Check(CargoFit.Feature.Pallets, declared)` wywoływany przed walidacją; rzaz tylko między odcinkami; sortowanie ID ordinal; ochrona przed przepełnieniem `long`; bez mutacji wejścia.
+- Próba offline `.NET SDK 10.0.404` (`LangVersion=9`, `TreatWarningsAsErrors=true`): `PASS all 8 offline checks (15054 assertions)` (w tym `14760` prób wyroczni). Kompilacja NUnit offline (`CompileTests.csproj`, `nunit.framework 3.14.0`): `0 ostrzeżeń, 0 błędów`. Testy budżetowe GIS (`wgpy.cmd -m pytest`): `77 passed in 107.47s`. Unity `UNVERIFIED` (odbiór zbiorczy D107). Dowody w `artifacts/codex-g123-b9904-s25/` (i kopia w repo głównym).
+- Następny krok dla lidera: `git merge --no-ff codex-g123-b9904-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (sprawdzić 7 przypadków `Game.Tests.EditMode.B9904Tests` w XML).
