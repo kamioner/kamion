@@ -8824,5 +8824,8 @@ Dodano 11 przypadków NUnit i skopiowano trzy źródła do proba.
 Następnie `dotnet build artifacts/codex-g114-b9004-s25/proba -c Release -warnaserror` po utworzeniu projektu próby.
 .NET SDK 10.0.404 Release bez ostrzeżeń i błędów. NUnit offline 11/11, 45 asercji. GUID unikalne, kopie zgodne SHA-256. Dowody w artifacts/codex-g114-b9004-s25/WYNIKI.md.
 D107 Unity UNVERIFIED. Lider przy odbiorze fali po zajęciu slotu: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` i kontrola XML Game.Tests.EditMode.B9004Tests.
-`nB-9514. Dodano PotteryRunFreight z osobnym zaokrągleniem i rabatem za oba kierunki.
+
+B-9514. Dodano PotteryRunFreight z osobnym zaokrągleniem i rabatem za oba kierunki.
 Następnie sprawdź kontrakt do testów poleceniem `Get-Content game/Assets/_Project/Gameplay/PotteryRunFreight.cs`.
+Dodano B9514Tests i metadane. Przygotowano kopie do próby NUnit offline.
+Następnie `dotnet run --project artifacts/codex-g119-b9514-s25/proba -c Release`.
