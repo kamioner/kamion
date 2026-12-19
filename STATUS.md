@@ -8606,3 +8606,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-8305 — sprawdzono D102–107, S102 i CargoFit. Brak modelu i testów.
 Następnie: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
+
+B-8305 — model FIFO z walidacją całej kolejki i kontrolą przepełnień. Kopie w proba.
+Następnie: dotnet build C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g107-b8305-s25/proba -c Release
