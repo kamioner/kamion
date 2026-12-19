@@ -127,3 +127,6 @@ Pomiń sześć audytów z glb równym 0. Dla siedmiu światów odtwórz Data/raw
 W artifacts/codex-podlasie-produkty31-s25/removed.csv wybierz wiersz z 130 w szóstej kolumnie. Do junctionu artifacts/produkty-podlasie/<kafel> dopisz ostatnią kolumnę. Porównaj commit manifestu z trzecią kolumną. Ścieżki plików licz od katalogu tego manifestu. Wykonaj kontrole z punktów 1–5.
 
 Dla 097-122 oba katalogi danych odtwórz spod artifacts/r2/Data, dla pozostałych spod Data. Trasy 104-074 i 059-113 pobierz z local, pozostałe z evidence. Przy dwóch trasach porównaj SHA przed wyborem i wstrzymaj import przy rozbieżności. Dla 059-113 i 090-138 zachowano też Data/SourceManifests/*-far-field.manifest.json. Pomiń dziesięć paczek dowodowych i 103-147. Ten ostatni ma teren bez świata i trasy. Przed wznowieniem sprawdź ADR 0759 oraz decyzję lidera o tranzycie.
+## Gdy w raporcie nie ma nowych paczek
+
+W rundzie produkty32 wszystkie 12 gałęzi miało exit=0, lecz żadna nie była scalona. Przy ponownym użyciu numeru kafla istniejący junction może nadal prowadzić do poprzedniego wydania. Do importu nowej wersji poczekaj na raport z potwierdzeniem kopii i porównaj pełny identyfikator commit w wybranym manifest.json z SHA gałęzi źródłowej zapisanym przy archiwizacji. Kod zakończenia zadania autora nie potwierdza dostawy na F.
