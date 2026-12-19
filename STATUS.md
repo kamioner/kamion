@@ -8618,3 +8618,6 @@ B-8405 — .NET 26/26, GIS 77/77, raport artifacts/codex-g108-b8405-s25/WYNIKI.m
 
 tile-podlaskie-094-159-r3-s25 — CheckOnly 12 plikow OK, LFS bez wskaznikow
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094-159 -CacheRoot F:/kamion-archiwum/cache-prep/podlaskie-094-159 -DetachDerived
+
+tile-podlaskie-094-159-r3-s25 — Staging prep6 na fizycznej sciezce E, 12 plikow
+Dalej: C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-094-159 --offline-index
