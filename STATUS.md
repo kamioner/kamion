@@ -8831,3 +8831,5 @@ D107 Unity UNVERIFIED. Lider przy odbiorze fali po zajęciu slotu: `pwsh scripts
 - Następny krok: zapisać `game/Assets/_Project/Gameplay/EventHireReuse.cs` oraz `.meta`.
 - Krok 2. Zapisano `EventHireReuse.cs` (GUID `894fd36f665b4e1a813e841768e8cbe2`) — czysty C#, zapas minus rezerwa, partie po czyszczeniu w oknie `[start, end)`, suma partii w tej samej minucie także na terminie.
 - Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9115Tests.cs` oraz `.meta`.
+- Krok 3. Zapisano `B9115Tests.cs` (GUID `f49c60b0563f47feb69390ae8a6f7ba3`), 7 przypadków NUnit: typowy wynik, granica tej samej minuty na terminie, błędne dane, determinizm i niezmienność wejścia.
+- Następny krok: `dotnet build artifacts/codex-g115-b9115-s25/proba/proba.csproj -c Release -warnaserror` po skopiowaniu źródeł do `proba`.
