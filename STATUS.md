@@ -8585,3 +8585,6 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 
 B-7205: model zestawów, walidacja osobno dla rolek i partii spinek, limit zapasu.
 Następnie: Get-Content game/Assets/_Project/Gameplay/VeloPartsChains.cs
+
+B-7205: 10 przypadków EditMode, kopie do próby offline.
+Następnie: dotnet run --project artifacts/codex-g96-b7205-s25/proba
