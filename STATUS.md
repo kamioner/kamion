@@ -8684,3 +8684,6 @@ B-9206 | .NET 7/7, 44 asercje, GIS 77/77. Raport C:\Users\matma\Documents\Claude
 
 B-9305 | Model przydziału wolnych gniazd, walidacja i CargoFit.
 Dalej: Get-Content game/Assets/_Project/Gameplay/RegattaOarRack.cs
+
+B-9305 | NUnit EditMode, 6 przypadków, dwa GUID.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/RegattaOarRack.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g117-b9305-s25/proba
