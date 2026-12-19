@@ -23,7 +23,7 @@ def runner(tmp_path_factory):
     stream = (WORLD / "Streaming/WorldStreamer.cs").read_text(encoding="utf-8")
     assert "BuildKtlPlacementRoot" not in stream
     # Compile the actual launch gate and failure paths with minimal Unity doubles.
-    body = stream[stream.index("        static bool? s_KtlLaunch"):stream.index("        void OnDestroy()")]
+    body = stream[stream.index("        // Editor launch settings"):stream.index("        void OnDestroy()")]
     body = body[:body.index("            var root = go.GetComponent<WorldRegionRoot>")]
     (work / "Stream.cs").write_text(
         "using UnityEngine; partial class Probe {\n" + body + "Activated++; } }", encoding="utf-8")

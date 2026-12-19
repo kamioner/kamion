@@ -8939,3 +8939,6 @@ Dalej: dotnet --list-sdks
 
 Offline .NET 10 + pytest: 2 passed, archiwum 3/3, 18 sekcji zgodnych. Testy ścieżek streamera z atrapami API Unity.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\artifacts/../scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+Po budżetach (77 passed) wyłączono skan KTL w klatce gracza. Ponowny test obu konfiguracji .NET bez ostrzeżeń, archiwalne wersje odrzucane przy aktywacji.
+Dalej: Get-Content artifacts/codex-audyt-fix-ktl-s25/interop.log

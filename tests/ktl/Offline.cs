@@ -29,7 +29,7 @@ namespace UnityEngine
 
 partial class Probe : UnityEngine.Object
 {
-    static bool? KtlOverride = true;
+    public static bool? KtlOverride = true;
     static string KtlRootOverride = ".";
     static byte[] KtlExpectedLibrarySha256;
     static Func<string, byte[], GameObject> KtlRootFactory;
@@ -47,8 +47,10 @@ partial class Probe : UnityEngine.Object
         public static TileState StateOf(int i) => TileState.Loading;
         public static int ResidentCount() => 0;
     }
-    static class Graph { public static readonly string[] ids = { "test" };
-        public static readonly Region[] Tiles = { new Region() }; }
+    static class Graph
+    {
+        public static readonly Region[] Tiles = { new Region() };
+    }
     class Region { public string id = "test"; }
     class LoadPhaseTrace { public enum Outcome { Cancelled } }
     void FinishTrace(Tile t, LoadPhaseTrace.Outcome o) {}
@@ -118,6 +120,11 @@ partial class Probe : UnityEngine.Object
         var data = File.ReadAllBytes("tile");
         if (args[0] != "guards")
         {
+            if (args[0] == "1")
+            {
+                try { KtlReader.ReadTile("tile", hash, default); throw new Exception(); }
+                catch (InvalidDataException) {}
+            }
             var tile = new KtlReader.Tile(data, uint.Parse(args[0]), 1, hash);
             using var output = new BinaryWriter(File.Create("sections"));
             for (int i = 0; i < tile.Info.SectionCount; i++)

@@ -580,7 +580,9 @@ namespace Game.World.Streaming
             if (Policy == null || vehicle == null) return;
             LogUpdateGap();
             ProgressLoads();
+#if UNITY_EDITOR
             ProgressKtlLoads();
+#endif
             ProgressActivation();
             ProgressUnloads();
             // UnloadUnusedAssets is an async operation too. Do not enqueue a new scene load/unload behind it.
@@ -1617,8 +1619,11 @@ namespace Game.World.Streaming
 
         // ------------------------------------------------------------------ KTL (ADR 0546)
 
+        // Editor launch settings
+#if UNITY_EDITOR
         static bool? s_KtlLaunch;
         static string s_KtlDirLaunch;
+#endif
 
         public static bool KtlEnabled
         {
@@ -1646,8 +1651,10 @@ namespace Game.World.Streaming
         static string KtlDirectory()
         {
             if (!string.IsNullOrEmpty(KtlRootOverride)) return KtlRootOverride;
+#if UNITY_EDITOR
             if (s_KtlDirLaunch == null && !s_KtlLaunch.HasValue) { var _ = KtlEnabled; }
             if (!string.IsNullOrEmpty(s_KtlDirLaunch)) return s_KtlDirLaunch;
+#endif
             return Path.Combine(Application.streamingAssetsPath, "KTL");
         }
 
