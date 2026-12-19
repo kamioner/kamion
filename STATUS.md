@@ -8715,3 +8715,6 @@ Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlas
 ## codex-g109-b8502-s25 · wznowienie
 Fast-forward do 419c2ea606. Brak modelu i testów B-8502. SDK 10.0.404.
 Dalej: git diff -- game/Assets/_Project/Gameplay/RailExpoFlip.cs
+
+B-8502 • Model liniowy, walidacja całej listy, blokada CargoFit i wymagane wyjście.
+Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g109-b8502-s25\proba
