@@ -8570,3 +8570,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-6914: model rozliczeń, 2 składniki opłaty, osobne saldo każdego gospodarstwa.
 Następny krok: dotnet new console --no-restore -o artifacts/codex-g93-b6914-s25/proba
+
+B-6914: 6 przypadków NUnit EditMode, gotowy szkielet próby SDK.
+Następny krok: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/FlaxOilInvoice.cs artifacts/codex-g93-b6914-s25/proba
