@@ -6,6 +6,9 @@
 - Krok 2. Zapisano GlazingRackShock.cs (GUID 25c4d6d648664da6b3255ae5810cd779). Pobyty [od, do), próbki w porządku minut, |a| > próg, pierwszy alarm na stojak, wynik ordinal po ID. InvalidInput oddzielone od NoSolution. Wejście kopiowane, bez mutacji.
 - Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9010Tests.cs` oraz `.meta`.
 
+- Krok 3. Zapisano B9010Tests.cs (GUID 842d80fb9d584b13832d621507d5adab), 6 przypadków NUnit: typowy wynik, alarm w chwili zdjęcia, NoSolution, wadliwe wejście, powtarzalność i niezmienność, long.MinValue. Unity nie uruchamiano.
+- Następny krok: skompilować kopie w `artifacts/codex-g114-b9010-s25/proba` przez `dotnet run --project artifacts/codex-g114-b9010-s25/proba`.
+
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S115. Brak ShuttleCourtRelease i B9611Tests. Model: pierwsza minuta kompletu kategorii kortu po odbiorach częściowych; niegotowe z brakami. CargoFit tylko odczyt.
