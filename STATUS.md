@@ -8914,3 +8914,4 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 ## B-9915 · codex-g123-b9915-s25
 Po git merge main (c0d24d55de) dodano FloorballNightLedger, rozliczenie według doby i hali, kontrolę CargoFit i sum.
 Następnie: git add game/Assets/_Project/Tests/EditMode/B9915Tests.cs* STATUS.md
+Dodano 10 przypadków NUnit B9915Tests. Następnie w katalogu dowodów proba: dotnet test -c Release
