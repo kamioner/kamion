@@ -8658,3 +8658,4 @@ Dodano 6 przypadków NUnit Game.Tests.B8508Tests. Następnie `dotnet run --proje
 B-8508 offline 62/62 asercje, GIS 77/77, GUID unikalne. Unity UNVERIFIED do zbiorczego XML D107. Następnie dla lidera `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g109-b8508-s25\WYNIKI.md`.
 
 B-8815 · Model rozliczenia D102 gotowy. Dalej: git diff --check po dodaniu B8815Tests.cs.
+B-8815 · 6 przypadków NUnit. Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g112-b8815-s25\proba -c Release po przygotowaniu kopii.
