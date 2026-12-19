@@ -1,6 +1,7 @@
 using System;
 using System.Buffers.Binary;
 using System.IO;
+using System.Threading;
 
 namespace TileLab
 {
@@ -64,9 +65,32 @@ namespace TileLab
         static Section Entry(ReadOnlySpan<byte> data, int index) =>
             new Section(data.Slice(HeaderSize + EntrySize * index, EntrySize));
 
-        // Keep the input immutable until decoding completes. No payload allocation.
+        // Stage 3 export_batch.py versions. KTL1 (including sidecars) is unsupported.
+        public static byte[] ReadTile(string path, byte[] expectedHash, CancellationToken token,
+            int limit = MaxBytes)
+        {
+            if (expectedHash == null || expectedHash.Length != 32)
+                throw new InvalidDataException("Expected library SHA-256 required");
+            token.ThrowIfCancellationRequested();
+            using var file = File.OpenRead(path);
+            long length = file.Length;
+            if (length < HeaderSize || length > Math.Min(limit, MaxBytes))
+                throw new InvalidDataException("Invalid KTL2 file length");
+            var bytes = new byte[(int)length];
+            for (int at = 0; at < bytes.Length;)
+            {
+                token.ThrowIfCancellationRequested();
+                int n = file.Read(bytes, at, Math.Min(65536, bytes.Length - at));
+                if (n == 0) throw new EndOfStreamException(path);
+                at += n;
+            }
+            if (file.ReadByte() != -1) throw new InvalidDataException("KTL2 changed during read");
+            Validate(bytes, 2, 1, expectedHash, token);
+            return bytes;
+        }
+
         public static Header Validate(ReadOnlySpan<byte> data, uint generator, uint library,
-            ReadOnlySpan<byte> libraryHash)
+            ReadOnlySpan<byte> libraryHash, CancellationToken token = default)
         {
             if (data.Length < HeaderSize || data.Length > MaxBytes || UInt(data, 0) != 0x324C544B ||
                 UInt(data, 4) != 2 || UInt(data, 8) != generator || UInt(data, 12) != library)
@@ -98,6 +122,7 @@ namespace TileLab
             for (int i = 0; i < count; i++)
             {
                 Section s = Entry(data, i);
+                token.ThrowIfCancellationRequested();
                 var block = data.Slice(s.Offset, s.StoredBytes);
                 if (Checksum(block) != s.Crc32)
                     throw new InvalidDataException("KTL2 CRC32 mismatch");

@@ -8930,3 +8930,6 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 ## codex-audyt-fix-ktl-s25 — K-01
 ENTRY 28 B, limity schema.py, wspólny czytnik Game.World. Pierwszy kafel ma 6 wpisów od bajtu 152.
 Dalej: Get-Content game/Assets/_Project/World/Runtime/Streaming/WorldStreamer.cs | Select-String Ktl
+
+K-04 i TOP 1–2: blokada gracza, bez Cube i KTL1, odczyt poza klatką z kontrolą wersji 2/1 i SHA biblioteki. Archiwum 3 × generator 1.
+Dalej: Get-Content game/Assets/_Project/World/Runtime/Procedural/KtlProvider.cs
