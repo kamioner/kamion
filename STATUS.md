@@ -8659,3 +8659,6 @@ B-8508 offline 62/62 asercje, GIS 77/77, GUID unikalne. Unity UNVERIFIED do zbio
 
 B-8812 • Model ReliefMapDetour, walidacja i terminy całej trasy. Indeks od 1 po bazie.
 Następnie: dotnet build artifacts/codex-g112-b8812-s25/proba
+
+B-8812 • 6 przypadków NUnit, próba .NET 16/16, granica B zmienia wynik (1,19) na (3,24).
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
