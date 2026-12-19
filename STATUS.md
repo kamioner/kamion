@@ -8930,3 +8930,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 ## codex-game-triage133-s25 · 2026-12-20
 - Zarezerwowano `B-10901–10915` w `C:\Users\matma\Documents\Claude\kamion\artifacts\lead-s25\backlog-reserved.txt` (15 wpisów, 0 kolizji) i dodano `docs/owner/BACKLOG-S128.md` (Przegląd orkiestr dętych na Podlasiu, prefiks `Brass*`, D102–D107).
 - Następny krok: wygenerować 15 kart w `artifacts/codex-game-triage133-s25/zadania/` oraz `sciezki.txt` i sprawdzić brak kolizji z pozostałymi falami i repo.
+- Wygenerowano 15 kart w `artifacts/codex-game-triage133-s25/zadania/codex-g133-b10901..b10915-s25.md` i `sciezki.txt` (60 unikalnych ścieżek). Weryfikacja: 0 istniejących plików docelowych, 0 trafień `Brass*`/`B109NN`, 0 kolizji w 90 `triage*/sciezki.txt` i 2112 innych `artifacts/*/zadania/*.md`.
+- Następny krok: uruchomić szybkie podzbiory testów budżetowych GIS przez `wgpy.cmd` (bez zadań w tle), zapisać `artifacts/codex-game-triage133-s25/gis.log`.
