@@ -12,7 +12,7 @@ if (-not (Test-Path $wt)) {
     if ($hit) { $wt = $hit -replace '/', '\' }
 }
 if (-not (Test-Path $wt)) {
-    $a = @('-NoProfile','-File','scripts/new-agent-worktree.ps1','-Name',$Name); if ($CopyDerived) { $a += '-CopyDerived' }
+    $a = @('-NoProfile','-File','scripts/new-agent-worktree.ps1','-Name',$Name,'-NoLibrary'); if ($CopyDerived) { $a += '-CopyDerived' }
     pwsh @a *> "$o\worktree.log"
     # new-agent-worktree może założyć worktree na D:/E: — ponownie ustal ścieżkę
     if (-not (Test-Path $wt)) {
