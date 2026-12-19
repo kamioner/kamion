@@ -8573,3 +8573,6 @@ Następny krok: git diff --check
 
 B-7012 · Model z 2 sumami w groszach, granicą raportu i kontrolą przepełnienia.
 Następny krok: dotnet new console --no-restore -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g94-b7012-s25\proba
+
+B-7012 · Game.Tests.B7012Tests, 7 przypadków do odbioru Unity.
+Następny krok: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g94-b7012-s25\proba
