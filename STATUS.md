@@ -8914,3 +8914,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 ## codex-ktl-eksport-003-s25
 Po git merge main (c0d24d55de) brak etap3-plan oraz q4-05/06/07. Przygotowano 100 ID i lz4 4.4.5.
 Następnie uruchomić cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+GIS 77/77 w 128,97 s. Po ponownym git merge main (601f6d29dd) nadal brak eksportera i czterech scaleń. Raport w artifacts/codex-ktl-eksport-003-s25/WYNIKI.md.
+Po integracji zależności przez lidera wykonać git merge main && cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ktl/export_batch.py --list-file artifacts/codex-ktl-eksport-003-s25/tiles.txt --out F:\kamion-archiwum\ktl-podlasie
