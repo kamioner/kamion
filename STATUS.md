@@ -8606,3 +8606,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-8307 — model ArchiveDryPass, scalanie suchych okien, plan prefiksu i walidacja. Przed zmianą brak modelu i testów.
 Następnie: dotnet new console -o artifacts/codex-g107-b8307-s25/proba --no-restore
+
+B-8307 — 7 przypadków NUnit EditMode, kopie źródeł do próby D107.
+Następnie: dotnet build artifacts/codex-g107-b8307-s25/proba -c Release
