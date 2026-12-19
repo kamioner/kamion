@@ -8587,3 +8587,5 @@ B-7304 — model wydawania tablic, trzy rozłączne grupy i braki. CargoFit prze
 Następnie przygotować testy na podstawie kontraktu: Get-Content game/Assets/_Project/Gameplay/BalloonMeetBanners.cs
 B-7304 — przygotowano 8 przypadków NUnit EditMode. Unity UNVERIFIED.
 Następnie próba offline: dotnet run --project artifacts/codex-g97-b7304-s25/proba
+B-7304 — .NET 8/8 przypadków, 37 asercji, GIS 77/77. Raport artifacts/codex-g97-b7304-s25/WYNIKI.md. Unity UNVERIFIED.
+Następnie lider w odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
