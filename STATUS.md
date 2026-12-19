@@ -5,6 +5,9 @@
 - Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9808Tests.cs` + `.meta` (NUnit EditMode, 7 przypadków), commit WIP.
 - Krok 3. Zapisano `game/Assets/_Project/Tests/EditMode/B9808Tests.cs` i `.meta` (GUID `d7abbffbb3d14be28ebe2f59cd4ebd60`, unikalny wg git grep), commit `92546b2a91`. 8 przypadków NUnit EditMode: 3 werdykty CargoFit przed walidacją, dokładny wynik typowy, próba graniczna (koniec obsługi = zamknięcie rampy + styki z rezerwacjami), najwcześniejszy start + remis ID ordinal, błędne dane (ID/odwołania/zakresy), niewykonalność + brzeg long.MaxValue bez przepełnień, powtarzalność bez mutowania wejścia. Unity nie uruchamiano (D107).
 - Następny krok: offline proba w `artifacts/codex-g122-b9808-s25/proba` — `dotnet build` kopii `CargoFit.cs` + `VolleyballDockWindow.cs` (net10.0, LangVersion 9.0, TreatWarningsAsErrors) i równoważne asercje w `Program.cs`.
+- Krok 4. Offline `.NET SDK 10.0.404` (`LangVersion=9.0`, `TreatWarningsAsErrors=true`): `build.log` BUILD_RC=0, 0 ostrzeżeń / 0 błędów (3,08 s); `offline.log` RUN_RC=0, `8/8` przypadków PASS, `84` asercje. SHA-256 kopii = oryginały (`sha256.log`), GUID-y po 1 wystąpieniu (`guid.log`). GIS przez `wgpy.cmd` (pwsh): `77 passed in 95.99s`, GIS_EXIT=0 (`gis.log`). Unity nie uruchamiano (D107).
+- Krok 5. Raport `artifacts/codex-g122-b9808-s25/WYNIKI.md` (worktree + kopia do repo głównego `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g122-b9808-s25\` wraz z logami i `proba/`). Kod+testy: commit `92546b2a91`.
+- Następny krok dla lidera: `git merge --no-ff codex-g122-b9808-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 8 przypadków `Game.Tests.EditMode.B9808Tests`). Unity UNVERIFIED (D107).
 
 ## codex-g121-b9715-s25 · B-9715 Kursy na przełomie dnia
 
