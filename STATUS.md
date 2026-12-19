@@ -8572,3 +8572,4 @@ B-6902 · 20 przypadków NUnit. Dalej po przygotowaniu próby: dotnet run --proj
 B-6902 · Offline 91/91, GIS 77/77, C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g93-b6902-s25/WYNIKI.md. Unity UNVERIFIED. Po odbiorze fali: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B6902Tests'
 B-7514 · Model porównuje koszty pełnych tras. Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/ClockDialQuote.cs artifacts/codex-g99-b7514-s25/proba/
 B-7514 · 19 przypadków EditMode i kopie offline. Dalej: dotnet test artifacts/codex-g99-b7514-s25/proba -c Release --logger "console;verbosity=detailed"
+B-7514 · Offline 19/19 (40 asercji), GIS 77/77. C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g99-b7514-s25/WYNIKI.md. Unity UNVERIFIED. Po odbiorze fali: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B7514Tests'
