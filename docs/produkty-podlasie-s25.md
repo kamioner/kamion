@@ -180,3 +180,5 @@ Przez junction kafla na C otwórz revisions/<commit>/manifest.json na F. Wskaźn
 
 Dla 108-063 i 115-121 późniejsze commity gałęzi zmieniły wyłącznie STATUS.md.
 Przy imporcie z `revisions/<SHA>` rozwiązuj ścieżki z `files`, `worlds` i `manifests` względem katalogu wybranego manifestu. Jeśli brakuje pliku, przerwij import. Uzupełnienie go z głównego katalogu junctionu może połączyć dwa wydania kafla.
+
+Przy odbiorze kolejnej rundy porównaj pole `commit` manifestu z wynikiem `git rev-parse <gałąź>` przed usunięciem worktree. Sam junction potwierdza tylko lokalizację magazynu. Dla 117-079 R3 w audycie z 19 grudnia żadna paczka nie wskazywała rewizji `8424b7cf5654cc9fe3629e4656df07d9cd37cc7c`. Do czasu udokumentowania zgodności nie importuj wcześniejszych paczek jako R3.
