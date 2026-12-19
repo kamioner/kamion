@@ -1,3 +1,9 @@
+## codex-g111-b8707-s25 · B-8707 Zasięg agregatu
+
+- Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S106 (B-8707). Wzorce: GelatoReserve, DairyReserve, BerryAxleStops; CargoFit tylko odczyt. Brak DairyHaulRange i B8707Tests na starcie.
+- Krok 2. Zapisano `game/Assets/_Project/Gameplay/DairyHaulRange.cs` (GUID 321fc55a462d4ca2a1c01098b8f5a7fc) — odejmuje zużycie odcinków (min × Wh/min) od zapasu, pierwszy odcinek poniżej rezerwy, stan równy rezerwie dojeżdża; Unknown/Incompatible bez wyniku przed walidacją; InvalidData rozróżnione od niewykonalności; long+checked przeciw przepełnieniu; wejście tylko czytane.
+- Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B8707Tests.cs` oraz `.meta` (GUID 3df3e515ec63424d8cabd460f66e8fc7).
+
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S115. Brak ShuttleCourtRelease i B9611Tests. Model: pierwsza minuta kompletu kategorii kortu po odbiorach częściowych; niegotowe z brakami. CargoFit tylko odczyt.
