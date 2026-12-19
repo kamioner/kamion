@@ -8591,3 +8591,6 @@ Następnie na kopii SDK dotnet run --project artifacts/codex-g100-b7601-s25/Offl
 
 B-7601 — offline 33/33 asercje, GIS 77/77. Raport artifacts/codex-g100-b7601-s25/WYNIKI.md. Unity UNVERIFIED.
 Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (sprawdzić Game.Tests.EditMode.B7601Tests w XML).
+
+B-8002 — OrienteerCodes porównuje kody po ID, obsługuje 3 rodzaje różnic i bramkę CargoFit. Brak BACKLOG-S99 na gałęzi.
+Następnie przygotować B8002Tests i kopie do próby: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g104-b8002-s25/proba
