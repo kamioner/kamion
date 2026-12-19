@@ -8570,3 +8570,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-7411 • Model BookRelayRecall liczy pozostałe tomy w zatrzymanych skrzyniach. Przed zmianą brak modelu i testów.
 Następny krok — dotnet new console -o artifacts/codex-g98-b7411-s25/proba --no-restore
+
+B-7411 • 6 przypadków NUnit, kompilacja kopii .NET SDK 10.0.404 bez błędów i ostrzeżeń.
+Następny krok po przygotowaniu próby — dotnet run --project artifacts/codex-g98-b7411-s25/proba --disable-build-servers
