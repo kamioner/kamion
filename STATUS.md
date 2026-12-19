@@ -8805,3 +8805,6 @@ Dalej testy i próba offline — dotnet run --project ../../../artifacts/codex-g
 
 B-9003 | 9 przypadków NUnit, 29 asercji do sprawdzenia offline.
 Dalej — dotnet run --project ../../../artifacts/codex-g114-b9003-s25/proba
+
+B-9003 | Offline 9/9, 29 asercji, budżety 77/77. Unity UNVERIFIED do odbioru fali.
+Dalej po zbiorczym odbiorze — Get-ChildItem ../../../artifacts -Recurse -Filter *.xml | Select-String Game.Tests.EditMode.B9003Tests
