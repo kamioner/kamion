@@ -8588,3 +8588,6 @@ Następnie przygotować NUnit i sprawdzić pliki poleceniem git diff --cached --
 
 B-7601 — przygotowano 7 przypadków NUnit EditMode, oba pliki meta.
 Następnie na kopii SDK dotnet run --project artifacts/codex-g100-b7601-s25/Offline.csproj.
+
+B-7601 — offline 33/33 asercje, GIS 77/77. Raport artifacts/codex-g100-b7601-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (sprawdzić Game.Tests.EditMode.B7601Tests w XML).
