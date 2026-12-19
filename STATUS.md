@@ -1,3 +1,10 @@
+## codex-g110-b8604-s25 · B-8604 · Palety dla filii
+
+- Krok 1. Przeczytano CLAUDE.md, AGENT-RULES.md, docs/06, D102–D107, BACKLOG-S105.md oraz CargoFit.cs. Dodano czysty model `Game.Gameplay.LibraryRunBranch`, testy NUnit `Game.Tests.EditMode.B8604Tests` (8 przypadków) i dwa `.meta` z unikalnymi GUID (`0ce40be8253f42d0bb93954fb52dc2ce`, `ee27f306fb48481cb6d76310a90809e0`). Commit kodu: `b5aa6ce31e75bc966216da971670a353554a3e8d`.
+- Krok 2. Próba offline .NET SDK 10.0.404 (C# 9.0, bez ostrzeżeń i błędów) na kopiach `CargoFit.cs` i `LibraryRunBranch.cs` (zgodne SHA-256): 8 przypadków lustrzanych (143 asercje PASS) oraz wyczerpujący przegląd 674064 przypadków (packed=108672, tareRefused=294840, crateRefused=270552), łącznie 5537979 asercji PASS.
+- Krok 3. Testy budżetowe GIS (`wgpy.cmd`): 77 passed in 119.74s (`budget.log`). Unity UNVERIFIED do zbiorczego odbioru D107 z XML.
+- Następny krok dla lidera: `git merge --no-ff codex-g110-b8604-s25`, potem zbiorczy odbiór Unity EditMode dla `Game.Tests.EditMode.B8604Tests` (8 przypadków).
+
 ## codex-b916-s25 · profil jakości Gate 3
 
 - Krok 1. Przeczytano reguły, rundę 259 i ADR 0246. Kod, historia, HANDOVER i raporty potwierdzają otwarte B-916. Parser wybiera pierwszy BEGIN z logu, a weryfikator pomija tier manifestu.
