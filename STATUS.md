@@ -8567,3 +8567,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/BerryGrade.cs
 
 B-6813 — dodano 8 przypadków NUnit, przebieg offline w proba.
 Następnie: dotnet run --project "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g92-b6813-s25\proba"
+
+B-6813 — offline 8/8, 90 asercji, GIS 77/77. Raport artifacts/codex-g92-b6813-s25/WYNIKI.md. Unity UNVERIFIED.
+Następnie lider w odbiorze fali po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
