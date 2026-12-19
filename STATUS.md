@@ -8717,3 +8717,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
 
 B-8504 model gotowy, sumowanie w long, kolejki ID ordinal.
 Dalej: Get-Content game/Assets/_Project/Gameplay/RailExpoPairs.cs
+
+B-8504 przygotowano 7 przypadków NUnit.
+Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g109-b8504-s25/proba
