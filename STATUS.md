@@ -8625,3 +8625,5 @@ tile-podlaskie-120-107-r3-s25 — Ingest wskazał zatwierdzony indeks offline. D
 tile-podlaskie-120-107-r3-s25 — build_region offline zakończony. Dalej 'Get-Content Data/Regions/podlaskie-120-107/region.yaml'
 
 tile-podlaskie-120-107-r3-s25 — Wariant W–S i pięć punktów QA. Dalej 'pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-120-107-r3-s25'
+
+tile-podlaskie-120-107-r3-s25 — check-route W–S 23 i S–W 20 węzłów. Dalej 'pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-120-107-r3-s25'
