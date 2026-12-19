@@ -8576,3 +8576,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/KilnTileFrieze.cs
 
 B-7103 — przygotowano 15 przypadków NUnit EditMode, kopie źródeł do próby offline.
 Następnie: dotnet --list-sdks
+
+B-7103 — .NET PASS 1 028 322 asercje, GIS 77/77. Raport i źródła w artifacts/codex-g95-b7103-s25. Unity UNVERIFIED do odbioru D107.
+Po odbiorze fali: Select-String -Path <plik-XML> -Pattern 'Game.Tests.EditMode.B7103Tests'
