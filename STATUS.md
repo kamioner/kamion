@@ -8660,3 +8660,4 @@ B-8508 offline 62/62 asercje, GIS 77/77, GUID unikalne. Unity UNVERIFIED do zbio
 ### B-8906 | codex-g113-b8906-s25
 Model porównuje granice przedziałów i sprawdza palety. Następnie przygotować NUnit i próbę offline: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g113-b8906-s25\proba --no-restore
 Dodano 6 przypadków Game.Tests.B8906Tests. Następnie dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g113-b8906-s25\proba
+Offline 3021/3021 asercji i GIS 77/77. Unity UNVERIFIED do XML fali 113. Lider: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g113-b8906-s25\WYNIKI.md
