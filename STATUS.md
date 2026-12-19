@@ -8585,3 +8585,6 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 
 B-7710: model minimum w gramach, 4 stany, CargoFit przed walidacją.
 Następnie: Get-Content game/Assets/_Project/Tests/EditMode/S24CargoFitTests.cs
+
+B-7710: NUnit EditMode, 21 przypadków, w tym gram mniej i powtarzalność.
+Następnie: New-Item -ItemType Directory -Force artifacts/codex-g101-b7710-s25/proba
