@@ -92,12 +92,18 @@ namespace Game.Gameplay
             items.Sort((a, b) => a.MassG != b.MassG
                 ? b.MassG.CompareTo(a.MassG) : string.CompareOrdinal(a.Id, b.Id));
             long mass = 0;
-            foreach (var item in items) mass += item.MassG;
+            int heavy = 0;
+            foreach (var item in items)
+            {
+                mass += item.MassG;
+                if (item.MassG > capacity / 2) heavy++;
+            }
 
-            // Both bounds are necessary. The first feasible count is therefore minimal.
+            // Each heavy buoy needs its own crate. The lightest buoy bounds usable slots.
+            slots = (int)Math.Min(slots, capacity / items[items.Count - 1].MassG);
             int lower = Math.Max(1 + (items.Count - 1) / slots, (int)(1 + (mass - 1) / capacity));
             var assignment = new int[items.Count];
-            int count = lower;
+            int count = Math.Max(heavy, lower);
             while (!TryAssign(items, slots, capacity, count, assignment)) count++;
 
             var ids = new List<string>[count];
@@ -119,11 +125,11 @@ namespace Game.Gameplay
         {
             var used = new int[count];
             var mass = new long[count];
-            int index = 0, start = 0;
+            int index = 0, start = 0, firstFree = 0;
             while (index < items.Count)
             {
                 long weight = items[index].MassG;
-                int bin = start;
+                int bin = Math.Max(start, firstFree);
                 while (bin < count && (used[bin] == slots || mass[bin] > capacity - weight))
                     bin++;
                 if (bin < count)
@@ -131,12 +137,15 @@ namespace Game.Gameplay
                     assignment[index++] = bin;
                     used[bin]++;
                     mass[bin] += weight;
+                    while (firstFree < count && (used[firstFree] == slots || mass[firstFree] == capacity))
+                        firstFree++;
                     start = 0;
                     continue;
                 }
 
                 if (index == 0) return false;
                 int previous = assignment[--index];
+                firstFree = Math.Min(firstFree, previous);
                 used[previous]--;
                 mass[previous] -= items[index].MassG;
                 // Empty crates are interchangeable, as are equal adjacent loads.

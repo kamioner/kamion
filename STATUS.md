@@ -8681,3 +8681,6 @@ Następny krok — dotnet new console -o artifacts/codex-g117-b9302-s25/proba --
 
 B-9302 — 8 przypadków NUnit EditMode, gotowy projekt konsolowy.
 Następny krok po skopiowaniu źródeł — dotnet run --project artifacts/codex-g117-b9302-s25/proba
+
+B-9302 — dolne ograniczenia dla ciężkich boi i pomijanie pełnych skrzyń.
+Następny krok — Copy-Item game/Assets/_Project/Gameplay/RegattaBuoyCrate.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g117-b9302-s25/proba
