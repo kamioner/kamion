@@ -8833,3 +8833,5 @@ D107 Unity UNVERIFIED. Lider przy odbiorze fali po zajęciu slotu: `pwsh scripts
 - Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9115Tests.cs` oraz `.meta`.
 - Krok 3. Zapisano `B9115Tests.cs` (GUID `f49c60b0563f47feb69390ae8a6f7ba3`), 7 przypadków NUnit: typowy wynik, granica tej samej minuty na terminie, błędne dane, determinizm i niezmienność wejścia.
 - Następny krok: `dotnet build artifacts/codex-g115-b9115-s25/proba/proba.csproj -c Release -warnaserror` po skopiowaniu źródeł do `proba`.
+- Krok 4. Offline .NET SDK 10.0.404 Release `-warnaserror`: 0 błędów, 0 ostrzeżeń; 7/7 PASS, 235 asercji. GIS pytest: 77 passed in 672.34s. Unity UNVERIFIED (D107). Raport: `artifacts/codex-g115-b9115-s25/WYNIKI.md`.
+- Następny krok dla lidera: `git merge --no-ff codex-g115-b9115-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać `Game.Tests.EditMode.B9115Tests`).
