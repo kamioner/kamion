@@ -8573,3 +8573,6 @@ Następny krok — przygotować testy po sprawdzeniu NUnit: dotnet nuget locals 
 
 B-7406 — 9 przypadków NUnit, kopie źródeł i program próby offline.
 Następny krok — dotnet run --project artifacts/codex-g98-b7406-s25/proba -c Release
+
+B-7406 — offline 9/9, 40 asercji, GIS 77/77. Raport artifacts/codex-g98-b7406-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po integracji w slocie heavy — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
