@@ -8614,3 +8614,5 @@ Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 B-8411: model jednego oddziału, braki ordinal, indeksy od zera, CargoFit przed walidacją.
 Dalej: Get-Content game/Assets/_Project/Gameplay/MicrofilmReceipt.cs (przygotowanie B8411Tests)
+B-8411: przygotowano 6 przypadków NUnit EditMode, Unity UNVERIFIED.
+Dalej: dotnet --list-sdks (próba offline na kopiach)
