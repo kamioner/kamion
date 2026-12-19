@@ -8721,3 +8721,5 @@ Fala 111 zlecona. Poprawiono opis S106, 60 wolnych ścieżek, 15 zleceń, GIS 77
 
 ## B-8507 — wznowienie, main scalony, brak wcześniejszego modelu i testów.
 Następnie: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
+
+B-8507 — model z kursorem każdego stosu i numeracją od 1. Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g109-b8507-s25/proba
