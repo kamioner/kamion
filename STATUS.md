@@ -8,6 +8,8 @@
 - Krok 4. Proba offline (`artifacts/codex-g122-b9811-s25/proba/`, .NET SDK 10.0.404, LangVersion 9.0, TreatWarningsAsErrors): `build.log` BUILD_RC=0, 0 ostrzeżeń / 0 błędów; `offline.log` RUN_RC=0 — 7/7 przypadków PASS, 75 asercji. Kopie SHA-256 zgodne (`sha256.log`). Dodatkowo kompilacja samego `B9811Tests.cs` ze stubem NUnit: `nunit-check/nunit-build.log` RC=0, 0 ostrzeżeń.
 - Krok 5. GIS przez `wgpy.cmd` (poprawna forma `cmd //c ...`): `gis.log` — `77 passed in 162.80s`, GIS_EXIT=0.
 - Następny krok: raport `artifacts/codex-g122-b9811-s25/WYNIKI.md` + kopia artefaktów do `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g122-b9811-s25\`. Unity UNVERIFIED (D107).
+- Krok 6. `WYNIKI.md` zapisany w `artifacts/codex-g122-b9811-s25/` (worktree) i skopiowany do `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g122-b9811-s25\` (kopia zweryfikowana `diff -r`, poza zablokowanym `cli.log`). HEAD `ece4e01790`. Unity nie uruchamiano (D107) — `UNVERIFIED` do zbiorczego odbioru z XML.
+- Następny krok dla lidera: `git merge --no-ff codex-g122-b9811-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 7 przypadków `Game.Tests.EditMode.B9811Tests`).
 
 ## codex-g121-b9715-s25 · B-9715 Kursy na przełomie dnia
 
