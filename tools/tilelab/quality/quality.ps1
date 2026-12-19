@@ -60,6 +60,8 @@ foreach($name in (Get-Content "$d/props.txt") -like 'fab_*'){
 $libs.FullName | Set-Content "$l/libs.txt"
 Copy-Item "$PSScriptRoot/Props.shader" "$l/Assets"
 Copy-Item "$PSScriptRoot/Vegetation.shader" "$l/Assets"
+Copy-Item "$PSScriptRoot/VegetationShadow.shader" "$l/Assets"
+Copy-Item "$PSScriptRoot/Contact.shader" "$l/Assets"
 Copy-Item game/Assets/_Project/Environment/Shaders/KamionFieldMosaic.hlsl "$l/Assets"
 Copy-Item "$PSScriptRoot/Ground.txt" "$l/Assets/Ground.shader"
 if ($PrepareOnly) {return}

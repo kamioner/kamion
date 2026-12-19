@@ -40,8 +40,13 @@
             output=args[arg+1];string prefix=Path.Combine(output,pass==0?"cold":pass==1?"warm":"after");
             QualitySettings.SetQualityLevel(Array.IndexOf(QualitySettings.names,"High"));
             QualitySettings.vSyncCount=0;Application.targetFrameRate=-1;
+            QualitySettings.shadows=ShadowQuality.All;
+            QualitySettings.shadowResolution=ShadowResolution.High;
+            QualitySettings.shadowDistance=180f; // WORKING_VALUE, High lab
+            QualitySettings.shadowCascades=2;
             var cam=new GameObject("Camera").AddComponent<Camera>();cam.clearFlags=CameraClearFlags.SolidColor;cam.farClipPlane=3500;
             var sun=new GameObject("Sun").AddComponent<Light>();sun.type=LightType.Directional;sun.transform.rotation=Quaternion.Euler(32,135,0);
+            sun.shadows=LightShadows.Soft;
             var fields=wall; road=Mat(new Color(.29f,.29f,.3f));wall=Mat(new Color(.79f,.75f,.63f));roof=Mat(new Color(.28f,.22f,.2f));ground=fields;
             road.mainTexture=asphalt;
             road.color=Color.white*.59f; // WORKING_VALUE, gamma lab

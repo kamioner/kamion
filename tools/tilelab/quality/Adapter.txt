@@ -5,6 +5,8 @@
         public Material[] propMaterials;
         public int[] propMaterialStart;
         public Material foliage;
+        public Material foliageShadow;
+        public Material contact;
         public Texture2D[] atlases;
 
         WorldInstanceSet visible;
@@ -12,15 +14,23 @@
         Matrix4x4[][] batches;
         int[] counts;
         Camera view;
+        Mesh[] shadowMeshes;
+        Mesh contactMesh;
 
         void PrepareTrees()
         {
             int size=atlases.Length+props.Length;
             batches=new Matrix4x4[size][];
             counts=new int[size];
+            shadowMeshes=new Mesh[atlases.Length];
             library = ScriptableObject.CreateInstance<WorldInstanceSet>();
             library.prototypes = new WorldInstanceSet.Prototype[size];
             library.materials = new Material[atlases.Length+propMaterials.Length];
+            contactMesh=new Mesh {
+                vertices=new[]{new Vector3(-.22f,.03f,-.22f),new Vector3(-.22f,.03f,.22f),new Vector3(.22f,.03f,.22f),new Vector3(.22f,.03f,-.22f)},
+                uv=new[]{Vector2.zero,Vector2.up,Vector2.one,Vector2.right},
+                triangles=new[]{0,1,2,0,2,3} };
+            contactMesh.bounds=new Bounds(Vector3.up*.03f,new Vector3(.44f,.02f,.44f));
             for (int i=atlases.Length;i<size;i++)
             {
                 int p=i-atlases.Length;
@@ -36,12 +46,24 @@
             {
                 batches[i]=new Matrix4x4[1023];
                 var atlas = atlases[i];
+                atlas.wrapMode=TextureWrapMode.Clamp;
+                atlas.filterMode=FilterMode.Bilinear;
                 float w = atlas.width/(12f*atlas.height);
                 var mesh = new Mesh {
                     vertices=new[]{new Vector3(-w,0,0),new Vector3(-w,1,0),new Vector3(w,1,0),new Vector3(w,0,0)},
                     uv=new[]{Vector2.zero,Vector2.up,Vector2.one,Vector2.right},
                     triangles=new[]{0,1,2,0,2,3} };
                 mesh.bounds=new Bounds(Vector3.up*.5f,new Vector3(w*2,1,w*2));
+                // Cross in object space. Shadow pass must not face the camera.
+                shadowMeshes[i]=new Mesh {
+                    vertices=new[]{
+                        new Vector3(-w,0,0),new Vector3(-w,1,0),new Vector3(w,1,0),new Vector3(w,0,0),
+                        new Vector3(0,0,-w),new Vector3(0,1,-w),new Vector3(0,1,w),new Vector3(0,0,w)},
+                    uv=new[]{
+                        Vector2.zero,Vector2.up,Vector2.one,Vector2.right,
+                        Vector2.zero,Vector2.up,Vector2.one,Vector2.right},
+                    triangles=new[]{0,1,2,0,2,3,4,5,6,4,6,7} };
+                shadowMeshes[i].bounds=mesh.bounds;
                 library.prototypes[i]=new WorldInstanceSet.Prototype {
                     name=atlas.name.Substring("impostor_".Length), lods=new[]{mesh}, materialStart=new[]{i} };
                 library.materials[i]=new Material(foliage){mainTexture=atlas,enableInstancing=true};
@@ -77,7 +99,16 @@
             int start=proto.materialStart!=null && proto.materialStart.Length>0 ? proto.materialStart[0] : p;
             for (int s=0;s<mesh.subMeshCount;s++)
                 Graphics.DrawMeshInstanced(mesh,s,visible.materials[start+s],
-                    batches[p],n,null,ShadowCastingMode.Off,false,0,null,LightProbeUsage.Off);
+                    batches[p],n,null,ShadowCastingMode.Off,true,0,null,LightProbeUsage.Off);
+            if (p<atlases.Length && foliageShadow)
+            {
+                foliageShadow.mainTexture=atlases[p];
+                Graphics.DrawMeshInstanced(shadowMeshes[p],0,foliageShadow,
+                    batches[p],n,null,ShadowCastingMode.ShadowsOnly,true,0,null,LightProbeUsage.Off);
+                if (contact)
+                    Graphics.DrawMeshInstanced(contactMesh,0,contact,
+                        batches[p],n,null,ShadowCastingMode.Off,true,0,null,LightProbeUsage.Off);
+            }
         }
 
         void Weather(bool clear,Camera cam,Light sun)
@@ -91,6 +122,11 @@
             sun.color=(c/peak).gamma;
             // WORKING_VALUE: built-in gamma Lambert response, no URP tonemap.
             sun.intensity=model.SunLightIntensity*peak*(clear ? .40f : .32f);
+            sun.shadows=LightShadows.Soft;
+            sun.shadowStrength=clear ? .82f : .34f; // WORKING_VALUE, overcast stays soft
+            sun.shadowBias=.04f;
+            sun.shadowNormalBias=.35f;
+            if (contact) contact.SetFloat("_Alpha", clear ? .38f : .46f); // WORKING_VALUE
             RenderSettings.ambientMode=AmbientMode.Custom;
             RenderSettings.ambientProbe=model.AmbientProbe(preset.groundAlbedo,24,preset.ambientSkySaturation);
             model.GetShaderParameters(out var y,out var x,out var yc,out var e,out var zen,out var misc);
