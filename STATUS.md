@@ -8564,3 +8564,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-6608 · Model DomeSetup z bramką palet, trzema warunkami kalibracji, kontrolą ID i checked. Na bazie fc8c2f65 brak modelu i testów.
 Następnie przygotować przypadki po sprawdzeniu API: Get-Content game/Assets/_Project/Gameplay/DomeSetup.cs
+
+B-6608 · Przygotowano 24 przypadki NUnit EditMode, w tym remisy, północ, bramkę palet i przepełnienia.
+Następnie utworzyć próbę offline: dotnet new console -o artifacts/codex-g90-b6608-s25/proba --no-restore
