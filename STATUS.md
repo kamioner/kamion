@@ -8578,3 +8578,5 @@ B-7504 · Fit liczy prefiks i wolne mm, sprawdza cały manifest. Compatible bez 
 Dalej: `dotnet new console --no-restore -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g99-b7504-s25/proba`.
 B-7504 · dodano 8 przypadków NUnit i kopie do próby D107.
 Dalej po przygotowaniu asercji: `dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g99-b7504-s25/proba`.
+B-7504 · .NET 31/31, GIS 77/77. Raport artifacts/codex-g99-b7504-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po zbiorczym odbiorze: `Select-String -Path artifacts/tests/*.xml -Pattern "Game.Tests.B7504Tests"`.
