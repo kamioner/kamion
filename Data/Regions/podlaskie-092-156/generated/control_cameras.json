@@ -2,104 +2,138 @@
  "cameras": [
   {
    "fov_deg": 60.0,
-   "id": "route_s0154",
+   "id": "route_s0147",
    "look_at": [
-    -107.957,
-    -845.223,
-    206.682
+    597.293,
+    800.778,
+    208.481
    ],
-   "note": "driver eye 2.5 m, control route s = 154 m of 1847 m (Via Baltica)",
+   "note": "driver eye 2.5 m, control route s = 147 m of 2349 m (unnamed)",
    "pos": [
-    -139.821,
-    -896.055,
-    209.234
+    614.76,
+    858.213,
+    208.854
    ],
-   "route_s_m": 153.934,
+   "route_s_m": 146.804,
    "type": "persp"
   },
   {
    "fov_deg": 60.0,
-   "id": "route_s0462",
+   "id": "route_s0440",
    "look_at": [
-    83.836,
-    -604.632,
-    201.139
+    509.823,
+    520.758,
+    207.345
    ],
-   "note": "driver eye 2.5 m, control route s = 462 m of 1847 m (Via Baltica)",
+   "note": "driver eye 2.5 m, control route s = 440 m of 2349 m (unnamed)",
    "pos": [
-    45.894,
-    -651.081,
-    203.057
+    521.69,
+    579.64,
+    209.317
    ],
-   "route_s_m": 461.803,
+   "route_s_m": 440.411,
    "type": "persp"
   },
   {
    "fov_deg": 60.0,
-   "id": "route_s0770",
+   "id": "route_s0734",
    "look_at": [
-    298.114,
-    -383.681,
-    199.034
+    405.568,
+    249.454,
+    204.971
    ],
-   "note": "driver eye 2.5 m, control route s = 770 m of 1847 m (Via Baltica)",
+   "note": "driver eye 2.5 m, control route s = 734 m of 2349 m (unnamed)",
    "pos": [
-    256.748,
-    -427.178,
-    198.735
+    436.611,
+    300.617,
+    206.557
    ],
-   "route_s_m": 769.672,
+   "route_s_m": 734.019,
    "type": "persp"
   },
   {
    "fov_deg": 60.0,
-   "id": "route_s1078",
+   "id": "route_s1028",
    "look_at": [
-    517.745,
-    -167.939,
-    209.915
+    194.385,
+    46.258,
+    202.275
    ],
-   "note": "driver eye 2.5 m, control route s = 1078 m of 1847 m (Via Baltica)",
+   "note": "driver eye 2.5 m, control route s = 1028 m of 2349 m (unnamed)",
    "pos": [
-    476.167,
-    -211.239,
-    210.039
+    238.084,
+    87.421,
+    203.854
    ],
-   "route_s_m": 1077.54,
+   "route_s_m": 1027.626,
    "type": "persp"
   },
   {
    "fov_deg": 60.0,
-   "id": "route_s1385",
+   "id": "route_s1321",
    "look_at": [
-    739.362,
-    45.759,
-    203.715
+    6.986,
+    -176.228,
+    206.062
    ],
-   "note": "driver eye 2.5 m, control route s = 1385 m of 1847 m (Via Baltica)",
+   "note": "driver eye 2.5 m, control route s = 1321 m of 2349 m (unnamed)",
    "pos": [
-    697.725,
-    2.517,
-    206.383
+    33.619,
+    -122.321,
+    206.534
    ],
-   "route_s_m": 1385.409,
+   "route_s_m": 1321.234,
    "type": "persp"
   },
   {
    "fov_deg": 60.0,
-   "id": "route_s1693",
+   "id": "route_s1615",
    "look_at": [
-    958.852,
-    261.639,
-    213.375
+    -70.571,
+    -458.566,
+    205.857
    ],
-   "note": "driver eye 2.5 m, control route s = 1693 m of 1847 m (Via Baltica)",
+   "note": "driver eye 2.5 m, control route s = 1615 m of 2349 m (unnamed)",
    "pos": [
-    917.784,
-    217.857,
-    211.711
+    -54.43,
+    -400.904,
+    207.367
    ],
-   "route_s_m": 1693.278,
+   "route_s_m": 1614.841,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1908",
+   "look_at": [
+    -229.56,
+    -704.033,
+    205.04
+   ],
+   "note": "driver eye 2.5 m, control route s = 1908 m of 2349 m (unnamed)",
+   "pos": [
+    -195.336,
+    -654.711,
+    206.06
+   ],
+   "route_s_m": 1908.449,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s2202",
+   "look_at": [
+    -394.69,
+    -946.22,
+    210.348
+   ],
+   "note": "driver eye 2.5 m, control route s = 2202 m of 2349 m (unnamed)",
+   "pos": [
+    -367.637,
+    -892.566,
+    211.115
+   ],
+   "route_s_m": 2202.057,
    "type": "persp"
   },
   {
@@ -267,7 +301,7 @@
     0.0,
     0.0
    ],
-   "height": 352.014,
+   "height": 351.515,
    "id": "ortho_tile",
    "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
    "size_m": 2048.0,

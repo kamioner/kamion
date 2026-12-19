@@ -106,7 +106,7 @@
   ],
   "streaming_building_policy": {
     "check_source_and_compressed_footprint": true,
-    "excluded_buildings": 292,
+    "excluded_buildings": 293,
     "inputs_sha256": {
       "Data/Regions/bialystok-antoniuk/route_start.json": "c4ade3f72bbde99423df651521d07389801dcc34c04d643107e6fb19a5af5041",
       "Data/Regions/bialystok-bacieczki-dobrzyniewo/route_start.json": "1cab329d003fb301b8fdffcf98928a336907f71fb6bdd3cfcd0dea318fc420a6",
@@ -509,6 +509,7 @@
       "Data/Regions/podlaskie-092-138/route_start.json": "64b5f6e8c61dd2865735198d888161167022e1dfb665df391dd5cc6793d8754a",
       "Data/Regions/podlaskie-092-151/route_start.json": "5aafefee12f6ce5f597a86ae6849233592e9a69f70bfe550d851fb16aa5b483c",
       "Data/Regions/podlaskie-092-154/route_start.json": "d728ebd4c586bfca6e8771185124d80949e5b9deeca8fb7391293f336a132f1b",
+      "Data/Regions/podlaskie-092-156/route_start.json": "620ec1ee0f4fb229fd9ab9c02465170b0cd72638f3f495b76d95baec5a7cc0cd",
       "Data/Regions/podlaskie-093-056/route_start.json": "e25518636fc9305c0873ac1a7c762033369b2ef1790ad3169bfa19f70381bb7b",
       "Data/Regions/podlaskie-093-057/route_start.json": "ea6febfbc8adae2dafc978b8969c7544a750ba695fec9f185c909ee58e8c794c",
       "Data/Regions/podlaskie-093-058/route_start.json": "5a31a872534a12cf345edb641b8aea7ed46e15866966839bcb7d86b5714fb41d",
@@ -767,7 +768,7 @@
       "tools/worldgen/regions.py": "cd81efd23e8aaa1ca86c9d04c9e1b651280e8afc327b4959e99b287d10861d38"
     },
     "reserve_all_registered_tiles": true,
-    "retained_buildings": 286,
+    "retained_buildings": 285,
     "route_clearance_m": 400.0,
     "schema": "far-field-building-ownership/1",
     "source_buildings": 578,

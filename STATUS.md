@@ -8642,3 +8642,6 @@ Następnie `& 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'
 
 ## tile-podlaskie-092-156-r3-s25 — DW662 od n3691222730, 0 kolizji i braków. S61 3 kolizje
 Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-092-156-r3-s25`
+
+## tile-podlaskie-092-156-r3-s25 — Świat context i eksport trasy
+Następnie `& 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-092-156`
