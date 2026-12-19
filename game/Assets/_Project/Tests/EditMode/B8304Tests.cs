@@ -30,15 +30,16 @@ namespace Game.Tests.EditMode
             Assert.IsNull(result.BlockingCrateId);
         }
 
-        [TestCase("Z", "A", "Z", "Z")]
-        [TestCase("B", "A", "Z", "B")]
-        public void BlockerUnderFirstLayer(string lower, string middle, string upper, string expected)
+        [TestCase("Z", "A", "B", "Z", "r2")]
+        [TestCase("Z", "A", "Z", "Z", "r1")]
+        [TestCase("B", "A", "Z", "B", "r1")]
+        public void FirstPhysicalBlocker(string lower, string middle, string upper, string expected, string blocker)
         {
             var result = Check(Pallets, Stops, new[] { Stack("r", lower, middle, upper) });
             Assert.AreEqual(Outcome.Blocked, result.Result);
             Assert.AreEqual(expected, result.StopId);
             Assert.AreEqual("r", result.RackId);
-            Assert.AreEqual("r1", result.BlockingCrateId);
+            Assert.AreEqual(blocker, result.BlockingCrateId);
         }
 
         [Test]

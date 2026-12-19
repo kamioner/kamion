@@ -62,10 +62,8 @@ namespace Game.Gameplay
                 if (!ValidId(rack.Id) || !rackIds.Add(rack.Id) || crates == null || crates.Count < 0)
                     return invalid;
 
-                // Above a blocked crate, the first later delivery remains on top.
-                // Keep the uppermost crate when several share that stop.
                 int latest = -1;
-                string top = null;
+                int earliestBlocked = stops.Count;
                 for (int i = crates.Count - 1; i >= 0; i--)
                 {
                     var crate = crates[i];
@@ -73,17 +71,25 @@ namespace Game.Gameplay
                         !ValidId(crate.StopId) || !order.TryGetValue(crate.StopId, out int stop))
                         return invalid;
 
-                    if (stop > latest)
+                    if (stop < latest)
+                        earliestBlocked = Math.Min(earliestBlocked, stop);
+                    latest = Math.Max(latest, stop);
+                }
+
+                if (earliestBlocked == stops.Count || earliestBlocked > first ||
+                    (earliestBlocked == first && string.CompareOrdinal(rack.Id, rackId) >= 0))
+                    continue;
+
+                // Skip everything unloadable through this stop. The first later
+                // crate from the top is the physical obstacle, regardless of its rank.
+                first = earliestBlocked;
+                rackId = rack.Id;
+                for (int i = crates.Count - 1; i >= 0; i--)
+                {
+                    if (order[crates[i].StopId] > first)
                     {
-                        latest = stop;
-                        top = crate.Id;
-                    }
-                    else if (stop < latest && (stop < first ||
-                             (stop == first && string.CompareOrdinal(rack.Id, rackId) < 0)))
-                    {
-                        first = stop;
-                        rackId = rack.Id;
-                        blocker = top;
+                        blocker = crates[i].Id;
+                        break;
                     }
                 }
             }
