@@ -8887,3 +8887,9 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 - Krok 4. Próba offline w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g122-b9804-s25\proba` (.NET SDK 10.0.404, LangVersion 9.0, `-warnaserror`) na identycznych kopiach (SHA-256 `MATCH=True`) `CargoFit.cs`, `VolleyballAntennaTape.cs` i `B9804Tests.cs`: `dotnet build` → 0 ostrzeżeń, 0 błędów (1,65 s); `dotnet run` → `8/8 passed, 0 failed, 112 assertions total`.
 - Nie uruchamiano Unity/build_world (D107 — status **UNVERIFIED** do zbiorczego odbioru fali z XML) ani długich testów budżetowych GIS (brak zmian GIS/worldgen; zakaz zadań w tle w Antigravity).
 - Następny krok dla lidera: `git merge --no-ff codex-g122-b9804-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (sprawdzić 8 przypadków klasy `Game.Tests.EditMode.B9804Tests`).
+
+## codex-g126-b10205-s25 · B-10205 Stojaki regulowane
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S121.md oraz CargoFit.cs. Wzorzec fali 126: ArcheryLaneRelease + B10210Tests.
+- Krok 2. Zapisano `game/Assets/_Project/Gameplay/ArcheryStandSpan.cs` + `.meta` (GUID `b7917eb4cba8404b834c4be844769908`, unikalny w repo). Przydział stojaków [MinWidth,MaxWidth] domknięte do tarczownic rosnąco po szerokości (remis ID ordinal), wybór wolnego stojaka z najniższym górnym limitem (remis ID ordinal), CargoFit.Check(Pallets, declared) przed walidacją, InvalidData vs Infeasible vs Assigned. Commit `25f5530dae`.
+- Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B10205Tests.cs` + `.meta` (GUID `83bff4347b7f407db4ddbe81ad1eb5fd`), commit WIP.
