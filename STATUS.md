@@ -8693,3 +8693,5 @@ Dalej (lider po integracji i zajęciu slotu): pwsh scripts/test.ps1 -Platform Ed
 
 B-9405 model dopasowania i walidacja, przed zmianą brak modelu i testów.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/LetterpressRollerKit.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g118-b9405-s25/proba
+B-9405 dodano 6 prób EditMode. Unity UNVERIFIED.
+Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g118-b9405-s25/proba
