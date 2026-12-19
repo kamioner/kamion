@@ -8772,3 +8772,5 @@ B-9604 WIP — model grupuje po hali i klasie, kontroluje sumę Int64 i CargoFit
 Dalej: Copy-Item game/Assets/_Project/Gameplay/ShuttleShuttleTubes.cs,game/Assets/_Project/Gameplay/CargoFit.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g120-b9604-s25\proba
 B-9604 WIP — 6 przypadków NUnit, kopie źródeł do próby offline.
 Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g120-b9604-s25\proba
+B-9604 — .NET 30/30, GIS 77/77. Raport artifacts/codex-g120-b9604-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej dla lidera po scaleniu i zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
