@@ -8681,3 +8681,6 @@ Dalej: dotnet --list-sdks (przygotowanie testów B9212Tests i próby D107).
 
 B-9212 WIP: 4 przypadki NUnit, kopie źródeł do D107.
 Dalej: dotnet run --project artifacts/codex-g116-b9212-s25/proba -c Release (po dodaniu programu offline).
+
+B-9212 D107 — .NET 63/63, GIS 77/77. Dowody artifacts/codex-g116-b9212-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider przy odbiorze fali — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B9212Tests, 4 przypadki).
