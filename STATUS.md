@@ -1,3 +1,9 @@
+## codex-g123-b9914-s25 · B-9914 Kaucje za kije
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md (brak wpływu — czysty model C#), D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S118.md (karta B-9914) oraz CargoFit.cs. Wzorzec: FloorballStickPairs/FloorballRinkRelease + B9910Tests i artifacts/codex-g123-b9910-s25. Brak FloorballStickBond i B9914Tests.
+- Krok 2. Zapisano `game/Assets/_Project/Gameplay/FloorballStickBond.cs` + `.meta` (GUID `05203fc7b35f4104a7106d1a719aa128`, unikalny w game/Assets). Commit `4e6a139d56`. Okno rozliczenia [0, SettleMinute] (zwrot w chwili rozliczenia uwzględniany, późniejsze zdarzenia ignorowane przy rozliczeniu), CargoFit.Check(Pallets, declared) przed walidacją, ponowny zwrot odrzucony jako InvalidData, potrącenie = min(koszt, kaucja), zachowanie sumy (released+retained+withheld == total deposit), remisy po ID ordinal, arytmetyka z ochroną przed przepełnieniem long.
+- Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9914Tests.cs` + `.meta` (7 przypadków NUnit EditMode).
+
 ## codex-g122-b9807-s25 · B-9807 Taśma na linie kortu
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S117.md oraz CargoFit.cs. Brak VolleyballLineTape i B9807Tests.
