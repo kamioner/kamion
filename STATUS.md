@@ -8781,3 +8781,9 @@ Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g120-b
 
 - Krok 2. Model ShuttleTubeSeal: braki, obce, niezgodności, zgodne odbiory i kontrola po sprzecznym skanie. GUID 3902766fc8584324a584df74bb232122.
 - Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9612Tests.cs` i `.meta`.
+
+- Krok 3. NUnit `Game.Tests.EditMode.B9612Tests`, 12 przypadków, GUID ba57860849af4a6cbcd5e1f2ba8c414d.
+- Następny krok: `dotnet build C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g120-b9612-s25/proba -c Release -warnaserror`
+
+- Krok 4. Offline 12/12 i 62 asercje, GIS 77/77. Unity UNVERIFIED (D107). Raport: artifacts/codex-g120-b9612-s25/WYNIKI.md.
+- Następny krok dla lidera: `git merge --no-ff codex-g120-b9612-s25`, potem zbiorczy EditMode fali.
