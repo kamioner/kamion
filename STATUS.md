@@ -8725,3 +8725,4 @@ Następnie: C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd -m 
 WIP tile-podlaskie-092-155-r3-s25 75 passed, 2 skipped. Następnie: Get-Content Data/Regions/podlaskie-092-155/terrain.json
 WIP tile-podlaskie-092-155-r3-s25 GIS S 8/8 N 9/9, dz 0 m, GLB świata 130 SHA OK. Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-092-155-r3-s25/gis.log
 WIP tile-podlaskie-092-155-r3-s25 raport C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-092-155-r3-s25/WYNIKI.md, Unity oczekuje. Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-092-155-r3-s25/archive.log
+tile-podlaskie-092-155-r3-s25 archiwum F:/kamion-archiwum/produkty-podlasie/podlaskie-092-155/revisions/63278aa7d916ad33a1b280c14d8bd15adb55ef3c, 306 plików SHA OK. Usuwanie zablokowane przez politykę. Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-092-155-r3-s25/WYNIKI.md
