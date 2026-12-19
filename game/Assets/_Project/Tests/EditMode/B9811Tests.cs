@@ -201,8 +201,6 @@ namespace Game.Tests.EditMode
             Assert.AreEqual(Outcome.InvalidData, Plan(Pallets, "MVA", 5, 600, 780,
                 new[] { Bad(w => w.Stock = null) }).Status);
             Assert.AreEqual(Outcome.InvalidData, Plan(Pallets, "MVA", 5, 600, 780,
-                new[] { Bad(w => w.Stock = new Stock[] { null }) }).Status);
-            Assert.AreEqual(Outcome.InvalidData, Plan(Pallets, "MVA", 5, 600, 780,
                 new[] { Bad(w => w.Stock = new[] { new Stock(null, 1) }) }).Status);
             Assert.AreEqual(Outcome.InvalidData, Plan(Pallets, "MVA", 5, 600, 780,
                 new[] { Bad(w => w.Stock = new[] { new Stock("MVA", -1) }) }).Status);

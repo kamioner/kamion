@@ -3,6 +3,8 @@
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S117.md oraz CargoFit.cs. Wzorzec: B-9808 (VolleyballDockWindow + B9808Tests). Brak VolleyballSpareBalls i B9811Tests.
 - Krok 2. Zapisano `game/Assets/_Project/Gameplay/VolleyballSpareBalls.cs` i `.meta` (GUID `a0302751-7102-40c6-9879-13f28b464d4f`, unikalny). Commit `b8641e8c03`. Warianty objazdu przez magazyny ze stanem klasy piłek; oba odcinki (mm + min), otwarcie, czas wydania; wybór: najkrótszy dystans → najwcześniejszy powrót → ID ordinal; `NoStock` vs `Late`; CargoFit przed walidacją; arytmetyka `checked`.
 - Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9811Tests.cs` + `.meta` (NUnit EditMode, Unity nie uruchamiamy — D107).
+- Krok 3. Zapisano `B9811Tests.cs` + `.meta` (GUID `ab5f8b66-c727-4511-973c-9d8856935d19`, unikalny), klasa `Game.Tests.EditMode.B9811Tests`, 7 przypadków. Commit `825359f161`. Unity nie uruchamiano (D107).
+- Następny krok: próba offline — skopiować `CargoFit.cs` + `VolleyballSpareBalls.cs` + równoważne asercje do `artifacts/codex-g122-b9811-s25/proba/`, `dotnet build` + `dotnet run` (.NET SDK 10.0.404).
 
 ## codex-g121-b9715-s25 · B-9715 Kursy na przełomie dnia
 
