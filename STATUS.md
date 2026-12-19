@@ -8694,3 +8694,4 @@ Dalej (lider po integracji i zajęciu slotu): pwsh scripts/test.ps1 -Platform Ed
 g120 | Po merge main zachowano wpisy obu stron. Dalej: Get-Content docs/owner/BACKLOG-S114.md
 g120 | S115, 15 modeli turnieju badmintona. Dalej: rg '^## B-' docs/owner/BACKLOG-S115.md
 g120 | 15 kart, 60 rozłącznych ścieżek, brak trafień w innych kartach. Dalej: Get-Content artifacts/codex-game-triage120-s25/sciezki.txt
+g120 | 15/15 zleceń w kolejce, GIS 77/77. Dalej (lider): Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts/codex-game-triage120-s25/WYNIKI.md
