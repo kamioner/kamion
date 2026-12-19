@@ -152,11 +152,11 @@ namespace Game.Tests.EditMode
             var result = EventHireHall.Choose(Pallets, items, halls);
             Assert.AreEqual(EventHireHall.Status.Selected, result.Status);
 
-            Assert.AreEqual(itemsBefore.Count, items.Count);
-            for (int i = 0; i < items.Count; i++)
+            Assert.AreEqual(itemsBefore.Count, items.Length);
+            for (int i = 0; i < items.Length; i++)
                 Assert.AreEqual(itemsBefore[i], (items[i].Count, items[i].AreaCm2));
-            Assert.AreEqual(hallsBefore.Count, halls.Count);
-            for (int i = 0; i < halls.Count; i++)
+            Assert.AreEqual(hallsBefore.Count, halls.Length);
+            for (int i = 0; i < halls.Length; i++)
                 Assert.AreEqual(hallsBefore[i],
                     (halls[i].Id, halls[i].AreaCm2, halls[i].ServiceAreaCm2));
         }
