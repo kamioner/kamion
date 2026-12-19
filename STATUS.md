@@ -2,7 +2,8 @@
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S114.md. Jedyna zależność: CargoFit.cs (odczyt). Brak PotteryRunCells i B9502Tests w worktree.
 - Krok 2. Zapisano `game/Assets/_Project/Gameplay/PotteryRunCells.cs` (GUID `6fb4eb3ba13242ab992268ae9ce034e3`, unikalny w game/Assets) — commit 83cfbdb743. Model: definicje tac (unikalne Id, mm), kubek (średnica + występ ucha), grubość przegrody, lista zapytań z preferowaną orientacją; siatka n*pitch+(n-1)*divider ≤ dim, pojedyncza komórka bez przegrody, wybór lepszej z dwóch orientacji, remis = orientacja wejściowa; CargoFit przed walidacją; Unknown/Incompatible bez wyniku; InvalidData vs NoSolution; kolejność zdarzeń = kolejność plans.
-- Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9502Tests.cs` + `.meta` (GUID `d081012d01d5488882ea94b9af62c21a`): typowy wynik, granica, 3 werdykty CargoFit, błędne dane, deterministyczność, niezmienność wejścia — komenda `git add game/Assets/_Project/Tests/EditMode/B9502Tests.cs* && git commit -m "wip(B-9502): B9502Tests.cs"`.
+- Krok 3. Zapisano `game/Assets/_Project/Tests/EditMode/B9502Tests.cs` + `.meta` (GUID `d081012d01d5488882ea94b9af62c21a`, unikalny w game/Assets) — commit cb88a7b903. 7 przypadków NUnit: typowy wynik (T1 300x200, kubek 80/30, przegroda 10 -> 4 szt., HandleAlongLength), granica 230 = 2*110+10 + remis = orientacja wejściowa, 3 werdykty CargoFit, 12 wariantów błędnych danych (w tym przepełnienie pojemności), NoSolution dla tacy 50x50, deterministyczność + kolejność plans, niezmienność wejścia.
+- Następny krok: próba offline — `dotnet run --project artifacts/codex-g119-b9502-s25/proba -c Release` (logi do artifacts/codex-g119-b9502-s25/offline.log).
 
 ## codex-g110-b8608-s25 · B-8608 Dodatkowy odbiór
 
