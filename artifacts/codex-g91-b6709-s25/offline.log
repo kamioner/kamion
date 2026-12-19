@@ -1,0 +1,9 @@
+PASS EndsExactlyAtFirstMatch
+PASS OverlapsAndTiesNeverMoveStartBackwards
+PASS ArrivalAtMatchEndCanStartImmediately
+PASS MatchSpansClosureAndAdjacentShifts
+PASS CannotCombineSeparateGaps
+PASS MaximumMinuteDoesNotWrap
+PASS CargoVerdictPrecedesScheduling
+PASS RejectsInvalidInputsEvenAfterUsableWindow
+Game.Tests.EditMode.B6709Tests cases=8 assertions=49
