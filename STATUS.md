@@ -8657,3 +8657,6 @@ Dalej: `git ls-tree -r --name-only main -- game/Assets/_Project`
 
 ## g114 — S109 i 15 kart, 60 ścieżek bez kolizji, 77 testów GIS zielonych.
 Dalej: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s25/queue.txt -Tail 15`
+
+## g114 — 15 zleceń w kolejce, raport gotowy.
+Dalej po scaleniu: `git ls-tree -r --name-only main | Select-String 'GlazingRack|B90(0[1-9]|1[0-5])Tests'`
