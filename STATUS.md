@@ -8773,3 +8773,15 @@ B-9601 WIP NUnit Game.Tests.EditMode.B9601Tests, 7 przypadkow.
 Dalej: dotnet new console -o artifacts/codex-g120-b9601-s25/proba
 B-9601 .NET 22252/22252, GIS 77/77. Unity UNVERIFIED (D107).
 Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g120-b9601-s25/WYNIKI.md
+
+### B-8602 · codex-g110-b8602-s25
+Sprawdzono S105, D102–107 i CargoFit. Brak modelu i testów na starcie.
+Następnie po implementacji: git diff --check
+Model rozdziela braki, nadwyżki i błędy danych. CargoFit przed walidacją.
+Następnie: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g110-b8602-s25\proba --no-restore
+Dodano 6 przypadków NUnit EditMode i projekt konsolowy w dowodach.
+Następnie po przygotowaniu kopii: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g110-b8602-s25\proba -c Release
+Release SDK 10.0.404 bez błędów i ostrzeżeń. Offline 34/34.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+GIS 77/77. Raport i logi w C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g110-b8602-s25. Unity UNVERIFIED, odbiór zbiorczy XML.
+Następnie lider: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
