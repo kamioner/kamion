@@ -8582,3 +8582,12 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-7101 — GIS 77/77, raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g95-b7101-s25/WYNIKI.md. Unity UNVERIFIED (D107).
 Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.Tests.EditMode.B7101Tests'
+
+B-7601 — model PuzzleDepotSheets i bramka CargoFit. W bazie brak modelu i testów.
+Następnie przygotować NUnit i sprawdzić pliki poleceniem git diff --cached --check.
+
+B-7601 — przygotowano 7 przypadków NUnit EditMode, oba pliki meta.
+Następnie na kopii SDK dotnet run --project artifacts/codex-g100-b7601-s25/Offline.csproj.
+
+B-7601 — offline 33/33 asercje, GIS 77/77. Raport artifacts/codex-g100-b7601-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (sprawdzić Game.Tests.EditMode.B7601Tests w XML).
