@@ -4,6 +4,8 @@
 - Następny krok: proba offline .NET — `cd artifacts/codex-g120-b9615-s25 && dotnet build proba -c Release -warnaserror && dotnet run --project proba -c Release --no-build`.
 - Krok 2. Proba offline zielona: build 0 błędów/0 ostrzeżeń (`-warnaserror`), run 5/5 PASS i 75 asercji (`proba/../offline.log`, `build.log`). GIS 77/77 passed, exit 0 (`gis.log`).
 - Następny krok: WYNIKI.md + kopia artefaktów do `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g120-b9615-s25\` i końcowy commit.
+- Krok 3. `artifacts/codex-g120-b9615-s25/WYNIKI.md` napisany; artefakty skopiowane do centralnych `artifacts/codex-g120-b9615-s25/` i zweryfikowane SHA-256 (9/9 OK). Unity 0 uruchomień (D107) — EditMode UNVERIFIED do zbiorczego odbioru fali.
+- Następny krok dla lidera: `git merge --no-ff codex-g120-b9615-s25`, potem `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` i sprawdzenie w XML 5 przypadków `Game.Tests.EditMode.B9615Tests`.
 
 ## codex-b916-s25 · profil jakości Gate 3
 
