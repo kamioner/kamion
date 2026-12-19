@@ -8569,3 +8569,5 @@ B-5905 · GIS 77/77, raport artifacts/codex-g83-b5905-s25/WYNIKI.md. Unity UNVER
 Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5905Tests'
 B-6908 · Model jednej partii, walidacja, limity opakowań i CargoFit.
 Dalej po dodaniu testów: git diff --cached --check
+B-6908 · NUnit Game.Tests.EditMode.B6908Tests, 12 przypadków.
+Dalej po przygotowaniu próby: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g93-b6908-s25/proba -c Release
