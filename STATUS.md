@@ -8588,3 +8588,7 @@ Następnie sprawdź przypadki testowe poleceniem: Get-Content game/Assets/_Proje
 
 B-7712 | Kompilacja modelu .NET 10 bez ostrzeżeń i błędów. Przygotowano Game.Tests.B7712Tests, 8 przypadków NUnit.
 Następnie: pwsh -File artifacts/codex-g101-b7712-s25/offline.ps1
+
+B-7712 | 7d4f9b5080, offline 46/46, budżety 77/77. Dowody w artifacts/codex-g101-b7712-s25/WYNIKI.md.
+Lider po zajęciu slotu w odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+Sprawdzić 8 przypadków Game.Tests.B7712Tests w XML. Unity UNVERIFIED.
