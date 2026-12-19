@@ -1,3 +1,11 @@
+## codex-g111-b8702-s25 · B-8702 Warstwy skrzynek
+
+- Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S106. Brak DairyHaulLayer i B8702Tests. Model: pojemność palety przy jednolitym ułożeniu skrzynek w obu orientacjach, wysokość podstawy, tara, limit brutto; remis bez obrotu. CargoFit tylko odczyt.
+- Następny krok: zapisać `game/Assets/_Project/Gameplay/DairyHaulLayer.cs` oraz `.meta`.
+
+- Krok 2. Zapisano DairyHaulLayer.cs (GUID db03426b88cf4541be36b7507d9ed240). Siatka w obu orientacjach, warstwy z wysokości, limit masy z tarą; równa pojemność zostawia układ bez obrotu. CargoFit Pallets|Refrigeration przed walidacją.
+- Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B8702Tests.cs` oraz `.meta`.
+
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S115. Brak ShuttleCourtRelease i B9611Tests. Model: pierwsza minuta kompletu kategorii kortu po odbiorach częściowych; niegotowe z brakami. CargoFit tylko odczyt.
