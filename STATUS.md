@@ -8594,3 +8594,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-8108 · Model z walidacją i oddzielnym zapasem wody. Brak BACKLOG-S100 w gałęzi.
 Dalej: git diff --check i testy B8108Tests.
+
+B-8108 · 8 metod NUnit EditMode, oba GUID nadane.
+Dalej: dotnet run --project artifacts/codex-g105-b8108-s25/proba
