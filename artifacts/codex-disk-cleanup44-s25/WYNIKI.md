@@ -238,3 +238,9 @@ Inwentaryzacja przebiegała etapami. Uzupełniłem ją pomiarami bezpośrednio p
 - codex-low-trees-s25 — 166264145 B
 
 Nie znaleziono plików game/Library ani cli-try*.log powyżej 50 MB w skanie. Brak D:\kamion-archive i D:\kamion-backup. Plików /tmp/p i /tmp/p2 nie było w lokalizacji Git Bash podczas pierwszej kontroli. Sprawdzano także C:\tmp oraz obie listy lead-s25.
+- E:\kamion-wt\codex-g82-b5809-s25 | 6060201819 B | exit=0 2026-12-18T22:38:59
+- E:\kamion-wt\codex-g82-b5811-s25 | 6061168341 B | exit=0 2026-12-18T22:46:15
+- E:\kamion-wt\codex-g82-b5812-s25 | 6062294791 B | exit=0 2026-12-18T22:47:18
+- E:\kamion-wt\codex-g83-b5906-s25 | 6060293420 B | exit=0 2026-12-18T23:30:57
+- E:\kamion-wt\codex-g83-b5913-s25 | 6062390151 B | exit=0 2026-12-18T23:47:25
+- E:\kamion-wt\codex-g83-b5914-s25 | 6061282535 B | exit=0 2026-12-18T23:48:07
