@@ -8610,3 +8610,5 @@ B-8302 — Pack z kontrolą obu limitów i osobnymi wynikami błędu i niewykona
 Dalej: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g107-b8302-s25/proba --no-restore
 B-8302 — dodano 16 przypadków NUnit EditMode.
 Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g107-b8302-s25/proba -c Release
+B-8302 — .NET 16/16, 67 asercji, budżety 77/77. Raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g107-b8302-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej dla lidera przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode
