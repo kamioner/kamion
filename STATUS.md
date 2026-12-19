@@ -8765,3 +8765,4 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-09
 tile-podlaskie-094-159-r3-s25 WIP scalono main, zachowano oba wpisy. Dalej: git status -sb
 tile-podlaskie-094-159-r3-s25 WIP 130 GLB, pytest 75 OK 2 skipped. Dalej: Get-Content Data/Regions/podlaskie-094-159/generated/road_consistency_qa.json
 tile-podlaskie-094-159-r3-s25 WIP GIS 22 przecięcia, 130 GLB v2 SHA OK. 85 bridge_kerb do kontroli. Dalej: Get-Content Data/Regions/podlaskie-094-159/generated/road_consistency_qa.json
+tile-podlaskie-094-159-r3-s25 raport WYNIKI.md, player oczekuje. Dalej: Get-Content F:/kamion-archiwum/produkty-podlasie/podlaskie-094-159/revisions/<SHA>/manifest.json
