@@ -1,3 +1,8 @@
+## codex-ktl-q4-02-s25 · KTL jakość 4 · pełne znaki drogowe
+
+- Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, ADR 0546, D104 oraz raporty jakosc3 i swiat-runtime. knyszyn-w: 70 tarcz (A-7 14, B-20 2, B-33_70 6, B-33_90 5, D-1 22, D-42 1, D-43 1, D-6 16, T-1_150 3), 67 słupków. Lab rundy 3 składa tarcze jako szare prostokąty (LOD1 bez tekstury MASK) i skaluje słupek do 1 m zamiast `sz` 2,71–3,04 m. OSM: give_way 6, stop 2, maxspeed 1; unknown {}. Przy goniadzka_above są A-7 na wlotach (np. 541,7/478,2 i 562,1/476,6).
+- Następny krok: wygenerować brakujące tarcze i laboratorium znaków, potem `pwsh tools/tilelab/signs/lab.ps1`.
+
 ## codex-g121-b9715-s25 · B-9715 Kursy na przełomie dnia
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S116.md oraz CargoFit.cs. Brak TableTennisNightLedger i B9715Tests.
