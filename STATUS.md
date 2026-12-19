@@ -8569,3 +8569,5 @@ B-5905 · GIS 77/77, raport artifacts/codex-g83-b5905-s25/WYNIKI.md. Unity UNVER
 Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5905Tests'
 B-7001 · Model DetourPanels, kontrola CargoFit i sumy Int64, osobne zaokrąglenia.
 Dalej: Get-Content game/Assets/_Project/Gameplay/DetourPanels.cs
+B-7001 · NUnit EditMode gotowe, 17 przypadków. D107 bez Unity.
+Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g94-b7001-s25\proba
