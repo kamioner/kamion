@@ -1,3 +1,8 @@
+## codex-g121-b9703-s25 · B-9703 Piłeczki w tubach
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 oraz docs/owner/BACKLOG-S116.md (jest w repo głównym, brak w tym worktree). Brak TableTennisBallTubes i B9703Tests. Jedyna zależność zewnętrzna: CargoFit.cs (tylko odczyt). BACKLOG-S116 B-9703: suma zapotrzebowania meczów hali według klasy piłeczek, zaokrąglenie do pełnych tub, nadmiar sztuk, hale nie dzielą tuby.
+- Następny krok: zapisać `game/Assets/_Project/Gameplay/TableTennisBallTubes.cs` oraz `.meta`.
+
 ## codex-g110-b8608-s25 · B-8608 Dodatkowy odbiór
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md oraz docs/owner/BACKLOG-S105.md. Brak LibraryRunDetour i B8608Tests. Jedyna zależność zewnętrzna: CargoFit.cs (tylko odczyt).
