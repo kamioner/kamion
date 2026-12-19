@@ -180,3 +180,7 @@ Przez junction kafla na C otwórz revisions/<commit>/manifest.json na F. Wskaźn
 
 Dla 108-063 i 115-121 późniejsze commity gałęzi zmieniły wyłącznie STATUS.md.
 Przy imporcie z `revisions/<SHA>` rozwiązuj ścieżki z `files`, `worlds` i `manifests` względem katalogu wybranego manifestu. Jeśli brakuje pliku, przerwij import. Uzupełnienie go z głównego katalogu junctionu może połączyć dwa wydania kafla.
+
+### 117-079 R3 po rundzie 39
+
+Dla rewizji 8424b7cf5654cc9fe3629e4656df07d9cd37cc7c podczas audytu 19.12 brakowało manifestu na F. Przy odbiorze przez junction podlaskie-117-079 sprawdź pole commit w manifest.json i revisions/<commit>/manifest.json. Jeśli wznowienie zmieni HEAD, użyj SHA z ponownie scalonej dostawy i wykonaj kontrole z punktu 2. Nie zastępuj R3 starszą paczką główną.
