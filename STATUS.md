@@ -8588,3 +8588,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/CulletBalance.cs
 
 B-7715 | Przygotowano B7715Tests, 10 przypadków EditMode.
 Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g101-b7715-s25/proba
+
+B-7715 | .NET 66/66 asercji, GIS 77/77. Unity UNVERIFIED do zbiorczego odbioru z XML.
+Następnie (lider, po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
