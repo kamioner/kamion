@@ -8683,3 +8683,5 @@ B-9206 | NUnit, 7 przypadków. Dalej: dotnet run --project C:\Users\matma\Docume
 B-9206 | .NET 7/7, 44 asercje, GIS 77/77. Raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g116-b9206-s25/WYNIKI.md. Unity UNVERIFIED. Dalej (lider, D107 po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode
 
 B-9314 | Model kaucji, 3 salda w groszach, odrzucenie ponownego zwrotu. Dalej po dodaniu prób: dotnet run --project artifacts/codex-g117-b9314-s25/proba
+
+B-9314 | 7 przypadków NUnit i kopie do próby D107. Dalej: dotnet run --project artifacts/codex-g117-b9314-s25/proba
