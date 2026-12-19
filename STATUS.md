@@ -8585,3 +8585,5 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 
 B-7613 | Przeczytano reguły, D102–107, S95 i CargoFit. SDK 10.0.404.
 Następnie: git grep -n PuzzleDepotReturns -- game/Assets/_Project/Gameplay
+B-7613 | Model rozlicza jeden numer raz, uwzględnia wcześniejsze uznanie i kontroluje sumę.
+Następnie: Get-Content game/Assets/_Project/Gameplay/PuzzleDepotReturns.cs.meta
