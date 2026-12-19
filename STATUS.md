@@ -8620,3 +8620,5 @@ tile-podlaskie-124-100-r3-s25 ADR 0604. CheckOnly 0, 9 plików, LFS bez wskaźni
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-124-100 -CacheRoot F:\kamion-archiwum\cache-prep\podlaskie-124-100
 tile-podlaskie-124-100-r3-s25 staging 9/9 na D: (cel junction), osobne osm/gugik/derived. Ingest 1 kieruje na offline-index.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-124-100 --offline-index
+tile-podlaskie-124-100-r3-s25 GRID1 2025, PRG, 129 wezlow, 156 krawedzi, 230 budynkow
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-124-100-r3-s25
