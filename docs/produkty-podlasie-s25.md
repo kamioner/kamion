@@ -111,3 +111,6 @@ W katalogu raportu `artifacts/codex-podlasie-produkty27-s25` wybierz wiersz z `r
 Przed importem zastosuj punkty 1–5. W 102-078 katalog Data znajduje się pod `artifacts/tile-podlaskie-102-078-s25/input`, w 102-079 pod `artifacts/tile-podlaskie-102-079-s25/private`. Wybieraj trasę według pola routes, także dla 088-147 (`evidence/nav18.bytes`) i 094-067 (w derived). Pomiń aktualne rewizje 090-149, 095-162, 097-122, 104-148 i 109-063 bez GLB świata.
 
 Przed kolejnym rmwt porównaj wykaz produktów z raportem autora i spisem plików poza Git. Sprawdź również katalogi bezpośrednio pod artifacts, w tym private, input i stage. Jeśli autor zgłosił wygenerowany świat, zatrzymaj usuwanie do czasu potwierdzenia jego obecności i sum w magazynie.
+## Runda 28 z 18 grudnia
+
+Ścieżki z kolumny „Manifest względem kafla” w `artifacts/codex-podlasie-produkty28-s25/WYNIKI.md` dołącz do `artifacts/produkty-podlasie/<kafel>/`. Dla sześciu dostaw z C wybierz rewizję z tabeli. Dla 094-134 i 094-137 użyj manifestu w korzeniu kafla. Sprawdź pole `commit` względem trzeciej kolumny `removed.csv` i wykonaj kontrole opisane powyżej. W 094-137 uwzględnij dodatkowy manifest w `Data/SourceManifests`, którego nie ma w rewizji Git. Przed aktywacją sprawdź ograniczenia przejazdu opisane w raporcie autora.
