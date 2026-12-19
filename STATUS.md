@@ -8919,3 +8919,6 @@ Dalej: dotnet run --project artifacts/codex-g126-b10301-s25/proba
 
 B-10301 .NET PASS 55/55, oba GUID unikalne w game/Assets.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-10301 GIS 77/77 PASS. Raport artifacts/codex-g126-b10301-s25/WYNIKI.md i kopia dla lidera. Unity UNVERIFIED do odbioru D107.
+Dalej dla lidera po odbiorze XML: git merge --no-ff codex-g126-b10301-s25
