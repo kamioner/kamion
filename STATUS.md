@@ -8829,3 +8829,5 @@ D107 Unity UNVERIFIED. Lider przy odbiorze fali po zajęciu slotu: `pwsh scripts
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 oraz docs/owner/BACKLOG-S110.md. W worktree brak `EventHireReuse.cs` i `B9115Tests.cs`. Model liczy najwcześniejszą minutę zebrania żądanych krzeseł z zapasu minus rezerwa i z partii po czyszczeniu; partie z tą samą minutą gotowości sumują się, także na granicy terminu.
 - Następny krok: zapisać `game/Assets/_Project/Gameplay/EventHireReuse.cs` oraz `.meta`.
+- Krok 2. Zapisano `EventHireReuse.cs` (GUID `894fd36f665b4e1a813e841768e8cbe2`) — czysty C#, zapas minus rezerwa, partie po czyszczeniu w oknie `[start, end)`, suma partii w tej samej minucie także na terminie.
+- Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9115Tests.cs` oraz `.meta`.
