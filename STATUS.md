@@ -8588,3 +8588,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/PuzzleDepotSleeves.cs (prz
 
 B-7606 • 7 przypadków NUnit EditMode, kopie źródeł do .NET SDK.
 Następnie: dotnet run --project artifacts/codex-g100-b7606-s25/proba -c Release (po dodaniu programu offline).
+
+B-7606 • D107 offline PASS 24 asercje, 512 grafów, 77 testów GIS. Raport artifacts/codex-g100-b7606-s25/WYNIKI.md. Unity UNVERIFIED.
+Następnie lider zbiorczo: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
