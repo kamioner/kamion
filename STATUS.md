@@ -8672,3 +8672,6 @@ Dalej: dotnet new console --no-restore -o C:\Users\matma\Documents\Claude\kamion
 
 B-9204 · 5 przypadków NUnit i projekt próby offline.
 Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g116-b9204-s25\proba
+
+B-9204 · .NET 61/61, GIS 77/77. Unity UNVERIFIED do odbioru fali 116 (5 przypadków w XML).
+Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g116-b9204-s25\WYNIKI.md' -Encoding utf8
