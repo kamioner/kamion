@@ -8621,3 +8621,6 @@ Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-092-155 -CacheRoot
 
 ## tile-podlaskie-092-155-r3-s25 — Staging prywatny po DetachDerived, 8 SHA OK
 Następnie: C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-092-155
+
+## tile-podlaskie-092-155-r3-s25 — ingest exit 1 accepted offline index
+Następnie: C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-092-155 --offline-index
