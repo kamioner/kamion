@@ -1,0 +1,106 @@
+{
+  "region": "dw670-14",
+  "datasets": {
+    "NMT": "wave-offline-nmt-dw670-14",
+    "ORTO": "wave-offline-orto-dw670-14"
+  },
+  "products": {
+    "NMT": [
+      {
+        "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/83730/83730_1783966_N-34-94-B-d-2-3.asc",
+        "godlo": "N-34-94-B-d-2-3",
+        "akt_data": "2025-05-27",
+        "akt_rok": "2025",
+        "char_przestrz": "1.00 m",
+        "uklad_xy": "PL-1992",
+        "uklad_h": "PL-EVRF2007-NH",
+        "blad_sr_wys": "0.13",
+        "blad_sr_syt": "0.14",
+        "format": "ARC/INFO ASCII GRID",
+        "dt_pzgik": "2025-12-22",
+        "size_bytes": 36879659,
+        "local_path": "Data/raw/gugik/gugik-nmt-2025-d67-etap6/83730_1783966_N-34-94-B-d-2-3.asc",
+        "sha256": "893f1ef34bf1084ba5514fd89b3bd9a083a09b27c7931b1434a05321dc4ba802",
+        "downloaded_utc": "2026-12-01T06:31:46.055784+00:00"
+      },
+      {
+        "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/83730/83730_1783967_N-34-94-B-d-2-4.asc",
+        "godlo": "N-34-94-B-d-2-4",
+        "akt_data": "2025-05-27",
+        "akt_rok": "2025",
+        "char_przestrz": "1.00 m",
+        "uklad_xy": "PL-1992",
+        "uklad_h": "PL-EVRF2007-NH",
+        "blad_sr_wys": "0.13",
+        "blad_sr_syt": "0.14",
+        "format": "ARC/INFO ASCII GRID",
+        "dt_pzgik": "2025-12-22",
+        "size_bytes": 36907556,
+        "local_path": "Data/raw/gugik/gugik-nmt-2025-d67-etap6/83730_1783967_N-34-94-B-d-2-4.asc",
+        "sha256": "429d10bb7c3026d7d1c0edd4ed16eabe22e3904fd85108fcbe298f3cb42f0fcf",
+        "downloaded_utc": "2026-12-01T06:34:50.570829+00:00"
+      },
+      {
+        "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/83730/83730_1783973_N-34-94-B-d-4-2.asc",
+        "godlo": "N-34-94-B-d-4-2",
+        "akt_data": "2025-05-27",
+        "akt_rok": "2025",
+        "char_przestrz": "1.00 m",
+        "uklad_xy": "PL-1992",
+        "uklad_h": "PL-EVRF2007-NH",
+        "blad_sr_wys": "0.13",
+        "blad_sr_syt": "0.14",
+        "format": "ARC/INFO ASCII GRID",
+        "dt_pzgik": "2025-12-22",
+        "size_bytes": 36910880,
+        "local_path": "Data/raw/gugik/gugik-nmt-2025-d67-etap6/83730_1783973_N-34-94-B-d-4-2.asc",
+        "sha256": "21af1190317207317c1e030ba17fd884639958aa5ace4f2f6f753970b99a9360",
+        "downloaded_utc": "2026-12-01T06:34:30.750561+00:00"
+      }
+    ],
+    "ORTO": [
+      {
+        "url": "https://opendata.geoportal.gov.pl/ortofotomapa/83839/83839_1526293_N-34-94-B-d-2-3.tif",
+        "godlo": "N-34-94-B-d-2-3",
+        "akt_data": "2025-05-30",
+        "akt_rok": "2025",
+        "piksel": "0.25",
+        "kolor": "RGB",
+        "uklad_xy": "PL-1992",
+        "dt_pzgik": "2026-03-20",
+        "size_bytes": 51775064,
+        "local_path": "Data/raw/gugik/gugik-orto-2025-rgb-0p25-d67-etap6/83839_1526293_N-34-94-B-d-2-3.tif",
+        "sha256": "287d7928c92368e6194f371997fad2e334af36c28a98a54f873065e8e6de7d9e",
+        "downloaded_utc": "2026-12-01T06:37:30.517040+00:00"
+      },
+      {
+        "url": "https://opendata.geoportal.gov.pl/ortofotomapa/83839/83839_1526294_N-34-94-B-d-2-4.tif",
+        "godlo": "N-34-94-B-d-2-4",
+        "akt_data": "2025-05-30",
+        "akt_rok": "2025",
+        "piksel": "0.25",
+        "kolor": "RGB",
+        "uklad_xy": "PL-1992",
+        "dt_pzgik": "2026-03-20",
+        "size_bytes": 49741020,
+        "local_path": "Data/raw/gugik/gugik-orto-2025-rgb-0p25-d67-etap6/83839_1526294_N-34-94-B-d-2-4.tif",
+        "sha256": "b286a51f2e63b2e47e9d3303aaaa8bcb0afc023f8918d6749f07dc5365e841eb",
+        "downloaded_utc": "2026-12-01T06:36:54.500959+00:00"
+      },
+      {
+        "url": "https://opendata.geoportal.gov.pl/ortofotomapa/83839/83839_1526300_N-34-94-B-d-4-2.tif",
+        "godlo": "N-34-94-B-d-4-2",
+        "akt_data": "2025-05-27",
+        "akt_rok": "2025",
+        "piksel": "0.25",
+        "kolor": "RGB",
+        "uklad_xy": "PL-1992",
+        "dt_pzgik": "2026-03-20",
+        "size_bytes": 43911116,
+        "local_path": "Data/raw/gugik/gugik-orto-2025-rgb-0p25-d67-etap6/83839_1526300_N-34-94-B-d-4-2.tif",
+        "sha256": "c6b8aafb7a2971de73bab502c066ad9144930d93ee7fb204193ec557e4161dc9",
+        "downloaded_utc": "2026-12-01T06:39:06.164713+00:00"
+      }
+    ]
+  }
+}
