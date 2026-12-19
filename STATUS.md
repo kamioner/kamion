@@ -8605,3 +8605,5 @@ B-7802 — .NET Release 42/42 asercje, GIS 77/77, GUID unikalne. Raport artifact
 Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (6 przypadków Game.Tests.EditMode.B7802Tests w XML).
 B-8115: odczytano zasady, D102–107 i CargoFit. Brak BACKLOG-S100 i modelu. SDK 10.0.404.
 Dalej: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs.meta
+B-8115: model rozliczeń, próg D102, walidacja historii. Kopie 2 plików w proba.
+Dalej: dotnet run --project artifacts/codex-g105-b8115-s25/proba -c Release
