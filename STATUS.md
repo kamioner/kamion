@@ -8576,3 +8576,6 @@ Następny krok: Get-Content game/Assets/_Project/Gameplay/VeloPartsCable.cs (prz
 
 B-7204: 6 przypadków NUnit EditMode do odbioru D107.
 Następny krok: Copy-Item game/Assets/_Project/Gameplay/VeloPartsCable.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g96-b7204-s25/proba
+
+B-7204: offline 51/51 asercji, pytest 77/77. Unity UNVERIFIED, odbiór D107 z XML.
+Następny krok lidera: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g96-b7204-s25/WYNIKI.md
