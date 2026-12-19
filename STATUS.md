@@ -8579,3 +8579,5 @@ B-7110. Dwa przebiegi liniowe rozdzielają wybór zablokowanego ID od wyboru prz
 Następnie: git diff --check HEAD~1 HEAD
 B-7110. Dodano 6 przypadków NUnit EditMode.
 Następnie: dotnet run --project artifacts/codex-g95-b7110-s25/proba
+B-7110. Offline 9882/9882, GIS 77/77, raport i kopia dowodów zweryfikowane. Unity UNVERIFIED.
+Lider przy odbiorze fali po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
