@@ -8815,3 +8815,7 @@ Następny krok po napisaniu testów: `git add game/Assets/_Project/Tests/EditMod
 ### B-9006 · EditMode
 Game.Tests.B9006Tests zawiera 5 przypadków, w tym obcą taflę między pakietami. Kopie w proba.
 Następny krok po przygotowaniu próby: `dotnet run --project artifacts/codex-g114-b9006-s25/proba`
+
+### B-9006 · odbiór offline
+.NET 10.0.404 bez błędów i ostrzeżeń, 96/96 asercji, 77/77 testów GIS. Oba GUID unikalne w Assets.
+Unity UNVERIFIED. Lider po zbiorczym odbiorze D107: `Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.B9006Tests'`
