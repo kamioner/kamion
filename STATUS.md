@@ -8778,3 +8778,6 @@ Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g120-b
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S115. Baza 67ce9638f2 bez ShuttleChairLift. Wzorce: FossilTourLift, GlazeHoistTrips, B9605Tests.
 - Następny krok: zapisać game/Assets/_Project/Gameplay/ShuttleChairLift.cs i testy B9609Tests.
+
+- Krok 2. Model ShuttleChairLift: partie po masie i miejscach, pierwszy niemożliwy przewóz, GUID 25dd5fd9… i 0d4935f5….
+- Następny krok: `dotnet build` kopii w artifacts/codex-g120-b9609-s25/proba.
