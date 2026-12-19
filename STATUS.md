@@ -1,3 +1,17 @@
+## codex-g119-b9505-s25 · B-9505 Masa kursu
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md oraz docs/owner/BACKLOG-S114.md. Baza `d287d9fd55d70abd2e181cf5a7f911d5f21e61a9` bez `PotteryRunWeight` i `B9505Tests`. Jedyna zależność projektowa: `CargoFit.cs` (tylko odczyt).
+- Następny krok: zapisać `game/Assets/_Project/Gameplay/PotteryRunWeight.cs` oraz `.meta`.
+
+- Krok 2. Zapisano `game/Assets/_Project/Gameplay/PotteryRunWeight.cs` (GUID `5e909997978347628d3375e56e794fa6`) i `game/Assets/_Project/Tests/EditMode/B9505Tests.cs` (GUID `8f6b4c9fcef44942937eaa0a07df3cd3`). Commit kodu/testów: `81f541c65c6401e71c45e682ffce329f7b375b9e`. Oba GUID-y unikalne (`guid.log`, po `count=1`).
+- Następny krok: `dotnet build artifacts\codex-g119-b9505-s25\proba -c Release -warnaserror` oraz `dotnet run --project artifacts\codex-g119-b9505-s25\proba -c Release --no-build`.
+
+- Krok 3. Offline `.NET SDK 10.0.404` (`LangVersion=9.0`, `TreatWarningsAsErrors=true`): `proba.csproj` skompilował bezpośrednie kopie `CargoFit.cs`, `PotteryRunWeight.cs` i `B9505Tests.cs` (z minimalnym shimem NUnit) — 0 błędów, 0 ostrzeżeń (`build.log`, 4,98 s). Wynik: **8/8 przypadków, 99/99 asercji** (`offline.log`).
+- Następny krok: zapisać `artifacts/codex-g119-b9505-s25/WYNIKI.md` i skopiować dowody do `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g119-b9505-s25\`.
+
+- Krok 4. Zapisano `WYNIKI.md` i skopiowano dowody (`proba/`, `build.log`, `offline.log`, `guid.log`, `WYNIKI.md`) do `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g119-b9505-s25\`. Nie uruchamiano Unity (D107, `UNVERIFIED`) ani testów GIS (>10 s, ograniczenie `agy` dla zadań w tle; brak zmian w Pythonie/GIS).
+- Następny krok dla lidera: `git merge --no-ff codex-g119-b9505-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (potwierdzić 8 przypadków `Game.Tests.EditMode.B9505Tests` w XML).
+
 ## codex-g110-b8608-s25 · B-8608 Dodatkowy odbiór
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md oraz docs/owner/BACKLOG-S105.md. Brak LibraryRunDetour i B8608Tests. Jedyna zależność zewnętrzna: CargoFit.cs (tylko odczyt).
