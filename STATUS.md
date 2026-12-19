@@ -8572,3 +8572,5 @@ B-7402 | Przed zmianą brak modelu i testów. GIS 77/77. D102–107 przeczytane,
 Następnie: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
 B-7402 | Model i kopie .NET, kompilacja checked bez ostrzeżeń i błędów.
 Następnie: dotnet run --project artifacts/codex-g98-b7402-s25/proba
+B-7402 | 17 przypadków NUnit skompilowanych, 1314 asercji offline PASS. GUID unikalne.
+Następnie: git rev-parse HEAD
