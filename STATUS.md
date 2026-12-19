@@ -8684,3 +8684,6 @@ Następny krok po skopiowaniu źródeł — dotnet run --project artifacts/codex
 
 B-9302 — dolne ograniczenia dla ciężkich boi i pomijanie pełnych skrzyń.
 Następny krok — Copy-Item game/Assets/_Project/Gameplay/RegattaBuoyCrate.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g117-b9302-s25/proba
+
+B-9302 — 48/48 asercji offline, 77/77 GIS. Raport artifacts/codex-g117-b9302-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po zajęciu slotu sprawdza 8 przypadków w XML — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
