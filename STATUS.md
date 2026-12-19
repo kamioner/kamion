@@ -8589,3 +8589,5 @@ B-7210 — Model z walidacją, trzema kontrolowanymi sumami czasu i rankingiem p
 Następnie: Get-Content game/Assets/_Project/Gameplay/VeloPartsDetour.cs
 B-7210 — 7 przypadków NUnit EditMode, oba nowe GUID. Odbiór Unity odroczony D107.
 Następnie: dotnet new console -o artifacts/codex-g96-b7210-s25/proba --no-restore
+B-7210 — .NET Release 80/80 asercji, GIS 77/77. Raport w artifacts/codex-g96-b7210-s25/WYNIKI.md.
+Następnie (lider, zbiorczy odbiór D107): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
