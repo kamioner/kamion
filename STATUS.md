@@ -8636,3 +8636,6 @@ Następnie `& 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'
 
 ## tile-podlaskie-092-156-r3-s25 — Świat context i eksport trasy
 Następnie `& 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-092-156`
+
+## tile-podlaskie-092-156-r3-s25 — 1847 m trasy, testy 75 OK 2 pominięte
+Następnie `& 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-092-156 --out artifacts/tile-podlaskie-092-156-r3-s25/route_obstacles.json`
