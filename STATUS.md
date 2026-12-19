@@ -8658,3 +8658,6 @@ Następny krok — git show main:game/Assets/_Project/Gameplay/CargoFit.cs
 
 Fala 115 — S110 i 15 kart, 60 różnych ścieżek, brak kolizji z 1887 kartami.
 Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
+
+Fala 115 — 77/77 testów GIS, 15/15 zleceń zweryfikowanych i wpisanych raz. Raport w artifacts/codex-game-triage115-s25/WYNIKI.md.
+Następny krok lidera po scaleniu — Get-Content artifacts/codex-game-triage115-s25/sciezki.txt | ForEach-Object { git cat-file -e HEAD:$_ }
