@@ -8597,3 +8597,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/MiniGolfClubs.cs (testy B7812Te
 
 B-7812 · Dodano 7 przypadków NUnit EditMode, oba pliki mają nowe GUID.
 Dalej: dotnet run --project artifacts/codex-g102-b7812-s25/proba -c Release (po przygotowaniu kopii).
+
+B-7812 · Offline 7/7, 44 asercje, budżety 77/77. Unity UNVERIFIED do odbioru D107 z XML.
+Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g102-b7812-s25/WYNIKI.md
