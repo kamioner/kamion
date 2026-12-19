@@ -8574,3 +8574,5 @@ B-6902 · Offline 91/91, GIS 77/77, C:/Users/matma/Documents/Claude/kamion/artif
 ### B-7504 · rozpoznanie
 Baza a259c233, brak modelu i testów. Sprawdzono CargoFit i D102–107. BACKLOG-S94 nieobecny.
 Dalej po dodaniu modelu i metadanych: `git add game/Assets/_Project/Gameplay/ClockDialSlots.cs* STATUS.md`.
+B-7504 · Fit liczy prefiks i wolne mm, sprawdza cały manifest. Compatible bez Load oznacza brak miejsca na osłony.
+Dalej: `dotnet new console --no-restore -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g99-b7504-s25/proba`.
