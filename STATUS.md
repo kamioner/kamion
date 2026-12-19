@@ -8655,3 +8655,6 @@ Następnie `Get-FileHash 'C:/Users/matma/Documents/Claude/kamion/artifacts/produ
 ## Fala 115 — rezerwacja
 S50 zajęty. Zarezerwowano B-9101–9115 dla S110.
 Następny krok — git show main:game/Assets/_Project/Gameplay/CargoFit.cs
+
+Fala 115 — S110 i 15 kart, 60 różnych ścieżek, brak kolizji z 1887 kartami.
+Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
