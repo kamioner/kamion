@@ -8572,3 +8572,4 @@ B-6902 · 20 przypadków NUnit. Dalej po przygotowaniu próby: dotnet run --proj
 B-6902 · Offline 91/91, GIS 77/77, C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g93-b6902-s25/WYNIKI.md. Unity UNVERIFIED. Po odbiorze fali: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B6902Tests'
 Fala 97 | Po fast-forward do a259c23303 zarezerwowano B-7301–7315. Dalej: Get-Content docs/owner/BACKLOG-S93.md
 G97 | S92 gotowy, 15 niezależnych modeli. Dalej: git grep BalloonMeet -- game/Assets/_Project
+G97 | 15 kart, 60 ścieżek bez kolizji w 1627 plikach. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
