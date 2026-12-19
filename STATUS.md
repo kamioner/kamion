@@ -8824,3 +8824,10 @@ Dodano 11 przypadków NUnit i skopiowano trzy źródła do proba.
 Następnie `dotnet build artifacts/codex-g114-b9004-s25/proba -c Release -warnaserror` po utworzeniu projektu próby.
 .NET SDK 10.0.404 Release bez ostrzeżeń i błędów. NUnit offline 11/11, 45 asercji. GUID unikalne, kopie zgodne SHA-256. Dowody w artifacts/codex-g114-b9004-s25/WYNIKI.md.
 D107 Unity UNVERIFIED. Lider przy odbiorze fali po zajęciu slotu: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` i kontrola XML Game.Tests.EditMode.B9004Tests.
+
+## codex-g121-b9708-s25 · B-9708 Otwarcie stołów przed meczem
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md (BACKLOG-S116 nie istnieje w bazie). Wzorce: ShuttleCaseBond, ShuttleCourtRelease, TableTennisRepairBatch (worktree g121-b9713). Jedyna zależność: CargoFit.cs (odczyt).
+- Krok 2. Zapisano `game/Assets/_Project/Gameplay/TableTennisTableDeadline.cs` (GUID `01a9edc88670494b9806351a20f63f3a`) — czas gotowości stołu = najpóźniejszy przyjazd wymaganych palet + montaż, zapas = start meczu − gotowość; strumień przyjazdów (późniejsze zdarzenie wygrywa), remisy po ID ordinal; Outcome FitBlocked/InvalidData/Infeasible/Ready; CargoFit.Check(Pallets, declared) przed walidacją. Oba GUID-y unikalne w repo (git grep 0 trafień).
+- Krok 3. Zapisano `game/Assets/_Project/Tests/EditMode/B9708Tests.cs` (GUID `160789c342914e738b9d0937ebda8cc4`) — 8 przypadków NUnit: typowy dokładny wynik, spóźniona wspólna paleta, próba graniczna (montaż = start meczu, zapas 0), braki + remis ordinal, błędne dane, przepełnienie, 3 werdykty CargoFit (bramka przed walidacją), kolejność zdarzeń + powtarzalność bez mutacji wejścia.
+- Następny krok: offline proba .NET (`dotnet build artifacts/codex-g121-b9708-s25/proba`) z kopiami modelu i CargoFit, potem testy GIS przez wgpy.cmd, WYNIKI.md, commit.
