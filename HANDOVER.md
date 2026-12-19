@@ -529,6 +529,18 @@ aw\derived\<kafel> /MIR` dla każdego przebudowanego kafla; przed reimportem spr
 - 22.11 01:2x (s24) :17 — 4 agentów wznowionych po limicie pracuje.
 - 22.11 :xx (s24) **Scalony monuments-s24 (ADR 0325)**: figura Zygmunta Augusta (2380 tris, kryza/korona/łańcuchy/płaszcz bez rąk — jak rzeźba; twarz toporna, w cieniu ciemna), bruk Placu Czarnieckiego: granit w romby z czerwonymi pasami (krata 2,255 m / 53,75° z ortofoto), tekstury +16,6 MB High; EditMode 1412/0. Kafle NIE synchronizowane (fala 6 przebudowuje bez tego kodu → knyszyn/tykocin do przebudowy po fali). Do usunięcia ręcznie: C:\artifacts\monuments-s24 (rendery Blendera poza repo, blokada zabezpieczeń). Pozostali: regen-wave-6, road-surface, banks-verges.
 - 22.11 :17 (s24) — 3 agentów w toku (fala 6/build #4, road-surface, banks-verges).
+- **19.12 13:13 (auto-merge)** scalono 4, pominięto 2 (konflikty).
+- **19.12 12:50 (auto-merge)** scalono 8, pominięto 2 (konflikty).
+- **19.12 12:23 (auto-merge)** scalono 14, pominięto 2 (konflikty).
+- **19.12 11:54 (auto-merge)** scalono 15, pominięto 2 (konflikty).
+- **19.12 11:25 (auto-merge)** scalono 15, pominięto 2 (konflikty).
+- **19.12 10:56 (auto-merge)** scalono 16, pominięto 2 (konflikty).
+- **19.12 10:27 (auto-merge)** scalono 14, pominięto 2 (konflikty).
+- **19.12 09:57 (auto-merge)** scalono 20, pominięto 2 (konflikty).
+- **19.12 09:30 (właściciel):** do północy maks. 2 procesy Codex naraz, od 20.12 00:00 15 non stop. runner5 czyta limit z artifacts/lead-s25/max.txt (teraz 2). max-switch.sh o 00:00 wpisze 15. Jeśli demon padnie, wpisać ręcznie `echo 15 > artifacts/lead-s25/max.txt`.
+- **19.12 09:20 (lider s25):** ula przekroczyło spend cap ok. 09:14, każde nowe zlecenie od razu exit=1. codex-home.txt przełączony na C:\Users\matma\.codex-2 (matmaxalez94), test ok, nowe zlecenia startują. spendcap-requeue przenosi nieudane. Etap 1–2: 556/573, r3 w toku.
+- **19.12 08:33 (auto-merge)** scalono 10, pominięto 2 (konflikty).
+- **19.12 07:09 (auto-merge)** scalono 22, pominięto 2 (konflikty).
 - **19.12 06:55 (lider s25):** 25 zleceń produkty* miało konflikt na docs/produkty-podlasie-s25.md (wspólny dziennik). merge.sh scala teraz ten plik metodą union, 25 zleceń scalono ręcznie. 5 starych gałęzi tile-podlaskie (069-118, 088-151, 089-153, 090-138, 091-136) zostaje niescalonych, bo w main są nowsze wersje. luki-s25 exit=0, 21 zleceń r3 w kolejce.
 - **19.12 06:20 (auto-merge)** scalono 32, pominięto 27 (konflikty).
 - **19.12 05:22 (auto-merge)** scalono 61, pominięto 26 (konflikty).
