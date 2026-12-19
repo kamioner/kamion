@@ -2,6 +2,8 @@
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107, BACKLOG-S115. Model `game/Assets/_Project/Gameplay/ShuttleCaseBond.cs` (krotka Fit/Outcome/Result jak RegattaCrateBond; potrącenie min(damage, kaucja), brak = cała kaucja; wiersze w kolejności protokołu, reszta po ID ordinal) + `Tests/EditMode/B9615Tests.cs`, oba .meta z unikalnymi GUID. Commit `806a641b68`.
 - Następny krok: proba offline .NET — `cd artifacts/codex-g120-b9615-s25 && dotnet build proba -c Release -warnaserror && dotnet run --project proba -c Release --no-build`.
+- Krok 2. Proba offline zielona: build 0 błędów/0 ostrzeżeń (`-warnaserror`), run 5/5 PASS i 75 asercji (`proba/../offline.log`, `build.log`). GIS 77/77 passed, exit 0 (`gis.log`).
+- Następny krok: WYNIKI.md + kopia artefaktów do `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g120-b9615-s25\` i końcowy commit.
 
 ## codex-b916-s25 · profil jakości Gate 3
 
