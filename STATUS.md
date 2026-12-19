@@ -8594,3 +8594,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-7908 — PaneRescueRoad, kontrola CargoFit, walidacja i wybór w jednym przebiegu.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/PaneRescueRoad.cs
+
+B-7908 — przygotowano 7 przypadków NUnit EditMode, bez uruchamiania Unity.
+Następny krok: dotnet new console --no-restore -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g103-b7908-s25\proba
