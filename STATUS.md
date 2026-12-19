@@ -8570,3 +8570,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-7011 · Model porównuje podpisane decyzje, zachowuje pierwszy wpis i wydziela konflikty. Przed zmianą brak obu plików C#.
 Następnie przygotować testy i kopię offline. Komenda: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/DetourReceipt.cs artifacts/codex-g94-b7011-s25/proba
+
+B-7011 · 5 przypadków NUnit przygotowanych do odbioru. Kopie źródeł w proba.
+Następnie po dopisaniu programu kontrolnego: dotnet run --project artifacts/codex-g94-b7011-s25/proba
