@@ -8574,3 +8574,5 @@ B-7408 | Model z unią opadów, walidacją i 2 nowymi GUID sprawdzonymi w game.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/BookRelayDryTransfer.cs artifacts/codex-g98-b7408-s25/proba
 B-7408 | 6 przypadków NUnit EditMode i kopie do próby .NET.
 Dalej: dotnet run --project artifacts/codex-g98-b7408-s25/proba -c Release
+B-7408 | Offline 6/6, 38 asercji, GIS 77/77. Raport i 7 plików dowodów skopiowane i zgodne SHA-256. Unity UNVERIFIED.
+Dalej po zbiorczym odbiorze: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B7408Tests'
