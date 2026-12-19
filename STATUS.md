@@ -3,7 +3,8 @@
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S109. Brak GlazingRackReplacement i B9012Tests. Model: wolne tafle do uszkodzonych przy zgodności szerokości, wysokości bez obrotu, grubości i powłoki; każda tafla raz; braki zwracane. Dwa zgłoszenia o jeden zamiennik: wcześniejsze zdarzenie, remis ID ordinal. Bez CargoFit i bez innych kart.
 - Krok 2. Zapisano GlazingRackReplacement.cs (GUID a366dc65fc4f441987570119acaa4c8c). Zgodność W×H bez obrotu, grubość i powłoka; kolejność minut, remis ID ordinal; zamiennik ordinal; braki w porządku zdarzeń; masa przydziału checked. InvalidInput oddzielone od NoSolution. Wejście kopiowane.
 - Krok 3. Zapisano B9012Tests.cs (GUID c522ba62615144409813dd0ea01f2f16), 7 przypadków NUnit: typowy wynik, dwa zgłoszenia o jeden zamiennik, brak obrotu/grubości/powłoki, puste listy, wadliwe wejście, powtarzalność i niezmienność, maksimum masy i minuty.
-- Następny krok: skopiować źródła do `artifacts/codex-g114-b9012-s25/proba` i uruchomić `dotnet build artifacts/codex-g114-b9012-s25/proba -c Release -warnaserror`.
+- Krok 4. Kompilacja .NET 0/0, NUnit 7/7, offline 169/169, GIS 77/77 w 182,70 s. GUID-y unikalne. Raport: artifacts/codex-g114-b9012-s25/WYNIKI.md. Unity UNVERIFIED.
+- Następny krok dla lidera: `git merge --no-ff codex-g114-b9012-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
 
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
 
