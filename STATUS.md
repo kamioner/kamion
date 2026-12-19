@@ -8569,3 +8569,7 @@ Dalej: `New-Item game/Assets/_Project/Tests/EditMode/B6812Tests.cs -ItemType Fil
 ### B-6812 · NUnit
 Game.Tests.EditMode.B6812Tests, 7 przypadków do odbioru D107.
 Dalej: `Copy-Item game/Assets/_Project/Gameplay/BerryTrace.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g92-b6812-s25/proba`
+
+### B-6812 · odbiór offline
+.NET 7/7, 38 asercji, GIS 77/77. Raport artifacts/codex-g92-b6812-s25/WYNIKI.md. Unity UNVERIFIED do zbiorczego XML.
+Dalej (lider po integracji i zajęciu slotu): `pwsh scripts/test.ps1 -Platform EditMode`
