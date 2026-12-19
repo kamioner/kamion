@@ -1,6 +1,11 @@
 - Krok 3. Proba offline w artifacts/codex-g111-b8707-s25/proba (kopie SHA-256 zgodne): .NET SDK 10.0.404 build 0 błędów/0 ostrzeżeń, 10/10 przypadków i 48/48 asercji (build.log, offline.log). GIS 77/77 w 170,50 s (gis.log, przez pwsh + wgpy.cmd).
 - Następny krok: WYNIKI.md w artifacts/codex-g111-b8707-s25, commit i kopia dowodów do C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g111-b8707-s25. Unity UNVERIFIED (D107).
 
+## codex-g111-b8707-s25 · B-8707 Zasięg agregatu — GOTOWE
+
+- Krok 4. WYNIKI.md zapisany w worktree i skopiowany do C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g111-b8707-s25 (WYNIKI.md, build.log, offline.log, gis.log, proba/ z kopiami SHA-256 zgodnymi). Ostatni commit 3caf86d12f. Unity nie uruchamiano (D107) — UNVERIFIED.
+- Następny krok dla lidera: `git merge --no-ff codex-g111-b8707-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` i w XML 10 przypadków Game.Tests.EditMode.B8707Tests.
+
 ## codex-g111-b8707-s25 · B-8707 Zasięg agregatu
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S106 (B-8707). Wzorce: GelatoReserve, DairyReserve, BerryAxleStops; CargoFit tylko odczyt. Brak DairyHaulRange i B8707Tests na starcie.
