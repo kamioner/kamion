@@ -6,6 +6,9 @@
 - Krok 2. Zapisano DairyHaulLayer.cs (GUID db03426b88cf4541be36b7507d9ed240). Siatka w obu orientacjach, warstwy z wysokości, limit masy z tarą; równa pojemność zostawia układ bez obrotu. CargoFit Pallets|Refrigeration przed walidacją.
 - Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B8702Tests.cs` oraz `.meta`.
 
+- Krok 3. Zapisano B8702Tests.cs (GUID c94900151685477da639ed91ce6f4f24), 7 przypadków NUnit: wynik typowy, granica masy, remis bez obrotu, trzy werdykty CargoFit, błędne dane vs niewykonalność, dokładna wysokość, powtarzalność.
+- Następny krok: `dotnet build artifacts/codex-g111-b8702-s25/proba -c Release -warnaserror`
+
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S115. Brak ShuttleCourtRelease i B9611Tests. Model: pierwsza minuta kompletu kategorii kortu po odbiorach częściowych; niegotowe z brakami. CargoFit tylko odczyt.
