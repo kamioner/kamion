@@ -8626,3 +8626,6 @@ Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd too
 
 ## tile-podlaskie-067-106-r3-s25 — build_world zakończony
 Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-067-106
+
+## tile-podlaskie-067-106-r3-s25 — Eksport 1031 punktów, KRTG w dowodach
+Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-067-106 --out artifacts/tile-podlaskie-067-106-r3-s25/obstacles.json
