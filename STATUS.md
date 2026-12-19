@@ -8568,3 +8568,4 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 B-5905 · GIS 77/77, raport artifacts/codex-g83-b5905-s25/WYNIKI.md. Unity UNVERIFIED.
 Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5905Tests'
 B-6902 · Model FIFO z tarą i CargoFit. Dalej: Copy-Item game/Assets/_Project/Gameplay/{CargoFit,FlaxOilPickup}.cs proba/ (bash w katalogu roboczym z podstawioną ścieżką proba).
+B-6902 · 20 przypadków NUnit. Dalej po przygotowaniu próby: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g93-b6902-s25/proba -c Release
