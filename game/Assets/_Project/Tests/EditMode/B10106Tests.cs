@@ -134,6 +134,24 @@ namespace Game.Tests.EditMode
             Assert.AreEqual("L-b", result.Assignments[1].LotId);
             Assert.AreEqual(0L, result.Assignments[1].LotRemainingAfter);
             CollectionAssert.AreEqual(new[] { "L-a", "L-b" }, result.AssignedLotIds);
+
+            // Single smaller lot also remains completely untouched after a failed reservation.
+            var singleLot = HandballBibLots.Evaluate(
+                Pallets,
+                new[] { new Lot("L-only", "green", 3L) },
+                new[]
+                {
+                    new Request("R-too-big", "T-1", "green", 4L),
+                    new Request("R-fits-full", "T-2", "green", 3L)
+                });
+            Assert.AreEqual(Status.Shortage, singleLot.State);
+            Assert.AreEqual(1, singleLot.Undelivered.Count);
+            Assert.AreEqual("R-too-big", singleLot.Undelivered[0].RequestId);
+            Assert.AreEqual(3L, singleLot.Undelivered[0].LargestAvailableLotInColor);
+            Assert.AreEqual(1, singleLot.Assignments.Count);
+            Assert.AreEqual("R-fits-full", singleLot.Assignments[0].RequestId);
+            Assert.AreEqual("L-only", singleLot.Assignments[0].LotId);
+            Assert.AreEqual(0L, singleLot.Assignments[0].LotRemainingAfter);
         }
 
         [Test]
@@ -141,34 +159,35 @@ namespace Game.Tests.EditMode
         {
             var lots = new[]
             {
-                new Lot("LOT-a", "red", 6L),
+                new Lot("LOT-a", "red", 12L),
                 new Lot("LOT-B", "red", 5L),
-                new Lot("LOT-c", "red", 8L)
+                new Lot("LOT-c", "red", 6L)
             };
             var requests = new[]
             {
-                // Shrinks LOT-c from 8 to 2; now LOT-c is smaller than LOT-a (6) and LOT-B (5).
-                new Request("R-1", "T-1", "red", 6L),
-                // Exact fit on shrunk LOT-c (2), not LOT-B (5).
-                new Request("R-2", "T-2", "red", 2L),
-                // Shrinks LOT-a from 6 to 5; ties with LOT-B (5).
-                new Request("R-3", "T-3", "red", 1L),
-                // Ordinal tie-break: 'B' < 'a', so LOT-B is selected.
-                new Request("R-4", "T-4", "red", 5L)
+                // Only LOT-a (12) can satisfy 7; remaining becomes 5 (ties LOT-B).
+                new Request("R-1", "T-1", "red", 7L),
+                // Tie at 5 between LOT-B and shrunk LOT-a; ordinal 'B' < 'a' picks LOT-B.
+                new Request("R-2", "T-2", "red", 5L),
+                // Picks shrunk LOT-a (5) over untouched LOT-c (6).
+                new Request("R-3", "T-3", "red", 5L),
+                // Exact fit on LOT-c (6).
+                new Request("R-4", "T-4", "red", 6L)
             };
 
             var result = HandballBibLots.Evaluate(Pallets, lots, requests);
 
             Assert.AreEqual(Status.Complete, result.State);
             Assert.AreEqual(0, result.Undelivered.Count);
-            Assert.AreEqual(19L, result.TotalInitialBibs);
-            Assert.AreEqual(14L, result.TotalAssignedBibs);
-            Assert.AreEqual(5L, result.TotalRemainingBibs);
+            Assert.AreEqual(23L, result.TotalInitialBibs);
+            Assert.AreEqual(23L, result.TotalAssignedBibs);
+            Assert.AreEqual(0L, result.TotalRemainingBibs);
             CollectionAssert.AreEqual(
-                new[] { "LOT-c", "LOT-c", "LOT-a", "LOT-B" },
+                new[] { "LOT-a", "LOT-B", "LOT-a", "LOT-c" },
                 result.AssignedLotIds);
+            Assert.AreEqual(5L, result.Assignments[0].LotRemainingAfter);
             Assert.AreEqual(0L, result.Assignments[1].LotRemainingAfter);
-            Assert.AreEqual(5L, result.Assignments[2].LotRemainingAfter);
+            Assert.AreEqual(0L, result.Assignments[2].LotRemainingAfter);
             Assert.AreEqual(0L, result.Assignments[3].LotRemainingAfter);
         }
 
