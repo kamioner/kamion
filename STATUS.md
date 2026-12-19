@@ -8573,3 +8573,5 @@ B-6902 · Offline 91/91, GIS 77/77, C:/Users/matma/Documents/Claude/kamion/artif
 
 B-7110. Sprawdzono D102–107 i CargoFit. Brak BACKLOG-S90 i modelu na bazie.
 Następnie: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
+B-7110. Dodano model z walidacją i numeracją od 1.
+Następnie: git diff HEAD~1 -- game/Assets/_Project/Gameplay
