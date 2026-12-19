@@ -8570,3 +8570,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-6909 · Rezerwacja kartonów według terminu i ID z kontrolą CargoFit
 Dalej: Get-Content game/Assets/_Project/Gameplay/FlaxOilLots.cs
+
+B-6909 · Osiem przypadków NUnit EditMode dla partii oleju
+Dalej: dotnet run --project artifacts/codex-g93-b6909-s25/proba
