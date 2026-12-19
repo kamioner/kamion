@@ -8807,3 +8807,6 @@ Następnie lider: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 - Krok 2. Zapisano DairyHaulPick.cs (GUID 665f62dcf949455a9bbb22a0840b4eb8). FEFO po ExpiryMinute, remis ID ordinal. Partia z ExpiryMinute == pickup zostaje. CargoFit przed walidacją; Unknown/Incompatible bez wyniku. Niedobór = Shortage, błędne dane = wyjątek.
 - Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B8701Tests.cs` oraz `.meta`.
+
+- Krok 3. Zapisano B8701Tests.cs (GUID 912dca5a0a6f4bf7b778e67595d5e086), 7 przypadków NUnit: typowy FEFO, granica wygaśnięcia przy odbiorze, niedobór, remis ordinal i int.MaxValue, trzy werdykty CargoFit, błędne dane, powtarzalność.
+- Następny krok: skopiować model i CargoFit do `artifacts/codex-g111-b8701-s25/proba` i `dotnet build artifacts/codex-g111-b8701-s25/proba -c Release -warnaserror`.
