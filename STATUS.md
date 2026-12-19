@@ -8588,3 +8588,6 @@ Dalej: New-Item -ItemType Directory -Force C:/Users/matma/Documents/Claude/kamio
 
 B-7707 · Przygotowano 25 przypadków NUnit i kopie do próby D107.
 Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g101-b7707-s25/proba
+
+B-7707 · Offline 25/25, 72 asercje, budżety 77/77. Raport C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g101-b7707-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej po zbiorczym odbiorze lidera: Select-String -Path '<plik-EditMode.xml>' -Pattern 'Game.Tests.EditMode.B7707Tests'
