@@ -8838,3 +8838,6 @@ D107 Unity UNVERIFIED. Lider przy odbiorze fali po zajęciu slotu: `pwsh scripts
 
 - Krok 4. Offline `.NET SDK 10.0.404` (`LangVersion=9`, `TreatWarningsAsErrors=true`): kompilacja 0 błędów i 0 ostrzeżeń; NUnit 9/9 PASS, 152 asercje. GUID-y unikalne (`guid.log`). Kopie SHA-256 zgodne (`sha256.log`).
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 5. GIS przez `wgpy.cmd`: 77 passed in 114.91s (`budget.log`). Raport: `artifacts/codex-g119-b9515-s25/WYNIKI.md`. Unity UNVERIFIED (D107). Bez Unity, build_world i visual-qa.
+- Następny krok dla lidera: `git merge --no-ff codex-g119-b9515-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 9 przypadków `Game.Tests.EditMode.B9515Tests`).
