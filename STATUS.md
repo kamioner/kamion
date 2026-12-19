@@ -8773,3 +8773,8 @@ B-9601 WIP NUnit Game.Tests.EditMode.B9601Tests, 7 przypadkow.
 Dalej: dotnet new console -o artifacts/codex-g120-b9601-s25/proba
 B-9601 .NET 22252/22252, GIS 77/77. Unity UNVERIFIED (D107).
 Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g120-b9601-s25/WYNIKI.md
+
+## codex-g110-b8601-s25 · B-8601 LibraryRunHold (rezerwacje czytelników)
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06*, D102–D107 i BACKLOG-S105. Wzorcem konwencje z LibraryHoldQueue.cs, RailExpoFee.cs i ShuttleRacketLoan.cs. Napisano game/Assets/_Project/Gameplay/LibraryRunHold.cs (okno [od, do), kolejność (minuta, ID ordinal), werdykt CargoFit przed walidacją, wyjątki dla błędnych danych, NoSolution przy 0 egzemplarzy) oraz game/Assets/_Project/Tests/EditMode/B8601Tests.cs (7 przypadków: wynik typowy, próba graniczna 2 osoby/1 egzemplarz, granice okna, 3 werdykty CargoFit, błędne dane, NoSolution, powtarzalność) z unikalnymi GUID .meta.
+- Następny krok: `dotnet build artifacts/codex-g110-b8601-s25/proba -c Release -p:UseSharedCompilation=false` po przygotowaniu próby offline, potem `dotnet run --project artifacts/codex-g110-b8601-s25/proba -c Release --no-build`.
