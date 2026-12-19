@@ -8868,3 +8868,10 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 
 - Krok 5. GIS przez `cmd //c "C:/.../wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py"` → 77 passed in 87,79 s (`gis.log`). Napisano `artifacts/codex-g121-b9711-s25/WYNIKI.md` + `sha256.txt` (SHA-256 kodu i proby). Unity UNVERIFIED (D107).
 - Następny krok dla lidera: `git merge --no-ff codex-g121-b9711-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 7 przypadków `Game.Tests.EditMode.B9711Tests`).
+
+## codex-g122-b9814-s25 · B-9814 Kaucje za siatki
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S117.md oraz wzorce fali S122 (VolleyballNetKits/B9801Tests, CargoFit.cs tylko odczyt). Brak VolleyballNetBond i B9814Tests.
+- Krok 2. Zapisano `game/Assets/_Project/Gameplay/VolleyballNetBond.cs` + `.meta` (GUID `175b04469d224f8cbdfbfefc5d2b005e`, unikalny w repo). Model: kaucja z manifestu (grosze), zwroty do chwili rozliczenia włącznie (minuty ciągłe), ponowny zwrot w oknie → InvalidData, potrącenie ograniczone do kaucji, zachowanie sumy (released+retained=bond), CargoFit.Check(Pallets) przed walidacją, kolejność zdarzeń w tej samej minucie zachowana (stabilny sort), remisy wyników po ID ordinal, arytmetyka checked, wejście niezmieniane.
+- Krok 3. Zapisano `game/Assets/_Project/Tests/EditMode/B9814Tests.cs` + `.meta` (GUID `4780e9e876284b8fb86438f93e05b55a`, unikalny), 6 przypadków NUnit EditMode: typowy wynik dokładny, próba graniczna (koszt uszkodzenia > kaucja jednej siatki), pusty manifest, błędne dane (ID/odwołania/zakresy/overflow/powtórny zwrot), trzy werdykty CargoFit, powtarzalność + ordinal +niemutowanie. Unity nie uruchamiano (D107).
+- Następny krok: proba offline — skopiować VolleyballNetBond.cs + CargoFit.cs + B9814Tests.cs do `artifacts/codex-g122-b9814-s25/proba/`, `dotnet build -c Release -warnaserror`, `dotnet run` (asercje offline), logi `build.log`/`offline.log`, SHA-256 i GUID-y.
