@@ -8625,3 +8625,5 @@ tile-podlaskie-109-063-r3-s25 — build_region offline z indeksami fali. Dalej: 
 tile-podlaskie-109-063-r3-s25 — Oś kontrolna W-N i kamery. Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-109-063 --check-route
 
 tile-podlaskie-109-063-r3-s25 — Kontrola W-N i N-W. Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-109-063 --context --refresh-restrictions
+
+tile-podlaskie-109-063-r3-s25 — 128 chunków, far_field GEOS FAIL, eksport 133 m, testy 75 OK 2 skip. Dalej: wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-109-063 --out route_obstacles.json
