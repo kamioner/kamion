@@ -8657,3 +8657,6 @@ Następny krok: Get-Content game/Assets/_Project/Gameplay/ReliefMapDoor.cs
 
 B-8806: 5 przypadków NUnit EditMode przygotowanych do odbioru.
 Następny krok: dotnet run --project artifacts/codex-g112-b8806-s25/proba
+
+B-8806: offline 36/36, GIS 77/77. Raport artifacts/codex-g112-b8806-s25/WYNIKI.md. Unity UNVERIFIED (D107).
+Następny krok lidera po odbiorze fali: Select-String -Path artifacts/logs/*.xml -Pattern 'Game.Tests.EditMode.B8806Tests'
