@@ -8655,3 +8655,7 @@ Następnie `Get-FileHash 'C:/Users/matma/Documents/Claude/kamion/artifacts/produ
 ## G113 · rezerwacja S108
 Na 8424b7cf56 potwierdzono CargoFit i zajęte S50. Zarezerwowano B-8901–8915 przed pisaniem kart.
 Następnie sprawdź zakres poleceniem `Get-Content artifacts/codex-game-triage113-s25/rezerwacje.txt -Tail 15`.
+
+## G113 · S108
+15 kart i 15 task.md, 60 rozłącznych ścieżek, bez kolizji w 90 plikach kart. D107 offline.
+Następnie sprawdź kolejkę poleceniem Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s25/queue.txt' -Tail 15
