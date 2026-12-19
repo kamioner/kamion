@@ -8729,3 +8729,19 @@ B-8505: .NET 10 bez ostrzeżeń, 2075 asercji OK, 512 grafów, oba GUID unikalne
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 B-8505: 77 testów GIS OK. Raport i próba w artifacts/codex-g109-b8505-s25. Unity UNVERIFIED.
 Następnie lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+tile-podlaskie-124-100-r3-s25 ADR 0604. CheckOnly 0, 9 plików, LFS bez wskaźników. Baza 414a98a562.
+Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-124-100 -CacheRoot F:\kamion-archiwum\cache-prep\podlaskie-124-100
+tile-podlaskie-124-100-r3-s25 staging 9/9 na D: (cel junction), osobne osm/gugik/derived. Ingest 1 kieruje na offline-index.
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-124-100 --offline-index
+tile-podlaskie-124-100-r3-s25 GRID1 2025, PRG, 129 wezlow, 156 krawedzi, 230 budynkow
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-124-100-r3-s25
+tile-podlaskie-124-100-r3-s25 DK65 i punkty QA
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-124-100,podlaskie-123-100
+tile-podlaskie-124-100-r3-s25 Pierwszy eksport 827 m, kolizja 818 m przy szlabanie 279996617
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-124-100-r3-s25
+tile-podlaskie-124-100-r3-s25 DK65 do skrzyzowania przed szlabanem
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py
+tile-podlaskie-124-100-r3-s25 scalono main, zachowano oba dzienniki. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py
+tile-podlaskie-124-100-r3-s25 pytest 75 OK, 2 skipped. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/edge_closures_check.py podlaskie-124-100
+tile-podlaskie-124-100-r3-s25 szew W 5 dróg 0 FAIL, produkty revisions/330ab3e13f625276c7c25acbfde922256ae3980d zweryfikowane SHA. Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-124-100-r3-s25/audit.log'
+tile-podlaskie-124-100-r3-s25 raport i ADR 0604, odbiór playera oczekuje. Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-124-100-r3-s25/WYNIKI.md'
