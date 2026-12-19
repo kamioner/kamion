@@ -8655,3 +8655,5 @@ Następnie `Get-FileHash 'C:/Users/matma/Documents/Claude/kamion/artifacts/produ
 ### B-8513 · codex-g109-b8513-s25
 Sprawdzono D102–D107 i CargoFit. Brak BACKLOG-S104 w gałęzi. Model i testy do dodania.
 Dalej: `Get-Content game/Assets/_Project/Gameplay/CargoFit.cs.meta`
+B-8513 · Replay odtwarza ruchy, raportuje konflikty i grupuje odbiory ordinal. Brak sumowania liczb, indeks ograniczony przez Count.
+Dalej: `dotnet new console -o artifacts/codex-g109-b8513-s25/proba --no-restore`
