@@ -8588,3 +8588,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/CulletBay.cs
 
 B-7709 | 8 przypadków NUnit EditMode, kopie źródeł do próby D107.
 Następnie: dotnet run --project artifacts/codex-g101-b7709-s25/proba
+
+B-7709 | D107 offline 110/110 asercji, GIS 77/77. Unity UNVERIFIED. Lider sprawdza XML z 8 przypadkami po odbiorze fali.
+Następnie: Select-String -Path artifacts/**/*.xml -Pattern 'Game.Tests.EditMode.B7709Tests'
