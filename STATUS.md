@@ -8609,3 +8609,6 @@ Następnie sprawdź kontrakt przed testami: Get-Content game/Assets/_Project/Gam
 
 B-8306 — 7 przypadków NUnit EditMode do odbioru fali.
 Następnie: dotnet new console -o artifacts/codex-g107-b8306-s25/proba --no-restore
+
+B-8306 — .NET Release 10028/10028, oba GUID unikalne w game.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
