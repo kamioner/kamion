@@ -1,3 +1,8 @@
+## codex-ktl-q4-06-s25 · cienie i osadzenie drzew
+
+- Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, ADR 0546, raporty rundy runtime i jakości 3. Luka: brak cieni drzew, pień brzozy na dk65_polna nie styka się z murawą. Pomiar: 11 295 drzew, Z vs teren wizualny p50 0,000 m; atlasy mają pień do dolnej krawędzi, laboratorium nie clampuje impostorów (produkcja: clamp true). DrawMeshInstanced ma ShadowCastingMode.Off, Ground nie odbiera cieni.
+- Następny krok: skopiować kafel i uruchomić przed `pwsh tools/tilelab/quality/quality.ps1`.
+
 ## codex-g122-b9807-s25 · B-9807 Taśma na linie kortu
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S117.md oraz CargoFit.cs. Brak VolleyballLineTape i B9807Tests.

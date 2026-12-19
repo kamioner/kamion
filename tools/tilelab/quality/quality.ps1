@@ -1,11 +1,14 @@
 param([switch]$PrepareOnly)
 $ErrorActionPreference='Stop'
-$owner='codex-ktl-q4-01-s25'
+$owner='codex-ktl-q4-06-s25'
 $a='C:/Users/matma/Documents/Claude/kamion/artifacts'
 $d="$PWD/artifacts/$owner"
 $r="game/Assets/_Project/World/Runtime/Procedural"
 $l="$PWD/artifacts/QualityLab"
 New-Item -ItemType Directory -Force "$l/Assets/Editor","$l/ProjectSettings","$l/Packages",$d | Out-Null
+foreach($name in 'base.ktl','detail.ktl','props.txt'){
+    if (-not (Test-Path "$d/$name")) { throw "Missing $d/$name" }
+}
 Copy-Item game/ProjectSettings/ProjectVersion.txt "$l/ProjectSettings"
 Copy-Item game/Packages/*.json "$l/Packages"
 foreach($file in 'TileGeometry','TerrainJobs','RoadJobs','TileScheduler','JunctionJobs','PointRenderer'){
