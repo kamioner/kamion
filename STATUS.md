@@ -8573,3 +8573,4 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 S93 i 15 kart gotowe, 60 odrębnych ścieżek. Następnie: Get-ChildItem C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage98-s25/zadania
 
 Fala 98 — 15 task.md sprawdzonych i 15 wpisów kolejki potwierdzonych. Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g98-*/cli.status
+Usunięto pusty wiersz końcowy S93. Kontrola: git diff --check HEAD~4 HEAD

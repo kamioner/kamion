@@ -65,4 +65,3 @@ Policz należność z podstawy za kurs i stawki za odebraną skrzynię do limitu
 ## B-7415 · Zbiory w drodze · BookRelayMidnight
 
 Na północ symulacji wypisz według filii skrzynie nadane przed granicą bez odbioru przed nią. Sprawdź odbiór i nadanie dokładnie o północy oraz brak odbioru.
-
