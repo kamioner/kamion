@@ -8718,3 +8718,6 @@ Dalej: git diff -- game/Assets/_Project/Gameplay/RailExpoFlip.cs
 
 B-8502 • Model liniowy, walidacja całej listy, blokada CargoFit i wymagane wyjście.
 Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g109-b8502-s25\proba
+
+B-8502 • 6 metod NUnit, 46 asercji offline PASS. GUID unikalne w indeksie.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
