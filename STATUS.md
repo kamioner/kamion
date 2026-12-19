@@ -8723,3 +8723,6 @@ Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/cod
 
 B-8504 offline PASS 337081 asercji, GUID unikalne w game/Assets.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-8504 gotowe. GIS 77/77. Unity UNVERIFIED do zbiorczego XML.
+Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g109-b8504-s25/WYNIKI.md
