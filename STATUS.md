@@ -8567,3 +8567,5 @@ Sprawdzono D102–D107 i CargoFit. BACKLOG-S87 nie ma na tej gałęzi. W bazie f
 Następnie: `git status --short -- game/Assets/_Project/Gameplay/BerryHarvest.cs*` po dodaniu modelu.
 B-6801 · dodano model z walidacją całej prognozy i sumowaniem do końca minuty odbioru.
 Następnie: `git diff --check` po napisaniu B6801Tests.
+B-6801 · dodano 17 przypadków NUnit EditMode i drugi unikalny GUID.
+Następnie: `dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g92-b6801-s25/proba` po przygotowaniu próby.
