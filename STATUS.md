@@ -8570,3 +8570,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-7012 · Sprawdzono D102–107, S89 i 3 werdykty CargoFit. Brak modelu i testów na starcie.
 Następny krok: git diff --check
+
+B-7012 · Model z 2 sumami w groszach, granicą raportu i kontrolą przepełnienia.
+Następny krok: dotnet new console --no-restore -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g94-b7012-s25\proba
