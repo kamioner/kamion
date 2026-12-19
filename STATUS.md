@@ -8651,3 +8651,6 @@ Następnie `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-p
 
 ## tile-podlaskie-092-156-r3-s25 — Archiwum 361 plików SHA OK, usunięto 1390670275 B
 Następnie `Get-FileHash 'C:/Users/matma/Documents/Claude/kamion/artifacts/produkty-podlasie/podlaskie-092-156/revisions/7a1dcd03a4a5ac8e4865d5cad2fcbf361e89c9eb/manifest.json'`
+
+B-8805 | Model Pack, 2 limity, zakresy [start,end), pusta lista daje 0 kaset. BACKLOG-S107 brak na gałęzi.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/ReliefMapRack.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g112-b8805-s25/proba
