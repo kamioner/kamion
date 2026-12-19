@@ -1,3 +1,8 @@
+## codex-g115-b9104-s25 · B-9104 Etykiety miejscowości (EventHireLabels)
+
+- Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S110. Zapisano `game/Assets/_Project/Gameplay/EventHireLabels.cs` (GUID 13cf5abe17924e15a9ff6a9c3053536a) + `game/Assets/_Project/Tests/EditMode/B9104Tests.cs` (GUID 627464b85a6e4f228be5799412d581c6), commit 578d62ecf3. Model: Compare(declared, manifest, scans) → (Fit, Report); CargoFit.Check(Pallets, declared) przed walidacją, Unknown/Incompatible bez wyniku; Status InvalidData (null/blank ID, duplikat w manifeście) vs NoSolution (sprzeczne skany) vs Complete; powtórny identyczny skan pomijany; brakujące ID ordinal, obce/złe miejscowości w kolejności zdarzeń. 6 przypadków NUnit.
+- Następny krok: `dotnet build artifacts/codex-g115-b9104-s25/proba -c Release -warnaserror` i `dotnet run --project artifacts/codex-g115-b9104-s25/proba -c Release --no-build` (próba offline), potem kompilacja B9104Tests.cs przez CompileTests.csproj i pytest GIS.
+
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S115. Brak ShuttleCourtRelease i B9611Tests. Model: pierwsza minuta kompletu kategorii kortu po odbiorach częściowych; niegotowe z brakami. CargoFit tylko odczyt.
