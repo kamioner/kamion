@@ -8701,3 +8701,4 @@ Dalej dla lidera po zajęciu slotu, kontrola XML Game.Tests.EditMode.B9404Tests:
 19.12 produkty41 WIP — testy 77/77, ponowny audyt 0 kwalifikujących się kafli, 0 katalogów cache. Lider po wznowieniu: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-117-079-r3-s25\cli.status
 WIP tile-podlaskie-117-079-r3-s25 baza 54c06d9a90, CheckOnly 12/12. Dalej pwsh scripts/stage-podlasie.ps1 -Region podlaskie-117-079 -CacheRoot F:\kamion-archiwum\cache-prep\podlaskie-117-079 -DetachDerived
 tile-podlaskie-117-079-r3-s25 87 budynkow, 5 krawedzi. Dalej Get-Content Data/Regions/podlaskie-117-079/roads.graph.json
+tile-podlaskie-117-079-r3-s25 W-W QA. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-117-079-r3-s25
