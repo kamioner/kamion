@@ -8615,3 +8615,6 @@ Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 B-8405 — model dostępu i walidacja całego manifestu. Dalej: Get-Content game/Assets/_Project/Gameplay/MicrofilmStackAccess.cs (przygotowanie prób NUnit).
 B-8405 — przygotowano 8 przypadków NUnit. Dalej: dotnet run --project artifacts/codex-g108-b8405-s25/proba
 B-8405 — .NET 26/26, GIS 77/77, raport artifacts/codex-g108-b8405-s25/WYNIKI.md. Unity UNVERIFIED. Dalej lider po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode (sprawdzić 8 przypadków w XML).
+
+G109 · S49 zajęty, main zawiera S103. Rezerwacja B-8501–8515 pod S104 (15 kart). D107 offline.
+Następny krok: git diff --check -- docs/owner/BACKLOG-S104.md
