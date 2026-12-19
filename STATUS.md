@@ -8639,3 +8639,6 @@ Dalej: Get-Content artifacts/tile-podlaskie-115-121-r3-s25/audit.log
 
 tile-podlaskie-115-121-r3-s25 — Archiwum 79e3a4aed507abfb504970a0566e7242149e9ac5 zweryfikowane SHA256, 315 plików 1198376163 B, w tym street_props
 Dalej: Get-Item Data/raw/derived,Data/raw/osm,Data/raw/gugik
+
+tile-podlaskie-115-121-r3-s25 — Zwolniono prywatne pliki stagingu i derived, 0 plików pozostało. Automatyczna kontrola odrzuciła usuwanie pustych katalogów.
+Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-115-121-r3-s25/WYNIKI.md
