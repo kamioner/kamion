@@ -8913,3 +8913,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 
 B-10213 po aktualizacji c0d24d55de. Model Replay i kontrola CargoFit gotowe.
 Dalej: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g126-b10213-s25\proba --no-restore
+B-10213 przygotowano 4 przypadki NUnit. Dalej po przygotowaniu kopii offline:
+dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g126-b10213-s25\proba
