@@ -8600,3 +8600,6 @@ Dalej: dotnet build artifacts/codex-g103-b7906-s25/proba --disable-build-servers
 
 B-7906 · Kompilacja 0 błędów, 0 ostrzeżeń. Przygotowano 10 przypadków EditMode.
 Dalej: dotnet run --project artifacts/codex-g103-b7906-s25/proba --disable-build-servers (po przygotowaniu asercji offline)
+
+B-7906 · Próba .NET 96/96, kopie źródeł i logi w artifacts/codex-g103-b7906-s25.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
