@@ -8585,3 +8585,6 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 
 B-7615 • Model raportu, walidacja całej historii i bramka CargoFit. Baza 4e1b3ce6 bez modelu i testów.
 Następnie przygotować B7615Tests i kopię SDK. Komenda: dotnet run --project artifacts/codex-g100-b7615-s25/offline
+
+B-7615 • Przygotowano 5 przypadków NUnit EditMode. Unity pozostaje do odbioru fali.
+Następnie sprawdzenie równoważnych asercji: dotnet run --project artifacts/codex-g100-b7615-s25/offline
