@@ -8565,3 +8565,5 @@ B-6802 · Model BerryTare, dwa katalogi tar w g, bramka CargoFit i sprawdzane su
 Dalej po napisaniu testów: dotnet test C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g92-b6802-s25\proba
 B-6802 · NUnit na kopiach .NET 10, 20/20 przypadków i 131 asercji. Unity UNVERIFIED.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-6802 · GIS 77/77. Raport artifacts/codex-g92-b6802-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B6802Tests'
