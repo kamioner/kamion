@@ -8868,3 +8868,9 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 
 - Krok 5. GIS przez `cmd //c "C:/.../wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py"` → 77 passed in 87,79 s (`gis.log`). Napisano `artifacts/codex-g121-b9711-s25/WYNIKI.md` + `sha256.txt` (SHA-256 kodu i proby). Unity UNVERIFIED (D107).
 - Następny krok dla lidera: `git merge --no-ff codex-g121-b9711-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 7 przypadków `Game.Tests.EditMode.B9711Tests`).
+
+## codex-g122-b9804-s25 · B-9804 Taśma na antenki
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S117.md oraz CargoFit.cs. Wzorce z tej samej fali: VolleyballNetKits.cs, VolleyballPostSleeves.cs, B9801Tests.cs.
+- Krok 2. Zapisano `game/Assets/_Project/Gameplay/VolleyballAntennaTape.cs` i `.meta` (GUID `343afca253e2423bad110ac7dab10d40`, unikalny w śledzonych `*.meta`). Model przydziela w kolejności kortów najmniejszą wystarczającą wolną rolkę wymaganego koloru (remis długości → ID ordinal), zwraca przypisania, korty bez taśmy i bilans mm; wywołuje `CargoFit.Check(CargoFit.Feature.Pallets, declared)` przed walidacją i alokacją.
+- Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9804Tests.cs` i `.meta` (GUID `6b47d5416b464fb68f57a7e9e7dca6e8`).
