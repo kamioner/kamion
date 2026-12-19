@@ -8608,3 +8608,5 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 Dalej po implementacji: git diff --cached --check
 B-8302 — Pack z kontrolą obu limitów i osobnymi wynikami błędu i niewykonalności.
 Dalej: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g107-b8302-s25/proba --no-restore
+B-8302 — dodano 16 przypadków NUnit EditMode.
+Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g107-b8302-s25/proba -c Release
