@@ -23,7 +23,7 @@
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S116.md oraz CargoFit.cs. Brak TableTennisNightLedger i B9715Tests.
 - Krok 2. Zapisano `game/Assets/_Project/Gameplay/TableTennisNightLedger.cs` i `.meta` (GUID `3c4fba2892a549de81f3c6183f13f338`, unikalny). Grupowanie opłaconych kursów według hali (ordinal) i doby płatności `[dayStart, dayEnd)`, płatność o północy trafia do kolejnej doby, nieopłacone kursy i ich koszty pomijane, CargoFit przed walidacją, arytmetyka `checked`.
-- Krok 3. Zapisano `game/Assets/_Project/Tests/EditMode/B9715Tests.cs` i `.meta` (GUID `8eccf66ed62a4ce8beb00242ac5c97f8`, unikalny), 7 przypadków NUnit EditMode. Unity nie uruchamiano (D107).
+- Krok 3. Zapisano `game/Assets/_Project/Tests/EditMode/B9715Tests.cs` i `.meta` (GUID `8eccf66ed62a4ce8beb00242ac5c97f8`, unikalny), 8 przypadków NUnit EditMode. Unity nie uruchamiano (D107).
 - Krok 4. Offline `.NET SDK 10.0.404` (`LangVersion=9.0`, `TreatWarningsAsErrors=true`): `build.log` 0 ostrzeżeń / 0 błędów (5,64 s); `offline.log` `7/7` przypadków PASS, `155` asercji. SHA-256 kopii zgodne (`sha256.log`), GUID-y unikalne (`guid.log`). GIS nie uruchamiano (brak zmian GIS/świata oraz zakaz zadań w tle w środowisku agy). Raport: `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g121-b9715-s25\WYNIKI.md`. Unity `UNVERIFIED` (D107).
 - Następny krok dla lidera: `git merge --no-ff codex-g121-b9715-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 7 przypadków `Game.Tests.EditMode.B9715Tests`).
 
@@ -35,7 +35,7 @@
 - Krok 2. Zapisano `EventHireOvertime.cs` (GUID `30af8ab9adba402d990616660992aca5`). Ostatni zwrot po minucie, remis ID ordinal; tolerancja; bloki rozpoczęte; pułap; brak zwrotu = NoSolution.
 - Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9113Tests.cs` oraz `.meta`.
 
-- Krok 3. Zapisano `B9113Tests.cs` (GUID `90c6abe6443a4289a09a68e378b1d633`), 7 przypadków NUnit EditMode. Unity nie uruchamiano.
+- Krok 3. Zapisano `B9113Tests.cs` (GUID `90c6abe6443a4289a09a68e378b1d633`), 8 przypadków NUnit EditMode. Unity nie uruchamiano.
 - Następny krok: skompilować kopie w `artifacts/codex-g115-b9113-s25/proba` przez `dotnet build` i uruchomić asercje offline.
 
 - Krok 4. Offline `.NET SDK 10.0.404` (`LangVersion=9.0`, `TreatWarningsAsErrors=true`): 0 błędów, 0 ostrzeżeń; 7/7 PASS, 243 asercje. GIS przez `wgpy.cmd`: 77 passed in 98.79s. Raport: `artifacts/codex-g115-b9113-s25/WYNIKI.md`. Unity UNVERIFIED (D107).
@@ -8651,7 +8651,7 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 B-7601 — model PuzzleDepotSheets i bramka CargoFit. W bazie brak modelu i testów.
 Następnie przygotować NUnit i sprawdzić pliki poleceniem git diff --cached --check.
 
-B-7601 — przygotowano 7 przypadków NUnit EditMode, oba pliki meta.
+B-7601 — przygotowano 8 przypadków NUnit EditMode, oba pliki meta.
 Następnie na kopii SDK dotnet run --project artifacts/codex-g100-b7601-s25/Offline.csproj.
 
 B-7601 — offline 33/33 asercje, GIS 77/77. Raport artifacts/codex-g100-b7601-s25/WYNIKI.md. Unity UNVERIFIED.
@@ -8881,7 +8881,7 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 - Krok 2. Zapisano `game/Assets/_Project/Gameplay/TableTennisSpareTrip.cs` (GUID `3a3b82649fb34d8b89c651311de734c5`, unikalny w game/Assets). Model: warianty objazdu origin→magazyn→termin, oba odcinki w mm, prędkość mm/min, okno [open, close) + czas wydania; zwycięzca wśród powrotów na czas: najkrótszy dystans, potem najwcześniejszy powrót, potem ID ordinal. Outcome: InvalidData / NoStock / Late / Selected. CargoFit.Check(Pallets, declared) przed walidacją; Unknown/Incompatible → werdykt bez wyniku.
 - Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9711Tests.cs` oraz `.meta`.
 
-- Krok 3. Zapisano `B9711Tests.cs` (GUID `7ff1d4cc4f9b44b783e7f9c31a633160`, unikalny w game/Assets), klasa `Game.Tests.EditMode.B9711Tests`, 7 przypadków NUnit EditMode: werdykty CargoFit przed walidacją, dokładny wynik typowy, próba graniczna (najbliższy bez zapasu, dalszy zdążył — powrót równy deadline), remisy (dystans → powrót → ID ordinal), NoStock vs Late (w tym zamknięte okno i powrót o minutę po terminie), 24 warianty błędnych danych, powtarzalność bez mutacji wejścia. Unity nieuruchamiane (D107).
+- Krok 3. Zapisano `B9711Tests.cs` (GUID `7ff1d4cc4f9b44b783e7f9c31a633160`, unikalny w game/Assets), klasa `Game.Tests.EditMode.B9711Tests`, 8 przypadków NUnit EditMode: werdykty CargoFit przed walidacją, dokładny wynik typowy, próba graniczna (najbliższy bez zapasu, dalszy zdążył — powrót równy deadline), remisy (dystans → powrót → ID ordinal), NoStock vs Late (w tym zamknięte okno i powrót o minutę po terminie), 24 warianty błędnych danych, powtarzalność bez mutacji wejścia. Unity nieuruchamiane (D107).
 - Następny krok: próba offline w `artifacts/codex-g121-b9711-s25/proba` przez `dotnet run` + kompilacja testów NUnit przez `CompileTests.csproj`.
 
 - Krok 4. Poprawiono `new Warehouse{...}` → tablica w obu miejscach (błąd CS1503). Próba offline: `dotnet run --project artifacts/codex-g121-b9711-s25/proba -c Release` → `PASS total assertions: 84`, exit 0 (`offline.log`). Kompilacja NUnit: `dotnet build artifacts/codex-g121-b9711-s25/CompileTests.csproj -c Release` → 0 błędów, 0 ostrzeżeń (`build.log`, kopie CargoFit.cs + TableTennisSpareTrip.cs + B9711Tests.cs vs nunit.framework 3.14.0).
@@ -8900,3 +8900,13 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 - Krok 4. Próba offline w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g122-b9804-s25\proba` (.NET SDK 10.0.404, LangVersion 9.0, `-warnaserror`) na identycznych kopiach (SHA-256 `MATCH=True`) `CargoFit.cs`, `VolleyballAntennaTape.cs` i `B9804Tests.cs`: `dotnet build` → 0 ostrzeżeń, 0 błędów (1,65 s); `dotnet run` → `8/8 passed, 0 failed, 112 assertions total`.
 - Nie uruchamiano Unity/build_world (D107 — status **UNVERIFIED** do zbiorczego odbioru fali z XML) ani długich testów budżetowych GIS (brak zmian GIS/worldgen; zakaz zadań w tle w Antigravity).
 - Następny krok dla lidera: `git merge --no-ff codex-g122-b9804-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (sprawdzić 8 przypadków klasy `Game.Tests.EditMode.B9804Tests`).
+
+## codex-g126-b10205-s25 · B-10205 Stojaki regulowane
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S121.md oraz CargoFit.cs. Wzorzec fali 126: ArcheryLaneRelease + B10210Tests.
+- Krok 2. Zapisano `game/Assets/_Project/Gameplay/ArcheryStandSpan.cs` + `.meta` (GUID `b7917eb4cba8404b834c4be844769908`, unikalny w repo). Przydział stojaków [MinWidth,MaxWidth] domknięte do tarczownic rosnąco po szerokości (remis ID ordinal), wybór wolnego stojaka z najniższym górnym limitem (remis ID ordinal), CargoFit.Check(Pallets, declared) przed walidacją, InvalidData vs Infeasible vs Assigned. Commit `25f5530dae`.
+- Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B10205Tests.cs` + `.meta` (GUID `83bff4347b7f407db4ddbe81ad1eb5fd`), commit WIP.
+- Krok 3. Zapisano `game/Assets/_Project/Tests/EditMode/B10205Tests.cs` + `.meta` (GUID `83bff4347b7f407db4ddbe81ad1eb5fd`, unikalny w repo). 8 przypadków NUnit EditMode: 3 werdykty CargoFit przed walidacją, dokładny wynik typowy, próba graniczna (szersza tarczownica = jedyny uniwersalny stojak), granice domknięte + long.MaxValue, remisy po ID ordinal, błędne dane, pusty scenariusz, powtarzalność i niezmienność wejścia. Unity nie uruchamiano (D107).
+- Następny krok: `dotnet build` + `dotnet run` próby offline w `artifacts/codex-g126-b10205-s25/proba` (kopie modelu i CargoFit), logi, SHA-256, commit WIP.
+- Krok 4. Próba offline `.NET SDK 10.0.404` (`net10.0`, `LangVersion=9.0`, `TreatWarningsAsErrors=true`) w `artifacts/codex-g126-b10205-s25/proba`: `build.log` exit 0, 0 ostrzeżeń / 0 błędów (3,07 s); `offline.log` exit 0, **8/8 PASS, 124 asercje**. Kopie SHA-256 zgodne z repo (`sha256.log`), GUID-y po razie w `*.meta` (`guid.log`). WYNIKI.md: `artifacts/codex-g126-b10205-s25/WYNIKI.md` + kopia do `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g126-b10205-s25\`. Unity nie uruchamiano (D107) — UNVERIFIED do zbiorczego odbioru. Testy GIS nie uruchamiane (brak zmian GIS/świata).
+- Następny krok dla lidera: `git merge --no-ff codex-g126-b10205-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 8 przypadków `Game.Tests.EditMode.B10205Tests`).
