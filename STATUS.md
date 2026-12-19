@@ -8595,3 +8595,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 ## B-7814 – model
 Jedna umowa, limit kwotowy i kontrola CargoFit. W bazie brak modelu i testów.
 Dalej: dotnet new console -o artifacts/codex-g102-b7814-s25/proba --no-restore
+
+B-7814 – dodano 27 przypadków EditMode i projekt próby offline.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/MiniGolfRental.cs,game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Tests/EditMode/B7814Tests.cs artifacts/codex-g102-b7814-s25/proba
