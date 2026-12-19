@@ -8654,3 +8654,6 @@ Następnie `Get-FileHash 'C:/Users/matma/Documents/Claude/kamion/artifacts/produ
 
 ## codex-game-triage114-s25 — zarezerwowano B-9001–9015 dla S109, potwierdzono CargoFit w main.
 Dalej: `git ls-tree -r --name-only main -- game/Assets/_Project`
+
+## g114 — S109 i 15 kart, 60 ścieżek bez kolizji, 77 testów GIS zielonych.
+Dalej: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s25/queue.txt -Tail 15`
