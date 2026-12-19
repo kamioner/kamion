@@ -8597,3 +8597,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/OrienteerCustody.cs
 
 B-8012: 6 metod NUnit EditMode, oba GUID wygenerowane.
 Dalej: New-Item -ItemType Directory -Force artifacts/codex-g104-b8012-s25/proba
+
+B-8012: .NET 72/72, GIS 77/77. Unity UNVERIFIED do odbioru fali z XML.
+Dalej: Get-Content artifacts/codex-g104-b8012-s25/WYNIKI.md -Encoding utf8
