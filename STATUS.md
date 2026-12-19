@@ -8588,3 +8588,6 @@ B-7208 Model pakowania z kontrolą CargoFit i opcjonalnym stanem skrzyń. Nastę
 
 B-7208 Dodano 7 przypadków NUnit EditMode. Następna komenda po przygotowaniu kopii offline
 `dotnet run --project artifacts/codex-g96-b7208-s25/proba`
+
+B-7208 Offline 104/104, GIS 77/77, NUnit 7 przypadków skompilowanych. Unity UNVERIFIED D107. Raport i dalszy odbiór lidera
+`Get-Content artifacts/codex-g96-b7208-s25/WYNIKI.md`
