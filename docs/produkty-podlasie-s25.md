@@ -201,3 +201,9 @@ Przez junction kafla na C otwórz na F plik revisions/<commit>/manifest.json. Dl
 | 104-151 | d730ee477a59352079f7dcaf746ef9efc54de1df | Data | game |
 
 W dwóch ostatnich kaflach końcowy commit zmienił wyłącznie STATUS.md. Przed odbiorem 079-085 sprawdź połączenie z 080-085 według ADR 0783. Dla 104-151 pozostaw wyłączony tranzyt zgodnie z ADR 0887.
+
+## Odbiór ośmiu kafli R3 z rundy 43
+
+Wybierz wiersz z artifacts/codex-podlasie-produkty43-s25/removed.csv. Pole rev identyfikuje commit produktów. Przez junction artifacts/produkty-podlasie/podlaskie-XXX-YYY otwórz revisions/<rev>/manifest.json. Dla Lipin (117-079) użyj kopii lipiny.json z raportu i licz ścieżki względem korzenia kafla, bo zawierają już revisions/<rev>. Porównaj SHA-256 manifestu z polem manifest w pliku <nazwa-gałęzi>.json z raportu.
+
+Dla 107-154 pole worlds wskazuje katalog world. W pozostałych paczkach zacznij od katalogu zawierającego wskazany GLB. Sprawdź 130 GLB świata według world_manifest.json i trasę KRTG według routes, a potem wykonaj kroki odbioru z początku dokumentu.
