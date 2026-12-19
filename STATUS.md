@@ -8573,3 +8573,6 @@ Następny krok: Get-Content game/Assets/_Project/Gameplay/BookRelaySealTrail.cs
 
 B-7405: dodano NUnit EditMode i drugie meta. Następny krok:
 Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/BookRelaySealTrail.cs,game/Assets/_Project/Tests/EditMode/B7405Tests.cs artifacts/codex-g98-b7405-s25/proba
+
+B-7405: offline 22/22, 74 asercje, GIS 77/77. Raport i próba w artifacts/codex-g98-b7405-s25. Unity UNVERIFIED do XML fali.
+Następny krok lidera po odbiorze EditMode: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B7405Tests'
