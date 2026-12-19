@@ -8918,3 +8918,5 @@ Dodano 6 przypadkow B10215Tests i meta.
 Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g126-b10215-s25\proba
 B-10215 offline 6/6, 51 asercji, GIS 77/77. Raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g126-b10215-s25\WYNIKI.md. Unity UNVERIFIED (D107).
 Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B10215Tests).
+B-10215 po scaleniu main (419360a910) potwierdzono zgodność kopii, 6/6 prób i 51 asercji. Brak zmian modelu i GIS.
+Lider po integracji i zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
