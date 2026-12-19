@@ -8588,3 +8588,6 @@ Następnie: Copy-Item game/Assets/_Project/Gameplay/VeloPartsRims.cs,game/Assets
 
 B-7207 | 17 przypadków NUnit do odbioru D107, kopie w proba.
 Następnie: dotnet run --project artifacts/codex-g96-b7207-s25/proba -c Release
+
+B-7207 | .NET 32671 asercji OK, GIS 77/77. Unity UNVERIFIED, odbiór fali z XML.
+Następnie (lider, zbiorczo): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
