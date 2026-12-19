@@ -8914,3 +8914,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 ## B-9903 codex-g123-b9903-s25
 - Po git merge main (601f6d29dd) dodano FloorballGoalNets, walidację i przydział po maksymalnej szerokości.
 - Dalej: git diff --no-index -- /dev/null game/Assets/_Project/Tests/EditMode/B9903Tests.cs (kontrola nowych testów).
+- Dodano 5 przypadków NUnit B9903Tests z próbą graniczną i trzema werdyktami.
+- Dalej: dotnet run --project artifacts/codex-g123-b9903-s25/proba
