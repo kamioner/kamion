@@ -8678,3 +8678,6 @@ Lider po zajęciu slotu sprawdza 7 przypadków w XML — pwsh scripts/test.ps1 -
 
 B-9302 — model minimum według koloru, 2 limity, kontrola CargoFit i sum.
 Następny krok — dotnet new console -o artifacts/codex-g117-b9302-s25/proba --no-restore
+
+B-9302 — 8 przypadków NUnit EditMode, gotowy projekt konsolowy.
+Następny krok po skopiowaniu źródeł — dotnet run --project artifacts/codex-g117-b9302-s25/proba
