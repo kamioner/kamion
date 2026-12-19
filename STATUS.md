@@ -8656,3 +8656,13 @@ Następnie `Get-FileHash 'C:/Users/matma/Documents/Claude/kamion/artifacts/produ
 Model RailExpoCrew i bramka CargoFit gotowe. Następnie przygotować testy i sprawdzić kopie przez `dotnet build C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g109-b8508-s25\proba`.
 Dodano 6 przypadków NUnit Game.Tests.B8508Tests. Następnie `dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g109-b8508-s25\proba`.
 B-8508 offline 62/62 asercje, GIS 77/77, GUID unikalne. Unity UNVERIFIED do zbiorczego XML D107. Następnie dla lidera `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g109-b8508-s25\WYNIKI.md`.
+
+### codex-g112-b8807-s25 B-8807
+Model ReliefMapAccess z kontrolą CargoFit, walidacją i buforem dla każdego stosu.
+Następny krok: dotnet build artifacts/codex-g112-b8807-s25/proba
+
+B-8807 — 6 przypadków NUnit, 27/27 asercji próby .NET. Szczyt 2, ruchy 6.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-8807 — GIS 77/77, kompilacja NUnit 0 błędów i ostrzeżeń. Dowody artifacts/codex-g112-b8807-s25/WYNIKI.md.
+Następny krok lidera po zajęciu slotu przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
