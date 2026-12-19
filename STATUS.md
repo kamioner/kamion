@@ -8830,3 +8830,6 @@ Dalej: git diff --check -- docs/owner/BACKLOG-S116.md
 
 G121 · S116 zawiera 15 niezależnych kart ligi kręgli.
 Dalej: Get-Content docs/owner/BACKLOG-S116.md
+
+G121 · S116 przepisano na turniej tenisa stołowego: poprzednie nazwy BowlingPinSets i BowlingShoePairs kolidowały z S86.
+Dalej: zapisać 15 kart w artifacts/codex-game-triage121-s25/zadania/
