@@ -74,6 +74,10 @@ namespace Game.Gameplay
                 series.MaxHeightMm <= 0 || series.MaxGrossG <= 0)
                 return (fit, Outcome.InvalidData, null);
 
+            // Reject an oversized base before dividing the remaining space.
+            if (series.EmptyMm >= series.MaxHeightMm || series.EmptyG >= series.MaxGrossG)
+                return (fit, Outcome.NoCartonFits, null);
+
             int layers = (series.MaxHeightMm - series.EmptyMm) / series.CartonMm;
             int byMass = (series.MaxGrossG - series.EmptyG) / series.CartonG;
             if (layers <= 0 || byMass <= 0)

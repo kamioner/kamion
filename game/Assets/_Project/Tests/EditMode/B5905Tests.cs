@@ -53,6 +53,20 @@ namespace Game.Tests.EditMode
             Assert.Throws<ArgumentOutOfRangeException>(() => { _ = plan[2]; });
         }
 
+        [TestCase(349, 200000, 4)]
+        [TestCase(450, 79999, 5)]
+        [TestCase(350, 100000, 8)]
+        public void RoundsDownBeforeStartingAnotherPallet(int height, int gross, int capacity)
+        {
+            var plan = G.Pack(Pallets, Sample(capacity + 1, height, gross)).Load;
+            Assert.AreEqual(capacity, plan.Capacity);
+            Assert.AreEqual(2, plan.Count);
+            Assert.AreEqual((1, 1, 1, 250, 30000), plan[1]);
+            Assert.AreEqual(capacity, plan[0].Cartons);
+        }
+
+        [TestCase(150, 30000)]
+        [TestCase(250, 20000)]
         [TestCase(249, 30000)]
         [TestCase(250, 29999)]
         [TestCase(100, 10000)]
