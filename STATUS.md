@@ -8609,3 +8609,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/ArchiveRuns.cs
 
 B-8301 · Przygotowano 9 przypadków NUnit EditMode, kopie w proba.
 Dalej: dotnet run --project artifacts/codex-g107-b8301-s25/proba
+
+B-8301 · .NET 28/28, GIS 77/77. Unity UNVERIFIED do odbioru fali.
+Dalej (lider po odbiorze): Select-String -Path artifacts/tests/*.xml -Pattern Game.Tests.EditMode.B8301Tests
