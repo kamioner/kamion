@@ -6,52 +6,102 @@ using System.Linq;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using static Game.World.Import.MiniJson;
 
 public static class Build
 {
-    // Diagnostic library only. Preserve local geometry and bake material factors
-    // into a single instanced submesh. No texture dependencies in the player.
+    // Diagnostic library. Keep UVs, normals, tangents and one submesh per material.
+    // Albedo / normal / roughness come from library/manifest.json packed by pack_props.py.
+    static Texture2D LoadMap(string relative, bool linear)
+    {
+        var src = Path.Combine("library", relative).Replace('\\', '/');
+        var dst = "Assets/" + Path.GetFileName(src);
+        File.Copy(src, dst, true);
+        AssetDatabase.ImportAsset(dst, ImportAssetOptions.ForceUpdate);
+        var importer = (TextureImporter)AssetImporter.GetAtPath(dst);
+        importer.sRGBTexture = !linear;
+        importer.mipmapEnabled = true;
+        importer.wrapMode = TextureWrapMode.Repeat;
+        importer.SaveAndReimport();
+        var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(dst);
+        if (!tex) throw new Exception("Missing map " + relative);
+        return tex;
+    }
+
+    static void SaveAsset(UnityEngine.Object asset, string path)
+    {
+        if (AssetDatabase.LoadAssetAtPath<UnityEngine.Object>(path) != null)
+            AssetDatabase.DeleteAsset(path);
+        AssetDatabase.CreateAsset(asset, path);
+    }
+
     static void Props(TileLab.TileProbe probe)
     {
         var names = new HashSet<string>(File.ReadAllLines("props.txt"));
+        var manifest = Obj(Parse(File.ReadAllText("library/manifest.json")));
+        var materials = Obj(manifest.Get("materials"));
+        var shader = AssetDatabase.LoadAssetAtPath<Shader>("Assets/Props.shader");
         var meshes = new List<Mesh>();
+        var mats = new List<Material>();
+        var starts = new List<int>();
+        var cache = new Dictionary<string, Material>();
         foreach (var path in File.ReadAllLines("libs.txt"))
         {
             var lib = GlbReader.Load(path);
             foreach (var item in lib.Nodes)
             {
                 if (!names.Remove(item.Name)) continue;
-                var node = lib.Find(item.Name+".lod1") ?? item;
+                var node = lib.Find(item.Name + ".lod1") ?? item;
                 var points = new List<Vector3>();
-                var colors = new List<Color32>();
-                var indices = new List<int>();
+                var normals = new List<Vector3>();
+                var uvs = new List<Vector2>();
+                var mesh = new Mesh { name = item.Name, indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };
+                var sub = new List<int[]>();
+                starts.Add(mats.Count);
                 foreach (var part in node.Primitives)
                 {
+                    if (part.Uv0 == null) throw new Exception(item.Name + " missing UV0");
                     int start = points.Count;
                     points.AddRange(part.Positions);
-                    foreach (int i in part.Indices) indices.Add(start+i);
-                    var info = lib.Materials.Find(m => m.Name == part.Material);
-                    Color tint = (info?.BaseColorFactor ?? Color.gray).gamma;
-                    // WORKING_VALUE for textured props without albedo in this lab.
-                    if (info?.HasBaseColorTexture == true)
-                        tint *= item.Name.Contains("grass") || item.Name.StartsWith("tree_floor") ||
-                            item.Name=="fab_boxwood" || item.Name=="fab_elderberry"
-                            ? new Color(.32f,.39f,.18f) : Color.gray;
-                    for (int i=0;i<part.Positions.Length;i++) colors.Add(tint);
+                    if (part.Normals != null) normals.AddRange(part.Normals);
+                    else for (int i = 0; i < part.Positions.Length; i++) normals.Add(Vector3.up);
+                    uvs.AddRange(part.Uv0);
+                    var indices = new int[part.Indices.Length];
+                    for (int i = 0; i < part.Indices.Length; i++) indices[i] = start + part.Indices[i];
+                    sub.Add(indices);
+                    string key = part.Material ?? (item.Name + "_default");
+                    if (!cache.TryGetValue(key, out var material))
+                    {
+                        if (!materials.ContainsKey(key)) throw new Exception("No library maps for " + key);
+                        var rec = Obj(materials[key]);
+                        material = new Material(shader) { enableInstancing = true, name = key };
+                        material.SetTexture("_MainTex", LoadMap(Str(rec.Get("albedo")), false));
+                        material.SetTexture("_BumpMap", LoadMap(Str(rec.Get("normal")), true));
+                        material.SetTexture("_RoughMap", LoadMap(Str(rec.Get("rough")), true));
+                        material.SetFloat("_Metallic", (float)Num(rec.Get("metallic")));
+                        bool mask = Str(rec.Get("alpha_mode")) == "MASK";
+                        material.SetFloat("_Cutoff", mask ? (float)Num(rec.Get("alpha_cutoff")) : 0f);
+                        SaveAsset(material, "Assets/M_" + key.Replace('/', '_') + ".mat");
+                        cache[key] = material;
+                    }
+                    mats.Add(material);
                 }
-                var mesh = new Mesh { name=item.Name, indexFormat=UnityEngine.Rendering.IndexFormat.UInt32 };
                 mesh.SetVertices(points);
-                mesh.SetColors(colors);
-                mesh.SetTriangles(indices,0);
-                mesh.RecalculateNormals();
-                AssetDatabase.CreateAsset(mesh,"Assets/"+item.Name+".asset");
+                mesh.SetNormals(normals);
+                mesh.SetUVs(0, uvs);
+                mesh.subMeshCount = sub.Count;
+                for (int s = 0; s < sub.Count; s++) mesh.SetTriangles(sub[s], s);
+                mesh.RecalculateBounds();
+                mesh.RecalculateTangents();
+                SaveAsset(mesh, "Assets/" + item.Name + ".asset");
                 meshes.Add(mesh);
             }
         }
-        if (names.Count>0) throw new Exception("Missing props "+string.Join(",",names));
-        probe.props=meshes.ToArray();
-        probe.propMaterial=new Material(AssetDatabase.LoadAssetAtPath<Shader>("Assets/Props.shader")) { enableInstancing=true };
-        AssetDatabase.CreateAsset(probe.propMaterial,"Assets/Props.mat");
+        if (names.Count > 0) throw new Exception("Missing props " + string.Join(",", names));
+        probe.props = meshes.ToArray();
+        probe.propMaterials = mats.ToArray();
+        probe.propMaterialStart = starts.ToArray();
+        probe.propMaterial = mats.Count > 0 ? mats[0] : new Material(shader) { enableInstancing = true };
     }
 
     public static void Run()
@@ -61,23 +111,23 @@ public static class Build
         Props(p);
         p.ground = AssetDatabase.GetBuiltinExtraResource<Material>("Default-Material.mat");
         p.wall = new Material(AssetDatabase.LoadAssetAtPath<Shader>("Assets/Ground.shader"));
-        AssetDatabase.CreateAsset(p.wall,"Assets/Ground.mat");
+        SaveAsset(p.wall, "Assets/Ground.mat");
         p.sky = new Material(AssetDatabase.LoadAssetAtPath<Shader>("Assets/Sky.shader"));
         p.clouds = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/T_ClearClouds.png");
-        AssetDatabase.CreateAsset(p.sky,"Assets/Sky.mat");
-        p.foliage = new Material(AssetDatabase.LoadAssetAtPath<Shader>("Assets/Vegetation.shader")) { enableInstancing=true };
-        AssetDatabase.CreateAsset(p.foliage,"Assets/Foliage.mat");
-        p.wall.SetTexture("_Grass",AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Grass.png"));
-        p.asphalt=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Asphalt.jpg");
-        p.gravelMap=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Gravel.jpg");
-        p.atlases = Directory.GetFiles("Assets","impostor_tree_*.png")
-            .OrderBy(x=>x,StringComparer.Ordinal)
-            .Select(x=>AssetDatabase.LoadAssetAtPath<Texture2D>(x.Replace('\\','/'))).ToArray();
-        if (p.atlases.Length==0 || !p.foliage) throw new Exception("Missing vegetation");
-        EditorSceneManager.SaveScene(scene,"Assets/Diagnostic.unity");
-        var report = BuildPipeline.BuildPlayer(new[]{"Assets/Diagnostic.unity"},
-            "out/Diagnostic.exe",BuildTarget.StandaloneWindows64,BuildOptions.None);
-        if (report.summary.result!=UnityEditor.Build.Reporting.BuildResult.Succeeded)
+        SaveAsset(p.sky, "Assets/Sky.mat");
+        p.foliage = new Material(AssetDatabase.LoadAssetAtPath<Shader>("Assets/Vegetation.shader")) { enableInstancing = true };
+        SaveAsset(p.foliage, "Assets/Foliage.mat");
+        p.wall.SetTexture("_Grass", AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Grass.png"));
+        p.asphalt = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Asphalt.jpg");
+        p.gravelMap = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Gravel.jpg");
+        p.atlases = Directory.GetFiles("Assets", "impostor_tree_*.png")
+            .OrderBy(x => x, StringComparer.Ordinal)
+            .Select(x => AssetDatabase.LoadAssetAtPath<Texture2D>(x.Replace('\\', '/'))).ToArray();
+        if (p.atlases.Length == 0 || !p.foliage) throw new Exception("Missing vegetation");
+        EditorSceneManager.SaveScene(scene, "Assets/Diagnostic.unity");
+        var report = BuildPipeline.BuildPlayer(new[] { "Assets/Diagnostic.unity" },
+            "out/Diagnostic.exe", BuildTarget.StandaloneWindows64, BuildOptions.None);
+        if (report.summary.result != UnityEditor.Build.Reporting.BuildResult.Succeeded)
             throw new Exception("Build failed");
     }
 }

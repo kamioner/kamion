@@ -46,6 +46,7 @@ namespace TileLab
             if (publish == null) throw new ArgumentNullException(nameof(publish));
             if (library == null || source == null || matrices == null)
                 throw new ArgumentException("Missing KTL point data");
+            ValidateLibrary(library);
             if (canopy == null) canopy = library;
             var ids = new Dictionary<string, int>(StringComparer.Ordinal);
             var remaining = new int[canopy.hlodGroups.Length];
@@ -169,6 +170,31 @@ namespace TileLab
             set.hlods = hlods.ToArray();
             set.hlodGroups = groups.ToArray();
             publish(set);
+        }
+
+        // Main thread. Every prototype submesh needs a material with an albedo map.
+        public static void ValidateLibrary(WorldInstanceSet library)
+        {
+            if (library == null || library.prototypes == null || library.materials == null)
+                throw new InvalidDataException("Missing KTL prototype library");
+            for (int p = 0; p < library.prototypes.Length; p++)
+            {
+                var proto = library.prototypes[p];
+                if (proto == null || proto.lods == null || proto.lods.Length == 0 || proto.lods[0] == null)
+                    throw new InvalidDataException($"Missing prototype {p}");
+                var mesh = proto.lods[0];
+                int start = proto.materialStart != null && proto.materialStart.Length > 0 ? proto.materialStart[0] : p;
+                if (!Drawable(mesh, start, library.materials))
+                    throw new InvalidDataException($"Prototype {proto.name} has no drawable materials");
+                for (int s = 0; s < mesh.subMeshCount; s++)
+                {
+                    var mat = library.materials[start + s];
+                    if (mat == null || mat.mainTexture == null && mat.GetTexture("_MainTex") == null)
+                        throw new InvalidDataException($"Prototype {proto.name} submesh {s} has no albedo");
+                    if (mesh.uv != null && mesh.uv.Length == 0)
+                        throw new InvalidDataException($"Prototype {proto.name} has no UVs");
+                }
+            }
         }
 
         static bool Drawable(Mesh mesh, int first, Material[] materials)
