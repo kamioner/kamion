@@ -8606,3 +8606,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-8303 — model ArchiveSealTrail, wspólna historia numerów, odbiór ordinal.
 Następnie: Get-Content game/Assets/_Project/Gameplay/ArchiveSealTrail.cs
+
+B-8303 — 8 przypadków NUnit EditMode, w tym zamiana i powrót numeru.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/ArchiveSealTrail.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g107-b8303-s25/proba
