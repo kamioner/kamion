@@ -8934,3 +8934,4 @@ Dalej w artifacts/codex-g119-b9512-s25/proba: dotnet run -c Release
 B-9512 offline .NET 10.0.404 Release 7/7, 40 asercji, GIS 77/77, GUID unikalne. Dowody artifacts/codex-g119-b9512-s25/WYNIKI.md. Unity UNVERIFIED do zbiorczego odbioru z XML.
 Dalej (lider): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 B-9512 wznowienie po scaleniu main fb5a21600b. Dalej w proba: dotnet run -c Release
+B-9512 po scaleniu ae3bb5ad8c ponownie 7/7 i 40/40 offline. Unity UNVERIFIED. Dalej lider: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
