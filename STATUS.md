@@ -8594,3 +8594,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-8102 — model FIFO, rozmiary bez ID, brak 0 po domknięciu. BACKLOG-S100 brak na gałęzi.
 Następnie: Get-Content game/Assets/_Project/Gameplay/OrchardRowBundles.cs
+
+B-8102 — 9 przypadków NUnit EditMode, w tym kolejność, zakresy i bramka CargoFit.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/OrchardRowBundles.cs,game/Assets/_Project/Gameplay/CargoFit.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g105-b8102-s25/proba
