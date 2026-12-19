@@ -8684,3 +8684,6 @@ B-9206 | .NET 7/7, 44 asercje, GIS 77/77. Raport C:\Users\matma\Documents\Claude
 
 B-9309 | Model RegattaDockGap, walidacja i scalanie blokad na kopii danych.
 Dalej: Get-Content game/Assets/_Project/Gameplay/RegattaDockGap.cs i przygotowanie B9309Tests.
+
+B-9309 | 7 przypadków NUnit EditMode gotowych do odbioru D107.
+Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g117-b9309-s25\proba
