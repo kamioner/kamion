@@ -8915,3 +8915,5 @@ B-9512 po aktualizacji do f14785d2ca. Dodano PotteryRunBackhaul i meta, osobny b
 Dalej: git add game/Assets/_Project/Tests/EditMode/B9512Tests.cs*
 B-9512 dodano 7 przypadków Game.Tests.EditMode.B9512Tests i meta.
 Dalej w artifacts/codex-g119-b9512-s25/proba: dotnet run -c Release
+B-9512 offline .NET 10.0.404 Release 7/7, 40 asercji, GIS 77/77, GUID unikalne. Dowody artifacts/codex-g119-b9512-s25/WYNIKI.md. Unity UNVERIFIED do zbiorczego odbioru z XML.
+Dalej (lider): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
