@@ -8576,3 +8576,5 @@ G102 · Rezerwacja B-7801–7815 po S96. Dalej — git ls-files '*IceRink*'
 G102 · Propozycja S97, 15 modeli minigolfa. Dalej — rg '^## B-' docs/owner/BACKLOG-S97.md
 
 G102 · 15 kart, 60 rozłącznych ścieżek. Dalej — Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s25/queue.txt' -Tail 15
+
+G102 · 15 zleceń zweryfikowanych w kolejce. Odbiór D107 po scaleniu. Dalej — Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage102-s25/WYNIKI.md' -Encoding utf8
