@@ -8696,3 +8696,6 @@ Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Pro
 
 B-9406 | Dodano 6 testów NUnit EditMode i kopie do próby offline.
 Następnie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g118-b9406-s25/proba
+
+B-9406 | Offline 6/6, 34 asercje, GIS 77/77. Raport artifacts/codex-g118-b9406-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po odbiorze fali: Select-String -Path $xml -Pattern 'Game.Tests.EditMode.B9406Tests'
