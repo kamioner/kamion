@@ -8585,3 +8585,6 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 
 B-7603 | Model kontroli per pudełko, bramka CargoFit, liczenie checked i porządek ordinal.
 Dalej: Get-Content game/Assets/_Project/Gameplay/PuzzleDepotBags.cs przed napisaniem B7603Tests.
+
+B-7603 | Przygotowano 6 przypadków NUnit EditMode, w tym dwie zamiany A/C i A/D.
+Dalej: pwsh -File artifacts/codex-g100-b7603-s25/offline.ps1
