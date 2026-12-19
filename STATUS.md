@@ -8564,3 +8564,5 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 ### codex-podlasie-produkty29-s25 — audyt 19.12.2026
 Brak kwalifikujących się kafli. Cztery R2 na E bez cli.status. Cache tylko w chronionych projektach. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+codex-podlasie-produkty29-s25 — 77 testów OK, ponownie 0/30 do przeniesienia, 0 B usuniętych. Raport w artifacts/codex-podlasie-produkty29-s25/WYNIKI.md. Po sprawdzeniu kolejki E uruchom pwsh -File C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-produkty29-s25/audit.ps1
