@@ -8594,3 +8594,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-8005 — model i bramka CargoFit, margines long, brak BACKLOG-S99 na bazie 52c05a70.
 Dalej: Get-Content game/Assets/_Project/Gameplay/OrienteerBattery.cs
+
+B-8005 — przygotowano 7 przypadków NUnit EditMode. Unity UNVERIFIED.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/OrienteerBattery.cs artifacts/codex-g104-b8005-s25/proba
