@@ -8557,3 +8557,4 @@ B-5801 · SDK 14/14, 45 asercji, GIS 77/77. Raport artifacts/codex-g82-b5801-s25
 Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5801Tests'
 
 B-5902 model i kontrola CargoFit. Dalej: Get-Content game/Assets/_Project/Gameplay/GlazeBatchPick.cs
+B-5902 przygotowano 8 przypadków NUnit. Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/GlazeBatchPick.cs,game/Assets/_Project/Tests/EditMode/B5902Tests.cs artifacts/codex-g83-b5902-s25/proba
