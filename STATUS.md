@@ -8655,3 +8655,4 @@ Następnie `Get-FileHash 'C:/Users/matma/Documents/Claude/kamion/artifacts/produ
 ### B-8508 | codex-g109-b8508-s25
 Model RailExpoCrew i bramka CargoFit gotowe. Następnie przygotować testy i sprawdzić kopie przez `dotnet build C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g109-b8508-s25\proba`.
 Dodano 6 przypadków NUnit Game.Tests.B8508Tests. Następnie `dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g109-b8508-s25\proba`.
+B-8508 offline 62/62 asercje, GIS 77/77, GUID unikalne. Unity UNVERIFIED do zbiorczego XML D107. Następnie dla lidera `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g109-b8508-s25\WYNIKI.md`.
