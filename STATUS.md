@@ -8713,3 +8713,4 @@ tile-podlaskie-107-155-r3-s25 — obstacles exit 0. Dalej: Get-Content C:\Users\
 tile-podlaskie-107-155-r3-s25 — views exit 0. Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-107-155-r3-s25/views.log
 tile-podlaskie-107-155-r3-s25 — tests exit 0. Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-107-155-r3-s25/tests.log
 tile-podlaskie-107-155-r3-s25 — GIS 130 GLB SHA OK, szew S i pas PRG OK, brak nawierzchni poza W. Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-107-155-r3-s25/audit.log
+tile-podlaskie-107-155-r3-s25 — WYNIKI.md, odbiór Win64 oczekuje. Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-107-155-r3-s25/WYNIKI.md
