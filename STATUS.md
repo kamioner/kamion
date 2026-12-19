@@ -8678,3 +8678,6 @@ Lider po zajęciu slotu sprawdza 7 przypadków w XML — pwsh scripts/test.ps1 -
 
 B-9215 — model rozlicza dzień od 0, osobno zaokrągla zakupy, zwraca werdykt CargoFit. Następnie testy i próba offline.
 Komenda po przygotowaniu próby — dotnet run --project artifacts/codex-g116-b9215-s25/proba
+
+B-9215 — 6 przypadków, 31/31 asercji offline. Następny krok — budżety GIS.
+cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
