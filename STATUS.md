@@ -8802,3 +8802,6 @@ Następnie lider: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 B-9003 | Model z walidacją i CargoFit, dwa niepuste odcinki, suma w long.
 Dalej testy i próba offline — dotnet run --project ../../../artifacts/codex-g114-b9003-s25/proba
+
+B-9003 | 9 przypadków NUnit, 29 asercji do sprawdzenia offline.
+Dalej — dotnet run --project ../../../artifacts/codex-g114-b9003-s25/proba
