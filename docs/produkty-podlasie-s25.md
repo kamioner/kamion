@@ -185,3 +185,7 @@ Przy imporcie z `revisions/<SHA>` rozwiązuj ścieżki z `files`, `worlds` i `ma
 
 Dla rewizji 8424b7cf5654cc9fe3629e4656df07d9cd37cc7c podczas audytu 19.12 brakowało manifestu na F. Przy odbiorze przez junction podlaskie-117-079 sprawdź pole commit w manifest.json i revisions/<commit>/manifest.json. Jeśli wznowienie zmieni HEAD, użyj SHA z ponownie scalonej dostawy i wykonaj kontrole z punktu 2. Nie zastępuj R3 starszą paczką główną.
 Przy odbiorze kolejnej rundy porównaj pole `commit` manifestu z wynikiem `git rev-parse <gałąź>` przed usunięciem worktree. Sam junction potwierdza tylko lokalizację magazynu. Dla 117-079 R3 w audycie z 19 grudnia żadna paczka nie wskazywała rewizji `8424b7cf5654cc9fe3629e4656df07d9cd37cc7c`. Do czasu udokumentowania zgodności nie importuj wcześniejszych paczek jako R3.
+
+### Kontrola przed importem 117-079 R3 (runda 41)
+
+Na 19.12 junction prowadzi do paczki głównej 5632fc87a4b6bdce772cc231da067299906f69fd. Druga dostępna rewizja b1db569c03728fe5cf42e8ebb7ce19e67ac2dfd5 również nie odpowiada HEAD z rundy 39. Po wznowieniu porównaj pełny SHA dostawy z polem commit w wybranym manifeście przed odczytem stage. Przy braku zgodności wstrzymaj import.
