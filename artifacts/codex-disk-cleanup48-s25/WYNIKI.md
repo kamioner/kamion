@@ -101,8 +101,23 @@ Rozmiary logiczne w B, bez punktów ponownej analizy i z pominięciem chronionyc
 ### Kolejne usunięcia w B
 ~~~
 E:\kamion-wt\codex-g106-b8210-s25 6080304106
+E:\kamion-wt\codex-g107-b8306-s25 6081292252
+E:\kamion-wt\codex-g107-b8307-s25 6082074000
+E:\kamion-wt\codex-g107-b8311-s25 6080766796
+E:\kamion-wt\codex-g108-b8401-s25 6080855626
+E:\kamion-wt\codex-g108-b8402-s25 6080295292
+E:\kamion-wt\codex-g108-b8407-s25 6094083378
+E:\kamion-wt\codex-g108-b8412-s25 6093627628
+E:\kamion-wt\codex-g108-b8414-s25 6093620359
+E:\kamion-wt\codex-g108-b8415-s25 6094183976
+E:\kamion-wt\codex-podlasie-produkty13-s25 5815764666
+E:\kamion-wt\codex-podlasie-produkty15-s25 5870818067
+E:\kamion-wt\codex-podlasie-produkty17-s25 5878404419
+E:\kamion-wt\codex-podlasie-produkty27-s25 8518400543
+E:\kamion-wt\codex-podlasie-produkty29-s25 6069419350
+E:\kamion-wt\codex-podlasie-produkty34-s25 6079919061
 ~~~
-### Niescalone z exit= poza chronionymi (134)
+### Niescalone z exit= poza chronionymi (136)
 ~~~
 codex-b092-s25 exit=0
 codex-b092fix-s25 exit=0
@@ -216,6 +231,7 @@ codex-b455-s25 exit=0
 codex-b549-s25 exit=0
 codex-b551-s25 exit=0
 codex-b556-s25 exit=0
+codex-g109-b8501-s25 exit=0
 codex-g11-polskie-nazwy-s25 exit=0
 codex-g50-b2609-s25 exit=0
 codex-g51-b2701-s25 exit=0
@@ -232,6 +248,7 @@ codex-g70-b4614-s25 exit=0
 codex-g71-b4703-s25 exit=0
 codex-g80-b5601-s25 exit=0
 codex-g91-b6703-s25 exit=0
+codex-game-triage119-s25 exit=0
 codex-post12-integ-s25 exit=0
 codex-post12-integ2-s25 exit=0
 codex-post12-integ3-s25 exit=0
@@ -239,12 +256,12 @@ codex-post12-integ4-s25 exit=0
 mistral-review-integration2-s25 exit=0
 mistral-review-w20-vqa-s25 exit=0
 ~~~
-Następny krok — `uv run --no-project python remove48.py CDE`
+Usunięto 15 kolejnych worktree przez rmwt.ps1. Następny krok — `uv run --no-project python audit48.py`.
 
 ### Bilans
 GB dziesiętne. Zmiana wolnego miejsca obejmuje również inne procesy.
 | Dysk | Wolne po (B) | Zmiana od początku (GB) | Zmiana od wznowienia (GB) | Suma usuniętych katalogów (GB) |
 |---|---:|---:|---:|---:|
-| C | 500550041600 | 264.676 | -0.002 | 95.037 |
-| D | 171453497344 | 19.565 | -1.517 | 23.763 |
-| E | 93716602880 | -102.678 | 6.191 | 6.080 |
+| C | 501344641024 | 265.471 | 0.793 | 95.037 |
+| D | 171429933056 | 19.541 | -1.540 | 23.763 |
+| E | 188016644096 | -8.378 | 100.491 | 99.094 |
