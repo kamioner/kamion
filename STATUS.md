@@ -8942,3 +8942,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\artifacts/../scripts/cli-jo
 
 Po budżetach (77 passed) wyłączono skan KTL w klatce gracza. Ponowny test obu konfiguracji .NET bez ostrzeżeń, archiwalne wersje odrzucane przy aktywacji.
 Dalej: Get-Content artifacts/codex-audyt-fix-ktl-s25/interop.log
+
+Raport i logi skopiowane do C:\Users\matma\Documents\Claude\kamion\artifacts/codex-audyt-fix-ktl-s25. Eksport pozostaje wstrzymany, lider sprawdza próbkę generatora 2.
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts/codex-audyt-fix-ktl-s25/WYNIKI.md
