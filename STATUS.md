@@ -8569,3 +8569,5 @@ B-5905 · GIS 77/77, raport artifacts/codex-g83-b5905-s25/WYNIKI.md. Unity UNVER
 Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5905Tests'
 
 B-6903 wybor gospodarstwa i okna. Dalej: Get-Content game/Assets/_Project/Gameplay/FlaxOilFarms.cs (testy D107)
+
+B-6903 NUnit 6 przypadkow. Dalej po przygotowaniu kopii: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g93-b6903-s25\proba
