@@ -8594,3 +8594,4 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-8001 — model, kontrola CargoFit i podział według sektorów. Dalej: dotnet run --project artifacts/codex-g104-b8001-s25/proba
 B-8001 — 6 przypadków NUnit przygotowanych, odpowiednik offline 88/88. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-8001 — GIS 77/77, GUID unikalne, raport i próba skopiowane. Lider D107 po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode (sprawdzić Game.Tests.EditMode.B8001Tests w XML).
