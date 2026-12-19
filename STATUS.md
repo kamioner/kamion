@@ -8585,3 +8585,6 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 
 B-7611 — Trace, walidacja 3 poziomów i CargoFit. Baza 4e1b3ce bez modelu i testów.
 Następnie: dotnet new console -o artifacts/codex-g100-b7611-s25/offline --no-restore
+
+B-7611 — 7 przypadków NUnit EditMode, przygotowany projekt offline.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/PuzzleDepotRecall.cs,game/Assets/_Project/Tests/EditMode/B7611Tests.cs artifacts/codex-g100-b7611-s25/offline
