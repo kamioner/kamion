@@ -8813,3 +8813,5 @@ B-9511 · Model, blokada CargoFit, walidacja i sortowanie ordinal. Braki liczone
 Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/PotteryRunSets.cs artifacts/codex-g119-b9511-s25/proba
 B-9511 · 7 przypadków NUnit, kopie w proba. Unity UNVERIFIED.
 Dalej: dotnet build artifacts/codex-g119-b9511-s25/proba
+B-9511 · Offline 7/7, 33 asercje, budżety 77/77, GUID unikalne. Lider po integracji sprawdza XML dla Game.Tests.EditMode.B9511Tests.
+Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
