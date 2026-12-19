@@ -6,6 +6,9 @@
 - Krok 2. Zapisano DairyHaulZone.cs (GUID a1468a69106c4682862e62526e12b3bd). Przecięcie zamknięte, nastawa najbliższa bieżącej, styk w jednym punkcie dozwolony, remis granic po ID ordinal. CargoFit przed walidacją; Unknown/Incompatible bez wyniku.
 - Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B8703Tests.cs` oraz `.meta`.
 
+- Krok 3. Zapisano B8703Tests.cs (GUID a9f4e243f4b44568971dfa3de29a1d47), 7 przypadków NUnit: typowy wynik, styk zakresów, remis ordinal, skrajne int, błędne dane, trzy werdykty CargoFit, powtarzalność. Unity nie uruchamiano.
+- Następny krok: skompilować kopię modelu w `artifacts/codex-g111-b8703-s25/proba` przez .NET SDK.
+
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S115. Brak ShuttleCourtRelease i B9611Tests. Model: pierwsza minuta kompletu kategorii kortu po odbiorach częściowych; niegotowe z brakami. CargoFit tylko odczyt.
