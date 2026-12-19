@@ -8573,3 +8573,6 @@ Następnie przygotuj NUnit w pliku otwartym poleceniem `code game/Assets/_Projec
 
 B-7009 · Przygotowano 7 przypadków NUnit EditMode. Unity UNVERIFIED.
 Następnie skopiuj źródła do próby offline i wykonaj `dotnet run --project artifacts/codex-g94-b7009-s25/proba`.
+
+B-7009 · .NET 10.0.404, 7 przypadków, 44 asercje PASS, kompilacja bez ostrzeżeń.
+Następnie `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
