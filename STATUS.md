@@ -8594,3 +8594,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-8101 — model OrchardGraftMatch, dokładne pary, kolejność wiązek, checked long i bramka CargoFit.
 Następnie: dotnet new console --no-restore -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g105-b8101-s25\proba
+
+B-8101 — przygotowano 6 przypadków NUnit EditMode, w tym obie skrzyżowane pary.
+Następnie po skopiowaniu źródeł: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g105-b8101-s25\proba
