@@ -1,3 +1,12 @@
+## codex-game-triage124-s25 · Fala 124 · S119 (Curling*, B-10001–10015)
+
+- Krok 1. Przeczytano `CLAUDE.md`, `docs/owner/AGENT-RULES.md`, `docs/06_GRAFIKA_ANTI_AI_SLOP.md`, D102–D107 w `docs/11_DECYZJE_WLASCICIELA.md`, `CargoFit.cs`, `BACKLOG-S115.md` oraz raporty `triage123/125/126`. Przedział `B-10001–10015` (S119) i prefiks `Curling*` były wolne. Zarezerwowano `B-10001–10015` w `artifacts/lead-s25/backlog-reserved.txt`.
+- Krok 2. Zapisano i zacommitowano `docs/owner/BACKLOG-S119.md` (`95c6ed0e2a`, D102 + D107).
+- Krok 3. Utworzono 15 kart `artifacts/codex-game-triage124-s25/zadania/codex-g124-b10001..b10015-s25.md` i `sciezki.txt`: 60 unikalnych ścieżek, 0 istniejących w worktree/main, 0 kolizji z 5040 ścieżkami innych fal `codex-game-triage*`.
+- Krok 4. Wygenerowano 15 plików `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g124-b10001..b10015-s25\task.md` (`env.md` + `card-header-game.txt` + karta) i dopisano 15 unikalnych nazw do `artifacts/lead-s25/queue.txt`. Nie utworzono następnego planisty (`Lider 17.12 09:45`).
+- Krok 5. GIS budżetowe (`wgpy.cmd`): `--collect-only` 77 tests collected (34,48 s); pełny zestaw **77 passed in 829.94s (0:13:49)**, exit 0 (`artifacts/codex-game-triage124-s25/gis.log`). Unity UNVERIFIED (D107).
+- Krok 6. Zapisano `WYNIKI.md` i skopiowano dowody do `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-game-triage124-s25\`. Następny krok dla lidera: scalić `codex-game-triage124-s25`, odebrać `codex-g124-b10001-s25`…`b10015-s25` i uruchomić zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
+
 ## codex-g110-b8608-s25 · B-8608 Dodatkowy odbiór
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md oraz docs/owner/BACKLOG-S105.md. Brak LibraryRunDetour i B8608Tests. Jedyna zależność zewnętrzna: CargoFit.cs (tylko odczyt).
