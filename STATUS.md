@@ -8773,3 +8773,10 @@ B-9601 WIP NUnit Game.Tests.EditMode.B9601Tests, 7 przypadkow.
 Dalej: dotnet new console -o artifacts/codex-g120-b9601-s25/proba
 B-9601 .NET 22252/22252, GIS 77/77. Unity UNVERIFIED (D107).
 Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g120-b9601-s25/WYNIKI.md
+
+## codex-g120-b9610-s25 · B-9610 · ShuttleHallRelay
+- Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S115. Brak modelu ShuttleHallRelay. CargoFit tylko do odczytu.
+- Następny krok: zapis modelu i testów NUnit.
+
+- Krok 2. Dodano ShuttleHallRelay.cs i B9610Tests.cs z unikalnymi GUID. Wybór najwcześniejszego przyjazdu po załadunku, zapas minut, granica ready==finał.
+- Następny krok: `dotnet build artifacts/codex-g120-b9610-s25/proba -c Release -warnaserror`
