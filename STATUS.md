@@ -8813,3 +8813,6 @@ Dalej: git status --short i dodanie B9510Tests.cs.
 
 B-9510. 6 przypadków NUnit, 23 asercje. Kopie do próby offline.
 Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g119-b9510-s25/proba
+
+B-9510. .NET OK, 23 asercje, 21675 porównań, GIS 77/77. Unity UNVERIFIED.
+Dalej dla lidera przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
