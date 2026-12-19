@@ -8564,3 +8564,5 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-6901 · FlaxOilBins liczy zapotrzebowanie, brak i masę w g. CargoFit blokuje wynik przy Unknown/Incompatible.
 Dalej po dodaniu testów: dotnet run --project artifacts/codex-g93-b6901-s25/proba
+B-6901 · Przygotowano Game.Tests.EditMode.B6901Tests (16 przypadków) i kopie do próby SDK.
+Dalej: dotnet build artifacts/codex-g93-b6901-s25/proba
