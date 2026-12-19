@@ -8832,3 +8832,6 @@ D107 Unity UNVERIFIED. Lider przy odbiorze fali po zajęciu slotu: `pwsh scripts
 
 - Krok 2. Zapisano PotteryRunClosing.cs (GUID `6c506833b89043fabb3b203d4cfb5719`). Doba `[d*1440, (d+1)*1440)`, sumy opłaconych kursów i zwrotów osobno, saldo może być ujemne. CargoFit przed walidacją. InvalidData vs Infeasible. Wejście bez mutacji.
 - Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9515Tests.cs` oraz `.meta`.
+
+- Krok 3. Zapisano B9515Tests.cs (GUID `d651b657749947158bbef52681f96a6b`): wynik typowy, granica północy z ujemnym saldem, trzy werdykty CargoFit, błędne dane, niewykonalny zwrot, determinizm i niezmienność wejścia.
+- Następny krok: skopiować źródła do `artifacts/codex-g119-b9515-s25/proba` i uruchomić `dotnet build artifacts/codex-g119-b9515-s25/proba -c Release -warnaserror`.
