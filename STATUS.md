@@ -8845,3 +8845,9 @@ Następnie: dodać testy NUnit `Game.Tests.EditMode.B9508Tests` (`game/Assets/_P
 Dodano testy NUnit `Game.Tests.EditMode.B9508Tests` (`4b2816c771`, 9 przypadków, 102 asercje wykonane) oraz dowody offline w `artifacts/codex-g119-b9508-s25/`.
 Próba .NET SDK 10.0.404 (`Release -warnaserror`): 0 błędów, 0 ostrzeżeń; NUnit offline `9/9 PASS` (`102` asercje), wyrocznia `2387` przypadków (`21491` asercji) PASS. GIS pytest: `77 passed in 97.79s`. Unity `UNVERIFIED` (odbiór zbiorczy D107).
 Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (kontrola XML dla `Game.Tests.EditMode.B9508Tests`).
+
+## B-9803 · codex-g122-b9803-s25
+Przeczytano `CLAUDE.md`, `docs/owner/AGENT-RULES.md`, `docs/06_GRAFIKA_ANTI_AI_SLOP.md`, D102–D107 w `docs/11_DECYZJE_WLASCICIELA.md`, `docs/owner/BACKLOG-S117.md` oraz `CargoFit.cs`.
+Dodano model `Game.Gameplay.VolleyballBallPressure` (`game/Assets/_Project/Gameplay/VolleyballBallPressure.cs` + `.meta`, guid `65b4c011866547f58b963c2b139a6f2a`) oraz testy NUnit EditMode `Game.Tests.EditMode.B9803Tests` (`game/Assets/_Project/Tests/EditMode/B9803Tests.cs` + `.meta`, guid `d66a0f92dfc94093a20ef01e5296f72c`).
+Próba offline `.NET SDK 10.0.404` (`Release -warnaserror`, C# 9): 0 błędów, 0 ostrzeżeń; wykonano dokładną klasę `Game.Tests.EditMode.B9803Tests` przez lekki shim NUnit: `8/8 PASS`, `123` asercje. GUID unikalne (`GUID_HITS=2`), kopie zgodne SHA-256. GIS pytest: `77 passed in 81.30s`. Dowody w `artifacts/codex-g122-b9803-s25/WYNIKI.md`. Unity `UNVERIFIED` (odbiór zbiorczy D107).
+Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (kontrola XML dla `Game.Tests.EditMode.B9803Tests`).
