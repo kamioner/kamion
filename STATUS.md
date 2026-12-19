@@ -8569,3 +8569,4 @@ B-5905 · GIS 77/77, raport artifacts/codex-g83-b5905-s25/WYNIKI.md. Unity UNVER
 Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5905Tests'
 
 B-6907 · Model sumuje gramy po ID i zaokrągla raz na odmianę. Dalej: Get-Content game/Assets/_Project/Tests/EditMode/S24CargoFitTests.cs
+B-6907 · Gotowe 9 przypadków NUnit i kopie modelu oraz CargoFit. Dalej: dotnet run --project artifacts/codex-g93-b6907-s25/proba
