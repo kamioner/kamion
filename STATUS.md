@@ -8570,3 +8570,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-6913: model sald, bramka CargoFit, pierwszy niedozwolony zwrot i kontrola long.
 Dalej: Get-Content game/Assets/_Project/Gameplay/FlaxOilReturns.cs (przygotowanie B6913Tests).
+
+B-6913: przygotowano 8 przypadków NUnit EditMode.
+Dalej: dotnet new console -o artifacts/codex-g93-b6913-s25/proba --no-restore
