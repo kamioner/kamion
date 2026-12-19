@@ -8659,3 +8659,6 @@ B-8508 offline 62/62 asercje, GIS 77/77, GUID unikalne. Unity UNVERIFIED do zbio
 
 B-8809 · Model wymian, walidacja i izolacja sekcji gotowe.
 Dalej: git diff --check && dotnet --list-sdks
+
+B-8809 · Przygotowano 5 przypadków NUnit EditMode.
+Dalej: pwsh artifacts/codex-g112-b8809-s25/proba.ps1
