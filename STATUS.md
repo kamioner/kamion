@@ -4,7 +4,8 @@
 - Krok 2. Zapisano GlazingRackDeposit.cs (GUID 2ea4707fcd0b485da541caa5f9060086). Wydanie zapisuje kaucję z taryfy zdarzenia; zwrot oddaje pierwotną kwotę i ignoruje późniejszą taryfę. Dziennik po każdym zdarzeniu: RefundGr i OpenBalanceGr; otwarte stojaki ordinal. Wadliwe dane InvalidInput, niemożliwa sekwencja NoSolution.
 - Krok 3. Zapisano B9014Tests.cs (GUID fbd999b0a37c41bda601f1404c2a4cdf), 6 przypadków NUnit: typowy dziennik, zmiana taryfy przed zwrotem, NoSolution, wadliwe wejście, powtarzalność i niezmienność, pusta lista oraz ordinal przy tej samej minucie.
 - Krok 4. Offline NUnit 6/6, 169 asercji. Kompilacja .NET 10.0.404 C# 9 Release, 0 błędów i ostrzeżeń. Unity nie uruchamiano.
-- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+- Krok 5. GIS 77/77 PASS w 96,50 s. GUID-y unikalne. Raport: artifacts/codex-g114-b9014-s25/WYNIKI.md. Unity UNVERIFIED.
+- Następny krok dla lidera: `git merge --no-ff codex-g114-b9014-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
 
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
 
