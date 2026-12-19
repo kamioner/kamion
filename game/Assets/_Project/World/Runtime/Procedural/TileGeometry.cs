@@ -110,11 +110,6 @@ namespace TileLab
                 indices.Add(li[i]); indices.Add(li[i + 1]); indices.Add(ri[i + 1]);
                 indices.Add(li[i]); indices.Add(ri[i + 1]); indices.Add(ri[i]);
             }
-            if (points.Count > start && normals.Count == start)
-            {
-                // Keep normals synchronized only if this geometry tracks explicit normals.
-                for (int i = start; i < points.Count; i++) normals.Add(Vector3.up);
-            }
         }
 
         public void House(BinaryReader input, Geometry roofs)
@@ -287,11 +282,11 @@ namespace TileLab
                     gLeftOut[i] = RoadJobs.Sample(st, RoadJobs.Crown - 3).position;
                     gRightOut[i] = RoadJobs.Sample(st, RoadJobs.Crown + 3).position;
                     // Road-aligned UVs so crushed gravel runs naturally along the road.
-                    float v = dist[i] * 0.40f;
+                    float v = dist[i] * 0.65f;
                     gLeftUvIn[i] = new Vector2(0f, v);
-                    gLeftUvOut[i] = new Vector2(gravelW * 0.65f, v);
+                    gLeftUvOut[i] = new Vector2(gravelW * 1.05f, v);
                     gRightUvIn[i] = new Vector2(0f, v);
-                    gRightUvOut[i] = new Vector2(gravelW * 0.65f, v);
+                    gRightUvOut[i] = new Vector2(gravelW * 1.05f, v);
                 }
             }
 
@@ -396,6 +391,30 @@ namespace TileLab
             float uGravel = chain.halfWidth + chain.gravelWidth;
             float xTieFull = uGravel + ditchDepthFull * ditchSlope + ditchBottom + ditchDepthFull * ditchSlope + tieMargin;
 
+            float minCX = float.MaxValue, maxCX = float.MinValue, minCZ = float.MaxValue, maxCZ = float.MinValue;
+            for (int i = 0; i < n; i++)
+            {
+                Vector3 a = chain.axis[i];
+                if (a.x < minCX) minCX = a.x;
+                if (a.x > maxCX) maxCX = a.x;
+                if (a.z < minCZ) minCZ = a.z;
+                if (a.z > maxCZ) maxCZ = a.z;
+            }
+            float pad = xTieFull + 12f;
+            List<Vector2[]> nearRoads = null;
+            if (otherRoads != null)
+            {
+                for (int r = 0; r < otherRoads.Count; r++)
+                {
+                    var seg = otherRoads[r];
+                    if (Mathf.Max(seg[0].x, seg[1].x) >= minCX - pad && Mathf.Min(seg[0].x, seg[1].x) <= maxCX + pad &&
+                        Mathf.Max(seg[0].y, seg[1].y) >= minCZ - pad && Mathf.Min(seg[0].y, seg[1].y) <= maxCZ + pad)
+                    {
+                        (nearRoads ??= new List<Vector2[]>()).Add(seg);
+                    }
+                }
+            }
+
             var sideDepth = new float[2][];
             var sideT = new float[2][];
             var p3 = new Vector3[2][];
@@ -418,12 +437,12 @@ namespace TileLab
 
                     Vector3 probe = chain.axis[i] + chain.right[i] * (sign * (uGravel + 1.3f));
                     Vector2 probe2 = new Vector2(probe.x, probe.z);
-                    if (otherRoads != null && t > 0f)
+                    if (nearRoads != null && t > 0f)
                     {
                         float minDist = float.MaxValue;
-                        for (int r = 0; r < otherRoads.Count; r++)
+                        for (int r = 0; r < nearRoads.Count; r++)
                         {
-                            float d = DistanceToSegment(probe2, otherRoads[r][0], otherRoads[r][1]);
+                            float d = DistanceToSegment(probe2, nearRoads[r][0], nearRoads[r][1]);
                             if (d < minDist) minDist = d;
                         }
                         if (minDist < 10f) t *= SmoothStep((minDist - 4.5f) / 5.5f);
@@ -477,7 +496,9 @@ namespace TileLab
                     p6[sIdx][i] = chain.axis[i] + chain.right[i] * (sign * xBack);
                     p6[sIdx][i].y = yTarget;
                     p7[sIdx][i] = chain.axis[i] + chain.right[i] * (sign * xTie);
-                    p7[sIdx][i].y = yTarget;
+                    // Match exact NMT elevation at the cut rim so JoinRims flanges stay invisible (~0 cm height step).
+                    float exactNmt = SampleBilinear(grid, p7[sIdx][i].x, p7[sIdx][i].z);
+                    p7[sIdx][i].y = Mathf.Lerp(v3.y, exactNmt, t);
                 }
             }
 
@@ -522,6 +543,18 @@ namespace TileLab
             var srcTris = new NativeArray<RoadJobs.Triangle>(triCount, Allocator.TempJob);
             var fps = new NativeArray<RoadJobs.Footprint>(footprints.ToArray(), Allocator.TempJob);
             var offsets = new NativeArray<int>(triCount + 1, Allocator.TempJob);
+            var fpMinX = new float[fps.Length];
+            var fpMaxX = new float[fps.Length];
+            var fpMinZ = new float[fps.Length];
+            var fpMaxZ = new float[fps.Length];
+            for (int f = 0; f < fps.Length; f++)
+            {
+                var fp = fps[f];
+                fpMinX[f] = Mathf.Min(Mathf.Min(fp.left0.x, fp.left1.x), Mathf.Min(fp.right0.x, fp.right1.x));
+                fpMaxX[f] = Mathf.Max(Mathf.Max(fp.left0.x, fp.left1.x), Mathf.Max(fp.right0.x, fp.right1.x));
+                fpMinZ[f] = Mathf.Min(Mathf.Min(fp.left0.z, fp.left1.z), Mathf.Min(fp.right0.z, fp.right1.z));
+                fpMaxZ[f] = Mathf.Max(Mathf.Max(fp.left0.z, fp.left1.z), Mathf.Max(fp.right0.z, fp.right1.z));
+            }
             var candList = new List<int>(triCount * 2);
 
             try
@@ -539,12 +572,7 @@ namespace TileLab
                     offsets[i] = candList.Count;
                     for (int f = 0; f < fps.Length; f++)
                     {
-                        var fp = fps[f];
-                        float fMinX = Mathf.Min(Mathf.Min(fp.left0.x, fp.left1.x), Mathf.Min(fp.right0.x, fp.right1.x));
-                        float fMaxX = Mathf.Max(Mathf.Max(fp.left0.x, fp.left1.x), Mathf.Max(fp.right0.x, fp.right1.x));
-                        float fMinZ = Mathf.Min(Mathf.Min(fp.left0.z, fp.left1.z), Mathf.Min(fp.right0.z, fp.right1.z));
-                        float fMaxZ = Mathf.Max(Mathf.Max(fp.left0.z, fp.left1.z), Mathf.Max(fp.right0.z, fp.right1.z));
-                        if (maxX >= fMinX && minX <= fMaxX && maxZ >= fMinZ && minZ <= fMaxZ)
+                        if (maxX >= fpMinX[f] && minX <= fpMaxX[f] && maxZ >= fpMinZ[f] && minZ <= fpMaxZ[f])
                             candList.Add(f);
                     }
                 }
@@ -563,7 +591,7 @@ namespace TileLab
                 for (int i = 0; i < result.Length; i++)
                     AddGridTriangle(terrainOut, result[i], grid);
                 for (int i = 0; i < flanges.Length; i++)
-                    AddFlangeTriangle(flangeOut, flanges[i]);
+                    AddFlangeTriangle(flangeOut, flanges[i], grid);
             }
             finally
             {
@@ -602,12 +630,15 @@ namespace TileLab
             g.indices.Add(k); g.indices.Add(k + 1); g.indices.Add(k + 2);
         }
 
-        static void AddFlangeTriangle(Geometry g, RoadJobs.Triangle tri)
+        static void AddFlangeTriangle(Geometry g, RoadJobs.Triangle tri, TerrainJobs.Grid grid)
         {
             Vector3 a = tri.a, b = tri.b, c = tri.c;
             if (Vector3.Cross(b - a, c - a).y < 0f) (b, c) = (c, b);
             int k = g.points.Count;
             g.points.Add(a); g.points.Add(b); g.points.Add(c);
+            g.normals.Add(GridNormal(grid, a));
+            g.normals.Add(GridNormal(grid, b));
+            g.normals.Add(GridNormal(grid, c));
             g.colors.Add(new Color32(0, 0, 100, 255));
             g.colors.Add(new Color32(0, 0, 100, 255));
             g.colors.Add(new Color32(0, 0, 100, 255));

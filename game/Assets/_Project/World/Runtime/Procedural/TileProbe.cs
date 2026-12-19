@@ -213,6 +213,7 @@ namespace TileLab
             slice.Start();
             List<RoadJobs.Footprint>[] patchFootprints = null;
             var ditch = new Geometry();
+            var flange = new Geometry();
             var cutTerrain = new Geometry();
             int totalFootprints = 0;
             if (detailed && ruralChains != null && ruralChains.Count > 0)
@@ -279,10 +280,10 @@ namespace TileLab
                     finally { job.Complete(); }
                     if (cut)
                     {
-                        Geometry.EmitCutTerrain(data[0], grid, patchFootprints[first], cutTerrain, ditch);
+                        Geometry.EmitCutTerrain(data[0], grid, patchFootprints[first], cutTerrain, flange);
                         cutPatches++;
                         if (cutTerrain.points.Count >= 2048) cutTerrain = Submit(queue, cutTerrain, ground, false);
-                        if (ditch.points.Count >= 2048) ditch = Submit(queue, ditch, ditchGrass, false);
+                        if (flange.points.Count >= 2048) flange = Submit(queue, flange, ditchGrass, false);
                     }
                     else
                     {
@@ -301,6 +302,7 @@ namespace TileLab
             if (detailed)
             {
                 cutTerrain = Submit(queue, cutTerrain, ground, false);
+                flange = Submit(queue, flange, ditchGrass, false);
                 ditch = Submit(queue, ditch, ditchGrass, false);
                 Debug.Log($"KTL ditch chains={ruralChains?.Count ?? 0} footprints={totalFootprints} cutPatches={cutPatches}");
             }
