@@ -8570,3 +8570,5 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-7402 | Przed zmianą brak modelu i testów. GIS 77/77. D102–107 przeczytane, brak BACKLOG-S93.
 Następnie: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
+B-7402 | Model i kopie .NET, kompilacja checked bez ostrzeżeń i błędów.
+Następnie: dotnet run --project artifacts/codex-g98-b7402-s25/proba
