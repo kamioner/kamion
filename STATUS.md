@@ -8594,3 +8594,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 G107 · Zarezerwowano B-8301–8315 i opisano 15 modeli S102.
 Następny krok — Get-Content docs/owner/BACKLOG-S102.md
+
+G107 · 15 kart, 60 unikalnych ścieżek, brak kolizji z main 14346a1470 i kartami artefaktów.
+Następny krok — Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s25/queue.txt -Tail 15
