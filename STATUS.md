@@ -1,4 +1,10 @@
+## codex-g114-b9009-s25 · B-9009 Postój pod gołym niebem
+
+- Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S109. Brak GlazingRackExposure i B9009Tests. Model: suma przecięcia sumy deszczu z sumą braku osłony w minutach [od, do); nachodzące opady bez dublowania; chwila wyczerpania dodatniego limitu. CargoFit tylko odczyt.
+- Następny krok: zapisać `game/Assets/_Project/Gameplay/GlazingRackExposure.cs` oraz `.meta`.
+
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
+
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S115. Brak ShuttleCourtRelease i B9611Tests. Model: pierwsza minuta kompletu kategorii kortu po odbiorach częściowych; niegotowe z brakami. CargoFit tylko odczyt.
 - Następny krok: zapisać `game/Assets/_Project/Gameplay/ShuttleCourtRelease.cs` oraz `.meta`.
