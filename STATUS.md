@@ -8618,3 +8618,6 @@ B-8405 — .NET 26/26, GIS 77/77, raport artifacts/codex-g108-b8405-s25/WYNIKI.m
 
 tile-podlaskie-115-121-r3-s25 — ADR 0774 i 0960, LFS bez wskaźników, CheckOnly 12/12
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-115-121 -CacheRoot F:/kamion-archiwum/cache-prep/podlaskie-115-121 -DetachDerived
+
+tile-podlaskie-115-121-r3-s25 — Prywatny staging 12 plików, odpięto derived
+Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-115-121 --offline-index
