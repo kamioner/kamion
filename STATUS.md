@@ -8594,3 +8594,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-7901: model grupuje ostatnie montaże po adresie, osobno kwatery bez montażu. Bramka CargoFit przed walidacją.
 Dalej: Get-Content game/Assets/_Project/Gameplay/PaneRescueRecall.cs (próby NUnit i offline).
+
+B-7901: 6 przypadków Game.Tests.B7901Tests gotowych do odbioru D107.
+Dalej: dotnet run --project artifacts/codex-g103-b7901-s25/proba
