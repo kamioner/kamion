@@ -8585,3 +8585,5 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 
 B-7304 — model wydawania tablic, trzy rozłączne grupy i braki. CargoFit przed walidacją.
 Następnie przygotować testy na podstawie kontraktu: Get-Content game/Assets/_Project/Gameplay/BalloonMeetBanners.cs
+B-7304 — przygotowano 8 przypadków NUnit EditMode. Unity UNVERIFIED.
+Następnie próba offline: dotnet run --project artifacts/codex-g97-b7304-s25/proba
