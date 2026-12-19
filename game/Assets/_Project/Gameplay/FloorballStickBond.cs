@@ -241,11 +241,18 @@ namespace Game.Gameplay
                 {
                     if (ev.DamageGrosze < 0L)
                         return Invalid($"Return event '{ev.Id}' has negative damage {ev.DamageGrosze}.");
-                    if (!sticks.ContainsKey(ev.StickId))
-                        return Invalid($"Return event '{ev.Id}' references unknown stick '{ev.StickId}'.");
                 }
 
                 order[i] = i;
+            }
+
+            // Odwołania zwrotów sprawdzane po zebraniu wszystkich wydań (kolejność wejścia
+            // nie musi być czasowa).
+            for (int i = 0; i < events.Count; i++)
+            {
+                var ev = events[i];
+                if (ev.Kind == EventKind.Return && !sticks.ContainsKey(ev.StickId))
+                    return Invalid($"Return event '{ev.Id}' references unknown stick '{ev.StickId}'.");
             }
 
             // Zachowanie kolejności zdarzeń: rosnąco po minucie, remisy tej samej minuty

@@ -148,8 +148,8 @@ namespace Game.Tests.EditMode
             {
                 Return("z-late", "K-1", 61L, 7000L),  // ponowny zwrot po rozliczeniu — ignorowany
                 Issue("w2", "K-2", "KIJ-UNI-95", 61L), // wydanie po rozliczeniu — ignorowane
-                Return("z1", "K-1", 60L, 1000L),      // zwrot w chwili rozliczenia — uwzględniony
-                Issue("w1", "K-1", "KIJ-UNI-95", 60L)  // wydanie w chwili rozliczenia — uwzględnione
+                Issue("w1", "K-1", "KIJ-UNI-95", 60L), // wydanie w chwili rozliczenia — uwzględnione
+                Return("z1", "K-1", 60L, 1000L)       // zwrot w chwili rozliczenia — uwzględniony
             };
 
             var result = FloorballStickBond.Evaluate(Pallets, 60L, manifest, events);
