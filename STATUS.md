@@ -8573,3 +8573,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/FlaxOilMidnight.cs
 
 B-6915: 6 przypadków NUnit EditMode, oba GUID sprawdzone.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/FlaxOilMidnight.cs,game/Assets/_Project/Tests/EditMode/B6915Tests.cs artifacts/codex-g93-b6915-s25/proba
+
+B-6915: .NET 32/32, GIS 77/77. Unity UNVERIFIED do odbioru fali z XML.
+Dalej: Get-Content artifacts/codex-g93-b6915-s25/WYNIKI.md
