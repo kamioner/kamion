@@ -8693,3 +8693,6 @@ Dalej (lider po integracji i zajęciu slotu): pwsh scripts/test.ps1 -Platform Ed
 
 B-9406 | Model liczy arkusze i próby według formy, wykrywa niedobór i błędne dane.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/LetterpressProofStock.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g118-b9406-s25/proba
+
+B-9406 | Dodano 6 testów NUnit EditMode i kopie do próby offline.
+Następnie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g118-b9406-s25/proba
