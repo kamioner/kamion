@@ -8564,3 +8564,5 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-6601 · DomeSeats, CargoFit i podział grup w pamięci O(1). BACKLOG-S85 brak w gałęzi.
 Dalej po dodaniu testów: git diff --check
+B-6601 · 15 przypadków NUnit EditMode przygotowanych do odbioru D107.
+Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g90-b6601-s25/proba -c Release
