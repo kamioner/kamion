@@ -8887,3 +8887,9 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 - Krok 4. Próba offline w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g122-b9804-s25\proba` (.NET SDK 10.0.404, LangVersion 9.0, `-warnaserror`) na identycznych kopiach (SHA-256 `MATCH=True`) `CargoFit.cs`, `VolleyballAntennaTape.cs` i `B9804Tests.cs`: `dotnet build` → 0 ostrzeżeń, 0 błędów (1,65 s); `dotnet run` → `8/8 passed, 0 failed, 112 assertions total`.
 - Nie uruchamiano Unity/build_world (D107 — status **UNVERIFIED** do zbiorczego odbioru fali z XML) ani długich testów budżetowych GIS (brak zmian GIS/worldgen; zakaz zadań w tle w Antigravity).
 - Następny krok dla lidera: `git merge --no-ff codex-g122-b9804-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (sprawdzić 8 przypadków klasy `Game.Tests.EditMode.B9804Tests`).
+
+## codex-g126-b10211-s25 · B-10211 Dostęp do palet od tyłu
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S121.md oraz CargoFit.cs i wzorzec ArcheryLaneRelease/B10210Tests. Brak ArcheryRearUnload i B10211Tests.
+- Krok 2. Zapisano `game/Assets/_Project/Gameplay/ArcheryRearUnload.cs` + `.meta` (GUID `a40716898c0047d2a1dd785470343066`, unikalny). Rzędy od drzwi (indeks 0 przy drzwiach), postoje w kolejności torów, per postój lista palet do chwilowego wyjęcia (dedup po PalletId — wspólna przeszkoda raz na postój), dostarczone usuwane na stałe, reszta w kolejności; CargoFit.Check(Pallets, declared) przed walidacją, InvalidData vs Infeasible (dostawa już dostarczonej palety) rozróżnione; wejście niezmieniane.
+- Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B10211Tests.cs` + `.meta` (NUnit EditMode, klasa B10211Tests).
