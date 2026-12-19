@@ -8662,3 +8662,6 @@ Następnie przygotować testy i próbę offline: dotnet run --project artifacts/
 
 B-8904 — Dodano 6 przypadków NUnit EditMode oraz meta. Unity czeka na odbiór fali.
 Następnie: dotnet run --project artifacts/codex-g113-b8904-s25/proba
+
+B-8904 — SDK 6/6, 32 asercje, GIS 77/77. Raport i logi w artifacts/codex-g113-b8904-s25. Unity UNVERIFIED.
+Lider po scaleniu i zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode
