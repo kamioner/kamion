@@ -8595,3 +8595,5 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 ### B-8107 · model
 Dodano OrchardTieBands.FindLowest z walidacją i sortowaniem kopii po początku i ID. BACKLOG-S100 nieobecny.
 Następnie: Get-Content game/Assets/_Project/Gameplay/OrchardTieBands.cs
+B-8107 · Przygotowano 13 przypadków NUnit EditMode. Unity odroczone zgodnie z D107.
+Następnie: dotnet --version
