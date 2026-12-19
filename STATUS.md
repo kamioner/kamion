@@ -8607,3 +8607,5 @@ B-8115: odczytano zasady, D102–107 i CargoFit. Brak BACKLOG-S100 i modelu. SDK
 Dalej: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs.meta
 B-8115: model rozliczeń, próg D102, walidacja historii. Kopie 2 plików w proba.
 Dalej: dotnet run --project artifacts/codex-g105-b8115-s25/proba -c Release
+B-8115: dodano 6 przypadków NUnit. Build modelu 0 błędów, 0 ostrzeżeń.
+Dalej: dotnet run --project artifacts/codex-g105-b8115-s25/proba -c Release
