@@ -1,5 +1,8 @@
 ## codex-ktl-q4-06-s25 · cienie i osadzenie drzew
 
+- Krok 4. Po przedłużeniu pnia: `load_ms=232.221`, `max_slice_ms=1.700`, GIS 77 passed. Brzoza Y 127,153 m przy Z 127,270 m. Na `dk65_polna` pień styka się z murawą, cień korony jest na poboczu, overcast jest miękki. Raport: `artifacts/codex-ktl-q4-06-s25/WYNIKI.md`.
+- Następny krok dla lidera: `git merge --no-ff codex-ktl-q4-06-s25`.
+
 - Krok 3. Po: cienie koron są na Polnej, polach i z góry; overcast jest miękki. `detail.ktl` bez zmian, 1 940 119 B. Rzut kamery: brzoza `tree_birchyoung_0` E 446,0 N 519,6, podstawa y=752. Piksele przed: pień do y=752, murawa od y=753. Sink −0,12 m nie przesunął pnia na kadrze. Impostor dostał przedłużenie 0,25 m WORKING_VALUE w grunt, tarcza AO bez skali wysokości drzewa.
 - Następny krok: `pwsh tools/tilelab/quality/quality.ps1` i obejrzeć `after-clear-polna.png`.
 

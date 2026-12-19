@@ -273,13 +273,7 @@ namespace TileLab
                     var rot = Quaternion.Euler(0,-input.ReadUInt16()*0.005729578f,0);
                     var h = input.ReadUInt16()*0.01f;
                     var scale = h > 0 && unit > 0 ? h/unit : 1f;
-                    if (unit > 0)
-                    {
-                        float stored = pos.y;
-                        pos.y = GroundY(grid, pos.x, pos.z) - .12f; // WORKING_VALUE, sink trunk into visual KTL ground
-                        if (Mathf.Abs(pos.x - 446f) < .15f && Mathf.Abs(pos.z - 519.6f) < .15f)
-                            Debug.Log(FormattableString.Invariant($"seat birch e={pos.x:F2} n={pos.z:F2} stored={stored:F3} y={pos.y:F3}"));
-                    }
+                    if (unit > 0) pos.y = GroundY(grid, pos.x, pos.z) - .12f; // WORKING_VALUE, sink trunk into visual KTL ground
                     matrices.Add(Matrix4x4.TRS(pos,rot,Vector3.one*scale));
                 }
                 if (Due) { yield return Pause(); slice.Start(); }
