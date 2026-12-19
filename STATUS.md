@@ -8585,3 +8585,6 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 
 B-7713 • Model i bramka CargoFit, próg inkluzywny, dokładne grosze. Baza 4e1b3ce bez modelu i testów.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/CulletPremium.cs
+
+B-7713 • Przygotowano 7 przypadków NUnit i kopie do próby .NET.
+Następny krok: dotnet build "C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g101-b7713-s25/proba/proba.csproj" -c Release
