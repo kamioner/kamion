@@ -24,7 +24,7 @@ from .powiaty import powiaty_for_bbox, ring_bbox
 from .sources import (CHUNK, MANIFEST_DIR, REPO_ROOT, Downloader, atomic_output,
                       load_manifest, now_utc, sha256_of)
 from .terrain import fill_nmt_from_sheets, mosaic_nodes, repair_nmt
-from .regions import REGIONS, authored_sources
+from .regions import REGIONS, authored_sources, source_pins
 from . import podlasie_gaps as gaps
 from .wave_inputs import regional_inputs, rows
 
@@ -319,7 +319,7 @@ def audit_masks(region, records):
     nmt_bounds = padded(region).bounds
     z = mosaic_nodes([REPO_ROOT / r["local_path"] for r in records["NMT"]], nmt_bounds)
     nmt_missing = int(z.size - np.count_nonzero(np.isfinite(z)))
-    fallback_id = authored_sources(region.id).get("nmt_fallback_manifest")
+    fallback_id = authored_sources(region.id).get("nmt_fallback_manifest") or source_pins(region.id).get("nmt_fallback_manifest")
     fallback_fills = 0
     if fallback_id:
         paths = [cache_record(record) for record in load_manifest(fallback_id)["files"]]
@@ -493,7 +493,7 @@ def audit_seams():
             continue
         print(f"[szwy] {tile}", flush=True)
         heights = mosaic_nodes(paths, bounds)
-        fallback_id = authored_sources(tile).get("nmt_fallback_manifest")
+        fallback_id = authored_sources(tile).get("nmt_fallback_manifest") or source_pins(tile).get("nmt_fallback_manifest")
         if fallback_id:
             fallback = [verify(record) for record in load_manifest(fallback_id)["files"]]
             if None in fallback:

@@ -75,7 +75,17 @@ def apply(z, bounds, spec):
     if "grid1" in spec:
         with rasterio.open(checked(spec["grid1"])) as ds:
             measured = ds.read(1)
-    actual = fill(z, expected != 3, measured)
+    if "continuation" in spec:
+        with rasterio.open(checked(spec["continuation"])) as ds:
+            continuation = ds.read(1)
+        outside = expected == 3
+        if not np.array_equal(np.isfinite(continuation), outside):
+            raise ValueError("Invalid shared PRG continuation")
+        z[outside] = continuation[outside]
+        actual = fill(z, np.ones_like(outside), measured)
+        actual[outside] = 3
+    else:
+        actual = fill(z, expected != 3, measured)
     if not np.array_equal(actual, expected) or not np.isfinite(z).all():
         raise ValueError("ADR 0960 input coverage changed")
 
