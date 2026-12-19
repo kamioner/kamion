@@ -8573,3 +8573,6 @@ B-6902 · Offline 91/91, GIS 77/77, C:/Users/matma/Documents/Claude/kamion/artif
 
 B-7506: model brutto, dwa poziomy przypisań i niezależne limity. Brak BACKLOG-S94 na bazie a259c233.
 Następnie: Get-Content game/Assets/_Project/Gameplay/ClockDialCases.cs
+
+B-7506: 7 przypadków NUnit EditMode, w tym przepełnienia i duplikaty.
+Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g99-b7506-s25/proba
