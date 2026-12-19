@@ -8561,3 +8561,6 @@ B-5813 · 15 przypadków NUnit przygotowanych do odbioru D107. Kopie w proba.
 Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g82-b5813-s25/proba
 B-5813 · SDK 41/41 asercji, GIS 77/77. Raport artifacts/codex-g82-b5813-s25/WYNIKI.md. Unity UNVERIFIED, 15 przypadków.
 Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5813Tests'
+
+tile-podlaskie-115-121-r2-s25 · ADR 0774 BLOCKED, brak 1852655 węzłów NMT z buforem. Audyt cache w artifacts/tile-podlaskie-115-121-r2-s25/SHA.csv. Bez stagingu.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
