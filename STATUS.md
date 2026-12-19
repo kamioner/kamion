@@ -8585,3 +8585,4 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 
 B-7703 | Sprawdzono D102–107, S96 i CargoFit. Dalej: git diff --check -- game/Assets/_Project/Gameplay/CulletMagnet.cs
 B-7703 | Model, bilans i walidacja. Dalej: dotnet new console -o artifacts/codex-g101-b7703-s25/proba --no-restore
+B-7703 | Przygotowano 6 przypadków NUnit. Dalej: dotnet run --project artifacts/codex-g101-b7703-s25/proba
