@@ -8611,3 +8611,6 @@ B-8115: dodano 6 przypadków NUnit. Build modelu 0 błędów, 0 ostrzeżeń.
 Dalej: dotnet run --project artifacts/codex-g105-b8115-s25/proba -c Release
 B-8115: 6/6 offline, 52 asercje, GIS 77/77. Raport artifacts/codex-g105-b8115-s25/WYNIKI.md. Unity UNVERIFIED.
 Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (Game.Tests.EditMode.B8115Tests, 6 w XML).
+
+B-8415 WIP — model raportu, dzień od 0, płatności i przecięcia postojów, walidacja checked.
+Następny krok: Copy-Item game/Assets/_Project/Gameplay/MicrofilmNightLedger.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g108-b8415-s25/proba
