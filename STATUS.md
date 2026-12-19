@@ -8558,3 +8558,5 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-5903 · Model par i osieroconych ID, walidacja po CargoFit.
 Dalej: Get-Content game/Assets/_Project/Gameplay/GlazePanelPairs.cs
+B-5903 · 11 przypadków NUnit EditMode. Dalej offline:
+dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g83-b5903-s25/proba
