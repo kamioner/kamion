@@ -8678,3 +8678,6 @@ Lider po zajęciu slotu sprawdza 7 przypadków w XML — pwsh scripts/test.ps1 -
 
 B-9213 | Model CragRepairQuote z walidacją i częściową wyceną.
 Następnie: dotnet new console -o artifacts/codex-g116-b9213-s25/proba --no-restore
+
+B-9213 | 7 przypadków NUnit EditMode i oba GUID.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/CragRepairQuote.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g116-b9213-s25/proba
