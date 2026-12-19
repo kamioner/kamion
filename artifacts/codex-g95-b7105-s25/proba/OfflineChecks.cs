@@ -10,7 +10,6 @@ namespace Game.Tests.EditMode
     {
         private const Feature Pallets = Feature.Pallets;
 
-        
         public void UsesRequiredHeightAndSmallestFreeChamber()
         {
             var tiles = new[] { new Tile("low", 18, 0), new Tile("high", 15, 5) };
@@ -25,7 +24,6 @@ namespace Game.Tests.EditMode
             Counted.IsTrue(rooms[3].IsFree);
         }
 
-        
         public void TiesAreOrdinalAndRepeatable()
         {
             var tiles = new[] { new Tile("a", 9, 1), new Tile("Z", 10, 0) };
@@ -37,7 +35,6 @@ namespace Game.Tests.EditMode
                 new[] { rooms[1], rooms[0] }).Plan.Assignments);
         }
 
-        
         public void FailureDiscardsEarlierMatches()
         {
             var rooms = new[] { new Chamber("x", 20, true), new Chamber("y", 18, true) };
@@ -52,7 +49,6 @@ namespace Game.Tests.EditMode
                 new[] { rooms[0], new Chamber("z", 20, false) }).Plan.Status);
         }
 
-        
         public void ChecksDeclarationBeforeInputs()
         {
             foreach (var feature in new Feature?[] { null, (Feature)8, Pallets | (Feature)8, Feature.None, Feature.LooseBulk })
@@ -65,7 +61,6 @@ namespace Game.Tests.EditMode
             }
         }
 
-        
         public void RejectsMalformedDefinitionsBeforeCapacityCheck()
         {
             var tile = new Tile("A", 5, 0);
@@ -96,7 +91,6 @@ namespace Game.Tests.EditMode
             Invalid(new[] { new Tile("A", int.MaxValue, 1) }, new[] { room });
         }
 
-        
         public void AcceptsMaximumExactFit()
         {
             var plan = Assign(Pallets, new[] { new Tile("T", int.MaxValue - 1, 1) },
@@ -106,4 +100,3 @@ namespace Game.Tests.EditMode
         }
     }
 }
-

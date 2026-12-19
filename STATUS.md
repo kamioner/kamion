@@ -8582,3 +8582,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 B-7105 · Budżety 77/77 PASS. Raport i logi w artifacts/codex-g95-b7105-s25. Unity UNVERIFIED.
 Dalej dla lidera po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+B-7105 · Usunięto zbędne spacje z kopii offline, powtórzono próbę.
+Odbiór lidera po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
