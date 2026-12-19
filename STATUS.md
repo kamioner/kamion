@@ -1,3 +1,10 @@
+## codex-ktl-auto-s25 · kontynuacja kolejki eksportu KTL, partia 1
+
+- Uruchomiono raz `uv run --no-project python "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-plan-s25\dispatch.py" 1` (exit 0, stdout `1 11 22`).
+- `artifacts/lead-s25/queue.txt`: 26 → 37 (+10 kart `codex-ktl-eksport-011-s25`..`020-s25` oraz `codex-ktl-auto-02-s25`); `later-ktl.txt`: 32 → 22 (`021`–`042`); utworzono `artifacts/codex-etap3-plan-s25/batch-01.txt` i `artifacts/codex-ktl-auto-02-s25/task.md`.
+- Bez Unity, `build_world`, testów GIS i zmian źródeł (zgodnie z zakresem zadania). Raport: `artifacts/codex-ktl-auto-s25/WYNIKI.md` (worktree + main).
+- Następny krok dla lidera: obsługa kolejnych pozycji z `artifacts/lead-s25/queue.txt` (na końcu `codex-ktl-auto-02-s25` → `uv run --no-project python "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-plan-s25\dispatch.py" 2`).
+
 ## codex-g123-b9905-s25 · B-9905 Kaski na rozgrzewkę
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S118.md (B-9905) oraz CargoFit.cs. Wzorzec: FloorballRinkRelease.cs + B9910Tests.cs.
