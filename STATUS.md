@@ -8573,3 +8573,6 @@ B-6902 · Offline 91/91, GIS 77/77, C:/Users/matma/Documents/Claude/kamion/artif
 
 B-7501 — model tarcz, 3 stany, braki wyliczane na żądanie.
 Dalej: Get-Content game/Assets/_Project/Gameplay/ClockDialSectors.cs
+
+B-7501 — przygotowano 7 przypadków NUnit EditMode.
+Dalej: dotnet run --project artifacts/codex-g99-b7501-s25/proba
