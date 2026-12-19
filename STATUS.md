@@ -8588,3 +8588,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/VeloPartsSwap.cs
 
 B-7211 • Przygotowano 7 przypadków NUnit. Oba GUID występują po jednym razie w game.
 Następnie: New-Item -ItemType Directory -Force artifacts/codex-g96-b7211-s25/proba
+
+B-7211 • .NET PASS 48/48 asercji, GIS 77/77. Raport i dowody skopiowane. Unity UNVERIFIED (D107).
+Następnie lider po zbiorczych testach: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B7211Tests'
