@@ -74,6 +74,8 @@ def encode(header: Header, sections: Iterable[Section]) -> bytes:
             raise ValueError("raw tile too large")
         by_type[section.type_id] = section
 
+    if not by_type:
+        raise ValueError("empty KTL2 directory")
     prefix = HEADER.pack(
         MAGIC, SCHEMA_VERSION, header.generator_version, header.library_version,
         header.grid_id, header.east_cm, header.north_cm, header.base_evrf_cm,
@@ -98,6 +100,8 @@ def encode(header: Header, sections: Iterable[Section]) -> bytes:
 
 def decode(blob: bytes):
     """Offline reader matching encode(). Returns (Header, {type_id: (version, count, raw)})."""
+    if len(blob) > MAX_TILE_BYTES:
+        raise ValueError("stored tile too large")
     if len(blob) < HEADER.size:
         raise ValueError("truncated KTL2 header")
     magic, schema, generator, library, grid_id, east, north, base, seed, src, ovr, lib, count = HEADER.unpack_from(blob)
@@ -119,7 +123,7 @@ def decode(blob: bytes):
             raise ValueError("invalid KTL2 section order")
         if offset != next_offset or stored == 0 or offset + stored > len(blob):
             raise ValueError("invalid KTL2 section range")
-        if raw > MAX_BLOCK_BYTES or records > MAX_RECORDS:
+        if stored > MAX_BLOCK_BYTES or raw > MAX_BLOCK_BYTES or records > MAX_RECORDS:
             raise ValueError("KTL2 limit exceeded")
         block = blob[offset:offset + stored]
         if crc32(block) != checksum:
