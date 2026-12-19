@@ -8573,3 +8573,6 @@ B-6902 · Offline 91/91, GIS 77/77, C:/Users/matma/Documents/Claude/kamion/artif
 
 G101 • Zarezerwowano B-7701–7715 dla S96. D107, wyłącznie dokumentacja.
 Następny krok — Get-Content docs/owner/BACKLOG-S93.md
+
+G101 • S96, 15 kart, 60 rozłącznych ścieżek. CargoFit z main, LooseBulk.
+Następny krok — Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts/lead-s25/queue.txt' -Tail 15
