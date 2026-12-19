@@ -8662,3 +8662,6 @@ Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/
 
 B-8814 · 6 przypadków NUnit, kopie modelu i CargoFit w proba.
 Dalej: dotnet run --project artifacts/codex-g112-b8814-s25/proba
+
+B-8814 · .NET 53/53, GIS 77/77, raport i logi w artifacts/codex-g112-b8814-s25. Unity UNVERIFIED.
+Dalej dla lidera po integracji fali: pwsh scripts/test.ps1 -Platform EditMode
