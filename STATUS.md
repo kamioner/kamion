@@ -8617,3 +8617,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 tile-podlaskie-082-058-r3-s25 — Region offline 15 węzłów, 14 krawędzi i 284 budynki
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-082-058 --check-route
+
+tile-podlaskie-082-058-r3-s25 — DK62 W–N i N–W po 6 węzłów, kamery i punkty QA
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-082-058 --context --refresh-restrictions
