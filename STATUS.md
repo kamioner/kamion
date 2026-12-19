@@ -8697,3 +8697,7 @@ git grep 5626a535387b4cc3a9d02b4e2e007598 -- '*.meta'
 
 ### B-9411 · 5 przypadków NUnit EditMode, w tym granica 1441 (WORKING_VALUE)
 Następnie przygotuj kopie offline i uruchom dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g118-b9411-s25\proba
+
+### B-9411 · offline 64/64, GIS 77/77, raport w artifacts/codex-g118-b9411-s25/WYNIKI.md
+Następnie lider przy odbiorze fali sprawdza 5 przypadków w XML po wykonaniu komendy
+pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
