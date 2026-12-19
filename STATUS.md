@@ -8593,3 +8593,4 @@ B-7601 — offline 33/33 asercje, GIS 77/77. Raport artifacts/codex-g100-b7601-s
 Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (sprawdzić Game.Tests.EditMode.B7601Tests w XML).
 19.12 codex-podlasie-luki-s25 — ADR 0960, 5 wpisów zatwierdzonych i 16 zablokowanych. Dalej: wgpy.cmd -m tools.worldgen.podlasie_gaps
 19.12 ADR 0960 — IDW i maska granicy w generatorze i audycie, 3 testy OK. Dalej: wgpy.cmd -m artifacts.codex-podlasie-luki-s25.prepare
+19.12 ADR 0960 — 16 odblokowanych, 5 potwierdzonych, CheckOnly 21/21 OK. Dalej: wgpy.cmd -m pytest -q tests/gis/test_podlasie_gaps.py tests/gis/test_podlasie_registry.py

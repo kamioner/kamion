@@ -1,0 +1,85 @@
+{
+  "region": "podlaskie-107-155",
+  "bounds": [
+    791275,
+    707807,
+    793387,
+    709919
+  ],
+  "crs": "EPSG:2180",
+  "datum": "PL-EVRF2007-NH",
+  "counts": {
+    "original": 1385222,
+    "grid1": 0,
+    "idw": 0,
+    "outside": 3079547
+  },
+  "missing_before": 2209001,
+  "missing_after": 0,
+  "core_missing_before": 2067772,
+  "mask": {
+    "path": "Data/Overrides/adr0960/podlaskie-107-155-mask.tif",
+    "sha256": "8db070b7d9cffed2a39c7656c01e3cc64de2a3754b996058da0065594d343321"
+  },
+  "codes": "0 original PL, 1 GRID1 PL, 2 IDW PL, 3 outside PRG",
+  "provider": "GUGiK",
+  "supplements": [],
+  "prg_url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ms%3AA00_Granice_panstwa&SRSNAME=EPSG%3A2180",
+  "prg_sha256": "167fc10f30e3a6f51f02b9ebb7cbaf97f9b151ad385515459291a33574f2b622",
+  "prg": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          791074.080294,
+          709581.679761
+        ],
+        [
+          791686.13005,
+          709213.550236
+        ],
+        [
+          792037.030074,
+          709157.060378
+        ],
+        [
+          791930.780237,
+          708555.349943
+        ],
+        [
+          792274.090039,
+          708274.250243
+        ],
+        [
+          792559.050208,
+          708079.380562
+        ],
+        [
+          792782.379799,
+          708067.529875
+        ],
+        [
+          792848.689731,
+          707811.080193
+        ],
+        [
+          792940.2291096087,
+          707539.0
+        ],
+        [
+          791007.0,
+          707539.0
+        ],
+        [
+          791007.0,
+          709764.4377074789
+        ],
+        [
+          791074.080294,
+          709581.679761
+        ]
+      ]
+    ]
+  },
+  "orto_missing_outside": 7620901
+}

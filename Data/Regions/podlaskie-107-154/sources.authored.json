@@ -3,5 +3,15 @@
   "pins": {
     "nmt_year": "2025"
   },
-  "reason": "BLOCKED: check PRG and coverage, missing NMT 88035, ORTO 0. NMT 2025 PL-EVRF2007-NH, ORTO RGB 2024 0.25 m. Use --offline-index."
+  "reason": "ADR 0960. GRID1 PL-EVRF2007-NH, PRG A00, ORTO within PL. Use --offline-index.",
+  "adr0960": {
+    "path": "Data/Overrides/adr0960/podlaskie-107-154.json",
+    "sha256": "1ebcfba26caec9b867bb2477a3fcfc3b5c28a59e4ed4f9d096c58762f458951b"
+  },
+  "osm_bbox_wgs84": [
+    23.409612993143476,
+    54.1022099025081,
+    23.54598367767355,
+    54.18227705519945
+  ]
 }

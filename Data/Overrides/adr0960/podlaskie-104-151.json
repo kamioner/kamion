@@ -1,0 +1,29 @@
+{
+  "region": "podlaskie-104-151",
+  "bounds": [
+    785131,
+    699615,
+    787243,
+    701727
+  ],
+  "crs": "EPSG:2180",
+  "datum": "PL-EVRF2007-NH",
+  "counts": {
+    "original": 4464769,
+    "grid1": 0,
+    "idw": 0,
+    "outside": 0
+  },
+  "missing_before": 0,
+  "missing_after": 0,
+  "core_missing_before": 0,
+  "mask": {
+    "path": "Data/Overrides/adr0960/podlaskie-104-151-mask.tif",
+    "sha256": "54b4a4d431d87853e4c4d80952cabb1b733de3dc8342e5df48f49d4f84ebea0e"
+  },
+  "codes": "0 original PL, 1 GRID1 PL, 2 IDW PL, 3 outside PRG",
+  "provider": "GUGiK",
+  "supplements": [],
+  "prg_url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ms%3AA00_Granice_panstwa&SRSNAME=EPSG%3A2180",
+  "prg_sha256": "167fc10f30e3a6f51f02b9ebb7cbaf97f9b151ad385515459291a33574f2b622"
+}

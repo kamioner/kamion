@@ -3,6 +3,16 @@
   "pins": {
     "nmt_year": "2018"
   },
-  "reason": "BLOCKED: check PRG and coverage, missing NMT 1, ORTO 0. NMT 2018 PL-EVRF2007-NH, fallback 2024 for missing nodes only. ORTO RGB 2024 0.25 m. Use --offline-index.",
-  "nmt_fallback_manifest": "wave-offline-nmt-fallback-podlaskie-092-156"
+  "reason": "ADR 0960. GRID1 PL-EVRF2007-NH, PRG A00, ORTO within PL. Use --offline-index.",
+  "nmt_fallback_manifest": "wave-offline-nmt-fallback-podlaskie-092-156",
+  "adr0960": {
+    "path": "Data/Overrides/adr0960/podlaskie-092-156.json",
+    "sha256": "939f13ea16e30e7267bbabcc0ded2de3da7daf039e7eb7765acef7950571418b"
+  },
+  "osm_bbox_wgs84": [
+    22.944264244847854,
+    54.155731601116365,
+    23.080046790478466,
+    54.235350324850955
+  ]
 }

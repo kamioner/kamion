@@ -475,7 +475,7 @@ def audit_seams():
         if not records:
             continue
         region = REGIONS[tile]
-        bounds = padded(region).bounds if tile in audits else region.bbox
+        bounds = padded(region).bounds if tile in audits or gaps.policy(tile) else region.bbox
 
         def verify(record):
             path = record["local_path"]
