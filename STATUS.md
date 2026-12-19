@@ -8588,3 +8588,6 @@ Następnie: dotnet new console -o artifacts/codex-g100-b7614-s25/offline --no-re
 
 B-7614: przygotowano 7 przypadków NUnit EditMode i projekt SDK.
 Następnie: dotnet run --project artifacts/codex-g100-b7614-s25/offline
+
+B-7614: offline 7/7, 36 asercji, GIS 77/77. Raport artifacts/codex-g100-b7614-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B7614Tests)
