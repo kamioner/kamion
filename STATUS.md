@@ -8806,3 +8806,6 @@ Następny krok: Get-Content game/Assets/_Project/Gameplay/GlazingRackDepth.cs
 
 B-9002 dodano 6 przypadków NUnit i kopie do próby offline.
 Następny krok: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g114-b9002-s25\proba
+
+B-9002 .NET 10.0.404 PASS 26 asercji, pytest PASS 77, GUID unikalne. Unity UNVERIFIED do odbioru fali.
+Następny krok lidera po odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.Tests.EditMode.B9002Tests'
