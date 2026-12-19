@@ -8678,3 +8678,6 @@ Lider po zajęciu slotu sprawdza 7 przypadków w XML — pwsh scripts/test.ps1 -
 
 B-9207: model okien i blokad, kontrola CargoFit i zakresów.
 Dalej: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g116-b9207-s25\proba
+
+B-9207: 5 przypadków, 25 asercji offline OK, oba GUID unikalne w Assets.
+Dalej: git rev-parse HEAD
