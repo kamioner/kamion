@@ -104,3 +104,10 @@ W tabeli w `artifacts/codex-podlasie-produkty26-s25/WYNIKI.md` odszukaj ścieżk
 W izolowanym projekcie odtwórz `Data/raw/derived/<kafel>` i `Data/Regions/<kafel>/generated`. Na 103-079 weź oba z `local/stage` i trasę z Nav tego samego stage. Na 092-135 trasa jest w local, na 074-100 w evidence/qa-0776, na 088-145 w evidence/products, na pozostałych światach do odbioru w evidence. Wybierz `<kafel>_route.bytes` i wykonaj kontrole z punktów 4 i 5.
 
 Pomiń 071-083 i 124-100 z brakami wejść. Świat 093-156 w `artifacts/tile-podlaskie-093-156-s25/offline` zachowaj do diagnostyki wiaduktu S61. Wstrzymaj odbiór przejazdu do poprawy kolizji zgodnie z ADR 0905.
+## Odbiór rundy produkty27
+
+W katalogu raportu `artifacts/codex-podlasie-produkty27-s25` wybierz wiersz z `removed.csv`. Pierwsza kolumna to nazwa kafla, trzecia to commit, ostatnia to ścieżka manifestu względem junction kafla. Dla 097-120 wybierz główny `manifest.json` z tym samym commitem. Rewizja zawiera uzupełnienie dowodów. Dla 093-137 użyj aktualnego manifestu rewizji po odzyskaniu 255 plików derived. Wiersz CSV dokumentuje wcześniejszy stan. Porównaj pliki z `evidence/sha18.csv`.
+
+Przed importem zastosuj punkty 1–5. W 102-078 katalog Data znajduje się pod `artifacts/tile-podlaskie-102-078-s25/input`, w 102-079 pod `artifacts/tile-podlaskie-102-079-s25/private`. Wybieraj trasę według pola routes, także dla 088-147 (`evidence/nav18.bytes`) i 094-067 (w derived). Pomiń aktualne rewizje 090-149, 095-162, 097-122, 104-148 i 109-063 bez GLB świata.
+
+Przed kolejnym rmwt porównaj wykaz produktów z raportem autora i spisem plików poza Git. Sprawdź również katalogi bezpośrednio pod artifacts, w tym private, input i stage. Jeśli autor zgłosił wygenerowany świat, zatrzymaj usuwanie do czasu potwierdzenia jego obecności i sum w magazynie.
