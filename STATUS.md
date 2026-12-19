@@ -8669,3 +8669,6 @@ Następny krok lidera po zajęciu slotu przy odbiorze fali: pwsh scripts/test.ps
 
 B-8915 — CycleStageMargin rozlicza punkty, opłaty i paliwo po sprawdzeniu palet.
 Następny krok — przygotowanie próby: New-Item -ItemType Directory -Force C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g113-b8915-s25/proba
+
+B-8915 — NUnit offline 6/6, 36 asercji. Próba graniczna daje -1 gr.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
