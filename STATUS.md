@@ -3,6 +3,9 @@
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S106. Zapisano `game/Assets/_Project/Gameplay/DairyHaulSeal.cs` + `.meta` (GUID 1894d129b9ab43d9ac470e071c87260f). Stan zdarzeń Apply/Remove w oknie [start, koniec] (koniec na granicy dozwolony), kolejność po (czas, ID ordinal), pierwsze naruszenie: ReusedSeal / SealAlreadyActive / NumberMismatch / NoActiveSeal, InvalidData waliduje całe wejście przed naruszeniami. CargoFit.Check(Pallets|Refrigeration, declared) przed operacją; Unknown/Incompatible → werdykt bez wyniku. Wejście nie jest modyfikowane. Commit wip.
 - Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B8706Tests.cs` oraz `.meta` (8 przypadków NUnit: typowy wynik, próba graniczna ponownego założenia zdjętej plomby, błędne dane, trzy werdykty CargoFit, powtarzalność).
 
+- Krok 2. Zapisano B8706Tests.cs + .meta (GUID cda8bb69ea0242b7984cf73b5fdceea6), 8 przypadków: TypicalSequenceReturnsActiveSealNumber, ReapplyingRemovedSealReportsReusedSeal (próba graniczna), ViolationsAreReportedAtTheFirstOffendingEvent, SameTimeEventsBreakTiesByOrdinalEventId, ServiceMayEndExactlyAtTheWindowBoundary, RejectsInvalidData, CargoFitGateVerdictsReturnNoResult, RepeatDoesNotMutateInputsAndGivesSameResult. Commit wip.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-g111-b8706-s25/proba/check.ps1` (offline .NET 10, kopie CargoFit + DairyHaulSeal, ciała testów jako asercje konsolowe).
+
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S115. Brak ShuttleCourtRelease i B9611Tests. Model: pierwsza minuta kompletu kategorii kortu po odbiorach częściowych; niegotowe z brakami. CargoFit tylko odczyt.
