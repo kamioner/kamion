@@ -9,6 +9,9 @@
 - Krok 3. Zapisano B8703Tests.cs (GUID a9f4e243f4b44568971dfa3de29a1d47), 7 przypadków NUnit: typowy wynik, styk zakresów, remis ordinal, skrajne int, błędne dane, trzy werdykty CargoFit, powtarzalność. Unity nie uruchamiano.
 - Następny krok: skompilować kopię modelu w `artifacts/codex-g111-b8703-s25/proba` przez .NET SDK.
 
+- Krok 4. Kompilacja .NET 0 ostrzeżeń / 0 błędów, offline 101/101 asercji, GIS 77/77 w 107,47 s. GUID-y unikalne. Raport: artifacts/codex-g111-b8703-s25/WYNIKI.md. Unity UNVERIFIED.
+- Następny krok dla lidera: `git merge --no-ff codex-g111-b8703-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
+
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S115. Brak ShuttleCourtRelease i B9611Tests. Model: pierwsza minuta kompletu kategorii kortu po odbiorach częściowych; niegotowe z brakami. CargoFit tylko odczyt.
