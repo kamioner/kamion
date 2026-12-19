@@ -8567,3 +8567,6 @@ Następny krok: dotnet new console -o artifacts/codex-g89-b6506-s25/proba --no-r
 
 B-6506 · Przygotowano 18 przypadków NUnit EditMode, bez uruchamiania Unity.
 Następny krok: Copy-Item game/Assets/_Project/Gameplay/CinemaStack.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g89-b6506-s25/proba
+
+B-6506 · .NET 423 asercje PASS, GIS 77 PASS, raport i kopia dowodów zweryfikowane. Unity UNVERIFIED.
+Następny krok lidera po zbiorczym odbiorze: Get-ChildItem artifacts -Recurse -Filter *.xml | Select-String 'Game.Tests.EditMode.B6506Tests'
