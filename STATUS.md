@@ -8573,3 +8573,6 @@ Następny krok: dotnet new console --no-restore -o artifacts/codex-g93-b6914-s25
 
 B-6914: 6 przypadków NUnit EditMode, gotowy szkielet próby SDK.
 Następny krok: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/FlaxOilInvoice.cs artifacts/codex-g93-b6914-s25/proba
+
+B-6914: offline 45/45 asercji, GIS 77/77, NUnit skompilowany. Unity UNVERIFIED do XML fali.
+Następny krok: dotnet run --project artifacts/codex-g93-b6914-s25/proba
