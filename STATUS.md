@@ -8694,3 +8694,6 @@ Dalej (lider po integracji i zajęciu slotu): pwsh scripts/test.ps1 -Platform Ed
 Dodano LetterpressDryRack z walidacją i pobieraniem części partii. Przyjazd po terminie oznacza kurs niewykonalny.
 Następnie sprawdź GUID i dodaj próby B9411Tests.
 git grep 5626a535387b4cc3a9d02b4e2e007598 -- '*.meta'
+
+### B-9411 · 5 przypadków NUnit EditMode, w tym granica 1441 (WORKING_VALUE)
+Następnie przygotuj kopie offline i uruchom dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g118-b9411-s25\proba
