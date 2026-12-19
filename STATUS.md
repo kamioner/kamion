@@ -8812,3 +8812,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S110 (B-9105). Wzór: CulletColor/B7701. Zapisano `game/Assets/_Project/Gameplay/EventHireBatch.cs` + `.meta` (guid `1163e8b8f39144b88fb9f52d4201d0d5`, unikalny). Najdłuższy początkowy fragment kolejki palet pod oba limity (masa g, miejsca sztuki), powód zatrzymania + oba limity w wyniku, ciężka paleta nie jest omijana, CargoFit(Pallets, declared) przed walidacją, walidacja całej kolejki nawet po zatrzymaniu.
 - Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9105Tests.cs` + `.meta`.
+- Krok 2. Zapisano `game/Assets/_Project/Tests/EditMode/B9105Tests.cs` + `.meta` (guid `df9d3c8a5c73455ca463be615ecfec73`, unikalny): 9 przypadków NUnit — typowy wynik, granica (ciężka paleta nieomijana, oba limity, przepełnienie), błędne dane (także po zatrzymaniu), deterministyczność, niezmienność wejścia, trzy werdykty CargoFit.
+- Następny krok: `dotnet run --project artifacts/codex-g115-b9105-s25/proba -c Release` (proba offline z równoważnymi asercjami).
