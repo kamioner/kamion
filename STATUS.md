@@ -8926,3 +8926,8 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 - Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 - B-9806 zakończone. GIS 77/77. Raport artifacts/codex-g122-b9806-s25/WYNIKI.md. Unity UNVERIFIED.
 - Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML dla Game.Tests.EditMode.B9806Tests, 6 przypadków).
+
+## codex-game-triage127-s25 · S130 · Fala 127
+- Zarezerwowano B-11101–B-11115 w rtifacts/lead-s25/backlog-reserved.txt (15 pozycji, HEAD start cdbcee4660).
+- Utworzono docs/owner/BACKLOG-S130.md (commit $backlogSha, Turniej darta na Podlasiu, Darts*, D102/D107).
+- Następny krok: wygenerować 15 kart w rtifacts/codex-game-triage127-s25/zadania/ oraz sciezki.txt i zweryfikować brak kolizji.
