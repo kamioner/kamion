@@ -1,3 +1,10 @@
+## codex-g126-b10208-s25 · B-10208 Siatki ochronne do windy
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S121.md (B-10208) oraz CargoFit.cs (jedyna zależność, odczyt). Wzorzec: ArcheryLaneRelease.cs + B10210Tests.cs, ArchiveLiftTrips.cs. Brak ArcheryBackstopLift i B10208Tests przed zmianą.
+- Krok 2. Zapisano `game/Assets/_Project/Gameplay/ArcheryBackstopLift.cs` + `.meta` (GUID `bbb3682ce85343808d982ea982744498`, unikalny w game/Assets). `Plan(declared, queue, maxPlaces, capacityG)`: CargoFit.Check(Pallets, declared) przed walidacją (Unknown/Incompatible → FitBlocked bez wyniku); InvalidData dla null kolejki, niedodatnich limitów, błędnych/duplikatowych ID, niedodatniej masy/miejsc; Infeasible z `FirstImpossibleId` dla pierwszej palety przekraczającej limit pustej windy (masa > capacityG lub miejsca > maxPlaces); Planned z maksymalnymi kolejnymi partiami w kolejności kolejki. Arytmetyka odejmowaniem (bez przepełnień przy long/int.MaxValue), wejście niezmieniane.
+- Krok 3. Zapisano `game/Assets/_Project/Tests/EditMode/B10208Tests.cs` + `.meta` (GUID `e048c4db78744d98a1b6cfe426a01afc`, unikalny), 6 przypadków NUnit EditMode w klasie `Game.Tests.EditMode.B10208Tests`: werdykty CargoFit, wynik typowy, próba graniczna (pojedyncza paleta ponad limit pustej windy + dokładna granica), błędne dane, przepełnienia (long.MaxValue), pusta kolejka, powtarzalność. Unity nie uruchamiano (D107).
+- Następny krok: próba offline przez .NET SDK w `artifacts/codex-g126-b10208-s25/proba` (`dotnet build` + `dotnet run`), potem testy budżetowe GIS przez `wgpy.cmd`, WYNIKI.md.
+
 ## codex-g122-b9807-s25 · B-9807 Taśma na linie kortu
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S117.md oraz CargoFit.cs. Brak VolleyballLineTape i B9807Tests.
