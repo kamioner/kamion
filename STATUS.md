@@ -8818,3 +8818,6 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
 
 - Krok 3. Zapisano B9112Tests.cs (GUID 7e0ca4dee9c44a34bbf0d026a862e623), 7 przypadków NUnit: wynik typowy, granica koszt=kaucja, NoSolution vs InvalidData, zakresy/duplikaty/nachodzenie, przepełnienia, ordinal, determinizm.
 - Następny krok: `dotnet build artifacts/codex-g115-b9112-s25/proba -c Release -warnaserror`
+
+- Krok 4. Kompilacja .NET 0/0, offline 7/7 i 295/295 asercji. GIS 77/77 w 340,94 s. GUID-y unikalne w `_Project` (4606 meta). Raport: artifacts/codex-g115-b9112-s25/WYNIKI.md. Unity UNVERIFIED.
+- Następny krok dla lidera: `git merge --no-ff codex-g115-b9112-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
