@@ -8704,3 +8704,4 @@ tile-podlaskie-117-079-r3-s25 87 budynkow, 5 krawedzi. Dalej Get-Content Data/Re
 tile-podlaskie-117-079-r3-s25 W-W QA. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-117-079-r3-s25
 tile-podlaskie-117-079-r3-s25 World i eksport 1107 m. Dalej wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-117-079
 tile-podlaskie-117-079-r3-s25 QA W-W 0 trafien z 116-079, 75 passed 2 skipped. Dalej Get-Content docs/produkty-podlasie-s25.md
+tile-podlaskie-117-079-r3-s25 archiwum 1b78d9ce94 SHA 295/295, 1060575080 B. Junction OK, prywatny staging i derived usuniete. Win64 oczekuje. Dalej Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-117-079-r3-s25/WYNIKI.md
