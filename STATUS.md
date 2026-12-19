@@ -8654,3 +8654,5 @@ Następnie `Get-FileHash 'C:/Users/matma/Documents/Claude/kamion/artifacts/produ
 
 B-8801 · Model wybiera najwyższe kompletne wydanie. Brak BACKLOG-S107 w bazie.
 Następny krok: Copy-Item game/Assets/_Project/Gameplay/ReliefMapEdition.cs 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g112-b8801-s25\proba'
+B-8801 · Dodano 5 przypadków NUnit i skopiowano model z CargoFit do próby.
+Następny krok: dotnet run --project 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g112-b8801-s25\proba'
