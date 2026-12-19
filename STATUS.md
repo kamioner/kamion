@@ -9,6 +9,9 @@
 - Krok 3. Render High clear/overcast: 12 345 instancji, 67 słupków `sz`, GIS 77/77. Wycinki: D-1 żółty romb, A-7 trójkąt przy wlocie above (przed: szary). Pełne kadry nadal małe; lica przyciemnione światłem labu. Krytyk FAIL (czytelność, barwa).
 - Następny krok: lico bez mnożenia światła i bez mipmap, potem `pwsh tools/tilelab/signs/lab.ps1`.
 
+- Krok 4. Drugi render High clear/overcast: load 238,270 ms, wycinek 5,936 ms, 12 345 instancji, pominięte 0, słupki `sz` 67. GIS 77/77 w 108,45 s. Kafel 1 940 119 B, SHA `ba695506…`, format bez zmiany. Above: żółć 98 px, czerwień 26 px (przed 0). Fields: SHA przed=po. A-7 w rzucie ma wierzchołek najniżej; ocena 3 krytyka PASS. Pominięte kody: brak.
+- Następny krok: lider scala `codex-ktl-q4-02-s25` po obejrzeniu `artifacts/codex-ktl-q4-02-s25/WYNIKI.md`.
+
 ## codex-g121-b9715-s25 · B-9715 Kursy na przełomie dnia
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S116.md oraz CargoFit.cs. Brak TableTennisNightLedger i B9715Tests.
