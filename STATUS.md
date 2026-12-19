@@ -8606,3 +8606,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-8312 · Model ArchiveReturnPool, 4 powody pozostawienia, CargoFit przed walidacją.
 Dalej: Get-ChildItem game/Assets/_Project/Tests/EditMode -Filter B*.cs | Select-Object -Last 3
+
+B-8312 · NUnit Game.Tests.B8312Tests, 5 przypadków.
+Dalej: dotnet run --project "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g107-b8312-s25/proba"
