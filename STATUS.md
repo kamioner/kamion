@@ -8570,3 +8570,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-7401 | Sprawdzono zasady, D102–107 i CargoFit. Brak BACKLOG-S93 oraz obu klas w bazie 1d4ce4c9.
 Następny krok po napisaniu modelu: `git diff --cached --check`.
+
+B-7401 | Model z walidacją całego manifestu, kolejnością ordinal filii i zamykaniem kartonu bez cofania.
+Następny krok po dodaniu testów: `dotnet build artifacts/codex-g98-b7401-s25/proba`.
