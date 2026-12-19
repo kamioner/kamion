@@ -8669,3 +8669,6 @@ Następny krok lidera po zajęciu slotu przy odbiorze fali: pwsh scripts/test.ps
 
 B-9202 — model wyboru skrzyń z walidacją i opisem kosztu.
 Następny krok: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g116-b9202-s25/proba --no-restore
+
+B-9202 — 7 przypadków NUnit EditMode, kopie źródeł do próby offline.
+Następny krok: dotnet build C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g116-b9202-s25/proba
