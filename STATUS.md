@@ -8815,3 +8815,6 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
 
 - Krok 2. Zapisano EventHireDeposit.cs (GUID e5298c07ee434024bc03db2b067c1566). Cennik modeli, wydane sztuki, ustalenia braków i uszkodzeń; koszt = suma potrąceń; zatrzymana kaucja, zwrot, dopłata. Braki + uszkodzenia nie mogą przekroczyć wydania. Wejście niemutowane; zdarzenia po minucie i ID ordinal.
 - Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9112Tests.cs` oraz `.meta`.
+
+- Krok 3. Zapisano B9112Tests.cs (GUID 7e0ca4dee9c44a34bbf0d026a862e623), 7 przypadków NUnit: wynik typowy, granica koszt=kaucja, NoSolution vs InvalidData, zakresy/duplikaty/nachodzenie, przepełnienia, ordinal, determinizm.
+- Następny krok: `dotnet build artifacts/codex-g115-b9112-s25/proba -c Release -warnaserror`
