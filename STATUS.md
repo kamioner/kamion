@@ -8595,3 +8595,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 ## Fala 104 · S99
 Zarezerwowano B-8001–8015 i opisano 15 niezależnych modeli. S50 zajęty przez falę 55.
 Następny krok — Select-String '^\| B-' docs/owner/BACKLOG-S99.md
+
+Fala 104 · 15 kart, 60 unikalnych ścieżek, sprawdzono 60 manifestów i 80 kart innych prac.
+Następny krok — Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s25/queue.txt' -Tail 15
