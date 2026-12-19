@@ -8576,3 +8576,6 @@ Następny krok po dodaniu testów: `dotnet build artifacts/codex-g98-b7401-s25/p
 
 B-7401 | 9 przypadków NUnit EditMode, w tym int.MaxValue i izolacja wyniku od zmian katalogu.
 Następny krok: `dotnet run --project artifacts/codex-g98-b7401-s25/proba` po przygotowaniu kopii offline.
+
+B-7401 | SDK 10.0.404, 0 błędów i ostrzeżeń, offline 9/9 i 41 asercji. GUID tylko w nowych meta.
+Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
