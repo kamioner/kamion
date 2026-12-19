@@ -8564,3 +8564,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-6615 — model DomeLedger, rozliczenie dni od zera i kontrola CargoFit. Brak BACKLOG-S85 na gałęzi.
 Następnie: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g90-b6615-s25\proba --no-restore
+
+B-6615 — 8 przypadków NUnit EditMode, projekt SDK do próby offline.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/DomeLedger.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g90-b6615-s25\proba
