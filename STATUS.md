@@ -8597,3 +8597,6 @@ Następny krok: git diff --check -- docs/owner/BACKLOG-S100.md
 
 G105 · S100 obejmuje 15 niezależnych modeli dla sadów. CargoFit obecny w main.
 Następny krok: Get-Content docs/owner/BACKLOG-S100.md
+
+G105 · 15 kart i task.md zweryfikowanych, 60 różnych ścieżek, zero trafień w 1730 plikach planów i zleceń.
+Następny krok: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s25/queue.txt' -Tail 15
