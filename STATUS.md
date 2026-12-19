@@ -8672,3 +8672,6 @@ Następny krok: Get-Content game/Assets/_Project/Gameplay/CycleStageSignSweep.cs
 
 B-8911 — 5 przypadków NUnit EditMode, kopie źródeł do próby offline.
 Następny krok: dotnet build C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g113-b8911-s25\proba\proba.csproj -p:OutputType=Library
+
+B-8911 — 23/23 offline, GIS 77/77. artifacts/codex-g113-b8911-s25/WYNIKI.md. Unity UNVERIFIED, 5 przypadków do sprawdzenia w XML.
+Następny krok lidera po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
