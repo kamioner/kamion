@@ -8655,3 +8655,5 @@ Następnie `Get-FileHash 'C:/Users/matma/Documents/Claude/kamion/artifacts/produ
 ## B-8514
 Model RailExpoBoxes w dwóch przebiegach, nadmiar na starcie lub po odbiorach.
 Następnie: dotnet new console -o artifacts/codex-g109-b8514-s25/proba --no-restore
+B-8514 przygotowano 5 metod NUnit EditMode.
+Następnie: dotnet run --project artifacts/codex-g109-b8514-s25/proba
