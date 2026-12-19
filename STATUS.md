@@ -8811,3 +8811,6 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
 ### codex-g114-b9005-s25 B-9005
 GlazingRackBay — pierwsza luka, scalanie w przebiegu, CargoFit, walidacja i obliczenia długości w long.
 Następnie przygotować testy i sprawdzić je poleceniem: dotnet run --project artifacts/codex-g114-b9005-s25/proba
+
+B-9005 — 7 przypadków Game.Tests.EditMode.B9005Tests, kopie skompilowane, 35/35 asercji offline. Unity UNVERIFIED.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
