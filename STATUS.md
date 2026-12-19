@@ -8594,3 +8594,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-8013 · Model porównuje 3 przyczyny po bramce CargoFit. BACKLOG-S99 nieobecny.
 Dalej: Get-Content game/Assets/_Project/Gameplay/OrienteerSeals.cs
+
+B-8013 · Przygotowano 6 przypadków NUnit EditMode.
+Dalej: dotnet run --project artifacts/codex-g104-b8013-s25/proba
