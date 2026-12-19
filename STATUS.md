@@ -8918,3 +8918,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 - Następnie po zapisaniu testów: git add game/Assets/_Project/Tests/EditMode/B10203Tests.cs*
 - Zapisano 7 przypadków NUnit B10203Tests.
 - Następnie w katalogu dowodów po skopiowaniu źródeł: dotnet run --project proba
+- B-10203 zamknięte offline. Kompilacja 0 błędów i ostrzeżeń, 7/7 przypadków, 58 asercji, GIS 77/77. Dowody artifacts/codex-g126-b10203-s25/WYNIKI.md. Unity UNVERIFIED.
+- Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B10203Tests).
