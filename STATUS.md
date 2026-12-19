@@ -8621,3 +8621,5 @@ tile-podlaskie-120-107-r3-s25 — ADR 0960, CheckOnly 12/12, LFS bez braków. Da
 tile-podlaskie-120-107-r3-s25 — Prywatny staging 12 plików. Dalej 'cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-120-107'
 
 tile-podlaskie-120-107-r3-s25 — Ingest wskazał zatwierdzony indeks offline. Dalej 'cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-120-107 --offline-index'
+
+tile-podlaskie-120-107-r3-s25 — build_region offline zakończony. Dalej 'Get-Content Data/Regions/podlaskie-120-107/region.yaml'
