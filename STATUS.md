@@ -8624,3 +8624,6 @@ Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/
 
 tile-podlaskie-115-121-r3-s25 — Graf 190 węzłów 226 krawędzi 152 budynki, indeks offline
 Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-115-121 --check-route
+
+tile-podlaskie-115-121-r3-s25 — DK19 check-route 5 węzłów i dwie kamery W
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-115-121-r3-s25
