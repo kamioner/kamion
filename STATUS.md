@@ -8563,3 +8563,5 @@ B-5813 · SDK 41/41 asercji, GIS 77/77. Raport artifacts/codex-g82-b5813-s25/WYN
 Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5813Tests'
 B-6611 · Model dwóch przebiegów, CargoFit, walidacja i okna. BACKLOG-S85 brak na gałęzi.
 Dalej po dodaniu testów: git diff --cached --check
+B-6611 · Przygotowano 17 przypadków EditMode, w tym przejście przez północ i granice long.
+Dalej: dotnet run --project artifacts/codex-g90-b6611-s25/proba
