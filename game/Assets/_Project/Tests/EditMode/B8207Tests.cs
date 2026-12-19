@@ -54,10 +54,10 @@ namespace Game.Tests.EditMode
             var r = Evaluate(Both, new[] { new Batch("A", 0, 2, 1),
                 new Batch("B", 8, 10, 0), new Batch("C", 7, 8, 0) }, new[] { Left });
             Assert.IsNull(r.Results[0].ExhaustedAt);
-            Assert.AreEqual(0L, r.Results[1].Minutes);
-            Assert.AreEqual(8L, r.Results[1].ExhaustedAt);
-            Assert.IsFalse(r.Results[1].Exceeded);
-            Assert.IsTrue(r.Results[2].Exceeded);
+            Assert.AreEqual(0L, r.Results[2].Minutes);
+            Assert.AreEqual(8L, r.Results[2].ExhaustedAt);
+            Assert.IsFalse(r.Results[2].Exceeded);
+            Assert.IsTrue(r.Results[1].Exceeded);
         }
 
         [Test]
