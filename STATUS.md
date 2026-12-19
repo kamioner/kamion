@@ -8594,3 +8594,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-8009 · Sprawdzono D102–D107, CargoFit i SDK 10.0.404. Brak BACKLOG-S99 w tej gałęzi.
 Następnie: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
+
+B-8009 · Model przelicza wizyty i metry dla każdej luki, kontroluje okna i przepełnienia.
+Następnie: dotnet new console -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g104-b8009-s25/proba --no-restore
