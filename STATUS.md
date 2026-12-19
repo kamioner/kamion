@@ -8807,5 +8807,6 @@ Dodano testy NUnit `Game.Tests.EditMode.B8607Tests` (8 przypadków, guid `56fc3c
 Następnie: zbudować i uruchomić próbę offline w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g110-b8607-s25\proba` przez .NET SDK.
 Próba offline .NET SDK 10.0.404 (`Release -warnaserror`): 0 błędów, 0 ostrzeżeń, `8/8 PASS`, `119/119` asercji. GIS pytest: `77 passed in 221.96s`. Raport i logi w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g110-b8607-s25\WYNIKI.md`. Unity `UNVERIFIED` (odbiór zbiorczy D107).
 Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
-`nB-9509 · Model odbioru i walidacja gotowe. Dalej: Get-Content game/Assets/_Project/Gameplay/PotteryRunRelease.cs (przygotowanie testów B9509Tests).
+B-9509 · Model odbioru i walidacja gotowe. Dalej: Get-Content game/Assets/_Project/Gameplay/PotteryRunRelease.cs (przygotowanie testów B9509Tests).
 B-9509 · Dodano 9 przypadków NUnit. Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g119-b9509-s25/proba
+B-9509 · .NET 48/48, GIS 77/77. Dalej po odbiorze fali: Select-String -Path <raport.xml> -Pattern Game.Tests.EditMode.B9509Tests
