@@ -8681,3 +8681,6 @@ Dalej: Copy-Item game/Assets/_Project/Gameplay/RegattaPontoonStack.cs,game/Asset
 
 B-9304 | 6 przypadków NUnit EditMode do odbioru D107.
 Dalej: dotnet run --project artifacts/codex-g117-b9304-s25/proba
+
+B-9304 | .NET 66/66, budżety 77/77, raport artifacts/codex-g117-b9304-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
