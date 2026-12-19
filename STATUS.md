@@ -8807,3 +8807,8 @@ Dodano testy NUnit `Game.Tests.EditMode.B8607Tests` (8 przypadków, guid `56fc3c
 Następnie: zbudować i uruchomić próbę offline w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g110-b8607-s25\proba` przez .NET SDK.
 Próba offline .NET SDK 10.0.404 (`Release -warnaserror`): 0 błędów, 0 ostrzeżeń, `8/8 PASS`, `119/119` asercji. GIS pytest: `77 passed in 221.96s`. Raport i logi w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g110-b8607-s25\WYNIKI.md`. Unity `UNVERIFIED` (odbiór zbiorczy D107).
 Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
+
+## codex-g115-b9112-s25 · B-9112 Rozliczenie kaucji
+
+- Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S110. Brak EventHireDeposit i B9112Tests. Model: suma potrąceń za rozłączne braki i uszkodzenia według cennika; kaucja, zwrot i dopłata; przy koszcie równym kaucji zwrot i dopłata = 0. Bez CargoFit.
+- Następny krok: zapisać `game/Assets/_Project/Gameplay/EventHireDeposit.cs` oraz `.meta`.
