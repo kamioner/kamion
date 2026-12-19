@@ -1,3 +1,9 @@
+## codex-g119-b9507-s25 · B-9507 Przydział do wypału
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md oraz docs/owner/BACKLOG-S114.md. Brak PotteryRunBatch i B9507Tests. Jedyna zależność projektowa: CargoFit.cs (tylko odczyt).
+- Krok 2. Zapisano `game/Assets/_Project/Gameplay/PotteryRunBatch.cs` oraz `.meta` (GUID `4c6d1fc011ca4792a0671df214245059`). Model: niepodzielne partie w kolejności zgłoszeń `(ArrivalMinute, Id ordinal)` przypisywane do najwcześniejszej zgodnej sesji `(CloseMinute, Id ordinal)` z `ArrivalMinute < CloseMinute` i wystarczającą liczbą miejsc; odrzucone trafiają do `Waiting` bez zużywania miejsc.
+- Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9507Tests.cs` oraz `.meta`, potem `dotnet build artifacts/codex-g119-b9507-s25/proba -c Release -warnaserror`.
+
 ## codex-g110-b8608-s25 · B-8608 Dodatkowy odbiór
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md oraz docs/owner/BACKLOG-S105.md. Brak LibraryRunDetour i B8608Tests. Jedyna zależność zewnętrzna: CargoFit.cs (tylko odczyt).
