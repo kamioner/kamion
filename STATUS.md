@@ -8621,3 +8621,5 @@ tile-podlaskie-090-149-r3-s25 — S-N 21 wezlow i punkty QA. Dalej: pwsh scripts
 tile-podlaskie-090-149-r3-s25 — world context i eksport 2198 m. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-090-149
 
 tile-podlaskie-090-149-r3-s25 — QA GIS i testy budzetowe, manifest far field. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --help
+
+tile-podlaskie-090-149-r3-s25 — szwy W S, 130 GLB SHA, ADR 0942. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-090-149-r3-s25\archive.py podlaskie-090-149 01139c82ce C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-090-149-r3-s25 F:\kamion-archiwum\produkty-podlasie\podlaskie-090-149 game/Assets/_Project/UI/Resources/CabDisplay/Nav/podlaskie-090-149_route.bytes
