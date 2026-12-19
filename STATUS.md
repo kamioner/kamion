@@ -8570,3 +8570,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-7003 | Model FIFO, osobny stan typu, CargoFit i walidacja.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/DetourLamps.cs
+
+B-7003 | Przygotowano 6 przypadków NUnit EditMode.
+Następny krok: dotnet run --project artifacts/codex-g94-b7003-s25/proba
