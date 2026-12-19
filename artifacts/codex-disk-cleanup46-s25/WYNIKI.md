@@ -73,3 +73,29 @@ Rozmiary logiczne w bajtach bez linków i katalogów chronionych. Aliasy C liczo
 ## game/Library – do 30 największych
 
 Brak.
+
+## Usunięte przez rmwt.ps1 (B przed)
+
+- D:\kamion-wt\codex-disk-cleanup44-s25 6063994881
+- D:\kamion-wt\codex-g91-b6701-s25 6078627812
+- D:\kamion-wt\codex-g91-b6702-s25 6078610271
+- D:\kamion-wt\codex-g91-b6705-s25 6078165492
+- D:\kamion-wt\codex-g91-b6706-s25 6078210547
+- D:\kamion-wt\codex-g91-b6707-s25 6079867373
+- D:\kamion-wt\codex-g95-b7103-s25 6079938781
+- D:\kamion-wt\codex-g95-b7104-s25 6080262726
+- D:\kamion-wt\codex-g95-b7106-s25 6082953344
+- D:\kamion-wt\codex-g95-b7107-s25 6078190167
+- D:\kamion-wt\codex-g95-b7109-s25 6078641648
+- D:\kamion-wt\codex-g95-b7112-s25 6080369825
+- D:\kamion-wt\codex-g95-b7113-s25 6082932605
+- D:\kamion-wt\codex-g95-b7114-s25 6082933263
+- D:\kamion-wt\codex-g98-b7411-s25 6079740014
+- D:\kamion-wt\codex-g98-b7413-s25 6077642658
+- D:\kamion-wt\codex-g99-b7504-s25 6078183396
+- D:\kamion-wt\codex-g99-b7505-s25 6078319921
+- D:\kamion-wt\codex-game-triage96-s25 6078190073
+- D:\kamion-wt\codex-game-triage99-s25 6078225917
+- C:\kamion-wt\codex-g91-b6714-s25 6079189424
+- C:\kamion-wt\codex-g95-b7101-s25 6078192238
+- C:\kamion-wt\codex-g95-b7105-s25 6079173436
