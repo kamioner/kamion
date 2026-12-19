@@ -1,3 +1,11 @@
+## codex-g111-b8714-s25 · B-8714 Zwrot pojemników
+
+- Krok 1. Przeczytano CLAUDE.md, AGENT-RULES.md, docs/06, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, BACKLOG-S106.md i CargoFit.cs (tylko odczyt). Brak DairyHaulCrates i B8714Tests w repo.
+- Krok 2. Zapisano `game/Assets/_Project/Gameplay/DairyHaulCrates.cs` (GUID `f6063805170e454997bf0fa1c701d404`) i `game/Assets/_Project/Tests/EditMode/B8714Tests.cs` (GUID `220cdf52500f4bd8ade48e77d6949347`), oba GUID bez kolizji w `game/Assets`. Model prowadzi saldo `(RecipientId, CrateTypeId)` z porównaniem Ordinal, bramka `CargoFit.Check(Pallets | Refrigeration, declared)` przed walidacją danych, rozróżnienie `NotEvaluated` / `InvalidData` / `Overflow` / `OverReturn` / `Balanced`, pierwsza próba zwrotu ponad stan bez pokrycia nadwyżką u innego odbiorcy ani innym rodzajem skrzynki.
+- Krok 3. W `artifacts/codex-g111-b8714-s25/proba` skompilowano kopie `CargoFit.cs` i `DairyHaulCrates.cs` (.NET SDK 10.0.404, `-c Release -warnaserror`, 0 ostrzeżeń, 0 błędów) i uruchomiono `OfflineCases.cs`: **8/8 PASS, 265 asercji**. Sumy SHA-256 potwierdzają identyczność kopii w `proba/` z plikami w worktree.
+- Krok 4. Zapisano raport `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g111-b8714-s25\WYNIKI.md`. Unity UNVERIFIED (D107 — bez uruchamiania Unity i build_world); testów GIS nie uruchamiano (zmiany wyłącznie w 4 izolowanych plikach C#/.meta).
+- Następny krok dla lidera: `git merge --no-ff codex-g111-b8714-s25`, potem zbiorczy odbiór EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 8 przypadków `Game.Tests.EditMode.B8714Tests`).
+
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S115. Brak ShuttleCourtRelease i B9611Tests. Model: pierwsza minuta kompletu kategorii kortu po odbiorach częściowych; niegotowe z brakami. CargoFit tylko odczyt.
