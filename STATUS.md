@@ -8590,3 +8590,7 @@ Następnie: dotnet --version
 ## B-7306 · testy
 6 przypadków NUnit EditMode przygotowanych do odbioru D107.
 Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g97-b7306-s25/proba
+
+## B-7306 · odbiór offline
+6/6 metod, 70 asercji, 77/77 GIS. Unity UNVERIFIED do zbiorczego XML D107.
+Następnie: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g97-b7306-s25/WYNIKI.md'
