@@ -8576,3 +8576,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/KilnTileSpacers.cs i przyg
 
 B-7104: 9 testów EditMode gotowych do odbioru.
 Następnie: dotnet run --project artifacts/codex-g95-b7104-s25/proba po skopiowaniu źródeł.
+
+B-7104: offline 9/9, 47 asercji, GIS 77/77. Raport artifacts/codex-g95-b7104-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po integracji i zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
