@@ -8824,3 +8824,9 @@ Dodano 11 przypadków NUnit i skopiowano trzy źródła do proba.
 Następnie `dotnet build artifacts/codex-g114-b9004-s25/proba -c Release -warnaserror` po utworzeniu projektu próby.
 .NET SDK 10.0.404 Release bez ostrzeżeń i błędów. NUnit offline 11/11, 45 asercji. GUID unikalne, kopie zgodne SHA-256. Dowody w artifacts/codex-g114-b9004-s25/WYNIKI.md.
 D107 Unity UNVERIFIED. Lider przy odbiorze fali po zajęciu slotu: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` i kontrola XML Game.Tests.EditMode.B9004Tests.
+
+## codex-ktl-18-worldstreamer-s25 · karta 18 WorldStreamer KTL
+
+- Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, ADR 0546, kartę 18 i raport prototypu. Worktree po `git worktree add` był w stanie initializing; po zakończeniu checkoutu gałąź czysta na `00ebd64dd0`.
+- Krok 2. `WorldStreamer.cs`: flaga `-ktl 1` / `KtlOverride` wybiera scenę albo KTL. Bez flagi ścieżka LoadSceneAsync jak w #12. CRC32 KTL2 (układ czytnika 24 B i schema 28 B) oraz sidecar KTL1 zamyka szew. Floating origin (`ShouldRebase` / `Place` / `Rebase`) bez zmian. Próba offline `pwsh artifacts/ktl-18/run.ps1` → PASS 31 asercji.
+- Następny krok: slot heavy, potem `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
