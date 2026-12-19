@@ -8831,3 +8831,5 @@ D107 Unity UNVERIFIED. Lider przy odbiorze fali po zajęciu slotu: `pwsh scripts
 - Następny krok: zapisać 15 kart w artifacts/codex-game-triage123-s25/zadania/ i sciezki.txt.
 - Krok 2. Zapisano 15 kart w artifacts/codex-game-triage123-s25/zadania/ oraz sciezki.txt (60 rozłącznych ścieżek). Modele Floorball* wolne w Gameplay. Kolizji z kartami fali 121/122, UI skórek i ruchu AI: 0.
 - Następny krok: GIS budżet przez wgpy.cmd, potem zlecenia task.md i wpis do queue.txt.
+- Krok 3. Utworzono 15 plików task.md w artifacts/codex-g123-b9901-s25 … b9915 i dopisano 15 nazw do queue.txt. GIS przez wgpy.cmd: 77 passed in 69.29s. Raport: artifacts/codex-game-triage123-s25/WYNIKI.md.
+- Następny krok dla lidera: scalić docs/owner/BACKLOG-S118.md z gałęzi codex-game-triage123-s25; kolejka ma już 15 zleceń g123. Zbiorczy EditMode po implementacji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64.
