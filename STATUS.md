@@ -8914,3 +8914,6 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 ## codex-ktl-eksport-006-s25
 Scalono main do 601f6d29dd. Lista 100 kafli w artifacts/codex-ktl-eksport-006-s25/tiles.txt. Brak export_batch.py.
 Następny krok: git branch --no-merged HEAD --list 'codex-ktl-q4-*-s25' codex-etap3-plan-s25
+
+KTL 006 — 77 testów GIS PASS (136,73 s). 0/100 w archiwum, 100 bez klasyfikacji. Raport artifacts/codex-ktl-eksport-006-s25/WYNIKI.md. Brak eksportera i czytnika, niescalone Q4 05–07 i etap3-plan.
+Po integracji przez lidera następny krok na gałęzi zadania: git merge main
