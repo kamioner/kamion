@@ -8799,3 +8799,8 @@ Release SDK 10.0.404 bez błędów i ostrzeżeń. Offline 34/34.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 GIS 77/77. Raport i logi w C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g110-b8602-s25. Unity UNVERIFIED, odbiór zbiorczy XML.
 Następnie lider: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+## codex-g111-b8708-s25 · B-8708 Czas otwarcia drzwi (DairyHaulDoor)
+
+- Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107, BACKLOG-S106. Zapisano `DairyHaulDoor.cs` (GUID 58d35e5d76754ef4b0836ed91fd22388) + `B8708Tests.cs` (GUID fba72195274f46e1b907141ee85c5b42), commit `ff7f488ec6`. 8 przypadków NUnit.
+- Następny krok: próba offline .NET — `dotnet run --project artifacts/codex-g111-b8708-s25/proba -c Release`.
