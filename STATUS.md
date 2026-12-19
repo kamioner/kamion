@@ -8608,5 +8608,7 @@ B-8315 · Sprawdzono D102–107, S102 i CargoFit na 63e568293f. Brak modelu i te
 Następnie: New-Item game/Assets/_Project/Gameplay/ArchiveNightLedger.cs -ItemType File
 B-8315 · Model i GUID gotowe. 2 rodzaje ruchów, 3 stany po Compatible. Doba od wielokrotności 1440 minut.
 Następnie: New-Item game/Assets/_Project/Tests/EditMode/B8315Tests.cs -ItemType File
-B-8315 · 6 przypadków NUnit Game.Tests.B8315Tests i nowy GUID. 
+B-8315 · 6 przypadków NUnit Game.Tests.B8315Tests i nowy GUID.
 Następnie: dotnet new console --no-restore -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g107-b8315-s25/proba
+B-8315 · .NET 55/55, GIS 77/77. Raport i logi w artifacts/codex-g107-b8315-s25. Unity UNVERIFIED do zbiorczego XML.
+Następnie (lider): git diff --stat 63e568293f..codex-g107-b8315-s25
