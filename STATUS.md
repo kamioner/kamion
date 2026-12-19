@@ -8773,3 +8773,9 @@ B-9601 WIP NUnit Game.Tests.EditMode.B9601Tests, 7 przypadkow.
 Dalej: dotnet new console -o artifacts/codex-g120-b9601-s25/proba
 B-9601 .NET 22252/22252, GIS 77/77. Unity UNVERIFIED (D107).
 Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g120-b9601-s25/WYNIKI.md
+
+## codex-g120-b9613-s25 · B-9613 · ShuttleReserveRun (awaryjny dowóz lotek)
+
+- Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107, BACKLOG-S115; baseline pytest GIS 77/77 PASS (144 s). Wzór: ShuttleRacketLoan.cs + B9605Tests.cs.
+- Krok 2. Commit bff40b4164: Gameplay/ShuttleReserveRun.cs (dostawy przed zużyciem w tej samej minucie, remisy po ID ordinal, checked przy przepełnieniach, werdykt CargoFit przed walidacją) + B9613Tests.cs (7 przypadków) + oba .meta z unikalnymi GUID (300c79f3…, 3c243418…).
+- Następny krok: `dotnet run --project artifacts/codex-g120-b9613-s25/proba -c Release` (offline asercje na kopiach modelu i CargoFit), potem `dotnet build artifacts/codex-g120-b9613-s25/CompileTests.csproj -c Release`.
