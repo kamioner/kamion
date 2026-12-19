@@ -8816,3 +8816,6 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
 
 - Krok 3. Próba offline: `dotnet run --project artifacts/codex-g115-b9102-s25/proba/Proba.csproj -c Release` → PROBA OK, 44 asercje, exit 0 (log proba/proba.log); `dotnet build -warnaserror` → 0 ostrzeżeń. Osobna próba na prawdziwym B9102Tests.cs przez stub NUnit: `dotnet run --project artifacts/codex-g115-b9102-s25/proba-tests/Tests.csproj -c Release -warnaserror` → 6/6 PASS, exit 0 (proba-tests/proba-tests.log). Offline compile złapał i naprawił `items.Count` → `items.Length` w teście (commit poniżej).
 - Następny krok: WYNIKI.md w artifacts/codex-g115-b9102-s25, końcowy commit, kopia dowodów do C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g115-b9102-s25.
+
+- Krok 4. WYNIKI.md zapisany w artifacts/codex-g115-b9102-s25 i skopiowany do C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g115-b9102-s25. Unity nie uruchamiano (D107) — EditMode UNVERIFIED do zbiorczego odbioru fali.
+- Następny krok dla lidera: `git merge --no-ff codex-g115-b9102-s25`, potem `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (zbiorczy odbiór fali, XML do artifacts/tests).
