@@ -8597,3 +8597,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/OrienteerClosure.cs (przygotowa
 
 B-8010 — 6 przypadków NUnit EditMode, w tym granice long i powtarzalność.
 Dalej: dotnet run --project artifacts/codex-g104-b8010-s25/proba
+
+B-8010 — .NET 55/55, kompilacja NUnit bez ostrzeżeń, GIS 77/77. artifacts/codex-g104-b8010-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B8010Tests, 6 przypadków).
