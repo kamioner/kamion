@@ -8669,3 +8669,6 @@ Następny krok lidera po zajęciu slotu przy odbiorze fali: pwsh scripts/test.ps
 
 B-8908 od 1727242ce5 — model i meta, grupowanie po ekipie i kodzie, 3 werdykty CargoFit.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/CycleStageWheelPairs.cs artifacts/codex-g113-b8908-s25/proba/ (po utworzeniu katalogu próby).
+
+B-8908 — 5 przypadków NUnit EditMode, oba GUID sprawdzone w Git.
+Następnie: dotnet run --project artifacts/codex-g113-b8908-s25/proba -c Release
