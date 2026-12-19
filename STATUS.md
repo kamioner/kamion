@@ -1,3 +1,8 @@
+## codex-g115-b9103-s25 · B-9103 Skrzynie na krzesła
+
+- Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S110 (B-9103). Wzorzec: wip(B-9101) EventHireSets + proba .NET rodzeństwa. Zapisano `game/Assets/_Project/Gameplay/EventHireCases.cs` (GUID 3057b7516d724d029e485f470d6b02e1) — typy zagnieżdżone, CargoFit.Check(Pallets, declared) tylko odczyt, werdykt przed walidacją, kolejność zdarzeń + reszta po ID ordinal, guardy przepełnień. Zapisano `game/Assets/_Project/Tests/EditMode/B9103Tests.cs` (GUID d9dd592334ec4779812e596f7fbe18b8), 8 przypadków NUnit.
+- Następny krok: `cd artifacts/codex-g115-b9103-s25/proba && dotnet build -c Release -warnaserror` i run offline, log do artifacts.
+
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S115. Brak ShuttleCourtRelease i B9611Tests. Model: pierwsza minuta kompletu kategorii kortu po odbiorach częściowych; niegotowe z brakami. CargoFit tylko odczyt.
