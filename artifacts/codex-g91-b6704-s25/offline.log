@@ -1,0 +1,24 @@
+  Trwa określanie projektów do przywrócenia...
+  Przywrócono element C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g91-b6704-s25\artifacts\codex-g91-b6704-s25\proba\Offline.csproj (w 258 ms).
+  Offline -> C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g91-b6704-s25\artifacts\codex-g91-b6704-s25\proba\bin\Release\net10.0\Offline.dll
+Przebieg testu dla: C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g91-b6704-s25\artifacts\codex-g91-b6704-s25\proba\bin\Release\net10.0\Offline.dll (.NETCoreApp,Version=v10.0)
+Łączna liczba plików testowych dopasowanych do określonego wzorca: 1.
+NUnit Adapter 4.6.0.0: Test execution started
+Running all tests in C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g91-b6704-s25\artifacts\codex-g91-b6704-s25\proba\bin\Release\net10.0\Offline.dll
+   NUnit3TestExecutor discovered 10 of 10 NUnit test cases using Current Discovery mode, Non-Explicit run
+  Powodzenie HandlesEmptyAndSinglePinSets [29 ms]
+  Powodzenie KeepsTwoShortGroupsSeparateFromCompleteGroup [3 ms]
+  Powodzenie RejectsMalformedStockAndInvalidSizes [7 ms]
+  Powodzenie ShortageIsValid(2) [< 1 ms]
+  Powodzenie ShortageIsValid(int.MaxValue) [< 1 ms]
+  Powodzenie SortsOrdinallyWithoutChangingStockAndRepeats [1 ms]
+  Powodzenie StopsBeforePlanning(null,Unknown) [< 1 ms]
+  Powodzenie StopsBeforePlanning(9,Unknown) [< 1 ms]
+  Powodzenie StopsBeforePlanning(0,Incompatible) [< 1 ms]
+NUnit Adapter 4.6.0.0: Test execution complete
+  Powodzenie StopsBeforePlanning(2,Incompatible) [< 1 ms]
+
+Przebieg testu zakończony powodzeniem.
+Łączna liczba testów: 10
+     Zakończone pomyślnie: 10
+ Łączny czas: 1,8179 Sekundy
