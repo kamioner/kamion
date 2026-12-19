@@ -8570,3 +8570,4 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-6907 · Model sumuje gramy po ID i zaokrągla raz na odmianę. Dalej: Get-Content game/Assets/_Project/Tests/EditMode/S24CargoFitTests.cs
 B-6907 · Gotowe 9 przypadków NUnit i kopie modelu oraz CargoFit. Dalej: dotnet run --project artifacts/codex-g93-b6907-s25/proba
+B-6907 · Offline 31/31, GIS 77/77, NUnit kompilacja OK. artifacts/codex-g93-b6907-s25/WYNIKI.md. Unity UNVERIFIED. Po odbiorze: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B6907Tests'
