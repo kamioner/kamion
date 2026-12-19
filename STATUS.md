@@ -8807,3 +8807,11 @@ Dodano testy NUnit `Game.Tests.EditMode.B8607Tests` (8 przypadków, guid `56fc3c
 Następnie: zbudować i uruchomić próbę offline w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g110-b8607-s25\proba` przez .NET SDK.
 Próba offline .NET SDK 10.0.404 (`Release -warnaserror`): 0 błędów, 0 ostrzeżeń, `8/8 PASS`, `119/119` asercji. GIS pytest: `77 passed in 221.96s`. Raport i logi w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g110-b8607-s25\WYNIKI.md`. Unity `UNVERIFIED` (odbiór zbiorczy D107).
 Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
+
+## codex-g115-b9101-s25 · B-9101 Komplety stołów (EventHireSets)
+
+- Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S110 (B-9101). Wzorzec: StageFreightKit (CargoFit przed walidacją) i karta B-9613 (proba offline .NET). Zapisano `game/Assets/_Project/Gameplay/EventHireSets.cs` (+`.meta`, guid `96a65bf1940c4b68b244baca49e00f57`): `Calculate(declared, Recipe, topsStock, legsStock)` → `(CargoFit.Verdict Fit, Result Result)`; Unknown/Incompatible bez wyniku; InvalidData vs NoSolution vs Complete; sets = min(zapasy/część), reszty z `%`; granica brak jednej nogi.
+- Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9101Tests.cs` (+`.meta`).
+
+- Krok 2. Zapisano B9101Tests.cs (guid `088fd5b015cf44399b894806cb7c7c30`), 6 przypadków NUnit: wynik typowy, granica (7 nóg vs 9 blatów → 1 zestaw), trzy werdykty CargoFit, błędne dane vs brak rozwiązania, deterministyczność i niezmienność wejścia, limity long.MaxValue bez przepełnienia.
+- Następny krok: commit WIP, potem proba offline: `dotnet run --project artifacts/codex-g115-b9101-s25/proba -c Release`.
