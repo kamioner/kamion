@@ -8596,3 +8596,5 @@ B-8113 · Model kontroli partii z bramką CargoFit i porównaniem w long. BACKLO
 Następnie po dodaniu testów: dotnet run --project artifacts/codex-g105-b8113-s25/proba
 B-8113 · Dodano B8113Tests, 16 przypadków NUnit z próbą przekraczającą zakres iloczynu int.
 Następnie po przygotowaniu kopii: dotnet test artifacts/codex-g105-b8113-s25/proba
+B-8113 · .NET 16/16, 36 asercji, GIS 77/77. Raport artifacts/codex-g105-b8113-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po zbiorczym odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.B8113Tests'
