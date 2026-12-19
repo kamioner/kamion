@@ -8684,3 +8684,6 @@ B-9206 | .NET 7/7, 44 asercje, GIS 77/77. Raport C:\Users\matma\Documents\Claude
 
 B-9403 | Model wyboru ramy i walidacja, powierzchnia w Int64.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/LetterpressChaseFit.cs,game/Assets/_Project/Gameplay/CargoFit.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g118-b9403-s25\proba
+
+B-9403 | Przygotowano Game.Tests.EditMode.B9403Tests, 6 przypadków NUnit.
+Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g118-b9403-s25\proba
