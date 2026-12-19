@@ -8916,3 +8916,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 - Następny krok — `git worktree list --porcelain` i audyt pamięci podręcznej.
 - SHA-256, glTF 2 i KRTG potwierdzone dla 3 rewizji, łącznie 390 fragmentów świata. Dowody JSON w katalogu zadania.
 - Następny krok — `pwsh scripts/cli-jobs/rmwt.ps1 -Names tile-podlaskie-063-107-r3-s25` po ponownej kontroli gałęzi.
+- Usunięto 063-107 i 067-106 wraz ze scalonymi gałęziami. Zmiany wolnego miejsca D +7298846720 B, C +11898585088 B (równoległe operacje).
+- Następny krok — `git worktree list --porcelain` i kontrola zakończonych katalogów Unity.
