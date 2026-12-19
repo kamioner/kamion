@@ -15,8 +15,8 @@ namespace Game.Tests
         {
             var shelves = new[] { ("z", 10L), ("a", 2L), ("Z", 5L) };
             var series = new[] { ("b", 6L), ("B", 4L), ("a", 5L) };
-            var originalShelves = shelves.Clone();
-            var originalSeries = series.Clone();
+            var originalShelves = (Array)shelves.Clone();
+            var originalSeries = (Array)series.Clone();
             for (int run = 0; run < 2; run++)
             {
                 var result = ArchiveShelfFit.Check(P | CargoFit.Feature.LooseBulk, shelves, series);

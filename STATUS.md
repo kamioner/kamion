@@ -8610,3 +8610,6 @@ Następny krok: Get-Content game/Assets/_Project/Gameplay/ArchiveShelfFit.cs
 
 B-8311: 7 przypadków NUnit EditMode i meta.
 Następny krok: Copy-Item game/Assets/_Project/Gameplay/ArchiveShelfFit.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g107-b8311-s25/proba
+
+B-8311: kopie tablic jako Array dla CollectionAssert.
+Następny krok: dotnet run --project artifacts/codex-g107-b8311-s25/proba
