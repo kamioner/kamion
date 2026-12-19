@@ -8659,3 +8659,6 @@ B-8508 offline 62/62 asercje, GIS 77/77, GUID unikalne. Unity UNVERIFIED do zbio
 
 B-8814 · Model porównuje 2 marże, różnica pierwsza minus druga, 1 zaokrąglenie na kurs.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/ReliefMapMargin.cs artifacts/codex-g112-b8814-s25/proba/
+
+B-8814 · 6 przypadków NUnit, kopie modelu i CargoFit w proba.
+Dalej: dotnet run --project artifacts/codex-g112-b8814-s25/proba
