@@ -8607,3 +8607,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 ## B-8311 codex-g107-b8311-s25
 Model ArchiveShelfFit i meta. Walidacja obu list, wynik z prefiksem.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/ArchiveShelfFit.cs
+
+B-8311: 7 przypadków NUnit EditMode i meta.
+Następny krok: Copy-Item game/Assets/_Project/Gameplay/ArchiveShelfFit.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g107-b8311-s25/proba
