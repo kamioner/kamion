@@ -8572,3 +8572,5 @@ B-6902 · 20 przypadków NUnit. Dalej po przygotowaniu próby: dotnet run --proj
 B-6902 · Offline 91/91, GIS 77/77, C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g93-b6902-s25/WYNIKI.md. Unity UNVERIFIED. Po odbiorze fali: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B6902Tests'
 Triage96 · main a259c23303, brak wcześniejszego WIP. Zarezerwowane B-7201–7215 dla S91.
 Dalej: rg -i "pasiek|pszcz|miod|ulowe" docs/owner -g "BACKLOG*"
+Triage96 · S91 zawiera 15 niezależnych modeli serwisu, CargoFit z main.
+Dalej: Select-String docs/owner/BACKLOG-S91.md -Pattern "^## B-"
