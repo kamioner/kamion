@@ -8587,3 +8587,5 @@ B-7714 1. Dodano CulletRedirect z bramką CargoFit i rankingiem netto, czasu i I
 Następnie sprawdź NUnit poleceniem Get-ChildItem ~/.nuget/packages/nunit/3.14.0/lib
 B-7714 2. NUnit 8 przypadków, offline 54/54, dwa unikalne GUID. Kompilacja C# 9 bez ostrzeżeń.
 Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-7714 3. Budżety 77/77. Raport i logi w artifacts/codex-g101-b7714-s25. Unity UNVERIFIED do odbioru D107.
+Następnie po odbiorze fali sprawdź XML poleceniem Select-String -Path ./*.xml -Pattern 'Game.Tests.EditMode.B7714Tests'
