@@ -1,3 +1,8 @@
+## codex-g111-b8706-s25 · B-8706 Plomba drzwi (DairyHaulSeal)
+
+- Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S106. Zapisano `game/Assets/_Project/Gameplay/DairyHaulSeal.cs` + `.meta` (GUID 1894d129b9ab43d9ac470e071c87260f). Stan zdarzeń Apply/Remove w oknie [start, koniec] (koniec na granicy dozwolony), kolejność po (czas, ID ordinal), pierwsze naruszenie: ReusedSeal / SealAlreadyActive / NumberMismatch / NoActiveSeal, InvalidData waliduje całe wejście przed naruszeniami. CargoFit.Check(Pallets|Refrigeration, declared) przed operacją; Unknown/Incompatible → werdykt bez wyniku. Wejście nie jest modyfikowane. Commit wip.
+- Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B8706Tests.cs` oraz `.meta` (8 przypadków NUnit: typowy wynik, próba graniczna ponownego założenia zdjętej plomby, błędne dane, trzy werdykty CargoFit, powtarzalność).
+
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S115. Brak ShuttleCourtRelease i B9611Tests. Model: pierwsza minuta kompletu kategorii kortu po odbiorach częściowych; niegotowe z brakami. CargoFit tylko odczyt.
