@@ -8575,3 +8575,5 @@ B-7106 | Sprawdzono D102–107 i CargoFit. Brak BACKLOG-S90 i obu plików C# w b
 Następny krok: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
 B-7106 | Model z walidacją i checked, różnice w gramach w kolejności odczytów.
 Następny krok: dotnet new nunit --no-restore -o artifacts/codex-g95-b7106-s25/proba
+B-7106 | Przygotowano Game.Tests.EditMode.B7106Tests, 7 przypadków NUnit i projekt próby.
+Następny krok: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/KilnTileTare.cs,game/Assets/_Project/Tests/EditMode/B7106Tests.cs artifacts/codex-g95-b7106-s25/proba
