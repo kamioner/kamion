@@ -1,3 +1,10 @@
+## codex-g111-b8711-s25 · B-8711 Termin przy dostawie
+
+- Krok 1–2. Przeczytano CLAUDE.md, AGENT-RULES.md, docs/06, D102–D107, BACKLOG-S106.md i CargoFit.cs. Dodano `game/Assets/_Project/Gameplay/DairyHaulShelf.cs` (+ `.meta`, GUID `be8280503f734af0ac72301a9618205a`). Model porównuje `ExpiryMinute` z `unloadEndMinute` i `minimumRemainingMinutes` bez przepełnienia, rozdziela `Accepted`/`Expired`/`TooShort`, wywołuje `CargoFit.Check(Pallets | Refrigeration, declared)` przed walidacją i sortuje grupy po ID ordinal.
+- Krok 3. Dodano `game/Assets/_Project/Tests/EditMode/B8711Tests.cs` (+ `.meta`, GUID `33d897b6b1bc4766b6f6856d0fe4d8e5`), 8 przypadków NUnit w klasie `Game.Tests.EditMode.B8711Tests`. Oba GUID-y sprawdzone przez `git grep` (UNIQUE).
+- Krok 4. Offline .NET 10 SDK (`LangVersion=9.0`, `TreatWarningsAsErrors=true`) w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g111-b8711-s25\proba`: `dotnet run --project proba.csproj --verbosity minimal` -> 8/8 przypadków, 149 asercji PASS, 0 błędów/ostrzeżeń. Commit kodu: `55a2b081d271691ad9f22d07ae9bcc6a1224097c`. Raport: `artifacts/codex-g111-b8711-s25/WYNIKI.md`. Unity EditMode: UNVERIFIED (D107).
+- Następny krok dla lidera: `git merge --no-ff codex-g111-b8711-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
+
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S115. Brak ShuttleCourtRelease i B9611Tests. Model: pierwsza minuta kompletu kategorii kortu po odbiorach częściowych; niegotowe z brakami. CargoFit tylko odczyt.
