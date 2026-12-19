@@ -8771,3 +8771,5 @@ B-9607 Model gotowy. Przed zmianą brak modelu i testów. Następnie sprawdzenie
 Dalej: git diff --check
 B-9607 Dodano 5 przypadków NUnit. Następna próba po przygotowaniu kopii.
 Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g120-b9607-s25\proba
+B-9607 Offline 23/23, GIS 77/77, raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g120-b9607-s25\WYNIKI.md. Unity UNVERIFIED do zbiorczego odbioru D107 z XML.
+Dalej dla lidera po scaleniu i zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
