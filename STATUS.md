@@ -8597,3 +8597,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/OrienteerSeals.cs
 
 B-8013 · Przygotowano 6 przypadków NUnit EditMode.
 Dalej: dotnet run --project artifacts/codex-g104-b8013-s25/proba
+
+B-8013 · Offline 42/42, budżety 77/77. Raport i logi w artifacts/codex-g104-b8013-s25. Unity UNVERIFIED.
+Lider po integracji i zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
