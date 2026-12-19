@@ -8645,3 +8645,6 @@ Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 
 ## tile-podlaskie-092-156-r3-s25 — Świat context i eksport trasy
 Następnie `& 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-092-156`
+
+## tile-podlaskie-092-156-r3-s25 — QA GIS E 8 dróg bez FAIL, S61 oba kierunki do poprawy, DW662 0 kolizji
+Następnie `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-092-156-r3-s25/WYNIKI.md'`
