@@ -8564,3 +8564,5 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-6515: CinemaMargin, fracht raz na ID, parking łącznie, cena z danych. BACKLOG-S84 nieobecny.
 Dalej: Get-Content game/Assets/_Project/Gameplay/CinemaMargin.cs (przygotowanie prób NUnit).
+B-6515: przygotowano 8 przypadków NUnit i kopie do próby offline.
+Dalej: dotnet run --project artifacts/codex-g89-b6515-s25/proba
