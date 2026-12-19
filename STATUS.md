@@ -8778,3 +8778,6 @@ Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g120-b
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S115. Brak ShuttleTubeSeal na gałęzi. Wzorzec: OrchestraReceipt / ParquetSeal — identyczny skan pomiń, sprzeczny do kontroli.
 - Następny krok: zapisać `game/Assets/_Project/Gameplay/ShuttleTubeSeal.cs` i `.meta`.
+
+- Krok 2. Model ShuttleTubeSeal: braki, obce, niezgodności, zgodne odbiory i kontrola po sprzecznym skanie. GUID 3902766fc8584324a584df74bb232122.
+- Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9612Tests.cs` i `.meta`.
