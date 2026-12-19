@@ -8570,3 +8570,6 @@ Następnie: dotnet new console -o artifacts/codex-g89-b6511-s25/proba --no-resto
 
 B-6511: .NET SDK 10.0.404 PASS 7/7, 66 asercji, GUID unikalne.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-6511: GIS 77/77, raport i logi w artifacts/codex-g89-b6511-s25. Unity UNVERIFIED (D107).
+Następnie lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B6511Tests).
