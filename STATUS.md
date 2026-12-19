@@ -8566,3 +8566,5 @@ B-6515: CinemaMargin, fracht raz na ID, parking łącznie, cena z danych. BACKLO
 Dalej: Get-Content game/Assets/_Project/Gameplay/CinemaMargin.cs (przygotowanie prób NUnit).
 B-6515: przygotowano 8 przypadków NUnit i kopie do próby offline.
 Dalej: dotnet run --project artifacts/codex-g89-b6515-s25/proba
+B-6515: .NET 8/8 (35 asercji), budżety 77/77. Raport i logi skopiowane. Unity UNVERIFIED do odbioru fali z XML.
+Dalej: dotnet test artifacts/codex-g89-b6515-s25/proba
