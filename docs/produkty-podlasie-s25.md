@@ -81,3 +81,8 @@ Pomiń 072-122, 091-150 i 116-078 przy imporcie, zachowano jedynie dowody brakó
 ## Runda 21 z 18 grudnia
 
 W raporcie codex-podlasie-produkty21-s25 wybierz wiersz ze 130 GLB świata. Sprawdź również WYNIKI autora przed odbiorem. Dla 088-148 czytaj files jako listę obiektów z polami path, bytes i sha256. Ścieżki licz od manifest.json. Dla 085-141 oddziel props/street_props.glb od 130 plików świata. Dla 057-114 główny manifest zawiera świat i trasę. Rozpakowane wejścia GPKG mają osobny manifest w revisions/6df8dfd045b3e003629817625891fbe2505ce4fb. Sprawdzaj go względem tego podkatalogu. Wiersze z zerem GLB zachowują dowody prac częściowych.
+## Odbiór z rundy produkty22
+
+Użyj list.csv i second.csv z artifacts/codex-podlasie-produkty22-s25. Dla 074-077 wybierz prefiks artifacts/tile-podlaskie-074-077-s25/run, dla 074-078 analogicznie cache, dla 092-151 stage. W tych trzech paczkach z 314 plików w worlds wybierz 130 z Data/raw/derived/<kafel>/world. Pomiń 184 z art-source. Trasę pobierz z game pod tym samym prefiksem. Na 095-160 wszystkie kopie trasy mają identyczną sumę.
+
+Dla 082-059, 084-058 i 084-059 porównano Data i game między commitami manifestu i gałęzi bez różnic. Dla 082-059 osobno zweryfikuj dodatkowy manifest w revisions/345eabcbb47452cdc8ae533efd7a1ac041c12e08. Uzupełnienie nie zastępuje paczki bazowej. Dla 094-160 i 106-153 wstrzymaj odbiór do uzupełnienia far_field. 093-157, 102-153 i 103-153 mają wyłącznie dowody. Przed aktywacją pozostałych sprawdź warunki z WYNIKI autorów i wykonaj kroki 4–5.
