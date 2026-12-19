@@ -19,6 +19,9 @@ namespace Game.World.Streaming
 
     public enum StreamOp { Load = 1, Unload = 2 }
 
+    /// <summary>KTL residency class (ADR 0546): driving lane, then view, then details.</summary>
+    public enum StreamLayer : byte { Lane = 0, View = 1, Detail = 2 }
+
     public struct StreamCommand
     {
         public StreamOp op;
@@ -67,6 +70,12 @@ namespace Game.World.Streaming
         public bool allowOneOverBudget = true;
         /// <summary>Simultaneous loads including chunk activation and collision cooking.</summary>
         public int maxConcurrentLoads = 1;
+        /// <summary>KTL generation scratch reserved once while any KTL tile is resident or loading [MB].
+        /// WORKING_VALUE. 0 keeps the scene-tile path of ADR 0235 unchanged.</summary>
+        public float ktlScratchMB;
+        /// <summary>Default size of a shared KTL library counted once per distinct id [MB]. WORKING_VALUE.
+        /// Per-id sizes from <see cref="StreamingPolicy.SetLibraryMB"/> override this default.</summary>
+        public float ktlLibraryMB;
 
         public float BaseLoadRadiusM => maxSpeedMs * (loadTimeS + activationTimeS + cookTimeS) + marginM;
 
@@ -138,6 +147,9 @@ namespace Game.World.Streaming
     ///   a resident tile in the hysteresis band (not wanted, not yet far) is evicted for a wanted one when needed;
     /// - the pinned tile (<see cref="Pinned"/>, ADR 0273 §8: the tile the safety net would put the truck back into) is
     ///   never unloaded or evicted; its memory counts against the budget.
+    /// KTL (ADR 0546): neighbour choice is unchanged. Resident memory also reserves scratch once, collision per KTL
+    /// tile, and each shared library once. Load order is driving lane, then view, then details. The driving lane
+    /// (current tile, pinned tile, axle tiles, wanted edge neighbours of the current tile) is never evicted.
     /// </summary>
     public sealed class StreamingPolicy
     {
@@ -149,6 +161,12 @@ namespace Game.World.Streaming
         readonly double[] m_Dist;       // distance from the vehicle to the tile rectangle
         readonly bool[] m_Wanted;
         readonly bool[] m_Scenery;
+        readonly bool[] m_Ktl;
+        readonly float[] m_DataMB;
+        readonly float[] m_CollisionMB;
+        readonly int[] m_LibraryId;
+        readonly float[] m_LibraryMB;   // per library id; NaN = use Settings.ktlLibraryMB
+        readonly byte[] m_Layer;        // 255 = derive from lane / scenery / neighbour
 
         /// <summary>Optional live sample from this graph. Update before Decide.</summary>
         public AxleResidency Axles { get; set; }
@@ -169,6 +187,9 @@ namespace Game.World.Streaming
         public bool BudgetBlocked { get; private set; }
         /// <summary>The last decision loaded a tile beyond the memory budget (allowOneOverBudget).</summary>
         public bool OverBudget { get; private set; }
+        /// <summary>A wanted edge neighbour of the current tile is not Ready: the vehicle must stop at the seam
+        /// (ADR 0546). The streamer reads this; this class does not move the vehicle.</summary>
+        public bool SeamHold { get; private set; }
 
         public StreamingPolicy(TileGraph graph, StreamingSettings settings)
         {
@@ -180,9 +201,61 @@ namespace Game.World.Streaming
             m_Dist = new double[n];
             m_Wanted = new bool[n];
             m_Scenery = new bool[n];
+            m_Ktl = new bool[n];
+            m_DataMB = new float[n];
+            m_CollisionMB = new float[n];
+            m_LibraryId = new int[n];
+            m_LibraryMB = new float[n];
+            m_Layer = new byte[n];
             m_Unavailable = new bool[n];
             m_Order = new int[n];
+            for (int i = 0; i < n; i++)
+            {
+                m_LibraryId[i] = -1;
+                m_LibraryMB[i] = float.NaN;
+                m_Layer[i] = 255;
+            }
         }
+
+        /// <summary>Marks a KTL tile and its exclusive data / collision cost [MB]. libraryId &lt; 0 = no library.
+        /// The same libraryId is counted once for the whole resident set (ADR 0546).</summary>
+        public void SetKtlMemory(int tile, float dataMB, float collisionMB, int libraryId = 0)
+        {
+            if (tile < 0 || tile >= m_Ktl.Length) throw new ArgumentOutOfRangeException(nameof(tile));
+            if (dataMB < 0f || collisionMB < 0f) throw new ArgumentOutOfRangeException(nameof(dataMB));
+            if (libraryId >= m_LibraryMB.Length) throw new ArgumentOutOfRangeException(nameof(libraryId));
+            m_Ktl[tile] = true;
+            m_DataMB[tile] = dataMB;
+            m_CollisionMB[tile] = collisionMB;
+            m_LibraryId[tile] = libraryId;
+        }
+
+        /// <summary>Clears the KTL mark: the tile returns to scene WORLD_MEMORY accounting.</summary>
+        public void ClearKtlMemory(int tile)
+        {
+            if (tile < 0 || tile >= m_Ktl.Length) throw new ArgumentOutOfRangeException(nameof(tile));
+            m_Ktl[tile] = false;
+            m_DataMB[tile] = 0f;
+            m_CollisionMB[tile] = 0f;
+            m_LibraryId[tile] = -1;
+        }
+
+        /// <summary>Size of one shared library [MB]. Counted once while any resident KTL tile references it.</summary>
+        public void SetLibraryMB(int libraryId, float mb)
+        {
+            if (libraryId < 0 || libraryId >= m_LibraryMB.Length) throw new ArgumentOutOfRangeException(nameof(libraryId));
+            if (mb < 0f) throw new ArgumentOutOfRangeException(nameof(mb));
+            m_LibraryMB[libraryId] = mb;
+        }
+
+        /// <summary>Overrides the derived layer. Lane tiles are never evicted.</summary>
+        public void SetLayer(int tile, StreamLayer layer)
+        {
+            if (tile < 0 || tile >= m_Layer.Length) throw new ArgumentOutOfRangeException(nameof(tile));
+            m_Layer[tile] = (byte)layer;
+        }
+
+        public bool IsKtl(int tile) => m_Ktl[tile];
 
         public TileState StateOf(int tile) => m_State[tile];
 
@@ -213,8 +286,132 @@ namespace Game.World.Streaming
         public float ResidentMemoryMB()
         {
             float m = 0f;
-            for (int i = 0; i < m_State.Length; i++) if (m_State[i] != TileState.Unloaded) m += Settings.MemoryOf(Graph.Tiles[i]);
+            bool anyKtl = false;
+            for (int i = 0; i < m_State.Length; i++)
+            {
+                if (m_State[i] == TileState.Unloaded) continue;
+                m += ExclusiveMB(i);
+                if (m_Ktl[i]) anyKtl = true;
+            }
+            if (anyKtl)
+            {
+                m += Settings.ktlScratchMB;
+                m += ResidentLibraryMB();
+            }
             return m;
+        }
+
+        /// <summary>Scratch currently reserved [MB]: Settings.ktlScratchMB while any KTL tile is resident, else 0.</summary>
+        public float ResidentScratchMB()
+        {
+            for (int i = 0; i < m_State.Length; i++)
+                if (m_Ktl[i] && m_State[i] != TileState.Unloaded) return Settings.ktlScratchMB;
+            return 0f;
+        }
+
+        /// <summary>Collision memory of resident KTL tiles [MB]. Scene tiles keep collision inside WORLD_MEMORY.</summary>
+        public float ResidentCollisionMB()
+        {
+            float m = 0f;
+            for (int i = 0; i < m_State.Length; i++)
+                if (m_Ktl[i] && m_State[i] != TileState.Unloaded) m += m_CollisionMB[i];
+            return m;
+        }
+
+        /// <summary>Shared libraries of the resident KTL set, each distinct id counted once [MB].</summary>
+        public float ResidentLibraryMB()
+        {
+            float m = 0f;
+            for (int i = 0; i < m_State.Length; i++)
+            {
+                if (!m_Ktl[i] || m_State[i] == TileState.Unloaded) continue;
+                int id = m_LibraryId[i];
+                if (id < 0) continue;
+                bool seen = false;
+                for (int j = 0; j < i; j++)
+                {
+                    if (!m_Ktl[j] || m_State[j] == TileState.Unloaded) continue;
+                    if (m_LibraryId[j] == id) { seen = true; break; }
+                }
+                if (!seen) m += LibrarySizeMB(id);
+            }
+            return m;
+        }
+
+        float ExclusiveMB(int tile) =>
+            m_Ktl[tile] ? m_DataMB[tile] + m_CollisionMB[tile] : Settings.MemoryOf(Graph.Tiles[tile]);
+
+        float LibrarySizeMB(int id)
+        {
+            if (id < 0 || id >= m_LibraryMB.Length) return 0f;
+            float sized = m_LibraryMB[id];
+            return float.IsNaN(sized) ? Settings.ktlLibraryMB : sized;
+        }
+
+        bool AnyKtlResident()
+        {
+            for (int i = 0; i < m_State.Length; i++)
+                if (m_Ktl[i] && m_State[i] != TileState.Unloaded) return true;
+            return false;
+        }
+
+        bool LibraryResident(int id, int exceptTile)
+        {
+            if (id < 0) return true;
+            for (int i = 0; i < m_State.Length; i++)
+            {
+                if (i == exceptTile || !m_Ktl[i] || m_State[i] == TileState.Unloaded) continue;
+                if (m_LibraryId[i] == id) return true;
+            }
+            return false;
+        }
+
+        /// <summary>Additional memory to admit <paramref name="tile"/> [MB], without recounting scratch or a library
+        /// already held by another resident KTL tile.</summary>
+        public float LoadCostMB(int tile)
+        {
+            float extra = ExclusiveMB(tile);
+            if (!m_Ktl[tile]) return extra;
+            if (!AnyKtlResident()) extra += Settings.ktlScratchMB;
+            int id = m_LibraryId[tile];
+            if (id >= 0 && !LibraryResident(id, tile)) extra += LibrarySizeMB(id);
+            return extra;
+        }
+
+        bool EdgeNeighborOfCurrent(int tile, int cur)
+        {
+            if (cur < 0 || tile < 0) return false;
+            var side = Graph.SideOf(cur, tile);
+            return side == TileSide.N || side == TileSide.E || side == TileSide.S || side == TileSide.W;
+        }
+
+        /// <summary>Driving lane: current, pinned, axle tiles, an explicit Lane override, and — when KTL accounting
+        /// is configured — wanted edge neighbours of the current tile (both sides of the seam). Never evicted under
+        /// memory pressure (ADR 0546).</summary>
+        public bool IsLane(int tile)
+        {
+            if (tile < 0 || tile >= m_State.Length) return false;
+            if (m_Layer[tile] == (byte)StreamLayer.Lane) return true;
+            if (tile == Current || tile == Pinned) return true;
+            if (Axles?.IsProtected(tile) == true) return true;
+            // Scene tiles keep ADR 0235 eviction: a wanted scenery neighbour may still yield.
+            return AnyKtlConfigured() && EdgeNeighborOfCurrent(tile, Current) && m_Wanted[tile];
+        }
+
+        public StreamLayer LayerOf(int tile)
+        {
+            if (IsLane(tile)) return StreamLayer.Lane;
+            if (m_Layer[tile] != 255) return (StreamLayer)m_Layer[tile];
+            if (Optional(tile)) return StreamLayer.Detail;
+            return StreamLayer.View;
+        }
+
+        bool AnyKtlConfigured()
+        {
+            if (Settings.ktlScratchMB > 0f || Settings.ktlLibraryMB > 0f) return true;
+            for (int i = 0; i < m_Ktl.Length; i++)
+                if (m_Ktl[i] || m_Layer[i] != 255) return true;
+            return false;
         }
 
         int CountState(TileState s)
@@ -249,6 +446,7 @@ namespace Game.World.Streaming
         {
             BudgetBlocked = false;
             OverBudget = false;
+            SeamHold = false;
             int cur = UpdateCurrent(x, y);
             int n = Graph.Count;
             float speed = (float)Math.Sqrt(vx * vx + vy * vy);
@@ -274,6 +472,8 @@ namespace Game.World.Streaming
                     double seg = Graph.SegmentDistanceTo(j, x, y, ax, ay);
                     m_Score[j] = Math.Min(m_Dist[j], seg);
                     m_Wanted[j] = m_Dist[j] <= loadR || seg <= Settings.marginM;
+                    if (m_Wanted[j] && EdgeNeighborOfCurrent(j, cur) && m_State[j] != TileState.Ready)
+                        SeamHold = true;
                 }
             }
 
@@ -288,10 +488,12 @@ namespace Game.World.Streaming
                 else if (Optional(i)) m_Score[i] += loadR + 1; // wanted scores are bounded by loadR
             }
             int count = 0;
-            // 1. Unload resident tiles that are far behind (beyond the hysteresis band). Never the current tile.
+            bool ktl = AnyKtlConfigured();
+            // 1. Unload resident tiles that are far behind (beyond the hysteresis band). Never the current tile
+            // or the KTL driving lane.
             for (int i = 0; i < n && count < output.Length; i++)
             {
-                if (i == cur || i == Pinned || m_Wanted[i]) continue;
+                if (i == cur || i == Pinned || m_Wanted[i] || (ktl && IsLane(i))) continue;
                 var s = m_State[i];
                 // Do not destroy a cooker with an outstanding bake: OnDestroy must Complete its job.
                 if (s == TileState.Ready && m_Dist[i] > unloadR)
@@ -307,7 +509,7 @@ namespace Game.World.Streaming
             {
                 if (!m_Wanted[i] || m_State[i] != TileState.Unloaded) continue;
                 int p = m;
-                while (p > 0 && m_Score[m_Order[p - 1]] > m_Score[i]) { m_Order[p] = m_Order[p - 1]; p--; }
+                while (p > 0 && Ahead(m_Order[p - 1], i, ktl)) { m_Order[p] = m_Order[p - 1]; p--; }
                 m_Order[p] = i;
                 m++;
             }
@@ -317,7 +519,7 @@ namespace Game.World.Streaming
             float mem = ResidentMemoryMB();
             int resident = ResidentCount();
             bool fitsCount = resident + 1 <= Settings.maxTiles;
-            bool fitsMem = mem + Settings.MemoryOf(Graph.Tiles[best]) <= Settings.memoryBudgetMB;
+            bool fitsMem = mem + LoadCostMB(best) <= Settings.memoryBudgetMB;
             if (fitsCount && fitsMem)
             {
                 if (count < output.Length) { output[count++] = new StreamCommand { op = StreamOp.Load, tile = best }; m_State[best] = TileState.Loading; }
@@ -336,13 +538,14 @@ namespace Game.World.Streaming
                     BudgetBlocked = true;
                     return count;
                 }
-            // 3. Evict optional scenery first, then unwanted tiles in the hysteresis band.
+            // 3. Evict details first, then view, then unwanted tiles in the hysteresis band. Never the driving lane.
             int evict = -1;
             for (int i = 0; i < n; i++)
             {
-                if (i == cur || i == Pinned || (m_Wanted[i] && !Optional(i))) continue;
+                if (i == cur || i == Pinned || IsLane(i)) continue;
+                if (m_Wanted[i] && LayerOf(i) != StreamLayer.Detail) continue;
                 if (m_State[i] != TileState.Ready) continue;
-                if (evict < 0 || (Optional(i) != Optional(evict) ? Optional(i) : m_Dist[i] > m_Dist[evict])) evict = i;
+                if (evict < 0 || BetterEvict(i, evict)) evict = i;
             }
             if (evict >= 0)
             {
@@ -352,7 +555,8 @@ namespace Game.World.Streaming
             BudgetBlocked = true;
             // 4. Nothing to evict: the best tile ahead still loads when only the memory budget is exceeded, the tile
             // count allows it, and nothing else is loading beyond the budget (current + this one at most over budget).
-            if (fitsCount && !fitsMem && Settings.allowOneOverBudget && !AnyOverBudgetBeyondCurrent(cur) && count < output.Length)
+            if (fitsCount && !fitsMem && Settings.allowOneOverBudget && !AnyOverBudgetBeyondCurrent(cur) && count < output.Length
+                && (!ktl || LayerOf(best) == StreamLayer.Lane))
             {
                 output[count++] = new StreamCommand { op = StreamOp.Load, tile = best };
                 m_State[best] = TileState.Loading;
@@ -361,12 +565,37 @@ namespace Game.World.Streaming
             return count;
         }
 
+        bool Ahead(int a, int b, bool ktl)
+        {
+            if (ktl)
+            {
+                int la = (int)LayerOf(a), lb = (int)LayerOf(b);
+                if (la != lb) return la > lb;
+            }
+            return m_Score[a] > m_Score[b];
+        }
+
+        bool BetterEvict(int i, int evict)
+        {
+            var li = LayerOf(i);
+            var le = LayerOf(evict);
+            if (li != le) return li > le;
+            bool oi = Optional(i), oe = Optional(evict);
+            if (oi != oe) return oi;
+            return m_Dist[i] > m_Dist[evict];
+        }
+
         /// <summary>True when the resident set without the current (and pinned) tile already exceeds the budget on its own share.</summary>
         bool AnyOverBudgetBeyondCurrent(int cur)
         {
             float mem = ResidentMemoryMB();
-            float own = cur >= 0 ? Settings.MemoryOf(Graph.Tiles[cur]) : 0f;
-            if (Pinned >= 0 && Pinned != cur && m_State[Pinned] != TileState.Unloaded) own += Settings.MemoryOf(Graph.Tiles[Pinned]);
+            float own = cur >= 0 ? ExclusiveMB(cur) : 0f;
+            if (Pinned >= 0 && Pinned != cur && m_State[Pinned] != TileState.Unloaded) own += ExclusiveMB(Pinned);
+            if (AnyKtlResident())
+            {
+                own += Settings.ktlScratchMB;
+                own += ResidentLibraryMB();
+            }
             return cur >= 0 && mem > own && mem > Settings.memoryBudgetMB;
         }
     }

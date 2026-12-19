@@ -1,3 +1,10 @@
+## codex-ktl-17-streamingpolicy-s25 · KTL 17 polityka pamięci
+
+- Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, ADR 0546 i kartę 17. Gałąź bez WIP, baza `00ebd64dd0`. Jedyny plik projektu: `StreamingPolicy.cs`.
+- Krok 2. KTL liczy scratch raz, kolizje per kafel, bibliotekę raz na id. Pas jazdy (bieżący, pin, osie, chciany sąsiad krawędzi) nie jest eksmitowany. Ścieżka scen ADR 0235 bez zmian przy zerowych kosztach KTL.
+- Krok 3. Offline .NET 10: `artifacts/ktl-17` PASS 40 asercji, `alloc-bytes=0`. Dwa sąsiednie kafle, budżet 15,547922 MB < 16,547922 MB, 0 eksmisji pasa. GIS 77/77 w 78,14 s. Unity nie uruchamiano (D107).
+- Następny krok dla lidera: `git merge --no-ff codex-ktl-17-streamingpolicy-s25`, potem podłączyć `SetKtlMemory` / `SeamHold` w WorldStreamer (karta 18).
+
 ## codex-g110-b8608-s25 · B-8608 Dodatkowy odbiór
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md oraz docs/owner/BACKLOG-S105.md. Brak LibraryRunDetour i B8608Tests. Jedyna zależność zewnętrzna: CargoFit.cs (tylko odczyt).
