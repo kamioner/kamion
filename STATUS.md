@@ -8666,3 +8666,6 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 B-8807 — GIS 77/77, kompilacja NUnit 0 błędów i ostrzeżeń. Dowody artifacts/codex-g112-b8807-s25/WYNIKI.md.
 Następny krok lidera po zajęciu slotu przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+B-8914 — model rozlicza partie w groszach, odrzuca całe wpisy ponad stan. Sprawdzono D102–107 i CargoFit.
+Następny krok: New-Item -ItemType Directory -Force artifacts/codex-g113-b8914-s25/proba
