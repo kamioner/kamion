@@ -8619,3 +8619,5 @@ B-8405 — .NET 26/26, GIS 77/77, raport artifacts/codex-g108-b8405-s25/WYNIKI.m
 tile-podlaskie-109-063-r3-s25 — CheckOnly 7 plików exit 0, LFS bez wskaźników. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-109-063 -CacheRoot F:\kamion-archiwum\cache-prep\podlaskie-109-063 -DetachDerived
 
 tile-podlaskie-109-063-r3-s25 — Staging prywatny z kontrolą SHA przez zarejestrowaną ścieżkę D. Dalej: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-109-063 --offline-index
+
+tile-podlaskie-109-063-r3-s25 — build_region offline z indeksami fali. Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-109-063 --check-route
