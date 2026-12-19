@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><TargetFramework>net10.0</TargetFramework><OutputType>Exe</OutputType><LangVersion>9.0</LangVersion></PropertyGroup>
+<ItemGroup><Compile Include="../../game/Assets/_Project/Core/Settings/UserJson.cs;../../game/Assets/_Project/Core/SaveVersionGate.cs;../../game/Assets/_Project/Core/BusLimiter.cs;../../game/Assets/_Project/Gameplay/DeliveryLedger.cs"/></ItemGroup>
+</Project>

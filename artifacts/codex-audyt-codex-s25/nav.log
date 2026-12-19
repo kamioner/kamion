@@ -1,0 +1,129 @@
+  Trwa określanie projektów do przywrócenia...
+  Przywrócono element C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-audyt-codex-s25\tools\nav-runner\Sim\Sim.csproj (w 156 ms).
+  Przywrócono element C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-audyt-codex-s25\tools\nav-runner\Runner\Runner.csproj (w 179 ms).
+  Przywrócono element C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-audyt-codex-s25\tools\nav-runner\Tests\Tests.csproj (w 319 ms).
+  Sim -> C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-audyt-codex-s25\tools\nav-runner\Sim\bin\Release\net8.0\NavRunner.Sim.dll
+  Runner -> C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-audyt-codex-s25\tools\nav-runner\Runner\bin\Release\net8.0\nav-runner.dll
+  Tests -> C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-audyt-codex-s25\tools\nav-runner\Tests\bin\Release\net8.0\Tests.dll
+Przebieg testu dla: C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-audyt-codex-s25\tools\nav-runner\Tests\bin\Release\net8.0\Tests.dll (.NETCoreApp,Version=v8.0)
+Łączna liczba plików testowych dopasowanych do określonego wzorca: 1.
+[xUnit.net 00:00:00.84]     NavRunner.Tests.GraphQualityTests.Region_Report_MatchesPythonReader [FAIL]
+  Niepowodzenie NavRunner.Tests.GraphQualityTests.Region_Report_MatchesPythonReader [19 ms]
+  Komunikat o błędzie:
+   Assert.Equal() Failure: Values differ
+Expected: 22
+Actual:   17
+  Ślad stosu:
+     at NavRunner.Tests.GraphQualityTests.Region_Report_MatchesPythonReader() in C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-audyt-codex-s25\tools\nav-runner\Tests\GraphQualityTests.cs:line 21
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.95]     NavRunner.Tests.GoldenRoutesTests.Golden_MatchesPlanner(r: GoldenRoute { because = "Bitwy Bialostockiej -> Andersa: start na krawedzi "···, costS = 95,299999999999997, from = [507,36000000000001, -810,42999999999995], id = "G18", label = "BitwyBialostockiej->Andersa", ··· }) [FAIL]
+  Niepowodzenie NavRunner.Tests.GoldenRoutesTests.Golden_MatchesPlanner(r: GoldenRoute { because = "Bitwy Bialostockiej -> Andersa: start na krawedzi "···, costS = 95,299999999999997, from = [507,36000000000001, -810,42999999999995], id = "G18", label = "BitwyBialostockiej->Andersa", ··· }) [4 ms]
+  Komunikat o błędzie:
+   G18 man[0]: expected -89,9°, actual -92,50779°, tolerance 2,5°
+  Ślad stosu:
+     at NavRunner.Tests.GoldenRoutesTests.Golden_MatchesPlanner(GoldenRoute r) in C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-audyt-codex-s25\tools\nav-runner\Tests\GoldenRoutesTests.cs:line 86
+   at InvokeStub_GoldenRoutesTests.Golden_MatchesPlanner(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:01.09]     NavRunner.Tests.RunnerReportTests.ChangedExpectationsAreRecordedAndFailTheRun [FAIL]
+  Niepowodzenie NavRunner.Tests.RunnerReportTests.ChangedExpectationsAreRecordedAndFailTheRun [383 ms]
+  Komunikat o błędzie:
+   Assert.Equal() Failure: Values differ
+Expected: 1
+Actual:   2
+  Ślad stosu:
+     at NavRunner.Tests.RunnerReportTests.ChangedExpectationsAreRecordedAndFailTheRun() in C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-audyt-codex-s25\tools\nav-runner\Tests\RunnerReportTests.cs:line 164
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:01.22]     NavRunner.Tests.RunnerReportTests.DefaultAndExplicitSnapshotAgreeOnGraphAndRoutes [FAIL]
+  Niepowodzenie NavRunner.Tests.RunnerReportTests.DefaultAndExplicitSnapshotAgreeOnGraphAndRoutes [37 ms]
+  Komunikat o błędzie:
+   Assert.Equal() Failure: Values differ
+Expected: 0
+Actual:   2
+  Ślad stosu:
+     at NavRunner.Tests.RunnerReportTests.DefaultAndExplicitSnapshotAgreeOnGraphAndRoutes() in C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-audyt-codex-s25\tools\nav-runner\Tests\RunnerReportTests.cs:line 27
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:02.04]     NavRunner.Tests.RunnerReportTests.LegacyGoldenRunsAndWriterAddsPositionCoverage [FAIL]
+  Niepowodzenie NavRunner.Tests.RunnerReportTests.LegacyGoldenRunsAndWriterAddsPositionCoverage [38 ms]
+  Komunikat o błędzie:
+   Assert.Equal() Failure: Values differ
+Expected: 0
+Actual:   2
+  Ślad stosu:
+     at NavRunner.Tests.RunnerReportTests.LegacyGoldenRunsAndWriterAddsPositionCoverage() in C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-audyt-codex-s25\tools\nav-runner\Tests\RunnerReportTests.cs:line 325
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:02.10]     NavRunner.Tests.RunnerReportTests.CanonicalKrtgFilenameSuppliesTheRegion [FAIL]
+[xUnit.net 00:00:02.19]     NavRunner.Tests.RunnerReportTests.PlannerCostAloneCanFailTheRun(useRecordedCost: True, exitCode: 0) [FAIL]
+[xUnit.net 00:00:02.23]     NavRunner.Tests.RunnerReportTests.PlannerCostAloneCanFailTheRun(useRecordedCost: False, exitCode: 2) [FAIL]
+[xUnit.net 00:00:02.34]     NavRunner.Tests.RunnerReportTests.PositionOnlyMutationIsChecked(offsetM: 100, expectedExitCode: 2) [FAIL]
+[xUnit.net 00:00:02.37]     NavRunner.Tests.RunnerReportTests.PositionOnlyMutationIsChecked(offsetM: 1, expectedExitCode: 0) [FAIL]
+[xUnit.net 00:00:02.43]     NavRunner.Tests.RunnerReportTests.AngleOnlyMutationIsChecked(offsetDeg: 90, expectedExitCode: 2) [FAIL]
+[xUnit.net 00:00:02.47]     NavRunner.Tests.RunnerReportTests.AngleOnlyMutationIsChecked(offsetDeg: 1, expectedExitCode: 0) [FAIL]
+  Niepowodzenie NavRunner.Tests.RunnerReportTests.CanonicalKrtgFilenameSuppliesTheRegion [61 ms]
+  Komunikat o błędzie:
+   Assert.Equal() Failure: Values differ
+Expected: 0
+Actual:   2
+  Ślad stosu:
+     at NavRunner.Tests.RunnerReportTests.CanonicalKrtgFilenameSuppliesTheRegion() in C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-audyt-codex-s25\tools\nav-runner\Tests\RunnerReportTests.cs:line 113
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Niepowodzenie NavRunner.Tests.RunnerReportTests.PlannerCostAloneCanFailTheRun(useRecordedCost: True, exitCode: 0) [66 ms]
+  Komunikat o błędzie:
+   Assert.Equal() Failure: Values differ
+Expected: 0
+Actual:   2
+  Ślad stosu:
+     at NavRunner.Tests.RunnerReportTests.PlannerCostAloneCanFailTheRun(Boolean useRecordedCost, Int32 exitCode) in C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-audyt-codex-s25\tools\nav-runner\Tests\RunnerReportTests.cs:line 189
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+  Niepowodzenie NavRunner.Tests.RunnerReportTests.PlannerCostAloneCanFailTheRun(useRecordedCost: False, exitCode: 2) [40 ms]
+  Komunikat o błędzie:
+   Assert.Equal() Failure: Values differ
+Expected: 1
+Actual:   2
+  Ślad stosu:
+     at NavRunner.Tests.RunnerReportTests.PlannerCostAloneCanFailTheRun(Boolean useRecordedCost, Int32 exitCode) in C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-audyt-codex-s25\tools\nav-runner\Tests\RunnerReportTests.cs:line 194
+   at InvokeStub_RunnerReportTests.PlannerCostAloneCanFailTheRun(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Niepowodzenie NavRunner.Tests.RunnerReportTests.PositionOnlyMutationIsChecked(offsetM: 100, expectedExitCode: 2) [54 ms]
+  Komunikat o błędzie:
+   Assert.Equal() Failure: Values differ
+Expected: 1
+Actual:   2
+  Ślad stosu:
+     at NavRunner.Tests.RunnerReportTests.PositionOnlyMutationIsChecked(Double offsetM, Int32 expectedExitCode) in C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-audyt-codex-s25\tools\nav-runner\Tests\RunnerReportTests.cs:line 298
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+  Niepowodzenie NavRunner.Tests.RunnerReportTests.PositionOnlyMutationIsChecked(offsetM: 1, expectedExitCode: 0) [31 ms]
+  Komunikat o błędzie:
+   Assert.Equal() Failure: Values differ
+Expected: 0
+Actual:   2
+  Ślad stosu:
+     at NavRunner.Tests.RunnerReportTests.PositionOnlyMutationIsChecked(Double offsetM, Int32 expectedExitCode) in C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-audyt-codex-s25\tools\nav-runner\Tests\RunnerReportTests.cs:line 293
+   at InvokeStub_RunnerReportTests.PositionOnlyMutationIsChecked(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Niepowodzenie NavRunner.Tests.RunnerReportTests.AngleOnlyMutationIsChecked(offsetDeg: 90, expectedExitCode: 2) [63 ms]
+  Komunikat o błędzie:
+   Assert.Equal() Failure: Values differ
+Expected: 1
+Actual:   2
+  Ślad stosu:
+     at NavRunner.Tests.RunnerReportTests.AngleOnlyMutationIsChecked(Double offsetDeg, Int32 expectedExitCode) in C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-audyt-codex-s25\tools\nav-runner\Tests\RunnerReportTests.cs:line 264
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+  Niepowodzenie NavRunner.Tests.RunnerReportTests.AngleOnlyMutationIsChecked(offsetDeg: 1, expectedExitCode: 0) [35 ms]
+  Komunikat o błędzie:
+   Assert.Equal() Failure: Values differ
+Expected: 0
+Actual:   2
+  Ślad stosu:
+     at NavRunner.Tests.RunnerReportTests.AngleOnlyMutationIsChecked(Double offsetDeg, Int32 expectedExitCode) in C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-audyt-codex-s25\tools\nav-runner\Tests\RunnerReportTests.cs:line 258
+   at InvokeStub_RunnerReportTests.AngleOnlyMutationIsChecked(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+
+Niepowodzenie! — niepowodzenie:    12, powodzenie:   185, pominięto:     0, łącznie:   197, czas trwania: 1 s - Tests.dll (net8.0)

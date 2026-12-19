@@ -8912,3 +8912,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 - Następny krok dla lidera: `git merge --no-ff codex-g126-b10205-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 8 przypadków `Game.Tests.EditMode.B10205Tests`).
 
 - codex-audyt-codex-s25 GIS, dalej dotnet run --project artifacts/codex-audyt-codex-s25
+
+- codex-audyt-codex-s25 Fizyka i proby .NET, dalej git ls-tree -rl HEAD
