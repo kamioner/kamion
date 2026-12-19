@@ -8657,3 +8657,6 @@ Następnie: git status --short -- docs/owner/BACKLOG-S111.md
 
 ## codex-game-triage116-s25 — S111, 15 modeli i prób granicznych.
 Następnie: Get-Content docs/owner/BACKLOG-S111.md -Encoding UTF8
+
+## codex-game-triage116-s25 — 15/15 w kolejce, 60 ścieżek, bez kolizji. Odbiór D107 po scaleniu implementacji.
+Następnie: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage116-s25/WYNIKI.md' -Encoding UTF8
