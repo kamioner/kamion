@@ -8585,3 +8585,5 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 
 B-7214 — model FIFO po filii i kodzie, bramka CargoFit, walidacja i checked. Wpisy w kolejności historii.
 Następnie przygotować testy i kopie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/VeloPartsCores.cs artifacts/codex-g96-b7214-s25/proba
+B-7214 — 9 przypadków NUnit EditMode, oba GUID sprawdzone w Git. Kopie w artifacts/codex-g96-b7214-s25/proba.
+Następnie próba offline: dotnet run --project artifacts/codex-g96-b7214-s25/proba -c Release
