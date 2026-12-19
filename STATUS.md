@@ -8678,3 +8678,6 @@ Lider po zajęciu slotu sprawdza 7 przypadków w XML — pwsh scripts/test.ps1 -
 
 B-9208 — model niezależnych stref, walidacja i osobna lista braków. SDK 10.0.404.
 Następny krok: New-Item -ItemType Directory -Force artifacts/codex-g116-b9208-s25/proba
+
+B-9208 — dodano 5 przypadków NUnit EditMode, w tym wspólną skrzynię i long.MaxValue.
+Następny krok: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/CragResetDelay.cs artifacts/codex-g116-b9208-s25/proba
