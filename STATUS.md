@@ -8815,3 +8815,5 @@ Dodano testy NUnit `Game.Tests.EditMode.B9110Tests` (7 przypadków, `B9110Tests.
 Następny krok: zbudować i uruchomić próbę offline w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g115-b9110-s25\proba` przez .NET SDK.
 Próba offline .NET SDK 10.0.404 (`Release`, `LangVersion=9.0`, `TreatWarningsAsErrors=true`): 0 błędów, 0 ostrzeżeń, `7/7 PASS`, `256` asercji (log: `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g115-b9110-s25\proba.log`).
 Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+Testy budżetowe GIS przez `wgpy.cmd`: `77 passed in 155.19s (0:02:35)` (`EXIT=0`, log: `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g115-b9110-s25\gis-pytest.log`). Raport końcowy: `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g115-b9110-s25\WYNIKI.md`. Unity `UNVERIFIED` (odbiór zbiorczy D107).
+Następny krok lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
