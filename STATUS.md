@@ -8913,3 +8913,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 ## B-9812 · codex-g122-b9812-s25
 - Wznowienie po git merge main (fast-forward). Brak wcześniejszego modelu i testów.
 - Dalej utworzyć model i sprawdzić `git status --short`.
+- Model Replay z kontrolą CargoFit, rejestrem miejsc i stanem po poprawnym prefiksie.
+- Dalej dodać NUnit i wykonać `dotnet build artifacts/codex-g122-b9812-s25/proba -c Release`.
