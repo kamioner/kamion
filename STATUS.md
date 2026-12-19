@@ -8813,3 +8813,5 @@ Przeczytano CLAUDE.md, AGENT-RULES.md, docs/06, D102–D107 i BACKLOG-S110.md. D
 Następnie: dodać testy EditMode `Game.Tests.EditMode.B9109Tests` + `.meta` i zweryfikować offline przez .NET SDK (`git add game/Assets/_Project/Tests/EditMode/B9109Tests.cs*`).
 Dodano 6 przypadków NUnit EditMode w `Game.Tests.EditMode.B9109Tests` (`B9109Tests.cs` + `.meta`, guid `4266175436354fa3a10e6b7ef0a2f4f9`, unikalny).
 Następnie: zbudować i uruchomić próbę offline w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g115-b9109-s25\proba` przez .NET SDK (`dotnet build C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g115-b9109-s25\proba -c Release -warnaserror`).
+Próba offline .NET SDK 10.0.404 (`Release`, `LangVersion=9.0`, `-warnaserror`): 0 błędów, 0 ostrzeżeń, `6/6 PASS`, `194` asercje (`Game.Tests.EditMode.B9109Tests`). Raport i logi w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g115-b9109-s25\WYNIKI.md`. Unity `UNVERIFIED` (odbiór zbiorczy D107).
+Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
