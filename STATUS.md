@@ -9,6 +9,9 @@
 - Krok 3. Zapisano B8615Tests.cs (GUID 747fb17c5da94c08be2302fd00aa31fd), 7 przypadków NUnit: wynik typowy, duplikat na końcu, ordinal nierozliczonych, NoSolution, trzy werdykty CargoFit, błędne dane i przepełnienie, powtarzalność.
 - Następny krok: skopiować model i CargoFit do `artifacts/codex-g110-b8615-s25/proba` i uruchomić `dotnet run --project artifacts/codex-g110-b8615-s25/proba -c Release`.
 
+- Krok 4. Kompilacja .NET 0/0, offline 65/65, NUnit 7 przypadków skompilowane, GIS 77/77 w 173,61 s. GUID-y unikalne. Raport: artifacts/codex-g110-b8615-s25/WYNIKI.md. Unity UNVERIFIED.
+- Następny krok dla lidera: `git merge --no-ff codex-g110-b8615-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
+
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S115. Brak ShuttleCourtRelease i B9611Tests. Model: pierwsza minuta kompletu kategorii kortu po odbiorach częściowych; niegotowe z brakami. CargoFit tylko odczyt.
