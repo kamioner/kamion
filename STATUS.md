@@ -8564,3 +8564,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-6613 · Model odtwarza stan po bramce CargoFit. Przed zmianą brak modelu i testów. BACKLOG-S85 nieobecny.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/DomeCustody.cs
+
+B-6613 · Przygotowano Game.Tests.EditMode.B6613Tests, 15 przypadków.
+Następny krok: dotnet test artifacts/codex-g90-b6613-s25/proba
