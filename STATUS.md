@@ -8684,3 +8684,6 @@ B-9206 | .NET 7/7, 44 asercje, GIS 77/77. Raport C:\Users\matma\Documents\Claude
 
 B-9402 | Model wyboru kaszt, walidacja i iteracyjne przeszukiwanie podzbiorów. Przeczytano zasady i S113.
 Następny krok — New-Item game/Assets/_Project/Tests/EditMode/B9402Tests.cs -ItemType File
+
+B-9402 | Przygotowano 8 przypadków NUnit EditMode. Unity UNVERIFIED wg D107.
+Następny krok — Copy-Item game/Assets/_Project/Gameplay/LetterpressCasePick.cs,game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Tests/EditMode/B9402Tests.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g118-b9402-s25\proba
