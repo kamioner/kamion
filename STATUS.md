@@ -8570,3 +8570,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-6906 · Model FlaxOilSort, bilans w g, 3 werdykty CargoFit, kontrola nadmiaru i przepełnienia.
 Dalej przygotować testy i sprawdzić zmiany przez `git diff --check`.
+
+B-6906 · 6 przypadków NUnit EditMode przygotowanych do odbioru D107.
+Dalej próba offline `dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g93-b6906-s25/proba`.
