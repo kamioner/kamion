@@ -8594,3 +8594,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-8004 — model przydziału, walidacja i bramka CargoFit. Na bazie 52c05a7 brak modelu, testów i BACKLOG-S99.
 Następnie przygotować NUnit i sprawdzić plik poleceniem Get-Content game/Assets/_Project/Tests/EditMode/B8004Tests.cs
+
+B-8004 — przygotowano 7 przypadków Game.Tests.EditMode.B8004Tests.
+Po skopiowaniu źródeł i utworzeniu projektu: dotnet run --project artifacts/codex-g104-b8004-s25/proba
