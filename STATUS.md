@@ -8626,3 +8626,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 
 ### tile-podlaskie-062-099-r3-s25 — check-route 0, 22 węzły, orto obejrzane
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-062-099-r3-s25
+
+### tile-podlaskie-062-099-r3-s25 — Świat i eksport 0, 2190 m, 1095 punktów
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-062-099
