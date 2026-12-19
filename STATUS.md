@@ -8845,3 +8845,9 @@ Następnie: dodać testy NUnit `Game.Tests.EditMode.B9508Tests` (`game/Assets/_P
 Dodano testy NUnit `Game.Tests.EditMode.B9508Tests` (`4b2816c771`, 9 przypadków, 102 asercje wykonane) oraz dowody offline w `artifacts/codex-g119-b9508-s25/`.
 Próba .NET SDK 10.0.404 (`Release -warnaserror`): 0 błędów, 0 ostrzeżeń; NUnit offline `9/9 PASS` (`102` asercje), wyrocznia `2387` przypadków (`21491` asercji) PASS. GIS pytest: `77 passed in 97.79s`. Unity `UNVERIFIED` (odbiór zbiorczy D107).
 Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (kontrola XML dla `Game.Tests.EditMode.B9508Tests`).
+
+## codex-g121-b9711-s25 · B-9711 Czy zdążę po zapasowe piłeczki
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md oraz docs/owner/BACKLOG-S116.md. Wzorce: TableTennisDockChoice.cs, LibraryRunDetour.cs, B9707Tests.cs, artifacts/codex-g120-b9613-s25. Brak TableTennisSpareTrip i B9711Tests.
+- Krok 2. Zapisano `game/Assets/_Project/Gameplay/TableTennisSpareTrip.cs` (GUID `3a3b82649fb34d8b89c651311de734c5`, unikalny w game/Assets). Model: warianty objazdu origin→magazyn→termin, oba odcinki w mm, prędkość mm/min, okno [open, close) + czas wydania; zwycięzca wśród powrotów na czas: najkrótszy dystans, potem najwcześniejszy powrót, potem ID ordinal. Outcome: InvalidData / NoStock / Late / Selected. CargoFit.Check(Pallets, declared) przed walidacją; Unknown/Incompatible → werdykt bez wyniku.
+- Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9711Tests.cs` oraz `.meta`.
