@@ -8661,3 +8661,5 @@ B-8808 | Model ReliefMapVisit, 2 kalendarze, walidacja i bramka CargoFit. W bazi
 NASTĘPNY KROK: Get-Content game/Assets/_Project/Gameplay/ReliefMapVisit.cs
 B-8808 | Przygotowano 6 przypadków NUnit EditMode. Unity UNVERIFIED.
 NASTĘPNY KROK: dotnet --version
+B-8808 | Offline 22/22, budżety 77/77. Raport WYNIKI.md. Unity UNVERIFIED do XML fali.
+NASTĘPNY KROK: Get-Content artifacts/codex-g112-b8808-s25/WYNIKI.md
