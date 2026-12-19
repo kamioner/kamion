@@ -1,0 +1,263 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0144",
+   "look_at": [
+    -849.3,
+    -52.627,
+    156.662
+   ],
+   "note": "driver eye 2.5 m, control route s = 144 m of 1437 m (Sokólska)",
+   "pos": [
+    -896.007,
+    -31.117,
+    158.318
+   ],
+   "route_s_m": 143.674,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0431",
+   "look_at": [
+    -723.06,
+    -299.859,
+    144.742
+   ],
+   "note": "driver eye 2.5 m, control route s = 431 m of 1437 m (Garbarska)",
+   "pos": [
+    -759.756,
+    -252.951,
+    147.723
+   ],
+   "route_s_m": 431.023,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0718",
+   "look_at": [
+    -488.663,
+    -466.045,
+    143.35
+   ],
+   "note": "driver eye 2.5 m, control route s = 718 m of 1437 m (Garbarska)",
+   "pos": [
+    -538.546,
+    -432.662,
+    144.402
+   ],
+   "route_s_m": 718.371,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1006",
+   "look_at": [
+    -316.341,
+    -687.641,
+    146.995
+   ],
+   "note": "driver eye 2.5 m, control route s = 1006 m of 1437 m (Pohulanka)",
+   "pos": [
+    -343.168,
+    -633.927,
+    147.119
+   ],
+   "route_s_m": 1005.719,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1293",
+   "look_at": [
+    -195.138,
+    -948.177,
+    152.449
+   ],
+   "note": "driver eye 2.5 m, control route s = 1293 m of 1437 m (Pohulanka)",
+   "pos": [
+    -222.146,
+    -894.566,
+    152.598
+   ],
+   "route_s_m": 1293.068,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_01_above",
+   "look_at": [
+    -801.956,
+    -10.609,
+    155.466
+   ],
+   "note": "roundabout from ~40 m: Plac Jagielloński",
+   "pos": [
+    -731.956,
+    69.391,
+    197.466
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "sokolska",
+   "look_at": [
+    -846.843,
+    -52.375,
+    154.65
+   ],
+   "note": "place camera: Wlot od zachodu",
+   "pos": [
+    -936.722,
+    -8.538,
+    158.142
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "plac",
+   "look_at": [
+    -725.824,
+    -42.561,
+    153.121
+   ],
+   "note": "place camera: Plac Jagielloński, drzewa i wloty",
+   "pos": [
+    -822.417,
+    -68.443,
+    156.613
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "legionowa",
+   "look_at": [
+    -774.21,
+    65.996,
+    152.012
+   ],
+   "note": "place camera: Widok na plac",
+   "pos": [
+    -709.931,
+    142.6,
+    155.504
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "grodzienska",
+   "look_at": [
+    -332.387,
+    285.524,
+    145.87
+   ],
+   "note": "place camera: Oś DW676 ku centrum",
+   "pos": [
+    -238.418,
+    319.726,
+    149.362
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "poludnie",
+   "look_at": [
+    -207.922,
+    -920.91,
+    150.837
+   ],
+   "note": "place camera: Wjazd od południa",
+   "pos": [
+    -165.66,
+    -1011.541,
+    154.33
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 291.939,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    98.365,
+    163.671
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -991.512,
+    78.654,
+    163.114
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    60.0,
+    139.85
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    986.0,
+    60.0,
+    140.01
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    -857.27,
+    -1023.0,
+    163.555
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    -842.333,
+    -989.059,
+    161.69
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    0.0,
+    1023.0,
+    167.26
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    0.0,
+    986.0,
+    166.24
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "podlaskie-120-107",
+ "schema": "truck-sim-pl/control-cameras/1"
+}

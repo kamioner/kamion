@@ -33,3 +33,9 @@ Karta 142 pozostaje w blocked81-160.csv. CheckOnly odrzuca ją w scripts/stage-p
 ## Prep6, 19.12.2026
 
 Na 1d4ce4c97d w cache F:\kamion-archiwum\cache-prep\podlaskie-120-107 zweryfikowano rozmiary i SHA-256 12/12 plików względem indeksu prep6 (568 680 066 B). Poprzedni brak plików nie dotyczy tego cache. Nadal brak zgody w coverage.csv. Przed stagingiem lider musi rozstrzygnąć maskę PRG/BDOT, zakres OSM i zapewnić izolację derived. Dowody w artifacts/tile-podlaskie-120-107-r2-s25.
+
+## Wynik r3 po ADR 0960
+
+Blokada historyczna rozwiązana. PRG A00 pozostawia poza Polską 7797,67 m² w pasie 200 m. Kontynuacja NMT obejmuje 18 923 węzły z marginesem. Graf i budynki mieszczą się w Polsce. W–S 23 węzły, powrót 20. Eksport 718 punktów. Odbiór warunkowy do kontroli dwóch par zamknięć W, szwów i playera.
+
+Środek ronda wypada poza zakresem wyszukiwania surface_at. Do odtworzenia użyć prywatnego camera0527.py z artifacts/tile-podlaskie-120-107-r3-s25/ zamiast bezpośredniego wejścia build_world.py. Tylko dla kamery nad rondem przy braku dopasowania pobrać wysokość w najbliższym wierzchołku pierścienia, bez przesunięcia celu XY. Wspólną poprawkę integruje lider. Pomiary i komenda w WYNIKI.md w tym samym katalogu.
