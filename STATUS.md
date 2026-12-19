@@ -8588,3 +8588,6 @@ Następnie: dotnet new console -o artifacts/codex-g100-b7611-s25/offline --no-re
 
 B-7611 — 7 przypadków NUnit EditMode, przygotowany projekt offline.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/PuzzleDepotRecall.cs,game/Assets/_Project/Tests/EditMode/B7611Tests.cs artifacts/codex-g100-b7611-s25/offline
+
+B-7611 — offline 7/7, 25 asercji, GIS 77/77. Raport C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g100-b7611-s25/WYNIKI.md. Unity UNVERIFIED D107.
+Po odbiorze fali: Select-String -Path (Read-Host 'XML EditMode') -Pattern 'Game.Tests.EditMode.B7611Tests'
