@@ -8597,3 +8597,6 @@ Następny krok: Get-Content game/Assets/_Project/Gameplay/PaneRescueRoad.cs
 
 B-7908 — przygotowano 7 przypadków NUnit EditMode, bez uruchamiania Unity.
 Następny krok: dotnet new console --no-restore -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g103-b7908-s25\proba
+
+B-7908 — offline 63/63, GIS 77/77, raport artifacts/codex-g103-b7908-s25/WYNIKI.md. Unity UNVERIFIED do zbiorczego XML.
+Następny krok lidera po odbiorze: Select-String -Path .\artifacts\*.xml -Pattern 'Game.Tests.EditMode.B7908Tests'
