@@ -8673,3 +8673,6 @@ Następny krok: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/
 
 B-8909 | 6 przypadków NUnit EditMode, w tym zwrot przez północ i przepełnienie.
 Następny krok: Copy-Item game/Assets/_Project/Tests/EditMode/B8909Tests.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g113-b8909-s25
+
+B-8909 | .NET 36/36, GIS 77/77. Raport artifacts/codex-g113-b8909-s25/WYNIKI.md. Unity UNVERIFIED do XML D107.
+Następny krok lidera przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
