@@ -8770,3 +8770,5 @@ tile-podlaskie-094-159-r3-s25 Archiwum F:/kamion-archiwum/produkty-podlasie/podl
 
 B-9606 | Model z walidacja i wyborem po dlugosci i ID, CargoFit przed operacja.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/ShuttleStringReel.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g120-b9606-s25/proba
+B-9606 | NUnit EditMode 5 przypadkow, kopie modelu i CargoFit w proba.
+Dalej: dotnet run --project artifacts/codex-g120-b9606-s25/proba
