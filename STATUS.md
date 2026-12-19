@@ -8655,3 +8655,7 @@ Następnie `Get-FileHash 'C:/Users/matma/Documents/Claude/kamion/artifacts/produ
 ## Produkty Podlasia 36 — kwalifikacja
 117-079 R3 scalony, exit=1 po wyczerpaniu limitu workspace. Brak kwalifikujących się kafli.
 Następnie `git worktree list --porcelain` i kontrola Library oraz Temp.
+
+## Produkty Podlasia 36 — wynik
+92 zakończone wpisy bez Library i Temp, odzyskano 0 GB. Testy 77/77. Po wznowieniu przez lidera sprawdzić wynik poleceniem
+`Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-117-079-r3-s25\cli.status`

@@ -160,3 +160,7 @@ Brak lokalnej gałęzi kafla nie przesądza o braku produktu. Listę dostaw odcz
 ## Odbiór po usunięciu worktree
 
 Jeśli gałąź kafla została już usunięta, sprawdź obecność rewizji z manifestu przez `git merge-base --is-ancestor <commit> main`. Wynik 0 potwierdza scalenie. Pobierz pliki regionu z tej rewizji w izolowanej kopii, a binaria z odpowiadającej jej paczki na F zgodnie z krokami 1–5. Przy braku rewizji lub błędzie Git wstrzymaj odbiór i sprawdź historię z liderem.
+
+### Ponowna próba po błędzie CLI
+
+Jeśli scalony kafel ma `exit=1`, pozostaw jego worktree do wznowienia. Przy odbiorze sprawdź, czy manifest na F odpowiada żądanemu commitowi. Junction może nadal prowadzić do wcześniejszej dostawy. Po udanym wznowieniu ponownie sprawdź scalenie aktualnego HEAD i `exit=0` przed archiwizacją.
