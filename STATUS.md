@@ -8591,3 +8591,6 @@ Następnie na kopii SDK dotnet run --project artifacts/codex-g100-b7601-s25/Offl
 
 B-7601 — offline 33/33 asercje, GIS 77/77. Raport artifacts/codex-g100-b7601-s25/WYNIKI.md. Unity UNVERIFIED.
 Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (sprawdzić Game.Tests.EditMode.B7601Tests w XML).
+
+B-8003 — model przydziału, wspólny rozmiar paczki, kolejność minut i ID ordinal. Brak BACKLOG-S99 w bazie.
+Dalej: Get-Content game/Assets/_Project/Gameplay/OrienteerMaps.cs (testy B8003Tests).
