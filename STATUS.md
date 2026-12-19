@@ -8618,3 +8618,5 @@ B-8405 — .NET 26/26, GIS 77/77, raport artifacts/codex-g108-b8405-s25/WYNIKI.m
 
 tile-podlaskie-124-100-r3-s25 ADR 0604. CheckOnly 0, 9 plików, LFS bez wskaźników. Baza 414a98a562.
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-124-100 -CacheRoot F:\kamion-archiwum\cache-prep\podlaskie-124-100
+tile-podlaskie-124-100-r3-s25 staging 9/9 na D: (cel junction), osobne osm/gugik/derived. Ingest 1 kieruje na offline-index.
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-124-100 --offline-index
