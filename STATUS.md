@@ -8669,3 +8669,5 @@ Następny krok lidera po zajęciu slotu przy odbiorze fali: pwsh scripts/test.ps
 
 B-9203 — model i bramka CargoFit, prześwit jako różnica średnic, limit włącznie.
 Następny krok — New-Item game/Assets/_Project/Tests/EditMode/B9203Tests.cs
+B-9203 — 6 przypadków NUnit EditMode, oba GUID wygenerowane.
+Następny krok — dotnet new console -o artifacts/codex-g116-b9203-s25/proba --no-restore
