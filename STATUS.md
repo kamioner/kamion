@@ -8585,3 +8585,6 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 
 B-7705 · Model z walidacją i bilansem g, kompilacja .NET 10 bez ostrzeżeń i błędów.
 Następnie: Get-Content game/Assets/_Project/Tests/EditMode/BusLimiterTests.cs -TotalCount 15
+
+B-7705 · Przygotowano 8 przypadków Game.Tests.B7705Tests do odbioru D107.
+Następnie: Get-Content game/Assets/_Project/Tests/EditMode/B7705Tests.cs
