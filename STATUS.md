@@ -8836,3 +8836,6 @@ Dalej: zapisać 15 kart w artifacts/codex-game-triage121-s25/zadania/
 
 G121 · Zapisano 15 kart S116 (tenis stołowy) i 60 rozłącznych ścieżek. Kolizje klas z S86 usunięte.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+G121 · GIS 77/77 w 69,99 s. Zlecono 15 kart codex-g121-b9701-s25…b9715 do queue.txt. WYNIKI.md zapisany.
+Dalej dla lidera: scalić docs/owner/BACKLOG-S116.md z gałęzi codex-game-triage121-s25.
