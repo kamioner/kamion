@@ -8567,3 +8567,6 @@ Następnie przygotować przypadki po sprawdzeniu API: Get-Content game/Assets/_P
 
 B-6608 · Przygotowano 24 przypadki NUnit EditMode, w tym remisy, północ, bramkę palet i przepełnienia.
 Następnie utworzyć próbę offline: dotnet new console -o artifacts/codex-g90-b6608-s25/proba --no-restore
+
+B-6608 · SDK 10.0.404, 0 błędów i ostrzeżeń, 56/56 asercji offline, 77/77 pytest. Raport i logi w artifacts/codex-g90-b6608-s25. Unity UNVERIFIED do zbiorczego XML.
+Powtórka: dotnet run --project artifacts/codex-g90-b6608-s25/proba --no-build
