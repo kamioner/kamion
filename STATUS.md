@@ -8570,3 +8570,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-7007 | Model DetourPickup z kontrolą CargoFit i skanem dwóch posortowanych kopii. Przed zmianą brak modelu i testów.
 Następny krok po dodaniu B7007Tests: git diff --check
+
+B-7007 | Dodano 8 przypadków NUnit EditMode. Unity czeka na odbiór D107.
+Następny krok po przygotowaniu kopii: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g94-b7007-s25\proba
