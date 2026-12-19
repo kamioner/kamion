@@ -8585,3 +8585,6 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 
 B-7702 — model porównuje 2 ustawienia, sprawdza CargoFit i sumę g.
 Następnie: Get-Content game/Assets/_Project/Gameplay/CulletPartition.cs (przygotowanie B7702Tests)
+
+B-7702 — przygotowano 15 przypadków NUnit, w tym przepełnienie po zamianie.
+Następnie: New-Item -ItemType Directory -Force C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g101-b7702-s25/proba
