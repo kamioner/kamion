@@ -8606,3 +8606,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-8308 — model ArchiveBranchSplit, walidacja i symulacja po CargoFit. Baza 63e56829 bez modelu.
 Następnie przygotować NUnit i próbę SDK: Copy-Item game/Assets/_Project/Gameplay/ArchiveBranchSplit.cs,game/Assets/_Project/Gameplay/CargoFit.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g107-b8308-s25/proba
+
+B-8308 — 8 przypadków Game.Tests.EditMode.B8308Tests, bez uruchamiania Unity.
+Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g107-b8308-s25/proba -c Release
