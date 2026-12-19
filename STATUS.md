@@ -8617,3 +8617,5 @@ Przeczytano reguły, D102–107, S103 i CargoFit. SDK 10.0.404. Brak modelu B-84
 Następnie sprawdź pliki modelu po implementacji poleceniem `git diff --cached --check`.
 B-8406. Model scala kopie kalendarzy i przeszukuje je dwoma indeksami. Kopia z CargoFit kompiluje się bez ostrzeżeń i błędów.
 Następnie po przygotowaniu prób wykonaj `dotnet run --project artifacts/codex-g108-b8406-s25/proba`.
+B-8406. Game.Tests.B8406Tests, 8/8 prób offline i 43 asercje. Oba GUID występują po jednym razie.
+Następnie `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
