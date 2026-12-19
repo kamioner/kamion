@@ -8656,3 +8656,6 @@ Następnie `Get-FileHash 'C:/Users/matma/Documents/Claude/kamion/artifacts/produ
 Model RailExpoCrew i bramka CargoFit gotowe. Następnie przygotować testy i sprawdzić kopie przez `dotnet build C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g109-b8508-s25\proba`.
 Dodano 6 przypadków NUnit Game.Tests.B8508Tests. Następnie `dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g109-b8508-s25\proba`.
 B-8508 offline 62/62 asercje, GIS 77/77, GUID unikalne. Unity UNVERIFIED do zbiorczego XML D107. Następnie dla lidera `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g109-b8508-s25\WYNIKI.md`.
+‌
+## codex-podlasie-produkty37-s25 · audyt
+E 117-079 exit=1 pominięty. D trzy scalone exit=0, istnieją rewizje F. Dalej: pwsh scripts/cli-jobs/rmwt.ps1 -Names tile-podlaskie-108-063-r3-s25 -DryRun
