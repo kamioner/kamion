@@ -8654,3 +8654,6 @@ Następnie `Get-FileHash 'C:/Users/matma/Documents/Claude/kamion/artifacts/produ
 
 B-8804 | Model dobiera ramki dla wszystkich plyt, rozroznia 5 wynikow.
 Dalej: dotnet new console -o artifacts/codex-g112-b8804-s25/proba --no-restore
+
+B-8804 | 7 przypadkow NUnit, kopie do proby offline.
+Dalej: dotnet run --project artifacts/codex-g112-b8804-s25/proba
