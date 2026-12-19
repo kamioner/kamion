@@ -8594,3 +8594,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-7909: model jednoprzebiegowy, bramka CargoFit, walidacja ID i minut. Brak BACKLOG-S98 na gałęzi.
 Następnie: Get-Content game/Assets/_Project/Gameplay/PaneRescueShock.cs
+
+B-7909: przygotowano 8 przypadków NUnit i kopie do próby SDK.
+Następnie: dotnet run --project artifacts/codex-g103-b7909-s25/proba -c Release
