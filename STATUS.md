@@ -8594,3 +8594,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-7906 · Przeczytano zasady, D102–107 i CargoFit. Brak BACKLOG-S98. SDK 10.0.404.
 Dalej: dotnet new console -o artifacts/codex-g103-b7906-s25/proba --no-restore
+
+B-7906 · Model i GUID, przeliczenie każdej luki, kontrola przepełnienia.
+Dalej: dotnet build artifacts/codex-g103-b7906-s25/proba --disable-build-servers
