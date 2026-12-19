@@ -1,3 +1,11 @@
+## codex-g110-b8608-s25 · B-8608 Dodatkowy odbiór
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md oraz docs/owner/BACKLOG-S105.md. Brak LibraryRunDetour i B8608Tests. Jedyna zależność zewnętrzna: CargoFit.cs (tylko odczyt).
+- Krok 2. Zapisano `game/Assets/_Project/Gameplay/LibraryRunDetour.cs` (GUID `5ae03a08e8314532941b634097176cc3`) i `game/Assets/_Project/Tests/EditMode/B8608Tests.cs` (GUID `3bb37306348c4c30a8f2dc0196b40ac1`). Oba GUID-y unikalne w repo (`guid.log`).
+- Krok 3. Offline `.NET SDK 10.0.404` (`LangVersion=9.0`, `TreatWarningsAsErrors=true`): `proba.csproj` skompilował kopie `CargoFit.cs` + `LibraryRunDetour.cs` z 0 błędów i 0 ostrzeżeń; `OfflineCases` 7/7 PASS, 82 asercji (`build.log`, `offline.log`).
+- Krok 4. Testy budżetowe GIS przez `wgpy.cmd`: 77 passed in 201.66s (`gis.log`). Raport: `artifacts/codex-g110-b8608-s25/WYNIKI.md` (skopiowany do repo głównego). Unity UNVERIFIED (D107).
+- Następny krok dla lidera: `git merge --no-ff codex-g110-b8608-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 7 przypadków `Game.Tests.EditMode.B8608Tests`).
+
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S115. Brak ShuttleCourtRelease i B9611Tests. Model: pierwsza minuta kompletu kategorii kortu po odbiorach częściowych; niegotowe z brakami. CargoFit tylko odczyt.
