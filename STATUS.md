@@ -1,3 +1,16 @@
+## codex-g125-b10114-s25 · B-10114 Kaucje za komplety bramkarskie
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S120.md (B-10114) oraz CargoFit.cs. Wzorzec: FloorballStickBond.cs + B9914Tests.cs.
+- Krok 2 (commit d9c4778075). `HandballGoalieBond.cs` + `.meta` (GUID `ca99b6b5aa254b0090e502105b5ad004`) i `B10114Tests.cs` + `.meta` (GUID `a1519a5b31584cdb8b9b278af6e1e02a`), 7 przypadków NUnit; GUID-y unikalne (guid.log, pełny skan duplikatów pusty).
+- Krok 3 (weryfikacja offline, D107 — Unity nieuruchamiany): `dotnet run --project artifacts/codex-g125-b10114-s25/proba -c Release` → `PASS total assertions: 251` (offline.log, exit 0; kopie proba SHA-256 zgodne z repo, sha256.txt); `dotnet build artifacts/codex-g125-b10114-s25/CompileTests.csproj -c Release` → 0 błędów / 0 ostrzeżeń (build.log); pytest GIS przez wgpy.cmd → `77 passed in 204.36s` (gis.log). Raport: `artifacts/codex-g125-b10114-s25/WYNIKI.md`.
+- Następny krok dla lidera: `git merge --no-ff codex-g125-b10114-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 7 przypadków `Game.Tests.EditMode.B10114Tests`; Unity UNVERIFIED do odbioru fali z XML).
+
+## codex-g125-b10114-s25 · B-10114 Kaucje za komplety bramkarskie
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S120.md (B-10114) oraz CargoFit.cs. Wzorzec: FloorballStickBond.cs + B9914Tests.cs (B-9914, ta sama semantyka kaucji).
+- Krok 2 (commit d9c4778075). Zapisano `game/Assets/_Project/Gameplay/HandballGoalieBond.cs` + `.meta` (GUID `ca99b6b5aa254b0090e502105b5ad004`) oraz `game/Assets/_Project/Tests/EditMode/B10114Tests.cs` + `.meta` (GUID `a1519a5b31584cdb8b9b278af6e1e02a`); oba GUID-y występują dokładnie raz w `game/Assets`. 7 przypadków NUnit EditMode: dokładny wynik typowy, próba graniczna (koszt > kaucja kompletu), okno rozliczenia włączne, 3 werdykty CargoFit przed walidacją, 23 warianty błędnych danych, zachowanie sumy per komplet i w sumie, powtarzalność bez mutacji wejścia. Unity nie uruchamiano (D107).
+- Następny krok: próba offline .NET — `dotnet run --project artifacts/codex-g125-b10114-s25/proba -c Release` oraz `dotnet build artifacts/codex-g125-b10114-s25/CompileTests.csproj -c Release`, logi + SHA-256 + guid.log, potem pytest GIS przez wgpy.cmd, WYNIKI.md.
+
 ## codex-g123-b9905-s25 · B-9905 Kaski na rozgrzewkę
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S118.md (B-9905) oraz CargoFit.cs. Wzorzec: FloorballRinkRelease.cs + B9910Tests.cs.
