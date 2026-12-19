@@ -8578,3 +8578,7 @@ Dalej: New-Item -ItemType Directory -Force artifacts/codex-g95-b7115-s25/proba
 ### B-7115 • testy
 Dodano 6 przypadków NUnit i kopie do próby SDK.
 Dalej: dotnet test artifacts/codex-g95-b7115-s25/proba -- NUnit.TestOutputXml=xml
+
+### B-7115 • odbiór offline
+.NET 6/6, 43 asercje, GIS 77/77. Raport artifacts/codex-g95-b7115-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej dla lidera przy zbiorczym odbiorze D107 po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
