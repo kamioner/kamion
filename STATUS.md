@@ -8654,3 +8654,5 @@ Następnie `Get-FileHash 'C:/Users/matma/Documents/Claude/kamion/artifacts/produ
 
 B-8512 — RailExpoRuns, optymalizacja sufiksów i walidacja CargoFit. BACKLOG-S104 brak na gałęzi.
 Dalej: dotnet new console -o artifacts/codex-g109-b8512-s25/proba --no-restore
+B-8512 — 6 metod NUnit EditMode, projekt konsoli offline.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/RailExpoRuns.cs,game/Assets/_Project/Tests/EditMode/B8512Tests.cs artifacts/codex-g109-b8512-s25/proba
