@@ -8564,3 +8564,5 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-6606: DomeStops, walidacja całej trasy i skan od drzwi. BACKLOG-S85 brak na gałęzi.
 Następnie: Get-Content game/Assets/_Project/Gameplay/DomeStops.cs
+B-6606: 6 przypadków NUnit EditMode.
+Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g90-b6606-s25/proba
