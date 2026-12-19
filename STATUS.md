@@ -8915,3 +8915,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 - Dalej utworzyć model i sprawdzić `git status --short`.
 - Model Replay z kontrolą CargoFit, rejestrem miejsc i stanem po poprawnym prefiksie.
 - Dalej dodać NUnit i wykonać `dotnet build artifacts/codex-g122-b9812-s25/proba -c Release`.
+- Dodano 6 przypadków Game.Tests.EditMode.B9812Tests oraz GUID obu skryptów.
+- Dalej `dotnet build artifacts/codex-g122-b9812-s25/proba -c Release` po przygotowaniu kopii.
