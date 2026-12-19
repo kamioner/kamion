@@ -8824,3 +8824,9 @@ Dodano 11 przypadków NUnit i skopiowano trzy źródła do proba.
 Następnie `dotnet build artifacts/codex-g114-b9004-s25/proba -c Release -warnaserror` po utworzeniu projektu próby.
 .NET SDK 10.0.404 Release bez ostrzeżeń i błędów. NUnit offline 11/11, 45 asercji. GUID unikalne, kopie zgodne SHA-256. Dowody w artifacts/codex-g114-b9004-s25/WYNIKI.md.
 D107 Unity UNVERIFIED. Lider przy odbiorze fali po zajęciu slotu: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` i kontrola XML Game.Tests.EditMode.B9004Tests.
+
+## codex-g121-b9707-s25 · B-9707 Wybór rampy hali
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md. BACKLOG-S116.md nie istnieje (nie scalony). Wzorce: BerryDockChoice (B-8210), ApiaryDock (B-4207), proba .NET z codex-g101-b7705-s25. Jedyna zależność: CargoFit.cs (odczyt).
+- Krok 2. Zapisano `game/Assets/_Project/Gameplay/TableTennisDockChoice.cs` (GUID `bd1b6e69ebeb4774b3b300562b300cb2`, unikalny w repo). Model: najwcześniejsza luka [od, do) w oknie pracy rampy po odjęciu rezerwacji, styk dozwolony; CargoFit(Pallets) przed walidacją; InvalidData vs Infeasible; remisy po ID ordinal; sortowanie stabilne po kolejności zdarzeń; przepełnienia omijane formą odejmowania. Wejścia nie są modyfikowane.
+- Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9707Tests.cs` + `.meta` (NUnit EditMode).
