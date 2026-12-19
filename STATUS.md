@@ -8597,3 +8597,6 @@ Nastepnie: git diff --check; dotnet --version
 
 B-8106: 6 metod NUnit EditMode i kopie do proby D107.
 Nastepnie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g105-b8106-s25\proba
+
+B-8106: .NET 6/6, 28 asercji, GIS 77/77. Raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g105-b8106-s25\WYNIKI.md. Unity UNVERIFIED.
+Lider przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode
