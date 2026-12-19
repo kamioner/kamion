@@ -8594,3 +8594,5 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-8114 | Model korekty i bilans sztuk po kontroli CargoFit. BACKLOG-S100 brak w bazie 9e60da87.
 Następnie testy i próba SDK: dotnet run --project artifacts/codex-g105-b8114-s25/proba
+B-8114 | Przygotowano 18 przypadków NUnit EditMode.
+Następnie: dotnet run --project artifacts/codex-g105-b8114-s25/proba -c Release
