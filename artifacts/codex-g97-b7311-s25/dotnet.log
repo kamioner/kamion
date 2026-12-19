@@ -1,0 +1,8 @@
+PASS PreservesQueueAcrossWeightAndSlotBreaks
+PASS ExactLimitAndOverflow
+PASS OverweightHasNoPartialPlan
+PASS EmptyQueueNeedsNoTrips
+PASS RejectsMalformedData
+PASS MissingAndUnsupportedDeclarationsBlockPlanning
+PASS RepeatableAndIndependentOfInput
+PASS 44 assertions

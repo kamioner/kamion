@@ -8587,3 +8587,7 @@ B-7311 Model FIFO z kontrolą CargoFit, masy i miejsc. Baza 4e1b3ce63a bez model
 Następnie: Get-Content game/Assets/_Project/Gameplay/BalloonMeetShuttle.cs
 B-7311 Przygotowano 7 przypadków NUnit EditMode. Unity UNVERIFIED.
 Następnie: New-Item -ItemType Directory -Force artifacts/codex-g97-b7311-s25/proba
+B-7311 .NET 44/44, GIS 77/77. Unity UNVERIFIED do zbiorczego odbioru XML.
+Następnie: Get-Content artifacts/codex-g97-b7311-s25/WYNIKI.md
+B-7311 Wyłączono obj z indeksu, powtórzono próbę .NET.
+Następnie: git diff --check 4e1b3ce63a HEAD
