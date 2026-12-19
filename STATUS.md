@@ -8570,3 +8570,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-7002 · Model DetourFeet, bramka CargoFit, konflikty ordinal, walidacja definicji.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/DetourFeet.cs przed testami B7002Tests.
+
+B-7002 · 7 przypadków NUnit EditMode przygotowanych, kopie w proba.
+Następny krok: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g94-b7002-s25/proba --no-restore
