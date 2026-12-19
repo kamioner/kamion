@@ -8806,3 +8806,5 @@ B-9001 | 7 przypadków NUnit do odbioru D107.
 Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g114-b9001-s25/proba
 B-9001 | .NET 10.0.404, 46/46 asercji offline, 2 unikalne GUID.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-9001 | GIS 77/77. Raport artifacts/codex-g114-b9001-s25/WYNIKI.md. Unity UNVERIFIED do odbioru XML.
+Następnie lider: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
