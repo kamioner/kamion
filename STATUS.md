@@ -8614,3 +8614,6 @@ Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 B-8412: model jednego zbioru, scalanie zakresów domkniętych, liczniki long, CargoFit przed walidacją.
 Następnie: Get-Content game/Assets/_Project/Gameplay/MicrofilmRescan.cs
+
+B-8412: 7 przypadków NUnit EditMode przygotowanych do odbioru D107.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/MicrofilmRescan.cs,game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Tests/EditMode/B8412Tests.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g108-b8412-s25/proba
