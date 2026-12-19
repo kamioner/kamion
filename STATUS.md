@@ -8597,3 +8597,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
 
 B-8009 · Model przelicza wizyty i metry dla każdej luki, kontroluje okna i przepełnienia.
 Następnie: dotnet new console -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g104-b8009-s25/proba --no-restore
+
+B-8009 · 7 przypadków NUnit do odbioru D107, kopie źródeł modelu i CargoFit w proba.
+Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g104-b8009-s25/proba -c Release
