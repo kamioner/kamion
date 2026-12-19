@@ -8710,3 +8710,4 @@ Krynki 0527 — po scaleniu awaria kamery ronda. Dalej Get-Content tools/worldge
 0527 — wysokość kamery z najbliższego wierzchołka ronda w prywatnym skrypcie. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-120-107-r3-s25
 0527 — build_world OK, 64 GLB na tier. Dalej cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd scripts/export-route.py --region podlaskie-120-107
 0527 — eksport 718 punktów, testy 75 OK i 2 skip, dwie pary W. Dalej Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-120-107-r3-s25/route_obstacles.json
+0527 r3 — GIS gotowe warunkowo. Szwy i player oczekują. Dalej Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-120-107-r3-s25/WYNIKI.md
