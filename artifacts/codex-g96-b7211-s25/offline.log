@@ -1,0 +1,8 @@
+PASS CorrectsBothWaysAndKeepsFirstScanOrder 14
+PASS NoScansLeavesAllIdsMissingInOrdinalOrder 4
+PASS EmptyManifestOnlyReportsForeign 4
+PASS RejectsConflictingLocationsEvenForForeignIds 2
+PASS RejectsDuplicateDefinitions 2
+PASS RejectsInvalidInputs 14
+PASS ChecksVehicleBeforeReadingInputs 8
+PASS cases=7 assertions=48
