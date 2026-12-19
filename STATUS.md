@@ -8799,3 +8799,11 @@ Release SDK 10.0.404 bez błędów i ostrzeżeń. Offline 34/34.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 GIS 77/77. Raport i logi w C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g110-b8602-s25. Unity UNVERIFIED, odbiór zbiorczy XML.
 Następnie lider: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+## codex-g111-b8709-s25 · B-8709 Przerwy w rejestracji (DairyHaulProbe)
+
+- Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107, BACKLOG-S106. Zapisano `game/Assets/_Project/Gameplay/DairyHaulProbe.cs` (GUID 4dc723a392c54e9baf397d84af2e655d) i `game/Assets/_Project/Tests/EditMode/B8709Tests.cs` (GUID a07dc768519e41ffb034281e9a57908c), commit 0a5859f542. CargoFit(Pallets|Refrigeration) przed walidacją; InvalidData przy cofnięciu czasu/zakresach; Feasible/Infeasible; bez pomiarów cały kurs jednym odstępem.
+- Następny krok: offline proba .NET w `artifacts/codex-g111-b8709-s25/proba` (`dotnet run -c Release`), potem WYNIKI.md.
+
+- Krok 2. Offline proba .NET 10.0.404 w `artifacts/codex-g111-b8709-s25/proba`: kompilacja 0/0 z `-warnaserror`, `PASS total assertions: 62` (exit 0). SHA kopii = SHA źródeł. Raport: `artifacts/codex-g111-b8709-s25/WYNIKI.md`, log: `proba-log.txt`. Unity nie uruchamiano (D107) — UNVERIFIED.
+- Następny krok: commit WIP i raport końcowy; dla lidera: `git merge --no-ff codex-g111-b8709-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
