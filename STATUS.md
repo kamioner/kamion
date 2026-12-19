@@ -8573,3 +8573,5 @@ B-6902 · Offline 91/91, GIS 77/77, C:/Users/matma/Documents/Claude/kamion/artif
 
 B-7507 · ClockDialAccess, 3 stany operacji, walidacja przed wyborem okna.
 Dalej: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g99-b7507-s25\proba --no-restore
+B-7507 · 23 przypadki EditMode, kopie w proba.
+Dalej po dodaniu asercji: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g99-b7507-s25\proba -c Release
