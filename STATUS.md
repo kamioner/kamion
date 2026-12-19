@@ -8588,3 +8588,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/CulletTrace.cs
 
 B-7711 — przygotowano 6 przypadków NUnit EditMode, bez uruchamiania Unity.
 Następnie: New-Item -ItemType Directory -Force artifacts/codex-g101-b7711-s25/proba
+
+B-7711 — .NET Release 0 błędów i ostrzeżeń, offline 56/56 asercji.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
