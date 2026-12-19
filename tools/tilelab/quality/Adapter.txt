@@ -165,6 +165,17 @@
             Destroy(preset);
         }
 
+        static float GroundY(TerrainJobs.Grid grid, float east, float north)
+        {
+            float fx = Mathf.Clamp(east + 1024f, 0f, 2047f);
+            float fz = Mathf.Clamp(1024f - north, 0f, 2047f);
+            int x0 = Mathf.FloorToInt(fx), z0 = Mathf.FloorToInt(fz);
+            float u = fx - x0, v = fz - z0;
+            float h00 = grid.Height(x0, z0), h10 = grid.Height(x0 + 1, z0);
+            float h01 = grid.Height(x0, z0 + 1), h11 = grid.Height(x0 + 1, z0 + 1);
+            return (h00 * (1f - u) + h10 * u) * (1f - v) + (h01 * (1f - u) + h11 * u) * v;
+        }
+
         void CheckIsland()
         {
             using var stream=new MemoryStream();
