@@ -8621,3 +8621,6 @@ Następnie `pwsh scripts/stage-podlasie.ps1 -Region podlaskie-092-156 -CacheRoot
 
 ## tile-podlaskie-092-156-r3-s25 — Prywatny staging 13 plików w zarejestrowanym celu junction D
 Następnie `& 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-092-156 --offline-index`
+
+## tile-podlaskie-092-156-r3-s25 — Offline 81 węzłów 79 krawędzi 67 budynków Z 202.98 m
+Następnie `Get-Content Data/Regions/podlaskie-092-156/roads.graph.json`
