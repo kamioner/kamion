@@ -8648,3 +8648,6 @@ Następnie `& 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'
 
 ## tile-podlaskie-092-156-r3-s25 — QA GIS E 8 dróg bez FAIL, S61 oba kierunki do poprawy, DW662 0 kolizji
 Następnie `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-092-156-r3-s25/WYNIKI.md'`
+
+## tile-podlaskie-092-156-r3-s25 — Archiwum 361 plików SHA OK, usunięto 1390670275 B
+Następnie `Get-FileHash 'C:/Users/matma/Documents/Claude/kamion/artifacts/produkty-podlasie/podlaskie-092-156/revisions/7a1dcd03a4a5ac8e4865d5cad2fcbf361e89c9eb/manifest.json'`
