@@ -8810,3 +8810,6 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
 
 B-9007 — GlazingRackGate sprawdza trasę w kolejności wejścia, oba niedobory w Int64 i poprawność całej listy.
 Następny krok — przygotować testy na podstawie `Get-Content game/Assets/_Project/Gameplay/GlazingRackGate.cs`.
+
+B-9007 — Game.Tests.B9007Tests, 11 przypadków EditMode, kopie źródeł i projekt SDK w dowodach.
+Następny krok — `dotnet build artifacts/codex-g114-b9007-s25/proba -p:OutputType=Library` i próba offline.
