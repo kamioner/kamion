@@ -1,3 +1,11 @@
+## codex-g121-b9714-s25 · B-9714 Kaucje za stoły
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md oraz CargoFit.cs (tylko odczyt). `docs/owner/BACKLOG-S116.md` nie był scalony w worktree.
+- Krok 2. Zapisano i scommitowano (`e3024e8b03`): `game/Assets/_Project/Gameplay/TableTennisTableBond.cs` (GUID `13abed41e79b4d969bb42da5387d578e`) oraz `game/Assets/_Project/Tests/EditMode/B9714Tests.cs` (GUID `a67f30300eb14991a8476acf2554e8b5`). Oba GUID-y unikalne (0 trafień przed commitem, 1 po commicie).
+- Krok 3. Offline `.NET SDK 10.0.404` (`LangVersion=9.0`, `TreatWarningsAsErrors=true`): `proba.csproj` skompilował kopie `CargoFit.cs` + `TableTennisTableBond.cs` z 0 błędów i 0 ostrzeżeń; `OfflineCases` 7/7 PASS, 122 asercje (`build.log`, `offline.log`).
+- Krok 4. Testy budżetowe GIS przez `wgpy.cmd`: 77 passed in 1200.20s (`gis.log`). Raport i dowody: `artifacts/codex-g121-b9714-s25/WYNIKI.md` (skopiowane do repo głównego). Unity UNVERIFIED (D107).
+- Następny krok dla lidera: `git merge --no-ff codex-g121-b9714-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 7 przypadków `Game.Tests.EditMode.B9714Tests`).
+
 ## codex-g110-b8608-s25 · B-8608 Dodatkowy odbiór
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md oraz docs/owner/BACKLOG-S105.md. Brak LibraryRunDetour i B8608Tests. Jedyna zależność zewnętrzna: CargoFit.cs (tylko odczyt).
