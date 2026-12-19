@@ -8594,3 +8594,5 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-7805 — sprawdzono D102–107, S97 i CargoFit. Baza 5e4d5dd74a.
 Następny krok po napisaniu modelu: git add game/Assets/_Project/Gameplay/MiniGolfRolls.cs*
+B-7805 — model przydziela pasy po kolei, sumuje długość i stratę w long, zachowuje resztę po odmowie.
+Następny krok: git add game/Assets/_Project/Tests/EditMode/B7805Tests.cs*
