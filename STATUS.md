@@ -8565,3 +8565,5 @@ B-6611 · Model dwóch przebiegów, CargoFit, walidacja i okna. BACKLOG-S85 brak
 Dalej po dodaniu testów: git diff --cached --check
 B-6611 · Przygotowano 17 przypadków EditMode, w tym przejście przez północ i granice long.
 Dalej: dotnet run --project artifacts/codex-g90-b6611-s25/proba
+B-6611 · SDK 123/123 asercji, GIS 77/77, GUID unikalne. artifacts/codex-g90-b6611-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej po odbiorze fali (17 przypadków): Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B6611Tests'
