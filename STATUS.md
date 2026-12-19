@@ -8690,3 +8690,6 @@ Dalej: Copy-Item game/Assets/_Project/Gameplay/RegattaOarRack.cs,game/Assets/_Pr
 
 B-9305 | Offline 6/6, 29 asercji, GIS 77/77. Raport C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g117-b9305-s25/WYNIKI.md. Unity UNVERIFIED.
 Dalej (lider po integracji i zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode
+
+B-9409 · Sprawdzono D102–107, S113 i CargoFit. Na f88e31ae66 brak modelu i testów.
+Następny krok po napisaniu modelu: git diff --check
