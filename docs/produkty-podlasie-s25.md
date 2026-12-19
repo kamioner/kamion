@@ -66,3 +66,8 @@ W 15 paczkach z list.csv rundy 16 wybierz wyłącznie 130 GLB z katalogu kończ�
 Przy odbiorze odróżniaj katalog zlecenia artifacts/tile-podlaskie-XXX-YYY-s25 od paczki w magazynie. Sam task.md i obecność gałęzi w historii main nie potwierdzają wykonania zadania. Przed przeniesieniem wymagaj exit=0 w cli.status tego zlecenia. Przy braku statusu pozostaw worktree i gałąź do wyjaśnienia.
 
 Dla 085-058 użyj głównego manifest.json do importu świata. supplement-18/manifest.json opisuje wyłącznie dodatkowe wejścia GUGiK. Ich ścieżki licz względem supplement-18.
+## Runda 19 — odbiór z magazynu
+
+Otwórz artifacts/produkty-podlasie/<kafel>/manifest.json przez junction na F:. Porównaj rozmiar i SHA-256 każdego pliku z pierwszymi dwoma elementami wpisu files. Ścieżki są względne wobec katalogu paczki. Oryginalna ścieżka źródłowa może już nie istnieć. Dla 105-151 identyfikuj kafel po katalogu, ścieżkach w files i rewizji 4145a5a1ddff. Brakuje pola tile, a worlds wskazuje tylko przykładowy plik.
+
+Do izolowanego projektu odbiorowego odtwórz dane derived i generated według files i manifests. Dla 071-121, 088-149, 088-150, 085-143 i 105-151 sprawdź po 130 GLB świata oraz nagłówek KRTG trasy z routes. Dla 088-150 trasa leży w routes/, pozostałe w evidence/. Przed aktywacją sprawdź ograniczenia w raportach autorów, szwy i przejazd w playerze. 105-151 pozostaje wstrzymany dla tranzytu. Pomiń 094-158 przy imporcie, paczka zawiera wyłącznie dowody blokady źródeł.
