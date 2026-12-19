@@ -8576,3 +8576,6 @@ Następny krok: Get-Content game/Assets/_Project/Gameplay/KilnTileReserve.cs
 
 B-7113 | 8 przypadków NUnit i kopie do próby SDK.
 Następny krok: dotnet test artifacts/codex-g95-b7113-s25/proba/proba.csproj -c Release
+
+B-7113 | .NET 8/8, 41 asercji, GIS 77/77. Raport i próba w artifacts/codex-g95-b7113-s25. Unity UNVERIFIED.
+Lider przy odbiorze fali po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
