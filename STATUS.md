@@ -8606,3 +8606,5 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-8315 · Sprawdzono D102–107, S102 i CargoFit na 63e568293f. Brak modelu i testów.
 Następnie: New-Item game/Assets/_Project/Gameplay/ArchiveNightLedger.cs -ItemType File
+B-8315 · Model i GUID gotowe. 2 rodzaje ruchów, 3 stany po Compatible. Doba od wielokrotności 1440 minut.
+Następnie: New-Item game/Assets/_Project/Tests/EditMode/B8315Tests.cs -ItemType File
