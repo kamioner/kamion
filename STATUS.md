@@ -8586,3 +8586,7 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 ## B-7306 · model
 Find scala okresy w jednym przebiegu po sortowaniu kopii. 4 stany, CargoFit przed walidacją.
 Następnie: dotnet --version
+
+## B-7306 · testy
+6 przypadków NUnit EditMode przygotowanych do odbioru D107.
+Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g97-b7306-s25/proba
