@@ -1,0 +1,200 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0032",
+   "look_at": [
+    1000.174,
+    935.273,
+    146.213
+   ],
+   "note": "driver eye 2.5 m, control route s = 32 m of 189 m (1 Maja)",
+   "pos": [
+    984.223,
+    993.112,
+    147.321
+   ],
+   "route_s_m": 31.519,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0095",
+   "look_at": [
+    1015.534,
+    874.134,
+    146.531
+   ],
+   "note": "driver eye 2.5 m, control route s = 95 m of 189 m (1 Maja)",
+   "pos": [
+    999.21,
+    931.897,
+    147.494
+   ],
+   "route_s_m": 94.558,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0158",
+   "look_at": [
+    1024.0,
+    840.629,
+    146.694
+   ],
+   "note": "driver eye 2.5 m, control route s = 158 m of 189 m (1 Maja)",
+   "pos": [
+    1014.578,
+    870.76,
+    147.809
+   ],
+   "route_s_m": 157.597,
+   "type": "persp"
+  },
+  {
+   "clearance": {
+    "unresolved": "tile"
+   },
+   "fov_deg": 55.0,
+   "id": "roundabout_01_above",
+   "look_at": [
+    305.877,
+    1006.271,
+    143.379
+   ],
+   "note": "roundabout from ~40 m: Rondo Ignacego Jana Paderewskiego",
+   "pos": [
+    375.877,
+    1086.271,
+    185.379
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "dk66_n",
+   "look_at": [
+    962.869,
+    1085.169,
+    142.996
+   ],
+   "note": "place camera: Szew N",
+   "pos": [
+    987.061,
+    988.139,
+    146.488
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "dk66_e",
+   "look_at": [
+    1024.453,
+    837.863,
+    143.131
+   ],
+   "note": "place camera: Wspólna i szew E",
+   "pos": [
+    1000.261,
+    934.893,
+    146.623
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "dk66_local",
+   "look_at": [
+    997.013,
+    948.606,
+    143.538
+   ],
+   "note": "place camera: Dojazd 1057730012",
+   "pos": [
+    1021.205,
+    851.576,
+    147.03
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 295.029,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    391.418,
+    140.439
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -989.66,
+    407.689,
+    140.625
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    387.194,
+    147.226
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    1001.021,
+    394.119,
+    147.115
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    -611.208,
+    -1023.0,
+    150.802
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    -591.555,
+    -991.477,
+    150.853
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    977.769,
+    1023.0,
+    147.132
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    983.789,
+    1000.767,
+    147.024
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "podlaskie-079-085",
+ "schema": "truck-sim-pl/control-cameras/1"
+}

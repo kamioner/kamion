@@ -2,7 +2,7 @@
 
 Katalog odbioru to C:\Users\matma\Documents\Claude\kamion\artifacts\produkty-podlasie\podlaskie-XXX-YYY. Każdy kafel ma manifest.json. Pole commit identyfikuje scaloną rewizję. Klucze files są względnymi ścieżkami w paczce. Wartości zawierają kolejno bajty, SHA-256 i historyczną ścieżkę źródłową. Ta ostatnia może już nie istnieć. Pole total obejmuje także wejścia i dowody.
 
-1. Wybierz kafel z glb równym 130 i niepustymi routes, worlds oraz manifests. glb równe 0 oznacza brak świata. Takie archiwa służą tylko do wznowienia pracy. Nie aktywuj ich w grze.
+1. Wybierz kafel ze 130 plikami GLB w katalogu world i niepustymi routes, worlds oraz manifests. glb równe 0 oznacza brak świata. Takie archiwa służą tylko do wznowienia pracy. Nie aktywuj ich w grze.
 2. Przed importem sprawdź każdy plik z files względem rozmiaru i SHA-256. W GLB wymagaj magic glTF, wersji 2 i długości zgodnej z plikiem. KRTG musi zaczynać się od czterech bajtów ASCII KRTG. Zatrzymaj odbiór przy różnicy.
 3. W izolowanej kopii projektu użyj regionu z rewizji commit. Z worlds odczytaj ścieżkę przykładowego chunku. Skopiuj jego katalog kafla (dwa poziomy powyżej pliku) do prywatnego Data/raw/derived/<kafel>. Z manifests wybierz world_manifest.json własnego regionu i przenieś zawartość katalogu generated do prywatnego Data/Regions/<kafel>/generated. Dla 104-088 źródłem jest qa. Dla 099-074 wybierz bezpośrednio Data/Regions, pomiń zagnieżdżone materiały kontroli szwów. Prefiks stage jest częścią paczki. Nie kopiuj całego stage do projektu.
 4. Porównaj ścieżki, bajty i SHA-256 wszystkich 64 par High/Low i obu far_field z wybranym world_manifest.json. Użyj trasy z routes w game/Assets/_Project/UI/Resources/CabDisplay/Nav/<kafel>_route.bytes. Nie mieszaj manifestów i binariów z różnych dostaw. Nie zapisuj przez junctiony do współdzielonych danych.
@@ -160,3 +160,32 @@ Brak lokalnej gałęzi kafla nie przesądza o braku produktu. Listę dostaw odcz
 ## Odbiór po usunięciu worktree
 
 Jeśli gałąź kafla została już usunięta, sprawdź obecność rewizji z manifestu przez `git merge-base --is-ancestor <commit> main`. Wynik 0 potwierdza scalenie. Pobierz pliki regionu z tej rewizji w izolowanej kopii, a binaria z odpowiadającej jej paczki na F zgodnie z krokami 1–5. Przy braku rewizji lub błędzie Git wstrzymaj odbiór i sprawdź historię z liderem.
+
+## Odbiór R3 z rundy 35
+
+Dla 082-058, 090-149, 090-150 i 092-156 wybierz revisions/<commit> według kolumny commit w CSV rundy 35. Dla 090-149 i 092-156 końcowy commit gałęzi zmienił wyłącznie STATUS.md. Świat pochodzi z poprzedniego commitu. Przy imporcie 090-150 użyj Data/raw/derived/podlaskie-090-150 oraz Data/Regions/podlaskie-090-150/generated względem katalogu rewizji, a trasę weź z evidence. Licz 130 plików GLB w katalogu world. Dodatkowy props/street_props.glb również wymaga sprawdzenia SHA i nagłówka glTF 2.
+### Ponowna próba po błędzie CLI
+
+Jeśli scalony kafel ma `exit=1`, pozostaw jego worktree do wznowienia. Przy odbiorze sprawdź, czy manifest na F odpowiada żądanemu commitowi. Junction może nadal prowadzić do wcześniejszej dostawy. Po udanym wznowieniu ponownie sprawdź scalenie aktualnego HEAD i `exit=0` przed archiwizacją.
+
+## Import R3 z rundy 37
+
+Przez junction kafla na C otwórz revisions/<commit>/manifest.json na F. Wskaźnik glb może obejmować dodatkowe modele poza world. Sprawdź również ich sumy i nagłówki. W obu pełnych zestawach świata poniżej użyj stage/Data/raw/derived/<kafel> i stage/Data/Regions/<kafel>/generated zgodnie z punktami 2–5.
+
+| Kafel | commit produktu | Odbiór |
+|---|---|---|
+| 108-063 | ec7803b0ee9a1e7d2b3006338d11e4db5f7f8d60 | Trasa w stage/game według routes. Ograniczenia ADR 0843. |
+| 109-063 | 8c4b55b7f5c1c8be241a5ce6bef235a5db2ec8c4 | Tylko wznowienie. Brak obu far_field, ADR 0849. |
+| 115-121 | 79e3a4aed507abfb504970a0566e7242149e9ac5 | Trasa w qa według routes. Pole glb obejmuje 131 plików, z czego 130 w world. |
+
+Dla 108-063 i 115-121 późniejsze commity gałęzi zmieniły wyłącznie STATUS.md.
+Przy imporcie z `revisions/<SHA>` rozwiązuj ścieżki z `files`, `worlds` i `manifests` względem katalogu wybranego manifestu. Jeśli brakuje pliku, przerwij import. Uzupełnienie go z głównego katalogu junctionu może połączyć dwa wydania kafla.
+
+### 117-079 R3 po rundzie 39
+
+Dla rewizji 8424b7cf5654cc9fe3629e4656df07d9cd37cc7c podczas audytu 19.12 brakowało manifestu na F. Przy odbiorze przez junction podlaskie-117-079 sprawdź pole commit w manifest.json i revisions/<commit>/manifest.json. Jeśli wznowienie zmieni HEAD, użyj SHA z ponownie scalonej dostawy i wykonaj kontrole z punktu 2. Nie zastępuj R3 starszą paczką główną.
+Przy odbiorze kolejnej rundy porównaj pole `commit` manifestu z wynikiem `git rev-parse <gałąź>` przed usunięciem worktree. Sam junction potwierdza tylko lokalizację magazynu. Dla 117-079 R3 w audycie z 19 grudnia żadna paczka nie wskazywała rewizji `8424b7cf5654cc9fe3629e4656df07d9cd37cc7c`. Do czasu udokumentowania zgodności nie importuj wcześniejszych paczek jako R3.
+
+### Kontrola przed importem 117-079 R3 (runda 41)
+
+Na 19.12 junction prowadzi do paczki głównej 5632fc87a4b6bdce772cc231da067299906f69fd. Druga dostępna rewizja b1db569c03728fe5cf42e8ebb7ce19e67ac2dfd5 również nie odpowiada HEAD z rundy 39. Po wznowieniu porównaj pełny SHA dostawy z polem commit w wybranym manifeście przed odczytem stage. Przy braku zgodności wstrzymaj import.

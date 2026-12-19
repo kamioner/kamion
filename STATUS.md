@@ -8616,14 +8616,94 @@ B-8405 — model dostępu i walidacja całego manifestu. Dalej: Get-Content game
 B-8405 — przygotowano 8 przypadków NUnit. Dalej: dotnet run --project artifacts/codex-g108-b8405-s25/proba
 B-8405 — .NET 26/26, GIS 77/77, raport artifacts/codex-g108-b8405-s25/WYNIKI.md. Unity UNVERIFIED. Dalej lider po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode (sprawdzić 8 przypadków w XML).
 
+## tile-podlaskie-092-156-r3-s25 — SHA 13 wejść OK, GRID1 1, braki 0
+Następnie `pwsh scripts/stage-podlasie.ps1 -Region podlaskie-092-156 -CacheRoot F:\kamion-archiwum\cache-prep\podlaskie-092-156 -DetachDerived`
+
+## tile-podlaskie-092-156-r3-s25 — Prywatny staging 13 plików w zarejestrowanym celu junction D
+Następnie `& 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-092-156 --offline-index`
+
+## tile-podlaskie-092-156-r3-s25 — Offline 81 węzłów 79 krawędzi 67 budynków Z 202.98 m
+Następnie `Get-Content Data/Regions/podlaskie-092-156/roads.graph.json`
+
+## tile-podlaskie-092-156-r3-s25 — S61 S–E od karty 517 i 10 punktów QA
+Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-092-156-r3-s25`
+
+## tile-podlaskie-092-156-r3-s25 — Koniec 5 m od E na 692571985, przy 20 m snap na drogę 1426379092
+Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-092-156-r3-s25`
+
+## tile-podlaskie-092-156-r3-s25 — Check-route S61 OK
+Następnie `& 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-092-156 --context --refresh-restrictions`
+
+## tile-podlaskie-092-156-r3-s25 — Świat context i eksport trasy
+Następnie `& 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-092-156`
+
+## tile-podlaskie-092-156-r3-s25 — 1847 m trasy, testy 75 OK 2 pominięte
+Następnie `& 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-092-156 --out artifacts/tile-podlaskie-092-156-r3-s25/route_obstacles.json`
+
+## tile-podlaskie-092-156-r3-s25 — DW662 od n3691222730, 0 kolizji i braków. S61 3 kolizje
+Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-092-156-r3-s25`
+
+## tile-podlaskie-092-156-r3-s25 — Świat context i eksport trasy
+Następnie `& 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-092-156`
+
+## tile-podlaskie-092-156-r3-s25 — QA GIS E 8 dróg bez FAIL, S61 oba kierunki do poprawy, DW662 0 kolizji
+Następnie `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-092-156-r3-s25/WYNIKI.md'`
+
+## tile-podlaskie-092-156-r3-s25 — Archiwum 361 plików SHA OK, usunięto 1390670275 B
+Następnie `Get-FileHash 'C:/Users/matma/Documents/Claude/kamion/artifacts/produkty-podlasie/podlaskie-092-156/revisions/7a1dcd03a4a5ac8e4865d5cad2fcbf361e89c9eb/manifest.json'`
+
+### B-8508 | codex-g109-b8508-s25
+Model RailExpoCrew i bramka CargoFit gotowe. Następnie przygotować testy i sprawdzić kopie przez `dotnet build C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g109-b8508-s25\proba`.
+Dodano 6 przypadków NUnit Game.Tests.B8508Tests. Następnie `dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g109-b8508-s25\proba`.
+B-8508 offline 62/62 asercje, GIS 77/77, GUID unikalne. Unity UNVERIFIED do zbiorczego XML D107. Następnie dla lidera `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g109-b8508-s25\WYNIKI.md`.
+
+### codex-g112-b8807-s25 B-8807
+Model ReliefMapAccess z kontrolą CargoFit, walidacją i buforem dla każdego stosu.
+Następny krok: dotnet build artifacts/codex-g112-b8807-s25/proba
+
+B-8807 — 6 przypadków NUnit, 27/27 asercji próby .NET. Szczyt 2, ruchy 6.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-8807 — GIS 77/77, kompilacja NUnit 0 błędów i ostrzeżeń. Dowody artifacts/codex-g112-b8807-s25/WYNIKI.md.
+Następny krok lidera po zajęciu slotu przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+B-8907 — Model rzędu i cztery stany wyniku, CargoFit przed walidacją. Następny krok — przygotować testy po sprawdzeniu API.
+Komenda: Get-Content game/Assets/_Project/Gameplay/CycleStageRackOrder.cs
+
+B-8907 — 7 przypadków NUnit, w tym wspólna blokada i powtarzalność. Następna próba offline.
+Komenda: dotnet --version
+
+B-8907 — .NET 48/48 asercji, GIS 77/77, GUID unikalne. artifacts/codex-g113-b8907-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po zajęciu slotu sprawdza 7 przypadków w XML — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+B-9206 | Model CragVanStops, kontrola startu i odbiorów. Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g116-b9206-s25\proba
+
+B-9206 | NUnit, 7 przypadków. Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g116-b9206-s25\proba
+
+B-9206 | .NET 7/7, 44 asercje, GIS 77/77. Raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g116-b9206-s25/WYNIKI.md. Unity UNVERIFIED. Dalej (lider, D107 po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode
+
+B-9305 | Model przydziału wolnych gniazd, walidacja i CargoFit.
+Dalej: Get-Content game/Assets/_Project/Gameplay/RegattaOarRack.cs
+
+B-9305 | NUnit EditMode, 6 przypadków, dwa GUID.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/RegattaOarRack.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g117-b9305-s25/proba
+
+B-9305 | Offline 6/6, 29 asercji, GIS 77/77. Raport C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g117-b9305-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej (lider po integracji i zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode
+
+B-9404 | Model sumuje masę od góry, zwraca przekroczenia od dołu. Walidacja ID i sum Int64.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/LetterpressTrayStack.cs artifacts/codex-g118-b9404-s25/proba/
+B-9404 | Przygotowano 6 przypadków NUnit i kopie modelu oraz CargoFit.
+Dalej: dotnet new console --no-restore -o artifacts/codex-g118-b9404-s25/proba
+B-9404 | Offline 6/6, 37 asercji, GIS 77/77. artifacts/codex-g118-b9404-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej dla lidera po zajęciu slotu, kontrola XML Game.Tests.EditMode.B9404Tests: pwsh scripts/test.ps1 -Platform EditMode
+19.12 produkty41 WIP — 26 kafli, jedyny scalony 117-079 R3 ma exit=1. Brak Library i Temp w 85 zakończonych worktree w zakresie. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+19.12 produkty41 WIP — testy 77/77, ponowny audyt 0 kwalifikujących się kafli, 0 katalogów cache. Lider po wznowieniu: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-117-079-r3-s25\cli.status
+
 tile-podlaskie-120-107-r3-s25 — ADR 0960, CheckOnly 12/12, LFS bez braków. Dalej 'pwsh scripts/stage-podlasie.ps1 -Region podlaskie-120-107 -CacheRoot F:\kamion-archiwum\cache-prep\podlaskie-120-107 -DetachDerived'
-
 tile-podlaskie-120-107-r3-s25 — Prywatny staging 12 plików. Dalej 'cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-120-107'
-
 tile-podlaskie-120-107-r3-s25 — Ingest wskazał zatwierdzony indeks offline. Dalej 'cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-120-107 --offline-index'
-
 tile-podlaskie-120-107-r3-s25 — build_region offline zakończony. Dalej 'Get-Content Data/Regions/podlaskie-120-107/region.yaml'
-
 tile-podlaskie-120-107-r3-s25 — Wariant W–S i pięć punktów QA. Dalej 'pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-120-107-r3-s25'
-
 tile-podlaskie-120-107-r3-s25 — check-route W–S 23 i S–W 20 węzłów. Dalej 'pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-120-107-r3-s25'
+Krynki 0527 — po scaleniu awaria kamery ronda. Dalej Get-Content tools/worldgen/roads/build_world.py
