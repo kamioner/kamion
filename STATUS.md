@@ -8567,3 +8567,6 @@ Następnie: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifac
 
 B-6615 — 8 przypadków NUnit EditMode, projekt SDK do próby offline.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/DomeLedger.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g90-b6615-s25\proba
+
+B-6615 — .NET 8/8 przypadków, 41 asercji OK, GIS 77/77. Raport artifacts/codex-g90-b6615-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode (sprawdzić Game.Tests.EditMode.B6615Tests w XML).
