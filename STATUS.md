@@ -8573,3 +8573,6 @@ B-6902 · Offline 91/91, GIS 77/77, C:/Users/matma/Documents/Claude/kamion/artif
 
 B-7104: model pakowania i bramka CargoFit, sumy w long. Brak BACKLOG-S90.
 Następnie: Get-Content game/Assets/_Project/Gameplay/KilnTileSpacers.cs i przygotowanie B7104Tests.
+
+B-7104: 9 testów EditMode gotowych do odbioru.
+Następnie: dotnet run --project artifacts/codex-g95-b7104-s25/proba po skopiowaniu źródeł.
