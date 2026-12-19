@@ -1,0 +1,36 @@
+  Trwa określanie projektów do przywrócenia...
+  Przywrócono element C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g101-b7710-s25\artifacts\codex-g101-b7710-s25\proba\Proba.csproj (w 250 ms).
+  Proba -> C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g101-b7710-s25\artifacts\codex-g101-b7710-s25\proba\bin\Debug\net10.0\Proba.dll
+Przebieg testu dla: C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g101-b7710-s25\artifacts\codex-g101-b7710-s25\proba\bin\Debug\net10.0\Proba.dll (.NETCoreApp,Version=v10.0)
+Łączna liczba plików testowych dopasowanych do określonego wzorca: 1.
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g101-b7710-s25\artifacts\codex-g101-b7710-s25\proba\bin\Debug\net10.0\Proba.dll
+NUnit Adapter 4.6.0.0: Test execution started
+Running all tests in C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g101-b7710-s25\artifacts\codex-g101-b7710-s25\proba\bin\Debug\net10.0\Proba.dll
+   NUnit3TestExecutor discovered 21 of 21 NUnit test cases using Current Discovery mode, Non-Explicit run
+  Powodzenie FitFirst(null,Unknown) [14 ms]
+  Powodzenie FitFirst(12,Unknown) [< 1 ms]
+  Powodzenie FitFirst(None,Incompatible) [< 1 ms]
+  Powodzenie FitFirst(Pallets,Incompatible) [< 1 ms]
+  Powodzenie Minimum(17L,9990L,1000,7L) [3 ms]
+  Powodzenie Minimum(17L,9989L,1000,8L) [< 1 ms]
+  Powodzenie Minimum(10L,9990L,1000,0L) [< 1 ms]
+  Powodzenie Minimum(9L,9990L,1000,0L) [< 1 ms]
+  Powodzenie Minimum(17L,9990L,0,17L) [< 1 ms]
+  Powodzenie Minimum(0L,1L,0,0L) [< 1 ms]
+  Powodzenie Minimum(long.MaxValue,1L,1000000,0L) [< 1 ms]
+  Powodzenie Minimum(long.MaxValue,1L,999999,9223372036853775808L) [< 1 ms]
+  Powodzenie Minimum(long.MaxValue,9223372036854775806L,500000,1L) [< 1 ms]
+  Powodzenie Minimum(long.MaxValue,long.MaxValue,999999,0L) [< 1 ms]
+  Powodzenie NoSolution(-1L,1L,0,InvalidInput) [< 1 ms]
+  Powodzenie NoSolution(1L,-1L,0,InvalidInput) [< 1 ms]
+  Powodzenie NoSolution(1L,1L,-1,InvalidInput) [< 1 ms]
+  Powodzenie NoSolution(1L,1L,1000001,InvalidInput) [< 1 ms]
+NUnit Adapter 4.6.0.0: Test execution complete
+  Powodzenie NoSolution(1L,0L,0,Infeasible) [< 1 ms]
+  Powodzenie NoSolution(0L,0L,1000000,Infeasible) [< 1 ms]
+  Powodzenie Repeatable [< 1 ms]
+
+Przebieg testu zakończony powodzeniem.
+Łączna liczba testów: 21
+     Zakończone pomyślnie: 21
+ Łączny czas: 2,7578 Sekundy

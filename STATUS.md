@@ -8588,3 +8588,6 @@ Następnie: Get-Content game/Assets/_Project/Tests/EditMode/S24CargoFitTests.cs
 
 B-7710: NUnit EditMode, 21 przypadków, w tym gram mniej i powtarzalność.
 Następnie: New-Item -ItemType Directory -Force artifacts/codex-g101-b7710-s25/proba
+
+B-7710: .NET 21/21, 71 asercji, GIS 77/77. Raport artifacts/codex-g101-b7710-s25/WYNIKI.md. Unity UNVERIFIED.
+Następnie lider w odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
