@@ -160,3 +160,7 @@ Brak lokalnej gałęzi kafla nie przesądza o braku produktu. Listę dostaw odcz
 ## Odbiór po usunięciu worktree
 
 Jeśli gałąź kafla została już usunięta, sprawdź obecność rewizji z manifestu przez `git merge-base --is-ancestor <commit> main`. Wynik 0 potwierdza scalenie. Pobierz pliki regionu z tej rewizji w izolowanej kopii, a binaria z odpowiadającej jej paczki na F zgodnie z krokami 1–5. Przy braku rewizji lub błędzie Git wstrzymaj odbiór i sprawdź historię z liderem.
+
+## Odbiór R3 z rundy 35
+
+Dla 082-058, 090-149, 090-150 i 092-156 wybierz revisions/<commit> według kolumny commit w CSV rundy 35. Dla 090-149 i 092-156 końcowy commit gałęzi zmienił wyłącznie STATUS.md. Świat pochodzi z poprzedniego commitu. Przy imporcie 090-150 użyj Data/raw/derived/podlaskie-090-150 oraz Data/Regions/podlaskie-090-150/generated względem katalogu rewizji, a trasę weź z evidence. Licz 130 plików GLB w katalogu world. Dodatkowy props/street_props.glb również wymaga sprawdzenia SHA i nagłówka glTF 2.
