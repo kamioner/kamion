@@ -8703,3 +8703,4 @@ WIP tile-podlaskie-117-079-r3-s25 baza 54c06d9a90, CheckOnly 12/12. Dalej pwsh s
 tile-podlaskie-117-079-r3-s25 87 budynkow, 5 krawedzi. Dalej Get-Content Data/Regions/podlaskie-117-079/roads.graph.json
 tile-podlaskie-117-079-r3-s25 W-W QA. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-117-079-r3-s25
 tile-podlaskie-117-079-r3-s25 World i eksport 1107 m. Dalej wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-117-079
+tile-podlaskie-117-079-r3-s25 QA W-W 0 trafien z 116-079, 75 passed 2 skipped. Dalej Get-Content docs/produkty-podlasie-s25.md
