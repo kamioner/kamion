@@ -66,10 +66,9 @@ namespace Game.Gameplay
             }
 
             var available = new Queue<Node>();
-            var seen = new HashSet<string>(StringComparer.Ordinal);
             foreach (var node in nodes.Values)
             {
-                seen.Clear();
+                var seen = new HashSet<string>(StringComparer.Ordinal);
                 foreach (var id in node.Job.Predecessors)
                 {
                     if (id == null || !seen.Add(id) || !nodes.TryGetValue(id, out var parent))

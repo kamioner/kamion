@@ -8670,3 +8670,5 @@ Następny krok lidera po zajęciu slotu przy odbiorze fali: pwsh scripts/test.ps
 ## B-8913
 Dodano model demontażu z kontrolą CargoFit, czasu, cykli i remisów.
 Następny krok po dodaniu prób — dotnet run --project artifacts/codex-g113-b8913-s25/proba
+Dodano 8 przypadków NUnit i lokalny zbiór odwołań dla każdego zadania.
+Następny krok — dotnet build artifacts/codex-g113-b8913-s25/proba
