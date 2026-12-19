@@ -8594,3 +8594,5 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-7808 | Przeczytano zasady, D102–107 i S97. Brak modelu i testów. CargoFit zwraca Status i Missing.
 Następnie po implementacji: git diff --cached --check
+B-7808 | Model z walidacją i podziałem FIFO. Pusta kolejka daje 0 kursów.
+Następnie: Get-Content game/Assets/_Project/Gameplay/MiniGolfShuttle.cs
