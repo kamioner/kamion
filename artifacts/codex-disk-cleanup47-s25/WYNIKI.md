@@ -138,3 +138,25 @@ Wolne przed pomiarem C 83.812 GB, D 40.886 GB, E 233.854 GB.
 Brak lub błąd odczytu poniższych ścieżek.
 - D:/kamion-archive
 - D:/kamion-backup
+
+## Usunięte przez rmwt po kontroli statusu, planu, procesów i scalenia
+
+- codex-g97-b7305-s25 (D) 6.0810 GB
+- codex-g97-b7301-s25 (D) 6.0789 GB
+- codex-g96-b7213-s25 (D) 6.0789 GB
+- codex-g101-b7713-s25 (D) 6.0789 GB
+- codex-g101-b7711-s25 (D) 6.0807 GB
+- codex-g101-b7710-s25 (D) 6.0836 GB
+- codex-g101-b7707-s25 (D) 6.0789 GB
+- codex-g99-b7515-s25 (C) 6.0787 GB
+- codex-g99-b7514-s25 (C) 6.0829 GB
+- codex-g99-b7513-s25 (C) 6.0787 GB
+- codex-g99-b7512-s25 (C) 6.0782 GB
+- codex-g99-b7511-s25 (C) 6.0786 GB
+- codex-g97-b7307-s25 (C) 6.0810 GB
+- codex-g97-b7306-s25 (C) 6.0789 GB
+- codex-g97-b7304-s25 (C) 6.0810 GB
+- codex-g97-b7303-s25 (C) 6.0789 GB
+- codex-g97-b7302-s25 (C) 6.0789 GB
+- codex-g96-b7215-s25 (C) 6.0794 GB
+- codex-g96-b7214-s25 (C) 6.0811 GB
