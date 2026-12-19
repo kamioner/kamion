@@ -8820,3 +8820,5 @@ B-9513 · Model odtwarza stan każdej tacy, zatrzymuje się przed błędem. D107
 Następnie: dotnet new console -o artifacts/codex-g119-b9513-s25/proba --no-restore
 B-9513 · Dodano 6 przypadków NUnit. Unity czeka na odbiór fali.
 Następnie: dotnet run --project artifacts/codex-g119-b9513-s25/proba
+B-9513 · .NET 6/6, 30 asercji, 0 błędów i ostrzeżeń. Budżety 77/77. Unity UNVERIFIED.
+Następnie (lider po odbiorze fali): Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B9513Tests'
