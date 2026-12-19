@@ -8810,3 +8810,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
 ## B-9004 · codex-g114-b9004-s25
 Sprawdzono S109, D102–107 i CargoFit. W bazie brak modelu i testów B9004.
 Następnie `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+GIS 77/77 PASS. Dodano GlazingRackFork.Check i walidację pełnej tabeli bez arytmetyki na masie i wysięgu.
+Następnie `Copy-Item game/Assets/_Project/Gameplay/{CargoFit,GlazingRackFork}.cs artifacts/codex-g114-b9004-s25/proba` (bash).
