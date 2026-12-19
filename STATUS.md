@@ -8594,3 +8594,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-8003 — model przydziału, wspólny rozmiar paczki, kolejność minut i ID ordinal. Brak BACKLOG-S99 w bazie.
 Dalej: Get-Content game/Assets/_Project/Gameplay/OrienteerMaps.cs (testy B8003Tests).
+
+B-8003 — przygotowano 6 przypadków NUnit EditMode.
+Dalej: dotnet new console -o artifacts/codex-g104-b8003-s25/proba --no-restore
