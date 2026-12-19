@@ -8654,3 +8654,5 @@ Następnie `Get-FileHash 'C:/Users/matma/Documents/Claude/kamion/artifacts/produ
 
 ## codex-game-triage117-s25 · S112
 Zarezerwowano B-9301–9315, zaproponowano obsługę regat. Następnie git diff HEAD~1 -- docs/owner/BACKLOG-S112.md
+Zlecono 15 kart G117, 60 rozłącznych ścieżek. Raport w artifacts/codex-game-triage117-s25/WYNIKI.md.
+Lider — git diff main...codex-game-triage117-s25 -- docs/owner/BACKLOG-S112.md STATUS.md
