@@ -8570,3 +8570,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-7004 · DetourKits liczy komplety, reszty i braki Int64 po kontroli CargoFit. Baza 1d4ce4c9 bez modelu i testów.
 Następnie: Get-Content game/Assets/_Project/Gameplay/DetourKits.cs
+
+B-7004 · Game.Tests.B7004Tests, 8 przypadków NUnit do odbioru D107.
+Następnie: New-Item -ItemType Directory -Force artifacts/codex-g94-b7004-s25/proba
