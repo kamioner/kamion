@@ -8585,3 +8585,6 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 
 B-7715 | Model CulletBalance i GUID. Dzień 0 od minuty 0, odrzut zmniejsza stan.
 Następnie: Get-Content game/Assets/_Project/Gameplay/CulletBalance.cs
+
+B-7715 | Przygotowano B7715Tests, 10 przypadków EditMode.
+Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g101-b7715-s25/proba
