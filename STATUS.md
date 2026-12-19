@@ -8672,3 +8672,6 @@ Następny krok: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\art
 
 B-9202 — 7 przypadków NUnit EditMode, kopie źródeł do próby offline.
 Następny krok: dotnet build C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g116-b9202-s25/proba
+
+B-9202 — PASS 4378 asercji offline, GIS 77/77. Raport artifacts/codex-g116-b9202-s25/WYNIKI.md.
+Następny krok lidera po zajęciu slotu przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
