@@ -1,3 +1,17 @@
+## codex-g115-b9113-s25 · B-9113 Dopłata za opóźnienie
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 oraz docs/owner/BACKLOG-S110.md. Brak EventHireOvertime i B9113Tests. Wzorzec S110: czysty C# bez CargoFit, minuty całkowite, grosze, InvalidData vs NoSolution.
+- Następny krok: zapisać `game/Assets/_Project/Gameplay/EventHireOvertime.cs` oraz `.meta`.
+
+- Krok 2. Zapisano `EventHireOvertime.cs` (GUID `30af8ab9adba402d990616660992aca5`). Ostatni zwrot po minucie, remis ID ordinal; tolerancja; bloki rozpoczęte; pułap; brak zwrotu = NoSolution.
+- Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9113Tests.cs` oraz `.meta`.
+
+- Krok 3. Zapisano `B9113Tests.cs` (GUID `90c6abe6443a4289a09a68e378b1d633`), 7 przypadków NUnit EditMode. Unity nie uruchamiano.
+- Następny krok: skompilować kopie w `artifacts/codex-g115-b9113-s25/proba` przez `dotnet build` i uruchomić asercje offline.
+
+- Krok 4. Offline `.NET SDK 10.0.404` (`LangVersion=9.0`, `TreatWarningsAsErrors=true`): 0 błędów, 0 ostrzeżeń; 7/7 PASS, 243 asercje. GIS przez `wgpy.cmd`: 77 passed in 98.79s. Raport: `artifacts/codex-g115-b9113-s25/WYNIKI.md`. Unity UNVERIFIED (D107).
+- Następny krok dla lidera: `git merge --no-ff codex-g115-b9113-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 7 przypadków `Game.Tests.EditMode.B9113Tests`).
+
 ## codex-g110-b8608-s25 · B-8608 Dodatkowy odbiór
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md oraz docs/owner/BACKLOG-S105.md. Brak LibraryRunDetour i B8608Tests. Jedyna zależność zewnętrzna: CargoFit.cs (tylko odczyt).
