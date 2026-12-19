@@ -8829,3 +8829,5 @@ B-9514. Dodano PotteryRunFreight z osobnym zaokrągleniem i rabatem za oba kieru
 Następnie sprawdź kontrakt do testów poleceniem `Get-Content game/Assets/_Project/Gameplay/PotteryRunFreight.cs`.
 Dodano B9514Tests i metadane. Przygotowano kopie do próby NUnit offline.
 Następnie `dotnet run --project artifacts/codex-g119-b9514-s25/proba -c Release`.
+B-9514. Offline 19/19, 41 asercji, budżety 77/77. GUID unikalne, SHA-256 kopii zgodne. Unity UNVERIFIED.
+Lider po zajęciu slotu przy odbiorze fali uruchamia `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` i sprawdza XML Game.Tests.EditMode.B9514Tests.
