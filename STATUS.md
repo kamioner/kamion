@@ -8585,3 +8585,6 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 
 B-7706 — model sumuje mg, zwraca gramy i niedobór po CargoFit.
 Następnie: dotnet build C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g101-b7706-s25/proba/proba.csproj
+
+B-7706 — 9 przypadków Game.Tests.B7706Tests, model .NET 0 błędów.
+Następnie: dotnet build C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g101-b7706-s25/proba/proba.csproj
