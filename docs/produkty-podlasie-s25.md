@@ -43,3 +43,9 @@ Pomiń 092-135 (tylko raport autora) i 107-070 (teren bez świata i trasy). Dla 
 Sprawdź commit z removed.csv i sumy z manifest.json przez junction kafla. Do odbioru wybierz 29 paczek z glb 130. Pozostałe 10 pomiń przy imporcie, w tym 097-142 bez dopuszczalnej trasy. Odtwórz w izolowanym projekcie Data/raw/derived/<kafel> i Data/Regions/<kafel>/generated. Dla 064-104 i 089-147 oba katalogi leżą pod stage/Data. Na 089-147 wybierz world_manifest.json z generated. Dla 064-104 przed odbiorem rozstrzygnij limit osi DK63 z ADR 0710.
 
 Trasy są w evidence. Na 094-138 użyj route.bytes, na 089-138 final_route.bytes po korekcie (obie kopie mają ten sam SHA-256), na pozostałych wybierz <kafel>_route.bytes. Na 086-144 sprawdź zgłoszenia edge_closures_check z raportu autora. Przed aktywacją wykonaj punkty 4 i 5.
+
+## Runda produkty31 z 19 grudnia
+
+W artifacts/codex-podlasie-produkty31-s25/removed.csv wybierz wiersz z 130 w szóstej kolumnie. Do junctionu artifacts/produkty-podlasie/<kafel> dopisz ostatnią kolumnę. Porównaj commit manifestu z trzecią kolumną. Ścieżki plików licz od katalogu tego manifestu. Wykonaj kontrole z punktów 1–5.
+
+Dla 097-122 oba katalogi danych odtwórz spod artifacts/r2/Data, dla pozostałych spod Data. Trasy 104-074 i 059-113 pobierz z local, pozostałe z evidence. Przy dwóch trasach porównaj SHA przed wyborem i wstrzymaj import przy rozbieżności. Dla 059-113 i 090-138 zachowano też Data/SourceManifests/*-far-field.manifest.json. Pomiń dziesięć paczek dowodowych i 103-147. Ten ostatni ma teren bez świata i trasy. Przed wznowieniem sprawdź ADR 0759 oraz decyzję lidera o tranzycie.

@@ -8579,3 +8579,6 @@ Następnie: uv run --no-project python C:\Users\matma\Documents\Claude\kamion\ar
 
 produkty31 — zabezpieczono 14/14, kolejne 4 zakończyły się exit=0.
 Następnie: uv run --no-project python C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-produkty31-s25\retry.py extra.csv
+
+produkty31 — 18/18 usuniętych, 9 103 116 306 B na F, 7 światów, 77 testów OK. Brak dozwolonych cache SSD.
+Następnie: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-produkty31-s25\WYNIKI.md'
