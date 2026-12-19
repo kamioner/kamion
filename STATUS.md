@@ -8770,3 +8770,6 @@ tile-podlaskie-094-159-r3-s25 Archiwum F:/kamion-archiwum/produkty-podlasie/podl
 
 codex-g120-b9603-s25 B-9603 — model przydziału, zakresy [min, koniec), braki i walidacja.
 Dalej: Get-Content game/Assets/_Project/Gameplay/ShuttleNetSpan.cs
+
+codex-g120-b9603-s25 — 6 przypadków NUnit, próba .NET w proba, sprawdzenie GUID.
+Dalej: pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g120-b9603-s25/proba/run.ps1
