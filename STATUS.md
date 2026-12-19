@@ -8621,3 +8621,6 @@ Następny krok: git diff --check -- docs/owner/BACKLOG-S104.md
 
 G109 · S104 opisuje 15 modeli i prób granicznych, jedyna zależność w grze to CargoFit.cs na main.
 Następny krok: Get-Content docs/owner/BACKLOG-S104.md
+
+G109 · 15 kart i task.md zweryfikowanych, 60 unikalnych ścieżek, porównano 1587 kart.
+Następny krok: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage109-s25/sciezki.txt'
