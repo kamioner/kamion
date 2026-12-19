@@ -8588,3 +8588,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/PuzzleDepotBags.cs przed napisa
 
 B-7603 | Przygotowano 6 przypadków NUnit EditMode, w tym dwie zamiany A/C i A/D.
 Dalej: pwsh -File artifacts/codex-g100-b7603-s25/offline.ps1
+
+B-7603 | PASS offline 6/6, 32 asercje, GIS 77/77. Raport artifacts/codex-g100-b7603-s25/WYNIKI.md. Unity UNVERIFIED do odbioru D107.
+Po odbiorze fali w katalogu XML: Select-String -Path *.xml -Pattern 'Game.Tests.EditMode.B7603Tests'
