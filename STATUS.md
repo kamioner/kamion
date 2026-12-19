@@ -8569,3 +8569,5 @@ B-6801 · dodano model z walidacją całej prognozy i sumowaniem do końca minut
 Następnie: `git diff --check` po napisaniu B6801Tests.
 B-6801 · dodano 17 przypadków NUnit EditMode i drugi unikalny GUID.
 Następnie: `dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g92-b6801-s25/proba` po przygotowaniu próby.
+B-6801 · offline 136/136 asercji i 77/77 testów budżetowych. Raport artifacts/codex-g92-b6801-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po odbiorze fali: `Select-Xml -Path $xml -XPath "//test-case[@classname='Game.Tests.EditMode.B6801Tests']" | Group-Object { $_.Node.result }` (oczekiwane 17 Passed).
