@@ -8573,3 +8573,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/FlaxOilLots.cs
 
 B-6909 · Osiem przypadków NUnit EditMode dla partii oleju
 Dalej: dotnet run --project artifacts/codex-g93-b6909-s25/proba
+
+B-6909 · Offline 30/30, GIS 77/77, raport artifacts/codex-g93-b6909-s25/WYNIKI.md. Unity UNVERIFIED
+Dalej: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B6909Tests'
