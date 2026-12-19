@@ -9,6 +9,9 @@
 - Krok 3. Zapisano B8702Tests.cs (GUID c94900151685477da639ed91ce6f4f24), 7 przypadków NUnit: wynik typowy, granica masy, remis bez obrotu, trzy werdykty CargoFit, błędne dane vs niewykonalność, dokładna wysokość, powtarzalność.
 - Następny krok: `dotnet build artifacts/codex-g111-b8702-s25/proba -c Release -warnaserror`
 
+- Krok 4. Poprawiono próbę graniczną: limit 625000 g daje 60 skrzynek z obrotem i brutto dokładnie na limicie. Offline 7/7 i 78/78 asercji. Unity nie uruchamiano.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S115. Brak ShuttleCourtRelease i B9611Tests. Model: pierwsza minuta kompletu kategorii kortu po odbiorach częściowych; niegotowe z brakami. CargoFit tylko odczyt.

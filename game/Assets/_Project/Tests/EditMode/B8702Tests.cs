@@ -43,22 +43,22 @@ namespace Game.Tests.EditMode
         [Test]
         public void LastCrateReachesExactGrossLimitAndFits()
         {
-            var pallet = new Pallet("EUR", 1200, 800, 144, 25000L, 1800, 125000L);
+            var pallet = new Pallet("EUR", 1200, 800, 144, 25000L, 1800, 625000L);
             var crate = new Crate("MLEKO-400", 400, 300, 180, 10000L);
             var result = DairyHaulLayer.Calculate(ColdPallets, pallet, crate);
             Assert.AreEqual(DairyHaulLayer.Outcome.Success, result.Status);
             var plan = result.Plan.Value;
             Assert.IsTrue(plan.Rotated);
-            Assert.AreEqual(10L, plan.Capacity);
-            Assert.AreEqual(2, plan.UsedLayers);
-            Assert.AreEqual(2, plan.LastLayerCount);
-            Assert.AreEqual(504L, plan.HeightMm);
-            Assert.AreEqual(125000L, plan.GrossG);
+            Assert.AreEqual(60L, plan.Capacity);
+            Assert.AreEqual(8, plan.UsedLayers);
+            Assert.AreEqual(4, plan.LastLayerCount);
+            Assert.AreEqual(1584L, plan.HeightMm);
+            Assert.AreEqual(625000L, plan.GrossG);
 
             var shortByOne = DairyHaulLayer.Calculate(ColdPallets,
-                new Pallet("EUR", 1200, 800, 144, 25000L, 1800, 124999L), crate);
-            Assert.AreEqual(9L, shortByOne.Plan.Value.Capacity);
-            Assert.AreEqual(115000L, shortByOne.Plan.Value.GrossG);
+                new Pallet("EUR", 1200, 800, 144, 25000L, 1800, 624999L), crate);
+            Assert.AreEqual(59L, shortByOne.Plan.Value.Capacity);
+            Assert.AreEqual(615000L, shortByOne.Plan.Value.GrossG);
         }
 
         [Test]
