@@ -14,7 +14,7 @@ namespace Game.Tests.EditMode
         private static readonly Crate[] Empty = Array.Empty<Crate>();
         private static readonly string[] None = Array.Empty<string>();
 
-        
+
         public void FullSwapIsRepeatable()
         {
             var ids = new[] { "x" };
@@ -34,7 +34,7 @@ namespace Game.Tests.EditMode
             Check.AreEqual("r", returns[0].Id);
         }
 
-        
+
         public void RepeatCannotFreeSlotsTwice()
         {
             var issue = new[] { "x" };
@@ -49,7 +49,7 @@ namespace Game.Tests.EditMode
             Check.AreEqual(4L, result.FinalSlots);
         }
 
-        
+
         public void FirstOverflowPrecedesPeak()
         {
             var result = Evaluate(F.Pallets, 3, Full, new[] {
@@ -63,7 +63,7 @@ namespace Game.Tests.EditMode
             Check.AreEqual(4L, result.FinalSlots);
         }
 
-        
+
         public void DepartureCounts()
         {
             var result = Evaluate(F.Pallets, 2, Full, Array.Empty<Stop>()).Operation.Value;
@@ -73,7 +73,7 @@ namespace Game.Tests.EditMode
             Check.AreEqual(0L, Evaluate(F.Pallets, 1, Empty, Array.Empty<Stop>()).Operation.Value.PeakSlots);
         }
 
-        
+
         public void GatePrecedesManifest()
         {
             foreach (F? feature in new F?[] { null, (F)128, F.None, F.Refrigeration })
@@ -84,7 +84,7 @@ namespace Game.Tests.EditMode
             }
         }
 
-        
+
         public void RejectsBadManifest()
         {
             var route = Array.Empty<Stop>();
@@ -103,7 +103,7 @@ namespace Game.Tests.EditMode
                 Check.Throws<ArgumentException>(() => Evaluate(F.Pallets, 3, Full, new[] { bad }));
         }
 
-        
+
         public void CheckedSlotArithmetic()
         {
             var max = new[] { new Crate("m", "A", long.MaxValue) };
