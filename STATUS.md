@@ -8594,3 +8594,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-7910 — odczytano zasady i D102–107, brak BACKLOG-S98. Replay obsługuje 5 rodzajów wpisów, 3 stany i bramkę CargoFit.
 Następnie: Get-Content game/Assets/_Project/Gameplay/PaneRescueHold.cs # przygotowanie prób B7910Tests
+
+B-7910 — dodano 9 przypadków NUnit EditMode i metadane. Unity UNVERIFIED wg D107.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/PaneRescueHold.cs artifacts/codex-g103-b7910-s25/proba
