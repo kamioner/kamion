@@ -164,3 +164,7 @@ Brak lub błąd odczytu poniższych ścieżek.
 ## Katalogi poza rejestrem
 
 Pozostawiono chroniony tile-bialystok-dojlidy-gorne-s25. Innych osieroconych zwykłych katalogów nie stwierdzono.
+
+## Cache i logi
+
+Usunięto 76 ignorowanych plików cache (136002 B) w zakończonych zadaniach. Kontrola objęła .pytest_cache w korzeniu i __pycache__ w tests, scripts, tools i src. Pliki w usuniętych worktree ujęto w ich rozmiarach. Cztery niepuste Library należały do chronionych katalogów. Brak innych niepustych Library, Temp i obj w game w pomiarze. uv cache prune nie znalazł zbędnych wpisów. Brak cli-try*.log powyżej 50 MB. D:/kamion-archive i D:/kamion-backup nie istnieją.
