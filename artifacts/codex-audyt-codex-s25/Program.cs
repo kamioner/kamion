@@ -17,3 +17,4 @@ x[0]=float.NaN;
 x[1]=float.PositiveInfinity;
 new BusLimiter().Process(x,1,48000);
 Console.WriteLine("nonfinite="+Array.FindAll(x,v=>!float.IsFinite(v)).Length);
+KtlProbe.Test();

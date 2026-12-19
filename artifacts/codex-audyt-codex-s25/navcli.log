@@ -1,0 +1,214 @@
+region bialystok-industrial-c (resource: CabDisplay/Nav/bialystok-industrial-c_route): v2, 550 nodes, 646 edges, 7 restrictions
+--- graph quality report ---
+edges 646, nodes 550, version 2
+unnamed edges: 412
+no-truck edges: 17, restricted-access edges: 72, hgv=destination: 5
+one-way: 277, roundabout: 12, roundabout without oneway: 0
+turn restrictions: 7 (no_* 6, only_* 1), out of range: 0
+--- golden routes (dump for review) ---
+G01 Kombatantow->AndersaSE: 1645,4 m (OK), 4 man (OK), cost 157 s, expanded 202
+    SlightLeft -29° exit 0 at 145 m -> Kombatantów
+    Right 89° exit 0 at 313 m -> Aleja Tysiąclecia Państwa Polskiego
+    SlightRight 26° exit 0 at 1171 m -> 
+    Arrive 0° exit 0 at 1645 m -> Generała Władysława Andersa
+G02 Kombatantow->AndersaNW: 3615,5 m (OK), 6 man (OK), cost 310 s, expanded 390
+    SlightLeft -29° exit 0 at 145 m -> Kombatantów
+    Right 89° exit 0 at 313 m -> Aleja Tysiąclecia Państwa Polskiego
+    SlightRight 26° exit 0 at 1171 m -> 
+    SlightRight 15° exit 0 at 2203 m -> Rondo Pamięci Bieżeństwa 1915 roku
+    Roundabout -179° exit 4 at 2480 m -> Generała Władysława Andersa
+    Arrive 0° exit 0 at 3616 m -> Generała Władysława Andersa
+G03 Andersa->Kombatantow: 1590,1 m (OK), 4 man (OK), cost 158 s, expanded 106
+    SlightRight 8° exit 0 at 153 m -> Rondo Krzysztofa Jakuba Putry Wicemarszałka Sejmu RP
+    Roundabout -138° exit 2 at 438 m -> Aleja Tysiąclecia Państwa Polskiego
+    Left -93° exit 0 at 1489 m -> Kombatantów
+    Arrive 0° exit 0 at 1590 m -> Kombatantów
+G04 Andersa->Putry: 562,5 m (OK), 3 man (OK), cost 65 s, expanded 14
+    SlightRight 8° exit 0 at 153 m -> Rondo Krzysztofa Jakuba Putry Wicemarszałka Sejmu RP
+    Roundabout 0° exit 2 at 438 m -> Rondo Krzysztofa Jakuba Putry Wicemarszałka Sejmu RP
+    Arrive 0° exit 0 at 562 m -> Rondo Krzysztofa Jakuba Putry Wicemarszałka Sejmu RP
+G05 Tysiaclecia->Putry: 1107,4 m (OK), 3 man (OK), cost 129 s, expanded 133
+    SlightRight 6° exit 0 at 863 m -> Aleja Tysiąclecia Państwa Polskiego
+    Roundabout 0° exit 3 at 910 m -> Rondo Krzysztofa Jakuba Putry Wicemarszałka Sejmu RP
+    Arrive 0° exit 0 at 1107 m -> Rondo Krzysztofa Jakuba Putry Wicemarszałka Sejmu RP
+G06 Andersa->Grodzieńska: 1155,0 m (OK), 5 man (OK), cost 146 s, expanded 99
+    SlightRight 8° exit 0 at 153 m -> Rondo Krzysztofa Jakuba Putry Wicemarszałka Sejmu RP
+    Roundabout -138° exit 2 at 438 m -> Aleja Tysiąclecia Państwa Polskiego
+    Right 60° exit 0 at 1003 m -> Wileńska
+    Left -88° exit 0 at 1140 m -> Grodzieńska
+    Arrive 0° exit 0 at 1155 m -> Grodzieńska
+G07 Andersa->Wileńska: 1085,5 m (OK), 4 man (OK), cost 120 s, expanded 60
+    SlightRight 8° exit 0 at 153 m -> Rondo Krzysztofa Jakuba Putry Wicemarszałka Sejmu RP
+    Roundabout -138° exit 2 at 438 m -> Aleja Tysiąclecia Państwa Polskiego
+    Right 60° exit 0 at 1003 m -> Wileńska
+    Arrive 0° exit 0 at 1086 m -> Wileńska
+G08 Andersa->Kowieńska: 1181,3 m (OK), 6 man (OK), cost 158 s, expanded 120
+    SlightRight 8° exit 0 at 153 m -> Rondo Krzysztofa Jakuba Putry Wicemarszałka Sejmu RP
+    Roundabout -138° exit 2 at 438 m -> Aleja Tysiąclecia Państwa Polskiego
+    Right 60° exit 0 at 1003 m -> Wileńska
+    Left -88° exit 0 at 1140 m -> Grodzieńska
+    Right 89° exit 0 at 1170 m -> Kowieńska
+    Arrive 0° exit 0 at 1181 m -> Kowieńska
+G09 Andersa->Lidzka: 1152,1 m (OK), 5 man (OK), cost 141 s, expanded 77
+    SlightRight 8° exit 0 at 153 m -> Rondo Krzysztofa Jakuba Putry Wicemarszałka Sejmu RP
+    Roundabout -138° exit 2 at 438 m -> Aleja Tysiąclecia Państwa Polskiego
+    Right 60° exit 0 at 1003 m -> Wileńska
+    Right 89° exit 0 at 1102 m -> Lidzka
+    Arrive 0° exit 0 at 1152 m -> Lidzka
+G10 Andersa->Motoszko: 804,0 m (OK), 4 man (OK), cost 84 s, expanded 27
+    SlightRight 8° exit 0 at 153 m -> Rondo Krzysztofa Jakuba Putry Wicemarszałka Sejmu RP
+    Roundabout -138° exit 2 at 438 m -> Aleja Tysiąclecia Państwa Polskiego
+    Right 90° exit 0 at 799 m -> Michała Motoszko
+    Arrive 0° exit 0 at 804 m -> Michała Motoszko
+G11 Andersa->Racławicka: 1302,9 m (OK), 5 man (OK), cost 142 s, expanded 79
+    SlightRight 8° exit 0 at 153 m -> Rondo Krzysztofa Jakuba Putry Wicemarszałka Sejmu RP
+    Roundabout -138° exit 2 at 438 m -> Aleja Tysiąclecia Państwa Polskiego
+    Right 86° exit 0 at 1262 m -> Racławicka
+    Left -90° exit 0 at 1285 m -> Racławicka
+    Arrive 0° exit 0 at 1303 m -> Racławicka
+G12 Andersa->Skidelska: 1148,6 m (OK), 4 man (OK), cost 152 s, expanded 98
+    SlightRight 8° exit 0 at 153 m -> Rondo Krzysztofa Jakuba Putry Wicemarszałka Sejmu RP
+    Roundabout -138° exit 2 at 438 m -> Aleja Tysiąclecia Państwa Polskiego
+    Right 82° exit 0 at 869 m -> Skidelska
+    Arrive 0° exit 0 at 1149 m -> Skidelska
+G13 Andersa->Wołkowyska: 1262,8 m (OK), 6 man (OK), cost 186 s, expanded 150
+    SlightRight 8° exit 0 at 153 m -> Rondo Krzysztofa Jakuba Putry Wicemarszałka Sejmu RP
+    Roundabout -138° exit 2 at 438 m -> Aleja Tysiąclecia Państwa Polskiego
+    Right 60° exit 0 at 1003 m -> Wileńska
+    Left -88° exit 0 at 1140 m -> Grodzieńska
+    Right 89° exit 0 at 1170 m -> Kowieńska
+    Arrive 0° exit 0 at 1263 m -> Wołkowyska
+G14 Andersa->Bełzy: 1748,3 m (OK), 5 man (OK), cost 185 s, expanded 163
+    SlightRight 8° exit 0 at 153 m -> Rondo Krzysztofa Jakuba Putry Wicemarszałka Sejmu RP
+    Roundabout -138° exit 2 at 438 m -> Aleja Tysiąclecia Państwa Polskiego
+    Left -93° exit 0 at 1489 m -> Kombatantów
+    Left -53° exit 0 at 1668 m -> Władysława Bełzy
+    Arrive 0° exit 0 at 1748 m -> Władysława Bełzy
+G15 Tysiaclecia->Andersa: 3185,4 m (OK), 4 man (OK), cost 265 s, expanded 386
+    SlightRight 26° exit 0 at 863 m -> 
+    SlightRight 15° exit 0 at 1895 m -> Rondo Pamięci Bieżeństwa 1915 roku
+    Roundabout -179° exit 4 at 2172 m -> Generała Władysława Andersa
+    Arrive 0° exit 0 at 3185 m -> Generała Władysława Andersa
+G16 Kombatantow->Tysiaclecia: 127,7 m (OK), 2 man (OK), cost 42 s, expanded 22
+    UTurn -265° exit 0 at 102 m -> Aleja Tysiąclecia Państwa Polskiego
+    Arrive 0° exit 0 at 128 m -> Aleja Tysiąclecia Państwa Polskiego
+G17 Sokolska->Andersa: 3266,5 m (OK), 5 man (OK), cost 284 s, expanded 395
+    Left -88° exit 0 at 77 m -> Aleja Tysiąclecia Państwa Polskiego
+    SlightRight 26° exit 0 at 944 m -> 
+    SlightRight 15° exit 0 at 1976 m -> Rondo Pamięci Bieżeństwa 1915 roku
+    Roundabout -179° exit 4 at 2253 m -> Generała Władysława Andersa
+    Arrive 0° exit 0 at 3266 m -> Generała Władysława Andersa
+G18 man[0]: TURN-MISMATCH, expected -89,9°, actual -92,50779°, tolerance 2,5°
+G18 BitwyBialostockiej->Andersa: 1075,8 m (OK), 2 man (MAN-MISMATCH), cost 95 s, expanded 38
+    Roundabout -93° exit 3 at 83 m -> Generała Władysława Andersa
+    Arrive 0° exit 0 at 1076 m -> Generała Władysława Andersa
+G19 Wileńska->Kombatantow: 656,4 m (OK), 3 man (OK), cost 86 s, expanded 60
+    Right 113° exit 0 at 79 m -> Aleja Tysiąclecia Państwa Polskiego
+    Left -93° exit 0 at 555 m -> Kombatantów
+    Arrive 0° exit 0 at 656 m -> Kombatantów
+G20 Grodzieńska->Kombatantow: 588,2 m (OK), 2 man (OK), cost 95 s, expanded 52
+    Left -93° exit 0 at 487 m -> Kombatantów
+    Arrive 0° exit 0 at 588 m -> Kombatantów
+G21 Skidelska->lacznik Andersa/Maczka: 3130,1 m (OK), 7 man (OK), cost 304 s, expanded 386
+    Left -85° exit 0 at 50 m -> Wileńska
+    Left -63° exit 0 at 226 m -> Aleja Tysiąclecia Państwa Polskiego
+    SlightRight 26° exit 0 at 613 m -> 
+    SlightRight 15° exit 0 at 1645 m -> Rondo Pamięci Bieżeństwa 1915 roku
+    Roundabout -179° exit 4 at 1922 m -> Generała Władysława Andersa
+    SlightRight 8° exit 0 at 3088 m -> 
+    Arrive 0° exit 0 at 3130 m -> 
+G22 Wołkowyska->Andersa: 3397,6 m (OK), 5 man (OK), cost 320 s, expanded 386
+    Left -67° exit 0 at 313 m -> Aleja Tysiąclecia Państwa Polskiego
+    SlightRight 26° exit 0 at 1075 m -> 
+    SlightRight 15° exit 0 at 2107 m -> Rondo Pamięci Bieżeństwa 1915 roku
+    Roundabout -179° exit 4 at 2384 m -> Generała Władysława Andersa
+    Arrive 0° exit 0 at 3398 m -> Generała Władysława Andersa
+G23 Bełzy->Tysiaclecia: 285,9 m (OK), 3 man (OK), cost 65 s, expanded 45
+    Right 53° exit 0 at 80 m -> Kombatantów
+    UTurn -265° exit 0 at 260 m -> Aleja Tysiąclecia Państwa Polskiego
+    Arrive 0° exit 0 at 286 m -> Aleja Tysiąclecia Państwa Polskiego
+G24 Lidzka->Putry: 791,2 m (OK), 5 man (OK), cost 140 s, expanded 125
+    Left -89° exit 0 at 50 m -> Wileńska
+    Left -63° exit 0 at 159 m -> Aleja Tysiąclecia Państwa Polskiego
+    SlightRight 6° exit 0 at 546 m -> Aleja Tysiąclecia Państwa Polskiego
+    Roundabout 0° exit 3 at 594 m -> Rondo Krzysztofa Jakuba Putry Wicemarszałka Sejmu RP
+    Arrive 0° exit 0 at 791 m -> Rondo Krzysztofa Jakuba Putry Wicemarszałka Sejmu RP
+G25 Kowieńska->Bieżeństwo: 3000,2 m (OK), 10 man (OK), cost 339 s, expanded 423
+    Left -89° exit 0 at 11 m -> Grodzieńska
+    Right 88° exit 0 at 41 m -> Wileńska
+    Left -63° exit 0 at 188 m -> Aleja Tysiąclecia Państwa Polskiego
+    SlightRight 26° exit 0 at 576 m -> 
+    SlightRight 15° exit 0 at 1608 m -> Rondo Pamięci Bieżeństwa 1915 roku
+    Roundabout -93° exit 3 at 1885 m -> 
+    Right 92° exit 0 at 1994 m -> 
+    Right 96° exit 0 at 2479 m -> Stefana Batorego
+    SlightRight 0° exit 0 at 2717 m -> Generała Władysława Andersa
+    Arrive 0° exit 0 at 3000 m -> Generała Władysława Andersa
+G26 Andersa->Bieżeństwo: 3003,0 m (OK), 8 man (OK), cost 303 s, expanded 413
+    SlightRight 8° exit 0 at 153 m -> Rondo Krzysztofa Jakuba Putry Wicemarszałka Sejmu RP
+    Roundabout -179° exit 3 at 438 m -> 
+    SlightRight 15° exit 0 at 1611 m -> Rondo Pamięci Bieżeństwa 1915 roku
+    Roundabout -93° exit 3 at 1888 m -> 
+    Right 92° exit 0 at 1997 m -> 
+    Right 96° exit 0 at 2481 m -> Stefana Batorego
+    SlightRight 0° exit 0 at 2719 m -> Generała Władysława Andersa
+    Arrive 0° exit 0 at 3003 m -> Generała Władysława Andersa
+G27 Kombatantow->Bieżeństwo: 3372,2 m (OK), 8 man (OK), cost 328 s, expanded 423
+    Right 89° exit 0 at 90 m -> Aleja Tysiąclecia Państwa Polskiego
+    SlightRight 26° exit 0 at 948 m -> 
+    SlightRight 15° exit 0 at 1980 m -> Rondo Pamięci Bieżeństwa 1915 roku
+    Roundabout -93° exit 3 at 2257 m -> 
+    Right 92° exit 0 at 2366 m -> 
+    Right 96° exit 0 at 2851 m -> Stefana Batorego
+    SlightRight 0° exit 0 at 3089 m -> Generała Władysława Andersa
+    Arrive 0° exit 0 at 3372 m -> Generała Władysława Andersa
+G28 Świsłocka->Kombatantow: 757,4 m (OK), 4 man (OK), cost 118 s, expanded 74
+    Left -89° exit 0 at 51 m -> Wileńska
+    Right 113° exit 0 at 180 m -> Aleja Tysiąclecia Państwa Polskiego
+    Left -93° exit 0 at 656 m -> Kombatantów
+    Arrive 0° exit 0 at 757 m -> Kombatantów
+G29 Łańcucka->Putry: 1222,1 m (OK), 5 man (OK), cost 184 s, expanded 183
+    Right 90° exit 0 at 88 m -> Aleja Tysiąclecia Państwa Polskiego
+    Left -67° exit 0 at 215 m -> Aleja Tysiąclecia Państwa Polskiego
+    SlightRight 6° exit 0 at 977 m -> Aleja Tysiąclecia Państwa Polskiego
+    Roundabout 0° exit 3 at 1025 m -> Rondo Krzysztofa Jakuba Putry Wicemarszałka Sejmu RP
+    Arrive 0° exit 0 at 1222 m -> Rondo Krzysztofa Jakuba Putry Wicemarszałka Sejmu RP
+G30 Andersa3->Motoszko: 1454,1 m (OK), 4 man (OK), cost 125 s, expanded 62
+    SlightRight 8° exit 0 at 803 m -> Rondo Krzysztofa Jakuba Putry Wicemarszałka Sejmu RP
+    Roundabout -138° exit 2 at 1089 m -> Aleja Tysiąclecia Państwa Polskiego
+    Right 90° exit 0 at 1449 m -> Michała Motoszko
+    Arrive 0° exit 0 at 1454 m -> Michała Motoszko
+G31 Tysiaclecia2->Kombatantow: 1256,4 m (OK), 4 man (OK), cost 142 s, expanded 99
+    UTurn -173° exit 0 at 59 m -> Aleja Tysiąclecia Państwa Polskiego
+    Roundabout -28° exit 1 at 144 m -> Aleja Tysiąclecia Państwa Polskiego
+    Left -93° exit 0 at 1155 m -> Kombatantów
+    Arrive 0° exit 0 at 1256 m -> Kombatantów
+G32 Kombatantow2->Wileńska: 715,9 m (OK), 3 man (OK), cost 92 s, expanded 84
+    Right 89° exit 0 at 139 m -> Aleja Tysiąclecia Państwa Polskiego
+    Left -117° exit 0 at 620 m -> Wileńska
+    Arrive 0° exit 0 at 716 m -> Wileńska
+G33 Andersa->Racławicka2: 3579,9 m (OK), 7 man (OK), cost 314 s, expanded 242
+    SlightRight 15° exit 0 at 986 m -> Rondo Pamięci Bieżeństwa 1915 roku
+    Roundabout -179° exit 4 at 1263 m -> Generała Władysława Andersa
+    SlightRight 8° exit 0 at 2430 m -> Rondo Krzysztofa Jakuba Putry Wicemarszałka Sejmu RP
+    Roundabout -138° exit 2 at 2715 m -> Aleja Tysiąclecia Państwa Polskiego
+    Right 86° exit 0 at 3539 m -> Racławicka
+    Left -90° exit 0 at 3562 m -> Racławicka
+    Arrive 0° exit 0 at 3580 m -> Racławicka
+G34 Grodzieńska->Wileńska: 69,5 m (OK), 2 man (OK), cost 22 s, expanded 5
+    Right 88° exit 0 at 15 m -> Wileńska
+    Arrive 0° exit 0 at 69 m -> Wileńska
+G35 Wileńska->Skidelska: 133,2 m (OK), 2 man (OK), cost 36 s, expanded 7
+    Right 85° exit 0 at 84 m -> Skidelska
+    Arrive 0° exit 0 at 133 m -> Skidelska
+G36 Putry->Bieżeństwo: 2440,6 m (OK), 6 man (OK), cost 238 s, expanded 300
+    SlightRight 15° exit 0 at 1048 m -> Rondo Pamięci Bieżeństwa 1915 roku
+    Roundabout -93° exit 3 at 1325 m -> 
+    Right 92° exit 0 at 1435 m -> 
+    Right 96° exit 0 at 1919 m -> Stefana Batorego
+    SlightRight 0° exit 0 at 2157 m -> Generała Władysława Andersa
+    Arrive 0° exit 0 at 2441 m -> Generała Władysława Andersa
+golden: 36 planned, 1 mismatches
+--- timing / GC ---
+plan: 1,203 ms/plan, expanded 303; 20 plans + 2000 updates: 0 B GC
+FAILURES PRESENT

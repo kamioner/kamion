@@ -8914,3 +8914,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 - codex-audyt-codex-s25 GIS, dalej dotnet run --project artifacts/codex-audyt-codex-s25
 
 - codex-audyt-codex-s25 Fizyka i proby .NET, dalej git ls-tree -rl HEAD
+
+- codex-audyt-codex-s25 Pomiar repo, KTL i G18, dalej git diff --stat 47c22d2d
