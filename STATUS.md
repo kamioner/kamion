@@ -8609,3 +8609,6 @@ Dalej: Get-ChildItem game/Assets/_Project/Tests/EditMode -Filter B*.cs | Select-
 
 B-8312 · NUnit Game.Tests.B8312Tests, 5 przypadków.
 Dalej: dotnet run --project "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g107-b8312-s25/proba"
+
+B-8312 · Offline 22/22, budżety 77/77, raport artifacts/codex-g107-b8312-s25/WYNIKI.md. Unity UNVERIFIED (D107).
+Dalej po odbiorze fali: Select-String -Path $plikXmlEditMode -Pattern 'Game.Tests.B8312Tests'
