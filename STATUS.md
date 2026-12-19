@@ -8598,3 +8598,6 @@ Dalej: git diff --check -- game/Assets/_Project/Gameplay
 
 B-7904 — model w jednym przebiegu, suma Int64, wynik Int32, opcjonalny limit wolnych gniazd.
 Dalej: dotnet test artifacts/codex-g103-b7904-s25/proba
+
+B-7904 — Game.Tests.EditMode.B7904Tests, .NET 19/19, 85 asercji. Unity UNVERIFIED.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
