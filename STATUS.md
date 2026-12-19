@@ -6,6 +6,9 @@
 - Krok 2. Cache F:\kamion-archiwum\cache-prep\<id> dla 105/105 kafli. Skopiowano 460 unikalnych plików, 18 220 707 451 B, 1078 dowiązań twardych. SHA OK 460/460, w tym fallback 2022 dla grajewo-04 i paczki 2805. Czas 1002 s.
 - Następny krok: `"/c/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd" -X utf8 -B artifacts/codex-korytarze-dokoncz-s25/make_tasks.py`
 
+- Krok 3. Utworzono 105 `tile-<id>-s25/task.md` (ADR 0962–1066). Dopisano 35/35/35 do queue-grok/mistral/helium. GIS 77/77 w 117,11 s. Raport: `artifacts/codex-korytarze-dokoncz-s25/WYNIKI.md` (kopia w repo głównym). Bez build_world.
+- Następny krok dla lidera: `git merge --no-ff codex-korytarze-dokoncz-s25`, potem start kolejki `tile-<id>-s25` z cache `F:\kamion-archiwum\cache-prep\<id>`.
+
 ## codex-g110-b8608-s25 · B-8608 Dodatkowy odbiór
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md oraz docs/owner/BACKLOG-S105.md. Brak LibraryRunDetour i B8608Tests. Jedyna zależność zewnętrzna: CargoFit.cs (tylko odczyt).
