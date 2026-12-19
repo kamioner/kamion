@@ -8595,3 +8595,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 ## B-7904 — rozpoznanie
 Baza 2024b15372, brak BACKLOG-S98 i modelu. CargoFit zwraca trzy werdykty. D107 offline.
 Dalej: git diff --check -- game/Assets/_Project/Gameplay
+
+B-7904 — model w jednym przebiegu, suma Int64, wynik Int32, opcjonalny limit wolnych gniazd.
+Dalej: dotnet test artifacts/codex-g103-b7904-s25/proba
