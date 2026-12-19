@@ -8570,3 +8570,5 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-7015. Model rozlicza sztuki w kolejności wejścia i sprawdza sumy w checked. Przed zmianą brak modelu i testów.
 Następnie: New-Item -ItemType Directory -Force C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g94-b7015-s25/proba
+B-7015. Dodano 5 przypadków NUnit EditMode, w tym przepełnienie obu niezależnych sum.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/DetourDeposit.cs,game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Tests/EditMode/B7015Tests.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g94-b7015-s25/proba
