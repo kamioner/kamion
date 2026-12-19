@@ -8609,3 +8609,6 @@ Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Pro
 
 B-8403 — 6 przypadków NUnit, kopie źródeł w proba.
 Następnie: dotnet run --project artifacts/codex-g108-b8403-s25/proba
+
+B-8403 — offline 6/6, 33 asercje, budżety 77/77. Raport artifacts/codex-g108-b8403-s25/WYNIKI.md. Unity UNVERIFIED.
+Następnie lider po integracji i zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
