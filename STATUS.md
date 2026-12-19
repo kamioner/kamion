@@ -2,7 +2,8 @@
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S118.md oraz CargoFit.cs. Brak FloorballRinkRelease i B9910Tests.
 - Krok 2. Zapisano `game/Assets/_Project/Gameplay/FloorballRinkRelease.cs` i `.meta` (GUID `ad06ca7d4bb740b2a6104235c7556a93`, unikalny). Model wyznacza pierwszą minutę kompletu kategorii po odbiorach częściowych, wypisuje braki dla niegotowych, zapisuje `ClosingReceiptId` i `ClosedCategories`, sprawdza `CargoFit` przed walidacją, rozróżnia `FitBlocked` / `InvalidData` / `Evaluated`, chroni przed przepełnieniem przez odliczanie pozostałego zapotrzebowania, zachowuje kolejność zdarzeń dla tej samej minuty i sortuje pozostałe remisy ordinal.
-- Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9910Tests.cs` oraz `.meta`, potem zbudować i uruchomić testy offline w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g123-b9910-s25\proba`.
+- Krok 3. Zapisano `game/Assets/_Project/Tests/EditMode/B9910Tests.cs` i `.meta` (GUID `27be821df4134cbf9e320398a51928b1`, unikalny), 7 przypadków NUnit EditMode. Unity nie uruchamiano (D107).
+- Następny krok: zbudować i uruchomić testy offline w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g123-b9910-s25\proba` przez `dotnet build` / `dotnet run`.
 
 ## codex-g121-b9715-s25 · B-9715 Kursy na przełomie dnia
 
