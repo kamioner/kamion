@@ -34,6 +34,7 @@ while true; do
   [ -s $Q ] || { sleep 60; continue; }
   [ "$(running)" -ge "$MAXALT" ] && { sleep 30; continue; }
   x=$(head -1 $Q); sed -i 1d $Q; [ -z "$x" ] && continue
+  case $x in tile-*) t=0; for m in artifacts/lead-s25/alt-*-jobs.txt; do for y in $(grep "^tile-" $m); do tail -n1 artifacts/$y/cli.status 2>/dev/null | grep -q "^exit" || t=$((t+1)); done; done; if [ $t -ge ${MAXTILES:-10} ]; then echo $x >> $Q; sleep 60; continue; fi;; esac
   echo $x >> $MINE
   ( echo "$(date +%T) $(pwsh -NoProfile -File scripts/cli-jobs/start-job.ps1 -Name $x -Tool $TOOL ${MODEL:+-Model $MODEL} -MaxPrice 50 -TimeLimit 7200 2>&1 | tail -1) (alt-$QNAME)" >> $LOG ) &
   sleep 10
