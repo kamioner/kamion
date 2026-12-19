@@ -8914,3 +8914,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 ## B-10212 · codex-g126-b10212-s25
 - Wznowienie po git merge main do c0d24d55de. Brak modelu i wcześniejszego WIP karty.
 - Dalej sprawdzić kontrakt przed implementacją przez `Get-Content game/Assets/_Project/Gameplay/CargoFit.cs`.
+- Model Plan sprawdza palety, zapasy, oba odcinki i okno wydania. Trzy wyniki operacyjne, błędy danych przez wyjątki.
+- Dalej przygotować testy i sprawdzić zmiany przez `git diff --cached --check`.
