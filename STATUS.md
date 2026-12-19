@@ -8591,3 +8591,6 @@ Następnie: dotnet run --project artifacts/codex-g96-b7205-s25/proba
 
 B-7205: PASS 46/46 offline, GIS 77/77. Unity UNVERIFIED, 10 przypadków do odbioru XML.
 Następnie: Get-Content artifacts/codex-g96-b7205-s25/WYNIKI.md
+
+B-7205: wyłączono z indeksu 2 pliki tymczasowe SDK.
+Następnie: git diff --stat b1597da884 HEAD
