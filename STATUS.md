@@ -8718,3 +8718,14 @@ Po merge main (419c2ea606) zarezerwowano B-8701–8715 dla S106. Następnie spra
 WIP S106 i 15 kart D107 gotowe. Następnie (Get-Content artifacts/codex-game-triage111-s25/sciezki.txt | Sort-Object -Unique).Count i kontrola kolizji.
 
 Fala 111 zlecona. Poprawiono opis S106, 60 wolnych ścieżek, 15 zleceń, GIS 77/77. Po integracji lider sprawdza komplet plików poleceniem Get-Content artifacts/codex-game-triage111-s25/sciezki.txt | ForEach-Object { git cat-file -e HEAD:$_ } przed D107.
+
+B-8505: git merge main, fast-forward do 6846d1333a. Brak wcześniejszego modelu i testów.
+Następnie: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
+B-8505: model z kontrolą CargoFit, walidacją i iteracyjną zmianą przydziałów. Kolejność ordinal.
+Następnie: dotnet new console -o artifacts/codex-g109-b8505-s25/proba --no-restore
+B-8505: 6 przypadków NUnit EditMode i kopie źródeł do próby offline.
+Następnie: dotnet build artifacts/codex-g109-b8505-s25/proba
+B-8505: .NET 10 bez ostrzeżeń, 2075 asercji OK, 512 grafów, oba GUID unikalne.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-8505: 77 testów GIS OK. Raport i próba w artifacts/codex-g109-b8505-s25. Unity UNVERIFIED.
+Następnie lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
