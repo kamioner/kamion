@@ -8799,3 +8799,8 @@ Release SDK 10.0.404 bez błędów i ostrzeżeń. Offline 34/34.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 GIS 77/77. Raport i logi w C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g110-b8602-s25. Unity UNVERIFIED, odbiór zbiorczy XML.
 Następnie lider: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+## codex-g111-b8704-s25 · B-8704 Schłodzenie przed załadunkiem
+
+- Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S106 (B-8704). CargoFit tylko odczyt. Zapisano `game/Assets/_Project/Gameplay/DairyHaulPrecool.cs` (GUID 4d1fb54e7f2546738ea3952b127bc315) i `game/Assets/_Project/Tests/EditMode/B8704Tests.cs` (GUID 30ab5f0b74fe4dae96dd5bce8634e00b), 8 przypadków NUnit. Commit 8fbe2511ad.
+- Następny krok: `dotnet run --project artifacts/codex-g111-b8704-s25/proba -c Release` (próba offline kopii modelu i CargoFit przez .NET SDK).
