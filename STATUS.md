@@ -8588,3 +8588,6 @@ Dalej: dotnet new console -o C:/Users/matma/Documents/Claude/kamion/artifacts/co
 
 B-7801 — przygotowano 13 przypadków NUnit EditMode oraz projekt konsoli SDK.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/MiniGolfLayout.cs,game/Assets/_Project/Gameplay/CargoFit.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g102-b7801-s25/proba
+
+B-7801 — e8f51f4893, offline 13/13, 138 asercji, GIS 77/77. Raport C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g102-b7801-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej dla lidera po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
