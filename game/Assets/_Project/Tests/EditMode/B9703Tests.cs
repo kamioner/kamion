@@ -202,6 +202,13 @@ namespace Game.Tests.EditMode
             CollectionAssert.AreEqual(originalHalls, halls);
             CollectionAssert.AreEqual(originalClasses, classes);
             CollectionAssert.AreEqual(originalMatches, matches);
+        }
+
+        [Test]
+        public void ZeroDemandEmptyMatchesAndInt64LimitStayPacked()
+        {
+            var halls = TypicalHalls();
+            var classes = TypicalClasses();
 
             var max = TableTennisBallTubes.Plan(Pallets, halls,
                 new[] { new BallClass("trening", 2) },
