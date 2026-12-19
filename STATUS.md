@@ -8594,3 +8594,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-8106: Model OrchardRootWrap, walidacja i przydzial z niedoborami. BACKLOG-S100 brak w bazie.
 Nastepnie: git diff --check; dotnet --version
+
+B-8106: 6 metod NUnit EditMode i kopie do proby D107.
+Nastepnie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g105-b8106-s25\proba
