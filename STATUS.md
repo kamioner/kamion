@@ -8811,3 +8811,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
 ### B-9109 · codex-g115-b9109-s25
 Przeczytano CLAUDE.md, AGENT-RULES.md, docs/06, D102–D107 i BACKLOG-S110.md. Dodano model `Game.Gameplay.EventHireDeadline` (`EventHireDeadline.cs` + `.meta`, guid `a9a3eeae8c4245a092640b92ee2d77b9`, unikalny, czysty C# bez zależności od innych kart).
 Następnie: dodać testy EditMode `Game.Tests.EditMode.B9109Tests` + `.meta` i zweryfikować offline przez .NET SDK (`git add game/Assets/_Project/Tests/EditMode/B9109Tests.cs*`).
+Dodano 6 przypadków NUnit EditMode w `Game.Tests.EditMode.B9109Tests` (`B9109Tests.cs` + `.meta`, guid `4266175436354fa3a10e6b7ef0a2f4f9`, unikalny).
+Następnie: zbudować i uruchomić próbę offline w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g115-b9109-s25\proba` przez .NET SDK (`dotnet build C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g115-b9109-s25\proba -c Release -warnaserror`).
