@@ -8777,3 +8777,5 @@ Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g120-b
 ### B-8602 · codex-g110-b8602-s25
 Sprawdzono S105, D102–107 i CargoFit. Brak modelu i testów na starcie.
 Następnie po implementacji: git diff --check
+Model rozdziela braki, nadwyżki i błędy danych. CargoFit przed walidacją.
+Następnie: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g110-b8602-s25\proba --no-restore
