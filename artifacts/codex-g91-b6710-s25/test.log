@@ -1,0 +1,28 @@
+  Trwa określanie projektów do przywrócenia...
+  Przywrócono element C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g91-b6710-s25\artifacts\codex-g91-b6710-s25\proba\Probe.csproj (w 261 ms).
+  Probe -> C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g91-b6710-s25\artifacts\codex-g91-b6710-s25\proba\bin\Debug\net10.0\Probe.dll
+Przebieg testu dla: C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g91-b6710-s25\artifacts\codex-g91-b6710-s25\proba\bin\Debug\net10.0\Probe.dll (.NETCoreApp,Version=v10.0)
+Łączna liczba plików testowych dopasowanych do określonego wzorca: 1.
+NUnit Adapter 4.6.0.0: Test execution started
+Running all tests in C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g91-b6710-s25\artifacts\codex-g91-b6710-s25\proba\bin\Debug\net10.0\Probe.dll
+   NUnit3TestExecutor discovered 14 of 14 NUnit test cases using Current Discovery mode, Non-Explicit run
+  Powodzenie FirstStopInRouteWinsEvenWhenLaterObstacleHasSmallerId [22 ms]
+  Powodzenie FitGatesOperation(-1,Unknown) [< 1 ms]
+  Powodzenie FitGatesOperation(9,Unknown) [< 1 ms]
+  Powodzenie FitGatesOperation(0,Incompatible) [< 1 ms]
+  Powodzenie FitGatesOperation(2,Incompatible) [< 1 ms]
+  Powodzenie InvalidManifestTakesPriorityOverBlockage("1","A") [< 1 ms]
+  Powodzenie InvalidManifestTakesPriorityOverBlockage(" ","A") [< 1 ms]
+  Powodzenie InvalidManifestTakesPriorityOverBlockage(null,"A") [< 1 ms]
+  Powodzenie InvalidManifestTakesPriorityOverBlockage("3",null) [< 1 ms]
+NUnit Adapter 4.6.0.0: Test execution complete
+  Powodzenie InvalidManifestTakesPriorityOverBlockage("3","z") [< 1 ms]
+  Powodzenie OrdinalTieUsesOnlyExposedObstacles(True) [< 1 ms]
+  Powodzenie OrdinalTieUsesOnlyExposedObstacles(False) [< 1 ms]
+  Powodzenie RejectsMalformedRouteAndStacks [< 1 ms]
+  Powodzenie UnloadsAcrossStacksAndSkipsEmptyStop [< 1 ms]
+
+Przebieg testu zakończony powodzeniem.
+Łączna liczba testów: 14
+     Zakończone pomyślnie: 14
+ Łączny czas: 2,0444 Sekundy
