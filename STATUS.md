@@ -8614,3 +8614,6 @@ Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 ### tile-podlaskie-062-099-r3-s25 — CheckOnly 0, 12 plików, karta 461
 Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-062-099 -CacheRoot F:\kamion-archiwum\cache-prep\podlaskie-062-099 -DetachDerived
+
+### tile-podlaskie-062-099-r3-s25 — Staging 0 po przejściu na fizyczną ścieżkę E, SHA maski zgodne
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-062-099 --offline-index
