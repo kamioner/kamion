@@ -8595,3 +8595,7 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 ### B-7803 · model
 MiniGolfArch wybiera po tarze, obrocie i ID. Luz na 6 stronach, obliczenia w long.
 Następnie w PowerShell: New-Item -ItemType Directory -Force artifacts/codex-g102-b7803-s25/proba
+
+### B-7803 · NUnit
+8 przypadków Game.Tests.EditMode.B7803Tests gotowych do odbioru D107.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/MiniGolfArch.cs artifacts/codex-g102-b7803-s25/proba/
