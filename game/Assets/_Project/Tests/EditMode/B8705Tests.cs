@@ -93,7 +93,7 @@ namespace Game.Tests.EditMode
             Assert.AreEqual(Outcome.InvalidData, Find(Both, 0, -5, new[] { ok }).Status);
             Assert.AreEqual(Outcome.InvalidData, Find(Both, 0, 10, null).Status);
             Assert.AreEqual(Outcome.InvalidData,
-                Find(Both, 0, 10, new[] { new Ramp("C", 0, 100, null) }).Status);
+                Find(Both, 0, 10, new[] { Ramp("C", 0, 100, null) }).Status);
             foreach (var bad in new[]
             {
                 Ramp(" ", 0, 100),

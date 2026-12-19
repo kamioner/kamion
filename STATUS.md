@@ -3,6 +3,9 @@
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107, BACKLOG-S106 (B-8705). Zapisano `game/Assets/_Project/Gameplay/DairyHaulDock.cs` (GUID `857ded80fc6c4dda9dc650aa2e648479`) i `game/Assets/_Project/Tests/EditMode/B8705Tests.cs` (GUID `e0322237a178420d9ccf3acb13795487`), 8 przypadków NUnit. Najwcześniejszy wolny przedział [start, start+czas) w godzinach rampy po przyjeździe; blokady scalane; koniec na granicy blokady/okna OK; remisy po ID ordinal; CargoFit(Pallets|Refrigeration) przed walidacją. Unity nieuruchamiane (D107).
 - Następny krok: `dotnet run --project artifacts/codex-g111-b8705-s25/proba -c Release` (próba offline) + `dotnet build artifacts/codex-g111-b8705-s25/CompileTests.csproj -c Release`.
 
+- Krok 2. Próba offline zielona: `PASS total assertions: 61` (exit 0). Kompilacja B8705Tests vs NUnit 3.14.0: 0 błędów / 0 ostrzeżeń. GIS: 77/77 passed w 159,00 s. Poprawiono konstruktor Ramp w próbie i teście (null lista blokad). Raport: artifacts/codex-g111-b8705-s25/WYNIKI.md, sha256.txt. Unity UNVERIFIED (D107).
+- Następny krok dla lidera: `git merge --no-ff codex-g111-b8705-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (8 przypadków B8705Tests w artifacts/tests/*.xml).
+
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S115. Brak ShuttleCourtRelease i B9611Tests. Model: pierwsza minuta kompletu kategorii kortu po odbiorach częściowych; niegotowe z brakami. CargoFit tylko odczyt.
