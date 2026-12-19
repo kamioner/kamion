@@ -8570,3 +8570,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-7013: Model odbioru z kontrolą CargoFit i dwiema przyczynami pozostawienia. Baza 1d4ce4c9.
 Następnie: dotnet new console -o artifacts/codex-g94-b7013-s25/proba --no-restore
+
+B-7013: Przygotowano 8 przypadków NUnit EditMode bez uruchamiania Unity.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/DetourCollect.cs artifacts/codex-g94-b7013-s25/proba
