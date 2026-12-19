@@ -8573,3 +8573,6 @@ B-6902 · Offline 91/91, GIS 77/77, C:/Users/matma/Documents/Claude/kamion/artif
 
 B-7203 | Model grupuje obie strony według filii i mm, kontroluje Int64 i CargoFit.
 Dalej: git diff --check && dotnet --version
+
+B-7203 | Przygotowano 7 przypadków NUnit bez startu Unity.
+Dalej: dotnet new console -o artifacts/codex-g96-b7203-s25/proba --no-restore
