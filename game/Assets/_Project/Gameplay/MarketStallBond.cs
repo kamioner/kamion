@@ -329,9 +329,7 @@ namespace Game.Gameplay
 
                     // Limit klubu jest domknięty: naliczenie dokładnie do limitu jest OK.
                     if (deposit > club.LimitGrosz - openTotal)
-                        return (fit.Status, Outcome.Infeasible,
-                            $"Event '{bondEvent.Id}' would raise open bonds to {SaturatingAdd(openTotal, deposit)} grosz, " +
-                            $"above the club limit {club.LimitGrosz}.", null);
+                        return (fit.Status, Outcome.Infeasible, null);
 
                     openTotal += deposit;
                     chargedTotal = SaturatingAdd(chargedTotal, deposit);
@@ -357,9 +355,7 @@ namespace Game.Gameplay
                         return Invalid($"Event '{bondEvent.Id}' returns stall '{bondEvent.StallId}' as renter " +
                             $"'{bondEvent.RenterId}' but it was issued to '{open.RenterId}'.");
                     if (bondEvent.Minute <= open.IssueMinute)
-                        return (fit.Status, Outcome.Infeasible,
-                            $"Event '{bondEvent.Id}' closes an empty rental window " +
-                            $"[{open.IssueMinute}, {bondEvent.Minute}).", null);
+                        return (fit.Status, Outcome.Infeasible, null);
 
                     openByStall.Remove(bondEvent.StallId);
                     openTotal -= open.DepositGrosz;

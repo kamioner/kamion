@@ -57,7 +57,7 @@
 - Krok 2. Zapisano ShuttleCourtRelease.cs (GUID fe7773ca13eb4ed494f9978640ab5756). Odbiory częściowe schodzą z zapotrzebowania kortu; pierwsza minuta kompletu; niegotowe z brakami ordinal. CargoFit przed walidacją.
 - Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9611Tests.cs` oraz `.meta`.
 
-- Krok 3. Zapisano B9611Tests.cs (GUID de30c87e6c904374b1a48d08b00b3ea1), 7 przypadków NUnit. Offline 7/7 i 43/43 asercji. Unity nie uruchamiano.
+- Krok 3. Zapisano B9611Tests.cs (GUID de30c87e6c904374b1a48d08b00b3ea1), 8 przypadków NUnit. Offline 7/7 i 43/43 asercji. Unity nie uruchamiano.
 - Następny krok: `dotnet build artifacts/codex-g120-b9611-s25/proba -c Release -warnaserror` potem GIS.
 
 - Krok 4. Kompilacja .NET 0/0, offline 43/43, GIS 77/77 w 123,39 s. GUID-y unikalne. Raport: artifacts/codex-g120-b9611-s25/WYNIKI.md. Unity UNVERIFIED.
@@ -8587,7 +8587,7 @@ Następnie: git add game/Assets/_Project/Gameplay/ChessLabels.cs game/Assets/_Pr
 B-5212 | ChessLabels.Compare liczy trzy listy przedziałów po granicach long.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/ChessLabels.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g76-b5212-s25/proba
 
-B-5212 | Przygotowano 7 przypadków NUnit i kopie modelu oraz CargoFit.
+B-5212 | Przygotowano 8 przypadków NUnit i kopie modelu oraz CargoFit.
 Następnie: dotnet run --project artifacts/codex-g76-b5212-s25/proba
 
 B-5212 | .NET 10 Release 0 błędów i ostrzeżeń, 32/32 asercje, GUID unikalne.
@@ -8600,7 +8600,7 @@ B-5306 | Model LoomCrates, stan po poprawnym prefiksie. Dalej: git diff --check 
 B-5306 | NUnit, 8 przypadków. Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g77-b5306-s25/proba -c Release
 B-5306 | .NET 69/69, GIS 77/77. Raport artifacts/codex-g77-b5306-s25/WYNIKI.md. Unity UNVERIFIED. Dalej (lider po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 B-5701 | LanePinSets, pełne wydania według kolejności torów, niedobór bez pobrania. Dalej: git diff --check -- game/Assets/_Project/Tests/EditMode/B5701Tests.cs
-B-5701 | 7 przypadków NUnit. Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g81-b5701-s25/proba -c Release
+B-5701 | 8 przypadków NUnit. Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g81-b5701-s25/proba -c Release
 B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity UNVERIFIED. Dalej (lider po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 B-6107 · Model przecięcia dwóch zmian, walidacja i CargoFit. BACKLOG-S80 nieobecny.
@@ -8735,7 +8735,7 @@ Następny krok lidera po zajęciu slotu przy odbiorze fali: pwsh scripts/test.ps
 B-8907 — Model rzędu i cztery stany wyniku, CargoFit przed walidacją. Następny krok — przygotować testy po sprawdzeniu API.
 Komenda: Get-Content game/Assets/_Project/Gameplay/CycleStageRackOrder.cs
 
-B-8907 — 7 przypadków NUnit, w tym wspólna blokada i powtarzalność. Następna próba offline.
+B-8907 — 8 przypadków NUnit, w tym wspólna blokada i powtarzalność. Następna próba offline.
 Komenda: dotnet --version
 
 B-8907 — .NET 48/48 asercji, GIS 77/77, GUID unikalne. artifacts/codex-g113-b8907-s25/WYNIKI.md. Unity UNVERIFIED.
@@ -8914,5 +8914,7 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 ## codex-g126-b10314-s25 · B-10314 · Kaucje za stoiska wynajmujących
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md (BACKLOG-S122 nie scalony w tym worktree), CargoFit.cs. Wzorzec: RegattaCrateBond.cs / FloorballHelmetPeak.cs + B10202Tests.cs.
-- Krok 2. Zapisano `game/Assets/_Project/Gameplay/MarketStallBond.cs` + `.meta` (GUID `94c738dfecf14b879a7affa992d00f64`, unikalny) oraz `game/Assets/_Project/Tests/EditMode/B10314Tests.cs` + `.meta` (GUID `1db5ce58628e47f59d28ad12771c89f7`, unikalny). Kaucja = taryfa modelu × dzień wydania (dzień = minute/1440), kwoty w groszach PLN; przeterminowane = otwarte z dueMinute <= now; suma otwartych kaucji <= limit klubu (naliczenie dokładnie do limitu OK — próba graniczna); CargoFit.Check(Pallets, declared) przed walidacją; InvalidData vs Infeasible; kolejność zdarzeń zachowana, remisy po ID ordinal; 7 przypadków NUnit. Unity nie uruchamiano (D107).
+- Krok 2. Zapisano `game/Assets/_Project/Gameplay/MarketStallBond.cs` + `.meta` (GUID `94c738dfecf14b879a7affa992d00f64`, unikalny) oraz `game/Assets/_Project/Tests/EditMode/B10314Tests.cs` + `.meta` (GUID `1db5ce58628e47f59d28ad12771c89f7`, unikalny). Kaucja = taryfa modelu × dzień wydania (dzień = minute/1440), kwoty w groszach PLN; przeterminowane = otwarte z dueMinute <= now; suma otwartych kaucji <= limit klubu (naliczenie dokładnie do limitu OK — próba graniczna); CargoFit.Check(Pallets, declared) przed walidacją; InvalidData vs Infeasible; kolejność zdarzeń zachowana, remisy po ID ordinal; 8 przypadków NUnit. Unity nie uruchamiano (D107).
 - Następny krok: próba offline .NET — skopiować model + CargoFit + testy do `artifacts/codex-g126-b10314-s25/proba`, `dotnet run -c Release` (asercje) i `dotnet build` (0 ostrzeżeń), logi + SHA-256 + WYNIKI.md.
+- Krok 3 (weryfikacja offline, D107 — Unity nieuruchamiany): `dotnet run --project artifacts/codex-g126-b10314-s25/proba -c Release` → 8/8 PASS, 203 asercje (offline.log, exit 0); `dotnet build artifacts/codex-g126-b10314-s25/proba/proba.csproj -c Release` → 0 błędów / 0 ostrzeżeń (build.log, build_exit=0). SHA-256 źródeł == kopie w proba (sha256.log); GUID-y unikalne (guid.log). Raport: `artifacts/codex-g126-b10314-s25/WYNIKI.md` (worktree + kopia do main).
+- Następny krok dla lidera: `git merge --no-ff codex-g126-b10314-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 8 przypadków `Game.Tests.EditMode.B10314Tests`; Unity UNVERIFIED do odbioru fali).
