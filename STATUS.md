@@ -8711,5 +8711,8 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 Podlasie 42 — 77 testów zaliczonych, brak cache do usunięcia. Raport i tabela importu gotowe.
 Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-117-079-r3-s25\cli.status'
-`nB-8503 — main 419c2ea606, model wyboru 0/1 i walidacja CargoFit.
+
+B-8503 — main 419c2ea606, model wyboru 0/1 i walidacja CargoFit.
 Następnie: Get-Content game/Assets/_Project/Gameplay/RailExpoBridge.cs
+B-8503 — przygotowano 7 przypadków NUnit EditMode, bez Unity.
+Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g109-b8503-s25/proba
