@@ -17,4 +17,3 @@ Propozycja fali 114. Fikcyjna trasa z zakładu pod Białymstokiem do odbiorców 
 - B-9013 **Powrót pustych stojaków** — Grupuj puste stojaki według typu do limitu sztuk w stosie. Oblicz długość powrotną z pełnej długości pierwszego i przyrostu kolejnych. Model `GlazingRackNest`.
 - B-9014 **Kaucje za stojaki** — Rozlicz wydania i zwroty po numerze stojaka, zwracając pierwotną kaucję i saldo otwartych wydań po każdym zdarzeniu. Model `GlazingRackDeposit`.
 - B-9015 **Dobowy koszt przetrzymania** — Po okresie bezpłatnym podziel najem według północy symulacji. Za każdą rozpoczętą płatną minutę nalicz stawkę i zastosuj osobny dzienny limit na stojak. Model `GlazingRackRent`.
-

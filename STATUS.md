@@ -8660,3 +8660,4 @@ Dalej: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s25/qu
 
 ## g114 — 15 zleceń w kolejce, raport gotowy.
 Dalej po scaleniu: `git ls-tree -r --name-only main | Select-String 'GlazingRack|B90(0[1-9]|1[0-5])Tests'`
+g114 — usunięto pusty wiersz końcowy S109. Kontrola: `git diff --check HEAD~4 HEAD`
