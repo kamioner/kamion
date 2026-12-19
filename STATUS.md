@@ -8681,3 +8681,6 @@ Następny krok — Copy-Item game/Assets/_Project/Gameplay/CragWashBatch.cs,game
 
 B-9210 — 6 przypadków NUnit i kopie do próby D107.
 Następny krok — dotnet test artifacts/codex-g116-b9210-s25/proba/Check.csproj -c Release
+
+B-9210 — .NET 6/6, 37 asercji, GIS 77/77, dwa unikalne GUID. artifacts/codex-g116-b9210-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po zajęciu slotu weryfikuje Game.Tests.EditMode.B9210Tests w XML — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
