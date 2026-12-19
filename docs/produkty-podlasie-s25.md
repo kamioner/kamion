@@ -136,3 +136,6 @@ Dla 062-099 istnieją gałęzie pierwotna i R2. Przed importem ustal z liderem S
 ## Odbiór po audycie bez dostawy
 
 W rundzie 34 nie dodano paczek. Dla ponowionego kafla porównaj pole commit w manifest.json na F z SHA odbieranej gałęzi. Sprawdź również revisions/<SHA>/manifest.json. Jeśli żadna paczka nie odpowiada tej rewizji, wstrzymaj import do czasu archiwizacji po scaleniu. Samo istnienie junctionu na C nie potwierdza dostawy.
+### Wybór katalogów do importu zbiorczego
+
+Listę kafli pobierz z junctionów pod artifacts/produkty-podlasie na C. Na F obok kafli mogą leżeć katalogi robocze zadań, np. codex-podlasie-popraw3-s25. Pomiń je przy imporcie. Obecność manifest.json przez junction potwierdza dostęp do manifestu. Przed kopiowaniem świata wykonaj kontrolę sum i nagłówków z punktu 2.
