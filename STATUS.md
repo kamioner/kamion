@@ -8632,3 +8632,6 @@ Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd too
 
 ## tile-podlaskie-067-106-r3-s25 — QA GIS i budżety 75 OK 2 pominięte, szwy zapisane przed błędem konsoli
 Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-067-105,podlaskie-067-106,podlaskie-067-107
+
+## tile-podlaskie-067-106-r3-s25 — Szwy 12/12 OK, DK64 przez 064-102, próbka za S do odbioru z 067-105
+Następnie: Get-Content artifacts/tile-podlaskie-067-106-r3-s25/seams.md
