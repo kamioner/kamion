@@ -8572,3 +8572,4 @@ B-6902 · 20 przypadków NUnit. Dalej po przygotowaniu próby: dotnet run --proj
 B-6902 · Offline 91/91, GIS 77/77, C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g93-b6902-s25/WYNIKI.md. Unity UNVERIFIED. Po odbiorze fali: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B6902Tests'
 B-7102 · Model i bramka CargoFit, rozliczenie stron według wzoru. Dalej: Get-Content game/Assets/_Project/Gameplay/KilnTileCorners.cs
 B-7102 · 20 przypadków Game.Tests.EditMode.B7102Tests. Dalej po utworzeniu projektu: dotnet run --project artifacts/codex-g95-b7102-s25/proba -c Release
+B-7102 · Offline 1754/1754, GIS 77/77. Raport artifacts/codex-g95-b7102-s25/WYNIKI.md. Unity UNVERIFIED. Po odbiorze: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B7102Tests'
