@@ -8595,3 +8595,7 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 ## codex-game-triage108-s25 · rezerwacja
 B-8401–8415 zarezerwowane po B-8315. S103 wynika z numeracji S97–101. CargoFit dostępny na main ef83f0765a.
 Dalej: git grep -i IceCream -- game/Assets docs/owner
+
+## G108 · S103
+Propozycja 15 niezależnych modeli transportu mikrofilmów. D102 i D107 wpisane do zakresu.
+Dalej: Select-String '^## B-' docs/owner/BACKLOG-S103.md
