@@ -8573,3 +8573,6 @@ B-6902 · Offline 91/91, GIS 77/77, C:/Users/matma/Documents/Claude/kamion/artif
 
 B-7114: Model kaucji i klasyfikacja skanów po CargoFit. BACKLOG-S90 brak w gałęzi.
 Następny krok: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/KilnTileDeposit.cs artifacts/codex-g95-b7114-s25/proba
+
+B-7114: Przygotowano NUnit i projekt offline z kopiami.
+Następny krok: dotnet test artifacts/codex-g95-b7114-s25/proba --logger 'console;verbosity=detailed'
