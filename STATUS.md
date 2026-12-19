@@ -8597,3 +8597,6 @@ Dalej: dotnet run --project artifacts/codex-g105-b8109-s25/proba po przygotowani
 
 B-8109: przygotowano 9 metod NUnit w Game.Tests.B8109Tests.
 Dalej: dotnet run --project artifacts/codex-g105-b8109-s25/proba -c Release
+
+B-8109: offline 54/54, GIS 77/77. Raport artifacts/codex-g105-b8109-s25/WYNIKI.md. Unity UNVERIFIED do odbioru fali.
+Dalej (lider po odbiorze): Select-String -Path artifacts/logs/*.xml -Pattern 'Game.Tests.B8109Tests'
