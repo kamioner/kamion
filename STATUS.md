@@ -8563,3 +8563,4 @@ B-5813 · SDK 41/41 asercji, GIS 77/77. Raport artifacts/codex-g82-b5813-s25/WYN
 Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5813Tests'
 B-6811 — Model i walidacja. Dalej: Get-Content game/Assets/_Project/Gameplay/BerryDockSlot.cs przed testami granic.
 B-6811 — 7 przypadków NUnit. Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g92-b6811-s25/proba -c Release
+B-6811 — offline 7/7, 67 asercji, GIS 77/77. Unity UNVERIFIED. Po odbiorze fali: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B6811Tests'
