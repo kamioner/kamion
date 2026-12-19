@@ -8621,3 +8621,5 @@ tile-podlaskie-063-107-r3-s25 — Region offline 20 węzłów 13 krawędzi 118 b
 tile-podlaskie-063-107-r3-s25 — DK63 oba kierunki OK, punkty QA granic. Dalej `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-063-107 --context --refresh-restrictions`
 
 tile-podlaskie-063-107-r3-s25 — Świat z kontekstem i eksport 180 punktów. Dalej `wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-063-107`
+
+tile-podlaskie-063-107-r3-s25 — Kontrola S W bez FAIL, 75 zaliczonych 2 pominięte, prywatny graf nawigacji. Dalej `wgpy.cmd tools/worldgen/qa/junction_topview.py --region podlaskie-063-107 --out artifacts/tile-podlaskie-063-107-r3-s25/junctions`
