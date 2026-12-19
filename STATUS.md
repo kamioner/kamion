@@ -8564,3 +8564,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-6807 — model BerryDoorTime, walidacja i suma otwarć obu skrzydeł. BACKLOG-S87 brak.
 Dalej po dodaniu przypadków i próby: dotnet run --project artifacts/codex-g92-b6807-s25/proba
+
+B-6807 — 14 przypadków NUnit EditMode, przygotowano kopie do próby offline.
+Dalej: dotnet run --project artifacts/codex-g92-b6807-s25/proba
