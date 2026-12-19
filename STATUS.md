@@ -8570,3 +8570,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-7409: model wymiany, CargoFit, szczyt i pierwsze naruszenia. Brak BACKLOG-S93 w tej gałęzi.
 Dalej: Get-Content game/Assets/_Project/Gameplay/BookRelayBranchSwap.cs (przygotowanie prób).
+
+B-7409: 7 przypadków NUnit EditMode, oba GUID sprawdzone przy tworzeniu.
+Dalej: New-Item -ItemType Directory -Force artifacts/codex-g98-b7409-s25/proba
