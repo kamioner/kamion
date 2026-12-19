@@ -8693,3 +8693,6 @@ Dalej (lider po integracji i zajęciu slotu): pwsh scripts/test.ps1 -Platform Ed
 
 B-9412 | Model wydaje całe zamówienia, rozróżnia odmowę i błędne dane. Dwa GUID przygotowane.
 Dalej: Get-Content game/Assets/_Project/Gameplay/LetterpressPrintBundles.cs
+
+B-9412 | Przygotowano 5 przypadków NUnit EditMode.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/LetterpressPrintBundles.cs,game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Tests/EditMode/B9412Tests.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g118-b9412-s25\proba
