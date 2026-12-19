@@ -8564,3 +8564,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-6609 — model DomePower, grupowanie granic i kontrola sumy W. BACKLOG-S85 brak w gałęzi.
 Następnie: Get-Content game/Assets/_Project/Gameplay/DomePower.cs
+
+B-6609 — przygotowano 20 przypadków NUnit i kopie do próby D107.
+Następnie: dotnet test C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g90-b6609-s25/proba/proba.csproj --logger trx
