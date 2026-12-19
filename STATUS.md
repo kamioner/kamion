@@ -8615,3 +8615,5 @@ B-8410: model wyboru trasy, walidacja i CargoFit. Następnie testy NUnit i prób
 Następny krok: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g108-b8410-s25\proba --no-restore
 B-8410: 7 metod NUnit przeszło offline. Licznik kontekstu bez runnera zwrócił 0, do pomiaru przez delegowanie asercji.
 Następny krok: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g108-b8410-s25\proba --disable-build-servers
+B-8410: offline 7/7, 62 asercje, GIS 77/77. Raport artifacts/codex-g108-b8410-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (Game.Tests.EditMode.B8410Tests, 7 w XML).
