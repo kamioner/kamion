@@ -8696,3 +8696,6 @@ Następnie: New-Item -ItemType Directory -Force 'C:\Users\matma\Documents\Claude
 
 B-9413 · Przygotowano 5 przypadków NUnit EditMode, w tym zamianę bez strat.
 Następnie: pwsh -File 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g118-b9413-s25\proba.ps1'
+
+B-9413 · .NET 24/24 asercje, GIS 77/77. Raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g118-b9413-s25\WYNIKI.md. Unity UNVERIFIED.
+Lider po scaleniu i zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B9413Tests, 5 przypadków).
