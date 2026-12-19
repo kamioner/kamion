@@ -43,3 +43,11 @@ Pomiń 092-135 (tylko raport autora) i 107-070 (teren bez świata i trasy). Dla 
 Sprawdź commit z removed.csv i sumy z manifest.json przez junction kafla. Do odbioru wybierz 29 paczek z glb 130. Pozostałe 10 pomiń przy imporcie, w tym 097-142 bez dopuszczalnej trasy. Odtwórz w izolowanym projekcie Data/raw/derived/<kafel> i Data/Regions/<kafel>/generated. Dla 064-104 i 089-147 oba katalogi leżą pod stage/Data. Na 089-147 wybierz world_manifest.json z generated. Dla 064-104 przed odbiorem rozstrzygnij limit osi DK63 z ADR 0710.
 
 Trasy są w evidence. Na 094-138 użyj route.bytes, na 089-138 final_route.bytes po korekcie (obie kopie mają ten sam SHA-256), na pozostałych wybierz <kafel>_route.bytes. Na 086-144 sprawdź zgłoszenia edge_closures_check z raportu autora. Przed aktywacją wykonaj punkty 4 i 5.
+
+## Odbiór rundy produkty17
+
+W artifacts/codex-podlasie-produkty17-s25/removed.csv druga kolumna zawiera pełny commit. Otwórz artifacts/produkty-podlasie/<kafel>/manifest.json przez junction na F. Porównaj commit, rozmiary i SHA-256 z files. Ścieżki są względne wobec katalogu manifestu. Trzecia wartość wpisu files to historyczna ścieżka źródła. W izolowanym projekcie odtwórz derived i generated z tej samej rewizji, odczytaj routes i sprawdź KRTG. Importuj GLB wskazane przez generated/world_manifest.json. Licznik glb obejmuje też kopie robocze.
+
+- Dla 096-070 i 066-100 wybierz artifacts/tile-<kafel>-s25/private/Data, dla 060-090 użyj product/Data zamiast private/Data.
+- Dla 085-142 oraz 104-151 dodatkowe dowody są w revisions/<pełny commit>/manifest.json. Świat 085-142 pochodzi z głównego manifestu b82e2b7ffe. Końcowy commit 9e7f4bdea zmienia tylko STATUS.md.
+- Pomiń paczki bez świata. Dla 108-064 odbiór wstrzymany przez autora. Dla 072-101 w Git jest route_start.json, w paczce brak KRTG. Przed aktywacją odtwórz i zweryfikuj trasę. Sprawdź ograniczenia z WYNIKI.md autora każdego kafla i wykonaj punkty 4 i 5.
