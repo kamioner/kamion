@@ -8597,3 +8597,6 @@ Następnie po dodaniu testów: dotnet run --project C:/Users/matma/Documents/Cla
 
 B-8006 — dodano 8 przypadków NUnit EditMode.
 Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g104-b8006-s25/proba
+
+B-8006 — offline 8/8, 47 asercji, GIS 77/77. Raport artifacts/codex-g104-b8006-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B8006Tests).
