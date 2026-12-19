@@ -8827,3 +8827,6 @@ D107 Unity UNVERIFIED. Lider przy odbiorze fali po zajęciu slotu: `pwsh scripts
 
 G121 · Zarezerwowano B-9701–9715 dla S116 po S115. D107, bez Unity.
 Dalej: git diff --check -- docs/owner/BACKLOG-S116.md
+
+G121 · S116 zawiera 15 niezależnych kart ligi kręgli.
+Dalej: Get-Content docs/owner/BACKLOG-S116.md
