@@ -3,7 +3,8 @@
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md i BACKLOG-S110.md. Brak EventHireBay.cs i B9106Tests.cs w repo. Model czysty C# bez zależności zewnętrznych i bez CargoFit.
 - Krok 2. Zapisano `game/Assets/_Project/Gameplay/EventHireBay.cs` oraz `.meta` (GUID `5571d4bc87224bd3b85ab0eec7b104bf`). Scalanie przedziałów `[od, do)`, najwcześniejszy start pełnego rozładunku w godzinach pracy po przyjeździe, remisy po ID ordinal, rozróżnienie `InvalidData` / `NoBayAvailable` / `Scheduled`, kontrola zakresów/odwołań/duplikatów/przepełnień.
 - Krok 3. Zapisano `game/Assets/_Project/Tests/EditMode/B9106Tests.cs` oraz `.meta` (GUID `a96d99746f72473d9235add39a0203c0`). Klasa `Game.Tests.EditMode.B9106Tests`, 7 przypadków NUnit EditMode.
-- Następny krok: zbudować i uruchomić próbę offline w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g115-b9106-s25\proba` przez .NET SDK.
+- Krok 4. Próba offline `.NET SDK 10.0.404` w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g115-b9106-s25\proba`: `dotnet build -c Release -warnaserror` → 0 błędów, 0 ostrzeżeń (exit 0); `dotnet run -c Release --no-build` → **7/7 PASS, 164 asercje, 0 failed** (exit 0). GUID-y obu `.meta` zweryfikowane jako unikalne w `game/`. Raport zapisany w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g115-b9106-s25\WYNIKI.md`. Unity i GIS `UNVERIFIED` (brak zmian GIS, limit 10 s / zakaz długich zadań w tle).
+- Następny krok dla lidera: `git merge --no-ff codex-g115-b9106-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (sprawdzić `Game.Tests.EditMode.B9106Tests`, 7 przypadków w XML).
 
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
 
