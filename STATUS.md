@@ -8659,3 +8659,4 @@ B-8508 offline 62/62 asercje, GIS 77/77, GUID unikalne. Unity UNVERIFIED do zbio
 
 B-8815 · Model rozliczenia D102 gotowy. Dalej: git diff --check po dodaniu B8815Tests.cs.
 B-8815 · 6 przypadków NUnit. Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g112-b8815-s25\proba -c Release po przygotowaniu kopii.
+B-8815 · 58/58 asercji offline, 77 testów GIS przeszło. Raport artifacts/codex-g112-b8815-s25/WYNIKI.md. Lider przy odbiorze D107: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (po zajęciu slotu), sprawdzić XML Game.Tests.EditMode.B8815Tests.
