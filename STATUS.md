@@ -8576,3 +8576,6 @@ Dalej: git diff --check po dodaniu B7105Tests.cs.
 
 B-7105 · 6 przypadków NUnit przygotowanych do odbioru.
 Dalej: dotnet run --project artifacts/codex-g95-b7105-s25/proba -c Release
+
+B-7105 · .NET 10.0.404, 6/6 prób, 65 asercji PASS. GUID-y unikalne.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
