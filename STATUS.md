@@ -8597,3 +8597,6 @@ Dalej: git diff --check i testy B8108Tests.
 
 B-8108 · 8 metod NUnit EditMode, oba GUID nadane.
 Dalej: dotnet run --project artifacts/codex-g105-b8108-s25/proba
+
+B-8108 · .NET 8/8, 63 asercje, GIS 77/77. Raport artifacts/codex-g105-b8108-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej (lider po zbiorczym odbiorze): Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.B8108Tests'
