@@ -8627,3 +8627,6 @@ Dalej: Get-Content Data/Regions/podlaskie-094-159/region.yaml
 
 tile-podlaskie-094-159-r3-s25 — S61 S-N i kamery szwow oraz DW
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-094-159-r3-s25
+
+tile-podlaskie-094-159-r3-s25 — Szwy S i N zgodne XYZ, orto 8192, R16 8396802 B
+Dalej: Get-Content artifacts/tile-podlaskie-094-159-r3-s25/route.log
