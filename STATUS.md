@@ -8918,3 +8918,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 - Następny krok — `pwsh scripts/cli-jobs/rmwt.ps1 -Names tile-podlaskie-063-107-r3-s25` po ponownej kontroli gałęzi.
 - Usunięto 063-107 i 067-106 wraz ze scalonymi gałęziami. Zmiany wolnego miejsca D +7298846720 B, C +11898585088 B (równoległe operacje).
 - Następny krok — `git worktree list --porcelain` i kontrola zakończonych katalogów Unity.
+- Uzupełniono instrukcję importu o trzy rewizje i SHA-256 manifestów. Cztery zestawy testów GIS przez wgpy.cmd, 77/77 OK.
+- Następny krok — `git worktree list --porcelain` i końcowy pomiar C/D/E.
