@@ -20,7 +20,7 @@ param(
     # Private copy of Data/raw/derived instead of the junction (parallel world builds of the same region in two
     # worktrees would otherwise overwrite each other in main).
     [switch]$CopyDerived,
-    [string]$Drive = $(if ($env:KAMION_WT_DRIVE) { $env:KAMION_WT_DRIVE } elseif ((Get-PSDrive C).Free -lt 150GB) { if ((Get-PSDrive D).Free -gt 60GB) { "D" } else { "E" } } else { "" })
+    [string]$Drive = $(if ($env:KAMION_WT_DRIVE) { $env:KAMION_WT_DRIVE } else { $m = @("C","D","E") | Sort-Object { (Get-PSDrive $_).Free } -Descending | Select-Object -First 1; if ($m -eq "C") { "" } else { $m } })
 )
 function Copy-WorktreeDirectory([string]$root, [string]$wt, [string]$c) {
     $src = Join-Path $root $c
