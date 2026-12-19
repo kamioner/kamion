@@ -8564,3 +8564,5 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-6814 · Baza fc8c2f65 bez modelu i testów. Dodano BerryFreight, różnica = należność minus oferta, kontrola CargoFit przed wyceną.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/BerryFreight.cs artifacts/codex-g92-b6814-s25/proba/
+B-6814 · Dodano Game.Tests.EditMode.B6814Tests (10 przypadków), kopie modelu i CargoFit w proba.
+Dalej: dotnet run --project artifacts/codex-g92-b6814-s25/proba
