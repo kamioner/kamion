@@ -8663,3 +8663,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/ReliefMapProof.cs
 
 B-8810 — 5/5 testów NUnit przeszło offline na kopiach, XML w artifacts/codex-g112-b8810-s25/proba.xml.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-8810 — 29 asercji offline, 77/77 GIS. Unity UNVERIFIED do odbioru fali. Raport artifacts/codex-g112-b8810-s25/WYNIKI.md.
+Następnie dla lidera: git diff --stat 9db33ecf0b..codex-g112-b8810-s25
