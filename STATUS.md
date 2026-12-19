@@ -8684,3 +8684,6 @@ B-9206 | .NET 7/7, 44 asercje, GIS 77/77. Raport C:\Users\matma\Documents\Claude
 
 B-9307 · Model obiegu z czasem zwrotu dla każdej zmiany i opcjonalną dostępnością.
 Następny krok — dotnet new console -o artifacts/codex-g117-b9307-s25/proba --no-restore
+
+B-9307 · 6 przypadków EditMode, 49/49 równoważnych asercji offline. Unity UNVERIFIED.
+Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
