@@ -8609,3 +8609,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
 
 B-8305 — model FIFO z walidacją całej kolejki i kontrolą przepełnień. Kopie w proba.
 Następnie: dotnet build C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g107-b8305-s25/proba -c Release
+
+B-8305 — 8 przypadków NUnit EditMode, log kompilacji modelu w build.log.
+Następnie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g107-b8305-s25/proba -c Release
