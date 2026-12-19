@@ -8565,3 +8565,5 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 B-6610 WIP — model DomeShows z kontrolą CargoFit i przerw. Dalej po dodaniu testów: `dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g90-b6610-s25\proba`.
 
 B-6610 WIP — 8 przypadków NUnit EditMode. Dalej: `dotnet build C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g90-b6610-s25\proba`.
+
+B-6610 WIP — .NET 3101/3101, GIS 77/77. Raport artifacts/codex-g90-b6610-s25/WYNIKI.md. Unity UNVERIFIED. Dalej lider zbiorczo po zajęciu slotu: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` i kontrola XML Game.Tests.B6610Tests.
