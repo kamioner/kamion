@@ -8570,3 +8570,15 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 B-6902 · Model FIFO z tarą i CargoFit. Dalej: Copy-Item game/Assets/_Project/Gameplay/{CargoFit,FlaxOilPickup}.cs proba/ (bash w katalogu roboczym z podstawioną ścieżką proba).
 B-6902 · 20 przypadków NUnit. Dalej po przygotowaniu próby: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g93-b6902-s25/proba -c Release
 B-6902 · Offline 91/91, GIS 77/77, C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g93-b6902-s25/WYNIKI.md. Unity UNVERIFIED. Po odbiorze fali: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B6902Tests'
+
+B-7101 — model wyboru wypału, walidacja i bramka CargoFit. BACKLOG-S90 brak na gałęzi.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/KilnTileShade.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g95-b7101-s25\proba
+
+B-7101 — 6 przypadków NUnit EditMode, kopie źródeł do próby offline.
+Następnie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g95-b7101-s25\proba
+
+B-7101 — .NET SDK 10.0.404, 33/33 asercje offline, kompilacja bez ostrzeżeń.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-7101 — GIS 77/77, raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g95-b7101-s25/WYNIKI.md. Unity UNVERIFIED (D107).
+Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.Tests.EditMode.B7101Tests'
