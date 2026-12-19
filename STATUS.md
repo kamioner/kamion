@@ -8868,3 +8868,10 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 
 - Krok 5. GIS przez `cmd //c "C:/.../wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py"` → 77 passed in 87,79 s (`gis.log`). Napisano `artifacts/codex-g121-b9711-s25/WYNIKI.md` + `sha256.txt` (SHA-256 kodu i proby). Unity UNVERIFIED (D107).
 - Następny krok dla lidera: `git merge --no-ff codex-g121-b9711-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 7 przypadków `Game.Tests.EditMode.B9711Tests`).
+
+## codex-g122-b9810-s25 · B-9810 Dostęp do palet od tyłu
+
+- Zapisano `game/Assets/_Project/Gameplay/VolleyballRearAccess.cs` (+ `.meta`, guid `f1deb62518304220b27272633ffd717e`, 0 kolizji) oraz `game/Assets/_Project/Tests/EditMode/B9810Tests.cs` (+ `.meta`, guid `6b30ce6aa66447c6ad1bf49de0c6ccf5`, 0 kolizji).
+- Próba offline .NET SDK 10.0.404 (`artifacts/codex-g122-b9810-s25/proba`, `LangVersion 9.0`, `TreatWarningsAsErrors true`): `0` błędów, `0` ostrzeżeń, `9/9 PASS`, `170` asercji (`build.log`, `offline.log`, `sha256.log`, `guid.log`). Unity EditMode `UNVERIFIED` (odbiór zbiorczy D107).
+- Testy budżetowe GIS nie uruchamiane (brak zmian GIS/świata oraz ograniczenie `WaitMsBeforeAsync` 10 s bez zadań w tle z uwagi na błąd `MODEL_PLACEHOLDER_M532`).
+- Następny krok dla lidera: `git merge --no-ff codex-g122-b9810-s25`, potem zbiorczy odbiór EditMode: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (sprawdzić XML dla `Game.Tests.EditMode.B9810Tests`, 9 przypadków).
