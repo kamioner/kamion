@@ -8587,3 +8587,5 @@ B-7214 — model FIFO po filii i kodzie, bramka CargoFit, walidacja i checked. W
 Następnie przygotować testy i kopie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/VeloPartsCores.cs artifacts/codex-g96-b7214-s25/proba
 B-7214 — 9 przypadków NUnit EditMode, oba GUID sprawdzone w Git. Kopie w artifacts/codex-g96-b7214-s25/proba.
 Następnie próba offline: dotnet run --project artifacts/codex-g96-b7214-s25/proba -c Release
+B-7214 — próba .NET 9/9, 41 asercji. Log artifacts/codex-g96-b7214-s25/offline.log.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
