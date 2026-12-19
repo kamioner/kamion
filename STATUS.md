@@ -8597,3 +8597,6 @@ Następnie przygotować testy i próbę SDK. New-Item -ItemType Directory -Force
 
 B-8105 · Przygotowano Game.Tests.B8105Tests (8 przypadków) i kopie źródeł do próby. Unity UNVERIFIED.
 Następnie po dopisaniu asercji: dotnet run --project artifacts/codex-g105-b8105-s25/proba
+
+B-8105 · .NET 52/52, GIS 77/77. Raport artifacts/codex-g105-b8105-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po integracji i zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
