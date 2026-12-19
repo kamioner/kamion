@@ -8594,3 +8594,5 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-7911 | Model z bramką CargoFit i sumą przedziałów dla każdego ID. Brak BACKLOG-S98 na bazie 2c0d65f.
 Następnie: dotnet new console -o artifacts/codex-g103-b7911-s25/proba --no-restore
+B-7911 | Przygotowano 7 przypadków NUnit i projekt SDK.
+Następnie: pwsh -File artifacts/codex-g103-b7911-s25/offline.ps1
