@@ -1,0 +1,44 @@
+{
+  "region": "podlaskie-082-058",
+  "bounds": [
+    740075,
+    509151,
+    742187,
+    511263
+  ],
+  "crs": "EPSG:2180",
+  "datum": "PL-EVRF2007-NH",
+  "counts": {
+    "original": 4461285,
+    "grid1": 3484,
+    "idw": 0,
+    "outside": 0
+  },
+  "missing_before": 3484,
+  "missing_after": 0,
+  "core_missing_before": 362,
+  "mask": {
+    "path": "Data/Overrides/adr0960/podlaskie-082-058-mask.tif",
+    "sha256": "6fda31888251b1f05ff35764f93751a98269f5556a873aacdda1bc0f1d1e94fd"
+  },
+  "codes": "0 original PL, 1 GRID1 PL, 2 IDW PL, 3 outside PRG",
+  "provider": "GUGiK",
+  "supplements": [
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73853/73853_1043735_N-34-130-C-c-1-2.xyz.zip",
+      "sha256": "2a425b5cc6367e74f1257d525663ba8b36554b2e447e087fbe8cbfa8a311c5d8",
+      "nodes": 0
+    },
+    {
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMT/GRID1/WCS/DigitalTerrainModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DTM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(740072.5,740172.5)&SUBSET=y(509147.5,509192.5)",
+      "sha256": "a510ba614cd061f7114c623e3cd1b94bf5a7227335fae6f6dd3e3bc841219afc",
+      "nodes": 3484
+    }
+  ],
+  "prg_url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ms%3AA00_Granice_panstwa&SRSNAME=EPSG%3A2180",
+  "prg_sha256": "167fc10f30e3a6f51f02b9ebb7cbaf97f9b151ad385515459291a33574f2b622",
+  "grid1": {
+    "path": "Data/Overrides/adr0960/podlaskie-082-058-grid1.tif",
+    "sha256": "9e70392034572ec0531e1315e3a4cbc9c70fcb26387463565f1d0ac17ac25c33"
+  }
+}

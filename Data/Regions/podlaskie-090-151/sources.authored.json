@@ -3,11 +3,15 @@
   "pins": {
     "nmt_year": "2025"
   },
-  "reason": "BLOCKED: 1 missing NMT nodes in padded bbox.",
+  "reason": "ADR 0960. GRID1 PL-EVRF2007-NH, PRG A00, ORTO within PL. Use --offline-index.",
   "osm_bbox_wgs84": [
     22.873077148006775,
     54.06599826057001,
     23.008439694630834,
     54.14554380806283
-  ]
+  ],
+  "adr0960": {
+    "path": "Data/Overrides/adr0960/podlaskie-090-151.json",
+    "sha256": "acbd16be0a7b015a16878317dd369fbfe967c1189d2bd52ff72999d45cf56496"
+  }
 }

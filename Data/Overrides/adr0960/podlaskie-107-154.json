@@ -1,0 +1,93 @@
+{
+  "region": "podlaskie-107-154",
+  "bounds": [
+    791275,
+    705759,
+    793387,
+    707871
+  ],
+  "crs": "EPSG:2180",
+  "datum": "PL-EVRF2007-NH",
+  "counts": {
+    "original": 3911251,
+    "grid1": 0,
+    "idw": 0,
+    "outside": 553518
+  },
+  "missing_before": 88035,
+  "missing_after": 0,
+  "core_missing_before": 59446,
+  "mask": {
+    "path": "Data/Overrides/adr0960/podlaskie-107-154-mask.tif",
+    "sha256": "0d2380255e0474f707117049c019ad093f73d3d0dd518ed99b4f6c39bc4ed8f4"
+  },
+  "codes": "0 original PL, 1 GRID1 PL, 2 IDW PL, 3 outside PRG",
+  "provider": "GUGiK",
+  "supplements": [],
+  "prg_url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ms%3AA00_Granice_panstwa&SRSNAME=EPSG%3A2180",
+  "prg_sha256": "167fc10f30e3a6f51f02b9ebb7cbaf97f9b151ad385515459291a33574f2b622",
+  "prg": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          792559.050208,
+          708079.380562
+        ],
+        [
+          792782.379799,
+          708067.529875
+        ],
+        [
+          792848.689731,
+          707811.080193
+        ],
+        [
+          793078.860224,
+          707126.950225
+        ],
+        [
+          793166.290224,
+          706628.260682
+        ],
+        [
+          793254.480014,
+          706125.680503
+        ],
+        [
+          793547.520238,
+          705811.650167
+        ],
+        [
+          793539.5810380925,
+          705491.0
+        ],
+        [
+          791007.0,
+          705491.0
+        ],
+        [
+          791007.0,
+          708139.0
+        ],
+        [
+          792471.8680201861,
+          708139.0
+        ],
+        [
+          792559.050208,
+          708079.380562
+        ]
+      ]
+    ]
+  },
+  "orto_missing_outside": 0,
+  "continuation": {
+    "path": "Data/Overrides/adr0960/podlaskie-107-154-border.tif",
+    "sha256": "b601c4aced64494119cb941c96bb8d6247e38ab86fb2ca6a0bda655571202879"
+  },
+  "joint_tiles": [
+    "107-154",
+    "107-155"
+  ]
+}
