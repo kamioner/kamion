@@ -8574,3 +8574,5 @@ B-7415 | Model z 2 rodzajami zdarzeń i grupowaniem według filii docelowej. Gra
 Dalej: Get-Content game/Assets/_Project/Gameplay/BookRelayMidnight.cs
 B-7415 | 8 przypadków NUnit przygotowanych do odbioru D107.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/BookRelayMidnight.cs,game/Assets/_Project/Tests/EditMode/B7415Tests.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g98-b7415-s25/proba/
+B-7415 | Offline 8/8, 30 asercji, GIS 77/77. Raport artifacts/codex-g98-b7415-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po zbiorczym odbiorze: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B7415Tests'
