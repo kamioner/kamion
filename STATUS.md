@@ -8585,3 +8585,5 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 
 B-7311 Model FIFO z kontrolą CargoFit, masy i miejsc. Baza 4e1b3ce63a bez modelu i testów.
 Następnie: Get-Content game/Assets/_Project/Gameplay/BalloonMeetShuttle.cs
+B-7311 Przygotowano 7 przypadków NUnit EditMode. Unity UNVERIFIED.
+Następnie: New-Item -ItemType Directory -Force artifacts/codex-g97-b7311-s25/proba
