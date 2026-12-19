@@ -8594,3 +8594,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-7915 | Model rozlicza pełną historię firmy, próg i cenę przyjmuje z danych.
 Dalej: Get-Content game/Assets/_Project/Gameplay/PaneRescueLedger.cs przed testami B7915Tests.
+
+B-7915 | Przygotowano 7 przypadków NUnit EditMode dla odbioru D107.
+Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g103-b7915-s25\proba po przygotowaniu kopii offline.
