@@ -8585,3 +8585,6 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 
 B-7213 — model kontroli, katalogi ID i bramka CargoFit. Przed zmianą brak modelu.
 Następnie: Get-Content game/Assets/_Project/Gameplay/VeloPartsLoan.cs
+
+B-7213 — NUnit, 10 przypadków kontroli i walidacji.
+Następnie: dotnet test C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g96-b7213-s25\proba
