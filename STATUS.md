@@ -8914,3 +8914,6 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 ## B-10204 · codex-g126-b10204-s25
 Po fast-forward do f14785d2ca dodano model przydziału z kontrolą CargoFit i prywatnym stanem partii.
 Dalej: dotnet run --project artifacts/codex-g126-b10204-s25/proba
+
+B-10204 · próba .NET 10 przeszła 5 przypadków i 24 asercje. Unity UNVERIFIED.
+Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
