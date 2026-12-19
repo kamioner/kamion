@@ -8593,3 +8593,5 @@ B-7601 — offline 33/33 asercje, GIS 77/77. Raport artifacts/codex-g100-b7601-s
 Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (sprawdzić Game.Tests.EditMode.B7601Tests w XML).
 
 B-8011 | Model z kontrolą partii po wydaniu i migawką stanu. Brak BACKLOG-S99 w bazie. Dalej: dotnet new console -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g104-b8011-s25/proba --no-restore
+
+B-8011 | 7 przypadków NUnit i kopie do próby SDK. Dalej po przygotowaniu programu: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g104-b8011-s25/proba
