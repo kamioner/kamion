@@ -8809,3 +8809,4 @@ Próba offline .NET SDK 10.0.404 (`Release -warnaserror`): 0 błędów, 0 ostrze
 Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
 
 B-9008 — GlazingRackCrane sumuje czasy, sprawdza dane i wyszukuje ciągły termin. Następnie `dotnet build artifacts/codex-g114-b9008-s25/proba -c Release -warnaserror` po przygotowaniu prób.
+B-9008 — 7 przypadków NUnit, unikalne GUID, kopie skompilowane bez ostrzeżeń. Następnie `dotnet run --project artifacts/codex-g114-b9008-s25/proba -c Release` z niezależnymi asercjami.
