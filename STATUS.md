@@ -8594,3 +8594,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-8111 — model wyboru alei, pierwsze naruszenie i walidacja całej trasy. Baza 9e60da8 bez modelu i testów.
 Następnie: dotnet new console -o artifacts/codex-g105-b8111-s25/proba --no-restore
+
+B-8111 — 7 przypadków NUnit EditMode, przygotowany projekt próby .NET.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/OrchardAlleyTurn.cs,game/Assets/_Project/Tests/EditMode/B8111Tests.cs artifacts/codex-g105-b8111-s25/proba
