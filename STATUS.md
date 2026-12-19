@@ -8618,3 +8618,6 @@ B-8405 — .NET 26/26, GIS 77/77, raport artifacts/codex-g108-b8405-s25/WYNIKI.m
 
 G109 · S49 zajęty, main zawiera S103. Rezerwacja B-8501–8515 pod S104 (15 kart). D107 offline.
 Następny krok: git diff --check -- docs/owner/BACKLOG-S104.md
+
+G109 · S104 opisuje 15 modeli i prób granicznych, jedyna zależność w grze to CargoFit.cs na main.
+Następny krok: Get-Content docs/owner/BACKLOG-S104.md
