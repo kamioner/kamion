@@ -8630,3 +8630,6 @@ Następnie: C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd too
 
 ## tile-podlaskie-092-155-r3-s25 — Pierwszy check-route exit 1, brak ścieżki
 Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-092-155-r3-s25/route.log
+
+## tile-podlaskie-092-155-r3-s25 — Cel na szwie N wschodniej jezdni S61, ponowna kontrola
+Następnie: C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-092-155 --context --refresh-restrictions
