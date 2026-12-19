@@ -8661,3 +8661,5 @@ B-8901 · Model bilansu porcji i opcjonalny limit kartonów, 4 wyniki.
 Następny krok: git diff --check
 B-8901 · 7 przypadków NUnit EditMode.
 Następny krok: dotnet run --project artifacts/codex-g113-b8901-s25/proba
+B-8901 · .NET 52/52, GIS 77/77. Raport w artifacts/codex-g113-b8901-s25/WYNIKI.md. Unity UNVERIFIED.
+Następny krok lidera przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode
