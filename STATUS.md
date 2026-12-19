@@ -4,7 +4,8 @@
 - Krok 2. Zapisano GlazingRackReceipt.cs (GUID 7616d0df88fc4339a22d6db5df709392). Manifest i skany z oceną Intact/Damaged; identyczny skan pomijany; sprzeczne oceny → NoSolution. Przyjęte/uszkodzone/obce w kolejności pierwszego skanu, braki ordinal.
 - Krok 3. Zapisano B9011Tests.cs (GUID 126b8d3e619347d5b95bd1922b789839), 7 przypadków NUnit: typowy wynik, powtórka skanu, sprzeczne oceny, puste listy, wadliwe wejście, powtarzalność i niezmienność, minuta long.MaxValue.
 - Krok 4. Offline NUnit 7/7, 125 asercji. Kompilacja .NET 10.0.404 C# 9 Release, 0 błędów i ostrzeżeń. GIS 77/77 w 198,24 s. GUID-y unikalne. Unity nie uruchamiano.
-- Następny krok: zapisać `artifacts/codex-g114-b9011-s25/WYNIKI.md` i skopiować dowody do `C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g114-b9011-s25/`.
+- Krok 5. WYNIKI.md i dowody skopiowano do centralnych artefaktów; SHA-256 kopii zgodne. Unity UNVERIFIED.
+- Następny krok dla lidera: `git merge --no-ff codex-g114-b9011-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
 
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
 
