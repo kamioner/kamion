@@ -8672,3 +8672,6 @@ Następny krok: New-Item game/Assets/_Project/Tests/EditMode/B9205Tests.cs
 
 B-9205 · Dodano 9 przypadków NUnit EditMode, bez uruchamiania Unity.
 Następny krok: dotnet new console --no-restore -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g116-b9205-s25\proba
+
+B-9205 · .NET 33/33, budżety 77/77, GUID unikalne. Unity UNVERIFIED do odbioru fali.
+Następny krok lidera: Select-String -Path *.xml -Pattern 'Game.Tests.EditMode.B9205Tests'
