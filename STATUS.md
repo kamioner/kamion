@@ -8611,3 +8611,6 @@ B-8115: dodano 6 przypadków NUnit. Build modelu 0 błędów, 0 ostrzeżeń.
 Dalej: dotnet run --project artifacts/codex-g105-b8115-s25/proba -c Release
 B-8115: 6/6 offline, 52 asercje, GIS 77/77. Raport artifacts/codex-g105-b8115-s25/WYNIKI.md. Unity UNVERIFIED.
 Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (Game.Tests.EditMode.B8115Tests, 6 w XML).
+
+## tile-podlaskie-067-106-r3-s25 — ADR 0960, coverage 319, LFS bez wskaźników, CheckOnly 15 plików OK
+Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-067-106 -CacheRoot F:\kamion-archiwum\cache-prep\podlaskie-067-106 -DetachDerived
