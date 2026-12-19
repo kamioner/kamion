@@ -8615,3 +8615,6 @@ Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 ### B-8413
 Model po CargoFit, osobne stosy, suma long. Punkt startowy b69fc709 bez modelu i testów.
 Następnie: git diff --no-index -- /dev/null game/Assets/_Project/Tests/EditMode/B8413Tests.cs po napisaniu NUnit.
+
+B-8413 przygotowano 7 przypadków NUnit EditMode.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/MicrofilmReturnRack.cs,game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Tests/EditMode/B8413Tests.cs 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g108-b8413-s25\proba'
