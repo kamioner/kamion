@@ -16,7 +16,7 @@ public static class Build
     {
         var src = Path.Combine("library", relative).Replace('\\', '/');
         var dst = "Assets/" + Path.GetFileName(src);
-        if (!File.Exists(dst)) File.Copy(src, dst, true);
+        File.Copy(src, dst, true);
         AssetDatabase.ImportAsset(dst, ImportAssetOptions.ForceUpdate);
         var importer = (TextureImporter)AssetImporter.GetAtPath(dst);
         importer.sRGBTexture = !linear;
@@ -26,6 +26,13 @@ public static class Build
         var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(dst);
         if (!tex) throw new Exception("Missing map " + relative);
         return tex;
+    }
+
+    static void SaveAsset(UnityEngine.Object asset, string path)
+    {
+        if (AssetDatabase.LoadAssetAtPath<UnityEngine.Object>(path) != null)
+            AssetDatabase.DeleteAsset(path);
+        AssetDatabase.CreateAsset(asset, path);
     }
 
     static void Props(TileLab.TileProbe probe)
@@ -74,7 +81,7 @@ public static class Build
                         material.SetFloat("_Metallic", (float)Num(rec.Get("metallic")));
                         bool mask = Str(rec.Get("alpha_mode")) == "MASK";
                         material.SetFloat("_Cutoff", mask ? (float)Num(rec.Get("alpha_cutoff")) : 0f);
-                        AssetDatabase.CreateAsset(material, "Assets/M_" + key.Replace('/', '_') + ".mat");
+                        SaveAsset(material, "Assets/M_" + key.Replace('/', '_') + ".mat");
                         cache[key] = material;
                     }
                     mats.Add(material);
@@ -86,7 +93,7 @@ public static class Build
                 for (int s = 0; s < sub.Count; s++) mesh.SetTriangles(sub[s], s);
                 mesh.RecalculateBounds();
                 mesh.RecalculateTangents();
-                AssetDatabase.CreateAsset(mesh, "Assets/" + item.Name + ".asset");
+                SaveAsset(mesh, "Assets/" + item.Name + ".asset");
                 meshes.Add(mesh);
             }
         }
@@ -104,12 +111,12 @@ public static class Build
         Props(p);
         p.ground = AssetDatabase.GetBuiltinExtraResource<Material>("Default-Material.mat");
         p.wall = new Material(AssetDatabase.LoadAssetAtPath<Shader>("Assets/Ground.shader"));
-        AssetDatabase.CreateAsset(p.wall, "Assets/Ground.mat");
+        SaveAsset(p.wall, "Assets/Ground.mat");
         p.sky = new Material(AssetDatabase.LoadAssetAtPath<Shader>("Assets/Sky.shader"));
         p.clouds = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/T_ClearClouds.png");
-        AssetDatabase.CreateAsset(p.sky, "Assets/Sky.mat");
+        SaveAsset(p.sky, "Assets/Sky.mat");
         p.foliage = new Material(AssetDatabase.LoadAssetAtPath<Shader>("Assets/Vegetation.shader")) { enableInstancing = true };
-        AssetDatabase.CreateAsset(p.foliage, "Assets/Foliage.mat");
+        SaveAsset(p.foliage, "Assets/Foliage.mat");
         p.wall.SetTexture("_Grass", AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Grass.png"));
         p.asphalt = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Asphalt.jpg");
         p.gravelMap = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Gravel.jpg");

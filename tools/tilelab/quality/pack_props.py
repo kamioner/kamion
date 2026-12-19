@@ -55,6 +55,20 @@ LOCAL_TINT = {
     "car_paint_white", "car_paint_black", "car_paint_blue", "car_paint_grey", "car_paint_red",
     "tractor_paint_black", "tractor_paint_blue", "trailer_box_white",
 }
+# Lab gamma lighting clips furniture atlases near 255. Pigments from
+# streetscape/materials.py, converted linear→sRGB in tint(). WORKING_VALUE.
+PIGMENT = {
+    "furniture_galv": [0.42, 0.43, 0.43],
+    "sign_post_galv": [0.42, 0.43, 0.43],
+    "steel_galv": [0.42, 0.43, 0.43],
+    "concrete_pole": [0.33, 0.33, 0.31],
+    "furniture_concrete": [0.33, 0.33, 0.31],
+    "furniture_footing": [0.30, 0.30, 0.28],
+    "steel_painted": [0.12, 0.13, 0.13],
+    "furniture_bollard": [0.12, 0.13, 0.13],
+    "furniture_grey": [0.22, 0.23, 0.23],
+    "luminaire_housing": [0.12, 0.12, 0.13],
+}
 FAMILY_CC0 = {
     "concrete": "brushed_concrete",
     "metal": "corrugated_iron_03",
@@ -338,6 +352,8 @@ def material_maps(doc, images, material, cache):
         license_key = "CC0 1.0"
     elif source == "local" and name in LOCAL_TINT:
         albedo = tint(albedo, factor)
+    if name in PIGMENT:
+        albedo = tint(albedo, PIGMENT[name])
 
     derived_normal, derived_rough = maps_from_albedo(albedo, float(rough_f if rough_f is not None else 0.7))
     if normal is None:

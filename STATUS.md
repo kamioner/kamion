@@ -1,5 +1,8 @@
 ## codex-ktl-q4-01-s25 · KTL jakość 4, tekstury prototypów
 
+- Krok 4. Pierwszy render po: GIS 77/77 w 88,26 s; load_ms=379.371; 12345 instancji. Latarnie na `after-clear-polna` jaśniejsze niż przed (atlas galv ~243, clipping). Kadry zachowane w `after1/`. Pigment WORKING_VALUE z materials.py: concrete_pole mean ~155, furniture_galv ~173, pylon_steel ~95, library_sha256=`e855036802a14db030188fcbddc6ee772f9a85280440fd73af4809440b510aad`. `Build.txt` nadpisuje mapy i assety przy ponownym buildzie laboratorium.
+- Następny krok: render po `pwsh tools/tilelab/quality/quality.ps1`, obejrzeć PNG High clear/overcast.
+
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, ADR 0546, D104 oraz raporty rundy runtime i jakości 3. Kafel detail.ktl 1 940 119 B, 50 prototypów w props.txt. GLB regionu ma UV, część materiałów bez albedo; brak map normal/roughness w street_props. Biblioteka art-source nie zawiera bali ani części tablic — źródłem jest derived knyszyn-w.
 - Następny krok: render przed `pwsh tools/tilelab/quality/quality.ps1` (slot heavy, PHONE_RUN), potem pakiet albedo/normal/roughness.
 
