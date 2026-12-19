@@ -8566,3 +8566,5 @@ B-6604 — DomeRamp sprawdza 2 orientacje i pierwsze bramy, waliduje dane. Brak 
 Dalej: New-Item -ItemType Directory -Force artifacts/codex-g90-b6604-s25/proba
 B-6604 — przygotowano 10 przypadków NUnit i kopie do próby SDK.
 Dalej po dodaniu Program.cs: dotnet run --project artifacts/codex-g90-b6604-s25/proba
+B-6604 — SDK 0 błędów i ostrzeżeń, 142/142 offline, GIS 77/77. Raport artifacts/codex-g90-b6604-s25/WYNIKI.md.
+Dalej dla lidera po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B6604Tests, 10 przypadków).
