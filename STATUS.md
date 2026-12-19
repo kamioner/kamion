@@ -8656,3 +8656,5 @@ Następnie `Get-FileHash 'C:/Users/matma/Documents/Claude/kamion/artifacts/produ
 Następnie `Get-Content game/Assets/_Project/Gameplay/RailExpoPower.cs` przed testami D107.
 B-8509 — 7 przypadków NUnit, oba GUID unikalne.
 Następnie `dotnet run --project artifacts/codex-g109-b8509-s25/proba` po przygotowaniu kopii.
+B-8509 — .NET 37/37, enumeracja 2000/2000, GIS 77/77. Unity UNVERIFIED do XML fali.
+Następnie `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g109-b8509-s25/WYNIKI.md`
