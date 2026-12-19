@@ -8609,3 +8609,6 @@ Dalej po dodaniu prób: dotnet run --project C:/Users/matma/Documents/Claude/kam
 
 B-8402 — 5 przypadków NUnit EditMode, poprawiono kodowanie komentarza.
 Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g108-b8402-s25/proba -c Release
+
+B-8402 — .NET 70/70, GIS 77/77, GUID unikalne. Raport artifacts/codex-g108-b8402-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po zajęciu slotu heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML, 5 przypadków Game.Tests.EditMode.B8402Tests).
