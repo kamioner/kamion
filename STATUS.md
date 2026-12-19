@@ -8722,3 +8722,5 @@ Fala 111 zlecona. Poprawiono opis S106, 60 wolnych ścieżek, 15 zleceń, GIS 77
 ## B-8506
 Scalono main do 6846d1333a (fast-forward). Brak modelu i testów na starcie.
 Dalej: `Get-Content game/Assets/_Project/Gameplay/CargoFit.cs`
+B-8506: model utrzymuje wspólne ustawienia i waliduje całą drogę.
+Dalej: `dotnet new console -o artifacts/codex-g109-b8506-s25/proba --no-restore`
