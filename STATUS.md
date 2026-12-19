@@ -8655,3 +8655,6 @@ Następnie `Get-FileHash 'C:/Users/matma/Documents/Claude/kamion/artifacts/produ
 ## B-8511 – model
 RailExpoSpare wybiera pełny zestaw w jednym oknie, rozróżnia blokadę, błąd i brak trasy. Kopie w proba.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/RailExpoSpare.cs
+
+B-8511 – kompilacja modelu 0 błędów i ostrzeżeń. Dodano 8 przypadków NUnit EditMode.
+Następny krok: dotnet build artifacts/codex-g109-b8511-s25/proba --disable-build-servers
