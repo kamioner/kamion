@@ -1,3 +1,8 @@
+## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
+
+- Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S115. Brak ShuttleCourtRelease i B9611Tests. Model: pierwsza minuta kompletu kategorii kortu po odbiorach częściowych; niegotowe z brakami. CargoFit tylko odczyt.
+- Następny krok: zapisać `game/Assets/_Project/Gameplay/ShuttleCourtRelease.cs` oraz `.meta`.
+
 ## codex-b916-s25 · profil jakości Gate 3
 
 - Krok 1. Przeczytano reguły, rundę 259 i ADR 0246. Kod, historia, HANDOVER i raporty potwierdzają otwarte B-916. Parser wybiera pierwszy BEGIN z logu, a weryfikator pomija tier manifestu.
