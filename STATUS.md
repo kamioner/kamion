@@ -8585,3 +8585,6 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 
 B-7709 | Model CulletBay, kontrola CargoFit i wybór jednego boksu w jednym przebiegu.
 Następnie: Get-Content game/Assets/_Project/Gameplay/CulletBay.cs
+
+B-7709 | 8 przypadków NUnit EditMode, kopie źródeł do próby D107.
+Następnie: dotnet run --project artifacts/codex-g101-b7709-s25/proba
