@@ -8585,3 +8585,6 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 
 B-7314 WIP — model kaucji i kontrola bilansu w groszach, CargoFit przed walidacją.
 Dalej: Get-ChildItem ~/.nuget/packages/nunit3testadapter,~/.nuget/packages/microsoft.net.test.sdk
+
+B-7314 WIP — testy NUnit i kopie do próby offline.
+Dalej: dotnet test artifacts/codex-g97-b7314-s25/proba -p:RestoreSources="$HOME/.nuget/packages" --logger "console;verbosity=detailed"
