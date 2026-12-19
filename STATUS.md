@@ -8597,3 +8597,6 @@ Następnie: New-Item -ItemType Directory -Force 'C:\Users\matma\Documents\Claude
 
 B-7913: 6 przypadków NUnit do odbioru D107. Katalog próby gotowy.
 Następnie: dotnet new console -o 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g103-b7913-s25\proba' --no-restore
+
+B-7913: .NET 48/48, GIS 77/77, GUID unikalne. Unity UNVERIFIED do zbiorczego D107.
+Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
