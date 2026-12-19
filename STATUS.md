@@ -1,3 +1,10 @@
+## codex-g123-b9907-s25 · B-9907 Ochraniacze w gniazdach
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S118.md oraz CargoFit.cs. Brak FloorballPadSlots i B9907Tests.
+- Krok 2. Zapisano game/Assets/_Project/Gameplay/FloorballPadSlots.cs i .meta (GUID 78d5829f19f34e0da3b3896f23d60eff, unikalny). Sprawdzenie przydziału ochraniaczy do gniazd palety według grubości (mm), długości (mm), wyłączności gniazda i łącznej masy z tarą (g), wszystkie naruszenia z ID (ordinal), CargoFit.Check(Pallets, declared) przed walidacją, bezpieczne sprawdzanie przepełnień w long.
+- Krok 3. Zapisano game/Assets/_Project/Tests/EditMode/B9907Tests.cs i .meta (GUID dc5e3652389643339c5c1c4ff3401758, unikalny), 7 przypadków NUnit EditMode. Commit kodu i testów: e93f9a85235296ab0e9b04ab041cea7b6d4109cb. Unity nie uruchamiano (D107).
+- Krok 4. Offline .NET SDK 10.0.404 (LangVersion=9.0, TreatWarningsAsErrors=true): uild.log 0 błędów / 0 ostrzeżeń (4,65 s); offline.log 7/7 PASS, 199 asercji; syntax-check B9907Tests.cs ze stubem NUnit: 0 błędów / 0 ostrzeżeń (4,92 s). SHA-256 kopii w proba/ zgodne z repo. GIS nie uruchamiano (brak zmian GIS/świata oraz zakaz zadań w tle w agy). Raport: C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g123-b9907-s25\WYNIKI.md. Unity UNVERIFIED (D107).
+- Następny krok dla lidera: git merge --no-ff codex-g123-b9907-s25, potem zbiorczy EditMode pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (szukać 7 przypadków Game.Tests.EditMode.B9907Tests).
 ## codex-g121-b9715-s25 · B-9715 Kursy na przełomie dnia
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S116.md oraz CargoFit.cs. Brak TableTennisNightLedger i B9715Tests.
