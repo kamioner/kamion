@@ -8588,3 +8588,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
 
 B-7701 | Model prefiksu i walidacja całej trasy. Kompilacja .NET OK.
 Następnie: dotnet build C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g101-b7701-s25/proba --disable-build-servers
+
+B-7701 | Przygotowano Game.Tests.B7701Tests, 10 przypadków do odbioru.
+Następnie: dotnet build C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g101-b7701-s25/proba --disable-build-servers
