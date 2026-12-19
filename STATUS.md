@@ -8811,3 +8811,5 @@ B-9511 · Przeczytano zasady, D102–107, S114 i CargoFit. SDK 10.0.404, punkt w
 Dalej: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
 B-9511 · Model, blokada CargoFit, walidacja i sortowanie ordinal. Braki liczone dla całego zamówienia.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/PotteryRunSets.cs artifacts/codex-g119-b9511-s25/proba
+B-9511 · 7 przypadków NUnit, kopie w proba. Unity UNVERIFIED.
+Dalej: dotnet build artifacts/codex-g119-b9511-s25/proba
