@@ -8629,3 +8629,6 @@ Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scr
 
 ## tile-podlaskie-067-106-r3-s25 — Eksport 1031 punktów, KRTG w dowodach
 Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-067-106 --out artifacts/tile-podlaskie-067-106-r3-s25/obstacles.json
+
+## tile-podlaskie-067-106-r3-s25 — QA GIS i budżety 75 OK 2 pominięte, szwy zapisane przed błędem konsoli
+Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-067-105,podlaskie-067-106,podlaskie-067-107
