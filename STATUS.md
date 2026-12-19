@@ -8721,3 +8721,5 @@ Fala 111 zlecona. Poprawiono opis S106, 60 wolnych ścieżek, 15 zleceń, GIS 77
 
 B-8505: git merge main, fast-forward do 6846d1333a. Brak wcześniejszego modelu i testów.
 Następnie: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
+B-8505: model z kontrolą CargoFit, walidacją i iteracyjną zmianą przydziałów. Kolejność ordinal.
+Następnie: dotnet new console -o artifacts/codex-g109-b8505-s25/proba --no-restore
