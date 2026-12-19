@@ -8595,3 +8595,5 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 ### B-8103 | codex-g105-b8103-s25
 Sprawdzono D102–107 i CargoFit. Brak BACKLOG-S100 i modelu na bazie 9e60da87. SDK 10.0.404.
 Następny krok po napisaniu modelu: `git diff --cached --check`.
+B-8103 — model z kierunkową tabelą i przesuwanym oknem. Walidacja po CargoFit.
+Następny krok: Get-Content game/Assets/_Project/Tests/EditMode/B7601Tests.cs -TotalCount 20
