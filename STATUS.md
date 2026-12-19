@@ -8655,3 +8655,5 @@ Następnie `Get-FileHash 'C:/Users/matma/Documents/Claude/kamion/artifacts/produ
 ## codex-g112-b8802-s25 — B-8802
 Model ReliefMapKey: bramka CargoFit, walidacja i iteracyjne ścieżki powiększające. BACKLOG-S107 nieobecny.
 Następnie: `dotnet --list-sdks` i przygotowanie testów oraz próby offline.
+NUnit Game.Tests.EditMode.B8802Tests: 7 przypadków do odbioru D107, bez uruchamiania Unity.
+Następnie: `dotnet run --project artifacts/codex-g112-b8802-s25/proba -c Release` po przygotowaniu kopii.
