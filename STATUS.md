@@ -8617,3 +8617,6 @@ Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-067-106 -CacheRoot
 
 ## tile-podlaskie-067-106-r3-s25 — Staging prywatny 15 plików, SHA OK, indeks offline
 Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-067-106 --offline-index
+
+## tile-podlaskie-067-106-r3-s25 — build_region 79,45 s, 37 węzłów, 33 krawędzie, 108 budynków
+Następnie: Get-Content Data/Regions/podlaskie-067-106/roads.graph.json
