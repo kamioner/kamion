@@ -8624,3 +8624,6 @@ Następnie `& 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'
 
 ## tile-podlaskie-092-156-r3-s25 — Offline 81 węzłów 79 krawędzi 67 budynków Z 202.98 m
 Następnie `Get-Content Data/Regions/podlaskie-092-156/roads.graph.json`
+
+## tile-podlaskie-092-156-r3-s25 — S61 S–E od karty 517 i 10 punktów QA
+Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-092-156-r3-s25`
