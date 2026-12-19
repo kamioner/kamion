@@ -8594,3 +8594,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-7804 — MiniGolfStack oblicza obciążenia od góry, zwraca je od dołu. Stan wyjściowy 54853a3a bez modelu i testów.
 Następnie przygotować przypadki NUnit i próbę offline: dotnet --version
+
+B-7804 — 6 przypadków NUnit i odpowiednik bez NUnit w proba. SDK 10.0.404.
+Następnie: dotnet run --project "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g102-b7804-s25\proba" -c Release
