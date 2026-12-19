@@ -8614,3 +8614,6 @@ Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 B-8415 WIP — model raportu, dzień od 0, płatności i przecięcia postojów, walidacja checked.
 Następny krok: Copy-Item game/Assets/_Project/Gameplay/MicrofilmNightLedger.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g108-b8415-s25/proba
+
+B-8415 WIP — 6 przypadków NUnit EditMode przygotowanych do odbioru.
+Następny krok: dotnet run --project artifacts/codex-g108-b8415-s25/proba
