@@ -1,3 +1,7 @@
+## codex-podlasie-produkty44-s25 · magazyn scalonych kafli R3
+
+- Krok 1. Audyt: 15 worktree tile-podlaskie-*-s25, scalone i exit=0 są 3: tile-podlaskie-062-099-r3-s25 (E:), tile-podlaskie-063-107-r3-s25 (D:), tile-podlaskie-067-106-r3-s25 (C:). Wolne przed: C 143595552768 B, D 52860956672 B, E 6955937792 B, F 3637635444736 B. Dowody: artifacts/codex-podlasie-produkty44-s25/audit-merge.txt, before.csv.
+- Następny krok: `uv run --no-project python artifacts/codex-podlasie-produkty44-s25/copy_tile.py tile-podlaskie-062-099-r3-s25`
 ## codex-g123-b9905-s25 · B-9905 Kaski na rozgrzewkę
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S118.md (B-9905) oraz CargoFit.cs. Wzorzec: FloorballRinkRelease.cs + B9910Tests.cs.
