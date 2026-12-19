@@ -8620,3 +8620,6 @@ Dalej `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-090-150 -
 
 ### tile-podlaskie-090-150-r3-s25 — DW662 NS 22 i SN 26 węzłów, kamery szwów
 Dalej `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-090-150 --context --refresh-restrictions`
+
+### tile-podlaskie-090-150-r3-s25 — Świat i eksport 2137 m, testy 75 OK 2 pominięte
+Dalej `wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-090-150,podlaskie-090-151`
