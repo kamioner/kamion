@@ -8698,3 +8698,4 @@ Dalej: dotnet new console --no-restore -o artifacts/codex-g118-b9404-s25/proba
 B-9404 | Offline 6/6, 37 asercji, GIS 77/77. artifacts/codex-g118-b9404-s25/WYNIKI.md. Unity UNVERIFIED.
 Dalej dla lidera po zajęciu slotu, kontrola XML Game.Tests.EditMode.B9404Tests: pwsh scripts/test.ps1 -Platform EditMode
 19.12 produkty41 WIP — 26 kafli, jedyny scalony 117-079 R3 ma exit=1. Brak Library i Temp w 85 zakończonych worktree w zakresie. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+19.12 produkty41 WIP — testy 77/77, ponowny audyt 0 kwalifikujących się kafli, 0 katalogów cache. Lider po wznowieniu: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-117-079-r3-s25\cli.status
