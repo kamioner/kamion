@@ -8614,3 +8614,6 @@ Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 tile-podlaskie-082-058-r3-s25 — SHA 17 wejść i ADR 0960 zgodne, staging prywatny
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-082-058 --offline-index
+
+tile-podlaskie-082-058-r3-s25 — Region offline 15 węzłów, 14 krawędzi i 284 budynki
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-082-058 --check-route
