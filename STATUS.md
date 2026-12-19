@@ -8567,3 +8567,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/DomeStack.cs
 
 B-6605. Przygotowano 15 przypadków NUnit EditMode do odbioru fali.
 Następnie: dotnet new console --no-restore -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g90-b6605-s25/proba
+
+B-6605. Offline 53/53 asercje, GIS 77/77. Raport artifacts/codex-g90-b6605-s25/WYNIKI.md. Unity UNVERIFIED.
+Po odbiorze fali: Select-String -Path $xml -Pattern 'Game.Tests.EditMode.B6605Tests'
