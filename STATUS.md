@@ -8574,3 +8574,7 @@ B-6902 · Offline 91/91, GIS 77/77, C:/Users/matma/Documents/Claude/kamion/artif
 ### B-7115 • codex-g95-b7115-s25
 Model rozlicza osobne zamówienia po kontroli palet, sumuje przyjęcia i wycenia zestawy bez wypłaty.
 Dalej: New-Item -ItemType Directory -Force artifacts/codex-g95-b7115-s25/proba
+
+### B-7115 • testy
+Dodano 6 przypadków NUnit i kopie do próby SDK.
+Dalej: dotnet test artifacts/codex-g95-b7115-s25/proba -- NUnit.TestOutputXml=xml
