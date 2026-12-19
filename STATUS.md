@@ -8669,3 +8669,6 @@ Następny krok lidera po zajęciu slotu przy odbiorze fali: pwsh scripts/test.ps
 
 B-8914 — model rozlicza partie w groszach, odrzuca całe wpisy ponad stan. Sprawdzono D102–107 i CargoFit.
 Następny krok: New-Item -ItemType Directory -Force artifacts/codex-g113-b8914-s25/proba
+
+B-8914 — 6 przypadków NUnit i kopie do próby offline.
+Następny krok: dotnet run --project artifacts/codex-g113-b8914-s25/proba
