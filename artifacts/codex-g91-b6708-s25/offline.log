@@ -1,0 +1,11 @@
+10.0.404
+PASS PreservesQueueAndTakesMaximalPrefixesOnEveryRun
+PASS EmptyQueueCostsNothing
+PASS ExactLimitNeedsNoReturn
+PASS OverweightHasNoPartialPlan
+PASS InvalidQueueTakesPrecedenceOverOverweight
+PASS RejectsInvalidLiftAndDurations
+PASS SeparatesMassesWithoutWrappingAndChecksBothTimeAdditions
+PASS UnknownDeclarationsBlockOperation
+PASS MissingPalletFeatureBlocksOperation
+PASS cases=9 assertions=87
