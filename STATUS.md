@@ -6,6 +6,9 @@
 - Krok 2. Zapisano LibraryRunRepair.cs (GUID 0caa10145e0c4b5587cfe9a92c945dec). Ranking: zarezerwowane, potem najwcześniejszy DamagedMinute, potem ID ordinal. Pomija tomy cięższe od pozostałego limitu i idzie dalej. Okno [from, to), koniec obsługi na granicy dopuszczalny. CargoFit przed walidacją.
 - Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B8614Tests.cs` oraz `.meta`.
 
+- Krok 3. Zapisano B8614Tests.cs (GUID 0e0e8df9d38e43919d954006cbe969b0), 7 przypadków NUnit: typowy, graniczny, okno, ordinal, CargoFit, błędne dane, powtarzalność. Unity nie uruchamiano.
+- Następny krok: skopiować model do `artifacts/codex-g110-b8614-s25/proba` i `dotnet build artifacts/codex-g110-b8614-s25/proba -c Release -warnaserror`.
+
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S115. Brak ShuttleCourtRelease i B9611Tests. Model: pierwsza minuta kompletu kategorii kortu po odbiorach częściowych; niegotowe z brakami. CargoFit tylko odczyt.
