@@ -8574,3 +8574,5 @@ B-7402 | Model i kopie .NET, kompilacja checked bez ostrzeżeń i błędów.
 Następnie: dotnet run --project artifacts/codex-g98-b7402-s25/proba
 B-7402 | 17 przypadków NUnit skompilowanych, 1314 asercji offline PASS. GUID unikalne.
 Następnie: git rev-parse HEAD
+B-7402 | Raport i logi gotowe. Unity UNVERIFIED do zbiorczego odbioru.
+Lider po odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B7402Tests'
