@@ -8671,3 +8671,5 @@ B-8912 · Model grupuje zwroty, sprawdza CargoFit i sumy Int64. Pełne stosy lic
 Następnie: dotnet new console --no-restore -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g113-b8912-s25\proba
 B-8912 · NUnit Game.Tests.EditMode.B8912Tests, 9 przypadków. Kopie w proba.
 Następnie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g113-b8912-s25\proba -c Release
+B-8912 · Offline 28099/28099, GIS 77/77. Raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g113-b8912-s25\WYNIKI.md. Unity UNVERIFIED do XML.
+Następnie lider w odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
