@@ -8564,3 +8564,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-6513 | CinemaPickup.Plan, kontrola palet, chronologii i przepełnień. BACKLOG-S84 brak na gałęzi.
 Dalej: Get-Content game/Assets/_Project/Gameplay/CinemaPickup.cs (przygotowanie prób granicznych).
+
+B-6513 | NUnit EditMode, 17 przypadków do weryfikacji.
+Dalej: dotnet test C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g89-b6513-s25/proba/proba.csproj po skopiowaniu źródeł.
