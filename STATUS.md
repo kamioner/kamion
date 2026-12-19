@@ -8623,3 +8623,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 tile-podlaskie-082-058-r3-s25 — Świat High i Low, trasa 959 punktów, KRTG w dowodach
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-082-058
+
+tile-podlaskie-082-058-r3-s25 — ADR 0881, testy 75 OK i 2 pominięte, luka dojazdów na południu
+Dalej: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
