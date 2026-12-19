@@ -8770,3 +8770,5 @@ tile-podlaskie-094-159-r3-s25 Archiwum F:/kamion-archiwum/produkty-podlasie/podl
 
 B-9604 WIP — model grupuje po hali i klasie, kontroluje sumę Int64 i CargoFit.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/ShuttleShuttleTubes.cs,game/Assets/_Project/Gameplay/CargoFit.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g120-b9604-s25\proba
+B-9604 WIP — 6 przypadków NUnit, kopie źródeł do próby offline.
+Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g120-b9604-s25\proba
