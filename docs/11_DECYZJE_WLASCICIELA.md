@@ -212,6 +212,7 @@ Zastępuje D101 w zakresie B-334 i B-335 (BACKLOG-S22). Właściciel: „Tak, za
 ## D104 — świat generowany w grze z kompaktowych danych (14.12.2026)
 Pytanie lidera: dzisiejszy kafel to ~0,5 GB w playerze (całe Podlasie ~2,5 TB). Czy zlecić projekt i prototyp generowania geometrii w grze z lekkich danych (graf dróg, obrysy budynków, użytkowanie terenu, teren) i wspólnej biblioteki elementów, z celem ~10–20 GB na Podlasie i ~100–200 GB na Polskę? Odpowiedź właściciela: „Tak”.
 Skutek: zlecenie codex-swiat-runtime-s25 (pomiar, ADR formatu, prototyp w Unity, porównanie, plan migracji). Do czasu decyzji po prototypie kafle S/DK i miast powstają obecną metodą; etap domknięcia (wsie, pola, lasy) wstrzymany.
+19.12.2026: etap 1–2 zamknięty (573/573). Właściciel: „Tak, zleć etap 3” — etap 3 (ok. 4300 kafli) wyłącznie formatem KTL; zlecenie codex-etap3-plan-s25 (luki jakości → karty q4, masowy eksport KTL do F:, łańcuch codex-ktl-auto-s25) + karty codex-ktl-17/18/20.
 
 ## D105 — UI z drugiej próby jako system skórek (14.12.2026)
 Po odrzuceniu czterech kierunków („ai slop”) druga próba (codex-ui-projekt2-s25: Dyspozytornia, List przewozowy, na prawdziwych klatkach gry) została przyjęta: „Dobra, na razie takie coś jest ok, tylko trzeba to tak wprowadzić, by w przyszłości nowy UI był łatwo integrowalny, jak skórka czy coś”.
