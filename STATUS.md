@@ -8654,3 +8654,6 @@ Następnie `Get-FileHash 'C:/Users/matma/Documents/Claude/kamion/artifacts/produ
 
 B-8806: ReliefMapDoor, 2 orientacje i walidacja całej trasy. BACKLOG-S107 brak.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/ReliefMapDoor.cs
+
+B-8806: 5 przypadków NUnit EditMode przygotowanych do odbioru.
+Następny krok: dotnet run --project artifacts/codex-g112-b8806-s25/proba
