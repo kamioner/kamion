@@ -15,8 +15,8 @@ namespace Game.Tests.EditMode
         {
             var stock = new[] { ("a", "X", 15000L), ("B", "X", 15000L), ("C", "Y", 9000L), ("D", "X", 21000L) };
             var jobs = new[] { ("z", "X", 9000L), ("r", "X", 6000L), ("b", "X", 16000L), ("a", "X", 5000L) };
-            var beforeStock = stock.Clone();
-            var beforeJobs = jobs.Clone();
+            var beforeStock = (Array)stock.Clone();
+            var beforeJobs = (Array)jobs.Clone();
             var (status, plan) = Cut(Pallets, stock, jobs);
             Assert.AreEqual(CargoFit.Verdict.Compatible, status);
             CollectionAssert.AreEqual(new[] { ("z", "B"), ("r", "B"), ("b", "D"), ("a", "D") }, plan.Cuts);

@@ -8772,3 +8772,5 @@ B-9606 | Model z walidacja i wyborem po dlugosci i ID, CargoFit przed operacja.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/ShuttleStringReel.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g120-b9606-s25/proba
 B-9606 | NUnit EditMode 5 przypadkow, kopie modelu i CargoFit w proba.
 Dalej: dotnet run --project artifacts/codex-g120-b9606-s25/proba
+B-9606 | Kopie tablic jako Array dla CollectionAssert. Offline 24/24, oba GUID unikalne.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
