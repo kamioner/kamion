@@ -8657,3 +8657,6 @@ Następny krok po opracowaniu zakresów: git diff --check
 
 G112 · S107 i 15 kart, 60 rozłącznych ścieżek. Sprawdzono 1752 innych kart.
 Następny krok po zleceniu: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s25/queue.txt' -Tail 15
+
+G112 · Zlecono B-8801–8815, 15/15 task.md zgodnych, każdy wpis jednokrotny. Raport w artifacts/codex-game-triage112-s25/WYNIKI.md.
+Następny krok lidera: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage112-s25/WYNIKI.md'
