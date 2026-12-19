@@ -8926,3 +8926,12 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 - Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 - B-9806 zakończone. GIS 77/77. Raport artifacts/codex-g122-b9806-s25/WYNIKI.md. Unity UNVERIFIED.
 - Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML dla Game.Tests.EditMode.B9806Tests, 6 przypadków).
+
+## Fala 129 · codex-game-triage129-s25 · S124
+- Zarezerwowano `B-10501`–`B-10515` w `C:\Users\matma\Documents\Claude\kamion\artifacts\lead-s25\backlog-reserved.txt` (15 unikalnych wpisów).
+- Zapisano i scommitowano `docs/owner/BACKLOG-S124.md` (`19e0516a9e`, Turniej judo na Podlasiu, `Judo*`, D102–D107).
+- Wygenerowano 15 kart `artifacts/codex-game-triage129-s25/zadania/codex-g129-b10501..b10515-s25.md` i `sciezki.txt` (60 rozłącznych ścieżek, 0 kolizji w 87 `sciezki.txt` i 2067 `zadania/*.md`).
+- GIS budżetowe (`wgpy.cmd`): zebrano 77 testów (2,82 s), uruchomiono podzbiory **57/77 passed, 0 failed**, 20 cięższych oznaczono jako `UNVERIFIED` (`artifacts/codex-game-triage129-s25/gis.log`).
+- Utworzono 15 zleceń `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g129-b10501..b10515-s25\task.md` i dopisano 15 nazw do `queue.txt`. Nie tworzono kolejnego planisty i nie powtarzano odbioru `codex-odbior-g51-g53-s25`.
+- Raport: `artifacts/codex-game-triage129-s25/WYNIKI.md` (+ kopia w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-game-triage129-s25\`). Unity `UNVERIFIED` (D107, tylko dokumenty).
+- Następny krok dla lidera: `git merge --no-ff codex-game-triage129-s25` i pełny zestaw GIS `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` oraz odbiór XML po wykonaniu kart `B10501Tests`…`B10515Tests`.
