@@ -8594,3 +8594,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-7802 — sprawdzono D102–D107, S97 i CargoFit. Na aea1997 brak modelu i testów B-7802.
 Następny krok: New-Item game/Assets/_Project/Gameplay/MiniGolfJoints.cs -ItemType File
+
+B-7802 — model z walidacją i bilansem ordinal, dwa GUID. Brak reguły przerywa obliczenie bez częściowego wyniku.
+Następny krok: New-Item game/Assets/_Project/Tests/EditMode/B7802Tests.cs -ItemType File
