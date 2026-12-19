@@ -8606,3 +8606,5 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-8404 — sprawdzono D102–107, S103 i CargoFit na 3c8a88c4. Brak modelu i testów.
 Następnie: New-Item game/Assets/_Project/Gameplay/MicrofilmTrayLoad.cs -ItemType File
+B-8404 — Pack zachowuje kolejność tac i kaset, liczy brutto i pominięcia. Zapas sprawdzany przed dodawaniem.
+Następnie: New-Item game/Assets/_Project/Tests/EditMode/B8404Tests.cs -ItemType File
