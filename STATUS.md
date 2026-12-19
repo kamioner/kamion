@@ -8613,3 +8613,4 @@ B-8115: 6/6 offline, 52 asercje, GIS 77/77. Raport artifacts/codex-g105-b8115-s2
 Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (Game.Tests.EditMode.B8115Tests, 6 w XML).
 
 B-8405 — model dostępu i walidacja całego manifestu. Dalej: Get-Content game/Assets/_Project/Gameplay/MicrofilmStackAccess.cs (przygotowanie prób NUnit).
+B-8405 — przygotowano 8 przypadków NUnit. Dalej: dotnet run --project artifacts/codex-g108-b8405-s25/proba
