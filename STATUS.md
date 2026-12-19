@@ -8591,3 +8591,6 @@ Następnie: dotnet run --project artifacts/codex-g100-b7608-s25/offline
 
 B-7608 | Przygotowano 7 przypadków NUnit EditMode, bez uruchamiania Unity.
 Następnie: dotnet run --project artifacts/codex-g100-b7608-s25/offline
+
+B-7608 | Offline 29/29, GIS 77/77. Raport artifacts/codex-g100-b7608-s25/WYNIKI.md. Unity UNVERIFIED do zbiorczego XML.
+Następnie po odbiorze: Select-String -Path artifacts/**/*.xml -Pattern 'Game.Tests.EditMode.B7608Tests'
