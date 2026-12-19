@@ -2,7 +2,8 @@
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S109. Brak GlazingRackReceipt i B9011Tests. Model: manifest + skany z oceną stanu po ID tafli; identyczny skan pomijany; sprzeczne oceny unieważniają odbiór. Bez CargoFit i bez innych kart.
 - Krok 2. Zapisano GlazingRackReceipt.cs (GUID 7616d0df88fc4339a22d6db5df709392). Manifest i skany z oceną Intact/Damaged; identyczny skan pomijany; sprzeczne oceny → NoSolution. Przyjęte/uszkodzone/obce w kolejności pierwszego skanu, braki ordinal.
-- Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9011Tests.cs` oraz `.meta`.
+- Krok 3. Zapisano B9011Tests.cs (GUID 126b8d3e619347d5b95bd1922b789839), 7 przypadków NUnit: typowy wynik, powtórka skanu, sprzeczne oceny, puste listy, wadliwe wejście, powtarzalność i niezmienność, minuta long.MaxValue.
+- Następny krok: skopiować źródła do `artifacts/codex-g114-b9011-s25/proba` i uruchomić `dotnet build artifacts/codex-g114-b9011-s25/proba -c Release -warnaserror`.
 
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
 
