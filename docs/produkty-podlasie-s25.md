@@ -117,3 +117,8 @@ Przed kolejnym rmwt porównaj wykaz produktów z raportem autora i spisem plikó
 ## Wybór rewizji przy ponownym uruchomieniu kafla
 
 Dla gałęzi z końcówką -r2-s25 użyj tego samego junctionu podlaskie-XXX-YYY. W removed.csv z rundy archiwizacji odszukaj pełny SHA dostawy. Otwórz wskazany tam manifest.json w korzeniu kafla albo w revisions/<SHA>. Ścieżki z files rozwiązuj względem katalogu tego manifestu. Przed krokiem 1 porównaj tile i commit z zamówioną dostawą. Brak zgodnej paczki zgłoś liderowi. Sam dodatni wynik sprawdzenia przodka main może dotyczyć wspólnego commitu startowego wielu zadań.
+## Produkty30, rewizje R2 z 19 grudnia
+
+Otwórz artifacts/produkty-podlasie/<kafel> i potwierdź cel F:/kamion-archiwum/produkty-podlasie/<kafel>. W removed.csv z raportu produkty30 ostatnia kolumna wskazuje manifest względem junctionu. Dla 089-153 leży w katalogu głównym, dla pozostałych w revisions/<pełny SHA>/manifest.json. Sprawdź commit z trzeciej kolumny oraz rozmiar i SHA-256 każdego pliku względem katalogu manifestu.
+
+Pomiń sześć audytów z glb równym 0. Dla siedmiu światów odtwórz Data/raw/derived/<kafel> i Data/Regions/<kafel>/generated w izolowanym projekcie. Importuj modele według generated/world_manifest.json. Trasę <kafel>_route.bytes weź z local dla 088-151 i 089-153, dla pozostałych z evidence. Sprawdź ograniczenia w WYNIKI.md autora i wykonaj kontrole odbiorowe, w tym szew 071-083.
