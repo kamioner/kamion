@@ -13,17 +13,20 @@ probe() { cd "C:/Users/matma/AppData/Local/Temp"; case $TOOL in
   mistral) out=$(timeout 120 /c/Users/matma/.local/bin/vibe.exe -p "Odpowiedz jednym słowem: ok" --max-turns 1 2>&1);;
   neon) out=$(timeout 120 /c/Users/matma/AppData/Local/agy/bin/agy.exe -p "Odpowiedz jednym słowem: ok" --model ${MODEL:-gemini-helium-high} 2>&1);;
   esac; cd /c/Users/matma/Documents/Claude/kamion; echo "$out" | grep -qi '^ok' ; }
+# Użycie konta (grok usage, agy usage; Mistral nie ma takiej komendy — tylko test promptem)
+usage() { case $TOOL in grok) timeout 60 /c/Users/matma/.grok/bin/grok.exe usage 2>&1 | tr '\n' ' ';;
+  neon) timeout 60 /c/Users/matma/AppData/Local/agy/bin/agy.exe usage 2>&1 | grep -i gemini | tr '\t\n' '  ';; *) echo "brak komendy usage";; esac; }
 running() { n=0; for x in $(cat $MINE); do tail -n1 artifacts/$x/cli.status 2>/dev/null | grep -q '^started' && n=$((n+1)); done; echo $n; }
 while true; do
   # zlecenia zakończone: limit → z powrotem do kolejki i pauza
   for x in $(cat $MINE); do s=$(tail -n1 artifacts/$x/cli.status 2>/dev/null); case "$s" in started*|"") continue;; esac
     sed -i "/^$x\$/d" $MINE
     if ! echo "$s" | grep -q '^exit=0' && tail -c 4000 artifacts/$x/cli.log 2>/dev/null | grep -qiE "$LIMRE"; then
-      echo $x >> $Q; [ -f $PAUSE ] || { date +%s > $PAUSE; echo "$(date +%T) alt-$QNAME: limit ($x), pauza, zlecenie wraca do kolejki" >> $LOG; }
+      echo $x >> $Q; [ -f $PAUSE ] || { date +%s > $PAUSE; echo "$(date +%T) alt-$QNAME: limit ($x), pauza, zlecenie wraca do kolejki. Użycie: $(usage)" >> $LOG; }
     fi; done
   if [ -f $PAUSE ]; then since=$(( $(date +%s) - $(cat $PAUSE) )); wait_s=3600; [ $since -gt 86400 ] && wait_s=86400
     last=$(stat -c %Y $PAUSE); if [ $(( $(date +%s) - last )) -ge $wait_s ]; then
-      if probe; then rm -f $PAUSE; echo "$(date +%T) alt-$QNAME: limit minął, wznawiam" >> $LOG; else touch $PAUSE; echo "$(date +%T) alt-$QNAME: nadal limit, kolejna próba za $((wait_s/3600)) h" >> $LOG; fi
+      if probe; then rm -f $PAUSE; echo "$(date +%T) alt-$QNAME: limit minął, wznawiam" >> $LOG; else touch $PAUSE; echo "$(date +%T) alt-$QNAME: nadal limit, kolejna próba za $((wait_s/3600)) h. Użycie: $(usage)" >> $LOG; fi
     fi; sleep 60; continue; fi
   [ -s $Q ] || { sleep 60; continue; }
   [ "$(running)" -ge "$MAXALT" ] && { sleep 30; continue; }
