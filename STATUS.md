@@ -8576,3 +8576,6 @@ Dalej po dodaniu testów: dotnet run --project C:/Users/matma/Documents/Claude/k
 
 B-7107 — 5 przypadków NUnit skompilowanych z NUnit 3.14, 0 błędów.
 Dalej: pwsh C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g95-b7107-s25/offline.ps1
+
+B-7107 — offline 86/86, GIS 77/77. Raport C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g95-b7107-s25/WYNIKI.md.
+Dalej wyłącznie lider przy odbiorze fali po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode
