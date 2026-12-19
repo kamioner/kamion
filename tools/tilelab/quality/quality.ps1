@@ -1,11 +1,14 @@
 param([switch]$PrepareOnly)
 $ErrorActionPreference='Stop'
-$owner='codex-ktl-q4-01-s25'
+$owner='codex-ktl-q4-06-s25'
 $a='C:/Users/matma/Documents/Claude/kamion/artifacts'
 $d="$PWD/artifacts/$owner"
 $r="game/Assets/_Project/World/Runtime/Procedural"
 $l="$PWD/artifacts/QualityLab"
 New-Item -ItemType Directory -Force "$l/Assets/Editor","$l/ProjectSettings","$l/Packages",$d | Out-Null
+foreach($name in 'base.ktl','detail.ktl','props.txt'){
+    if (-not (Test-Path "$d/$name")) { throw "Missing $d/$name" }
+}
 Copy-Item game/ProjectSettings/ProjectVersion.txt "$l/ProjectSettings"
 Copy-Item game/Packages/*.json "$l/Packages"
 foreach($file in 'TileGeometry','TerrainJobs','RoadJobs','TileScheduler','JunctionJobs','PointRenderer'){
@@ -57,6 +60,8 @@ foreach($name in (Get-Content "$d/props.txt") -like 'fab_*'){
 $libs.FullName | Set-Content "$l/libs.txt"
 Copy-Item "$PSScriptRoot/Props.shader" "$l/Assets"
 Copy-Item "$PSScriptRoot/Vegetation.shader" "$l/Assets"
+Copy-Item "$PSScriptRoot/VegetationShadow.shader" "$l/Assets"
+Copy-Item "$PSScriptRoot/Contact.shader" "$l/Assets"
 Copy-Item game/Assets/_Project/Environment/Shaders/KamionFieldMosaic.hlsl "$l/Assets"
 Copy-Item "$PSScriptRoot/Ground.txt" "$l/Assets/Ground.shader"
 if ($PrepareOnly) {return}
