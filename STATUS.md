@@ -8585,3 +8585,6 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 
 B-7614: model Inspect z historią i stanami ordinal, bramka CargoFit. Baza 4e1b3ce bez modelu i testów.
 Następnie: dotnet new console -o artifacts/codex-g100-b7614-s25/offline --no-restore
+
+B-7614: przygotowano 7 przypadków NUnit EditMode i projekt SDK.
+Następnie: dotnet run --project artifacts/codex-g100-b7614-s25/offline
