@@ -8597,3 +8597,6 @@ Następnie przygotować przypadki NUnit i próbę offline: dotnet --version
 
 B-7804 — 6 przypadków NUnit i odpowiednik bez NUnit w proba. SDK 10.0.404.
 Następnie: dotnet run --project "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g102-b7804-s25\proba" -c Release
+
+B-7804 — .NET 98/98 asercji, GIS 77/77, GUID unikalne. Raport artifacts/codex-g102-b7804-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML, Game.Tests.EditMode.B7804Tests, 6 przypadków).
