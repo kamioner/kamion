@@ -8914,3 +8914,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 ### codex-podlasie-produkty45-s25
 - Trzy scalone kafle R3 z exit=0. Runda 44 pracuje na E:, kontroluję stan magazynu przed usuwaniem.
 - Następny krok — `git worktree list --porcelain` i audyt pamięci podręcznej.
+- SHA-256, glTF 2 i KRTG potwierdzone dla 3 rewizji, łącznie 390 fragmentów świata. Dowody JSON w katalogu zadania.
+- Następny krok — `pwsh scripts/cli-jobs/rmwt.ps1 -Names tile-podlaskie-063-107-r3-s25` po ponownej kontroli gałęzi.
