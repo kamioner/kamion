@@ -8597,3 +8597,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/PaneRescueRecall.cs (próby NUn
 
 B-7901: 6 przypadków Game.Tests.B7901Tests gotowych do odbioru D107.
 Dalej: dotnet run --project artifacts/codex-g103-b7901-s25/proba
+
+B-7901: .NET 6/6, 43 asercje PASS, budżety 77 PASS. Unity UNVERIFIED do zbiorczego XML.
+Dalej (lider po odbiorze): Select-String -Path artifacts/tests/*.xml -Pattern Game.Tests.B7901Tests
