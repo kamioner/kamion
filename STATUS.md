@@ -8915,3 +8915,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 - Po fast-forward do 601f6d29dd brak modelu i testów B-9906. Dodano przydział według pozostałego stanu i ID ordinal, bez łączenia partii.
 - Następny krok: `git status --short -- game/Assets/_Project/Tests/EditMode/B9906Tests.cs` i przygotowanie testów.
 - Dodano 5 przypadków B9906Tests. Następny krok: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g123-b9906-s25\proba
+- Offline 5/5 metod, 25 asercji, GIS 77/77. Raport artifacts/codex-g123-b9906-s25/WYNIKI.md. Unity UNVERIFIED (D107).
+- Następny krok lidera przy odbiorze fali: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` i kontrola 5 przypadków Game.Tests.EditMode.B9906Tests w XML.
