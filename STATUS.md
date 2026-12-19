@@ -2,7 +2,8 @@
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S116.md (B-9704) oraz CargoFit.cs. Wzorzec: TableTennisPaddleCases.cs + B9702Tests.cs. Brak TableTennisSurrounds i B9704Tests.
 - Krok 2. Zapisano `game/Assets/_Project/Gameplay/TableTennisSurrounds.cs` i `.meta` (GUID `a6a3db5bd55241fdbd04419b8c5d0ea2`). Stoły rosnąco po obwodzie `2*(L+W)` mm, wolna banda z najkrótszym wystarczającym zapasem (długość równa obwodowi pasuje), remisy ID ordinal; CargoFit przed walidacją; InvalidData vs Infeasible; wejście bez mutacji.
-- Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9704Tests.cs` oraz `.meta`.
+- Krok 3. Zapisano `game/Assets/_Project/Tests/EditMode/B9704Tests.cs` i `.meta` (GUID `242d8d0fb80d40e18b774a926ab8c59d`), 6 przypadków NUnit EditMode. Unity nie uruchamiano (D107).
+- Następny krok: skompilować kopie w `artifacts/codex-g121-b9704-s25/proba` przez `dotnet build` i uruchomić asercje offline.
 
 ## codex-g123-b9905-s25 · B-9905 Kaski na rozgrzewkę
 
