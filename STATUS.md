@@ -8570,3 +8570,5 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-7005 · DetourRacks i bramka CargoFit, walidacja całej listy oraz masy w g.
 Dalej: Get-Content game/Assets/_Project/Gameplay/DetourRacks.cs
+B-7005 · 6 przypadków NUnit EditMode przygotowanych do odbioru D107.
+Dalej: dotnet --version
