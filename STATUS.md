@@ -8669,3 +8669,6 @@ Następny krok lidera po zajęciu slotu przy odbiorze fali: pwsh scripts/test.ps
 
 B-9204 · Model CragPanelRack, 4 stany, obliczenia w long.
 Dalej: dotnet new console --no-restore -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g116-b9204-s25\proba
+
+B-9204 · 5 przypadków NUnit i projekt próby offline.
+Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g116-b9204-s25\proba
