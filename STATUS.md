@@ -8824,3 +8824,7 @@ Dodano 11 przypadków NUnit i skopiowano trzy źródła do proba.
 Następnie `dotnet build artifacts/codex-g114-b9004-s25/proba -c Release -warnaserror` po utworzeniu projektu próby.
 .NET SDK 10.0.404 Release bez ostrzeżeń i błędów. NUnit offline 11/11, 45 asercji. GUID unikalne, kopie zgodne SHA-256. Dowody w artifacts/codex-g114-b9004-s25/WYNIKI.md.
 D107 Unity UNVERIFIED. Lider przy odbiorze fali po zajęciu slotu: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` i kontrola XML Game.Tests.EditMode.B9004Tests.
+
+### B-9504 · codex-g119-b9504-s25
+Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107, BACKLOG-S114 i CargoFit. Zapisano `game/Assets/_Project/Gameplay/PotteryRunStack.cs` + `.meta` (guid `72f0642cbfe74e9ca4a1c4050727c0e2`, unikalny): najdłuższy kolejny fragment tac od początku listy mieszczący się nad podstawą pod limitem (mm); dystans tylko między poziomami (k-1); wynik = przyjęte ID, UsedHeightMm, SlackMm, FirstRejected; za wysoka taca kończy fragment (bez pomijania). CargoFit(Pallets) przed walidacją — Unknown/Incompatible → sam werdykt bez wyniku; błędne dane (zakresy, przepełnienie, duplikaty ID, wysokość tacy <= 0) = InvalidData; sama podstawa ponad limitem = Infeasible. Wejście bez zmian.
+Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9504Tests.cs` + `.meta` (guid `2a14bd3479414bf5b9c2f947fcdde8cb`).
