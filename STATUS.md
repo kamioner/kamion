@@ -8776,3 +8776,4 @@ Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g120-b
 
 B-8610 Model przyjęcia dla jednej filii, CargoFit przed walidacją. Dalej: Get-Content game/Assets/_Project/Gameplay/LibraryRunScan.cs
 B-8610 Dodano 5 przypadków NUnit. Dalej: Copy-Item game/Assets/_Project/Gameplay/LibraryRunScan.cs,game/Assets/_Project/Gameplay/CargoFit.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g110-b8610-s25/proba
+B-8610 .NET 32/32, GIS 77/77, NUnit kompilacja OK. Unity UNVERIFIED D107. Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g110-b8610-s25/WYNIKI.md
