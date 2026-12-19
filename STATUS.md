@@ -9,6 +9,9 @@
 - Krok 3. Zapisano B9010Tests.cs (GUID 842d80fb9d584b13832d621507d5adab), 6 przypadków NUnit: typowy wynik, alarm w chwili zdjęcia, NoSolution, wadliwe wejście, powtarzalność i niezmienność, long.MinValue. Unity nie uruchamiano.
 - Następny krok: skompilować kopie w `artifacts/codex-g114-b9010-s25/proba` przez `dotnet run --project artifacts/codex-g114-b9010-s25/proba`.
 
+- Krok 4. Kompilacja .NET 0/0, offline 6/6 i 63/63 asercji, GIS 77/77 w 202,10 s. GUID-y unikalne. Raport: artifacts/codex-g114-b9010-s25/WYNIKI.md. Unity UNVERIFIED.
+- Następny krok dla lidera: `git merge --no-ff codex-g114-b9010-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
+
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S115. Brak ShuttleCourtRelease i B9611Tests. Model: pierwsza minuta kompletu kategorii kortu po odbiorach częściowych; niegotowe z brakami. CargoFit tylko odczyt.
