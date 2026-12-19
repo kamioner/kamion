@@ -8617,3 +8617,6 @@ Dalej: dotnet new console -o C:/Users/matma/Documents/Claude/kamion/artifacts/co
 
 B-8408 — przygotowano 10 przypadków NUnit EditMode oraz kopie do próby SDK.
 Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g108-b8408-s25/proba
+
+B-8408 — offline 39/39, budżety 77/77. Unity UNVERIFIED, 10 przypadków do odbioru XML.
+Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g108-b8408-s25/WYNIKI.md
