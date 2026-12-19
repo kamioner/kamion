@@ -8606,3 +8606,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-8313 — ArchiveScanGap porównuje skany do pierwszej różnicy, CargoFit przed walidacją. Przed zmianą brak modelu i testów.
 Następnie: Get-Content game/Assets/_Project/Gameplay/ArchiveScanGap.cs (przygotowanie prób NUnit i .NET).
+
+B-8313 — 6 przypadków NUnit EditMode, w tym powrót i nadmiarowy skan. Unity UNVERIFIED (D107).
+Następnie: dotnet run --project artifacts/codex-g107-b8313-s25/proba -c Release (po przygotowaniu kopii).
