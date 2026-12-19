@@ -8565,3 +8565,5 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 B-6602 | DomeHall: wybór po powierzchni i ID, powody odrzuceń i CargoFit. Następnie: Get-Content game/Assets/_Project/Gameplay/DomeHall.cs (przygotowanie testów).
 
 B-6602 | NUnit EditMode: 8 przypadków. Następnie: New-Item -ItemType Directory -Force artifacts/codex-g90-b6602-s25/proba (próba .NET).
+
+B-6602 | .NET 8/8, 38 asercji, kompilacja NUnit OK, GIS 77/77. Lider D107 w odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode (sprawdzić XML Game.Tests.EditMode.B6602Tests).
