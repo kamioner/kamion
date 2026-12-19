@@ -8621,3 +8621,6 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-095-162 -CacheRoot F:\k
 
 tile-podlaskie-095-162-r3-s25 Prywatny staging E, SHA OK
 Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-095-162 --offline-index
+
+tile-podlaskie-095-162-r3-s25 Offline 204 wezly 259 krawedzi 67 budynkow
+Dalej: Get-Content Data/Regions/podlaskie-095-162/roads.graph.json
