@@ -8613,3 +8613,5 @@ B-8115: 6/6 offline, 52 asercje, GIS 77/77. Raport artifacts/codex-g105-b8115-s2
 Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (Game.Tests.EditMode.B8115Tests, 6 w XML).
 B-8407: model kontroli i wymian, walidacja całej historii i CargoFit. W bazie brak obu plików C#.
 Dalej: dotnet new console -o artifacts/codex-g108-b8407-s25/proba --no-restore
+B-8407: 7 przypadków NUnit EditMode przygotowanych do odbioru D107.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/MicrofilmSealTrail.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g108-b8407-s25/proba
