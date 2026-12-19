@@ -8678,3 +8678,6 @@ Lider po zajęciu slotu sprawdza 7 przypadków w XML — pwsh scripts/test.ps1 -
 
 B-9211 Model z kontrolą CargoFit i sumą wyłączeń, 4 stany.
 Następnie: dotnet new console -o artifacts/codex-g116-b9211-s25/proba --no-restore
+
+B-9211 Dodano 5 przypadków NUnit EditMode. Unity UNVERIFIED.
+Następnie: dotnet run --project artifacts/codex-g116-b9211-s25/proba
