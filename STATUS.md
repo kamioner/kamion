@@ -8780,3 +8780,6 @@ Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g120-b
 
 - Krok 2. Dodano ShuttleHallRelay.cs i B9610Tests.cs z unikalnymi GUID. Wybór najwcześniejszego przyjazdu po załadunku, zapas minut, granica ready==finał.
 - Następny krok: `dotnet build artifacts/codex-g120-b9610-s25/proba -c Release -warnaserror`
+
+- Krok 3. Offline 7/7 prób, 45/45 asercji. Typowy kurs A, zapas 90. Granica zapas 0. GIS 77/77. Unity UNVERIFIED (D107).
+- Następny krok dla lidera: `git merge --no-ff codex-g120-b9610-s25`
