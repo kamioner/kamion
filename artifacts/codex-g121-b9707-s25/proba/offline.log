@@ -1,0 +1,9 @@
+PASS CargoGatePrecedesValidationAndCoversAllVerdicts
+PASS SettlesTypicalScenarioExactly
+PASS BoundaryTouchIsAllowedOnBothSidesAndAtClosing
+PASS EarliestStartWinsThenOrdinalIdTieBreak
+PASS RejectsInvalidData
+PASS RejectsInvalidReservationsEvenOutsideWindow
+PASS ReportsInfeasibleWhenNoGapFitsAndNeverOverflows
+PASS IsRepeatableAndLeavesInputsUnchanged
+PASS 73 assertions
