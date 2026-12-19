@@ -8597,3 +8597,6 @@ Następnie: dotnet new console --no-restore -o C:\Users\matma\Documents\Claude\k
 
 B-8101 — przygotowano 6 przypadków NUnit EditMode, w tym obie skrzyżowane pary.
 Następnie po skopiowaniu źródeł: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g105-b8101-s25\proba
+
+B-8101 — .NET 34/34 asercje, GIS 77/77. Raport artifacts/codex-g105-b8101-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B8101Tests, 6 przypadków).
