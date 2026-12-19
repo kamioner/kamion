@@ -8926,3 +8926,20 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 - Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 - B-9806 zakończone. GIS 77/77. Raport artifacts/codex-g122-b9806-s25/WYNIKI.md. Unity UNVERIFIED.
 - Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML dla Game.Tests.EditMode.B9806Tests, 6 przypadków).
+
+
+## codex-g125-b10103-s25 · B-10103 · Osłony słupków bramek
+
+- Stan: **GOTOWE OFFLINE (Unity UNVERIFIED — D107)**
+- Gałąź: `codex-g125-b10103-s25` (baza: `fb5a21600bd86c3f266c3fae9a19f86abb5096e9`)
+- Dodane pliki:
+  - `game/Assets/_Project/Gameplay/HandballPostGuards.cs` (GUID `70a7735e324046eeb0ee467b7694b373`, SHA-256 `049c0cea282cacf808b826bcccff7bd343ed18e22df6d38cb2b324105969e317`)
+  - `game/Assets/_Project/Tests/EditMode/B10103Tests.cs` (GUID `2c3b921c62064e59aa462e0b8de2821f`, SHA-256 `bc00970f85439e01577ffdccaef70a01405dfc22cafe250d60315719c6faba7d`)
+- Zależność: `game/Assets/_Project/Gameplay/CargoFit.cs` — tylko odczyt (SHA-256 `4fa1a2227879b8e47793cab1c7c4b1cf966fd2a088d20435b695762da90da174`).
+- Weryfikacja offline (.NET SDK 10.0.404, `LangVersion=9.0`, `TreatWarningsAsErrors=true`):
+  - `dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g125-b10103-s25\proba\proba.csproj -c Release` → **6/6 PASS, 131 asercji, exit 0** (`offline.log`)
+  - `dotnet build C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g125-b10103-s25\CompileTests.csproj -c Release` (NUnit 3.14.0) → **0 błędów, 0 ostrzeżeń, exit 0** (`build.log`)
+  - GUID-y obu `.meta` unikalne w `game/Assets/**/*.meta` (`guid.log`), SHA-256 zgodne (`sha256.log`).
+- Raport i dowody: `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g125-b10103-s25\WYNIKI.md`
+- Otwarte: zbiorczy odbiór EditMode w Unity (`Game.Tests.EditMode.B10103Tests`, XML w `artifacts/tests/`). Testy budżetowe GIS nieuruchamiane (brak zmian GIS/świata).
+- Następny krok dla lidera: `git merge --no-ff codex-g125-b10103-s25`, potem `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
