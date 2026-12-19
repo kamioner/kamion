@@ -8671,3 +8671,5 @@ B-9203 — model i bramka CargoFit, prześwit jako różnica średnic, limit wł
 Następny krok — New-Item game/Assets/_Project/Tests/EditMode/B9203Tests.cs
 B-9203 — 6 przypadków NUnit EditMode, oba GUID wygenerowane.
 Następny krok — dotnet new console -o artifacts/codex-g116-b9203-s25/proba --no-restore
+B-9203 — .NET 55/55 asercji, budżety 77/77. Raport artifacts/codex-g116-b9203-s25/WYNIKI.md. Unity UNVERIFIED.
+Następny krok lidera po zajęciu slotu przy odbiorze fali — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
