@@ -8659,3 +8659,5 @@ B-8508 offline 62/62 asercje, GIS 77/77, GUID unikalne. Unity UNVERIFIED do zbio
 
 B-8808 | Model ReliefMapVisit, 2 kalendarze, walidacja i bramka CargoFit. W bazie brak modelu i testów.
 NASTĘPNY KROK: Get-Content game/Assets/_Project/Gameplay/ReliefMapVisit.cs
+B-8808 | Przygotowano 6 przypadków NUnit EditMode. Unity UNVERIFIED.
+NASTĘPNY KROK: dotnet --version
