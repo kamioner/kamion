@@ -8659,3 +8659,7 @@ Następnie sprawdź zakres poleceniem `Get-Content artifacts/codex-game-triage11
 ## G113 · S108
 15 kart i 15 task.md, 60 rozłącznych ścieżek, bez kolizji w 90 plikach kart. D107 offline.
 Następnie sprawdź kolejkę poleceniem Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s25/queue.txt' -Tail 15
+
+## G113 · kolejka
+Potwierdzono 15 pojedynczych wpisów G113 i zapisano WYNIKI.md. Wykonanie UNVERIFIED.
+Następnie git show fafed0bd15 -- docs/owner/BACKLOG-S108.md
