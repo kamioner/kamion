@@ -8685,3 +8685,5 @@ B-9206 | .NET 7/7, 44 asercje, GIS 77/77. Raport C:\Users\matma\Documents\Claude
 B-9310 | Model i walidacja trasy gotowe. Dalej: Get-Content game/Assets/_Project/Gameplay/RegattaHeatDrop.cs (próby NUnit).
 
 B-9310 | 6 przypadków NUnit i kopie do próby. Dalej: dotnet run --project artifacts/codex-g117-b9310-s25/proba
+
+B-9310 | .NET 96/96, GIS 77/77. C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g117-b9310-s25/WYNIKI.md. Dalej (lider po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode
