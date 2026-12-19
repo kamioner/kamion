@@ -8567,3 +8567,6 @@ Dalej: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\co
 
 B-6607 · 22 przypadki EditMode, oba GUID unikalne. Próba wymaga jeszcze Main (CS5001).
 Dalej po dodaniu Main: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g90-b6607-s25\proba --no-restore
+
+B-6607 · .NET 301173/301173, GIS po 77/77. Raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g90-b6607-s25/WYNIKI.md. Unity UNVERIFIED, 22 przypadki.
+Dalej po odbiorze fali: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B6607Tests'
