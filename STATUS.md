@@ -8603,3 +8603,6 @@ Następny krok: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/
 
 B-7802 — .NET Release 42/42 asercje, GIS 77/77, GUID unikalne. Raport artifacts/codex-g102-b7802-s25/WYNIKI.md. Unity UNVERIFIED.
 Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (6 przypadków Game.Tests.EditMode.B7802Tests w XML).
+
+### produkty34 · audyt 19.12
+12 kafli exit=0, wszystkie poza main. Brak Library i Temp w sprawdzonych worktree. Następnie `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
