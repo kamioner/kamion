@@ -8570,3 +8570,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-7406 — model FIFO z walidacją i bramką CargoFit. BACKLOG-S93.md brak na gałęzi.
 Następny krok — przygotować testy po sprawdzeniu NUnit: dotnet nuget locals global-packages --list
+
+B-7406 — 9 przypadków NUnit, kopie źródeł i program próby offline.
+Następny krok — dotnet run --project artifacts/codex-g98-b7406-s25/proba -c Release
