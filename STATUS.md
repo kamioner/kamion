@@ -8781,3 +8781,6 @@ Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g120-b
 
 - Krok 2. Model ShuttleChairLift: partie po masie i miejscach, pierwszy niemożliwy przewóz, GUID 25dd5fd9… i 0d4935f5….
 - Następny krok: `dotnet build` kopii w artifacts/codex-g120-b9609-s25/proba.
+
+- Krok 3. Offline 10/10, 74 asercje w przebiegu, GIS 77/77. Unity UNVERIFIED (D107).
+- Następny krok dla lidera: `git merge --no-ff codex-g120-b9609-s25`, potem zbiorcze EditMode `Game.Tests.EditMode.B9609Tests`.
