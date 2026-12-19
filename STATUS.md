@@ -1,8 +1,9 @@
 ## codex-g126-b10310-s25 · B-10310 Otwarcie stoiska
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S122.md (B-10310, w main) oraz CargoFit.cs. Wzorzec: FloorballRinkRelease.cs + B9910Tests.cs. Brak MarketStallRelease i B10310Tests.
-- Krok 2. Zapisano `game/Assets/_Project/Gameplay/MarketStallRelease.cs` + `.meta` (GUID `9b0ede910f7c4aa990cebd0e1e9c7f0d`). Pierwsza minuta gotowości stoiska po odbiorach częściowych; niegotowe w Pending z brakami; CargoFit przed walidacją; InvalidData vs Pending (niewykonalne otwarcie); kolejność zdarzeń, remisy ordinal; bez przepełnienia przy nadwyżce.
-- Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B10310Tests.cs` oraz `.meta`.
+- Krok 2 (commit a426c22bbd). Zapisano `game/Assets/_Project/Gameplay/MarketStallRelease.cs` + `.meta` (GUID `9b0ede910f7c4aa990cebd0e1e9c7f0d`) oraz `game/Assets/_Project/Tests/EditMode/B10310Tests.cs` + `.meta` (GUID `3062e14f1a1447aa92b1b8c72841183f`), 7 przypadków NUnit. Pierwsza minuta gotowości stoiska po odbiorach częściowych; niegotowe w Pending z brakami; CargoFit przed walidacją; InvalidData vs Pending (niewykonalne otwarcie); kolejność zdarzeń, remisy ordinal; bez przepełnienia przy nadwyżce.
+- Krok 3 (weryfikacja offline, D107 — Unity nieuruchamiany): `dotnet run --project artifacts/codex-g126-b10310-s25/proba -c Release` → `PASS total assertions: 192` (offline.log, exit 0); `dotnet build artifacts/codex-g126-b10310-s25/CompileTests.csproj -c Release` → 0 błędów / 0 ostrzeżeń (build.log); `dotnet test artifacts/codex-g126-b10310-s25/RunTests.csproj -c Release --nologo` → 7/7 PASS (nunit.log); pytest GIS przez wgpy.cmd → `77 passed in 137.88s` (gis.log). SHA-256 w sha256.txt, GUID-y unikalne (guid.log). Raport: `artifacts/codex-g126-b10310-s25/WYNIKI.md` (worktree + kopia do main).
+- Następny krok dla lidera: `git merge --no-ff codex-g126-b10310-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 7 przypadków `Game.Tests.EditMode.B10310Tests`; Unity UNVERIFIED do odbioru fali).
 
 ## codex-g123-b9905-s25 · B-9905 Kaski na rozgrzewkę
 
