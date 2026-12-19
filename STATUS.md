@@ -8585,3 +8585,6 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 
 B-7601 — model PuzzleDepotSheets i bramka CargoFit. W bazie brak modelu i testów.
 Następnie przygotować NUnit i sprawdzić pliki poleceniem git diff --cached --check.
+
+B-7601 — przygotowano 7 przypadków NUnit EditMode, oba pliki meta.
+Następnie na kopii SDK dotnet run --project artifacts/codex-g100-b7601-s25/Offline.csproj.
