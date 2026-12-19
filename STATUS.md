@@ -8818,3 +8818,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
 
 B-9513 · Model odtwarza stan każdej tacy, zatrzymuje się przed błędem. D107 offline.
 Następnie: dotnet new console -o artifacts/codex-g119-b9513-s25/proba --no-restore
+B-9513 · Dodano 6 przypadków NUnit. Unity czeka na odbiór fali.
+Następnie: dotnet run --project artifacts/codex-g119-b9513-s25/proba
