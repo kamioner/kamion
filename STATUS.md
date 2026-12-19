@@ -8659,3 +8659,5 @@ B-8508 offline 62/62 asercje, GIS 77/77, GUID unikalne. Unity UNVERIFIED do zbio
 
 ## B-8903 codex-g113-b8903-s25
 Model gotowy. Kolejny krok po dodaniu testów: dotnet build artifacts/codex-g113-b8903-s25/proba
+Dodano 6 przypadków Game.Tests.B8903Tests i kopie offline.
+Następnie: pwsh artifacts/codex-g113-b8903-s25/proba/check.ps1
