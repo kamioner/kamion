@@ -8617,3 +8617,6 @@ Następny krok po napisaniu testów: git diff --check
 
 B-8409 Dodano 5 przypadków NUnit EditMode. Unity UNVERIFIED wg D107.
 Następny krok po skopiowaniu źródeł: dotnet run --project artifacts/codex-g108-b8409-s25/proba
+
+B-8409 Offline 57/57 asercji, 5 przypadków. Budżety 77/77. Raport C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g108-b8409-s25/WYNIKI.md. Unity UNVERIFIED.
+Następny krok lidera po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
