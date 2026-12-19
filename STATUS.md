@@ -8576,3 +8576,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/ClockDialCrew.cs przed przygoto
 
 B-7508: 7 przypadków NUnit EditMode, kopie źródeł i projekt SDK gotowe.
 Dalej po dodaniu Program.cs: dotnet run --project artifacts/codex-g99-b7508-s25/proba -c Release
+
+B-7508: PASS 61464 asercji offline, 77 testów GIS. Dowody artifacts/codex-g99-b7508-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po integracji i zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.B7508Tests, 7 przypadków).
