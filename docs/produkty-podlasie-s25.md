@@ -139,3 +139,15 @@ W rundzie 34 nie dodano paczek. Dla ponowionego kafla porównaj pole commit w ma
 ### Wybór katalogów do importu zbiorczego
 
 Listę kafli pobierz z junctionów pod artifacts/produkty-podlasie na C. Na F obok kafli mogą leżeć katalogi robocze zadań, np. codex-podlasie-popraw3-s25. Pomiń je przy imporcie. Obecność manifest.json przez junction potwierdza dostęp do manifestu. Przed kopiowaniem świata wykonaj kontrolę sum i nagłówków z punktu 2.
+W PowerShell uruchom poniższy fragment z katalogu głównego repozytorium zawierającego magazyn. Podaj identyfikator odbieranego kafla. Wynik potwierdza dostęp do manifestu przez właściwy junction. Następnie sprawdź rewizję i sumy plików według punktów 1–2.
+
+```powershell
+$kafel = Read-Host 'Kafel podlaskie-XXX-YYY'
+if ($kafel -notmatch '^podlaskie-[0-9]{3}-[0-9]{3}$') { throw 'Błędny identyfikator' }
+$link = Get-Item -LiteralPath "artifacts/produkty-podlasie/$kafel" -ErrorAction Stop
+if ($link.LinkType -ne 'Junction' -or $link.Target -ne "F:\kamion-archiwum\produkty-podlasie\$kafel") {
+    throw 'Sprawdź cel junctionu'
+}
+Get-Content -LiteralPath "$($link.FullName)/manifest.json" -Raw -ErrorAction Stop |
+    ConvertFrom-Json -ErrorAction Stop | Select-Object commit, glb, total
+```
