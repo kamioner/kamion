@@ -8916,3 +8916,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 - Następnie po zapisaniu modelu: git add game/Assets/_Project/Gameplay/ArcheryTargetButtCut.cs*
 - Model liczy pasy osobno, chroni sumę i krok cięcia przed przepełnieniem.
 - Następnie po zapisaniu testów: git add game/Assets/_Project/Tests/EditMode/B10203Tests.cs*
+- Zapisano 7 przypadków NUnit B10203Tests.
+- Następnie w katalogu dowodów po skopiowaniu źródeł: dotnet run --project proba
