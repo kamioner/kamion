@@ -8564,3 +8564,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-6605. Dodano DomeStack, kontrolę CargoFit i sumowanie od szczytu w gramach.
 Następnie: Get-Content game/Assets/_Project/Gameplay/DomeStack.cs
+
+B-6605. Przygotowano 15 przypadków NUnit EditMode do odbioru fali.
+Następnie: dotnet new console --no-restore -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g90-b6605-s25/proba
