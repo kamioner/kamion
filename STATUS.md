@@ -1,3 +1,8 @@
+## codex-g111-b8705-s25 · B-8705 Okno załadunku (DairyHaulDock)
+
+- Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107, BACKLOG-S106 (B-8705). Zapisano `game/Assets/_Project/Gameplay/DairyHaulDock.cs` (GUID `857ded80fc6c4dda9dc650aa2e648479`) i `game/Assets/_Project/Tests/EditMode/B8705Tests.cs` (GUID `e0322237a178420d9ccf3acb13795487`), 8 przypadków NUnit. Najwcześniejszy wolny przedział [start, start+czas) w godzinach rampy po przyjeździe; blokady scalane; koniec na granicy blokady/okna OK; remisy po ID ordinal; CargoFit(Pallets|Refrigeration) przed walidacją. Unity nieuruchamiane (D107).
+- Następny krok: `dotnet run --project artifacts/codex-g111-b8705-s25/proba -c Release` (próba offline) + `dotnet build artifacts/codex-g111-b8705-s25/CompileTests.csproj -c Release`.
+
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S115. Brak ShuttleCourtRelease i B9611Tests. Model: pierwsza minuta kompletu kategorii kortu po odbiorach częściowych; niegotowe z brakami. CargoFit tylko odczyt.
