@@ -8585,3 +8585,6 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 
 B-7606 • Model dopasowania, 2 listy nieobsłużonych ID, bramka CargoFit.
 Następnie: Get-Content game/Assets/_Project/Gameplay/PuzzleDepotSleeves.cs (przygotowanie prób D107).
+
+B-7606 • 7 przypadków NUnit EditMode, kopie źródeł do .NET SDK.
+Następnie: dotnet run --project artifacts/codex-g100-b7606-s25/proba -c Release (po dodaniu programu offline).
