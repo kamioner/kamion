@@ -8617,3 +8617,6 @@ Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-079-085 -CacheRoot
 
 ### tile-podlaskie-079-085-r3-s25 — Staging prywatny E, exit 0
 Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-079-085 --offline-index
+
+### tile-podlaskie-079-085-r3-s25 — build_region 127 węzłów 133 krawędzie 175 budynków
+Następnie: Get-Content Data/Regions/podlaskie-079-085/roads.graph.json
