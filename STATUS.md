@@ -8614,3 +8614,6 @@ Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 B-8408 — model z kontrolą CargoFit, walidacją i sumą nadwyżek na obu krańcach.
 Dalej: dotnet new console -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g108-b8408-s25/proba --no-restore
+
+B-8408 — przygotowano 10 przypadków NUnit EditMode oraz kopie do próby SDK.
+Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g108-b8408-s25/proba
