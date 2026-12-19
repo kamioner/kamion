@@ -8570,3 +8570,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-7405: model Replay, historia per skrzynia i globalna kontrola plomb. BACKLOG-S93 brak w bazie.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/BookRelaySealTrail.cs
+
+B-7405: dodano NUnit EditMode i drugie meta. Następny krok:
+Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/BookRelaySealTrail.cs,game/Assets/_Project/Tests/EditMode/B7405Tests.cs artifacts/codex-g98-b7405-s25/proba
