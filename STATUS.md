@@ -8609,3 +8609,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/ArchiveSealTrail.cs
 
 B-8303 — 8 przypadków NUnit EditMode, w tym zamiana i powrót numeru.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/ArchiveSealTrail.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g107-b8303-s25/proba
+
+B-8303 — offline 84/84, GIS 77/77, GUID unikalne. artifacts/codex-g107-b8303-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po zajęciu slotu fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B8303Tests, 8 przypadków).
