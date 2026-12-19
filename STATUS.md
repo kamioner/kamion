@@ -8659,3 +8659,6 @@ B-8508 offline 62/62 asercje, GIS 77/77, GUID unikalne. Unity UNVERIFIED do zbio
 
 B-8904 — Model wyboru objazdu i meta. Kontrola wjazdu, kosztu, czasu, danych i CargoFit.
 Następnie przygotować testy i próbę offline: dotnet run --project artifacts/codex-g113-b8904-s25/proba
+
+B-8904 — Dodano 6 przypadków NUnit EditMode oraz meta. Unity czeka na odbiór fali.
+Następnie: dotnet run --project artifacts/codex-g113-b8904-s25/proba
