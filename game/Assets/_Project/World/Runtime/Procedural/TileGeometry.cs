@@ -85,21 +85,34 @@ namespace TileLab
         public void Junction(BinaryReader input, bool skirt=false)
         {
             var edges = new List<JunctionJobs.Edge>();
+            var ringPoints = skirt ? new List<List<JunctionJobs.Point>>() : null;
             int rings = input.ReadUInt16();
             for (int r=0; r<rings; r++)
             {
                 int count = input.ReadUInt16();
                 if (count < 3) throw new InvalidDataException("Short contour");
-                JunctionJobs.Point first = default, previous = default;
+                var pts = new List<JunctionJobs.Point>(count);
                 for (int i=0; i<count; i++)
                 {
-                    var point = new JunctionJobs.Point {
-                        E=input.ReadInt32(), N=input.ReadInt32(), U=input.ReadUInt16() };
-                    if (i==0) first=point;
-                    else edges.Add(new JunctionJobs.Edge { A=previous, B=point });
-                    previous=point;
+                    pts.Add(new JunctionJobs.Point {
+                        E=input.ReadInt32(), N=input.ReadInt32(), U=input.ReadUInt16() });
                 }
-                edges.Add(new JunctionJobs.Edge { A=previous, B=first });
+                if (skirt)
+                {
+                    // Ensure exterior ring (r==0) is CCW and holes (r>0) are CW in E/N
+                    // so outward wall normals point away from concrete with zero Z-fighting.
+                    double area2 = 0;
+                    for (int i=0; i<count; i++)
+                    {
+                        var p = pts[i];
+                        var q = pts[(i+1)%count];
+                        area2 += (double)p.E * q.N - (double)q.E * p.N;
+                    }
+                    if ((r==0 && area2 < 0) || (r>0 && area2 > 0)) pts.Reverse();
+                    ringPoints.Add(pts);
+                }
+                for (int i=0; i<count; i++)
+                    edges.Add(new JunctionJobs.Edge { A=pts[i], B=pts[(i+1)%count] });
             }
             using var source = new NativeArray<JunctionJobs.Edge>(edges.ToArray(),Allocator.TempJob);
             using var scratch = new NativeArray<JunctionJobs.Crossing>(edges.Count,Allocator.TempJob);
@@ -117,20 +130,30 @@ namespace TileLab
             }
             if (skirt)
             {
-                // Both sides of the narrow rim, independent of input winding.
-                foreach (var edge in edges)
+                // Single outward quad per edge with unshared vertices so RecalculateNormals()
+                // produces crisp horizontal wall normals (never averaged to zero).
+                foreach (var pts in ringPoints)
                 {
-                    int start=points.Count;
-                    Add(edge.A); Add(edge.B); Add(edge.A);
-                    Add(edge.B); Add(edge.A); Add(edge.B);
-                    for (int i=2;i<=4;i++) points[start+i] += Vector3.down*.24f; // WORKING_VALUE
-                    for (int i=5;i>=0;i--) indices.Add(start+i);
+                    int n = pts.Count;
+                    for (int i=0; i<n; i++)
+                    {
+                        var va = Top(pts[i]);
+                        var vb = Top(pts[(i+1)%n]);
+                        var down = Vector3.down * .24f; // WORKING_VALUE
+                        int k = points.Count;
+                        points.Add(va); points.Add(vb);
+                        points.Add(vb + down); points.Add(va + down);
+                        indices.Add(k); indices.Add(k+1); indices.Add(k+2);
+                        indices.Add(k); indices.Add(k+2); indices.Add(k+3);
+                    }
                 }
             }
+            Vector3 Top(JunctionJobs.Point v) =>
+                new Vector3(v.E*.01f-1024,v.U*.01f+.08f,v.N*.01f-1024);
             void Add(JunctionJobs.Point v)
             {
                 indices.Add(points.Count);
-                points.Add(new Vector3(v.E*.01f-1024,v.U*.01f+.08f,v.N*.01f-1024));
+                points.Add(Top(v));
             }
         }
 
@@ -152,11 +175,15 @@ namespace TileLab
                 float length = Vector3.Distance(a,b);
                 if (gravel != null)
                 {
-                    // WORKING_VALUE, KTLQ two-lane rural section. Keep junctions clear.
+                    // WORKING_VALUE: rural primary 1.0 m, paved side road 0.75 m (PTB2022 § 23 ust. 10),
+                    // unpaved side road 0.50 m tapered verge so dirt/gravel tracks never float as bare ribbons.
+                    int kind = profile & 3;
                     float margin = Mathf.Min(distance, (count-1-i)*length);
                     if (profile != 0 || margin >= 9)
                     {
-                        var section = new RoadJobs.Side { halfWidth=half, laneWidth=half, gravel=(profile & 3)==2 ? .55f : 1f, gravelGrade=-0.05f };
+                        float shoulderW = kind==2 ? .75f : kind==3 ? .50f : 1f;
+                        float shoulderGrade = kind==2 ? -0.06f : kind==3 ? -0.10f : -0.05f;
+                        var section = new RoadJobs.Side { halfWidth=half, laneWidth=half, gravel=shoulderW, gravelGrade=shoulderGrade };
                         var from = new RoadJobs.Station { axis=a, right=new Vector2(last.x,last.z)/half, left=section, rightSide=section };
                         var to = new RoadJobs.Station { axis=b, right=new Vector2(side.x,side.z)/half, left=section, rightSide=section };
                         for (int sign=-1; sign<=1; sign+=2)
@@ -167,7 +194,7 @@ namespace TileLab
                             else gravel.Quad(a+last,b+side,q,p);
                             if (paint != null && (profile & 16)==0) Stripe(paint,a,b,last,side,sign*(half-.2f),half);
                         }
-                        // WORKING_VALUE: 4 m paint / 8 m gap. KTLR carries phase over trimmed junctions.
+                        // WORKING_VALUE: 4 m paint / 8 m gap. KTLR/KTLS carry phase over trimmed junctions.
                         if (paint != null)
                         for (float dash = Mathf.Floor(distance/12)*12; dash<distance+length; dash+=12)
                         {
