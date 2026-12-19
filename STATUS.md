@@ -8597,3 +8597,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/OrienteerMaps.cs (testy B8003Te
 
 B-8003 — przygotowano 6 przypadków NUnit EditMode.
 Dalej: dotnet new console -o artifacts/codex-g104-b8003-s25/proba --no-restore
+
+B-8003 — offline 79/79 asercji, GIS 77/77. Raport artifacts/codex-g104-b8003-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (6 przypadków Game.Tests.EditMode.B8003Tests w XML).
