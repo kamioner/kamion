@@ -8597,3 +8597,5 @@ Przeczytano zasady, D102–107 i CargoFit. Brak BACKLOG-S98.md. SDK 10.0.404.
 Następnie po napisaniu modelu `git diff --cached --check`.
 B-7914 · Model z walidacją i historią zwrotów. Taryfa bieżąca poza API, zero groszy dozwolone.
 Następnie po przygotowaniu prób `dotnet run --project artifacts/codex-g103-b7914-s25/proba`.
+B-7914 · 7 przypadków NUnit EditMode gotowych do odbioru D107.
+Następnie `dotnet run --project artifacts/codex-g103-b7914-s25/proba` po przeniesieniu asercji.
