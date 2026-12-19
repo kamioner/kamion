@@ -8678,3 +8678,5 @@ Lider po zajęciu slotu sprawdza 7 przypadków w XML — pwsh scripts/test.ps1 -
 
 B-9301 — model RegattaLaneKit, 3 składniki, braki Int64, CargoFit przed walidacją.
 Dalej — Get-Content game/Assets/_Project/Gameplay/RegattaLaneKit.cs i przygotowanie B9301Tests.
+B-9301 — 8 przypadków NUnit EditMode, w tym 9 i 10 kotew oraz maksymalne Int32.
+Dalej — dotnet run --project artifacts/codex-g117-b9301-s25/proba -c Release
