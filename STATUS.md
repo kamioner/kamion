@@ -8597,3 +8597,6 @@ Dalej: dotnet new console -o artifacts/codex-g103-b7906-s25/proba --no-restore
 
 B-7906 · Model i GUID, przeliczenie każdej luki, kontrola przepełnienia.
 Dalej: dotnet build artifacts/codex-g103-b7906-s25/proba --disable-build-servers
+
+B-7906 · Kompilacja 0 błędów, 0 ostrzeżeń. Przygotowano 10 przypadków EditMode.
+Dalej: dotnet run --project artifacts/codex-g103-b7906-s25/proba --disable-build-servers (po przygotowaniu asercji offline)
