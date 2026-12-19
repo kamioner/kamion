@@ -8773,3 +8773,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/ShuttleNetSpan.cs
 
 codex-g120-b9603-s25 — 6 przypadków NUnit, próba .NET w proba, sprawdzenie GUID.
 Dalej: pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g120-b9603-s25/proba/run.ps1
+
+codex-g120-b9603-s25 — .NET 27/27, budżety 77/77, Unity UNVERIFIED do XML fali.
+Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g120-b9603-s25/WYNIKI.md
