@@ -8672,3 +8672,6 @@ Następny krok: New-Item -ItemType Directory -Force artifacts/codex-g113-b8914-s
 
 B-8914 — 6 przypadków NUnit i kopie do próby offline.
 Następny krok: dotnet run --project artifacts/codex-g113-b8914-s25/proba
+
+B-8914 — 60/60 offline, GIS 77/77, 6 testów NUnit skompilowanych. Raport artifacts/codex-g113-b8914-s25/WYNIKI.md. Unity UNVERIFIED.
+Następny krok lidera po zajęciu slotu przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
