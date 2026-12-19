@@ -9,6 +9,9 @@
 - Krok 3. Zapisano `B9702Tests.cs` (GUID `4434ae515ae94881a30293383282e49b`), 7 przypadków NUnit w `Game.Tests.EditMode.B9702Tests`. Pokrycie: wynik typowy, masa równa limitowi, trzy werdykty CargoFit, błędne dane vs Incomplete, powtarzalność.
 - Następny krok: `dotnet build artifacts/codex-g121-b9702-s25/proba -c Release -warnaserror` potem GIS.
 
+- Krok 4. Kompilacja .NET 0/0, offline 7/7 i 39/39 asercji. GIS 77/77 w 72,91 s. GUID-y unikalne. Raport: artifacts/codex-g121-b9702-s25/WYNIKI.md. Unity UNVERIFIED.
+- Następny krok dla lidera: `git merge --no-ff codex-g121-b9702-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
+
 ## codex-g110-b8608-s25 · B-8608 Dodatkowy odbiór
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md oraz docs/owner/BACKLOG-S105.md. Brak LibraryRunDetour i B8608Tests. Jedyna zależność zewnętrzna: CargoFit.cs (tylko odczyt).
