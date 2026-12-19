@@ -1,3 +1,10 @@
+## codex-game-triage128-s25 · Fala 128 · S123 (Turniej petanki na Podlasiu)
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md oraz CargoFit.cs. Sprawdzono acklog-reserved.txt, queue.txt i prefiksy klas (odrzucono Fencing* zajęte przez S70; wybrano wolne Petanque*).
+- Krok 2 (commit 8404bb812c). Zarezerwowano B-10401..10415 (15 unikalnych wpisów) w rtifacts/lead-s25/backlog-reserved.txt i zapisano docs/owner/BACKLOG-S123.md z zasadami D102 i D107.
+- Krok 3. Wygenerowano 15 kart w rtifacts/codex-game-triage128-s25/zadania/, sciezki.txt (60 rozłącznych ścieżek; 0 kolizji z 86 	riage*/sciezki.txt i 2052 zadania/*.md, 0 istniejących plików w worktree), 15 plików rtifacts/codex-g128-b10401..b10415-s25/task.md oraz dopisano 15 unikalnych nazw do rtifacts/lead-s25/queue.txt. Nie tworzono kolejnego planisty ani duplikatu odbioru.
+- Krok 4. GIS budżet (wgpy.cmd): --collect-only = 77 tests collected, uruchomione podzbiory = 53/77 passed, 0 failed (24 cięższe testy UNVERIFIED, pełna komenda w gis.log). Zapisano WYNIKI.md i skopiowano dowody do repo głównego. Bez Unity (D107).
+- Następny krok dla lidera: git merge --no-ff codex-game-triage128-s25, potem po zakończeniu kart codex-g128-b10401..b10415-s25 pełny pytest GIS (C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py) i zbiorczy odbiór EditMode Game.Tests.EditMode.B10401Tests..B10415Tests.
 ## codex-g126-b10214-s25 · B-10214 Kaucje za łuki klubowe
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S121.md (B-10214) oraz CargoFit.cs. Wzorzec: FloorballStickBond.cs + B10210Tests.cs.
