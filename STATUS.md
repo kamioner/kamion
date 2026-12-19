@@ -8926,3 +8926,11 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 - Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 - B-9806 zakończone. GIS 77/77. Raport artifacts/codex-g122-b9806-s25/WYNIKI.md. Unity UNVERIFIED.
 - Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML dla Game.Tests.EditMode.B9806Tests, 6 przypadków).
+
+## codex-g126-b10315-s25 · B-10315 Kursy na przełomie nocy
+
+- Krok 1. Przeczytano `CLAUDE.md`, `docs/owner/AGENT-RULES.md`, `docs/06_GRAFIKA_ANTI_AI_SLOP.md`, D102–D107 w `docs/11_DECYZJE_WLASCICIELA.md` oraz `game/Assets/_Project/Gameplay/CargoFit.cs`. `docs/owner/BACKLOG-S122.md` nie był scalony w tym worktree.
+- Krok 2. Dodano `game/Assets/_Project/Gameplay/MarketMidnightLedger.cs` + `.meta` (GUID `8e5d19e1345842f98d3db243567cc855`, brak kolizji w `game/`). Czysty C# (LangVersion 9.0) w `Game.Gameplay`, jedyna zależność: `CargoFit.cs`. Doba = `[d*1440, (d+1)*1440)`, płatność dokładnie o północy trafia do następnej doby, stała cena paliwa (mL → grosze half-up bez float/wyjątków), próg stałego klienta 3 udane opłacone dostawy, jedna firma na profil (D102).
+- Krok 3. Dodano `game/Assets/_Project/Tests/EditMode/B10315Tests.cs` + `.meta` (GUID `6c0b7c9909384ba1ab6497f3df89135b`, brak kolizji w `game/`). 8 przypadków NUnit EditMode (`Game.Tests.EditMode.B10315Tests`).
+- Krok 4. Próba offline `.NET SDK 10.0.404` (`net10.0`, `LangVersion=9.0`, `TreatWarningsAsErrors=true`) w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g126-b10315-s25\proba`: `build.log` exit 0 (0 błędów, 0 ostrzeżeń), `offline.log` exit 0 (**8/8 PASS, 205 asercji, 0 porażek**), `sha256.log` (wszystkie kopie `MATCH`), `guid.log` (brak kolizji). Unity nie uruchamiano (D107) — `UNVERIFIED`.
+- Następny krok dla lidera: `git merge --no-ff codex-g126-b10315-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać `Game.Tests.EditMode.B10315Tests`, 8 przypadków).
