@@ -8661,3 +8661,5 @@ B-8508 offline 62/62 asercje, GIS 77/77, GUID unikalne. Unity UNVERIFIED do zbio
 Model gotowy. Kolejny krok po dodaniu testów: dotnet build artifacts/codex-g113-b8903-s25/proba
 Dodano 6 przypadków Game.Tests.B8903Tests i kopie offline.
 Następnie: pwsh artifacts/codex-g113-b8903-s25/proba/check.ps1
+B-8903 offline 52/52, GIS 77/77, oba GUID unikalne. Unity UNVERIFIED do XML fali 113.
+Lider: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g113-b8903-s25/WYNIKI.md
