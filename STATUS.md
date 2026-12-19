@@ -8627,3 +8627,6 @@ Następnie: C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd too
 
 ## tile-podlaskie-092-155-r3-s25 — Region offline OK, pin 2018, punkty ADR 0903
 Następnie: C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-092-155 --check-route
+
+## tile-podlaskie-092-155-r3-s25 — Pierwszy check-route exit 1, brak ścieżki
+Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-092-155-r3-s25/route.log
