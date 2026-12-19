@@ -8600,3 +8600,5 @@ B-7805 — przygotowano 6 przypadków NUnit EditMode.
 Następny krok: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g102-b7805-s25/proba
 B-7805 — .NET SDK 10.0.404, 6/6 metod i 30 asercji OK. Log w artifacts/codex-g102-b7805-s25/offline.log.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-7805 — GIS 77/77, raport artifacts/codex-g102-b7805-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider przy odbiorze fali po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (6 przypadków Game.Tests.EditMode.B7805Tests w XML).
