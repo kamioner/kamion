@@ -8813,3 +8813,5 @@ Sprawdzono CLAUDE.md, AGENT-RULES.md, docs/06, D102–D107 i BACKLOG-S110.md. Do
 Następny krok: `git add game/Assets/_Project/Tests/EditMode/B9110Tests.cs game/Assets/_Project/Tests/EditMode/B9110Tests.cs.meta`
 Dodano testy NUnit `Game.Tests.EditMode.B9110Tests` (7 przypadków, `B9110Tests.cs` + `.meta`, guid `7ef1cc0453b9492ebe6a7a16a1bded39`, unikalny wg `git grep`).
 Następny krok: zbudować i uruchomić próbę offline w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g115-b9110-s25\proba` przez .NET SDK.
+Próba offline .NET SDK 10.0.404 (`Release`, `LangVersion=9.0`, `TreatWarningsAsErrors=true`): 0 błędów, 0 ostrzeżeń, `7/7 PASS`, `256` asercji (log: `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g115-b9110-s25\proba.log`).
+Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
