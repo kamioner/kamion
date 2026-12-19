@@ -9,6 +9,9 @@
 - Krok 3. Zapisano B9013Tests.cs (GUID ec164425d4bf4602ac6c8f1af96642a0), 6 przypadków NUnit: typowy wynik, granica limitu stosu, NoSolution przy za krótkim rzędzie, wadliwe wejście, powtarzalność i niezmienność, remis minuty ordinal i minuta long.MaxValue. Unity nie uruchamiano.
 - Następny krok: skompilować kopie w `artifacts/codex-g114-b9013-s25/proba` przez `dotnet build` i uruchomić NUnit offline.
 
+- Krok 4. Kompilacja .NET 10.0.404 C# 9 Release 0/0, offline NUnit 6/6 i 105 asercji, GIS 77/77 w 117,11 s. GUID-y unikalne. Unity nie uruchamiano.
+- Następny krok: zapisać `artifacts/codex-g114-b9013-s25/WYNIKI.md` i skopiować dowody do centralnych artefaktów.
+
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S115. Brak ShuttleCourtRelease i B9611Tests. Model: pierwsza minuta kompletu kategorii kortu po odbiorach częściowych; niegotowe z brakami. CargoFit tylko odczyt.
