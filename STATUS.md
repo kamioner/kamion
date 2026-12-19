@@ -8584,3 +8584,4 @@ B-7101 — GIS 77/77, raport C:\Users\matma\Documents\Claude\kamion\artifacts\co
 Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.Tests.EditMode.B7101Tests'
 
 B-7315 | Sprawdzono S92, D102-D107 i CargoFit. Brak modelu i testów. Następnie: git diff --check po dodaniu modelu.
+B-7315 | Model per ekipa, jedna decyzja na ID palety, checked i CargoFit. Następnie: dotnet build artifacts/codex-g97-b7315-s25/proba po przygotowaniu próby.
