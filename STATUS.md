@@ -8585,3 +8585,5 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 
 B-7604 · Przeczytano zasady, D102–107 i S95. CargoFit zwraca Status i Missing. SDK 10.0.404.
 Dalej: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
+B-7604 · Model Match łączy po trzech polach, sprawdza wspólną unikalność ID i sortuje kopie ordinal.
+Dalej: git diff HEAD~1 HEAD -- game/Assets/_Project/Gameplay/PuzzleDepotLids.cs
