@@ -8573,3 +8573,5 @@ B-7001 · NUnit EditMode gotowe, 17 przypadków. D107 bez Unity.
 Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g94-b7001-s25\proba
 B-7001 · .NET PASS 67626 asercji, w tym 42 równoważne NUnit.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-7001 · GIS 77/77, kompilacja NUnit bez ostrzeżeń, raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g94-b7001-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej po odbiorze fali: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B7001Tests'
