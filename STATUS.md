@@ -8567,3 +8567,6 @@ Następnie: Copy-Item game/Assets/_Project/Gameplay/DomePickup.cs,game/Assets/_P
 
 B-6612 | 8 przypadków NUnit EditMode, bez uruchamiania Unity.
 Następnie: Copy-Item game/Assets/_Project/Tests/EditMode/B6612Tests.cs artifacts/codex-g90-b6612-s25/proba
+
+B-6612 | Offline 8/8, 67 asercji, GIS 77/77. Unity UNVERIFIED do zbiorczego XML.
+Następnie: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g90-b6612-s25/WYNIKI.md'
