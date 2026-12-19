@@ -8620,3 +8620,6 @@ Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 ### tile-podlaskie-079-085-r3-s25 — build_region 127 węzłów 133 krawędzie 175 budynków
 Następnie: Get-Content Data/Regions/podlaskie-079-085/roads.graph.json
+
+### tile-podlaskie-079-085-r3-s25 — DK66 kontrola obu kierunków i kamery
+Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-079-085 --context --refresh-restrictions
