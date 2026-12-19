@@ -8914,3 +8914,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 ## codex-g126-b10203-s25
 - Po git merge main (c0d24d55de) brak wcześniejszych plików B-10203. Sprawdzono zasady, D102–107, S121 i CargoFit.
 - Następnie po zapisaniu modelu: git add game/Assets/_Project/Gameplay/ArcheryTargetButtCut.cs*
+- Model liczy pasy osobno, chroni sumę i krok cięcia przed przepełnieniem.
+- Następnie po zapisaniu testów: git add game/Assets/_Project/Tests/EditMode/B10203Tests.cs*
