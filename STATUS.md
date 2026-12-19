@@ -8567,3 +8567,6 @@ Następnie: git diff --no-index -- /dev/null game/Assets/_Project/Tests/EditMode
 
 B-6806 — 11 przypadków NUnit EditMode, bez uruchamiania Unity.
 Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g92-b6806-s25/proba -c Release
+
+B-6806 — offline 116/116, budżety 77/77, raport C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g92-b6806-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B6806Tests'
