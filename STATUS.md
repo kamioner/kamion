@@ -1,3 +1,8 @@
+## codex-g114-b9013-s25 · B-9013 Powrót pustych stojaków
+
+- Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S109. Brak GlazingRackNest i B9013Tests. Model: grupuj puste stojaki według typu do limitu sztuk w stosie; długość stosu = pełna długość pierwszego + przyrost kolejnych; jedna sztuka ponad limit zaczyna nowy stos. Bez CargoFit i bez innych kart.
+- Następny krok: zapisać `game/Assets/_Project/Gameplay/GlazingRackNest.cs` oraz `.meta`.
+
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S115. Brak ShuttleCourtRelease i B9611Tests. Model: pierwsza minuta kompletu kategorii kortu po odbiorach częściowych; niegotowe z brakami. CargoFit tylko odczyt.
