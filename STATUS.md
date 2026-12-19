@@ -8666,3 +8666,6 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 B-8807 — GIS 77/77, kompilacja NUnit 0 błędów i ostrzeżeń. Dowody artifacts/codex-g112-b8807-s25/WYNIKI.md.
 Następny krok lidera po zajęciu slotu przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+B-9202 — model wyboru skrzyń z walidacją i opisem kosztu.
+Następny krok: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g116-b9202-s25/proba --no-restore
