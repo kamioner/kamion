@@ -8570,3 +8570,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-7412: model dwóch odcinków, termin oddania w punkcie, kontrola CargoFit i sum.
 Następnie: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g98-b7412-s25\proba --no-restore
+
+B-7412: dodano 7 przypadków NUnit i kopie do próby offline.
+Następnie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g98-b7412-s25\proba
