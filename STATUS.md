@@ -8771,3 +8771,6 @@ tile-podlaskie-094-159-r3-s25 Archiwum F:/kamion-archiwum/produkty-podlasie/podl
 ## codex-podlasie-produkty43-s25
 8 scalonych R3 z exit=0, 8 junctionów na F. Pomiar w before.csv.
 Dalej: uv run --no-project python artifacts/codex-podlasie-produkty43-s25/check.py
+
+codex-podlasie-produkty43-s25 — 8 paczek SHA-256 OK, 1040 GLB świata i 8 KRTG. Trzy nowe manifesty.
+Dalej: pwsh scripts/cli-jobs/rmwt.ps1 -Names tile-podlaskie-120-107-r3-s25 -DryRun
