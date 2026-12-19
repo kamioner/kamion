@@ -8661,3 +8661,5 @@ B-8513 · Przygotowano 7 przypadków NUnit EditMode, w tym ponowny zwrot i wznow
 Dalej: `Get-Content artifacts/codex-g109-b8513-s25/proba/proba.csproj`
 B-8513 · .NET 10.0.404 PASS 7/7, 32 asercje, 0 ostrzeżeń i błędów. Oba GUID unikalne.
 Dalej: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+B-8513 · Budżety 77 PASS. Raport i logi w artifacts/codex-g109-b8513-s25. Unity UNVERIFIED do odbioru fali.
+Dalej (lider po integracji i zajęciu slotu): `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
