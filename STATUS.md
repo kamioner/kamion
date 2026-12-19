@@ -8594,3 +8594,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-8104 • Model prześwitu z bramką CargoFit, lukami i kontrolą zakresów. BACKLOG-S100 brak w gałęzi.
 Następnie: Get-Content game/Assets/_Project/Gameplay/OrchardCrownClearance.cs (przygotowanie prób D107).
+
+B-8104 • Przygotowano 6 przypadków NUnit EditMode bez uruchamiania Unity.
+Następnie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g105-b8104-s25\proba -c Release (po przygotowaniu kopii).
