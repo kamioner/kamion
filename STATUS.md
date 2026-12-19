@@ -8597,3 +8597,5 @@ CargoFit przed walidacją, przydział i braki w mm, bez sumowania wymiarów. BAC
 Następnie przygotować NUnit i sprawdzić przypadki: `rg 'Test' game/Assets/_Project/Tests/EditMode/B7903Tests.cs`.
 B-7903 · przygotowano 7 prób NUnit, w tym wszystkie werdykty i granice int.
 Następnie skopiować źródła i uruchomić `dotnet run --project artifacts/codex-g103-b7903-s25/proba -c Release`.
+B-7903 · offline 7/7 i 43 asercje, budżety 77/77. WYNIKI.md i logi w artifacts/codex-g103-b7903-s25. Unity UNVERIFIED.
+Lider przy odbiorze fali: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` i kontrola Game.Tests.EditMode.B7903Tests w XML.
