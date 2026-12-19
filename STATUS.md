@@ -8623,3 +8623,6 @@ Dalej `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-090-150 -
 
 ### tile-podlaskie-090-150-r3-s25 — Świat i eksport 2137 m, testy 75 OK 2 pominięte
 Dalej `wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-090-150,podlaskie-090-151`
+
+### tile-podlaskie-090-150-r3-s25 — QA GIS i ADR 0472, Win64 oczekuje
+Dalej `wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-090-150,podlaskie-090-151,podlaskie-090-149`
