@@ -8585,3 +8585,6 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 
 B-7207 | Model palety, 4 stany, CargoFit przed walidacją. Brak BACKLOG-S91 na bazie 43fc63a.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/VeloPartsRims.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g96-b7207-s25/proba
+
+B-7207 | 17 przypadków NUnit do odbioru D107, kopie w proba.
+Następnie: dotnet run --project artifacts/codex-g96-b7207-s25/proba -c Release
