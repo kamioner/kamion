@@ -8678,3 +8678,6 @@ Lider po zajęciu slotu sprawdza 7 przypadków w XML — pwsh scripts/test.ps1 -
 
 B-9210 — model FIFO z osobnymi programami, walidacją i opcjonalnym limitem wsadów. Przed zmianą brak modelu i testów.
 Następny krok — Copy-Item game/Assets/_Project/Gameplay/CragWashBatch.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g116-b9210-s25/proba
+
+B-9210 — 6 przypadków NUnit i kopie do próby D107.
+Następny krok — dotnet test artifacts/codex-g116-b9210-s25/proba/Check.csproj -c Release
