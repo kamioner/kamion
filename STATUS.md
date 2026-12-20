@@ -9014,3 +9014,6 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 ### codex-ktl-eksport-024-s25 · kontrola wersji
 100 ID w artifacts/codex-ktl-eksport-024-s25/tiles.txt. Brak Q4-08 i check_offline.py z planu. Bez zapisu na F:.
 Dalej: git branch --no-merged HEAD --list codex-ktl-q4-08-s25 codex-etap3-plan-s25
+
+KTL 024 — 2 READY, 98 BLOCKED, testy GIS 77/77. Raport artifacts/codex-ktl-eksport-024-s25/WYNIKI.md. Eksport czeka na integrację Q4-08 i planu przez lidera.
+Po integracji: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ktl/export_batch.py --list-file artifacts/codex-ktl-eksport-024-s25/tiles.txt --out F:\kamion-archiwum\ktl-podlasie
