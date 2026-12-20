@@ -8929,3 +8929,6 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 
 B-9705 · Model i meta. Zakres domknięty, skan po różnych numerach, kursor long.
 Następny krok: dotnet new console -o artifacts/codex-g121-b9705-s25/proba --no-restore
+
+B-9705 · 5 przypadków NUnit, projekt próby z kopiami źródeł.
+Następny krok: dotnet run --project artifacts/codex-g121-b9705-s25/proba -c Release
