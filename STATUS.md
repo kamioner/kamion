@@ -9034,3 +9034,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 ### codex-ktl-eksport-021-s25 — raport
 77/77 testów, 0 eksportów. Lider musi zintegrować Q4-08 oraz aktualny plan przed eksportem.
 Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport-021-s25\WYNIKI.md
+
+Etap 3 — 2390 BLOCKED z logów, 4107 z 4136 w kontroli źródeł. Tabele logs.csv i before.csv.
+Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ktl/fetch_s25.py C:/Users/matma/Documents/Claude/kamion/artifacts/codex-etap3-dane-s25
