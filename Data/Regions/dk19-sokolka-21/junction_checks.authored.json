@@ -1,0 +1,13 @@
+{
+  "provenance": "authored_override, ADR 0980 — punkty QA topview: szew 20->21, most Kanał Sokółka, przejazdy kolejowe (pary bliskie), Grodzieńska 3 pasy, koniec trasy i ronda",
+  "junctions": [
+    {"id": "j1_seam_20_21", "center_2180": [797451.0, 623938.67], "size_m": 120, "note": "szew z dk19-sokolka-20 (DK19 Białostocka, narożnik 67.670 m)"},
+    {"id": "j2_rail_dk19", "center_2180": [797964.35, 624420.32], "size_m": 100, "note": "przejazd kolejowy DK19 ref 006 216 890 (para 60038665/3310608852, 6.27 m)"},
+    {"id": "j3_bridge_kanal", "center_2180": [798010.69, 624464.32], "size_m": 100, "note": "most DK19 way 33083847 (6.72 m OSM / 6.5 m chain) nad Kanałem Sokółka"},
+    {"id": "j4_rail_side", "center_2180": [798481.2, 624515.75], "size_m": 90, "note": "przejazd kolejowy ref 006 217 421 (para 4.46 m)"},
+    {"id": "j5_grodzienska_3l", "center_2180": [799190.12, 625126.94], "size_m": 120, "note": "Grodzieńska way 34202938 (trunk lanes=3 oneway=yes, BDOT w=4.0 -> 12.25 m PTB2022)"},
+    {"id": "j6_route_end", "center_2180": [799005.16, 625076.91], "size_m": 120, "note": "koniec trasy Grodzieńska n308665261"},
+    {"id": "j7_roundabout_1", "center_2180": [799346.4, 624900.65], "size_m": 100, "note": "rondo j:n2392385798"},
+    {"id": "j8_roundabout_2", "center_2180": [799350.47, 624881.97], "size_m": 100, "note": "rondo j:n311573234"}
+  ]
+}

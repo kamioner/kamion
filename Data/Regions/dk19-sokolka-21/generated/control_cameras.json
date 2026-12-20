@@ -1,0 +1,281 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0148",
+   "look_at": [
+    -872.565,
+    -814.03,
+    157.264
+   ],
+   "note": "driver eye 2.5 m, control route s = 148 m of 2069 m (Białostocka)",
+   "pos": [
+    -914.992,
+    -856.499,
+    159.354
+   ],
+   "route_s_m": 147.803,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0443",
+   "look_at": [
+    -656.856,
+    -611.955,
+    156.405
+   ],
+   "note": "driver eye 2.5 m, control route s = 443 m of 2069 m (Białostocka)",
+   "pos": [
+    -699.708,
+    -653.986,
+    158.023
+   ],
+   "route_s_m": 443.408,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0739",
+   "look_at": [
+    -441.643,
+    -409.316,
+    155.559
+   ],
+   "note": "driver eye 2.5 m, control route s = 739 m of 2069 m (Białostocka)",
+   "pos": [
+    -483.906,
+    -451.943,
+    157.504
+   ],
+   "route_s_m": 739.014,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1035",
+   "look_at": [
+    -309.334,
+    -284.538,
+    157.984
+   ],
+   "note": "driver eye 2.5 m, control route s = 1035 m of 2069 m (Białostocka)",
+   "pos": [
+    -310.899,
+    -283.368,
+    159.242
+   ],
+   "route_s_m": 1034.619,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1330",
+   "look_at": [
+    -70.52,
+    -111.723,
+    163.7
+   ],
+   "note": "driver eye 2.5 m, control route s = 1330 m of 2069 m (Białostocka)",
+   "pos": [
+    -120.002,
+    -145.7,
+    162.642
+   ],
+   "route_s_m": 1330.225,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1626",
+   "look_at": [
+    177.207,
+    49.54,
+    172.729
+   ],
+   "note": "driver eye 2.5 m, control route s = 1626 m of 2069 m (Białostocka)",
+   "pos": [
+    128.024,
+    15.154,
+    173.041
+   ],
+   "route_s_m": 1625.831,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1921",
+   "look_at": [
+    442.512,
+    178.798,
+    170.402
+   ],
+   "note": "driver eye 2.5 m, control route s = 1921 m of 2069 m (Grodzieńska)",
+   "pos": [
+    387.929,
+    154.33,
+    172.143
+   ],
+   "route_s_m": 1921.436,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_01_above",
+   "look_at": [
+    883.743,
+    -1.463,
+    158.759
+   ],
+   "note": "roundabout from ~40 m: Rondo Solidarności",
+   "pos": [
+    953.743,
+    78.537,
+    200.759
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_02_above",
+   "look_at": [
+    101.607,
+    -667.56,
+    155.12
+   ],
+   "note": "roundabout from ~40 m: ring_c:w1307441471:12107854821-12107854831",
+   "pos": [
+    171.607,
+    -587.56,
+    197.12
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_03_above",
+   "look_at": [
+    106.909,
+    -658.487,
+    154.941
+   ],
+   "note": "roundabout from ~40 m: ring_c:w1307441471:12107854826-12107854821",
+   "pos": [
+    176.909,
+    -578.487,
+    196.941
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_04_above",
+   "look_at": [
+    110.425,
+    -673.422,
+    155.098
+   ],
+   "note": "roundabout from ~40 m: ring_c:w1307441471:12107854831-308665542",
+   "pos": [
+    180.425,
+    -593.422,
+    197.098
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_05_above",
+   "look_at": [
+    115.757,
+    -664.243,
+    154.961
+   ],
+   "note": "roundabout from ~40 m: ring_c:w1307441471:308665542-12107854830",
+   "pos": [
+    185.757,
+    -584.243,
+    196.961
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 306.78,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    -956.33,
+    162.417
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -996.33,
+    -930.285,
+    161.447
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    360.61,
+    165.643
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    987.985,
+    348.49,
+    165.759
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    -558.883,
+    -1023.0,
+    166.288
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    -524.061,
+    -1008.787,
+    167.064
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    817.505,
+    1023.0,
+    184.553
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    844.438,
+    997.193,
+    184.003
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "dk19-sokolka-21",
+ "schema": "truck-sim-pl/control-cameras/1"
+}
