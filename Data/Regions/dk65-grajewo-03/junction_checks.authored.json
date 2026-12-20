@@ -1,0 +1,78 @@
+{
+ "schema": "truck-sim-pl/junction-checks/1",
+ "provenance": "authored_override z roads.graph.json + route_endpoints.json + audit.json (szwy planu d67-etap3, most w272699573, styk NMT 2024/2025); srodki EPSG:2180. Porownanie z ortofoto GUGiK 2025 przez tools/worldgen/qa/junction_topview.py.",
+ "junctions": [
+  {
+   "id": "seam_02_03_dk65",
+   "center_2180": [
+    748299.0,
+    625470.701
+   ],
+   "size_m": 160,
+   "note": "Szew E DK65 02<->03 (way 98072434)"
+  },
+  {
+   "id": "junc_1134841303",
+   "center_2180": [
+    748216.74,
+    625542.28
+   ],
+   "size_m": 140,
+   "note": "Skrzyzowanie T DK65 / w1474986114 (degree 3)"
+  },
+  {
+   "id": "bridge_272699573",
+   "center_2180": [
+    747950.04,
+    625773.04
+   ],
+   "size_m": 140,
+   "note": "Most DK65 way 272699573 (18.0 m) nad rowem w272699556"
+  },
+  {
+   "id": "junc_1134833213",
+   "center_2180": [
+    747750.35,
+    625869.7
+   ],
+   "size_m": 140,
+   "note": "Skrzyzowanie 4-ramienne DK65 / w186012366 / w272699549 (degree 4)"
+  },
+  {
+   "id": "junc_13531710562",
+   "center_2180": [
+    747724.95,
+    625880.18
+   ],
+   "size_m": 120,
+   "note": "Skrzyzowanie T DK65 / w1474986080 (degree 3)"
+  },
+  {
+   "id": "seam_03_04_dk65",
+   "center_2180": [
+    747630.826,
+    625919.0
+   ],
+   "size_m": 160,
+   "note": "Szew N DK65 03<->04 (way 407798960)"
+  },
+  {
+   "id": "seam_02_03_w98071895",
+   "center_2180": [
+    748299.0,
+    624938.34
+   ],
+   "size_m": 140,
+   "note": "Szew E lokalnej drogi w98071895 (taper 5.5 vs 6.5 m)"
+  },
+  {
+   "id": "nmt_2024_2025_maxjump",
+   "center_2180": [
+    746904.0,
+    625751.0
+   ],
+   "size_m": 160,
+   "note": "Maks. skok styku NMT 2024/2025 (+0.970 m, 734 m od DK65)"
+  }
+ ]
+}
