@@ -8953,3 +8953,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/SquashLoanRacketBond.cs
 
 B-10614 | 6 przypadków NUnit do odbioru D107.
 Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g130-b10614-s25\proba
+
+B-10614 | Offline 34/34 asercji, budżety 77/77. Unity UNVERIFIED do odbioru fali z XML.
+Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g130-b10614-s25\proba -c Release
