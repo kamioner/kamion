@@ -8986,3 +8986,6 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 B-10707 — sprawdzono D102–107, S126 i CargoFit. Na eb70e63 brak modelu i testów.
 Następnie sprawdź model i GUID po dodaniu plików poleceniem `git diff --cached --check`.
+
+B-10707 — model sprawdza 4 rodzaje naruszeń, sumuje masę w checked i porządkuje ID ordinal.
+Następnie przygotuj kopie do próby poleceniem `Copy-Item game/Assets/_Project/Gameplay/{CargoFit,BirdingRingCaseSlots}.cs artifacts/codex-g131-b10707-s25/proba` (bash).
