@@ -8987,3 +8987,5 @@ B-10812 WIP — model objazdu i kontrola CargoFit, 4 stany po dopuszczeniu palet
 Następnie: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g132-b10812-s25\proba --no-restore
 B-10812 WIP — 7 przypadków NUnit EditMode, projekt konsoli w dowodach.
 Następnie po przygotowaniu kopii: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g132-b10812-s25\proba
+B-10812 — .NET Release 55/55, GIS 77/77. Raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g132-b10812-s25\WYNIKI.md. Unity UNVERIFIED (D107).
+Lider po zbiorczym odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B10812Tests'
