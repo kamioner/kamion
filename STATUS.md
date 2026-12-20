@@ -1,7 +1,8 @@
 ## codex-g125-b10101-s25 · B-10101 Komplety koszulek i getrów
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S120.md (B-10101) oraz CargoFit.cs. Wzorzec: HandballBibLots.cs + FloorballStickPairs.cs + B10106Tests.cs. Brak HandballJerseyMatch i B10101Tests.
-- Następny krok: zapisać `game/Assets/_Project/Gameplay/HandballJerseyMatch.cs` + `.meta` (GUID `a4218efd09b64274a89e30282e1e294a`).
+- Krok 2. Zapisano `game/Assets/_Project/Gameplay/HandballJerseyMatch.cs` + `.meta` (GUID `a4218efd09b64274a89e30282e1e294a`, unikalny) oraz `game/Assets/_Project/Tests/EditMode/B10101Tests.cs` + `.meta` (GUID `9b35e35b6a084768ab708bfe125f9a56`, unikalny), 8 przypadków NUnit. Komplet = koszulka + getry tego samego rozmiaru i koloru; maksimum = min(liczności); partie zużywane w kolejności wejścia; rodzaje sortowane po SizeId/ColorId ordinal; bramka CargoFit przed walidacją; przepełnienie `TryAdd`.
+- Następny krok: skopiować model i testy do `artifacts/codex-g125-b10101-s25/proba/` i uruchomić `dotnet build artifacts/codex-g125-b10101-s25/proba/Probe.csproj -c Release`.
 
 ## codex-g125-b10106-s25 · B-10106 Narzutki bramkarskie według partii
 
