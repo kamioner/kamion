@@ -43,6 +43,13 @@ namespace Game.Gameplay
         /// <summary>ADR 0302: start the multi-tile trip automatically (tests switch it off).</summary>
         public bool autoTrip = true;
         bool m_TripTried;
+        DeliveryResumeAdapter m_Resume;
+        NavTrip m_CargoTrip;
+        string m_ResumeError;
+        Game.Core.DriveCheckpoint m_Point;
+        DeliveryFlow m_Restoring;
+        DeliveryRecovery.Binding m_Binding;
+        float m_WaitUntil;
         float m_LogT = -1f;
         bool m_ArrivedLogged;
         /// <summary>ADR 0302 evidence: launch argument <c>-nav_log &lt;s&gt;</c> logs the GPS state every s seconds
@@ -203,7 +210,89 @@ namespace Game.Gameplay
             }
             if (navTile >= 0) UpdateNeighbours(ws, navTile);
             if (autoTrip && nav.RefreshTripChoices == null) BindChoices(ws);
-            if (!m_TripTried && autoTrip && navTile >= 0 && nav.HasPosition) { m_TripTried = true; AutoStartTrip(ws); }
+            if (!m_TripTried && autoTrip && navTile >= 0 && nav.HasPosition) { m_TripTried = true; ResumeCompany(ws); }
+            if (m_Restoring != null) FinishResume(ws);
+            SaveDelivery(ws, false);
+        }
+
+        void ResumeError(System.Exception error)
+        {
+            m_Restoring = null;
+            m_ResumeError = "Nie można kontynuować kursu. Sprawdź zapis firmy i zestaw.";
+            nav.CargoOfferStatus = m_ResumeError;
+            Debug.LogWarning("[NAV] " + error.Message);
+        }
+
+        void ResumeCompany(WorldStreamer ws)
+        {
+            try
+            {
+                var company = new CompanyProfile.Store().Active;
+                if (company != null)
+                {
+                    m_Resume = new DeliveryResumeAdapter(company, vehicle.GetComponent<VehicleBody>());
+                    Offers = m_Resume.Offers;
+                    if (m_Resume.Read(out m_Point, out m_Restoring, out m_Binding))
+                    {
+                        if (m_Restoring.Current != DeliveryFlow.Stage.Unloaded)
+                        {
+                            var job = m_Jobs?.Find(m_Binding.definition);
+                            if (job?.tiles == null || job.tiles.Length <= m_Binding.leg ||
+                                job.tiles[m_Binding.leg] != m_Point.regionId || job.agreedGrosz != m_Binding.grosz ||
+                                job.cargoPreset != m_Binding.preset ||
+                                !m_Jobs.DeliveryAvailable(job, job.tiles[0], id => IsCargoTileAvailable(ws, id)))
+                                throw new System.IO.InvalidDataException("Brak zgodnej trasy lub stawki.");
+                            m_CargoTrip = CreateTrip(ws, job, true);
+                            for (int i = 0; i <= m_Binding.leg; ++i) m_CargoTrip.SetCurrent(job.tiles[i]);
+                            if (m_CargoTrip.Failed || m_CargoTrip.Current != m_Binding.leg)
+                                throw new System.IO.InvalidDataException("Nieprawidłowy odcinek.");
+                            if (nav.regionId != m_Point.regionId)
+                                ws.FollowLap(new[] { nav.regionId, m_Point.regionId });
+                        }
+                        // WORKING_VALUE: allow the streamer to prepare the saved region.
+                        m_WaitUntil = Time.unscaledTime + 30f;
+                        return;
+                    }
+                }
+                AutoStartTrip(ws);
+            }
+            catch (System.Exception ex) { ResumeError(ex); }
+        }
+
+        void FinishResume(WorldStreamer ws)
+        {
+            try
+            {
+                bool paid = m_Restoring.Current == DeliveryFlow.Stage.Unloaded;
+                int tile = ws.Graph.IndexOf(m_Point.regionId);
+                if (CoupledTrailerId() == null || (!paid && ws.FrameOf(tile) == null))
+                {
+                    if (Time.unscaledTime < m_WaitUntil) return;
+                    throw new System.IO.InvalidDataException("Brak zestawu lub regionu.");
+                }
+                if (!paid && nav.regionId != m_Point.regionId && !Switch(ws, ws.Graph.IndexOf(nav.regionId), tile))
+                    throw new System.IO.InvalidDataException("Nie można przełączyć GPS.");
+                m_Resume.Restore(ws, m_Point, m_Restoring, m_Binding);
+                m_Restoring = null;
+                if (paid) return;
+                m_CargoTrip.Truck = nav.CurrentTruckLimits();
+                nav.StartTrip(m_CargoTrip, ws.Graph.Tiles[tile].anchorX, ws.Graph.Tiles[tile].anchorY, remember: false);
+                ClearPlan();
+            }
+            catch (System.Exception ex) { ResumeError(ex); }
+        }
+
+        void OnApplicationQuit() => SaveDelivery(WorldStreamer.Active, true);
+
+        void SaveDelivery(WorldStreamer ws, bool force)
+        {
+            if (ws == null || m_ResumeError != null || m_Restoring != null || m_CargoTrip == null) return;
+            try
+            {
+                m_CargoTrip.SetCurrent(nav.regionId);
+                m_Resume.Save(ws, nav.regionId, m_CargoTrip.Current, force);
+            }
+            catch (System.Exception ex) { ResumeError(ex); }
         }
 
         // ------------------------------------------------------------------ multi-tile trip (ADR 0302)
@@ -261,10 +350,12 @@ namespace Game.Gameplay
             SetOrdinaryChoices();
             m_OfferRegion = nav.regionId;
             m_OfferPreset = CoupledPreset();
-            // Single local profile. WORKING_VALUE until profile settings supply the initial balance.
-            Offers ??= new OfferAcceptance(new DeliveryLedger(
-                System.IO.Path.Combine(Application.persistentDataPath, "deliveries.bin")), 0m);
-            Offers.Begin(CoupledTrailerId());
+            if (m_ResumeError != null || m_Restoring != null)
+            {
+                nav.CargoOfferStatus = m_ResumeError ?? "Wznawianie kursu…";
+                return;
+            }
+            Offers?.Begin(CoupledTrailerId());
             var eligible = new List<NavTripData>();
             nav.OfferX = anchorX + nav.Position.x;
             nav.OfferY = anchorY + nav.Position.y;
@@ -392,12 +483,17 @@ namespace Game.Gameplay
                     !OfferPoseIsCurrent() || !CanStartJob(ws, job)) return false;
                 try
                 {
-                    if (!Offers.TryConfirm(job.id, CoupledTrailerId(), job.cargoPreset)) return false;
+                    if (m_Resume == null || m_ResumeError != null || m_Restoring != null)
+                    {
+                        nav.CargoOfferStatus = m_ResumeError ?? "Wybierz firmę przed przyjęciem kursu.";
+                        return false;
+                    }
+                    if (!m_Resume.Confirm(ws, job.id, job.cargoPreset, job.agreedGrosz, nav.regionId)) return false;
+                    m_CargoTrip = trip;
                 }
-                catch (System.Exception ex) when (ex is System.IO.IOException ||
-                    ex is System.UnauthorizedAccessException || ex is System.IO.InvalidDataException)
+                catch (System.Exception ex)
                 {
-                    Debug.LogWarning($"[NAV] delivery could not be recorded: {ex.Message}");
+                    ResumeError(ex);
                     return false;
                 }
                 m_OfferPlans.Remove(job.id);
