@@ -9034,3 +9034,8 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 ### codex-ktl-eksport-021-s25 — raport
 77/77 testów, 0 eksportów. Lider musi zintegrować Q4-08 oraz aktualny plan przed eksportem.
 Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport-021-s25\WYNIKI.md
+
+### tile-dk65-grajewo-10-s25 — krok 2: staging prywatny (ADR 0989)
+- Skopiowano 11/11 plików z `F:\kamion-archiwum\cache-prep\dk65-grajewo-10` do prywatnych `Data/raw/{gugik,osm,derived}` (junctiony odpięte przez `rmdir`, main nietknięty); SHA-256 i rozmiary zgodne przed/po kopii; cross-check availability vs wave-offline OK.
+- Skopiowano kesz OSM `bialystok_layers_0ff26cd42f175a57_22af2a80_08db630d_v1.pkl` (101 898 964 B).
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region dk65-grajewo-10` oraz `build_region.py --region dk65-grajewo-10 --offline-index`.
