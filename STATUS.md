@@ -9034,3 +9034,5 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 ### codex-ktl-eksport-021-s25 — raport
 77/77 testów, 0 eksportów. Lider musi zintegrować Q4-08 oraz aktualny plan przed eksportem.
 Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport-021-s25\WYNIKI.md
+Petla08 offline. Wznowienie w trasie, na rampie i po zapłacie, kontrola GUID i salda, powrót. 38/38.
+Dalej: Get-Content game/Assets/_Project/UI/Skins/DispatchBoard.cs

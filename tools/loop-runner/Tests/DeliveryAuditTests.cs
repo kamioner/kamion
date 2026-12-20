@@ -19,30 +19,60 @@ public sealed class DeliveryAuditTests : IDisposable
     {
         var offers = new BackhaulIndex(new[] { ("out", "a", "b", true), ("back", "b", "a", true) });
         string offer = Assert.Single(offers.Find("a", "b"));
-        Guid id = Open().Accept(offer, 0);
+        const decimal opening = 320m, agreed = 100m;
+        Guid id = Open().Accept(offer, opening);
+
+        DeliveryFlow Restart(DeliveryFlow.Stage expected, string road, out DriveCheckpoint saved)
+        {
+            Assert.Equal(Gate.Allowed, new DeliveryRecovery(dir).Restore(out saved, out var resumed));
+            Assert.Equal(id, Guid.Parse(saved.tripId));
+            Assert.Equal(road, saved.roadId);
+            Assert.Equal(id, resumed.DeliveryId);
+            Assert.Equal(offer, resumed.DefinitionId);
+            Assert.Equal(expected, resumed.Current);
+            var snapshot = Open().Read();
+            Assert.Equal(id, Assert.Single(snapshot.Deliveries).Id);
+            var receipt = DeliveryReceipt.Find(snapshot, id);
+            bool paid = expected == DeliveryFlow.Stage.Unloaded;
+            Assert.Equal(paid ? DeliveryReceipt.Status.Paid : DeliveryReceipt.Status.Pending, receipt.State);
+            Assert.Equal(paid ? agreed : (decimal?)null, receipt.Payment);
+            Assert.Equal(paid ? agreed : 0m, snapshot.Balance - opening);
+            return resumed;
+        }
         var flow = new DeliveryFlow(id, offer);
         Assert.True(flow.TryApply(id, 0, DeliveryFlow.Event.Coupled));
         var fuel = FuelQuote.Calculate(100, 90, 20, 5m).Value;
         Assert.Equal(10, fuel.AddedLitres);
         Assert.Equal(50m, fuel.CostPln);
-        Assert.True(flow.TryApply(id, 1, DeliveryFlow.Event.DockReached));
-        var point = new DriveCheckpoint { version = 1, tripId = id.ToString(), regionId = "r", roadId = "dock", nextRegionId = "" };
+        // The fuel quote is informational. No expenses are booked.
+        var point = new DriveCheckpoint { version = 1, tripId = id.ToString(), regionId = "r", roadId = "road", nextRegionId = "" };
+        Assert.Equal(Gate.Allowed, new DeliveryRecovery(dir).AutoSave(point, flow));
+        var driving = Restart(DeliveryFlow.Stage.Driving, "road", out var resumedPoint);
+        Assert.True(driving.TryApply(id, 1, DeliveryFlow.Event.DockReached));
+        point = resumedPoint;
+        point.roadId = "dock";
         point.tractor.east = 12;
         point.trailer.east = 4;
-        Assert.Equal(Gate.Allowed, new DeliveryRecovery(dir).AutoSave(point, flow));
-        Assert.Equal(Gate.Allowed, new DeliveryRecovery(dir).Restore(out var restored, out var dock));
+        Assert.Equal(Gate.Allowed, new DeliveryRecovery(dir).AutoSave(point, driving));
+        var dock = Restart(DeliveryFlow.Stage.AtDock, "dock", out var restored);
         Assert.Equal(12, restored.tractor.east);
         Assert.Equal(4, restored.trailer.east);
-        Assert.Equal(DeliveryFlow.Stage.AtDock, dock.Current);
         Assert.True(dock.TryApply(id, 2, DeliveryFlow.Event.UnloadConfirmed));
-        Assert.Equal(Payment.Paid, Open().ConfirmUnload(id, 100));
+        Assert.Equal(Payment.Paid, Open().ConfirmUnload(id, agreed));
         // Process stops before another AutoSave. Disk checkpoint still says AtDock.
-        Assert.Equal(Gate.Allowed, new DeliveryRecovery(dir).Restore(out _, out var done));
-        Assert.Equal(DeliveryFlow.Stage.Unloaded, done.Current);
+        Restart(DeliveryFlow.Stage.Unloaded, "dock", out _);
         Assert.Equal(Payment.AlreadyPaid, Open().ConfirmUnload(id, 999));
-        Assert.NotEqual(id, Open().Accept(Assert.Single(offers.Find("b", "a")), 0));
-        Assert.Equal(100m, Open().Read().Balance);
-        Assert.Single(Open().Read().Deliveries, d => d.Payment.HasValue);
+        string back = Assert.Single(offers.Find("b", "a"));
+        Guid next = Open().Accept(back, 0);
+        Assert.NotEqual(Guid.Empty, next);
+        Assert.NotEqual(id, next);
+        var final = Open().Read();
+        Assert.Equal(2, final.Deliveries.Count);
+        Assert.Equal(id, Assert.Single(final.Deliveries, d => d.Payment.HasValue).Id);
+        Assert.Equal(agreed, DeliveryReceipt.Find(final, id).Payment);
+        Assert.Equal(back, Assert.Single(final.Deliveries, d => d.Id == next).DefinitionId);
+        Assert.Equal(DeliveryReceipt.Status.Pending, DeliveryReceipt.Find(final, next).State);
+        Assert.Equal(agreed, final.Balance - opening);
     }
 
     [Fact]
