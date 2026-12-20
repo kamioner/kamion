@@ -1,3 +1,9 @@
+## tile-s8-zambrow-13-s25 · S8 Jeżewo – Zambrów, odcinek 13
+
+- Krok 1–3. Przeczytano CLAUDE.md, AGENT-RULES.md, docs/06, ADR 0203/0166/0209/0960 i plan d67-etap8. Odpięto junctiony `Data/raw/{derived,gugik,osm}` (`rmdir`, bez zapisu do main). Zweryfikowano 15/15 plików w cache `F:\kamion-archiwum\cache-prep\s8-zambrow-13` (SHA-256 i rozmiary zgodne z manifestami) i skopiowano do prywatnego `Data/raw` wraz z keszem OSM `.pkl`. `ingest.py` potwierdził indeks offline (rc=1).
+- Krok 4. `build_region.py --region s8-zambrow-13 --offline-index` exit 0 (63 s): 27 węzłów, 22 krawędzie (8798.23 m), 45 budynków (39 BDOT10k `bdot10k_storeys`, 6 OSM `default`), `origin.z=157.53` m, NMT `missing_samples=0` (127.86–165.34 m, rocznik 2025-05-01 na 12/13/14), orto `missing_pixels=0`/67108864. Szwy zgodne < 0.2 mm: N `730638.221/584959` (tam) i `730665.751/584959` (powrót), W `729867/584357.845` (tam) i `729867/584333.202` (powrót). S8: `motorway`, 2 pasy, 120 km/h, `maxaxleload=11.5`, brak `hgv=no`/`maxweight`/`maxheight`/mostów/budowy; `turn_restrictions=0`. `--check-route` OK (3 węzły).
+- Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-s8-zambrow-13-s25` i `build_world.py --region s8-zambrow-13 --context --refresh-restrictions`.
+
 ## codex-g126-b10203-s25 · B-10203 Cięcie mat słomianych (wznowienie — dokończone)
 
 - Krok 1 (wznowienie). `git merge main` → "Already up to date." (HEAD = main = `eb70e63e0d`). Model `ArcheryTargetButtCut.cs` (GUID `5c50e29c23524d179a2978662e1d6fd7`) i testy `B10203Tests.cs` (GUID `8025f5e4411047df949c43e7471b22bc`, 7 przypadków `Game.Tests.EditMode.B10203Tests`) już w commitach `8c167c2cd0`/`a4c32d79a9`; GUID-y po 1× w śledzonych `.meta` (`guid.log`).
