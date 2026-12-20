@@ -8989,3 +8989,6 @@ Następny krok po dodaniu prób: dotnet run --project artifacts/codex-g133-b1091
 
 B-10914 · Dodano 6 przypadków NUnit EditMode, w tym koszt naprawy long.MaxValue.
 Następny krok: dotnet run --project artifacts/codex-g133-b10914-s25/proba
+
+B-10914 · .NET 34/34 asercje, budżety 77/77. Raport artifacts/codex-g133-b10914-s25/WYNIKI.md. Unity UNVERIFIED.
+Następny krok lidera po zajęciu slotu w odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
