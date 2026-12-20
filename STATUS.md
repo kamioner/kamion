@@ -8995,3 +8995,4 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (zbiorczy odbiór fali; szukać 6 przypadków `Game.Tests.EditMode.B9815Tests`).
 tile-dk19-sokolka-16-s25 — Izolacja w artifacts/private per zadanie, junctiony pozostają nietknięte. Dalej: Get-FileHash -Algorithm SHA256 <pliki cache>
 tile-dk19-sokolka-16-s25 — Prywatny staging i SHA256 15/15. Dalej: & $wg tools/worldgen/ingest.py --region dk19-sokolka-16
+tile-dk19-sokolka-16-s25 — Offline region 33 węzły 32 krawędzie 228 budynków. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-dk19-sokolka-16-s25
