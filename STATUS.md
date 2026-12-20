@@ -9034,3 +9034,9 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 ### codex-ktl-eksport-021-s25 — raport
 77/77 testów, 0 eksportów. Lider musi zintegrować Q4-08 oraz aktualny plan przed eksportem.
 Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport-021-s25\WYNIKI.md
+
+### tile-dk19-sokolka-15-s25 � krok 1 (izolacja i staging prywatny)
+- Przeczytano CLAUDE.md, AGENT-RULES.md, docs/06*, ADR 0203/0166/0209/0960, PLAN.md d67-etap9 (porownano tez ADR 0973/0975).
+- Odpieto junctiony Data/raw/{derived,gugik,osm} w worktree (cmd /c rmdir) i utworzono prywatne katalogi; art-source ma pelne skany (568 megascans, 82 cc0).
+- Skopiowano 15/15 plikow (710 081 067 B) z F:\kamion-archiwum\cache-prep\dk19-sokolka-15 do prywatnego Data/raw/, SHA-256 i size zgodne z Data/SourceManifests (artifacts/tile-dk19-sokolka-15-s25/stage_sha_check.json) + kesz OSM bialystok_layers_0ff26cd42f175a57_22af2a80_08db630d_v1.pkl (101 898 964 B).
+- Nastepny krok: `set KAMION_OFFLINE=1 && cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region dk19-sokolka-15`
