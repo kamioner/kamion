@@ -8950,3 +8950,6 @@ Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-a
 
 B-10411 | Model rozładunku z walidacją i CargoFit. Brak żądanej palety oznacza niewykonalność.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/PetanqueRearUnload.cs (próby NUnit i .NET).
+
+B-10411 | 5 przypadków NUnit przygotowanych do odbioru D107.
+Następny krok: dotnet run --project artifacts/codex-g128-b10411-s25/proba -c Release (po przygotowaniu kopii).
