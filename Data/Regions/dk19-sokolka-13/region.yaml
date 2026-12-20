@@ -2,6 +2,7 @@ id: dk19-sokolka-13
 title: DK19 Wasilków – Sokółka, odcinek 13
 status: WORKING_ASSUMPTION (etap 9, ADR 0203, komórka (6, 10))
 candidate: DK19_wasilkow_sokolka_etap9
+definition_only: true
 crs:
   horizontal: EPSG:2180 (ETRF2000-PL / CS92)
   vertical: PL-EVRF2007-NH (EPSG:9651)
@@ -84,8 +85,8 @@ sources:
   manifest: Data/SourceManifests/gugik-lod2-2017-2011.json
   manifest_sha256: 8afd1c3e5cdcf4b22aa324577372d9cda9d060e8eee731525af12a185c74e195
 rebuild:
-- uv run --project tools/worldgen tools/worldgen/ingest.py --region dk19-sokolka-13
-- uv run --project tools/worldgen tools/worldgen/build_region.py --region dk19-sokolka-13
+- wgpy.cmd tools/worldgen/build_region.py --region dk19-sokolka-13 --offline-index
+- wgpy.cmd Data/Regions/dk19-sokolka-13/authored_overrides/pending.py
 water:
   enabled: true
   sources: Data/Regions/dk19-sokolka-13/generated/water_sources.json

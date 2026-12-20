@@ -9026,3 +9026,6 @@ Dalej: $ wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typo
 
 ## tile-dk19-sokolka-13-s25 — Ponowna walidacja 75 passed, 2 skipped i manifest tła
 Dalej: $ wgpy.cmd tools/worldgen/qa/junction_topview.py --region dk19-sokolka-13 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-dk19-sokolka-13-s25/after
+
+## tile-dk19-sokolka-13-s25 — Porównano orto, szwy i PBF. Przywrócono definition_only oraz odbudowę offline przez authored override
+Dalej: $ Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-dk19-sokolka-13-s25/audit.txt
