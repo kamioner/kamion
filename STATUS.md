@@ -1,5 +1,11 @@
 ## tile-dk19-sokolka-08-s25 · ADR 1071 — DK19 Wasilków – Sokółka, odcinek 8
 
+- Krok 7. Slot heavy złapany (4/5) i zwolniony po pracy. `build_world.py --region dk19-sokolka-08 --context --refresh-restrictions` exit 0 w 453,8 s (world.log): 64 GLB 301 MiB High / 52 MiB Low, 12 chunków dróg, consistency 0, kamery 10, KRTG route.bytes 1,2 KB (16 węzłów/15 krawędzi). `export-route.py` exit 0: 685 pkt, 1369,47 m → route_start.json. Testy budżetowe: 75 passed, 2 skipped in 111,47 s (gis.log). ADR 1071 dopięty sekcją „Kontrola po build_world".
+- Krok 8 (ten commit): Data/Regions/dk19-sokolka-08/ (produkty + generated/ + route_start.json), Data/SourceManifests/dk19-sokolka-08-far-field.manifest.json, docs/adr/1071-region-dk19-sokolka-08.md, STATUS.md. NIE commitowane (poza zakresem): game/.../dk19-sokolka-08_route.bytes, docs/reports/map/dk19-sokolka-08_* (są w artifacts).
+- Następny krok: WYNIKI.md w artifacts/tile-dk19-sokolka-08-s25/ + kopia do C:\Users\matma\Documents\Claude\kamion\artifacts\tile-dk19-sokolka-08-s25\, końcowy commit. Import Win64 + visual-qa High clear/overcast — oczekuje na lidera (odbiór playera otwarty).
+
+## tile-dk19-sokolka-08-s25 · ADR 1071 — DK19 Wasilków – Sokółka, odcinek 8
+
 - Krok 6. `build_world.py --region dk19-sokolka-08 --check-route` exit 0: "trasa OK (5 węzłów)" (check.log). `qa_report.py --region dk19-sokolka-08` exit 0: route_length 1369,4 m / 4 krawędzie, bridges=0 na trasie, bdot10k_matched_edges=14, wyrównanie osi DK19 do orto -0,88 m (IQR 2,50), jezdnia ~11 m; tertiary -3,31 m (IQR 4,91). PNG+qa.json skopiowane do artifacts/tile-dk19-sokolka-08-s25/ (nie commituję docs/reports/map — poza zakresem oddania; obejrzane: hillshade + ortho_alignment OK).
 - Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-dk19-sokolka-08-s25` potem `cmd //c "C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd" tools/worldgen/roads/build_world.py --region dk19-sokolka-08 --context --refresh-restrictions` (log world.log, na pierwszym planie).
 
