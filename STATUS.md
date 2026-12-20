@@ -1,3 +1,9 @@
+## tile-dk8-korycin-08-s25 · DK8 Katrynka → Korycin odcinek 7 (ADR 1009)
+
+- Krok 1 (commit w toku). Kontekst przeczytany: CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06, ADR 0203/0166/0209/0960, `Data/Plans/d67-etap5/PLAN.md` + queue/szwy/arkusze/pokrycie/paczki-powiatowe. Region `dk8-korycin-08` = definition_only, bbox [772875 613631 774923 615679], kotwica 773899 614655, TERYT 2008 + extra 2002.
+- Krok 2. Izolacja potwierdzona: `Data/raw/{gugik,osm,derived}` odpięte z junctionów main (tylko reparse point), main nietknięty. Staging prywatny z `F:\kamion-archiwum\cache-prep\dk8-korycin-08`: 18 plików (4 NMT 2025 asc, 4 orto 2024 tif, 9 paczek powiatowych 2002/2008/2011, OSM podlaskie-261108.pbf) — SHA256+size zgodne z `Data/SourceManifests` przed i po kopii (CheckOnly + pełny przebieg, `artifacts/tile-dk8-korycin-08-s25/stage.log`); kesz OSM `bialystok_layers_0ff26cd42f175a57_22af2a80_08db630d_v1.pkl` (101 898 964 B, SHA `edaf7652…`) skopiowany do prywatnego derived.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region dk8-korycin-08 --offline-index` (z cwd worktree; najpierw dopisać `Data/Regions/dk8-korycin-08/sources.authored.json` z pinem `nmt_year: "2025"` jak w łańcuchu DK8, ADR 0209), potem `build_region.py --region dk8-korycin-08 --offline-index`.
+
 ## codex-g125-b10106-s25 · B-10106 Narzutki bramkarskie według partii
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S120.md (B-10106) oraz CargoFit.cs. Wzorzec: HandballBallSize.cs + B10102Tests.cs.
