@@ -8989,3 +8989,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/PetanqueRakePeak.cs (przyg
 
 B-10406: 11 przypadków NUnit, kopie źródeł do próby offline.
 Następnie: dotnet build artifacts/codex-g128-b10406-s25/proba -p:OutputType=Library
+
+B-10406: offline 37/37, GIS 77/77. Unity UNVERIFIED (D107).
+Lider po odbiorze fali: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B10406Tests'
