@@ -1,3 +1,9 @@
+## tile-s8-zambrow-01-s25 · S8 Jeżewo – Zambrów, odcinek 1
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, ADR 0203/0166/0209/0960 i plan `Data/Plans/d67-etap8/PLAN.md`. Gałąź `tile-s8-zambrow-01-s25`, baza `a53a4fb565`. Region `definition_only`, bbox `[746251 591103 748299 593151]`, kotwica `(747275.0, 592127.0)`, powiaty `2002` + `2013`. Brak `sources.authored.json` (brak pinu NMT). ADR 1047 jeszcze nie istnieje.
+- Krok 2. Odpięto junctiony `Data/raw/{derived,gugik,osm}` (`[IO.Directory]::Delete`, dane main nietknięte; pozostałe junctiony bez zmian). Brak `Data/Regions/s8-zambrow-01/generated`. Skopiowano 15 plików z `F:\kamion-archiwum\cache-prep\s8-zambrow-01\Data\raw` do prywatnego `Data\raw` (`robocopy_exit=3`). SHA-256 i rozmiary: `matched=15 mismatches=0 total=15` (`artifacts/tile-s8-zambrow-01-s25/staging_sha256.json`). Skopiowano kesz OSM `bialystok_layers_0ff26cd42f175a57_22af2a80_08db630d_v1.pkl` z main do prywatnego `Data/raw/derived`.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region s8-zambrow-01 --offline-index`
+
 ## codex-g126-b10203-s25 · B-10203 Cięcie mat słomianych (wznowienie — dokończone)
 
 - Krok 1 (wznowienie). `git merge main` → "Already up to date." (HEAD = main = `eb70e63e0d`). Model `ArcheryTargetButtCut.cs` (GUID `5c50e29c23524d179a2978662e1d6fd7`) i testy `B10203Tests.cs` (GUID `8025f5e4411047df949c43e7471b22bc`, 7 przypadków `Game.Tests.EditMode.B10203Tests`) już w commitach `8c167c2cd0`/`a4c32d79a9`; GUID-y po 1× w śledzonych `.meta` (`guid.log`).
