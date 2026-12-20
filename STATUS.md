@@ -8986,3 +8986,6 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 B-10808 · Model FIFO z CargoFit, walidacją i bezpiecznym porównaniem pozostałej masy. Baza eb70e63 bez modelu i testów.
 Następnie przygotować testy i próbę offline — dotnet new console -o artifacts/codex-g132-b10808-s25/proba --no-restore
+
+B-10808 · 7 przypadków NUnit EditMode, w tym przepełnienie, powtarzalność i blokada CargoFit. Utworzono projekt próby.
+Następnie po skopiowaniu źródeł i dodaniu asercji — dotnet run --project artifacts/codex-g132-b10808-s25/proba
