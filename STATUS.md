@@ -9034,3 +9034,8 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 ### codex-ktl-eksport-021-s25 — raport
 77/77 testów, 0 eksportów. Lider musi zintegrować Q4-08 oraz aktualny plan przed eksportem.
 Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport-021-s25\WYNIKI.md
+
+## tile-dk65-grajewo-03-s25 — Staging prywatny
+- Przeczytano CLAUDE.md, AGENT-RULES.md, docs/06, ADR 0166/0203/0209/0960/0982/0984, PLAN.md d67-etap3.
+- Odpięto junctiony `Data/raw/{gugik,osm,derived,nmt-grajewo-2025}` (`[IO.Directory]::Delete`, main nietknięty). Skopiowano 12/12 plików z `F:\kamion-archiwum\cache-prep\dk65-grajewo-03` (SHA-256 i rozmiary zgodne przed i po kopii) oraz kesz OSM `.pkl` (101 898 964 B).
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region dk65-grajewo-03`
