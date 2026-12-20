@@ -8961,3 +8961,5 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 ### codex-g127-b11108-s25 B-11108
 Model FIFO, dwa limity i identyfikator pierwszej za ciężkiej palety. CargoFit przed walidacją.
 Następny krok (testy): `git diff --check; dotnet --version`
+B-11108 dodano 7 przypadków NUnit EditMode, w tym long.MaxValue.
+Następny krok: `dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g127-b11108-s25\proba`
