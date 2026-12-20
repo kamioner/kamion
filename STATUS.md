@@ -1,5 +1,10 @@
 ## tile-dk19-sokolka-08-s25 · ADR 1071 — DK19 Wasilków – Sokółka, odcinek 8
 
+- Krok 6. `build_world.py --region dk19-sokolka-08 --check-route` exit 0: "trasa OK (5 węzłów)" (check.log). `qa_report.py --region dk19-sokolka-08` exit 0: route_length 1369,4 m / 4 krawędzie, bridges=0 na trasie, bdot10k_matched_edges=14, wyrównanie osi DK19 do orto -0,88 m (IQR 2,50), jezdnia ~11 m; tertiary -3,31 m (IQR 4,91). PNG+qa.json skopiowane do artifacts/tile-dk19-sokolka-08-s25/ (nie commituję docs/reports/map — poza zakresem oddania; obejrzane: hillshade + ortho_alignment OK).
+- Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-dk19-sokolka-08-s25` potem `cmd //c "C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd" tools/worldgen/roads/build_world.py --region dk19-sokolka-08 --context --refresh-restrictions` (log world.log, na pierwszym planie).
+
+## tile-dk19-sokolka-08-s25 · ADR 1071 — DK19 Wasilków – Sokółka, odcinek 8
+
 - Krok 4. `build_region.py --region dk19-sokolka-08 --offline-index` exit 0: 16 węzłów / 15 krawędzi / 2 budynki. NMT missing_samples=0 (143,10–181,04 m, średnia 153,958), kotwica (786187, 610559) z=152,49 m PL-EVRF2007-NH. Orto missing_pixels=0 / 67 108 864. Pin NMT 2025 z sources.authored.json zachowany.
 - Krok 5. Audyt grafu/OSM (`analyze_graph.py`, `osm_audit.py`, `osm_cross.py` w artifacts): DK19 w kaflu 1369,427 m w grafie (4 krawędzie: way 569433549 ×2, 1111506728, 1111506729; PBF in-tile 1369,433 m), trunk ref=19 lanes=2 maxspeed=90 maxaxleload=11.5, bez hgv=no/maxweight/bridge na DK19. Szwy: 07/08 (785163.000, 610413.925) odchylenie 0,000381 m od planu, 08/09 (785876.156, 611583.000) odchylenie 0,000059 m. Budowa S19 w kaflu (10 ways construction, 3 wiadukty bridge=yes layer=1) — 2 przecięcia z osią DK19 w (785426.373, 610842.940) i (785286.526, 610614.851), bez mostu na DK19. Brak przejazdów kolejowych w kaflu (zgodne z rejestrem bez flagi rail).
 - Następny krok: `cmd //c "C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd" tools/worldgen/roads/build_world.py --region dk19-sokolka-08 --check-route` → log artifacts/tile-dk19-sokolka-08-s25/check.log.
