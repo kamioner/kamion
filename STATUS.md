@@ -9020,3 +9020,6 @@ Dalej: $ wgpy.cmd tools/worldgen/roads/build_world.py --region dk19-sokolka-13 -
 
 ## tile-dk19-sokolka-13-s25 — Powtórzono budowę po korekcie via
 Dalej: $ wgpy.cmd scripts/export-route.py --region dk19-sokolka-13
+
+## tile-dk19-sokolka-13-s25 — Eksport bez powtórzeń, siedem węzłów
+Dalej: $ wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
