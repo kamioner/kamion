@@ -1,0 +1,89 @@
+Total .cs in _Project: 4078
+Gameplay root .cs: 1582
+Gameplay root total lines: 163734
+  MonoBehaviour: 18, ScriptableObject: 0, static class: 1487
+  NO reference in any other non-test .cs (orphans): 76 files (3519 lines)
+    of which referenced in Tests/: 76
+    of which NOT even in Tests/: 0
+  Referenced ONLY by other Gameplay/ files: 69
+  Referenced OUTSIDE Gameplay/ (UI/World/Core/Editor/...): 1437
+
+Top 25 filename prefixes in Gameplay root:
+  Berry               : 30
+  Library             : 30
+  Orchard             : 30
+  Rail                : 30
+  Dairy               : 29
+  Stage               : 26
+  Quarry              : 25
+  Dock                : 23
+  Receipt             : 21
+  Grit                : 20
+  Book                : 17
+  Apiary              : 15
+  Archery             : 15
+  Archive             : 15
+  Balloon             : 15
+  Billiard            : 15
+  Birding             : 15
+  Bulk                : 15
+  Candle              : 15
+  Ceramic             : 15
+  Chess               : 15
+  Chill               : 15
+  Cinema              : 15
+  Clock               : 15
+  Crag                : 15
+
+Sample referenced outside Gameplay (first 25):
+  ApiaryBackhaul                      ( 103 lines, 59 outside refs)
+  ApiaryBatchLock                     ( 112 lines, 25 outside refs)
+  ApiaryBreakage                      (  88 lines, 35 outside refs)
+  ApiaryCaseMix                       ( 114 lines, 47 outside refs)
+  ApiaryDecant                        ( 101 lines, 3 outside refs)
+  ApiaryDeposit                       ( 108 lines, 33 outside refs)
+  ApiaryDock                          (  76 lines, 14 outside refs)
+  ApiaryDrumLoad                      ( 127 lines, 119 outside refs)
+  ApiaryFreight                       (  76 lines, 35 outside refs)
+  ApiaryJarRun                        (  58 lines, 33 outside refs)
+  ApiaryPickup                        (  82 lines, 47 outside refs)
+  ApiaryReceipt                       ( 116 lines, 38 outside refs)
+  ApiarySample                        ( 112 lines, 18 outside refs)
+  ApiarySeal                          ( 105 lines, 7 outside refs)
+  ApiaryStack                         (  85 lines, 25 outside refs)
+  ArcheryArrowSpine                   ( 328 lines, 39 outside refs)
+  ArcheryBackstopLift                 ( 122 lines, 19 outside refs)
+  ArcheryBowBond                      ( 447 lines, 28 outside refs)
+  ArcheryBowstringPairs               ( 240 lines, 7 outside refs)
+  ArcheryFaceLotOrder                 (  86 lines, 21 outside refs)
+  ArcheryGuardSlots                   (  97 lines, 32 outside refs)
+  ArcheryLaneRelease                  ( 264 lines, 18 outside refs)
+  ArcheryMidnightLedger               (  83 lines, 24 outside refs)
+  ArcheryQuiverPeak                   ( 124 lines, 13 outside refs)
+  ArcheryRangeDock                    ( 104 lines, 7 outside refs)
+
+Sample orphans NOT referenced outside Tests (first 20):
+  AccessStrip                         (  38 lines, 1 test files)
+  ApproachCostTotals                  (  36 lines, 1 test files)
+  AxleJointCue                        (  58 lines, 1 test files)
+  BackhaulCargoFilter                 (  42 lines, 1 test files)
+  BackhaulDepartureSlack              (  60 lines, 1 test files)
+  BackhaulPickupRadius                (  38 lines, 1 test files)
+  BalanceDrawdown                     (  51 lines, 1 test files)
+  BayRouteCoverage                    (  52 lines, 1 test files)
+  BayShortfall                        (  48 lines, 1 test files)
+  BranchCrossing                      ( 142 lines, 2 test files)
+  BranchRepairDelta                   (  49 lines, 1 test files)
+  BulkDropShares                      (  58 lines, 1 test files)
+  CargoBatchCheck                     (  44 lines, 1 test files)
+  CargoFallbackFleet                  (  40 lines, 1 test files)
+  ChillDailyMinutes                   (  59 lines, 1 test files)
+  ChillLotHistory                     (  87 lines, 1 test files)
+  CinemaThrow                         (  50 lines, 1 test files)
+  ClientMilestoneChange               (  40 lines, 1 test files)
+  ClientProgress                      (  22 lines, 4 test files)
+  ClientRateLeaders                   (  44 lines, 1 test files)
+
+Tests/EditMode .cs: 1831, Tests/PlayMode .cs: 179
+Total Test .cs in _Project/Tests: 2010
+Test files referencing at least one Gameplay-root orphan: 85
