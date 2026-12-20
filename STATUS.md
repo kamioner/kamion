@@ -9039,3 +9039,8 @@ Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-k
 - Przeczytano CLAUDE.md, AGENT-RULES.md, docs/06, ADR 0166/0203/0209/0960/0982/0984, PLAN.md d67-etap3.
 - Odpięto junctiony `Data/raw/{gugik,osm,derived,nmt-grajewo-2025}` (`[IO.Directory]::Delete`, main nietknięty). Skopiowano 12/12 plików z `F:\kamion-archiwum\cache-prep\dk65-grajewo-03` (SHA-256 i rozmiary zgodne przed i po kopii) oraz kesz OSM `.pkl` (101 898 964 B).
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region dk65-grajewo-03`
+
+## tile-dk65-grajewo-03-s25 — Ingest i build_region offline
+- `ingest.py --region dk65-grajewo-03`: rc 1 (`accepted offline index`, zgodnie z oczekiwaniami).
+- `build_region.py --region dk65-grajewo-03 --offline-index`: exit 0 (30 s). 113 węzłów, 110 krawędzi, 219 budynków; NMT `missing_samples=0` (116,88–154,50 m, śr. 135,035, kotwica z=128,37 m); orto 2025 8192² @ 0,25 m `missing_pixels=0 / 67 108 864`. Wspólne manifesty niezmienione.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts\tile-dk65-grajewo-03-s25\inspect_tile.py`
