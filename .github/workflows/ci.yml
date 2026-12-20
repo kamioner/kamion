@@ -6,6 +6,33 @@ on:
   workflow_dispatch:
 
 jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { lfs: false }
+      - uses: astral-sh/setup-uv@v6
+      - name: ADR numbers, KTL2 roundtrip and CLI launch guards
+        run: >-
+          uv run --no-project --with pytest --with lz4==4.4.5 python -m pytest -q
+          tests/scripts/test_adr_index.py tests/scripts/test_ktl2.py tests/scripts/test_job_guard.py
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - name: Lightweight xUnit suites
+        shell: bash
+        run: |
+          for runner in controls hud about loop spawn; do
+            dotnet test "tools/$runner-runner/Tests" -c Release
+          done
+      - name: Clock, wiper and cloud scenarios
+        run: |
+          dotnet run -c Release --project tools/clock-runner -- artifacts/clock
+          dotnet run -c Release --project tools/audio/wiper-runner -- artifacts/wiper.csv
+          pwsh -NoProfile -File tools/rendering/cloud-tile-runner/run.ps1 -OutputDir artifacts/cloud
+
   physics:
     runs-on: ubuntu-latest
     steps:

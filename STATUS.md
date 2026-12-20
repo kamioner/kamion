@@ -8938,3 +8938,7 @@ Dalej: dotnet test tools/physics-runner/Tests -c Release -p:NuGetAudit=false
 ## codex-audyt-fix-infra-s25 — ADR i KTL2
 Kolizje 0311/0317/0318/0546/0962 rozwiązane numerami 0963–0968. Indeks odtworzony. Pytest infra 23/23.
 Dalej: dotnet test tools/spawn-runner/Tests -c Release -p:NuGetAudit=false
+
+## codex-audyt-fix-infra-s25 — CI
+8 lekkich runnerów, uzupełnione zależności spawn (63/63), budżety 77/77. YAML odczytany.
+Dalej: dotnet test tools/physics-runner/Tests -c Release -p:NuGetAudit=false
