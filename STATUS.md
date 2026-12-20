@@ -8987,3 +8987,5 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 ## codex-g133-b10913-s25 · B-10913
 - Model Replay i meta. Trzy stany operacji, osobny werdykt CargoFit, indeks od zera.
 - Następny krok — przygotować testy i sprawdzić kopie przez `dotnet run --project artifacts/codex-g133-b10913-s25/proba`.
+- B-10913 · 5 przypadków NUnit skompilowanych, 43/43 równoważnych asercji offline, dwa unikalne GUID.
+- Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
