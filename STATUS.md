@@ -8961,3 +8961,4 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 ### codex-g127-b11110-s25 · B-11110
 Model odbiorów stanowisk z kontrolą CargoFit i sum. Następnie `git diff --check` po dodaniu B11110Tests.
 B-11110 · Dodano 5 przypadków NUnit. Następnie `dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g127-b11110-s25\proba`.
+B-11110 · 9a7782d3ff, offline 81/81, GIS 77/77, GUID unikalne. Raport artifacts/codex-g127-b11110-s25/WYNIKI.md. Unity UNVERIFIED. Lider fali 127 — `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` i kontrola 5 przypadków Game.Tests.EditMode.B11110Tests w XML.
