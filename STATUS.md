@@ -1,5 +1,14 @@
 ## tile-dk8-korycin-08-s25 · DK8 Katrynka → Korycin odcinek 7 (ADR 1009)
 
+- Krok 1. Kontekst przeczytany (CLAUDE.md, AGENT-RULES, docs/06, ADR 0203/0166/0209/0960, plan d67-etap5). Region definition_only, bbox [772875 613631 774923 615679], TERYT 2008 + extra 2002.
+- Krok 2 (commit `e4f26d9ce8`). Staging prywatny z cache F: 18/18 SHA OK + kesz OSM pkl; junctiony gugik/osm/derived odpięte, main nietknięty.
+- Krok 3 (commit `6bf66e4118`). Pin NMT 2025, `build_region --offline-index` exit 0 (graf 10/10, DK8 2653,1 m, 54 budynki, terrain 2049² missing=0, orto 8192² missing=0), `--check-route` OK (12 węzłów), sonda QA: szwy Δ0,022/0,03 m, tylko maxaxleload=11.5, 0 mostów/budów/relacji na DK8.
+- Krok 4 (commit `4a433be3ec`). Slot heavy 3/5. `build_world --context --refresh-restrictions` exit 0 w 439 s: 64 GLB 369 MiB High / 115 MiB Low, KRTG 10/10, walls 0, consistency 0, far_field 88 924/10 506. `export-route` 3129 pkt / 6257 m. Slot zwolniony.
+- Krok 5 (commit w toku). Testy budżetowe: **75 passed, 2 skipped (104,89 s)**. QA wizualne GIS: `qa_report` (4 PNG) + `junction_topview` (6 widoków: 4 skrzyżowania + oba szwy) — wszystkie obejrzane, DK8 ciągła i zgodna z orto na obu szwach. `junction_checks.authored.json` (6 punktów), ADR 1009, `docs/reports/map/dk8-korycin-08_*`. Import Win64 / visual-qa High clear+overcast w playerze — **oczekujący na uzgodnienie z liderem** (region definition_only).
+- Następny krok dla lidera: przegląd ADR 1009 + dowodów, `git merge --no-ff tile-dk8-korycin-08-s25`; po uzgodnieniu importu: zająć slot heavy, `pwsh scripts/import-region.ps1 -Region dk8-korycin-08`, visual-qa High clear+overcast, przejazd szwów 07↔08↔09 w obie strony; po buildzie 07/09 pełny audyt `qa/seams.py`.
+
+## tile-dk8-korycin-08-s25 · DK8 Katrynka → Korycin odcinek 7 (ADR 1009)
+
 - Krok 1. Kontekst przeczytany: CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06, ADR 0203/0166/0209/0960, `Data/Plans/d67-etap5/PLAN.md` + csv. Region definition_only, bbox [772875 613631 774923 615679], TERYT 2008 + extra 2002.
 - Krok 2 (commit `e4f26d9ce8`). Staging prywatny z cache F: 18/18 SHA OK + kesz OSM pkl; junctiony odpięte, main nietknięty.
 - Krok 3 (commit `6bf66e4118`). Pin NMT 2025 (`sources.authored.json`), `build_region --offline-index` exit 0 (graf 10/10, DK8 2653,1 m, 54 budynki, terrain 2049² missing=0, orto 8192² missing=0), `--check-route` trasa OK (12 węzłów), sonda QA: szwy Δ0,022/0,03 m, tylko maxaxleload=11.5, 0 mostów/budów/relacji.
