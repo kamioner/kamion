@@ -1,3 +1,8 @@
+﻿## tile-s8-zambrow-21-s25 · S8 Jeżewo – Zambrów, odcinek 21 (ADR 1064)
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, ADR 0203/0166/0209/0960 i Data/Plans/d67-etap8/PLAN.md. Odpięto junctiony Data/raw/{derived,gugik,osm} (cmd /c rmdir; main nietknięty), skopiowano cache z F:\kamion-archiwum\cache-prep\s8-zambrow-21 do prywatnego Data/raw/{gugik,osm} (14 plików GUGiK 419,68 MiB + 1 OSM 74,32 MiB). Weryfikacja SHA-256 i rozmiarów: 15/15 OK. Brak sources.authored.json. ingest.py --dry-run potwierdza accepted offline index. Wolne miejsce C: 186,38 GB.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region s8-zambrow-21 --offline-index
+
 ## tile-dk65-grajewo-15-s25 · DK65 Mońki – Grajewo, odcinek 15
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06, ADR 0203/0166/0209/0960 i plan Data/Plans/d67-etap3/PLAN.md. Gałąź tile-dk65-grajewo-15-s25. Region definition_only, bbox [733963 636159 736011 638207], kotwica 734987 637183, powiat 2004. Brak sources.authored.json (brak pinu NMT). Junctiony Data/raw/{gugik,osm,derived} wskazują main — przed zapisem odpiąć rmdir, nie pisać do wspólnych. Cache F:\kamion-archiwum\cache-prep\dk65-grajewo-15 tylko do odczytu. ADR 0994 jeszcze nie istnieje.
