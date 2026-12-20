@@ -8929,3 +8929,6 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 
 B-11012 | Model objazdu i kontrola CargoFit. Kopie w C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g134-b11012-s25\proba.
 Dalej po dodaniu testów: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g134-b11012-s25\proba
+
+B-11012 | Dodano 7 przypadków NUnit. Offline 44/44 asercje OK. Unity UNVERIFIED.
+Dalej: git ls-files '*test_budget_0221.py' '*test_typology_0238.py' '*test_world_v31.py' '*test_hero_bridge.py'
