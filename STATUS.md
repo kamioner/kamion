@@ -1,3 +1,9 @@
+## tile-dk8-korycin-14-s25 · DK8 Katrynka → Korycin, odcinek 13 (plan d67-etap5, ADR 1015)
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, ADR 0203/0166/0209/0960/0210 i plan Data/Plans/d67-etap5/PLAN.md (+ queue/szwy/arkusze/pokrycie/paczki-powiatowe/hgv). Gałąź tile-dk8-korycin-14-s25, własny worktree, drzewo czyste. Region dk8-korycin-14 definition_only: bbox [772875 621823 774923 623871], kotwica 773899 622847 (z z NMT), powiaty 2011 + extra 2008, flaga water=true (ADR 0210). Szwy planu: S 773404.8 621823.0 (z dk8-korycin-13), N 773586.2 623871.0 (do dk8-korycin-15), kierunek do Korycina. Zależność kolejki: dk8-korycin-13. Wszystkie godła NMT kafli 13/14/15 to akt_rok 2025 (arkusze.csv) → pin nmt_year 2025. Cache F:\kamion-archiwum\cache-prep\dk8-korycin-14 tylko do odczytu. Junctiony Data/raw/{gugik,osm,derived} = Junction do main (sprawdzone) — przed zapisem odpiąć. ADR 1015 jeszcze nie istnieje. Manifesty dk8-korycin-14.gugik-availability + wave-offline-nmt/orto-dk8-korycin-14 już w Data/SourceManifests.
+- Krok 2a. stage.ps1 -CheckOnly: 18/18 plików z cache F: zgodne SHA256+size z manifestami (log stage-checkonly.log).
+- Następny krok: pwsh -NoProfile -File artifacts/tile-dk8-korycin-14-s25/stage.ps1 (pełny staging prywatny)
+
 ## tile-dk65-grajewo-15-s25 · DK65 Mońki – Grajewo, odcinek 15
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06, ADR 0203/0166/0209/0960 i plan Data/Plans/d67-etap3/PLAN.md. Gałąź tile-dk65-grajewo-15-s25. Region definition_only, bbox [733963 636159 736011 638207], kotwica 734987 637183, powiat 2004. Brak sources.authored.json (brak pinu NMT). Junctiony Data/raw/{gugik,osm,derived} wskazują main — przed zapisem odpiąć rmdir, nie pisać do wspólnych. Cache F:\kamion-archiwum\cache-prep\dk65-grajewo-15 tylko do odczytu. ADR 0994 jeszcze nie istnieje.
