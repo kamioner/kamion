@@ -1,3 +1,8 @@
+## codex-g125-b10107-s25 · B-10107 Tablice taktyczne w gniazdach
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S120.md (B-10107) oraz CargoFit.cs. Wzorzec: FloorballPadSlots.cs + B9907Tests.cs (gniazda, wymiary, tara). Brak HandballBoardSlots i B10107Tests w worktree (baza `0e30d9e679`).
+- Następny krok: zapisać `game/Assets/_Project/Gameplay/HandballBoardSlots.cs` + `.meta` oraz `game/Assets/_Project/Tests/EditMode/B10107Tests.cs` + `.meta`, potem commit WIP.
+
 ## codex-g125-b10106-s25 · B-10106 Narzutki bramkarskie według partii
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S120.md (B-10106) oraz CargoFit.cs. Wzorzec: HandballBallSize.cs + B10102Tests.cs.
