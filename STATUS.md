@@ -8947,3 +8947,8 @@ Następny krok: `git diff HEAD~4 --check`
 
 ### codex-audyt-fix-gra-s25 — Raport WYNIKI.md i trzy logi przekazane liderowi. Odbiór Unity zbiorczo D107.
 Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-audyt-fix-gra-s25`
+
+### codex-g126-b10307-s25 — B-10307 Skrzynki narzędziowe w przegródkach
+- Dodano czysty model `Game.Gameplay.MarketToolCrateSlots` + `.meta` (`e221be9373414964ad2cb6ccb70530aa`) oraz testy NUnit EditMode `Game.Tests.EditMode.B10307Tests` + `.meta` (`79a03a0ce48d4a979ba16dbf95b68f82`).
+- Próba offline .NET (`LangVersion=9.0`, `TreatWarningsAsErrors=true`): `0` błędów, `0` ostrzeżeń, `8/8` przypadków `PASS`, `192` asercje, `TOTAL_FAILURES=0`; SHA-256 kopii `MATCH`, GUID-y unikalne. Unity `UNVERIFIED` (D107).
+- Następny krok dla lidera: `git merge --no-ff codex-g126-b10307-s25` i zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (XML dla `Game.Tests.EditMode.B10307Tests`, 8 przypadków).
