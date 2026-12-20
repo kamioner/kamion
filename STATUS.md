@@ -8929,3 +8929,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 
 - B-11002 WIP. Model paruje partie według sterowania i mm, sumuje w long.
 - Dalej przygotować testy i sprawdzić diff poleceniem git diff --cached --check.
+- B-11002 WIP. Dodano 5 przypadków NUnit z danymi WORKING_VALUE.
+- Dalej dotnet run --project artifacts/codex-g134-b11002-s25/proba
