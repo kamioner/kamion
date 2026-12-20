@@ -2,6 +2,8 @@
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, ADR 0203/0166/0209/0960 i plan Data/Plans/d67-etap6/PLAN.md + CSV (queue/szwy/arkusze/pokrycie/przejazd). Gałąź tile-dw670-09-s25, worktree czysty. Region definition_only: bbox EPSG:2180 [756491 634111 758539 636159], kotwica 757515 635135, powiat 2008, brak sources.authored.json (brak pinu NMT). Szwy planu: W z dw670-08 (756491.000000 635778.162488), N do dw670-10 (757145.263100 636159.000000). Junctiony Data/raw/{derived,gugik,osm} wskazują main — przed zapisem odpiąć. Cache F:\kamion-archiwum\cache-prep\dw670-09 tylko do odczytu (12 plików, 457 MB). ADR 1028 wolny. Wzorzec: ADR 1034 (dw670-15), artifacts/tile-dw670-07-s25 (stage.ps1, osm_audit.py).
 - Następny krok: pwsh -File artifacts/tile-dw670-09-s25/stage.ps1 -CheckOnly
+- Krok 2. Staging prywatny (`artifacts/tile-dw670-09-s25/stage.ps1`): CheckOnly 12/12, potem pełny staging — wszystkie 12 plików SHA256+size zgodne z `Data/SourceManifests/` (`staging_sha256.json`, `stage.log`): 4 NMT 2025 (N-34-94-B-c-4-2/c-4-4/d-3-1/d-3-3), 4 ORTO (c-4-2 2025, c-4-4 2024, d-3-1 2025, d-3-3 2025), BDOT10k/LoD1-2024/LoD2-2017 powiatu 2008, `podlaskie-261108.osm.pbf` (sha 0ff26cd4…c3869d). Odpięte junctiony gugik/osm/derived w worktree (main: gugik nadal katalog z 198 wpisami — nietknięty), skopiowany kesz OSM `bialystok_layers_0ff26cd42f175a57_22af2a80_08db630d_v1.pkl` (101898964 B). Pozostałe junctiony (fab, gugik-wave21, mapillary, nmt-grajewo-2025, refs) nietknięte. Brak `sources.authored.json` → bez pinu NMT.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region dw670-09
 
 ## tile-dk65-grajewo-15-s25 · DK65 Mońki – Grajewo, odcinek 15
 
