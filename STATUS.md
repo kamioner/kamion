@@ -1,3 +1,12 @@
+## tile-dk8-korycin-13-s25 · DK8 Katrynka → Korycin, odcinek 12 (plan d67-etap5, ADR 1014) — GOTOWE DO ODBIORU GIS
+
+- Krok 1–2. Docs + staging prywatny z cache F: (18/18 SHA OK, junctiony odpięte, main nietknięty), pin nmt_year=2025.
+- Krok 3. ingest rc 0; build_region --offline-index: 29 węzłów / 29 krawędzi, 139 budynków, NMT/orto missing 0 (kotwica 148,69). DK8 2055,9 m, maxaxleload=11.5, mosty/construction 0. Szwy S Δ0,038 m / N Δ0,017 m, oba kierunki reachable, --check-route OK (8 węzłów).
+- Krok 4. build_world --context --refresh-restrictions 574,3 s rc 0 (slot heavy zwolniony): 64 GLB 385/119 MiB, 13 kamer, far_field 64 651/6 144 tris, ściany 0, 3 lane_blind_end poza trasą. export-route 2315 pkt / 4628 m. Testy budżetowe: 75 passed, 2 skipped w 92,98 s.
+- Krok 5. Topview offline: 12 widoków obejrzanych — zgodne z orto, DK8 ciągła na obu szwach.
+- Krok 6. ADR 1014 + WYNIKI.md (artifacts/tile-dk8-korycin-13-s25/WYNIKI.md, kopia do main). Odbiór playera (import Win64 + visual-qa High clear/overcast) OCZEKUJE na uzgodnienie z liderem.
+- Następny krok dla lidera: git merge --no-ff tile-dk8-korycin-13-s25; potem slot heavy + pwsh scripts/import-region.ps1 -Region dk8-korycin-13 + visual-qa High clear/overcast + przejazd szwów 12↔13↔14 w obie strony.
+
 ## tile-dk8-korycin-13-s25 · DK8 Katrynka → Korycin, odcinek 12 (plan d67-etap5, ADR 1014)
 
 - Krok 1. Docs przeczytane. Region definition_only bbox [772875 619775 774923 621823], kotwica 773899 620799. Szwy: S 773225.1 619775.0 (z 12), N 773404.8 621823.0 (do 14).
@@ -6,14 +15,6 @@
 - Krok 4. build_world --context --refresh-restrictions 574,3 s rc 0 (slot heavy, zwolniony): 64 GLB 385/119 MiB, 13 kamer, 23 łańcuchy / 9 skrzyżowań, far_field 64 651/6 144 tris, ściany 0, consistency 3 lane_blind_end (0 na trasie), KRTG 29/29. export-route 2315 pkt / 4628 m. Testy: 75 passed, 2 skipped (92,98 s).
 - Krok 5. Topview offline: 12 widoków (10 skrzyżowań + oba szwy) wygenerowanych i obejrzanych (orto GUGiK 2024 vs wygenerowany świat) — zgodne; DK8 ciągła do obu krawędzi szwów. junction_checks.authored.json w regionie.
 - Następny krok: ADR 1014 + artifacts/tile-dk8-korycin-13-s25/WYNIKI.md + finalny commit + kopia artifacts do main
-
-## tile-dk8-korycin-13-s25 · DK8 Katrynka → Korycin, odcinek 12 (plan d67-etap5, ADR 1014)
-
-- Krok 1. Docs przeczytane (CLAUDE, AGENT-RULES, docs/06, ADR 0203/0166/0209/0960, plan d67-etap5). Region definition_only bbox [772875 619775 774923 621823], kotwica 773899 620799. Szwy: S 773225.1 619775.0 (z 12), N 773404.8 621823.0 (do 14).
-- Krok 2. Staging prywatny: CheckOnly 18/18 SHA OK z cache F: (read-only); junctiony gugik/osm/derived odpięte, main nietknięty; + OSM pkl 101898964 B. Pin nmt_year=2025.
-- Krok 3. ingest rc 0; build_region --offline-index exit 0: 29 węzłów / 29 krawędzi, 139 budynków, teren 2049² missing 0 (NMT 2025, 140,32–166,30, kotwica 148,69), orto 8192² missing 0. DK8 2055,9 m (way 269734470 2043,5 m @90 + way 337082077 12,4 m @70), maxaxleload=11.5 tylko; mosty 0, construction 0. Szwy S Δ0,038 m / N Δ0,017 m, oba kierunki reachable, --check-route OK (8 węzłów). qa_report + 5 PNG w docs/reports/map.
-- Krok 4. Slot heavy 2/5: build_world --context --refresh-restrictions exit 0 w 574,3 s → 64 GLB 385 MiB High / 119 MiB Low, far_field 64 651 / 6 144 tris, ściany terenu >0,15 m: 0, road-consistency 3 lane_blind_end (0 na trasie), KRTG 29/29 (limit-tagged 5), turn_restrictions 0 relacji. export-route: 2315 pkt / 4628 m (S→N, polyline pasa prawego). Slot zwolniony. Testy budżetowe: 75 passed, 2 skipped w 92,98 s (rc 0).
-- Następny krok: topview offline (junction_topview.py) + obejrzenie PNG do artifacts/tile-dk8-korycin-13-s25/topview; potem ADR 1014 + WYNIKI.md
 
 ## tile-dk65-grajewo-15-s25 · DK65 Mońki – Grajewo, odcinek 15
 
