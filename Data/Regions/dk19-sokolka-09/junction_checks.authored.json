@@ -1,32 +1,36 @@
-[
-  {
-    "id": "j1_seam_s_08_09",
-    "center_2180": [785876.16, 611583.00],
-    "size_m": 250,
-    "note": "Szew S dk19-sokolka-08 -> dk19-sokolka-09 (DK19 90 km/h)"
-  },
-  {
-    "id": "j2_rail_crossing",
-    "center_2180": [786175.02, 612077.43],
-    "size_m": 250,
-    "note": "Przejazd kolejowy 2139391688 (kolej waskotorowa disused 750 mm) oraz wezly n410468768 i n429708895 + zebra 3076947867"
-  },
-  {
-    "id": "j3_bialostocka_center",
-    "center_2180": [786420.00, 612430.00],
-    "size_m": 320,
-    "note": "Ul. Bialostocka (Czarna Bialostocka) - skrzyzowania n2089393133, n2089393137 i okolice via"
-  },
-  {
-    "id": "j4_bialostocka_north",
-    "center_2180": [786740.00, 612760.00],
-    "size_m": 250,
-    "note": "Wyjazd z Czarnej Bialostockiej - wezly n7321282474, n2405215492, n132149547, n5476342275 (zmiana 50->90 km/h)"
-  },
-  {
-    "id": "j5_seam_e_09_10",
-    "center_2180": [787211.00, 613241.97],
-    "size_m": 250,
-    "note": "Szew E dk19-sokolka-09 -> dk19-sokolka-10 (DK19 90 km/h)"
-  }
-]
+{
+  "schema": "truck-sim-pl/junction-checks/1",
+  "provenance": "authored_override ADR 1072, EPSG:2180, roads.graph.json i PBF podlaskie-261108. Rozmiary kadrów WORKING_VALUE.",
+  "junctions": [
+    {
+      "id": "j1_seam_s_08_09",
+      "center_2180": [785876.16, 611583.00],
+      "size_m": 250,
+      "note": "Szew S dk19-sokolka-08 -> dk19-sokolka-09 (DK19 90 km/h)"
+    },
+    {
+      "id": "j2_rail_crossing",
+      "center_2180": [786175.02, 612077.43],
+      "size_m": 250,
+      "note": "Przejazd kolejowy 2139391688 (kolej waskotorowa disused 750 mm) oraz wezly n410468768 i n429708895 + zebra 3076947867"
+    },
+    {
+      "id": "j3_bialostocka_center",
+      "center_2180": [786420.00, 612430.00],
+      "size_m": 320,
+      "note": "Ul. Bialostocka (Czarna Bialostocka) - skrzyzowania n2089393133, n2089393137 i okolice via"
+    },
+    {
+      "id": "j4_bialostocka_north",
+      "center_2180": [786740.00, 612760.00],
+      "size_m": 250,
+      "note": "Wyjazd z Czarnej Bialostockiej - wezly n7321282474, n2405215492, n132149547, n5476342275 (zmiana 50->90 km/h)"
+    },
+    {
+      "id": "j5_seam_e_09_10",
+      "center_2180": [787211.00, 613241.97],
+      "size_m": 250,
+      "note": "Szew E dk19-sokolka-09 -> dk19-sokolka-10 (DK19 90 km/h)"
+    }
+  ]
+}
