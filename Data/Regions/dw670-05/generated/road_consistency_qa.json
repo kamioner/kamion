@@ -1,0 +1,94 @@
+{
+ "by_kind": {
+  "lane_blind_end": 3
+ },
+ "cases": [
+  {
+   "chain": "c:w204027408:5029540356-5029581719",
+   "dist_from_stop_m": 14.2,
+   "e": -621.11,
+   "junction": "j:n5029540356",
+   "kind": "lane_blind_end",
+   "lane": 0,
+   "lanes_in": 1,
+   "lanes_out": 1,
+   "lat": 53.4995595,
+   "lon": 22.7820943,
+   "n": -364.5,
+   "on_route": false,
+   "osm_ways": [
+    204027408,
+    514905962
+   ],
+   "to_chain": "c:w98071719:13534613786-5029545114",
+   "turn_lanes": null,
+   "what": "verge_grass"
+  },
+  {
+   "chain": "c:w98071719:13534613786-5029545114",
+   "dist_from_stop_m": 20.8,
+   "e": -619.75,
+   "junction": "j:n5029540356",
+   "kind": "lane_blind_end",
+   "lane": 0,
+   "lanes_in": 1,
+   "lanes_out": 1,
+   "lat": 53.4994934,
+   "lon": 22.7821088,
+   "n": -371.79,
+   "on_route": false,
+   "osm_ways": [
+    98071719
+   ],
+   "to_chain": "c:w204027408:5029540356-5029581719",
+   "turn_lanes": null,
+   "what": "verge_grass"
+  },
+  {
+   "chain": "c:w98071517:7312884811-1134823122",
+   "dist_from_stop_m": 7.1,
+   "e": 984.33,
+   "junction": "j:n7312884811",
+   "kind": "lane_blind_end",
+   "lane": 0,
+   "lanes_in": 1,
+   "lanes_out": 1,
+   "lat": 53.4950443,
+   "lon": 22.8059147,
+   "n": -782.19,
+   "on_route": false,
+   "osm_ways": [
+    98071517
+   ],
+   "to_chain": "c:w98071517:1134844930-7312884811",
+   "turn_lanes": null,
+   "what": "kerb"
+  }
+ ],
+ "count": 3,
+ "frame": "e, n = local metres (EPSG:2180 minus region origin); lat, lon = WGS84",
+ "on_route": {},
+ "params": {
+  "dz_m": 0.8,
+  "kerb_ring_m": 0.3,
+  "lane_inset_m": 0.45,
+  "outbound_end_margin_m": 1.0,
+  "outbound_probe_m": 3.0,
+  "prop_inset_m": 0.2,
+  "station_m": 2.0,
+  "through_deg": 35.0
+ },
+ "region": "dw670-05",
+ "route_band_m": 30.0,
+ "route_segments_s_m": null,
+ "schema": "truck-sim-pl/road-consistency-qa/1",
+ "stats": {
+  "approach_lanes": 58,
+  "kerb_tris": 17834,
+  "lane_samples": 20861,
+  "lane_samples_beyond_tile": 19,
+  "lane_samples_in_taper": 1,
+  "marking_tris": 704,
+  "props_checked": 283
+ }
+}
