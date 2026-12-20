@@ -8947,3 +8947,7 @@ Następny krok: `git diff HEAD~4 --check`
 
 ### codex-audyt-fix-gra-s25 — Raport WYNIKI.md i trzy logi przekazane liderowi. Odbiór Unity zbiorczo D107.
 Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-audyt-fix-gra-s25`
+
+### codex-g128-b10405-s25 · B-10405
+Model z walidacją i przydziałem po górnym limicie. Następny krok po napisaniu testów i próby offline
+`dotnet run --project artifacts/codex-g128-b10405-s25/proba`
