@@ -1,0 +1,42 @@
+{
+  "schema": "truck-sim-pl/junction-checks/1",
+  "provenance": "wygenerowane z roads.graph.json + route_endpoints.json (szwy planu d67-etap9/szwy.csv i most Kamionka w407794629); centres EPSG:2180. Porównanie z ortofoto GUGiK 2024 przez tools/worldgen/qa/junction_topview.py.",
+  "junctions": [
+    {
+      "id": "seam_s_dk19_14_15",
+      "center_2180": [793069.6711746978, 617727.0],
+      "size_m": 240,
+      "note": "szew S z dk19-sokolka-14 (y=617727), przecięcie planu (793069.671, 617727.000), kąt 23.29 deg"
+    },
+    {
+      "id": "bridge_kamionka_dk19",
+      "center_2180": [793255.654, 618158.972],
+      "size_m": 140,
+      "note": "most DK19 w407794629 (bridge=yes, layer=1, 25.622 m, width=6.5 m) nad rzeką Kamionka"
+    },
+    {
+      "id": "junc_dk19_tertiary_n301596834",
+      "center_2180": [793343.086, 618362.445],
+      "size_m": 140,
+      "note": "skrzyżowanie DK19 z drogą tertiary w604534928 (węzeł n301596834) tuż przed szwem E"
+    },
+    {
+      "id": "seam_e_dk19_15_16",
+      "center_2180": [793355.0, 618389.3437873885],
+      "size_m": 240,
+      "note": "szew E z dk19-sokolka-16 (x=793355), przecięcie planu (793355.000, 618389.344), kąt 66.11 deg"
+    },
+    {
+      "id": "junc_tertiary_n2088325335",
+      "center_2180": [791425.433, 618887.226],
+      "size_m": 160,
+      "note": "skrzyżowanie 4-wlotowe tertiary (w324076238/w604534927/w604534928) + service w198731100"
+    },
+    {
+      "id": "junc_tertiary_n2083312491",
+      "center_2180": [792838.512, 618425.423],
+      "size_m": 160,
+      "note": "skrzyżowanie tertiary w198158133 z service w1035134750"
+    }
+  ]
+}

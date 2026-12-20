@@ -9049,3 +9049,11 @@ NastÄ™pnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-k
 - Most: w407794629 (DK19, bridge=yes, layer=1, 25.622 m, width=6.5 m BDOT, maxaxleload=11.5, maxspeed:hgv=70) nad rzeka Kamionka. HGV: brak hgv=no/maxweight/maxheight. Budowa: 0 w grafie, 2 budynki construction=house i 4 proposed ref=S19 w PBF.
 - Przywrocono definition_only: true i rebuild offline w region.yaml (SHA w build_manifest.json zaktualizowane).
 - Nastepny krok: pod slotem heavy uruchomic build_world.py --region dk19-sokolka-15 --context --refresh-restrictions oraz export-route.py --region dk19-sokolka-15
+
+### tile-dk19-sokolka-15-s25 — ZAKONCZONE (do odbioru Win64)
+- build_world --context --refresh-restrictions: 714.3 s (slot heavy zajety 4/5 i zwolniony), 64 GLB (395 MiB High / 134 MiB Low), far_field 79167/8796, woda ADR 0210 (13 akwenow, 4 profile: Sokolda i Kamionka, tafla 29 443 m2 / 10 663 tris), guardrails bridge=52 / embankment=280, road_consistency=0, terrain_walls>0.15m=14 (max 0.635 m przy w211148004:L:2).
+- export-route: 361 pkt / 721 m -> route_start.json; --check-route OK (6 wezlow); KRTG 4.2 KB (nie commitowany).
+- QA offline: obejrzano ortho_alignment/hillshade_roads/buildings_height_source oraz 6 JPG junction_topview (oba szwy, most nad Kamionka w407794629, n301596834, n2088325335, n2083312491).
+- pytest budzetowe (test_budget_0221, test_typology_0238, test_world_v31, test_hero_bridge): 75 passed, 2 skipped in 133.17s (EXIT=0).
+- ADR 0974 zapisany; WYNIKI.md + 32 pliki dowodow w artifacts/tile-dk19-sokolka-15-s25/ (worktree + main). definition_only: true zachowane do odbioru Win64.
+- Nastepny krok dla lidera: `git merge --no-ff tile-dk19-sokolka-15-s25` (import Win64 + visual-qa High clear/overcast po uzgodnieniu).
