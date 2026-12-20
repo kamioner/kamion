@@ -8931,3 +8931,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 - Dalej: Get-Content game/Assets/_Project/Gameplay/PuppetRearUnload.cs (przygotowanie prób NUnit).
 - B-11011 WIP. 6 przypadków NUnit, w tym wspólna przeszkoda i ponowne użycie danych.
 - Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g134-b11011-s25\proba
+- B-11011 offline 42/42 asercje, GIS 77/77. Raport artifacts/codex-g134-b11011-s25/WYNIKI.md. Unity UNVERIFIED.
+- Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B11011Tests, 6 przypadków).
