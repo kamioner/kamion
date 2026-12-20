@@ -8961,3 +8961,6 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 ### codex-g127-b11104-s25 · B-11104
 Model przydziela z jednej partii według stanu i ID. Brak partii oznacza null w pozycji stanowiska.
 Następny krok po dodaniu testów — dotnet build C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g127-b11104-s25/proba/proba.csproj
+
+B-11104 · Dodano 5 przypadków NUnit i kopie do próby offline.
+Następny krok — dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g127-b11104-s25/proba
