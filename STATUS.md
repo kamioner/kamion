@@ -8986,3 +8986,5 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 B-10702 · WIP — model dla pojedynczych ID, dwie cechy zgodności, trzy listy reszt.
 Następny krok — przygotować testy i próbę przez `dotnet new console -o artifacts/codex-g131-b10702-s25/proba --no-restore`.
+B-10702 · WIP — 6 przypadków NUnit EditMode, oba GUID sprawdzone w Git.
+Następny krok — `dotnet run --project artifacts/codex-g131-b10702-s25/proba` po wstawieniu kopii i asercji.
