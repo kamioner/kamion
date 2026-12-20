@@ -1,7 +1,11 @@
 ## tile-dw670-14-s25 · DW670 odcinek 14 (ADR 1033)
 
 - Krok 1+2. Przeczytano CLAUDE.md, AGENT-RULES.md, docs/06, ADR 0166/0203/0209/0960 i `Data/Plans/d67-etap6/PLAN.md`. Odpięto junctiony `Data/raw/{derived,gugik,osm}` (`cmd /c rmdir`) i utworzono prywatne katalogi w worktree. Skopiowano cache `F:\kamion-archiwum\cache-prep\dw670-14\Data\raw` do prywatnego `Data/raw` (`robocopy`, exit 3). SHA-256: 16/16 OK (`bad=0`, `missing=0`). `sources.authored.json` brak. Styk roczników NMT: `dw670-13`, `dw670-14`, `dw670-15` wszystkie 2025 (wspólne arkusze `N-34-94-B-d-2-3` i `2-4` z 2025-05-27). Zakres OSM: tile lon `22.9655..22.9981`, lat `53.5419..53.5613` wewnątrz `BBOX_WGS84 = (22.19, 52.96, 23.65, 53.66)`.
-- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region dw670-14 --offline-index`
+- Krok 3 (commit `321e452f0e`). `build_region.py --region dw670-14 --offline-index` (1m58s, exit 0): 20 węzłów, 19 krawędzi, 320 budynków (powiaty `2008`, `2011`), NMT `missing_samples=0` (`117.17–134.29 m`, `origin.z=129.34 m`), orto `missing_pixels=0`. Szwy: `13->14` Δ=`0.000484 m`, `14->15` Δ=`0.001588 m`. Poprawiono `via_epsg2180` w `route_endpoints.json` na węzeł `n1641551848` (obejście błędu `_route_via_stops`, który robił pętlę zawracania); `--check-route`: `trasa OK (4 węzłów)`, `1784.11 m` w obie strony. 0 mostów w kaflu, 0 `construction`/`proposed`, 0 zakazów HGV, 0 relacji skrętu OSM.
+- Krok 4. Dodano `control_cameras_place.authored.json` (8 kamer). Pod slotem `heavy` (zwolniony w `finally`): `build_world.py --region dw670-14 --context --refresh-restrictions` (576,7 s, exit 0): 64 GLB (High `419 MiB` / Low `159 MiB`), `far_field` `38 839`/`3 862` tris, `terrain walls > 0.15 m: 0`, `road consistency: 2 lane_blind_end` (0 na trasie), max szac. klatki `route_s0149`: High `997 620` / Low `279 235` tris. `export-route.py`: 893 pkt, 1784 m → `route_start.json`. Usunięto niecommitowany `dw670-14_route.bytes` (ADR 0166).
+- Krok 5. Testy budżetowe przez `wgpy.cmd`: `75 passed, 2 skipped in 131.64s` (`PYTEST_EXIT=0`).
+- Krok 6. Zapisano `docs/adr/1033-region-dw670-14.md` oraz `artifacts/tile-dw670-14-s25/WYNIKI.md` (kopia w repo głównym). Import Win64 / visual-qa High clear i overcast oczekują na uzgodnienie z liderem.
+- Następny krok dla lidera: `git merge --no-ff tile-dw670-14-s25` ; poprawić tolerancję float w `tools/worldgen/roads/build_world.py::_route_via_stops` ; uzgodnić import Win64 + `visual-qa`.
 
 ## codex-g126-b10214-s25 · B-10214 Kaucje za łuki klubowe
 

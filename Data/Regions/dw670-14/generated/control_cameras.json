@@ -1,0 +1,312 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0149",
+   "look_at": [
+    -843.693,
+    227.384,
+    124.329
+   ],
+   "note": "driver eye 2.5 m, control route s = 149 m of 1784 m (unnamed)",
+   "pos": [
+    -894.718,
+    195.776,
+    126.378
+   ],
+   "route_s_m": 148.676,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0446",
+   "look_at": [
+    -587.231,
+    377.868,
+    124.105
+   ],
+   "note": "driver eye 2.5 m, control route s = 446 m of 1784 m (unnamed)",
+   "pos": [
+    -638.156,
+    346.099,
+    125.316
+   ],
+   "route_s_m": 446.028,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0743",
+   "look_at": [
+    -330.688,
+    528.213,
+    123.634
+   ],
+   "note": "driver eye 2.5 m, control route s = 743 m of 1784 m (unnamed)",
+   "pos": [
+    -381.654,
+    496.51,
+    124.976
+   ],
+   "route_s_m": 743.38,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1041",
+   "look_at": [
+    -74.07,
+    678.431,
+    125.955
+   ],
+   "note": "driver eye 2.5 m, control route s = 1041 m of 1784 m (unnamed)",
+   "pos": [
+    -125.025,
+    646.71,
+    126.654
+   ],
+   "route_s_m": 1040.732,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1338",
+   "look_at": [
+    182.525,
+    828.689,
+    128.569
+   ],
+   "note": "driver eye 2.5 m, control route s = 1338 m of 1784 m (unnamed)",
+   "pos": [
+    131.57,
+    796.967,
+    129.384
+   ],
+   "route_s_m": 1338.084,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1635",
+   "look_at": [
+    439.042,
+    979.078,
+    131.011
+   ],
+   "note": "driver eye 2.5 m, control route s = 1635 m of 1784 m (unnamed)",
+   "pos": [
+    388.134,
+    947.282,
+    131.791
+   ],
+   "route_s_m": 1635.436,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "dw670_seam13_fwd",
+   "look_at": [
+    -868.473,
+    212.902,
+    123.678
+   ],
+   "note": "place camera: DW670 ~80 m inside west seam with dw670-13, looking NE towards dw670-15",
+   "pos": [
+    -954.9,
+    162.6,
+    127.17
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "dw670_seam13_back",
+   "look_at": [
+    -1080.227,
+    89.698,
+    117.69
+   ],
+   "note": "place camera: DW670 ~35 m inside west seam, looking back SW at the dw670-13 | dw670-14 seam (762635, 639353.336)",
+   "pos": [
+    -993.8,
+    140.0,
+    128.2
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "dw670_jct_1848_fwd",
+   "look_at": [
+    -194.06,
+    608.153,
+    121.673
+   ],
+   "note": "place camera: DW670 approaching junction n1641551848 (way 151331236 unpaved unclassified from north)",
+   "pos": [
+    -280.4,
+    557.7,
+    125.165
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "dw670_jct_1854_fwd",
+   "look_at": [
+    374.951,
+    941.503,
+    127.598
+   ],
+   "note": "place camera: DW670 approaching junction n1641551854 (way 422519188 asphalt unclassified)",
+   "pos": [
+    288.7,
+    890.9,
+    131.09
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "dw670_seam15_back",
+   "look_at": [
+    571.551,
+    1056.903,
+    122.785
+   ],
+   "note": "place camera: DW670 ~35 m inside north seam, looking back NE at the dw670-14 | dw670-15 seam (764174.498, 640255)",
+   "pos": [
+    485.3,
+    1006.3,
+    133.295
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "dw670_seam15_rev",
+   "look_at": [
+    360.249,
+    932.897,
+    128.9
+   ],
+   "note": "place camera: DW670 ~80 m inside north seam with dw670-15, looking SW towards dw670-13",
+   "pos": [
+    446.5,
+    983.5,
+    132.393
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "dw670_jct_1848_above",
+   "look_at": [
+    -219.9,
+    653.0,
+    76.76
+   ],
+   "note": "place camera: Overhead view of DW670 x way 151331236 junction (n1641551848)",
+   "pos": [
+    -219.9,
+    553.0,
+    176.76
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "dw670_jct_1854_above",
+   "look_at": [
+    349.1,
+    986.2,
+    83.461
+   ],
+   "note": "place camera: Overhead view of DW670 x way 422519188 junction (n1641551854)",
+   "pos": [
+    349.1,
+    886.2,
+    183.461
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 272.854,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    122.336,
+    127.428
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -991.166,
+    141.465,
+    127.313
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    -120.0,
+    131.13
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    986.0,
+    -120.0,
+    130.92
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    371.674,
+    -1023.0,
+    134.638
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    339.91,
+    -1003.142,
+    134.687
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    515.498,
+    1023.0,
+    132.319
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    482.735,
+    1004.75,
+    132.419
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "dw670-14",
+ "schema": "truck-sim-pl/control-cameras/1"
+}
