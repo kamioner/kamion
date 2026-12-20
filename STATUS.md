@@ -8999,3 +8999,4 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 - dk65-grajewo-01 — Build offline 78 węzłów 75 krawędzi 236 budynków. Dalej: Get-Content Data/Regions/dk65-grajewo-01/terrain.json
 - dk65-grajewo-01 — QA szwów, check-route w obie strony 3 węzły. Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region dk65-grajewo-01 --context --refresh-restrictions
 - dk65-grajewo-01 — Build świata i wywołanie eksportu. Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+- dk65-grajewo-01 — Testy 75 OK 2 pominięte i manifest far field. Dalej: Get-Content Data/Regions/dk65-grajewo-01/turn_restrictions.json
