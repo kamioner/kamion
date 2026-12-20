@@ -9004,3 +9004,9 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 - Testy: `test_sfx_register.py` 7/7 PASSED; `sfx_register.py --check` OK (398/398 zgodne z dyskiem); `audit.py` exit 0, audio 253/253 covered 0 suspicious (2 porazki test_audit/test_stage_sources sa pre-existing na bazie — 1203 zdjecia research/podlasie).
 - Dowody: artifacts/codex-audyt-fix-sfx-s25/{sfx-register.json,sfx-register-run1.log,pytest-licenses.log,pytest-sfx-register.log,sfx-register-check.log,licenses-audit.json,licenses-audit.log}
 - Nastepny krok: testy budzetowe `cmd //c "C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd" -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+### codex-audyt-fix-sfx-s25 — KONIEC (2026-12-20)
+- Testy budzetowe zielone: 77 passed in 121.88s (test_budget_0221, test_typology_0238, test_world_v31, test_hero_bridge) — log artifacts/codex-audyt-fix-sfx-s25/pytest-budget.log.
+- WYNIKI.md napisane: artifacts/codex-audyt-fix-sfx-s25/WYNIKI.md (worktree) + kopia w C:\Users\matma\Documents\Claude\kamion\artifacts\codex-audyt-fix-sfx-s25\.
+- Gałąź: 4 commity (3433622da6, 4682630be1, 835a1de75c, 5bd3e09d24 + końcowy STATUS). Bez zmian w game/ (tylko docs/LICENSES.md + tools/licenses/). Unity nieuruchamiane (D107, offline).
+- Nastepny krok dla lidera: `git merge --no-ff codex-audyt-fix-sfx-s25`; właściciel zamyka R-P1-4 / R-P0-2(audio) po przeczytaniu SST ElevenLabs oraz R-P1-1/R-P0-2(ODbL) per build przez odbl-review.json.
