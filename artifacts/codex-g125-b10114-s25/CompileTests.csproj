@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>9</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <Nullable>disable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="proba/CargoFit.cs;proba/HandballGoalieBond.cs;../../game/Assets/_Project/Tests/EditMode/B10114Tests.cs"/>
+    <Reference Include="nunit.framework" HintPath="$(USERPROFILE)/.nuget/packages/nunit/3.14.0/lib/netstandard2.0/nunit.framework.dll"/>
+  </ItemGroup>
+</Project>
