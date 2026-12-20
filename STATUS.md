@@ -1,3 +1,9 @@
+## codex-g123-b9909-s25 · B-9909 Wybór rampy hali
+
+- Krok 1 (wznowienie na `0e30d9e679`, już równa z `main`). Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S118.md (B-9909) oraz CargoFit.cs. Kod `game/Assets/_Project/Gameplay/FloorballDockWindow.cs` (`93cd328b6b`, GUID `ac9b0fdafc774e3c98255dc176e530f3`) i testy `game/Assets/_Project/Tests/EditMode/B9909Tests.cs` (`eb90063230`, GUID `84e7f175f355446aa285994b284fa182`) były już scalone w `main` (`2bb18f0917`), a poprzedni wpis w `STATUS.md` przepadł przy konflikcie scalania.
+- Krok 2 (ponowna weryfikacja offline, D107 — bez Unity). `dotnet build artifacts\codex-g123-b9909-s25\proba\proba.csproj -c Release` (`LangVersion=9.0`, `TreatWarningsAsErrors=true`, `CheckForOverflowUnderflow=true`) → 0 ostrzeżeń / 0 błędów (`build.log`, 4,68 s); `dotnet ...\proba.dll` → `NUNIT 6/6 PASS, 0 FAIL`, `OFFLINE_ASSERTIONS=50` (`offline.log`, exit 0). Kopie `CargoFit.cs`, `FloorballDockWindow.cs` i `B9909Tests.cs` zgodne SHA-256 (`sha256.txt`), oba GUID-y unikalne (`guid.log`, Count=2). GIS nie uruchamiano ponownie (brak zmian GIS/świata w B-9909 + zakaz zadań w tle w `agy`; historyczny wynik `gis.log` dla `b3ae7a17fa`: `77 passed in 119.72s`). Raport: `artifacts/codex-g123-b9909-s25/WYNIKI.md` (worktree + kopia w repo głównym).
+- Następny krok dla lidera: `git merge --no-ff codex-g123-b9909-s25` (zaktualizuje tylko `STATUS.md`), potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 6 przypadków `Game.Tests.EditMode.B9909Tests`; Unity `UNVERIFIED` do odbioru fali).
+
 ## codex-g125-b10106-s25 · B-10106 Narzutki bramkarskie według partii
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S120.md (B-10106) oraz CargoFit.cs. Wzorzec: HandballBallSize.cs + B10102Tests.cs.
