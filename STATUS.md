@@ -1,3 +1,9 @@
+## tile-dk8-korycin-06-s25 · DK8 Katrynka → Korycin, odcinek 5 (ADR 1007)
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06, ADR 0203/0166/0209/0960, plan `Data/Plans/d67-etap5/PLAN.md`, wzorce kafli dk8-korycin-04 (ADR 1005) i dw670-15 (ADR 1034). Izolacja OK: `Data/raw/{derived,gugik,osm}` odpięte jako junctiony tylko w worktree (main nietknięty, `Test-Path main Data/raw/derived/dk8-korycin-06` = False), `generated` kafla nie istnieje.
+- Krok 2 (staging). Własny skrypt `artifacts/tile-dk8-korycin-06-s25/stage-dk8-korycin-06.ps1`: skopiowano **15 plików / 616 195 752 B** z `F:\kamion-archiwum\cache-prep\dk8-korycin-06` (4 NMT 2025, 4 ORTO 2024, BDOT10k/LoD1-2024/LoD2-2017 dla 2002 i 2008, OSM podlaskie-261108), SHA-256 **15/15 zgodne** z `Data/SourceManifests` przed i po kopii (`staging.log`). Cache F: tylko odczyt; junctiony nie przestawiane na F:.
+- Następny krok: `uv run --no-project python -c` pin NMT 2025 w `Data/Regions/dk8-korycin-06/sources.authored.json`, potem `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/wave_inputs.py Data/Plans/d67-etap5 --tiles dk8-korycin-06 --write` i `wgpy.cmd tools/worldgen/ingest.py --region dk8-korycin-06` (KAMION_OFFLINE=1), `wgpy.cmd tools/worldgen/build_region.py --region dk8-korycin-06 --offline-index`.
+
 ## codex-g125-b10106-s25 · B-10106 Narzutki bramkarskie według partii
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S120.md (B-10106) oraz CargoFit.cs. Wzorzec: HandballBallSize.cs + B10102Tests.cs.
