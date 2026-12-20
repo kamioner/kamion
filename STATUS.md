@@ -1,3 +1,9 @@
+## tile-s8-zambrow-07-s25 · S8 Jeżewo – Zambrów, odcinek 7
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, ADR 0203/0166/0209/0960 oraz plan `Data/Plans/d67-etap8/PLAN.md` (i pomocniczo `docs/adr/1054-s8-zambrow-08.md` sąsiada). Gałąź `tile-s8-zambrow-07-s25` (HEAD `a53a4fb565`). Region `s8-zambrow-07` (`definition_only: true`), bbox EPSG:2180 `[738059, 587007, 740107, 589055]`, kotwica `(739083.0, 588031.0)`, TERYT `2002` + `2014` (w otoczeniu też `2013`), brak `sources.authored.json` (brak pinu NMT), brak ADR 1053.
+- Krok 2. Staging prywatny: zweryfikowano SHA-256 i rozmiary 18/18 plików z `F:\kamion-archiwum\cache-prep\s8-zambrow-07` względem 12 manifestów w `Data/SourceManifests/`. Odpięto junctiony `Data/raw/{derived,gugik,osm}` (`cmd /c rmdir`, main nietknięty), utworzono prywatne katalogi i skopiowano 18/18 plików z ponowną kontrolą SHA-256 (`artifacts/tile-s8-zambrow-07-s25/stage.log`). Pozostałe junctiony (`fab`, `gugik-wave21`, `mapillary`, `nmt-grajewo-2025`, `refs`) nietknięte.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region s8-zambrow-07` oraz `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region s8-zambrow-07 --offline-index`
+
 ## codex-g126-b10203-s25 · B-10203 Cięcie mat słomianych (wznowienie — dokończone)
 
 - Krok 1 (wznowienie). `git merge main` → "Already up to date." (HEAD = main = `eb70e63e0d`). Model `ArcheryTargetButtCut.cs` (GUID `5c50e29c23524d179a2978662e1d6fd7`) i testy `B10203Tests.cs` (GUID `8025f5e4411047df949c43e7471b22bc`, 7 przypadków `Game.Tests.EditMode.B10203Tests`) już w commitach `8c167c2cd0`/`a4c32d79a9`; GUID-y po 1× w śledzonych `.meta` (`guid.log`).
