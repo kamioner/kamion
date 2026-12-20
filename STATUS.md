@@ -8998,3 +8998,5 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 12 kafli z exit=0, żaden nie jest przodkiem main e9ef635ac6. Bez przenosin i usuwania worktree. Następny krok — kontrola cache przez `git worktree list --porcelain` i ponowną weryfikację cli.status.
 
 Runda 46 — usunięto 4562562498 B z 8 Library. Zachowano PackageCache z .meta. Brak Temp do czyszczenia. Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+Runda 46 zakończona — GIS 77/77, raport artifacts/codex-podlasie-produkty46-s25/WYNIKI.md. Ponowne sprawdzenie 12 kafli względem a53a4fb5654f086af306f6504e73c9d3e876dcb4 bez scalenia. Następny krok lidera po integracji — git branch --merged main --list 'tile-podlaskie-*'.
