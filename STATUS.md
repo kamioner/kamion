@@ -8929,3 +8929,6 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 
 B-10010 — model wyboru kursu, walidacja i dwa GUID. Czasy czynności dodatnie, wspólne dla kursów.
 Następnie: Get-Content game/Assets/_Project/Gameplay/CurlingDockWindow.cs (przygotowanie prób NUnit).
+
+B-10010 — 7 przypadków NUnit EditMode, w tym granice, powtarzalność i skrajne czasy.
+Następnie: dotnet run --project artifacts/codex-g124-b10010-s25/proba
