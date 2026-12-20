@@ -8998,3 +8998,4 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 Izolacja raw/derived, osm i gugik, brak generated. Dalej `Copy-Item "$cache/Data/raw/*" Data/raw -Recurse -Force`.
 - tile-dk19-sokolka-07-s25 SHA OK 12. Dalej wgpy.cmd tools/worldgen/ingest.py --region dk19-sokolka-07 --dry-run
 - tile-dk19-sokolka-07-s25 Region offline. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-dk19-sokolka-07-s25
+- tile-dk19-sokolka-07-s25 Kontrola trasy OK. Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region dk19-sokolka-07 --context --refresh-restrictions
