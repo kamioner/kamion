@@ -1,0 +1,60 @@
+{
+ "schema": "truck-sim-pl/junction-checks/1",
+ "provenance": "authored_override z roads.graph.json + route_endpoints.json + audit10/probe10 (plan d67-etap3); centres EPSG:2180. Porównanie z ortofoto GUGiK 2025 przez tools/worldgen/qa/junction_topview.py.",
+ "junctions": [
+  {
+   "id": "seam_e_dk65_1163944063",
+   "center_2180": [
+    740107.0,
+    630965.406
+   ],
+   "size_m": 260,
+   "note": "szew z dk65-grajewo-09, DK65 way 1163944063, przecięcie planu (740107.000, 630965.406)"
+  },
+  {
+   "id": "j_dk65_dw668_n504662421",
+   "center_2180": [
+    739607.12,
+    631230.011
+   ],
+   "size_m": 240,
+   "note": "skrzyżowanie DK65 x DW668 (n504662421) + przejazd kolejowy Rail Baltica na DW668 (node 1778367998, 26 m od skrzyżowania)"
+  },
+  {
+   "id": "j_dk65_tert_n1968851559_nmt_seam",
+   "center_2180": [
+    738283.553,
+    631963.616
+   ],
+   "size_m": 240,
+   "note": "skrzyżowanie DK65 x tertiary 186190441 (n1968851559) przy styku roczników NMT 2024/2025 (738273.1, 631969.5)"
+  },
+  {
+   "id": "seam_nw_dk65_58807380",
+   "center_2180": [
+    738125.155,
+    632063.0
+   ],
+   "size_m": 240,
+   "note": "szew z dk65-grajewo-11, DK65 way 58807380, przecięcie planu (738125.155, 632063.000)"
+  },
+  {
+   "id": "dw668_nmt_seam_2024_2025",
+   "center_2180": [
+    738321.4,
+    631011.7
+   ],
+   "size_m": 200,
+   "note": "przecięcie DW668 (1270858434) ze stykiem roczników NMT 2024/2025 (skok +0.28 m/1 m w surowym NMT)"
+  },
+  {
+   "id": "seam_w_dw668_1270858434",
+   "center_2180": [
+    738059.0,
+    630977.083
+   ],
+   "size_m": 200,
+   "note": "węzeł brzegowy DW668 way 1270858434 na zachodniej krawędzi kafla (x=738059)"
+  }
+ ]
+}
