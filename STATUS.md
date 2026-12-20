@@ -8999,3 +8999,6 @@ Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.c
 
 KTL 015 — --check 0/100 gotowych, 46,040 s. Na F brak plików partii.
 Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+KTL 015 — 77 testów PASS, raport artifacts/codex-ktl-eksport-015-s25/WYNIKI.md. BLOCKED 100. Po integracji przez lidera i weryfikacji źródeł uruchomić
+cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ktl/export_batch.py --list-file artifacts/codex-ktl-eksport-015-s25/tiles.txt --out F:\kamion-archiwum\ktl-podlasie
