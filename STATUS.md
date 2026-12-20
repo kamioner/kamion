@@ -8947,3 +8947,6 @@ Następny krok: `git diff HEAD~4 --check`
 
 ### codex-audyt-fix-gra-s25 — Raport WYNIKI.md i trzy logi przekazane liderowi. Odbiór Unity zbiorczo D107.
 Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-audyt-fix-gra-s25`
+
+B-10408 WIP — model FIFO, walidacja całej kolejki, wynik do pierwszej blokady.
+Następnie: Get-Content game/Assets/_Project/Gameplay/PetanqueCanopyLiftBatches.cs
