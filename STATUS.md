@@ -9017,3 +9017,5 @@ Roslyn 1246 źródeł bez błędów. Poza rdzeniem 3 klasy Brass i 3 testy. Nast
 K-02 · Przeniesiono 6 par C# i .meta, indeks obejmuje 2844 pary. Następnie `dotnet run --project artifacts/codex-audyt-k02-sprzatanie-s25`.
 
 K-02 · Po przenosinach 1240 źródeł, 0 błędów Roslyn, 77 zaliczonych pytest. Następnie `git mv docs/adr/1070-gameplay-k02.md docs/adr/1071-gameplay-k02.md` po kontroli numeru.
+
+K-02 · ADR 1071 po kolizji z DK19, raport i indeks zweryfikowane. Lider przed integracją wykonuje `git diff 1f5707047a main -- game/Assets docs/adr`, następnie zbiorczy odbiór D107.
