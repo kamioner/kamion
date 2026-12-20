@@ -8929,3 +8929,6 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 
 B-10007 | Model, zakresy [od, do), walidacja i CargoFit. Dane w mm.
 Dalej: Get-Content game/Assets/_Project/Gameplay/CurlingSheetSpan.cs
+
+B-10007 | 6 przypadków NUnit EditMode przygotowanych do odbioru D107.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/CurlingSheetSpan.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g124-b10007-s25/proba
