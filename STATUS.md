@@ -8993,3 +8993,7 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 ### codex-g122-b9815-s25 — Wznowienie 2 (lider): gałąź == main (eb70e63e0d, `git merge main` → Already up to date); zadanie scalone wcześniej (7d6cc54cfa, e3148a2492). Ponownie zweryfikowano offline: proba/ odświeżona z bieżących plików (SHA-256 zgodne, wznowienie2-sha256.log), `dotnet run --project artifacts/codex-g122-b9815-s25/proba -c Release` → exit 0, 6/6 PASS, 53 asercje (wznowienie2-offline.log); `dotnet build -p:TreatWarningsAsErrors=true -p:LangVersion=9.0` → 0 błędów/0 ostrzeżeń (wznowienie2-build.log); GUID-y .meta unikalne count=1 (wznowienie2-guid.log); GIS budżetowe 77 passed in 74.48s (wznowienie2-gis.log). Bez zmian kodu; Unity UNVERIFIED (D107).
 Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (zbiorczy odbiór fali; szukać 6 przypadków `Game.Tests.EditMode.B9815Tests`).
+
+## codex-ktl-eksport-013-s25
+HEAD b36e8c90c5. Lista partii 013 przygotowana. Q4-08 i etap3-plan poza historią HEAD.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ktl/export_batch.py --check --list-file artifacts/codex-ktl-eksport-013-s25/tiles.txt
