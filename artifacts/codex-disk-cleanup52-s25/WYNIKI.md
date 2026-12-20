@@ -87,3 +87,8 @@ W każdym z poniższych 11 katalogów są pliki .meta. Zakaz ich ręcznego kasow
 - 4033034185 B E:\kamion-wt\codex-game-triage132-s25
 - 3072945211 B E:\kamion-wt\codex-korytarze-dokoncz-s25
 - 6452778915 B E:\kamion-wt\tile-dk19-sokolka-16-s25
+## Cache i logi
+- C • 46 katalogów, 66381889 B
+- D • 3 katalogów, 22035 B
+- E • 1 katalogów, 7158 B
+uv cache prune nie znalazł zbędnych wpisów. W skanowanych artifacts brak cli-try*.log powyżej 50 MB. D:\kamion-archive i D:\kamion-backup nie występują pod tymi ścieżkami.
