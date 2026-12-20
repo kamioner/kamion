@@ -8926,3 +8926,8 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 - Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 - B-9806 zakończone. GIS 77/77. Raport artifacts/codex-g122-b9806-s25/WYNIKI.md. Unity UNVERIFIED.
 - Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML dla Game.Tests.EditMode.B9806Tests, 6 przypadków).
+
+## tile-s8-zambrow-23-s25 · S8 Jeżewo – Zambrów, odcinek 23 (ADR 1066)
+
+- Krok 1–2. Przeczytano `CLAUDE.md`, `docs/owner/AGENT-RULES.md`, `docs/06_GRAFIKA_ANTI_AI_SLOP.md`, ADR 0203/0166/0209/0960 i `Data/Plans/d67-etap8/PLAN.md`. Odpięto junctiony `Data/raw/{derived,gugik,osm}` wyłącznie w worktree (katalogi main nienaruszone) i skopiowano 15 plików (429,46 MiB GUGiK + 74,32 MiB OSM) z `F:\kamion-archiwum\cache-prep\s8-zambrow-23` do prywatnego `Data/raw`. Weryfikacja SHA-256 i rozmiarów względem manifestów `Data/SourceManifests/`: 15/15 OK. `ingest.py` celowo pominięty (accepted offline index → `build_region.py --offline-index`).
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region s8-zambrow-23 --offline-index`
