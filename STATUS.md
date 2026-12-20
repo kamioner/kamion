@@ -8963,3 +8963,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/JudoBeltLotOrder.cs
 
 B-10504 · 5 przypadków NUnit, 25 asercji.
 Następnie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g129-b10504-s25\proba
+
+B-10504 · .NET 5/5, 25 asercji, budżety 77/77. Unity UNVERIFIED do XML fali 129.
+Następnie (lider): Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g129-b10504-s25/WYNIKI.md'
