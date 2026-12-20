@@ -8954,3 +8954,6 @@ Następnie przygotować testy i kopię offline — `Copy-Item game/Assets/_Proje
 
 B-10608 — dodano 8 przypadków NUnit EditMode. Następnie próba offline po przygotowaniu projektu.
 `dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g130-b10608-s25\proba`
+
+B-10608 — offline 60/60 asercji, GIS 77/77. Raport artifacts/codex-g130-b10608-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po zbiorczym odbiorze D107 — `Get-ChildItem artifacts/tests -Recurse -Filter *.xml | Select-String 'Game.Tests.EditMode.B10608Tests'`
