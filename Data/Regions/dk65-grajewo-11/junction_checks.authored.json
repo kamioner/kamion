@@ -1,0 +1,177 @@
+{
+ "schema": "truck-sim-pl/junction-checks/1",
+ "provenance": "wygenerowane przez artifacts/tile-dk65-grajewo-11-s25/gen_junction_checks.py z roads.graph.json + route_endpoints.json (szwy planu d67-etap3); centres EPSG:2180. Porownanie z ortofoto GUGiK 2025 przez tools/worldgen/qa/junction_topview.py.",
+ "junctions": [
+  {
+   "id": "junc_n1622753210",
+   "center_2180": [
+    739896.967,
+    632958.892
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n1622753210 (degree 3)"
+  },
+  {
+   "id": "junc_n1743323034",
+   "center_2180": [
+    739958.48,
+    633021.306
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n1743323034 (degree 3)"
+  },
+  {
+   "id": "junc_n1743323036",
+   "center_2180": [
+    739907.543,
+    633039.243
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n1743323036 (degree 3)"
+  },
+  {
+   "id": "junc_n1743323040",
+   "center_2180": [
+    739823.473,
+    633211.579
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n1743323040 (degree 3)"
+  },
+  {
+   "id": "junc_n3009043968",
+   "center_2180": [
+    739451.065,
+    632390.466
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n3009043968 (degree 3)"
+  },
+  {
+   "id": "junc_n3009043970",
+   "center_2180": [
+    739418.304,
+    632417.154
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n3009043970 (degree 4)"
+  },
+  {
+   "id": "junc_n3009043971",
+   "center_2180": [
+    739432.057,
+    632427.759
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n3009043971 (degree 3)"
+  },
+  {
+   "id": "junc_n3009043975",
+   "center_2180": [
+    739290.47,
+    632531.292
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n3009043975 (degree 3)"
+  },
+  {
+   "id": "junc_n3009043983",
+   "center_2180": [
+    739048.201,
+    632632.758
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n3009043983 (degree 3)"
+  },
+  {
+   "id": "junc_n9378866840",
+   "center_2180": [
+    739255.554,
+    632751.842
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n9378866840 (degree 3)"
+  },
+  {
+   "id": "junc_n9378866844",
+   "center_2180": [
+    739263.484,
+    632725.176
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n9378866844 (degree 3)"
+  },
+  {
+   "id": "junc_n9772279881",
+   "center_2180": [
+    739588.332,
+    632196.809
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n9772279881 (degree 3)"
+  },
+  {
+   "id": "junc_n9772279884",
+   "center_2180": [
+    739378.404,
+    632375.658
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n9772279884 (degree 3)"
+  },
+  {
+   "id": "junc_n9772279886",
+   "center_2180": [
+    739237.591,
+    632558.409
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n9772279886 (degree 3)"
+  },
+  {
+   "id": "junc_n9772279888",
+   "center_2180": [
+    739313.061,
+    632499.284
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n9772279888 (degree 3)"
+  },
+  {
+   "id": "junc_n9772279890",
+   "center_2180": [
+    739278.118,
+    632675.96
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n9772279890 (degree 3)"
+  },
+  {
+   "id": "bridge_w186190438",
+   "center_2180": [
+    738504.079,
+    632280.261
+   ],
+   "size_m": 220,
+   "note": "wiadukt way 186190438 (bridge=yes, layer=1) nad DK65"
+  },
+  {
+   "id": "seam_s_dk65_58807380",
+   "center_2180": [
+    738125.1548036297,
+    632063.0
+   ],
+   "size_m": 300,
+   "note": "szew z dk65-grajewo-10, way 58807380, przeciecie planu (738125.155, 632063.000)"
+  },
+  {
+   "id": "seam_w_dk65_58807380",
+   "center_2180": [
+    738059.0,
+    632118.2903630367
+   ],
+   "size_m": 300,
+   "note": "szew do dk65-grajewo-12, way 58807380, przeciecie planu (738059.000, 632118.290)"
+  }
+ ]
+}
