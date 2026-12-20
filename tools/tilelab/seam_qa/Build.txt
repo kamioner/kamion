@@ -1,0 +1,46 @@
+using System.IO;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+
+public static class Build
+{
+    public static void Run()
+    {
+        var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene);
+        var go = new GameObject("SeamRun");
+        var run = go.AddComponent<SeamRun>();
+        var shader = AssetDatabase.LoadAssetAtPath<Shader>("Assets/Road.shader");
+        if (!shader) throw new System.Exception("missing Road.shader");
+        run.roadMat = MakeMat(shader, "Assets/Road.mat");
+        run.dirtMat = MakeMat(shader, "Assets/Dirt.mat");
+        run.groundMat = MakeMat(shader, "Assets/Ground.mat");
+        run.grassTex = LoadTex("Grass.png");
+        run.asphaltTex = LoadTex("Asphalt.jpg");
+        EditorSceneManager.SaveScene(scene, "Assets/Seam.unity");
+        var report = BuildPipeline.BuildPlayer(new[] { "Assets/Seam.unity" },
+            "out/SeamLab.exe", BuildTarget.StandaloneWindows64, BuildOptions.None);
+        if (report.summary.result != UnityEditor.Build.Reporting.BuildResult.Succeeded)
+            throw new System.Exception("Build failed");
+    }
+
+    static Material MakeMat(Shader shader, string path)
+    {
+        if (AssetDatabase.LoadAssetAtPath<Material>(path) != null)
+            AssetDatabase.DeleteAsset(path);
+        var mat = new Material(shader);
+        AssetDatabase.CreateAsset(mat, path);
+        return AssetDatabase.LoadAssetAtPath<Material>(path);
+    }
+
+    static Texture2D LoadTex(string name)
+    {
+        var src = Path.GetFullPath(name);
+        var dst = "Assets/" + name;
+        File.Copy(src, dst, true);
+        AssetDatabase.ImportAsset(dst, ImportAssetOptions.ForceUpdate);
+        var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(dst);
+        if (!tex) throw new System.Exception("missing " + name);
+        return tex;
+    }
+}

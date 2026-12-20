@@ -273,6 +273,7 @@ namespace TileLab
                     var rot = Quaternion.Euler(0,-input.ReadUInt16()*0.005729578f,0);
                     var h = input.ReadUInt16()*0.01f;
                     var scale = h > 0 && unit > 0 ? h/unit : 1f;
+                    if (unit > 0) pos.y = GroundY(grid, pos.x, pos.z) - .12f; // WORKING_VALUE, sink trunk into visual KTL ground
                     matrices.Add(Matrix4x4.TRS(pos,rot,Vector3.one*scale));
                 }
                 if (Due) { yield return Pause(); slice.Start(); }
@@ -295,6 +296,18 @@ namespace TileLab
 
         [System.Runtime.InteropServices.DllImport("psapi.dll")]
         static extern bool GetProcessMemoryInfo(IntPtr process, [System.Runtime.InteropServices.Out] ulong[] counters, int size);
+
+        // Visual NMT of this tile, including the laboratory ditch. Wheels keep ContactStrip.
+        static float GroundY(TerrainJobs.Grid grid, float east, float north)
+        {
+            float fx = Mathf.Clamp(east + 1024f, 0f, 2047f);
+            float fz = Mathf.Clamp(1024f - north, 0f, 2047f);
+            int x0 = Mathf.FloorToInt(fx), z0 = Mathf.FloorToInt(fz);
+            float u = fx - x0, v = fz - z0;
+            float h00 = grid.Height(x0, z0), h10 = grid.Height(x0 + 1, z0);
+            float h01 = grid.Height(x0, z0 + 1), h11 = grid.Height(x0 + 1, z0 + 1);
+            return (h00 * (1f - u) + h10 * u) * (1f - v) + (h01 * (1f - u) + h11 * u) * v;
+        }
 
         static ulong Peak()
         {

@@ -1,0 +1,55 @@
+        public Texture2D asphalt,gravelMap;
+        void Update(){if(Time.realtimeSinceStartup>240)Application.Quit(2);}
+        Material Mat(Color c){
+            var m=new Material(ground);m.color=c;m.SetFloat("_Glossiness",0);return m;
+        }
+
+        IEnumerator Start(){
+            var args=Environment.GetCommandLineArgs();int arg=Array.IndexOf(args,"-tileLab");
+            output=args[arg+1];
+            string mode=args[arg+2];
+            string prefix=Path.Combine(output, mode);
+            QualitySettings.SetQualityLevel(Array.IndexOf(QualitySettings.names,"High"));
+            QualitySettings.vSyncCount=0;Application.targetFrameRate=-1;
+            var cam=new GameObject("Camera").AddComponent<Camera>();cam.clearFlags=CameraClearFlags.SolidColor;cam.farClipPlane=3500;
+            var sun=new GameObject("Sun").AddComponent<Light>();sun.type=LightType.Directional;sun.transform.rotation=Quaternion.Euler(32,135,0);
+            var fields=wall; road=Mat(new Color(.29f,.29f,.3f));wall=Mat(new Color(.79f,.75f,.63f));roof=Mat(new Color(.28f,.22f,.2f));ground=fields;
+            road.mainTexture=asphalt;
+            road.color=Color.white*.59f; // WORKING_VALUE, gamma lab
+            CheckIsland();
+            PrepareTrees();
+            yield return null;
+            using var input=new BinaryReader(new MemoryStream(File.ReadAllBytes(Path.Combine(output,"detail.ktl"))));
+            input.ReadUInt32();total.Start();
+            yield return Generate(input,true,true);
+            if (mode=="after") LoadWires();
+            total.Stop();
+            File.WriteAllText(prefix+".txt",FormattableString.Invariant($"load_ms={total.Elapsed.TotalMilliseconds:F3} max_slice_ms={worst:F3} stage={worstStage} yields={frames} tier={QualitySettings.names[QualitySettings.GetQualityLevel()]} screen={Screen.width}x{Screen.height} gpu={SystemInfo.graphicsDeviceName}"));
+            foreach (var peak in peaks) Debug.Log(FormattableString.Invariant($"stage={peak.Key} peak_ms={peak.Value:F4}"));
+            var times = new List<string>{"weather,camera,ms"};
+            foreach(string weather in new[]{"clear","overcast"}){
+                bool clear=weather=="clear";sun.intensity=clear?1.2f:.35f;
+                cam.backgroundColor=clear?new Color(.55f,.72f,.87f):new Color(.68f,.70f,.73f);
+                Weather(clear,cam,sun);
+                input.BaseStream.Seek(-72,SeekOrigin.End);
+                foreach (string id in new[]{"polna","fields","above"})
+                {
+                    cam.transform.position = transform.position + new Vector3(input.ReadSingle(),input.ReadSingle(),input.ReadSingle());
+                    float yaw = input.ReadSingle();
+                    cam.transform.rotation = Quaternion.Euler(-input.ReadSingle(),yaw,0);
+                    cam.fieldOfView = input.ReadSingle();
+                    for (int i=0;i<45;i++) yield return null;
+                    ScreenCapture.CaptureScreenshot(prefix+"-"+weather+"-"+id+".png");
+                    for (int i=0;i<30;i++) yield return null;
+                    for (int i=0;i<180;i++)
+                    {
+                        yield return null;
+                        times.Add(FormattableString.Invariant($"{weather},{id},{Time.unscaledDeltaTime*1000:F4}"));
+                    }
+                }
+            }
+            File.WriteAllLines(prefix+".csv",times);
+            Application.Quit();
+        }
+    }
+}
