@@ -8992,3 +8992,6 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 - Wznowienie. git merge main zwrócił Already up to date. Prywatne derived i generated bez junctionów. Zachowany build_world zakończony po 465,2 s, eksport 1204 pkt, check-route OK. Po korekcie pomiaru pola length graf ma w obu kierunkach 2406,343 m i 8 węzłów.
 - Następnie uruchom cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+- ADR 1069 i WYNIKI.md gotowe. 75 testów przeszło, 2 pominięte. Obejrzano QA GIS, dwa ostrzeżenia poza trasą. Import Win64 i High clear/overcast oczekują uzgodnienia z liderem.
+- Następnie lider sprawdza pakiet przed integracją poleceniem git diff --stat main...tile-dk19-sokolka-06-s25
