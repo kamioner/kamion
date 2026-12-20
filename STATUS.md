@@ -8947,3 +8947,6 @@ Następny krok: `git diff HEAD~4 --check`
 
 ### codex-audyt-fix-gra-s25 — Raport WYNIKI.md i trzy logi przekazane liderowi. Odbiór Unity zbiorczo D107.
 Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-audyt-fix-gra-s25`
+
+### codex-g130-b10609-s25 · B-10609
+Model wyboru rampy z walidacją i CargoFit. Następny krok po dodaniu prób — `dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g130-b10609-s25\proba`.
