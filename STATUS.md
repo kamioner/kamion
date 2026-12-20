@@ -8953,3 +8953,6 @@ Następny krok — `dotnet build artifacts/codex-g130-b10615-s25/proba`
 
 ### B-10615 — 7 przypadków NUnit, w tym północ i oba przepełnienia.
 Następny krok — `dotnet run --project artifacts/codex-g130-b10615-s25/proba`
+
+### B-10615 — .NET 45/45, GIS 77/77, Unity UNVERIFIED do odbioru D107.
+Następny krok lidera po zajęciu slotu — `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
