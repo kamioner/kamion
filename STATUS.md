@@ -8963,3 +8963,6 @@ Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\
 
 ### tile-s8-zambrow-11-s25 — build_region.py --offline-index exit 0 (1m52s): 96 węzłów, 105 krawędzi, 282 budynki, origin.z=137,41 m, NMT missing=0, ORTO missing=0.
 Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-s8-zambrow-11-s25/audit_graph_s8_11.py`
+
+### tile-s8-zambrow-11-s25 — Audyt OSM/grafu/NMT/ORTO: szwy Δ≤0,0004 m, oba kierunki osiągalne (tam 2413,347 m / 10 odc., powrót 2409,271 m / 9 odc.), 6 mostów/wiaduktów S8 w rdzeniu, 49 cieków (0 rzek), 0 kolei, 0 budów, 27 dróg z maxaxleload=11.5 (0 zakazów HGV), 4 relacje ograniczeń. Wykryto brak dopasowania UUID BDOT10k (31aec99f-...) vs LoD1/LoD2 2014 (1E5F931E-..., overlap=0).
+Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-s8-zambrow-11-s25` + `build_world.py --region s8-zambrow-11 --context --refresh-restrictions`
