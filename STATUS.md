@@ -8947,3 +8947,10 @@ Następny krok: `git diff HEAD~4 --check`
 
 ### codex-audyt-fix-gra-s25 — Raport WYNIKI.md i trzy logi przekazane liderowi. Odbiór Unity zbiorczo D107.
 Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-audyt-fix-gra-s25`
+
+## codex-g123-b9903-s25 · B-9903 Siatki do bramek (weryfikacja po wznowieniu)
+
+- Przeczytano CLAUDE.md, AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107, BACKLOG-S118.md oraz CargoFit.cs. Gałąź była równa `main` (`0e30d9e679`), gdzie B-9903 był już scalony (`87bb164661`: `FloorballGoalNets.cs` + `.meta`, `B9903Tests.cs` + `.meta`; źródło `55fd91f6a9`, `06a2001607`). Plików kodu i testów nie zmieniano.
+- Zweryfikowano ponownie: oba GUID unikalne w `git grep` (`9340ebc42dd54c63b9d5148ab5defac8`, `f971c15121894da8afb3c569b0828923`), `CargoFit.cs` identyczny bajtowo z kopią `proba/`, `FloorballGoalNets.cs` identyczny treściowo (różnica tylko CR/LF: LF `3162` B vs CR `3163` B).
+- Ponowna próba offline (.NET SDK `10.0.404`, `LangVersion=9.0`, `TreatWarningsAsErrors=true`): `dotnet build --no-incremental` → 0 błędów / 0 ostrzeżeń (5,93 s, `build-verify.log`), `dotnet run --no-build` → `PASS 22 assertions` (`offline-verify.log`, exit 0). Unity `UNVERIFIED` (D107). GIS nie powtarzano (wcześniejszy `gis.log`: `77 passed in 87.81s`; brak zmian GIS).
+- Następny krok dla lidera: zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 5 przypadków `Game.Tests.EditMode.B9903Tests` w XML). Raport: `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g123-b9903-s25\WYNIKI.md`.
