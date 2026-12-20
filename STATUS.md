@@ -8953,3 +8953,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/PetanqueCanopyLiftBatches.
 
 B-10408 WIP — 7 przypadków NUnit, kopie w proba.
 Następnie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g128-b10408-s25\proba
+
+B-10408 — offline 31/31 asercji, GIS 77/77. Unity UNVERIFIED do odbioru fali.
+Lider: pwsh scripts/test.ps1 -Platform EditMode (po zajęciu slotu), sprawdzić B10408Tests w XML.
