@@ -8929,3 +8929,6 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 
 B-10001 | Model i GUID. Dobór maksymalny, dodatnie masy long, brak par zachowuje reszty.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/CurlingStonePairs.cs
+
+B-10001 | 7 przypadków NUnit EditMode, D107.
+Następny krok: dotnet run --project artifacts/codex-g124-b10001-s25/proba
