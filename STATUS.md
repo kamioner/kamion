@@ -8961,3 +8961,5 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 ### codex-g129-b10509-s25 · B-10509
 Model JudoHallDock z walidacją i wyborem luki gotowy. D107, bez Unity.
 Następny krok — skopiować model do próby i dodać testy: `Copy-Item game/Assets/_Project/Gameplay/JudoHallDock.cs artifacts/codex-g129-b10509-s25/proba`
+B-10509 · Dodano 7 przypadków NUnit EditMode, w tym styk i przepełnienie.
+Następny krok po przygotowaniu programu offline — `dotnet run --project artifacts/codex-g129-b10509-s25/proba`
