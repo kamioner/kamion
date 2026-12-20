@@ -8988,3 +8988,5 @@ B-10907 · Model BrassPercussionSlots, 4 rodzaje naruszeń, bramka CargoFit.
 Następny krok — dotnet new console -o artifacts/codex-g133-b10907-s25/proba --no-restore
 B-10907 · 6 przypadków NUnit EditMode. Próba offline w przygotowaniu.
 Następny krok — dotnet run --project artifacts/codex-g133-b10907-s25/proba
+B-10907 · .NET 40/40, GIS 77/77. Raport artifacts/codex-g133-b10907-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po zbiorczym odbiorze — Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B10907Tests'
