@@ -3,7 +3,8 @@
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S121.md (B-10201) oraz CargoFit.cs. Wzorzec: HandballBallSize.cs + B10102Tests.cs (domknięty przedział, pokrycie sprawnymi sztukami, próba na górnej granicy). Brak ArcheryArrowSpine / B10201Tests.
 - Krok 2. Zapisano `game/Assets/_Project/Gameplay/ArcheryArrowSpine.cs` + `.meta` (GUID `0c6afb7c42cc4daf9ef376c024ca33d8`, unikalny). Domknięty przedział spine, pokrycie sprawnymi sztukami, ID poza zakresem, CargoFit przed walidacją, InvalidData vs Shortage, sumy `checked`.
 - Krok 3. Zapisano `game/Assets/_Project/Tests/EditMode/B10201Tests.cs` + `.meta` (GUID `2ec300347579474ca60515d956e2e6a5`, unikalny), 7 przypadków NUnit: wynik typowy, górna granica spine, Shortage, trzy werdykty CargoFit, InvalidData/przepełnienie, powtarzalność, pusty katalog i ID case-sensitive. Unity nie uruchamiano (D107).
-- Następny krok: próba offline — `dotnet build artifacts/codex-g126-b10201-s25/proba/proba.csproj -c Release` oraz GIS przez `wgpy.cmd`.
+- Krok 4 (weryfikacja offline, D107 — bez Unity): `dotnet build artifacts/codex-g126-b10201-s25/proba/proba.csproj -c Release` → 0 błędów / 0 ostrzeżeń (`build.log`); `dotnet run ... --no-build` → 7/7 PASS, 141 asercji (`offline.log`, exit 0); NUnit 3.14.0 `CompileTests.csproj` → 0/0 (`nunit-build.log`); GIS `wgpy.cmd -m pytest` → 77 passed in 125.29s (`gis.log`). SHA-256 kopii zgodne (`sha256.txt`), GUID-y unikalne (`guid.log`). Raport: `artifacts/codex-g126-b10201-s25/WYNIKI.md`.
+- Następny krok dla lidera: `git merge --no-ff codex-g126-b10201-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 7 przypadków `Game.Tests.EditMode.B10201Tests`; Unity UNVERIFIED do odbioru fali).
 
 ## codex-g126-b10214-s25 · B-10214 Kaucje za łuki klubowe
 
