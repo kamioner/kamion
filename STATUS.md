@@ -1,7 +1,8 @@
 ## codex-g125-b10107-s25 · B-10107 Tablice taktyczne w gniazdach
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S120.md (B-10107) oraz CargoFit.cs. Wzorzec: FloorballPadSlots.cs + B9907Tests.cs (gniazda, wymiary, tara). Brak HandballBoardSlots i B10107Tests w worktree (baza `0e30d9e679`).
-- Następny krok: zapisać `game/Assets/_Project/Gameplay/HandballBoardSlots.cs` + `.meta` oraz `game/Assets/_Project/Tests/EditMode/B10107Tests.cs` + `.meta`, potem commit WIP.
+- Krok 2. Zapisano `game/Assets/_Project/Gameplay/HandballBoardSlots.cs` + `.meta` (GUID `1fefdfccb85e4abf9ff677e3a3ab8f53`) oraz `game/Assets/_Project/Tests/EditMode/B10107Tests.cs` + `.meta` (GUID `ecd04cd1148945a598a30e7828e1e2c7`), 7 przypadków NUnit. Sprawdzenie przydziału tablic do gniazd skrzyni paletowej: szerokość/wysokość (mm), wyłączność gniazda, masa brutto z tarą (g); wszystkie naruszenia z ID (ordinal); bramka `CargoFit.Check(Pallets, declared)` przed walidacją; InvalidData vs Infeasible; limity domknięte.
+- Następny krok: próba offline .NET w `artifacts/codex-g125-b10107-s25/proba` — `dotnet build` + `dotnet Probe.dll`, potem WYNIKI.md.
 
 ## codex-g125-b10106-s25 · B-10106 Narzutki bramkarskie według partii
 
