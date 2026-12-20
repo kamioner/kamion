@@ -8986,3 +8986,5 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 B-10815 | Model kursów i .meta. Doby od zera, null dla nieopłaconych, sumy checked.
 Następny krok po dodaniu testów: dotnet run --project artifacts/codex-g132-b10815-s25/proba
+B-10815 | 6 przypadków NUnit EditMode, oba GUID sprawdzone.
+Następny krok: dotnet run --project artifacts/codex-g132-b10815-s25/proba
