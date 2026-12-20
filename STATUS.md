@@ -8930,3 +8930,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 ## codex-g134-b11001-s25
 - B-11001 model, 3 werdykty CargoFit, niedobór na spektakl. Brak BACKLOG-S129 w bazie.
 - Dalej: dotnet new console -o artifacts/codex-g134-b11001-s25/proba --no-restore
+- B-11001 testy offline .NET 10 PASS 7/7, 32 asercje w kodzie. Oba GUID unikalne w indeksie.
+- Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
