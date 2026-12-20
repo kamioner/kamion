@@ -1,7 +1,8 @@
 ## codex-g125-b10113-s25 · B-10113 Piecza nad stoperami sędziowskimi
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S120.md (B-10113) oraz CargoFit.cs. Wzorzec pieczy: VolleyballWhistleCustody.cs / ArcheryTimerCustody.cs; karta wymaga przy niezgodnym nadawcy lub nieznanym ID indeksu pierwszego błędu i ostatniego poprawnego stanu. Brak HandballTimerCustody i B10113Tests.
-- Następny krok: zapisać `game/Assets/_Project/Gameplay/HandballTimerCustody.cs` + `.meta` i `game/Assets/_Project/Tests/EditMode/B10113Tests.cs` + `.meta`, potem commit WIP.
+- Krok 2. Zapisano `game/Assets/_Project/Gameplay/HandballTimerCustody.cs` + `.meta` (GUID `82b5d1d571b347a4bb9c4df9be596b0d`) oraz `game/Assets/_Project/Tests/EditMode/B10113Tests.cs` + `.meta` (GUID `e24ccf0a9ea34d0d851bbd580c27e57d`), 6 przypadków NUnit. Replay z manifestu i przekazań auto/hale/baza; ta sama minuta = kolejność wejścia; SenderMismatch i UnknownId zwracają indeks i ostatni poprawny stan; CargoFit przed walidacją. Unity nie uruchamiano (D107).
+- Następny krok: próba offline .NET w `artifacts/codex-g125-b10113-s25/proba`, potem WYNIKI.md.
 
 ## codex-g125-b10106-s25 · B-10106 Narzutki bramkarskie według partii
 
