@@ -9063,3 +9063,4 @@ codex-odbior-petla-unity-s25 — odbudowano lokalne pojazdy, odizolowano profile
 codex-odbior-petla-unity-s25 — wybór oferty D105 przez RequestTrip, próba 2/2. Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 codex-odbior-petla-unity-s25 — EditMode: 3164 total, 3003 passed, 0 failed, 0 inconclusive, 161 skipped . Dalej: git status --short
 codex-odbior-petla-unity-s25 — PlayMode: 742 total, 699 passed, 0 failed, 1 inconclusive, 42 skipped . Dalej: git status --short
+codex-odbior-petla-unity-s25 — 0 FAIL, PlayMode exit 2 (WorldC), Petla 20/20. Grywalność NIE, katalog 0/13. Zgłoszono codex-petla-fix-01-s25. Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-petla-fix-01-s25\task.md
