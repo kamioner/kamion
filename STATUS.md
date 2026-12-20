@@ -2,7 +2,8 @@
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S118.md (B-9913) oraz CargoFit.cs. Wzorzec custody: VolleyballWhistleCustody / ArcheryTimerCustody; styl S118: FloorballStickBond.
 - Krok 2. Zapisano `game/Assets/_Project/Gameplay/FloorballRemoteCustody.cs` + `.meta` (GUID `2d49a6a4b6d4448da1668fed4003fee5`). Replay: CargoFit przed walidacją, manifest + przekazania auto/hale/baza, ta sama minuta = kolejność wejścia, niezgodny nadawca = Infeasible z indeksem i ostatnim poprawnym stanem, InvalidData bez stanu, lista ordinal po RemoteId.
-- Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9913Tests.cs` oraz `.meta`.
+- Krok 3. Zapisano `game/Assets/_Project/Tests/EditMode/B9913Tests.cs` + `.meta` (GUID `a5ff53912ce34257aebc8f7310b3fafc`), 6 przypadków NUnit: wynik typowy, próba graniczna (hala bez pilota), ta sama minuta, trzy werdykty CargoFit, błędne dane, powtarzalność. Unity nie uruchamiano (D107).
+- Następny krok: skompilować kopie w `artifacts/codex-g123-b9913-s25/proba` przez `dotnet build` i uruchomić asercje offline.
 
 ## codex-g126-b10214-s25 · B-10214 Kaucje za łuki klubowe
 
