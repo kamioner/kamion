@@ -8947,5 +8947,9 @@ Następny krok: `git diff HEAD~4 --check`
 
 ### codex-audyt-fix-gra-s25 — Raport WYNIKI.md i trzy logi przekazane liderowi. Odbiór Unity zbiorczo D107.
 Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-audyt-fix-gra-s25`
-`n### B-10615 SquashMidnightLedger — model, kontrola CargoFit i sumowanie checked.
+
+### B-10615 SquashMidnightLedger — model, kontrola CargoFit i sumowanie checked.
 Następny krok — `dotnet build artifacts/codex-g130-b10615-s25/proba`
+
+### B-10615 — 7 przypadków NUnit, w tym północ i oba przepełnienia.
+Następny krok — `dotnet run --project artifacts/codex-g130-b10615-s25/proba`
