@@ -1,3 +1,9 @@
+## codex-ktl-auto-03-s25 · kolejka eksportu KTL, partia 3 — zakończone
+
+- Krok 1. Przeczytano `CLAUDE.md`, `docs/owner/AGENT-RULES.md`, `docs/06_GRAFIKA_ANTI_AI_SLOP.md`. Sprawdzono stan: `batch-03.txt` nie istnieje, `later-ktl.txt` 12 wierszy (eksport-031..042), `queue.txt` 5 wierszy, overlap 0.
+- Krok 2. Uruchomiono raz na pierwszym planie z tego worktree: `uv run --no-project python "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-plan-s25\dispatch.py" 3` → stdout `3 11 2`, exit 0. `queue.txt` 5→16 (eksport-031..040 + `codex-ktl-auto-04-s25`), `later-ktl.txt` 12→2 (041, 042), marker `batch-03.txt` (11 wierszy), utworzono `artifacts/codex-ktl-auto-04-s25/task.md` (partia 4). Dowód: `artifacts/codex-ktl-auto-03-s25/dispatch-03.log` + `WYNIKI.md` (worktree i kopia w głównych artifacts). Bez Unity/build_world/zmian źródeł; kart eksportu nie uruchamiałem.
+- Następny krok dla lidera: zlecić `codex-ktl-auto-04-s25` — ostatnia partia (`dispatch.py 4`, dopisze eksport-041/042, kolejnej kopii nie utworzy).
+
 ## tile-dw670-19-s25 · DW670 — Goniądz → okolice Suchowoli, odcinek 19
 
 - Krok 1. Przeczytano `CLAUDE.md`, `docs/owner/AGENT-RULES.md`, `docs/06_GRAFIKA_ANTI_AI_SLOP.md`, ADR 0203, 0166, 0209, 0960 i `Data/Plans/d67-etap6/PLAN.md`. Gałąź `tile-dw670-19-s25` (HEAD `b7cd48ae8f`). Region `dw670-19` (`definition_only: true`), bbox [768779, 642303, 770827, 644351], kotwica (769803, 643327), powiat 2011 (100%). Brak `sources.authored.json` (brak pinu NMT). ADR 1038 jeszcze nie istnieje.
