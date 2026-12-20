@@ -8947,3 +8947,6 @@ Następny krok: `git diff HEAD~4 --check`
 
 ### codex-audyt-fix-gra-s25 — Raport WYNIKI.md i trzy logi przekazane liderowi. Odbiór Unity zbiorczo D107.
 Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-audyt-fix-gra-s25`
+
+B-10612 WIP — model objazdu, 2 odcinki, walidacja i CargoFit.
+Następny krok: Copy-Item game/Assets/_Project/Gameplay/SquashSpareStrings.cs,game/Assets/_Project/Gameplay/CargoFit.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g130-b10612-s25\proba
