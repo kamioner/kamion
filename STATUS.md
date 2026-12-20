@@ -9050,3 +9050,11 @@ Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-k
 - Slot `heavy` zajęty i zwolniony w `finally`. `build_world --context --refresh-restrictions`: exit 0 w **660,1 s**; 64 GLB (**302 MiB High / 52 MiB Low**), 5 łańcuchów / 2 skrzyżowania, 0 budynków, ściany terenu > 0,15 m: **0** (max 0,0), road consistency: **0**, far_field High **48 402** / Low **5 585**, KRTG 0,7 KB (1 SCC, 0 off-reach, 0 relacji zakazu skrętu; Nav bytes nie commitowane).
 - `--check-route`: OK (4 węzły). `export-route`: 1134 pkt, **2266 m** → `route_start.json`.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` oraz `qa_report.py` i `junction_topview.py` dla `dk65-grajewo-10`.
+
+### tile-dk65-grajewo-10-s25 — krok 5–6: testy, QA wizualne, ADR 0989, WYNIKI.md
+- Testy budżetowe: `test_budget_0221 test_typology_0238 test_world_v31 test_hero_bridge` → **75 passed, 2 skipped (135,06 s)**.
+- `route_obstacles`: 0 kolizji, 0 wizualnych, 3 `no-surface` (wszystkie poza bboxem na szwach: 0,82 m E i 0,16/1,38 m N). Profil GLB przez styk NMT 2024/2025 wygładzony: max `|dz/ds| = 3,19 %`. `mesh_budget`: max High `1 737 486` tris, max Low `371 308` tris.
+- Obejrzane: 6× `topview/*.jpg`, `overview_960.jpg`, `hillshade_roads.png`, `roads_confidence.png`. `qa_report.py:425` rzuca `ValueError` przy 0 budynkach.
+- **DO DECYZJI LIDERA**: w `regions.py` brakuje `rail=True` (`Rail Baltica` nr 38 `way 174136717` ~19–25 m obok DK65 + przejazd na DW668 `node 1778367998` 26 m od DK65!) i `water=True` (`Kanał Rudzki` `way 491329197` + `98454276`). Nie zmieniałem `regions.py` (poza zakresem).
+- Oddano `docs/adr/0989-dk65-grajewo-10.md` i `artifacts/tile-dk65-grajewo-10-s25/WYNIKI.md` (kopia w repo głównym).
+- Następny krok dla lidera: `git merge --no-ff tile-dk65-grajewo-10-s25`, decyzja ws. `rail=True`/`water=True` w `regions.py`, naprawa `qa_report.py:425`, oraz po uzgodnieniu import Win64 + visual-qa High clear/overcast.
