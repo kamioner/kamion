@@ -1,0 +1,35 @@
+{
+ "bbox": [
+  746251.0,
+  589055.0,
+  748299.0,
+  591103.0
+ ],
+ "encoding": {
+  "decode": "z_m = offset_m + value * scale_m_per_unit",
+  "dtype": "uint16 little-endian",
+  "file": "Data/raw/derived/s8-zambrow-02/heightmap_2049.r16",
+  "offset_m": 114.0,
+  "quantisation_step_mm": 0.3204,
+  "scale_m_per_unit": 0.00032043945983062486,
+  "span_m": 21.0
+ },
+ "height_datum": "PL-EVRF2007-NH (EPSG:9651)",
+ "missing_samples": 0,
+ "node_ij_to_xy": "x = bbox.xmin + i, y = bbox.ymax - j  (row 0 = north edge)",
+ "samples": [
+  2049,
+  2049
+ ],
+ "sampling": "exact: tile nodes coincide with NMT cell centres (xllcenter at integer metres); no interpolation",
+ "sha256_r16": "bd833e5f7f792d3c9eaf2c78f737395c33f7c444f8b09156c03f6823a311f162",
+ "source_crs": "EPSG:2180",
+ "source_manifest": "wave-offline-nmt-s8-zambrow-02",
+ "spacing_m": 1.0,
+ "stats_m": {
+  "max": 133.86,
+  "mean": 123.727,
+  "min": 115.18
+ },
+ "unity_hint": "Unity Terrain RAW import: 16-bit, Windows byte order, flip vertically (Unity row 0 = south); terrain size x/z = bbox width/height, y = span_m, position y = offset_m - origin_z"
+}
