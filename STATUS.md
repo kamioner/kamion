@@ -1,3 +1,9 @@
+## tile-dk8-korycin-07-s25 · DK8 Katrynka → Korycin, odcinek 6 (ADR 1008)
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06, ADR 0203/0166/0209/0960, plan `Data/Plans/d67-etap5/PLAN.md`, wzorce kafli dk8-korycin-04/06 (ADR 1005/1007) i dw670-15 (ADR 1034). Izolacja OK: `Data/raw/derived` to junction do main (LinkType=Junction), `Data/Regions/dk8-korycin-07/generated` nie istnieje, gałąź `tile-dk8-korycin-07-s25`, czysty worktree.
+- Krok 2 (weryfikacja cache, `artifacts/tile-dk8-korycin-07-s25/verify_cache.py`): cache `F:\kamion-archiwum\cache-prep\dk8-korycin-07` = **18 plików / 759 MB**, SHA-256 **18/18 zgodne** z `Data/SourceManifests` (4 NMT 2025 A-a-2-2/A-a-2-4/A-b-1-1/A-b-1-3, 4 ORTO 2024 te godła, BDOT10k+LoD1-2024+LoD2-2017 dla 2002/2008/2011, OSM podlaskie-261108 sha `0ff26cd4…c3869d`). Cache tylko do odczytu.
+- Następny krok: prywatny staging — `pwsh -NoProfile -File artifacts/tile-dk8-korycin-07-s25/stage-dk8-korycin-07.ps1` (odpięcie junctionów gugik/osm/derived, kopia 18 plików, SHA przed/po), potem `sources.authored.json` (pin NMT 2025), `wgpy.cmd tools/worldgen/wave_inputs.py Data/Plans/d67-etap5 --tiles dk8-korycin-07 --write`, ingest + `build_region.py --region dk8-korycin-07 --offline-index`.
+
 ## codex-g125-b10106-s25 · B-10106 Narzutki bramkarskie według partii
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S120.md (B-10106) oraz CargoFit.cs. Wzorzec: HandballBallSize.cs + B10102Tests.cs.
