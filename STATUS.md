@@ -8931,3 +8931,5 @@ B-10601. Model przydziela sztuki według CourtId i ID ordinal, liczy braki osobn
 Dalej przygotować testy i próbę przez dotnet new console -o artifacts/codex-g130-b10601-s25/proba --no-restore
 B-10601. Dodano 6 przypadków NUnit EditMode.
 Dalej: dotnet run --project artifacts/codex-g130-b10601-s25/proba
+B-10601. Offline 57/57, kompilacja NUnit 0 błędów i ostrzeżeń, GIS 77/77. Raport artifacts/codex-g130-b10601-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B10601Tests, 6 przypadków).
