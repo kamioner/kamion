@@ -8989,3 +8989,6 @@ Komenda: dotnet run --project artifacts/codex-g131-b10712-s25/proba
 
 B-10712 · 7 przypadków EditMode, 51/51 asercji offline, unikalne GUID. Unity UNVERIFIED.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-10712 · Budżety 77/77. Raport i próba w artifacts/codex-g131-b10712-s25. Lider po scaleniu sprawdza XML fali.
+Komenda lidera: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
