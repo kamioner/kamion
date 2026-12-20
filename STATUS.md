@@ -8987,3 +8987,5 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 ## codex-g132-b10802-s25 · B-10802
 - Model łączy pojedyncze sztuki według mocowania i klasy mm, porządkuje ID ordinal, sprawdza CargoFit.
 - Następny krok po dodaniu testów i próby offline — `dotnet run --project artifacts/codex-g132-b10802-s25/proba -c Release`.
+- Dodano Game.Tests.EditMode.B10802Tests, 5 przypadków. Pierwsza próba offline przeszła, licznik asercji wymagał sprawdzenia.
+- Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
