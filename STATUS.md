@@ -1,7 +1,8 @@
 ## tile-dk19-sokolka-01-s25 · DK19 Wasilków – Sokółka, odcinek 1
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, ADR 0203/0166/0209/0960 i plan d67-etap9. Region `definition_only`. Junctiony `Data/raw/{derived,gugik,osm}` odpięte (rmdir); cache F: skopiowany do prywatnego `Data/raw` (15/15 SHA zgodne z manifestami). `sources.authored.json` zachowany (pin NMT 2025). ADR 0962 zajęty (KTL) — w tym zadaniu użyję wolnego numeru po sprawdzeniu.
-- Następny krok: `cmd.exe //c "C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools\worldgen\ingest.py --region dk19-sokolka-01"` potem `build_region.py --region dk19-sokolka-01 --offline-index`.
+- Krok 2. Ingest: exit 1 „accepted offline index”. `build_region.py --offline-index` exit 0: 224 węzły, 254 krawędzie, 1312 budynków; NMT missing_samples=0 (116.22–152.47 m); orto missing_pixels=0; origin.z=126.38 m. Szwy planu: zachód 0,000 m, wschód 0,0003/0,0004 m. Via na way 211148000 (0,0 m). OSM bbox rdzeń i pierścień wewnątrz pipeline.
+- Następny krok: slot heavy, potem `build_world.py --region dk19-sokolka-01 --check-route` oraz `--context --refresh-restrictions`.
 
 ## codex-g125-b10106-s25 · B-10106 Narzutki bramkarskie według partii
 
