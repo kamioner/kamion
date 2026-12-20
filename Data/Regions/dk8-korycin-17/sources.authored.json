@@ -1,0 +1,8 @@
+{
+ "provenance": "authored_override (tile-dk8-korycin-17-s25, mechanism of ADR 0209): source pins of region dk8-korycin-17, read by ingest.py and build_region.py",
+ "pins": {
+  "nmt_year": "2025"
+ },
+ "reason": "The DK8 seam chain starts at dk8-korycin-01, built from NMT 2025; all godla of dk8-korycin-17 (N-34-95-C-a-4-1/4-2/4-3/4-4) and its plan neighbours 16/18 are akt_rok 2025 (Data/Plans/d67-etap5/arkusze.csv), so the same series on every tile keeps the terrain of the shared edges identical (ADR 0209). ORTO 2024 RGB 0.25 m on all four sheets. Use --offline-index.",
+ "verify": "ingest.py exits with 'accepted offline index' for this tile; build_region.py --offline-index checks the 32 m plan margin (exit 0) - run it after ingest.py"
+}
