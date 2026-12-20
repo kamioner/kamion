@@ -1,5 +1,10 @@
 ## tile-dk8-korycin-04-s25 · DK8 Katrynka → Korycin, odcinek 3 (ADR 1005)
 
+- Krok 3a. Pin NMT 2025 w `Data/Regions/dk8-korycin-04/sources.authored.json` (wzorzec ADR 0209/0212 jak korycin-01); `wave_inputs.py ... --tiles dk8-korycin-04 --write` exit 0 (SHA 14 plików zweryfikowane, akt_rok 2025 zgodny z pinem). `ingest.py --region dk8-korycin-04` (KAMION_OFFLINE=1) → „accepted offline index”. `build_region.py --region dk8-korycin-04 --offline-index` exit 0 (`build_region.log`): graf **63 węzły / 66 krawędzi**, **290 budynków**, heightmap **2049², 0 braków**, zakres **126,67–158,84 m**, kotwica **775947 608511 z=142,82 m** PL-EVRF2007-NH, orto **8192², 0 missing pikseli** (67 108 864). Produkty w prywatnym `Data/raw/derived/dk8-korycin-04/`.
+- Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-dk8-korycin-04-s25`, potem `wgpy.cmd tools/worldgen/roads/build_world.py --region dk8-korycin-04 --check-route` i `--context --refresh-restrictions`.
+
+## tile-dk8-korycin-04-s25 · DK8 Katrynka → Korycin, odcinek 3 (ADR 1005)
+
 - Krok 2 (staging, `artifacts/tile-dk8-korycin-04-s25/staging.log`). `stage-dk8-korycin-04.ps1`: odpięto junctiony `Data/raw/{gugik,osm,derived}` (tylko linki; dane main nietknięte — sprawdzone), skopiowano **14 plików / 624 943 348 B** z `F:\kamion-archiwum\cache-prep\dk8-korycin-04` do prywatnego `Data/raw`, SHA-256 **14/14 zgodne** z manifestami przed i po kopii (5 NMT 2025, 5 orto 2024, bdot10k-2002, lod1-2024-2002, lod2-2017-2002, podlaskie-261108.osm.pbf). `derived` prywatny (LinkType pusty).
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/wave_inputs.py Data/Plans/d67-etap5 --tiles dk8-korycin-04 --write` potem `KAMION_OFFLINE=1 ... ingest.py --region dk8-korycin-04` i pin NMT 2025 w `sources.authored.json`.
 
