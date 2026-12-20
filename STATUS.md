@@ -1,5 +1,11 @@
 ## tile-dk8-korycin-09-s25 · DK8 Katrynka → Korycin odcinek 8 (ADR 1010)
 
+- Krok 1. Kontekst przeczytany (commit `6e4abc4cee`).
+- Krok 2 (commit w toku). Staging prywatny z `F:\kamion-archiwum\cache-prep\dk8-korycin-09`: CheckOnly 16/16 SHA OK, potem pełny staging — 16 plików (3 NMT 2025 asc, 3 orto 2024 tif, 9 paczek powiatowych 2002/2008/2011, OSM podlaskie-261108.pbf) skopiowanych z weryfikacją SHA256+size przed i po kopii (końcowa weryfikacja 16/16), kesz OSM `bialystok_layers_0ff26cd42f175a57_22af2a80_08db630d_v1.pkl` (101 898 964 B, SHA `EDAF7652…`) z main do prywatnego derived. Junctiony `Data/raw/{gugik,osm,derived}` odpięte tylko jako reparse point, main nietknięty; pozostałe junctiony nietknięte; `Data/raw` jest w .gitignore. Skrypt: `artifacts/tile-dk8-korycin-09-s25/stage.ps1`, logi `stage-checkonly.log`/`stage.log`.
+- Następny krok: dopisać `Data/Regions/dk8-korycin-09/sources.authored.json` z pinem `nmt_year: "2025"` (łańcuch DK8, ADR 0209; godła 09 i sąsiadów 08 to akt_rok 2025), potem `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region dk8-korycin-09 --offline-index` i `wgpy.cmd tools/worldgen/build_region.py --region dk8-korycin-09 --offline-index` (cwd = worktree, czekać na koniec).
+
+## tile-dk8-korycin-09-s25 · DK8 Katrynka → Korycin odcinek 8 (ADR 1010)
+
 - Krok 1. Kontekst przeczytany: CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06, ADR 0203/0166/0209/0960, `Data/Plans/d67-etap5/PLAN.md` + queue/szwy/arkusze/cache/pokrycie/paczki-powiatowe/hgv. Region `dk8-korycin-09` = definition_only, bbox [772875 615679 774923 617727], kotwica 773899 616703, TERYT 2011 + extra 2002 2008. Szwy: S z dk8-korycin-08 (773361.3 615679.0), W do dk8-korycin-10 (772875.0 616365.4) — zgodne z route_endpoints.json. Cache `F:\kamion-archiwum\cache-prep\dk8-korycin-09`: 16 plików (3 NMT 2025, 3 orto 2024, 9 paczek 2002/2008/2011, OSM podlaskie-261108.pbf). Wzorzec: gałąź tile-dk8-korycin-08-s25 (ADR 1009).
 - Następny krok: własny skrypt `artifacts/tile-dk8-korycin-09-s25/stage.ps1` (stage-podlasie.ps1 zna tylko podlaskie-NNN-NNN): CheckOnly SHA 16/16 z cache F:, potem odpięcie junctionów `Data/raw/{gugik,osm,derived}` i kopiowanie do prywatnego raw + kesz OSM pkl z main.
 
