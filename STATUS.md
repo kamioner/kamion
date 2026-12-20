@@ -1,7 +1,8 @@
 ## tile-dk19-sokolka-04-s25 · DK19 Wasilków – Sokółka, odcinek 4
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, ADR 0203/0166/0209/0960 i plan d67-etap9. Region `definition_only`, pin NMT 2025 w `sources.authored.json`. Junctiony `Data/raw/{derived,gugik,osm}` wskazywały main.
-- Krok 2. Odpięto junctiony (`rmdir`), skopiowano 12/12 plików z `F:\kamion-archiwum\cache-prep\dk19-sokolka-04` (508,87 MiB). SHA-256 cache i kopii zgodne z manifestami. `derived`/`gugik`/`osm` prywatne; main nienaruszony; `generated` jeszcze nie istnieje. Skopiowano pickle OSM z main (tylko odczyt). NASTĘPNY KROK: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region dk19-sokolka-04` potem `.../wgpy.cmd tools/worldgen/build_region.py --region dk19-sokolka-04 --offline-index`.
+- Krok 2. Odpięto junctiony (`rmdir`), skopiowano 12/12 plików z `F:\kamion-archiwum\cache-prep\dk19-sokolka-04` (508,87 MiB). SHA-256 cache i kopii zgodne z manifestami. `derived`/`gugik`/`osm` prywatne; main nienaruszony; `generated` jeszcze nie istnieje. Skopiowano pickle OSM z main (tylko odczyt).
+- Krok 3. `ingest.py` → OSM cached + „accepted offline index”. `build_region.py --offline-index` exit 0: 11 węzłów, 9 krawędzi, 44 budynki, NMT `missing_samples=0` (135,72–180,91 m), orto `missing_pixels=0`, kotwica z=152,50 m. Pin NMT 2025 zachowany. Szwy: 03→04 Δ=0,0003 m z=155,04 (zgodne z 03); 04→05 Δ=0,0004 m z=141,22. `--check-route` OK (3 węzły), przejazd w obie strony. DK19 1810,59 m, `oneway=no`, `maxaxleload=11.5`, brak `hgv=no`. W kaflu budowa S19 (m.in. way 781124031 przecina oś przy szwie E; wiadukt OSM 1547623018) — poza grafem, bo `highway=construction`. NASTĘPNY KROK: slot heavy, potem `wgpy.cmd tools/worldgen/roads/build_world.py --region dk19-sokolka-04 --context --refresh-restrictions`.
 
 ## codex-g125-b10106-s25 · B-10106 Narzutki bramkarskie według partii
 
