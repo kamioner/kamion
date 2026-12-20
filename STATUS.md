@@ -9000,3 +9000,6 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 codex-ktl-eksport-011-s25 — --check 0/100 gotowych, 56,133 s, kod 1. Log w artifacts/codex-ktl-eksport-011-s25/check.log.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+codex-ktl-eksport-011-s25 — 100 BLOCKED (100 NMT, 33 także BDOT), 77 testów OK. Raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport-011-s25\WYNIKI.md. Bez zapisu na F:.
+Następny krok lidera po integracji Q4-08 i planu oraz uzupełnieniu danych: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ktl/export_batch.py --check --list-file C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport-011-s25\tiles.txt
