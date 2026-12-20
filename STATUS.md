@@ -8960,3 +8960,4 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 ### codex-g127-b11110-s25 · B-11110
 Model odbiorów stanowisk z kontrolą CargoFit i sum. Następnie `git diff --check` po dodaniu B11110Tests.
+B-11110 · Dodano 5 przypadków NUnit. Następnie `dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g127-b11110-s25\proba`.
