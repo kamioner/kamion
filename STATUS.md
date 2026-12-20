@@ -8989,3 +8989,5 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 - Następny krok po dodaniu testów i próby offline — `dotnet run --project artifacts/codex-g133-b10915-s25/proba -c Release`.
 - Przygotowano Game.Tests.EditMode.B10915Tests (6 przypadków) i kopie źródeł. Unity UNVERIFIED zgodnie z D107.
 - Następny krok — `dotnet run --project artifacts/codex-g133-b10915-s25/proba -c Release` po przygotowaniu programu próbnego.
+- .NET 10.0.404 Release PASS 6/6, 31 asercji, 0 ostrzeżeń i błędów. Oba GUID po jednym wystąpieniu.
+- Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
