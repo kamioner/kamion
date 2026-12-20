@@ -35,6 +35,18 @@ namespace Game.Gameplay
             scanned = store?.Active;
             pendingTrailerId = trailerId;
         }
+        // Trailer entity IDs only live for one session. The adapter verifies both
+        // vehicle assets before binding the current physical instance.
+        internal void Restore(DeliveryFlow flow, string trailerId, string preset)
+        {
+            Cancel();
+            Profile = store?.Active;
+            Active = flow;
+            bool paid = flow.Current == DeliveryFlow.Stage.Unloaded;
+            TrailerId = paid ? null : trailerId;
+            CargoPreset = paid ? null : preset;
+        }
+
         public void Cancel() => pendingTrailerId = null;
 
         public bool TryConfirm(string definitionId, string trailerId, string cargoPreset)

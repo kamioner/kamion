@@ -16,15 +16,29 @@ namespace Game.Gameplay
         readonly DeliveryLedger ledger;
 
         [Serializable]
+        public sealed class Binding
+        {
+            public string profile, definition, tractor, trailer, preset;
+            public int grosz, leg;
+
+            public bool Valid => Guid.TryParse(profile, out var id) && id != Guid.Empty &&
+                !string.IsNullOrWhiteSpace(definition) && !string.IsNullOrWhiteSpace(tractor) &&
+                !string.IsNullOrWhiteSpace(trailer) && !string.IsNullOrWhiteSpace(preset) &&
+                grosz > 0 && leg >= 0;
+        }
+
+        [Serializable]
         sealed class Record
         {
             public int version;
             public string checkpoint;
             public string stage;
+            public string binding;
             public string fingerprint;
 
             // The payment journal can advance independently after a crash.
-            public string ComputeFingerprint() => SaveCohort.Fingerprint(stage + "\n" + checkpoint);
+            public string ComputeFingerprint() => SaveCohort.Fingerprint(stage + "\n" + checkpoint +
+                (string.IsNullOrEmpty(binding) ? "" : "\n" + binding));
         }
 
         public DeliveryRecovery(string directory)
@@ -35,15 +49,21 @@ namespace Game.Gameplay
         }
 
         static Result Decode(string json, out DriveCheckpoint point, out Stage stage,
-            out SaveCohort.Integrity integrity)
+            out SaveCohort.Integrity integrity, out Binding binding)
         {
+            binding = null;
             integrity = SaveCohort.Integrity.Unknown;
             point = null;
             stage = default;
             var gate = SaveVersionGate.Check(json, Version);
             if (gate != Result.Allowed) return gate;
+            var header = Game.Core.Settings.UserJson.ReadObjectOrNull(json);
+            if (header == null || !header.TryGetValue("stage", out var name) || !(name is string) ||
+                !header.TryGetValue("checkpoint", out var payload) || !(payload is string) ||
+                (header.TryGetValue("binding", out var data) && !(data is string)) ||
+                (header.TryGetValue("fingerprint", out var hash) && !(hash is string))) return Result.Invalid;
             var record = JsonUtility.FromJson<Record>(json);
-            if (!Game.Core.Settings.UserJson.ReadObjectOrNull(json).ContainsKey(nameof(Record.fingerprint)))
+            if (!header.ContainsKey(nameof(Record.fingerprint)))
                 integrity = SaveCohort.Integrity.LegacyWithoutFingerprint;
             else if (record.fingerprint != record.ComputeFingerprint())
             {
@@ -51,6 +71,17 @@ namespace Game.Gameplay
                 return Result.Invalid;
             }
             else integrity = SaveCohort.Integrity.Verified;
+            if (!string.IsNullOrEmpty(record.binding))
+            {
+                var fields = Game.Core.Settings.UserJson.ReadObjectOrNull(record.binding);
+                if (integrity != SaveCohort.Integrity.Verified || fields == null ||
+                    !fields.TryGetValue(nameof(Binding.leg), out var leg) || !(leg is double index) ||
+                    index < 0 || index > int.MaxValue || index != Math.Truncate(index) ||
+                    !fields.TryGetValue(nameof(Binding.grosz), out var price) || !(price is double amount) ||
+                    amount <= 0 || amount > int.MaxValue || amount != Math.Truncate(amount)) return Result.Invalid;
+                binding = JsonUtility.FromJson<Binding>(record.binding);
+                if (binding == null || !binding.Valid) return Result.Invalid;
+            }
             if (!Enum.TryParse(record.stage, out stage) || stage.ToString() != record.stage ||
                 !Enum.IsDefined(typeof(Stage), stage)) return Result.Invalid;
             gate = SaveVersionGate.Check(record.checkpoint, DriveCheckpoint.CurrentVersion);
@@ -77,15 +108,24 @@ namespace Game.Gameplay
 
         public Result Restore(out DriveCheckpoint checkpoint, out DeliveryFlow flow,
             out SaveCohort.Integrity integrity)
+            => Restore(out checkpoint, out flow, out integrity, out _);
+
+        public Result Restore(out DriveCheckpoint checkpoint, out DeliveryFlow flow,
+            out SaveCohort.Integrity integrity, out Binding binding)
+            => RestoreCore(null, out checkpoint, out flow, out integrity, out binding);
+
+        Result RestoreCore(DeliveryLedger.Snapshot snapshot, out DriveCheckpoint checkpoint, out DeliveryFlow flow,
+            out SaveCohort.Integrity integrity, out Binding binding)
         {
+            binding = null;
             integrity = SaveCohort.Integrity.Unknown;
             checkpoint = null;
             flow = null;
             if (!File.Exists(path)) return Result.Missing;
-            var gate = Decode(File.ReadAllText(path), out var point, out var stage, out integrity);
+            var gate = Decode(File.ReadAllText(path), out var point, out var stage, out integrity, out var saved);
             if (gate != Result.Allowed) return gate;
-            var entry = Resolve(ledger.Read(), point, ref stage);
-            if (entry == null) return Result.Invalid;
+            var entry = Resolve(snapshot ?? ledger.Read(), point, ref stage);
+            if (entry == null || (saved != null && saved.definition != entry.DefinitionId)) return Result.Invalid;
 
             var restored = new DeliveryFlow(entry.Id, entry.DefinitionId);
             if (stage != Stage.AwaitingCoupling)
@@ -95,30 +135,68 @@ namespace Game.Gameplay
             if (stage == Stage.Unloaded)
                 restored.TryApply(entry.Id, 2, DeliveryFlow.Event.UnloadConfirmed);
             if (restored.Current != stage) return Result.Invalid;
+            binding = saved;
             checkpoint = point;
             flow = restored;
             return Result.Allowed;
         }
 
-        public Result AutoSave(DriveCheckpoint point, DeliveryFlow flow)
+        // Missing means a genuinely new company. Never infer terms from an unpaid ledger row.
+        public Result Inspect(Guid profile, out DriveCheckpoint point, out DeliveryFlow flow, out Binding terms)
+        {
+            point = null;
+            flow = null;
+            terms = null;
+            if (profile == Guid.Empty) return Result.Invalid;
+            bool exists = File.Exists(path);
+            if (!exists && File.Exists(path + ".bak")) return Result.Invalid;
+            DeliveryLedger.Snapshot snapshot;
+            try { snapshot = ledger.Read(); }
+            catch (FileNotFoundException) { return exists ? Result.Invalid : Result.Missing; }
+            var entries = snapshot.Deliveries;
+            if (!exists) return entries.Count == 0 ? Result.Missing : Result.Invalid;
+            var gate = RestoreCore(snapshot, out var saved, out var trip, out _, out var binding);
+            if (gate != Result.Allowed) return gate == Result.Missing ? Result.Invalid : gate;
+            if (binding == null || !Guid.TryParse(binding.profile, out var owner) || owner != profile ||
+                entries.Count == 0 || entries[entries.Count - 1].Id != trip.DeliveryId) return Result.Invalid;
+            foreach (var row in entries)
+                if (!row.Payment.HasValue && row.Id != trip.DeliveryId) return Result.Invalid;
+            point = saved;
+            flow = trip;
+            terms = binding;
+            return Result.Allowed;
+        }
+
+        public Result AutoSave(DriveCheckpoint point, DeliveryFlow flow, Binding binding = null)
         {
             // Serialize profile writers and recheck the disk even after a successful restore.
             using var guard = new FileStream(path + ".lock", FileMode.OpenOrCreate,
                 FileAccess.Write, FileShare.None);
             bool exists = File.Exists(path);
+            if (!exists && File.Exists(path + ".bak")) return Result.Invalid;
             if (exists)
             {
-                var gate = Decode(File.ReadAllText(path), out _, out _, out _);
+                var gate = Decode(File.ReadAllText(path), out var previous, out _, out _, out var prior);
                 if (gate != Result.Allowed) return gate;
+                if (prior != null && (binding == null || prior.profile != binding.profile ||
+                    (Guid.TryParse(previous.tripId, out var priorId) && priorId == flow?.DeliveryId && (prior.definition != binding.definition ||
+                    prior.grosz != binding.grosz || prior.preset != binding.preset ||
+                    prior.tractor != binding.tractor || prior.trailer != binding.trailer)))) return Result.Invalid;
             }
             if (point == null || !point.IsValid || flow == null ||
                 !Guid.TryParse(point.tripId, out var id) || id != flow.DeliveryId)
                 return Result.Invalid;
             var stage = flow.Current;
-            var entry = Resolve(ledger.Read(), point, ref stage);
+            var snapshot = ledger.Read();
+            var entries = snapshot.Deliveries;
+            if (binding != null && (entries.Count == 0 || entries[entries.Count - 1].Id != id))
+                return Result.Invalid;
+            var entry = Resolve(snapshot, point, ref stage);
             if (entry == null || entry.DefinitionId != flow.DefinitionId) return Result.Invalid;
 
-            var record = new Record { version = Version, checkpoint = point.ToJson(), stage = stage.ToString() };
+            if (binding != null && (!binding.Valid || binding.definition != flow.DefinitionId))
+                return Result.Invalid;
+            var record = new Record { binding = binding == null ? "" : JsonUtility.ToJson(binding), version = Version, checkpoint = point.ToJson(), stage = stage.ToString() };
             record.fingerprint = record.ComputeFingerprint();
             string temp = path + ".tmp";
             using (var stream = new FileStream(temp, FileMode.Create, FileAccess.Write, FileShare.None))
@@ -128,7 +206,7 @@ namespace Game.Gameplay
                 writer.Flush();
                 stream.Flush(true);
             }
-            if (exists) File.Replace(temp, path, null);
+            if (exists) File.Replace(temp, path, path + ".bak");
             else File.Move(temp, path);
             return Result.Allowed;
         }
