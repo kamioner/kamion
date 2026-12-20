@@ -9013,3 +9013,6 @@ Następnie `wgpy.cmd tools/worldgen/build_region.py --region dk65-grajewo-04 --o
 
 ### tile-dk65-grajewo-04-s25 — Build offline 109 krawędzi i 248 budynków
 Następnie `wgpy.cmd tools/worldgen/roads/build_world.py --region dk65-grajewo-04 --check-route`
+
+### tile-dk65-grajewo-04-s25 — Szwy w obu kierunkach i sześć kamer QA na osi
+Następnie `wgpy.cmd tools/worldgen/roads/build_world.py --region dk65-grajewo-04 --check-route`

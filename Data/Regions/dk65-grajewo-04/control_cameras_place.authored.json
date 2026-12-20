@@ -1,0 +1,78 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0984. OSM 261108 DK65 axis, local E/N, compass. Camera parameters WORKING_VALUE per ADR 0209.",
+  "cameras": [
+    {
+      "id": "dk65_south_grajewo",
+      "pos_en": [
+        180.09,
+        -951.78
+      ],
+      "heading_deg": 292.22,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": -2,
+      "note": "DK65 grajewo"
+    },
+    {
+      "id": "dk65_south_monki",
+      "pos_en": [
+        180.09,
+        -951.78
+      ],
+      "heading_deg": 112.22,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": -2,
+      "note": "DK65 monki"
+    },
+    {
+      "id": "dk65_middle_grajewo",
+      "pos_en": [
+        -347.54,
+        -681.96
+      ],
+      "heading_deg": 300.8,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": -2,
+      "note": "DK65 grajewo"
+    },
+    {
+      "id": "dk65_middle_monki",
+      "pos_en": [
+        -347.54,
+        -681.96
+      ],
+      "heading_deg": 120.8,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": -2,
+      "note": "DK65 monki"
+    },
+    {
+      "id": "dk65_west_grajewo",
+      "pos_en": [
+        -894.49,
+        -361.35
+      ],
+      "heading_deg": 300.25,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": -2,
+      "note": "DK65 grajewo"
+    },
+    {
+      "id": "dk65_west_monki",
+      "pos_en": [
+        -894.49,
+        -361.35
+      ],
+      "heading_deg": 120.25,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": -2,
+      "note": "DK65 monki"
+    }
+  ]
+}
