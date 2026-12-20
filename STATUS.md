@@ -1,3 +1,8 @@
+## tile-dk8-korycin-16-s25 · DK8 Katrynka → Korycin, odcinek 15 (ADR 1017, plan d67-etap5)
+
+- Krok 1 (commit `63ee4eadff`). Przeczytano CLAUDE.md, AGENT-RULES, docs/06, ADR 0203/0166/0209/0960, PLAN d67-etap5. Izolacja OK: `Data/raw/derived` = Junction do main, `gugik`/`osm` odpięte i prywatne. Staging z `F:\kamion-archiwum\cache-prep\dk8-korycin-16` (tylko odczyt): 15 plików, SHA 15/15 OK (`artifacts/tile-dk8-korycin-16-s25/hashes.csv`, `stage-dk8-korycin-16.ps1`). NMT 2025 ×4, ORTO 2024 ×4, BDOT10k/LoD1-2024/LoD2-2017 powiatów 2011+2008, OSM podlaskie-261108. Styki roczników NMT na szwach zgodne z korycin-15 (a-4-4, c-2-2) i korycin-17 (a-4-3, a-4-4). Pin `nmt_year=2025` w `Data/Regions/dk8-korycin-16/sources.authored.json` (ADR 0209).
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region dk8-korycin-16` (log do `artifacts/tile-dk8-korycin-16-s25/ingest.log`), potem `wgpy.cmd tools/worldgen/build_region.py --region dk8-korycin-16 --offline-index`.
+
 ## codex-g121-b9706-s25 · B-9706 Nacisk na skrzynie
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S116.md (B-9706) oraz CargoFit.cs. Brak TableTennisCrateMass i B9706Tests.
