@@ -8931,3 +8931,5 @@ B-11003 · Model cięcia z kontrolą CargoFit, walidacją i sumą Int64. BACKLOG
 Dalej przygotować NUnit i próbę offline. Kopie przez `Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/PuppetCurtainCuts.cs artifacts/codex-g134-b11003-s25/proba`.
 B-11003 · Dodano Game.Tests.EditMode.B11003Tests, 7 przypadków NUnit.
 Dalej po przygotowaniu kopii i asercji: dotnet run --project artifacts/codex-g134-b11003-s25/proba -c Release
+B-11003 · .NET 30/30, GIS 77/77, GUID unikalne. artifacts/codex-g134-b11003-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po integracji sprawdza 7 przypadków Game.Tests.EditMode.B11003Tests w XML po komendzie pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
