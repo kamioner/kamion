@@ -8961,3 +8961,5 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 ### codex-g129-b10508-s25 · B-10508
 Dodano JudoMatLift, walidację pełnej kolejki i podział do pierwszej blokady po CargoFit.
 Następny krok — `Copy-Item game/Assets/_Project/Gameplay/JudoMatLift.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g129-b10508-s25/proba/`
+Przygotowano 7 przypadków NUnit B10508Tests i kopie modelu oraz CargoFit. Unity UNVERIFIED.
+Następny krok — `dotnet run --project artifacts/codex-g129-b10508-s25/proba` po utworzeniu próby.
