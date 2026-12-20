@@ -8986,3 +8986,6 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 B-10513 | Model JudoTimerCustody odtwarza manifest i zatrzymuje się na pierwszym błędzie.
 Następny krok po dodaniu testów: dotnet run --project artifacts/codex-g129-b10513-s25/proba
+
+B-10513 | Dodano 11 przypadków NUnit. Oba GUID występują po jednym razie w plikach meta.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
