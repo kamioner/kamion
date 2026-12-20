@@ -1,3 +1,9 @@
+## codex-audyt-fix-dk65-s25 · audyt 20.12 TOP 6: podpory po rebase + styk dk65-01
+
+- Krok 1 (commit `b1b413eb7c`). Część A — podpory po rebase: `TrailerModel.OffsetWorldAnchors(Vec3)` + hook `FloatingOrigin.Moved` w `TrailerBody` (wzorzec CameraRig, ADR 0235); test offline `tools/physics-runner/Tests/LegRebaseTests.cs`: 457/457 PASS, rebase (2048,0,−2048) z poprawką ΔF=7e-6 N, bez poprawki ΔF=13 483 N (tarcie graniczne). Część B — dk65-01 miał brak `junction_checks.authored.json`: wygenerowany (91 wpisów, 5 szwów) przez `artifacts/codex-audyt-fix-dk65-s25/gen_junction_checks_dk65_01.py`.
+- Krok 2. Audyt szwów dk65-01 (4 pary): `seams.py` 0 FAIL / 0 UWAGA / 16 PRZEJŚCIE; `seam_z.py` 49 PASS / 3 UNVERIFIED — 2 na W to artefakt sondy (siatka: asfalt obie strony, Δz≤0,013), 1 realny: way 310634008 na S szwie (None/133.892) = potwierdzona dziura (klin x 768830–768851 bez asfaltu po stronie dk65-01; way biegnie 2,1 m po stronie jeronik). ADR 1070 + karta `artifacts/codex-audyt-fix-dk65-s25/KARTA-dk65-01-seam-w310634008.md` (naprawa = zmiana roadgraph.py + rebuild — bez build_world tutaj).
+- Następny krok: testy budżetowe GIS przez wgpy.cmd: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem WYNIKI.md + kopia dowodów do `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-audyt-fix-dk65-s25\`.
+
 ## codex-g126-b10203-s25 · B-10203 Cięcie mat słomianych (wznowienie — dokończone)
 
 - Krok 1 (wznowienie). `git merge main` → "Already up to date." (HEAD = main = `eb70e63e0d`). Model `ArcheryTargetButtCut.cs` (GUID `5c50e29c23524d179a2978662e1d6fd7`) i testy `B10203Tests.cs` (GUID `8025f5e4411047df949c43e7471b22bc`, 7 przypadków `Game.Tests.EditMode.B10203Tests`) już w commitach `8c167c2cd0`/`a4c32d79a9`; GUID-y po 1× w śledzonych `.meta` (`guid.log`).
