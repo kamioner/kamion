@@ -8986,3 +8986,6 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 B-10904 • Model partii i walidacja gotowe. Kolejność zgłoszeń, wybór według pozostałego stanu i ID.
 Następnie przygotować testy i sprawdzić zmiany poleceniem `git diff --check`.
+B-10904 • Dopisano 5 przypadków EditMode i przygotowano kopie offline.
+Następnie po przygotowaniu projektu próby wykonać:
+dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g133-b10904-s25/proba
