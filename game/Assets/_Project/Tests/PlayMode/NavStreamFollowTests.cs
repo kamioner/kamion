@@ -8,6 +8,24 @@ using UnityEngine;
 
 namespace Game.Tests
 {
+    // Scanning resolves the active company. Never read or migrate a player's ledger in a fixture.
+    internal sealed class DispatchTestCompany : System.IDisposable
+    {
+        readonly string root = System.IO.Path.Combine(Application.temporaryCachePath, System.Guid.NewGuid().ToString("N"));
+
+        public DispatchTestCompany(NavStreamFollower follower)
+        {
+            var store = new CompanyProfile.Store(root, EconomySettings.Load(System.IO.Path.Combine(root, "economy.json")));
+            store.Create("Test");
+            typeof(NavStreamFollower).GetProperty(nameof(follower.Companies)).SetValue(follower, store);
+        }
+
+        public void Dispose()
+        {
+            if (System.IO.Directory.Exists(root)) System.IO.Directory.Delete(root, true);
+        }
+    }
+
     /// <summary>
     /// ADR 0300: the GPS follows the streamed tile. Owner's run Bialystok -> Tykocin (s24): the minimap showed the start
     /// region's streets behind the truck and nothing under it - the GPS stayed on the start region (only that region had a
@@ -46,6 +64,7 @@ namespace Game.Tests
             m_RootA = new GameObject("frame");
             var nav = NavigationService.Install(m_Host, m_Truck.transform, null, m_RootA.transform, From);
             var follower = NavStreamFollower.Install(m_Host, nav, null, m_Truck.transform);
+            using var company = new DispatchTestCompany(follower);
             var start = new Vector2(0, 25);
             const float heading = 359.96f;
             nav.SetPoseForTest(start, heading, 0);

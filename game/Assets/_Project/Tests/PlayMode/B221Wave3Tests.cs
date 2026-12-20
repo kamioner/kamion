@@ -47,6 +47,7 @@ namespace Game.Tests
             trailer.Initialize(data, CargoPreset.Empty, truck.Model.MassProps.Mass);
             truck.ConnectTrailer(trailer, true);
             var follower = host.AddComponent<NavStreamFollower>();
+            using var company = new DispatchTestCompany(follower);
             follower.nav = nav;
             follower.vehicle = truck.transform;
             var first = Job("synthetic-one");
