@@ -8997,3 +8997,4 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 - dk65-grajewo-01 — Prywatne raw, SHA 12/12 zgodne. Dalej: wgpy.cmd tools/worldgen/ingest.py --region dk65-grajewo-01
 - dk65-grajewo-01 — Ingest potwierdził cache OSM i wskazał indeks offline. Dalej: wgpy.cmd tools/worldgen/build_region.py --region dk65-grajewo-01 --offline-index
 - dk65-grajewo-01 — Build offline 78 węzłów 75 krawędzi 236 budynków. Dalej: Get-Content Data/Regions/dk65-grajewo-01/terrain.json
+- dk65-grajewo-01 — QA szwów, check-route w obie strony 3 węzły. Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region dk65-grajewo-01 --context --refresh-restrictions
