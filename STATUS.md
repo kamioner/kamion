@@ -1,3 +1,9 @@
+## tile-dk19-sokolka-14-s25 · DK19 Wasilków – Sokółka, odcinek 14 — GOTOWE DO SCALENIA (GIS)
+
+- Krok 7 (koniec). WYNIKI.md w `artifacts/tile-dk19-sokolka-14-s25/` + kopia do `C:\Users\matma\Documents\Claude\kamion\artifacts\tile-dk19-sokolka-14-s25\` (4,2 MB). Commit końcowy `1ccfbcb246` + ten wpis. Gałąź `tile-dk19-sokolka-14-s25`, 3 commity WIP, bez push/merge. Slot heavy zwolniony. Brak zmian ProjectSettings/Packages/asmdef/.meta; main Data/raw nietknięty.
+- Wynik: kafel zbudowany (39/42/218, NMT missing 0, orto missing 0, 64 GLB 380/119 MiB), DK19 2469.697 m oba kierunki zgodne z planem, szwy w przecięciach planu (odchyłki <0.001 m), check-route OK, route_obstacles 0/0/0, testy budżetowe 75 passed 2 skipped. Odbiór playera OCZEKUJE (import Win64 + visual-qa High clear/overcast po uzgodnieniu z liderem).
+- Następny krok dla lidera: `git merge --no-ff tile-dk19-sokolka-14-s25`; potem `pwsh scripts/import-region.ps1 -Region dk19-sokolka-14` w slocie heavy i visual-qa High clear/overcast; po buildzie 13/15 pełny `qa/seams.py`.
+
 ## tile-dk19-sokolka-14-s25 · DK19 Wasilków – Sokółka, odcinek 14
 
 - Krok 6. ADR 0973 (`docs/adr/0973-region-dk19-sokolka-14.md`) + `Data/SourceManifests/dk19-sokolka-14-far-field.manifest.json` (wygenerowany przez build_world). Slot heavy zwolniony (`-Release`). `dk19-sokolka-14_route.bytes` (KRTG) NIE commitowany — jak ADR 0166 / ADR 0994 (brak .meta bez Unity). Brak zmian w ProjectSettings/Packages/asmdef. Testy budżetowe zielone (75 passed, 2 skipped). Odbiór playera (import Win64 + visual-qa High clear/overcast) **oczekekuje** — bez importu.
