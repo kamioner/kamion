@@ -8989,3 +8989,5 @@ Model rozładunku i walidacja gotowe. Wspólny odcinek rzędu liczony raz.
 Następny krok — przygotować testy i próbę offline: dotnet new console -o artifacts/codex-g131-b10711-s25/proba --no-restore
 Dodano 6 przypadków NUnit B10711Tests i utworzono projekt próby.
 Następny krok po skopiowaniu źródeł — dotnet run --project artifacts/codex-g131-b10711-s25/proba
+Próba .NET 6/6, 61 asercji, GIS 77/77. Raport i dowody w artifacts/codex-g131-b10711-s25. Unity UNVERIFIED.
+Następny krok lidera przy odbiorze fali — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
