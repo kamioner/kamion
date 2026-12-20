@@ -9034,3 +9034,7 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 ### codex-ktl-eksport-021-s25 — raport
 77/77 testów, 0 eksportów. Lider musi zintegrować Q4-08 oraz aktualny plan przed eksportem.
 Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport-021-s25\WYNIKI.md
+
+### codex-petla-05-s25 · diagnoza
+High przy pełzaniu po 0,5 s wydłuża interwał klasy IV z 4 do 8 klatek. Układ PC liczy DesktopHudLayout.
+Następny krok: dotnet test tools/loop-runner/Tests/LoopTests.csproj -c Release
