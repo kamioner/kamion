@@ -14,3 +14,7 @@ Repo główne: `C:\Users\matma\Documents\Claude\kamion` (Unity 6000.3.28f1 URP, 
 7c. Po zakończeniu pracy i zatrzymaniu procesów użyj `pwsh scripts/cli-jobs/rmwt.ps1 -Names <nazwa> -DryRun`, a po sprawdzeniu planu powtórz komendę bez `-DryRun`. Skrypt obsługuje zarejestrowane worktree na C: i na dodatkowych dyskach. Odpina linki wewnętrzne, usuwa katalog przez Git i odpina alias. Gałąź pozostaje w repozytorium. Próba na sztucznym repozytorium: `pwsh -NoProfile -File tests/scripts/test-agent-worktree.ps1 -Drive E`.
 8. Blender: `C:\Users\matma\AppData\Local\Programs\Blender4.2\blender-4.2.9-windows-x64\blender.exe -b` (nigdy `Mesh.materials.clear()`).
 9. Raport końcowy ≤ 20 linii: gałąź + ostatni sha, co zrobione (liczby), co otwarte, komendy dla lidera do scalenia/integracji.
+
+## Planowanie kart gry po K-02
+
+Fale pozostają zatrzymane. Planuj wyłącznie funkcje podpięte do pętli ciężarówki (zlecenia, jazda, ekonomia, UI D105 lub świat). W karcie wskaż miejsce wywołania w grze, efekt widoczny dla gracza i test przechodzący przez tę ścieżkę. Samodzielna klasa z testami jednostkowymi nie spełnia tego warunku. Zobacz [ADR 1070](../adr/1070-gameplay-k02.md).
