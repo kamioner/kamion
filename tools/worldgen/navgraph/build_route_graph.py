@@ -410,7 +410,12 @@ def load_carriageway_axes(region: str, graph: dict) -> dict:
             i0, i1 = axis_span_slice(s, s0 * k, s1 * k)
             seg = p[i0:i1]
             if len(seg) < 2:
-                continue
+                # A stub shorter than the chain sampling step (e.g. s8-08 w415473452, 0.394 m) still lies on the
+                # shifted carriageway axis: interpolate both ends so seam cuts match the neighbour tile.
+                sa, sb = s0 * k, s1 * k
+                pa = (float(np.interp(sa, s, p[:, 0])), float(np.interp(sa, s, p[:, 1])))
+                pb = (float(np.interp(sb, s, p[:, 0])), float(np.interp(sb, s, p[:, 1])))
+                seg = np.array([pa, pb], dtype=float)
             if rev:                                        # edge runs against the chain: keep from -> to
                 seg = seg[::-1]
             ax = _dp([(round(float(x), 3), round(float(y), 3)) for x, y in seg], AXIS_DP_TOL_M)

@@ -139,7 +139,8 @@ namespace Game.Tests
             var asset = Resources.Load<TextAsset>("Nav/cargo_trips.authored");
             var copy = JsonUtility.FromJson<NavTripsData>(asset.text);
             Assert.AreEqual(13, copy.trips.Length);
-            Assert.IsFalse(copy.trips.Any(t => t.surveyAccepted));
+            Assert.AreEqual(5, copy.trips.Count(t => t.surveyAccepted));
+            Assert.IsFalse(copy.trips.Where(t => t.stage >= 3).Any(t => t.surveyAccepted));
             var expected = copy.trips.Where(t => t.id != "etap2-tam").Select(t => t.id).ToArray();
             int original = System.Array.FindIndex(copy.trips, t => t.id == "etap2-tam");
             Assert.GreaterOrEqual(original, 0);
@@ -196,6 +197,7 @@ namespace Game.Tests
             Assert.AreEqual(3, System.Array.FindAll(jobs.trips, t => t.stage == 0).Length);
             var job = jobs.Find("dw669-palety");
             string start = job.tiles[0];
+            job.surveyAccepted = false;
             Assert.IsFalse(jobs.DeliveryAvailable(job, start, _ => true));
             job.surveyAccepted = true;
             job.pickupX = job.pickupY = job.goalX = job.goalY = job.pickupRadiusM = 1;
@@ -219,6 +221,8 @@ namespace Game.Tests
             foreach (var job in offers)
             {
                 string start = job.tiles[0];
+                Assert.AreEqual(stage == 2, job.surveyAccepted, job.id);
+                job.surveyAccepted = false;
                 Assert.IsFalse(catalog.DeliveryAvailable(job, start, _ => true));
                 Assert.AreEqual(job.tiles.Length - 1, job.joins.Length);
                 for (int i = 0; i < job.joins.Length; i++)

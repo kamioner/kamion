@@ -294,8 +294,8 @@ namespace Game.UI.Navigation
                     break;
                 }
                 a.Exit = a.ExitPortal - approach.normalized * SeamInsetM;
-                b.Entry = b.EntryPortal + dir * SeamInsetM;
-                b.EntryHeadingDeg = Mathf.Atan2(dir.x, dir.y) * Mathf.Rad2Deg;
+                b.Entry = b.EntryPortal + approach.normalized * SeamInsetM;
+                b.EntryHeadingDeg = Mathf.Atan2(approach.x, approach.y) * Mathf.Rad2Deg;
                 b.HasEntry = true;
             }
             if (n > 0)
@@ -424,6 +424,23 @@ namespace Game.UI.Navigation
             leg.Status = leg.Planner.Plan(start, hd, leg.Exit, leg.Path,
                 Strict && !fromTruck ? leg.EntryPortal : (Vector2?)null,
                 Strict && !last ? leg.ExitPortal : (Vector2?)null);
+            // A side-road junction can sit closer than SeamInsetM to the tile cut (e.g. a 1.05 m boundary stub on DW671):
+            // retry along the same surveyed portal vector with a shorter inset; PortalDirection and SameCut still enforce the exact cut.
+            if (Strict && leg.Status == PlanStatus.NoPath && !last)
+            {
+                const float shortInsetM = 0.2f;
+                Vector2 exitDir = (leg.ExitPortal - leg.Exit).normalized;
+                Vector2 shortExit = exitDir != Vector2.zero ? leg.ExitPortal - exitDir * shortInsetM : leg.Exit;
+                Vector2 shortStart = start;
+                if (!fromTruck)
+                {
+                    Vector2 entryDir = (leg.Entry - leg.EntryPortal).normalized;
+                    if (entryDir != Vector2.zero) shortStart = leg.EntryPortal + entryDir * shortInsetM;
+                }
+                leg.Status = leg.Planner.Plan(shortStart, hd, shortExit, leg.Path,
+                    Strict && !fromTruck ? leg.EntryPortal : (Vector2?)null,
+                    leg.ExitPortal);
+            }
             leg.Relaxed = false;
             if (!Strict && leg.Status == PlanStatus.NoPath)
             {
