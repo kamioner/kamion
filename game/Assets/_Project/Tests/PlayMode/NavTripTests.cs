@@ -308,7 +308,7 @@ namespace Game.Tests
             follower.Step(streamer);
             var job = new NavTripData
             {
-                id = offerId, label = "Przewóz testowy", surveyAccepted = true, cargoPreset = CargoPreset.Empty.ToString(),
+                id = offerId, label = "Przewóz testowy", agreedGrosz = 10000, surveyAccepted = true, cargoPreset = CargoPreset.Empty.ToString(),
                 tiles = new[] { region }, goalTile = region, pickupRadiusM = 5,
                 pickupX = tile.anchorX + pickup.x, pickupY = tile.anchorY + pickup.y,
                 goalX = tile.anchorX + goal.x, goalY = tile.anchorY + goal.y,
@@ -328,6 +328,7 @@ namespace Game.Tests
                 $"start={streamer.Policy.StateOf(current)} globalTile={globalTile} syntheticOffers={offers} status={nav.CargoOfferStatus}");
             Assert.AreEqual(1, offers, "the current start scene provides the pickup tile");
 
+            // D105 sends the selected offer through RequestTrip. The GPS button cycles ordinary routes only.
             var tripButton = full.GetComponentsInChildren<Button>().Single(button => button.name == "Trip");
             var ordinaryId = nav.TripIds[nav.TripIds.Length - 2];
             nav.RequestTrip(ordinaryId);
@@ -336,15 +337,15 @@ namespace Game.Tests
 
             truck.ConnectTrailer(trailer, false);
             Assert.IsFalse(truck.Coupled);
-            tripButton.onClick.Invoke();
+            nav.RequestTrip(offerId);
             Assert.AreEqual(ordinaryId, nav.Trip.Id, "stale offer is rejected after uncoupling");
             truck.ConnectTrailer(trailer, true);
             nav.SetPoseForTest(pickup + Vector2.right * 6f, heading, 0f);
-            tripButton.onClick.Invoke();
+            nav.RequestTrip(offerId);
             Assert.AreEqual(ordinaryId, nav.Trip.Id, "stale offer is rejected outside the pickup radius");
 
             nav.SetPoseForTest(pickup, heading, 0f);
-            tripButton.onClick.Invoke();
+            nav.RequestTrip(offerId);
             Assert.AreEqual(offerId, nav.Trip.Id);
             nav.StepTripForTest();
             Assert.IsTrue(nav.Path.HasRoute);
