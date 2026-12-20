@@ -8932,3 +8932,6 @@ Następny krok: `Get-Content game/Assets/_Project/Vehicle/Physics/CombinationMod
 
 ### codex-audyt-fix-gra-s25 — Fizyka, ograniczenie pamięci, mokry asfalt i rozpinanie. 6 z 6 prób offline zielonych.
 Następny krok: `dotnet test tools/loop-runner/Tests -c Release`
+
+### codex-audyt-fix-gra-s25 — Kurs z dwoma restartami, kopia potwierdzonej wypłaty i testy zapisu. 37 z 37 zielonych.
+Następny krok: `dotnet test tools/physics-runner/Tests -c Release`

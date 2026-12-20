@@ -113,7 +113,7 @@ namespace Game.Gameplay
             state.Balance += payment;
             state.Entries.RemoveAt(index);
             state.Entries.Add(new Delivery(deliveryId, delivery.DefinitionId, payment));
-            Save(state, true);
+            Save(state, true, settlement: true);
             return Result.Paid;
         }
 
@@ -185,7 +185,7 @@ namespace Game.Gameplay
             return state;
         }
 
-        void Save(Snapshot state, bool replace, bool recovering = false)
+        void Save(Snapshot state, bool replace, bool recovering = false, bool settlement = false)
         {
             // A crash before publication leaves only a disposable staging file.
             string temp = path + ".tmp";
@@ -216,6 +216,20 @@ namespace Game.Gameplay
             }
             if (replace) File.Replace(temp, path, recovering ? null : path + ".bak");
             else File.Move(temp, path);
+
+            // Never acknowledge a payment with only the pre-payment snapshot as backup.
+            if (!recovering && (!replace || settlement))
+            {
+                string backup = path + ".bak";
+                using (var source = File.OpenRead(path))
+                using (var copy = new FileStream(temp, FileMode.Create, FileAccess.Write, FileShare.None))
+                {
+                    source.CopyTo(copy);
+                    copy.Flush(true);
+                }
+                if (File.Exists(backup)) File.Replace(temp, backup, null);
+                else File.Move(temp, backup);
+            }
         }
     }
 }
