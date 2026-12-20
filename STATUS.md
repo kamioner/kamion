@@ -8961,3 +8961,5 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 Model szczytu i dowozu, dwa zdarzenia na rezerwację, zwroty pierwsze.
 Następny krok — `Copy-Item game/Assets/_Project/Gameplay/DartsMarkerBoardPeak.cs artifacts/codex-g127-b11106-s25/proba`
 B-11106 — 5 przypadków NUnit. Następny krok — `dotnet run --project artifacts/codex-g127-b11106-s25/proba` po przygotowaniu kopii.
+B-11106 — .NET 5 prób, 23 asercje OK, pytest 77/77. Raport w artifacts/codex-g127-b11106-s25/WYNIKI.md.
+Następny krok lidera po integracji — `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` i kontrola XML (D107).
