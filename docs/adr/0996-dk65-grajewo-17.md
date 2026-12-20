@@ -1,0 +1,31 @@
+# ADR 0996 — kafel `dk65-grajewo-17` (DK65 Mońki – Grajewo, odcinek 17, plan d67-etap3)
+Status: przyjęty do odbioru GIS (ten agent, gałąź `tile-dk65-grajewo-17-s25`, 2026-12-20); odbiór playera (import Win64 + visual-qa High clear/overcast) **oczekuje na uzgodnienie z liderem**. Bez zmian w `ProjectSettings/`, `Packages/`, asmdef.
+Powiązane: ADR 0203 (siatka), 0166 (potok regionu ≠ C), 0209 (pin NMT / szew), 0960 (luki NMT/PRG), plan `Data/Plans/d67-etap3/PLAN.md`, kolejka `queue.csv` (zależność: dk65-grajewo-16).
+
+## Decyzja
+1. **Region** `dk65-grajewo-17`: EPSG:2180 [731915, 638207, 733963, 640255], origin (732939, 639231, **127.78 m** PL-EVRF2007-NH z NMT), powiat 2004, rejestr bez flag rail/water; `definition_only` zdjęte przez `build_region` po udanym buildzie. `sources.authored.json` **nie istnieje** → brak pinu NMT; użyto indeksu offline `wave-offline-nmt/orto-dk65-grajewo-17` (oba produkty rocznik **2025**, arkusze N-34-94-A-c-1-1/-1-2/-1-3/-1-4). Styki z 16 (A-c-1-2/-1-4 + A-c-2-*) i 18 (A-c-1-1/-1-2 + A-a-3-*) też 2025 — brak szwu roczników NMT.
+2. **Staging prywatny** (cache F: tylko do odczytu): własny skrypt `artifacts/tile-dk65-grajewo-17-s25/stage.ps1` (`stage-podlasie.ps1` zna tylko `podlaskie-NNN-NNN`). Odpięte junctiony `Data/raw/{gugik,osm,derived}` (rmdir, bez wchodzenia do main), skopiowane 12 plików z `F:\kamion-archiwum\cache-prep\dk65-grajewo-17`, każdy zweryfikowany SHA256+size względem `Data/SourceManifests` przed i po kopii (CheckOnly 12/12). Kesz ekstrakcji OSM (`bialystok_layers_0ff26cd42f175a57_22af2a80_08db630d_v1.pkl`, 98 MB) skopiowany z main do prywatnego derived. Pozostałe junctiony `Data/raw/*` nietknięte; nic nie zapisano do wspólnych junctionów ani do `Data/raw/derived` main.
+3. **Build** (wszystko przez `wgpy.cmd`, cwd = worktree): `ingest.py --region dk65-grajewo-17` → rc 1 „accepted offline index"; `build_region.py --region dk65-grajewo-17 --offline-index` exit 0; `build_world.py --region dk65-grajewo-17 --context --refresh-restrictions` exit 0 w **621,9 s** pod slotem heavy (5/5, zwolniony po testach); `export-route.py --region dk65-grajewo-17` → 535 pkt, 1068 m → `route_start.json`. `build_world --check-route` OK (3 węzły).
+
+## Wyniki (zmierzone, z generated/* i logów)
+- Graf: **4 węzły, 3 krawędzie** — DK65 `primary ref=65` way 23356619 (2 krawędzie, 337,8 + 730,6 m), tertiary way 205092644 (1398,3 m) do węzła T `n1874780827`; 24 drogi polne (track) + 1 service + 1 footway odfiltrowane. Budynki: **1** (BDOT10k, „budynek kontroli ruchu kolejowego", 7,5 m z kondygnacji).
+- Teren: NMT 2025 2049², `missing_samples = 0`, 116.4–135.4 m EVRF2007; orto 2025 8192² @ 0.25 m, `missing_pixels = 0`; margines 32 m sprawdzony przez `--offline-index` (exit 0). Ściany terenu > 0,15 m: **0**.
+- Świat: **64 chunki GLB, 300 MiB High / 52 MiB Low**; sieć 3 łańcuchy / 1 skrzyżowanie; road consistency **0** na trasie kontrolnej; far_field High 96 431 / Low 11 096; KRTG przebudowany (`game/.../Nav/dk65-grajewo-17_route.bytes` wygenerowany, **nie commitowany** — jak ADR 0166).
+- **Szwy planu** (oba kierunki): E→N i N→E po 3 węzły, 1068,4 m; węzły brzegowe dokładnie w przecięciach planu: 16→17 (733963.000, 639249.929) way 23356619 i 17→18 (733600.726, 640255.000) way 23356619; DK65 primary 2 pasy na obu szwach. `route_obstacles`: 0 kolizji, 0 wizualnych, **2 próbki no-surface** — pierwsza i ostatnia próbka trasy (krawędzie szwów, lokalne E/N 1025.88/19.62 oraz 663.61/1024.67). Sąsiad 16 nie jest jeszcze zbudowany w tym worktree, więc porównanie geometrii szwu „po obu stronach" opiera się na wspólnym way OSM + węzłach brzegowych; pełny raport `qa/seams.py` po buildzie 16.
+- **HGV / mosty / budowa** (z PBF na kaflu): DK65 `maxaxleload=10`, `maxspeed` 90, **brak** `hgv=no`, `maxweight`, `maxheight`, `bridge=*`, `construction` na drogach kafla; 0 relacji zakazu skrętu (`turn_restrictions.json` puste). Zgodne z audytem planu (`hgv.csv`). Skrajnia konkretnego zestawu UNVERIFIED.
+- Testy budżetowe: `test_budget_0221 test_typology_0238 test_world_v31 test_hero_bridge` → **75 passed, 2 skipped, 123,29 s**.
+
+## QA wizualne (bez Unity — import Win64 czeka na lidera)
+`qa_report.py` → `docs/reports/map/dk65-grajewo-17_*.png/json` (obejrzane): oś DK65 na orto przesunięcie mediana +0.75 m / +1.19 m (jezdnia ~7,8–8,1 m wobec BDOT 8,0 m); tertiary −1.25 m (IQR 5.00), detektor jezdni 10,5 m wobec BDOT 5,5 m — na kadrze tor i droga równoległa, klasyfikacja zawyża szerokość. `junction_topview.py` z chunków GLB (4 widoki: skrzyżowanie T + szew E + szew N + wylot tertiary S) — obejrzane: DK65 dochodzi ciągłą jezdnią 2-pasową do obu krawędzi szwów, T z tertiary zgodne z orto. **Odbiór playera (High clear + overcast, przejazd szwów w obie strony) oznaczony jako oczekujący.**
+
+Budżet kadru (`mesh_budget`, 8 kamer, szacunek generatora): max High **1 648 510** tris (`route_s0668`, w hipotezie docs/06 §6 1,5–2 mln), max Low **315 679** (≤ 600 tys.). Do pomiaru w playerze — WORKING_VALUE.
+
+## Pliki oddane
+`Data/Regions/dk65-grajewo-17/` (region.yaml, overrides.yaml, route_endpoints.json, turn_restrictions.json, junction_checks.authored.json, build_manifest.json, roads.graph.json, terrain.json, ortho.json, buildings.geojson, route_start.json, generated/*.json), `Data/SourceManifests/dk65-grajewo-17-far-field.manifest.json` (+ istniejące wcześniej `*dk65-grajewo-17*.json`), `docs/reports/map/dk65-grajewo-17_*`, ten ADR, STATUS.md. Dowody: `artifacts/tile-dk65-grajewo-17-s25/` (worktree + kopia w main). Duże produkty (derived: heightmap/orto/world GLB 489 MB) tylko w worktree — poza gitem.
+
+## Otwarte
+1. Import Win64 + visual-qa High clear/overcast (przed/po) i przejazd obu szwów w obie strony w playerze — po uzgodnieniu z liderem.
+2. 2 próbki `no-surface` na końcach trasy (szwy) — do sprawdzenia po złożeniu sąsiadów 16 i 18.
+3. Pełny raport szwów `qa/seams.py` dla pary 16/17 i 17/18 po zbudowaniu sąsiadów.
+4. Kolej w OSM na kaflu (Rail Baltica way 174136717 ~1950 m w buforze 50 m, tory 339511138, perony Podlasek, nastawnia Podlasek Pd1) — rejestr bez flagi rail, tory nie są generowane (do decyzji lidera przy odbiorze korytarza; por. ADR 0217).
+5. 77 latarni z reguły na drogach kafla — obecność słupów na orto 0,25 m niezweryfikowana w tym zadaniu (poza DK65 w polach jak knyszyn-w / ADR 0209).
