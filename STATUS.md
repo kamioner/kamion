@@ -8947,3 +8947,8 @@ Następny krok: `git diff HEAD~4 --check`
 
 ### codex-audyt-fix-gra-s25 — Raport WYNIKI.md i trzy logi przekazane liderowi. Odbiór Unity zbiorczo D107.
 Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-audyt-fix-gra-s25`
+
+### codex-g126-b10203-s25 (wznowienie)
+- `git merge main` → `Already up to date.` (HEAD `0e30d9e679`). B-10203 było już scalone do `main` w `e504d2d4f9` (`ArcheryTargetButtCut.cs` z `8c167c2cd0`, `B10203Tests.cs` z `a4c32d79a9`, oba `.meta` z unikalnymi GUID `5c50e29c23524d179a2978662e1d6fd7` i `8025f5e4411047df949c43e7471b22bc`).
+- Audyt kodu i ponowna weryfikacja offline: SHA-256 kopii w `proba/` zgodne treściowo (`eq_lf: True`, różnica CRLF vs LF dla modelu i testu, identyczny hash `CargoFit.cs`), `dotnet build --no-incremental` 0 błędów / 0 ostrzeżeń, `dotnet run --no-build` 7/7 PASS, 58 asercji. Unity nadal `UNVERIFIED` (D107). `pytest` GIS nie powtarzany w tym wznowieniu (brak zmian kodu i zakaz zadań w tle; poprzedni `gis.log`: 77/77).
+- Następny krok lidera: zbiorczy odbiór Unity `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (7 przypadków `Game.Tests.EditMode.B10203Tests` w XML).
