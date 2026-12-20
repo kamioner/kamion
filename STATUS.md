@@ -9005,3 +9005,6 @@ Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region dk19-sokolka-19 --c
 
 [dk19-sokolka-19] Kontrola trasy OK, eksport 2748 m i trzy kamery QA.
 Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region dk19-sokolka-19 --context --refresh-restrictions
+
+[dk19-sokolka-19] Świat High 395 MiB i Low 133 MiB, 4 relacje, 1 lane_blind_end na trasie.
+Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
