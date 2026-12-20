@@ -8989,3 +8989,5 @@ Model wybiera partię według pozostałej liczby sztuk, bez łączenia partii. B
 Następny krok: dotnet new console -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g132-b10804-s25/proba --no-restore
 Dodano 6 przypadków NUnit B10804Tests, w tym brak częściowego wydania i int.MaxValue.
 Następny krok: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g132-b10804-s25/proba
+B-10804 offline 6/6, 23 asercje, budżety 77/77. Raport artifacts/codex-g132-b10804-s25/WYNIKI.md. Unity UNVERIFIED.
+Następny krok lidera przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
