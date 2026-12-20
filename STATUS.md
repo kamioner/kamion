@@ -1,3 +1,8 @@
+## tile-dw670-08-s25 · DW670 Goniądz → okolice Suchowoli, odcinek 8
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06, ADR 0203/0166/0209/0960 i plan Data/Plans/d67-etap6/PLAN.md (+ CSV: szwy, przejazd, arkusze, pokrycie, cache, queue). Gałąź tile-dw670-08-s25. Region definition_only, bbox [754443 634111 756491 636159], kotwica 755467 635135, powiat 2008, komórka (-11,19) siatki ADR 0203. Brak sources.authored.json (brak pinu NMT). Junctiony Data/raw/{gugik,osm,derived,...} wskazują main — przed zapisem odpiąć rmdir, nie pisać do wspólnych. Cache F:\kamion-archiwum\cache-prep\dw670-08 tylko do odczytu (12 plików, 440 MiB). Szwy planu: 07→08 (754443.000000 634300.264717), 08→09 (756491.000000 635778.162488) — zgodne z region.yaml i route_endpoints.json (patch szew-07-08 NIE zastosowany; pierwotne granice). Kesz OSM: bialystok_layers_0ff26cd42f175a57_22af2a80_08db630d_v1.pkl. ADR 1027 do utworzenia wg wzoru 1066.
+- Następny krok: pwsh -File artifacts/tile-dw670-08-s25/stage.ps1 -CheckOnly
+
 ## tile-dk65-grajewo-15-s25 · DK65 Mońki – Grajewo, odcinek 15
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06, ADR 0203/0166/0209/0960 i plan Data/Plans/d67-etap3/PLAN.md. Gałąź tile-dk65-grajewo-15-s25. Region definition_only, bbox [733963 636159 736011 638207], kotwica 734987 637183, powiat 2004. Brak sources.authored.json (brak pinu NMT). Junctiony Data/raw/{gugik,osm,derived} wskazują main — przed zapisem odpiąć rmdir, nie pisać do wspólnych. Cache F:\kamion-archiwum\cache-prep\dk65-grajewo-15 tylko do odczytu. ADR 0994 jeszcze nie istnieje.
