@@ -9001,3 +9001,7 @@ Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\
 ### tile-dk19-sokolka-09-s25 — build_region --offline-index i audyt grafu/OSM (2026-12-20)
 `build_region.py --region dk19-sokolka-09 --offline-index` exit 0 (2 min 2 s): 300 węzłów, 327 krawędzi (26,49 km), 1454 budynki (1275 LoD1 2024, 50 BDOT kond., 47 OSM, 82 def.), `origin.z=151,09 m`. NMT 2049×2049 `missing_samples=0` (146,82–178,04 m), ORTO 8192×8192 `missing_pixels=0`. Wspólne arkusze NMT (2025-05-21) i ORTO (2024-05-26) z 08 i 10: 100 % zgodne SHA. Szwy: 08→09 Δ=0,000070 m (z=153,170 m), 09→10 Δ=0,000309 m (z=167,550 m). DK19: 20 krawędzi, 2142,896 m, `maxaxleload=11.5`, 0 `hgv=no`/mostów/restrykcji, 1 przejazd kolejowy `2139391688` (wąskotorówka `disused` 750 mm).
 Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-dk19-sokolka-09-s25` → `build_world --context --refresh-restrictions` + `export-route` + testy GIS.
+
+### tile-dk19-sokolka-09-s25 — Punkty QA i start kolejki heavy (2026-12-20)
+Dodano `junction_checks.authored.json` (5 punktów: szwy S i E, przejazd kolejowy `2139391688`, centrum ul. Białostockiej, wyjazd N). Potok `build_world --context --refresh-restrictions` → `--check-route` → `export-route` → `qa_report` → `junction_topview` → `pytest` czeka w kolejce FIFO na slot `heavy` (`queue ahead=4`).
+Następny krok: po zakończeniu `task-94` obejrzeć PNG/JPG, zweryfikować logi i napisać ADR 1072 oraz `WYNIKI.md`.
