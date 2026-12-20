@@ -8945,3 +8945,7 @@ Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-a
 ### B-10603 — model
 Dodano SquashBoundaryTapeCuts, walidację rolek i bramkę CargoFit. BACKLOG-S125 nieobecny.
 Następny krok po dodaniu testów — dotnet build artifacts/codex-g130-b10603-s25/proba
+
+### B-10603 — testy
+Game.Tests.EditMode.B10603Tests zawiera 6 przypadków i 23 asercje.
+Następny krok — dotnet run --project artifacts/codex-g130-b10603-s25/proba
