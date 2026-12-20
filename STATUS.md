@@ -1,5 +1,10 @@
 ## tile-dk8-korycin-04-s25 · DK8 Katrynka → Korycin, odcinek 3 (ADR 1005)
 
+- Krok 2 (staging, `artifacts/tile-dk8-korycin-04-s25/staging.log`). `stage-dk8-korycin-04.ps1`: odpięto junctiony `Data/raw/{gugik,osm,derived}` (tylko linki; dane main nietknięte — sprawdzone), skopiowano **14 plików / 624 943 348 B** z `F:\kamion-archiwum\cache-prep\dk8-korycin-04` do prywatnego `Data/raw`, SHA-256 **14/14 zgodne** z manifestami przed i po kopii (5 NMT 2025, 5 orto 2024, bdot10k-2002, lod1-2024-2002, lod2-2017-2002, podlaskie-261108.osm.pbf). `derived` prywatny (LinkType pusty).
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/wave_inputs.py Data/Plans/d67-etap5 --tiles dk8-korycin-04 --write` potem `KAMION_OFFLINE=1 ... ingest.py --region dk8-korycin-04` i pin NMT 2025 w `sources.authored.json`.
+
+## tile-dk8-korycin-04-s25 · DK8 Katrynka → Korycin, odcinek 3 (ADR 1005)
+
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, ADR 0203/0166/0209/0960, `Data/Plans/d67-etap5/PLAN.md` (+ queue/szwy/arkusze/cache/pokrycie/paczki/hgv dla korycin-04), wzorzec WYNIKI kafla 03 (`artifacts/tile-dk8-korycin-03-s25/WYNIKI.md` w main) i jego `stage-dk8-korycin-03.ps1`. Izolacja OK: `Data/raw/{derived,gugik,osm,...}` to junctiony do main (nie ruszane), gałąź `tile-dk8-korycin-04-s25`, czysty stan. Region `dk8-korycin-04` = definition_only; bbox [774923 607487 776971 609535], kotwica 775947 608511, TERYT 2002. Cache `F:\kamion-archiwum\cache-prep\dk8-korycin-04` = 12 plików zgodnych z manifestami (wave-offline-nmt/orto-dk8-korycin-04, gugik-bdot10k/lod1/lod2-2002, osm-geofabrik-podlaskie).
 - Następny krok: `pwsh -NoProfile -File artifacts/tile-dk8-korycin-04-s25/stage-dk8-korycin-04.ps1` (staging prywatny: odpięcie junctionów gugik/osm/derived, kopia z cache, SHA 12/12).
 
