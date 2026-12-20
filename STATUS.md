@@ -8950,3 +8950,5 @@ Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-a
 
 B-10409 — model Find, walidacja i wybór rampy z kopii rezerwacji.
 Następnie przygotować testy i skopiować źródła: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/PetanqueClubDockSlot.cs artifacts/codex-g128-b10409-s25/proba/
+B-10409 — dodano 7 przypadków NUnit EditMode. Skopiowano model i CargoFit do próby offline.
+Następnie po przygotowaniu próby: dotnet run --project artifacts/codex-g128-b10409-s25/proba
