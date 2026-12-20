@@ -1,0 +1,8 @@
+{
+ "schema": "truck-sim-pl/junction-checks/1",
+ "provenance": "authored_override (tile-dk8-korycin-03-s25, ADR 1004); EPSG:2180, roads.graph.json dk8-korycin-03 i PBF podlaskie-261108; rozmiary kadrow WORKING_VALUE",
+ "junctions": [
+  {"id": "dk8-zjazd-polnocny", "center_2180": [776234.626, 606986.31], "size_m": 160, "note": "węzeł n2394570045: DK8 (w337082099) x droga serwisowa w1009086343 (zjazd na pola)"},
+  {"id": "serwisowe", "center_2180": [776282.486, 607041.429], "size_m": 140, "note": "węzeł n2394570050: w1009086342/w1009086343, ślepy koniec serwisowy (lane_blind_end poza trasą, road_consistency_qa.json)"}
+ ]
+}
