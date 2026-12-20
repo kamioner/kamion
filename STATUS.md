@@ -8953,3 +8953,6 @@ Następny krok: Copy-Item game/Assets/_Project/Gameplay/SquashSpareStrings.cs,ga
 
 B-10612 WIP — 8 przypadków NUnit EditMode, gotowe kopie modelu i CargoFit.
 Następny krok: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g130-b10612-s25\proba
+
+B-10612 — offline 35/35, budżety 77/77. Raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g130-b10612-s25\WYNIKI.md. Unity UNVERIFIED.
+Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
