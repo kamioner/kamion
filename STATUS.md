@@ -1,3 +1,8 @@
+## tile-dk65-grajewo-17-s25 · DK65 Mońki – Grajewo, odcinek 17
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06, ADR 0203/0166/0209/0960, plan d67-etap3. Gałąź `tile-dk65-grajewo-17-s25`. Junctiony `Data/raw/{gugik,osm,derived}` odpięte (rmdir, main nietknięty). Cache F: 12/12 SHA256+size zgodne z manifestami. Skopiowano do prywatnego `Data/raw`. `sources.authored.json` brak — bez pinu NMT. PBF pokrywa bbox (WGS84 lon 22.503–22.535, lat 53.557–53.576; extract N 53.66). Roczniki NMT/orto 2025, styki z 16 i 18 też 2025.
+- NASTĘPNY KROK: `cmd //c "C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools\worldgen\ingest.py --region dk65-grajewo-17"` potem `build_region.py --region dk65-grajewo-17 --offline-index`.
+
 ## codex-g121-b9706-s25 · B-9706 Nacisk na skrzynie
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S116.md (B-9706) oraz CargoFit.cs. Brak TableTennisCrateMass i B9706Tests.
