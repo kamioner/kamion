@@ -12,6 +12,7 @@ namespace Game.Gameplay
         NavStreamFollower navigation;
         VehicleBody truck;
         TrailerBody loaded;
+        CargoPreset loadedPreset;
         Guid released;
 
         public Guid LoadedId { get; private set; }
@@ -40,6 +41,24 @@ namespace Game.Gameplay
             truck = vehicle;
             pickup = gate;
             navigation = follower;
+            pickup.Bind(this);
+        }
+
+        // Keep ownership across detach and tile changes. Never reload to repair a mismatch.
+        internal bool Matches(OfferAcceptance offers, TrailerBody trailer) =>
+            navigation != null && navigation.Offers == offers && offers?.Active != null &&
+            offers.Active.DeliveryId == LoadedId && loaded != null && loaded == trailer &&
+            loaded.Preset == loadedPreset && TryPreset(offers.CargoPreset, out var expected) &&
+            expected == loadedPreset;
+
+        static bool TryPreset(string name, out CargoPreset preset)
+        {
+            switch (name)
+            {
+                case nameof(CargoPreset.Cargo24t): preset = CargoPreset.Cargo24t; return true;
+                case nameof(CargoPreset.Gross40t): preset = CargoPreset.Gross40t; return true;
+                default: preset = default; return false;
+            }
         }
 
         void FixedUpdate()
@@ -58,32 +77,28 @@ namespace Game.Gameplay
 
         public bool TryLoad(OfferAcceptance offers)
         {
-            if (LoadedId != Guid.Empty || pickup == null || !pickup.Ready || offers?.Active == null ||
+            if (LoadedId != Guid.Empty || pickup == null || offers?.Active == null || !pickup.ReadyFor(offers.Active) ||
                 navigation == null || navigation.Offers != offers || truck == null) return false;
             var id = offers.Active.DeliveryId;
             var trailer = truck.Trailer;
             if (id == Guid.Empty || id == released || !Parked(trailer) ||
                 offers.TrailerId != trailer.GetEntityId().ToString()) return false;
 
-            CargoPreset preset;
-            switch (offers.CargoPreset)
-            {
-                case nameof(CargoPreset.Cargo24t): preset = CargoPreset.Cargo24t; break;
-                case nameof(CargoPreset.Gross40t): preset = CargoPreset.Gross40t; break;
-                default: return false;
-            }
+            if (!TryPreset(offers.CargoPreset, out var preset)) return false;
 
             // The lab may already have spawned this preset.
             if (trailer.Preset != preset)
                 trailer.SetCargo(preset, truck.Model.MassProps.Mass, truck.Combination);
             loaded = trailer;
+            loadedPreset = preset;
             LoadedId = id;
             return true;
         }
 
         public bool TryUnload(Guid id)
         {
-            if (id == Guid.Empty || LoadedId != id || !Parked(loaded)) return false;
+            if (id == Guid.Empty || LoadedId != id || !Parked(loaded) || navigation == null ||
+                !Matches(navigation.Offers, loaded) || !pickup.ReadyFor(navigation.Offers.Active)) return false;
             loaded.SetCargo(CargoPreset.Empty, truck.Model.MassProps.Mass, truck.Combination);
             released = id;
             LoadedId = Guid.Empty;

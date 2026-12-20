@@ -11,6 +11,10 @@ namespace Game.Gameplay
         VehicleBody tractor;
         NavStreamFollower navigation;
         DeliveryFlow flow;
+        ManifestLoad manifest;
+        internal void Bind(ManifestLoad load) => manifest = load;
+        internal bool ReadyFor(DeliveryFlow active) => Ready && flow == active &&
+            (flow.Current == DeliveryFlow.Stage.Driving || flow.Current == DeliveryFlow.Stage.AtDock);
         TrailerBody observed;
         string observedId;
         long sequence;
@@ -47,7 +51,9 @@ namespace Game.Gameplay
             }
 
             bool match = TrailerMatch.IsReady(offers.TrailerId, observedId,
-                trailer != null && tractor.Coupled);
+                trailer != null && tractor.Coupled && tractor.Combination.Trailer == trailer.Model);
+            if (match && manifest != null && manifest.LoadedId != Guid.Empty)
+                match = manifest.Matches(offers, trailer);
             if (match && flow.Current == DeliveryFlow.Stage.AwaitingCoupling)
                 flow.TryApply(flow.DeliveryId, NextSequence(), DeliveryFlow.Event.Coupled);
             else if (!match && (flow.Current == DeliveryFlow.Stage.Driving || flow.Current == DeliveryFlow.Stage.AtDock))
