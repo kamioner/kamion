@@ -8952,3 +8952,6 @@ Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-a
 Model wyboru rampy z walidacją i CargoFit. Następny krok po dodaniu prób — `dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g130-b10609-s25\proba`.
 
 B-10609 · Dodano 8 przypadków NUnit. Następny krok — `dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g130-b10609-s25\proba`.
+
+B-10609 · Offline 24/24 asercje, 81 648 porównań bez różnic, budżety 77/77. Raport artifacts/codex-g130-b10609-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po zajęciu slotu zbiorczego D107 — `pwsh scripts/test.ps1 -Platform EditMode`, sprawdzić Game.Tests.EditMode.B10609Tests w XML.
