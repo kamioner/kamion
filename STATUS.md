@@ -9013,3 +9013,5 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 ### codex-ktl-eksport-028-s25 — WIP
 Lista 100 kafli gotowa. Brak Q4-08 i aktualnego planu etapu 3. Eksport wstrzymany przed zapisem. Dalej `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+KTL 028 WIP — 77 testów GIS zaliczonych w 254,52 s. Raport artifacts/codex-ktl-eksport-028-s25/WYNIKI.md. Po integracji przez lidera sprawdzić `git branch --merged HEAD --list codex-ktl-q4-08-s25 codex-etap3-plan-s25` i ponowić partię.
