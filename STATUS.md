@@ -8987,3 +8987,5 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 ### B-10711
 Model rozładunku i walidacja gotowe. Wspólny odcinek rzędu liczony raz.
 Następny krok — przygotować testy i próbę offline: dotnet new console -o artifacts/codex-g131-b10711-s25/proba --no-restore
+Dodano 6 przypadków NUnit B10711Tests i utworzono projekt próby.
+Następny krok po skopiowaniu źródeł — dotnet run --project artifacts/codex-g131-b10711-s25/proba
