@@ -23,14 +23,18 @@ import argparse
 import hashlib
 import json
 import math
+import struct
 import sys
 from collections import defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-if str(HERE) not in sys.path:
-    sys.path.insert(0, str(HERE))
-import pc_metrics as pc  # noqa: E402
+if __package__:
+    from . import pc_metrics as pc
+else:
+    if str(HERE) not in sys.path:
+        sys.path.insert(0, str(HERE))
+    import pc_metrics as pc  # noqa: E402
 
 TILE_MAX_BYTES = 2_000_000  # WORKING_VALUE, karty jakości KTL / ADR 0546
 LOOP_CAMERAS = ("dk65_polna", "dk65_fields_nw", "goniadzka_above")
@@ -43,6 +47,17 @@ HIGHER_BETTER = frozenset({"fps"})
 def require(ok, message):
     if not ok:
         raise ValueError(message)
+
+
+def is_number(value):
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+
+
+def fmt_num(value):
+    if isinstance(value, float):
+        text = f"{value:.4f}".rstrip("0").rstrip(".")
+        return "0" if text in ("", "-0") else text
+    return str(value)
 
 
 def digest(path):
@@ -67,10 +82,15 @@ def loop12_route():
 
 def png_info(path):
     with path.open("rb") as stream:
-        require(stream.read(8) == b"\x89PNG\r\n\x1a\n", str(path))
-        require(stream.read(8) == bytes.fromhex("0000000d49484452"), "missing IHDR")
-        dimensions = stream.read(8)
+        header = stream.read(24)
+        require(len(header) == 24, f"truncated png {path}")
+        require(header[:8] == b"\x89PNG\r\n\x1a\n", str(path))
+        require(header[8:16] == bytes.fromhex("0000000d49484452"), "missing IHDR")
+        dimensions = header[16:24]
+        width, height = struct.unpack(">II", dimensions)
+        require(width > 0 and height > 0, f"invalid png dimensions {path}")
         stream.seek(-12, 2)
+        require(stream.tell() >= 24, f"truncated png {path}")
         require(stream.read() == bytes.fromhex("0000000049454e44ae426082"), "truncated png")
     return dimensions
 
@@ -81,8 +101,8 @@ def player_sha(path, run_dir):
     if meta_path.is_file():
         meta = json.loads(meta_path.read_text(encoding="utf-8-sig"))
         declared = meta.get("exeSha256")
-        if declared:
-            require(declared.lower() == sha, f"player hash mismatch {path}")
+        if declared is not None and declared != "":
+            require(isinstance(declared, str) and declared.lower() == sha, f"player hash mismatch {path}")
     return sha
 
 
@@ -93,7 +113,7 @@ def measure(root, spec, side, budget, machines):
     require(len(route) >= 2 and route[0] == route[-1] and route == data["visited"] and len(times) == len(route)
             and set(route) == set(data["tiles"]) == set(spec["classes"]), "route coverage")
     require(all(isinstance(spec["classes"][tile], str) and spec["classes"][tile] for tile in route), "tile class")
-    require(all(math.isfinite(t) and t >= 0 for t in times)
+    require(all(is_number(t) and t >= 0 for t in times)
             and all(a < b for a, b in zip(times, times[1:])), "visit times")
     run_dir = root / data["run"]
     run = pc.load_run(run_dir)
@@ -133,7 +153,7 @@ def measure(root, spec, side, budget, machines):
     }
     values.update({key: metrics["frame_ms"][key] for key in ("p50", "p95", "p99")})
     values.update({f"p95_ms/{key}": pc.summarize(series)["p95"] for key, series in samples.items()})
-    require(all(isinstance(value, (int, float)) and math.isfinite(value) for value in values.values()),
+    require(all(is_number(value) for value in values.values()),
             "missing metrics")
     class_p95 = {key: {"samples": len(series), "p95": pc.summarize(series)["p95"]}
                  for key, series in samples.items()}
@@ -162,19 +182,20 @@ def render_md(result):
         "",
         "## Budżet PC",
         "",
-        "| Player | Werdykt | gate_eligible | rodzaj |",
-        "|---|---|---|---|",
+        "| Player | SHA-256 | Werdykt | gate_eligible | rodzaj |",
+        "|---|---|---|---|---|",
     ]
     for name, side in (("#12", result["baseline"]), ("KTL", result["candidate"])):
         report = side["pc"]
         lines.append(
-            f"| {name} | {report['verdict']} | {report.get('gate_eligible')} | {report.get('measurement_kind')} |"
+            f"| {name} | `{side['player'][:12]}` | {report['verdict']} | {report.get('gate_eligible')} | {report.get('measurement_kind')} |"
         )
     lines += ["", "### Kontrole klasy", ""]
     for name, side in (("#12", result["baseline"]), ("KTL", result["candidate"])):
         lines.append(f"**{name}**")
         for check in side["pc"].get("checks") or []:
-            lines.append(f"- {check['metric']}: {check['value']} / {check['max']} → {check['status']}")
+            eff = f" (eff {check['max_effective']})" if "max_effective" in check else ""
+            lines.append(f"- {check['metric']}: {check['value']} / {check['max']}{eff} → {check['status']}")
         lines.append("")
     lines += ["## p95 per klasa kafla", "",
               "| Klasa | #12 p95 ms | KTL p95 ms | #12 próbki | KTL próbki |",
@@ -192,20 +213,23 @@ def render_md(result):
     for row in result["differences"]:
         flag = "TAK" if row["regression"] else "nie"
         lines.append(
-            f"| {row['metric']} | {row['baseline']} | {row['candidate']} | {row['delta']} | {flag} |"
+            f"| {row['metric']} | {fmt_num(row['baseline'])} | {fmt_num(row['candidate'])} | {fmt_num(row['delta'])} | {flag} |"
         )
     lines += ["", "## Rozmiar z biblioteką", "",
               f"- #12: {result['baseline']['values']['bytes']} B "
               f"(biblioteka {result['baseline']['library_bytes']} B)",
               f"- KTL: {result['candidate']['values']['bytes']} B "
               f"(biblioteka {result['candidate']['library_bytes']} B)",
+              f"- limit kafla: {result['tile_max_bytes']} B (`WORKING_VALUE`)",
               f"- limit dysku: {result['disk_limit_bytes']} B",
               ""]
-    lines.append("| Kafel | #12 B | KTL B |")
-    lines.append("|---|---:|---:|")
+    lines.append("| Kafel | #12 B | KTL B | limit |")
+    lines.append("|---|---:|---:|---|")
     for tile in result["baseline"]["tiles"]:
+        ktl_size = result["candidate"]["tiles"][tile]
+        status = "FAIL" if ktl_size > result["tile_max_bytes"] else "OK"
         lines.append(
-            f"| {tile} | {result['baseline']['tiles'][tile]} | {result['candidate']['tiles'][tile]} |"
+            f"| {tile} | {result['baseline']['tiles'][tile]} | {ktl_size} | {status} |"
         )
     lines += ["", "## Kamery", ""]
     for key, camera in result["cameras"].items():
@@ -245,17 +269,25 @@ def gate(path, loop=None):
     blocked.extend(f"{name}-ineligible" for name, result in (("#12", old), ("KTL", new))
                    if not result["pc"].get("gate_eligible"))
     delta = {key: value - old["values"][key] for key, value in new["values"].items()}
-    blocked.extend(key for key, change in delta.items() if (change < 0 if key == "fps" else change > 0))
+    blocked.extend(key for key, change in delta.items() if (change < 0 if key in HIGHER_BETTER else change > 0))
     blocked.extend(key for key, size_b in new["tiles"].items() if size_b > TILE_MAX_BYTES)
-    disk_limit = budget["diskGB"]["max"] * 10**9
+    disk_max = budget["diskGB"]["max"]
+    require(is_number(disk_max) and disk_max > 0, "invalid diskGB.max")
+    disk_limit = disk_max * 10**9
     if new["values"]["bytes"] > disk_limit:
         blocked.append("disk")
     require(baseline["cameras"] and baseline["cameras"].keys() == candidate["cameras"].keys(), "camera coverage")
+    reviews = spec.get("review")
+    if reviews is None:
+        require("review" not in spec, "review")
+        reviews = {}
+    require(isinstance(reviews, dict), "review")
     cameras = {}
     for key, camera in baseline["cameras"].items():
         other = candidate["cameras"][key]
         require(camera["pose"] == other["pose"] and len(camera["pose"]) == 6, key)
-        require(all(math.isfinite(value) for value in camera["pose"]), "invalid camera")
+        require(all(is_number(value) for value in camera["pose"])
+                and all(is_number(value) for value in other["pose"]), "invalid camera")
         require((root / camera["png"]).resolve() != (root / other["png"]).resolve(), "same image")
         pair = []
         dimensions = []
@@ -264,9 +296,11 @@ def gate(path, loop=None):
             dimensions.append(png_info(png))
             pair.append(digest(png))
         require(dimensions[0] == dimensions[1], "camera resolution")
-        review = spec.get("review", {}).get(key, {})
-        cameras[key] = dict(pair=pair, difference=review.get("difference"))
-        if review.get("pair") != pair or review.get("approved") is not True or not review.get("difference"):
+        review = reviews.get(key, {})
+        require(isinstance(review, dict), "review entry")
+        diff = review.get("difference")
+        cameras[key] = dict(pair=pair, difference=diff)
+        if review.get("pair") != pair or review.get("approved") is not True or not isinstance(diff, str) or not diff.strip():
             blocked.append(key)
     verdict = "FAIL" if blocked else "PASS"
     result = {

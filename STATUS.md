@@ -9,6 +9,9 @@
 - Krok 3. pcperf 914/914, GIS 77/77. Slot heavy zwolniony. #12 nietknięty (exe SHA-256 fbd073ca…). Odbiór playerów UNVERIFIED. Raport: `artifacts/ktl-20/WYNIKI.md`.
 - Następny krok dla lidera: `git merge --no-ff codex-ktl-20-ktl_gate-s25`, potem dwa playery i `tools/pcperf/ktl_gate.py ab.json --loop 12`.
 
+- Krok 4. Audyt i utwardzenie `tools/pcperf/ktl_gate.py`: bezpieczny import pakietowy bez mutacji `sys.path`, odrzucanie `bool` jako liczby (`enter_s`, `pose`, metryki, `diskGB.max`), sprawdzanie `isinstance(..., str)` i niepustego tekstu w `review.difference` oraz `exeSha256`, walidacja niezerowych wymiarów i minimalnej długości PNG, jawna walidacja `review`/`review entry` (`null` → INVALID), użycie `HIGHER_BETTER` w blokadzie regresji, oraz czytelny raport MD (prefiksy SHA-256 obu playerów, `max_effective`, zaokrąglone delty bez szumu float, limit kafla i kolumna OK/FAIL). `py_compile` OK, sonda CLI 14/14 przypadków OK (`artifacts/ktl-20/probe-14.log`), odświeżone raporty syntetyczne. Testów wielominutowych (`pcperf` 914/914 i GIS 77/77 z kroku 3) nie powtarzano ze względu na zakaz zadań w tle; `ktl_gate.py` nie jest importowany przez żaden z tych testów. Obejrzano archiwalne plansze `clear.png`/`overcast.png` z prototypu i rundy jakości 3. Odbiór pełnych playerów pozostaje ZABLOKOWANY / UNVERIFIED (brak Library i drugiego playera KTL).
+- Następny krok dla lidera: `git merge --no-ff codex-ktl-20-ktl_gate-s25` (rozstrzygnąć konflikt z wcześniejszym `tools/pcperf/ktl_gate.py` na `main`), następnie po złożeniu playera KTL uruchomić `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/pcperf/ktl_gate.py artifacts/ktl-20/ab.json --loop 12 --out artifacts/ktl-20/ab-report`.
+
 ## codex-b916-s25 · profil jakości Gate 3
 
 - Krok 1. Przeczytano reguły, rundę 259 i ADR 0246. Kod, historia, HANDOVER i raporty potwierdzają otwarte B-916. Parser wybiera pierwszy BEGIN z logu, a weryfikator pomija tier manifestu.
