@@ -8957,3 +8957,6 @@ Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-a
 
 ### codex-g122-b9815-s25 — Wznowienie: gałąź już scalona do main (7d6cc54cfa); potwierdzono 53 asercje offline (.NET), unikalne GUID .meta i zgodność LF z proba/. Bez zmian kodu; Unity UNVERIFIED (D107).
 Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (zbiorczy odbiór fali)
+
+### tile-dw670-20-s25 — Odpięte junctiony Data/raw/{derived,gugik,osm}, skopiowany cache (14 plików, 599,2 MiB, SHA 14/14 OK), build_region --offline-index EXIT=0 (34 s): 175 węzłów, 216 krawędzi, 1459 budynków, NMT 2025 brak luk (118,02–159,51 m, kotwica 126,93 m), orto 2024 0 braków. Szwy planu ≤0,002 m; 7 mostów (0 na szwach), 0 construction, 7 restrykcji (2×access=no na service przy DK8).
+Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-dw670-20-s25; cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools\worldgen\roads\build_world.py --region dw670-20 --context --refresh-restrictions`
