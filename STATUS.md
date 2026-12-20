@@ -9003,3 +9003,5 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 [dk19-sokolka-10] Usunięcie via, eksport 1640 do 546 m, oba kierunki 274 punkty. Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region dk19-sokolka-10 --context --refresh-restrictions
 
 [dk19-sokolka-10] Świat prywatny po korekcie, 64 chunki, check-route OK. Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+[dk19-sokolka-10] ADR 0969, oba szwy 0 m, testy 75 OK 2 pominięte, oczekuje Win64. Dalej: pwsh scripts/import-region.ps1 -Help
