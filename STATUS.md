@@ -9038,3 +9038,7 @@ Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-k
 ## codex-ktl-eksport-041-s25 — kontrola wejścia
 100 różnych ID w tiles.txt. Brak integracji planu i Q4-08 w 8f6f2291e2. Eksport wstrzymany.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_hero_bridge.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py
+
+## codex-ktl-eksport-041-s25 — raport
+77 testów zaliczonych w 117,11 s. Bez zapisu na F:. Raport artifacts/codex-ktl-eksport-041-s25/WYNIKI.md.
+Lider przed ponowieniem: git log --oneline HEAD..codex-etap3-plan-s25; git log --oneline HEAD..codex-ktl-q4-08-s25
