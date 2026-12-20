@@ -1,3 +1,8 @@
+## tile-s8-zambrow-20-s25 · S8 Jeżewo – Zambrów, odcinek 20
+
+- Krok 1–2. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, ADR 0203/0166/0209/0960, plan Data/Plans/d67-etap8/PLAN.md oraz wzorzec ADR 1066 (`s8-zambrow-23`). Gałąź `tile-s8-zambrow-20-s25`, bbox `[721675 576767 723723 578815]`, kotwica `(722699.0, 577791.0)`, powiat `2014`. Brak `sources.authored.json` (brak pinu NMT). Odpięto junctiony `Data/raw/{derived,gugik,osm}` (`cmd /c rmdir`, main nietknięty), skopiowano 12 plików z cache `F:\kamion-archiwum\cache-prep\s8-zambrow-20` (392,29 MiB). Weryfikacja SHA-256 i rozmiarów (`verify_staging.py` → `staging_sha256.txt`): **12/12 OK, 0 FAIL**.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region s8-zambrow-20 --offline-index`
+
 ## tile-dk65-grajewo-15-s25 · DK65 Mońki – Grajewo, odcinek 15
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06, ADR 0203/0166/0209/0960 i plan Data/Plans/d67-etap3/PLAN.md. Gałąź tile-dk65-grajewo-15-s25. Region definition_only, bbox [733963 636159 736011 638207], kotwica 734987 637183, powiat 2004. Brak sources.authored.json (brak pinu NMT). Junctiony Data/raw/{gugik,osm,derived} wskazują main — przed zapisem odpiąć rmdir, nie pisać do wspólnych. Cache F:\kamion-archiwum\cache-prep\dk65-grajewo-15 tylko do odczytu. ADR 0994 jeszcze nie istnieje.
