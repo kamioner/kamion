@@ -1,0 +1,8 @@
+{
+ "provenance": "authored_override (tile-dk8-korycin-03-s25, ADR 1004, mechanism of ADR 0209/0212): source pins of region dk8-korycin-03, read by ingest.py, wave_inputs.py and build_region.py",
+ "pins": {
+  "nmt_year": "2025"
+ },
+ "reason": "The DK8 seam chain starts at dk8-korycin-01, built from NMT 2025; the same series on every tile of the chain keeps the terrain of the shared edges identical (ADR 0209). All four sheets of this tile (N-34-107-A-a-4-4, -A-b-3-3, -A-c-2-2, -A-d-1-1) are akt_rok 2025, so the pin is consistent with the accepted offline index wave-offline-nmt-dk8-korycin-03.",
+ "verify": "wave_inputs.py Data/Plans/d67-etap5 --tiles dk8-korycin-03 --write fails when a sheet of the tile is not akt_rok 2025; build_region.py --offline-index reads wave-offline-nmt-dk8-korycin-03 and checks the 32 m plan margin (mosaic_nodes: core 0 gaps per ADR 0960)"
+}
