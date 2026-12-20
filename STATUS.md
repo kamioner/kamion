@@ -8934,3 +8934,7 @@ Dalej: dotnet test tools/controls-runner/Tests -c Release -p:NuGetAudit=false
 ## codex-audyt-fix-infra-s25 — nav i controls
 Graf 152–156 porównany z d29f7d2bec, G18 -92,5°, nav 197/197 i 36/36. Shim i schemat 6, controls 15/15.
 Dalej: dotnet test tools/physics-runner/Tests -c Release -p:NuGetAudit=false
+
+## codex-audyt-fix-infra-s25 — ADR i KTL2
+Kolizje 0311/0317/0318/0546/0962 rozwiązane numerami 0963–0968. Indeks odtworzony. Pytest infra 23/23.
+Dalej: dotnet test tools/spawn-runner/Tests -c Release -p:NuGetAudit=false

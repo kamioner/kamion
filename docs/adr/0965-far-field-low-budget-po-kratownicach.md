@@ -1,7 +1,7 @@
-# ADR 0318 — Budżet Low tła po wprowadzeniu kratownic
+# ADR 0965 — Budżet Low tła po wprowadzeniu kratownic
 
 Status: Proposed, 2026-11-21, c-regress-cli.
-Powiązane: ADR 0085, 0141, 0311 (kratownice i własność tła), 0316.
+Powiązane: ADR 0085, 0141, 0963 (kratownice), 0311 (własność tła), 0316.
 
 ## Przyczyna
 

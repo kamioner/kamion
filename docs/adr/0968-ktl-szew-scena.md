@@ -1,4 +1,4 @@
-# ADR 0962 — Szew KTL etapu 3 ze sceną etapu 1–2
+# ADR 0968 — Szew KTL etapu 3 ze sceną etapu 1–2
 
 19.12.2026, zlecenie `codex-ktl-q4-05-s25`. Luka D104 / ADR 0546: brak pomiaru szwu wysokości, drogi i pokrycia na granicy kafla KTL ze sceną. `knyszyn-w` zajmuje komórkę `podlaskie-091-108` (scena, nie kafel etapu 3). Zachodni sąsiad etapu 3 to `podlaskie-090-108`. Próbka par etap 1–2: `podlaskie-056-111` | `podlaskie-057-111`.
 

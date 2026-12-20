@@ -2420,7 +2420,7 @@ GUARDRAIL_DEDUP_DZ = 0.8     # c-regress-cli (= roads.barrier_audit.FREE_END_DZ)
 def _keep_other_level(P, Z, tall, built, keep, allb):
     """c-regress-cli: the dedup was plan-only. Where two decks run side by side at different levels (C, decks
     w177895177 / w175157461 at E 426 N -649: 1.0 m apart in height, the cap edges 0.02 m apart in plan after the
-    ADR 0317 cap buffer) the lower deck barrier was cut and swung onto the upper one: a beam end in the air 1 m
+    ADR 0964 cap buffer) the lower deck barrier was cut and swung onto the upper one: a beam end in the air 1 m
     below it. A point is a duplicate only of a rail at a similar level; rails built without heights (pier pass on
     net.guardrail_built) keep the plan-only rule. Returns (keep, the rails a cut end may join)."""
     from shapely.geometry import Point

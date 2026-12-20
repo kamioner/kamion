@@ -1,4 +1,4 @@
-# ADR 0962 — Przęsła linii napowietrznych w laboratorium KTL
+# ADR 0967 — Przęsła linii napowietrznych w laboratorium KTL
 
 19.12.2026, zlecenie `codex-ktl-q4-07-s25`. Luka D104 / ADR 0546 po rundzie jakości 3 i q4-01: na `dk65_polna` wróciły słupy i pylon, bez przewodów. Scena etapu 1–2 pokazuje linię napowietrzną.
 
