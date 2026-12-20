@@ -8963,3 +8963,5 @@ Model FIFO, dwa limity i identyfikator pierwszej za ciężkiej palety. CargoFit 
 Następny krok (testy): `git diff --check; dotnet --version`
 B-11108 dodano 7 przypadków NUnit EditMode, w tym long.MaxValue.
 Następny krok: `dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g127-b11108-s25\proba`
+B-11108 .NET 7/7, 47 asercji, budżety GIS 77/77. Raport artifacts/codex-g127-b11108-s25/WYNIKI.md. Unity UNVERIFIED.
+Następny krok lidera (D107, odbiór fali i kontrola XML): `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
