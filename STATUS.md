@@ -8939,6 +8939,14 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 - Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 - B-9806 zakończone. GIS 77/77. Raport artifacts/codex-g122-b9806-s25/WYNIKI.md. Unity UNVERIFIED.
 - Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML dla Game.Tests.EditMode.B9806Tests, 6 przypadków).
+B-10207 | Po git merge main (f14785d2ca) dodano ArcheryGuardSlots i 6 przypadków NUnit. Próba wstępna 30/30.
+Następnie: dotnet run --project artifacts/codex-g126-b10207-s25/proba -c Release
+B-10207 | Kod ae68853ef4, offline 6/6 i 30/30 asercji, GIS 77/77. Dowody artifacts/codex-g126-b10207-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B10207Tests, 6 przypadków).
+B-10207 | Wznowienie, scalono cdbcee4660. Ponowna próba .NET 6/6, 30 asercji.
+Dalej: git diff --stat cdbcee4660 HEAD
+B-10207 | WYNIKI.md uzupełnione. Po scaleniu zgodne 3/3 kopie SHA-256, 5 plików różnicy. GIS 77/77 z pierwszego przebiegu. Unity UNVERIFIED.
+Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B10207Tests, 6 przypadków).
 
 ### codex-audyt-fix-gra-s25 — Księga v2 CRC32, migracja v1, kopia, limity, blokada ustawień i odrzucanie duplikatów. Testy w toku.
 Następny krok: `Get-Content game/Assets/_Project/Vehicle/Physics/CombinationModel.cs`
@@ -8957,3 +8965,10 @@ Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-a
 
 ### codex-g122-b9815-s25 — Wznowienie: gałąź już scalona do main (7d6cc54cfa); potwierdzono 53 asercje offline (.NET), unikalne GUID .meta i zgodność LF z proba/. Bez zmian kodu; Unity UNVERIFIED (D107).
 Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (zbiorczy odbiór fali)
+
+## codex-g126-b10207-s25 · Wznowienie 20.12.2026 (2)
+- Scalono `main` (`11dae920404c3414595ef7aff97b07372c967397`); jedyny konflikt w `STATUS.md` rozwiązano z zachowaniem obu stron. SHA kodu bez zmian (`ae68853ef4849f900856ea33245eecb2188a055c`).
+- Zweryfikowano SHA-256 kopii w `proba/` (3/3 MATCH=True) i unikalność obu GUID-ów (`112340b6bbcc4c44bbae40d5336c636b`, `3f04366c850a41f4a4bfdc12360e6d74`) w `game/Assets/_Project/**/*.meta`.
+- Ponowna próba offline (.NET SDK `10.0.404`, `dotnet run --project artifacts/codex-g126-b10207-s25/proba -c Release --no-restore`): exit 0, `Cases 6, assertions 30` (`wznowienie-2.log`). GIS 77/77 z pierwszego przebiegu (bez powtórki). Unity `UNVERIFIED` (D107).
+- Zaktualizowano `artifacts/codex-g126-b10207-s25/WYNIKI.md` (worktree + kopia w repo głównym).
+- Następny krok dla lidera: `git merge --no-ff codex-g126-b10207-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (XML dla `Game.Tests.EditMode.B10207Tests`, 6 przypadków).
