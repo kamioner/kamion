@@ -1,0 +1,36 @@
+{
+ "schema": "truck-sim-pl/junction-checks/1",
+ "provenance": "authored_override: szwy planu d67-etap9 + wezly roads.graph.json dk19-sokolka-05; centres EPSG:2180. Porownanie z ortofoto GUGiK 2024 przez tools/worldgen/qa/junction_topview.py.",
+ "junctions": [
+  {
+   "id": "seam_w_dk19",
+   "center_2180": [783115.0, 607095.243],
+   "size_m": 300,
+   "note": "szew z dk19-sokolka-04, DK19 way 1190043743, plan 783115.000000 607095.243446"
+  },
+  {
+   "id": "seam_w_residential_200232445",
+   "center_2180": [783115.0, 607319.397],
+   "size_m": 240,
+   "note": "drugie przeciecie zachodniej granicy, residential way 200232445"
+  },
+  {
+   "id": "j_dk19_residential_n2102243337",
+   "center_2180": [783238.75, 607292.582],
+   "size_m": 220,
+   "note": "T DK19 way 1190043743 x residential way 200232445"
+  },
+  {
+   "id": "seam_n_dk19",
+   "center_2180": [783360.276, 607487.0],
+   "size_m": 300,
+   "note": "szew z dk19-sokolka-06, DK19 way 1190043743, plan 783360.275746 607487.000000"
+  },
+  {
+   "id": "seam_n_unclassified_229264421",
+   "center_2180": [783481.939, 607487.0],
+   "size_m": 220,
+   "note": "polnocne przeciecie unclassified way 229264421, 121.7 m od osi DK19"
+  }
+ ]
+}
