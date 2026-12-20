@@ -1,3 +1,9 @@
+## tile-dk8-korycin-17-s25 · DK8 Katrynka → Korycin, odcinek 16 (ADR 1018)
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, ADR 0203/0166/0209/0960, plan `Data/Plans/d67-etap5/PLAN.md` + CSV (queue/szwy/arkusze/pokrycie/paczki-powiatowe). Worktree na gałęzi `tile-dk8-korycin-17-s25` (6a00adab7f); junctiony `Data/raw/{gugik,osm,derived,...}` wskazują na main — izolacja OK, `Data/Regions/dk8-korycin-17/` ma tylko definicje (region.yaml, overrides.yaml, route_endpoints.json, turn_restrictions.json, control_cameras_place.authored.json). Cache `F:\kamion-archiwum\cache-prep\dk8-korycin-17` = 15 plików (4 NMT 2025, 4 orto 2024, 6 paczek powiatowych 2011/2008, PBF). Wszystkie godła kafla i sąsiadów 16/18 to NMT akt_rok 2025 → pin `nmt_year: "2025"`.
+- Krok 2 (commit WIP). Zapisano `Data/Regions/dk8-korycin-17/sources.authored.json` (pin nmt_year 2025, mechanizm ADR 0209, jak dk8-korycin-08).
+- NASTĘPNY KROK: staging prywatny z cache F: — `pwsh artifacts/tile-dk8-korycin-17-s25/stage.ps1 -CheckOnly`, potem pełny przebieg (skrypt do zapisania, wzorzec `artifacts/tile-dk8-korycin-08-s25/stage.ps1` z main, powiaty 2011+2008).
+
 ## codex-g121-b9706-s25 · B-9706 Nacisk na skrzynie
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S116.md (B-9706) oraz CargoFit.cs. Brak TableTennisCrateMass i B9706Tests.
