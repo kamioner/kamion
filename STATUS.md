@@ -1,7 +1,11 @@
 ## tile-dk8-korycin-16-s25 · DK8 Katrynka → Korycin, odcinek 15 (ADR 1017, plan d67-etap5)
 
 - Krok 1 (commit `63ee4eadff`). Przeczytano CLAUDE.md, AGENT-RULES, docs/06, ADR 0203/0166/0209/0960, PLAN d67-etap5. Izolacja OK: `Data/raw/derived` = Junction do main, `gugik`/`osm` odpięte i prywatne. Staging z `F:\kamion-archiwum\cache-prep\dk8-korycin-16` (tylko odczyt): 15 plików, SHA 15/15 OK (`artifacts/tile-dk8-korycin-16-s25/hashes.csv`, `stage-dk8-korycin-16.ps1`). NMT 2025 ×4, ORTO 2024 ×4, BDOT10k/LoD1-2024/LoD2-2017 powiatów 2011+2008, OSM podlaskie-261108. Styki roczników NMT na szwach zgodne z korycin-15 (a-4-4, c-2-2) i korycin-17 (a-4-3, a-4-4). Pin `nmt_year=2025` w `Data/Regions/dk8-korycin-16/sources.authored.json` (ADR 0209).
-- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region dk8-korycin-16` (log do `artifacts/tile-dk8-korycin-16-s25/ingest.log`), potem `wgpy.cmd tools/worldgen/build_region.py --region dk8-korycin-16 --offline-index`.
+- Krok 2 (commit `6462928cd3`). ingest "accepted offline index"; `build_region --offline-index` EXIT 0 — 7 węzłów/6 krawędzi, 280 budynków, NMT missing 0 (127,15–160,61 m), orto 8192², origin z=132,52.
+- Krok 3 (commit `9498a5f456`). Slot heavy zajęty/zwolniony. `build_world --context --refresh-restrictions` EXIT 0 (64 GLB, 386 MiB High/123 Low, KRTG 0,7 KB, walls 0, consistency 0 na trasie), `--check-route` OK (5 węzłów), export-route 649 pkt/1296,1 m; testy budżetowe 4 pliki **77 passed EXIT 0** (`tests.log`).
+- Krok 4 (commit `604b2ae942`). Audyt (`audit.py`→audit.json): szew E x=772875 way 337082072 dokładnie w (772875,0; 625511,7); szew N y=625919 way 337082072 w (772644,1; 625919,0) + tertiary 250616282 (DW671) w (771201,8; 625919,0); tylko maxaxleload=11.5 na DK8, 0 relacji restriction, 0 mostów, 0 budów; kafel w nagłówku PBF. Topview 6/6 zgodne z orto (obejrzane PNG/JPG). `junction_checks.authored.json` + meta route.bytes.
+- Krok 5 (commit `b73a8d0adc`). ADR 1017 (`docs/adr/1017-dk8-korycin-16.md`), WYNIKI.md w `artifacts/tile-dk8-korycin-16-s25/` (worktree + kopia do repo głównego).
+- Następny krok dla lidera: `git merge --no-ff tile-dk8-korycin-16-s25`; po uzgodnieniu import Win64: `pwsh scripts/import-region.ps1 -Region dk8-korycin-16` (slot heavy) → `pwsh scripts/visual-qa.ps1 -Scene World_dk8-korycin-16_High -Tier High -Lighting clear|overcast -OutputDir artifacts/tile-dk8-korycin-16-s25/vqa` (odbiór playera OCZEKUJĄCY).
 
 ## codex-g121-b9706-s25 · B-9706 Nacisk na skrzynie
 
