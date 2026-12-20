@@ -1,7 +1,8 @@
 ## tile-dw670-12-s25 · DW670 Goniądz → okolice Suchowoli, odcinek 12
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06, ADR 0203/0166/0209/0960 i plan Data/Plans/d67-etap6/PLAN.md. Gałąź tile-dw670-12-s25, worktree własny. Region dw670-12 definition_only, bbox [760587 636159 762635 638207], kotwica 761611 637183, powiat 2008 (TERYT), komórka (-8,20). Brak sources.authored.json → brak pinu NMT, użyję --offline-index. Junctiony Data/raw/{derived,gugik,osm} = Junction do main (sprawdzone, izolacja OK). Cache F:\kamion-archiwum\cache-prep\dw670-12 tylko do odczytu (18 plików: 4 NMT 2025, 4 ORTO 2025, PBF podlaskie-261108, BDOT10k/LoD1-2024/LoD2-2017 dla 2001/2008/2011). Sąsiedzi: dw670-11 definition_only (szew W tylko vs plan), dw670-13 zbudowany (szew N do porównania). ADR 1031 jeszcze nie istnieje — do utworzenia.
-- Następny krok: pwsh -File artifacts/tile-dw670-12-s25/stage.ps1 -CheckOnly
+- Krok 2. Staging prywatny (`artifacts/tile-dw670-12-s25/stage.ps1`): CheckOnly 18/18 SHA256+size zgodne z `Data/SourceManifests`; odpięte junctiony `Data/raw/{gugik,osm,derived}` (rmdir/[IO.Directory]::Delete, main nietknięty — pozostałe junctiony fab/gugik-wave21/mapillary/nmt-grajewo-2025/refs/cc0 nietknięte); skopiowane 18/18 plików z cache F: + kesz OSM `bialystok_layers_0ff26cd42f175a57_22af2a80_08db630d_v1.pkl` (101898964 B) do prywatnego derived. Weryfikacja po kopii: matched=18, mismatches=0 (`staging_sha256.json`). Nic nie zapisano do wspólnych junctionów.
+- Następny krok: pwsh -NoProfile -Command "Set-Location '<worktree>'; cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region dw670-12" (log do artifacts/tile-dw670-12-s25/ingest.log)
 
 ## tile-dk65-grajewo-15-s25 · DK65 Mońki – Grajewo, odcinek 15
 
