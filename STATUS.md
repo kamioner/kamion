@@ -8929,3 +8929,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 
 B-10601. Model przydziela sztuki według CourtId i ID ordinal, liczy braki osobno dla kortów.
 Dalej przygotować testy i próbę przez dotnet new console -o artifacts/codex-g130-b10601-s25/proba --no-restore
+B-10601. Dodano 6 przypadków NUnit EditMode.
+Dalej: dotnet run --project artifacts/codex-g130-b10601-s25/proba
