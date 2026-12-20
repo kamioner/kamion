@@ -9016,3 +9016,6 @@ Następnie `wgpy.cmd tools/worldgen/roads/build_world.py --region dk65-grajewo-0
 
 ### tile-dk65-grajewo-04-s25 — Szwy w obu kierunkach i sześć kamer QA na osi
 Następnie `wgpy.cmd tools/worldgen/roads/build_world.py --region dk65-grajewo-04 --check-route`
+
+### tile-dk65-grajewo-04-s25 — Check-route OK
+Następnie `wgpy.cmd tools/worldgen/roads/build_world.py --region dk65-grajewo-04 --context --refresh-restrictions`
