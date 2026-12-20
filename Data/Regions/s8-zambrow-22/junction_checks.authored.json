@@ -1,0 +1,78 @@
+{
+ "schema": "truck-sim-pl/junction-checks/1",
+ "provenance": "wygenerowane przez artifacts/tile-s8-zambrow-22-s25/check_routes.py z roads.graph.json (szwy planu d67-etap8 + mosty + węzły łącznic S8); EPSG:2180.",
+ "junctions": [
+  {
+   "id": "seam_n_s8-zambrow-21_bridges_dab",
+   "center_2180": [
+    721420.0,
+    576767.0
+   ],
+   "size_m": 260,
+   "note": "szew 21/22 (N, y=576767): pomosty S8 w253656373 (2.3m) i w253656365 (14.1m) oraz tertiary w253656392 nad rzeka Dab"
+  },
+  {
+   "id": "seam_w_s8-zambrow-23",
+   "center_2180": [
+    719627.0,
+    576002.0
+   ],
+   "size_m": 260,
+   "note": "szew 22/23 (W, x=719627): jezdnie S8 w186421948 (tam) i w190633579 (powrot)"
+  },
+  {
+   "id": "bridges_s8_253656360_253656366",
+   "center_2180": [
+    720877.2,
+    576449.57
+   ],
+   "size_m": 260,
+   "note": "wiadukty S8 w253656360 (48.7m, 2p) i w253656366 (48.0m, 3p)"
+  },
+  {
+   "id": "bridges_s8_186421947_186421945",
+   "center_2180": [
+    720665.01,
+    576372.61
+   ],
+   "size_m": 260,
+   "note": "wiadukty S8 w186421947 (41.0m, 3p) i w186421945 (41.4m, 2p)"
+  },
+  {
+   "id": "s8_link_n13251997971",
+   "center_2180": [
+    720826.78,
+    576424.67
+   ],
+   "size_m": 220,
+   "note": "włączenie/wyłączenie łącznicy S8 w n13251997971"
+  },
+  {
+   "id": "s8_link_n1942878627",
+   "center_2180": [
+    720496.09,
+    576306.08
+   ],
+   "size_m": 220,
+   "note": "włączenie/wyłączenie łącznicy S8 w n1942878627"
+  },
+  {
+   "id": "s8_link_n1949607729",
+   "center_2180": [
+    720303.56,
+    576248.33
+   ],
+   "size_m": 220,
+   "note": "włączenie/wyłączenie łącznicy S8 w n1949607729"
+  },
+  {
+   "id": "s8_link_n1949607747",
+   "center_2180": [
+    720539.05,
+    576333.04
+   ],
+   "size_m": 220,
+   "note": "włączenie/wyłączenie łącznicy S8 w n1949607747"
+  }
+ ]
+}
