@@ -8987,3 +8987,5 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 B-10713 WIP – Replay, walidacja i stan po poprawnym prefiksie. Dalej: dotnet new console -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g131-b10713-s25/proba --no-restore
 
 B-10713 WIP – 6 przypadków NUnit. Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g131-b10713-s25/proba -c Release
+
+B-10713 WIP – izolacja błędów manifestu, offline 53/53. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py

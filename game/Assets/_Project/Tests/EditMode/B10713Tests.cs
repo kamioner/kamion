@@ -70,14 +70,14 @@ namespace Game.Tests.EditMode
         public void RejectInvalidManifestAndSites()
         {
             Assert.AreEqual(Outcome.InvalidData, Replay(Pallets, null, items, moves).Status);
-            Assert.AreEqual(Outcome.InvalidData, Replay(Pallets, new[] { "A", "A" }, new Item[0], moves).Status);
-            Assert.AreEqual(Outcome.InvalidData, Replay(Pallets, sites, new[] { items[0], items[0] }, moves).Status);
+            Assert.AreEqual(Outcome.InvalidData, Replay(Pallets, new[] { "A", "A" }, new Item[0], new Transfer[0]).Status);
+            Assert.AreEqual(Outcome.InvalidData, Replay(Pallets, sites, new[] { items[0], items[0] }, new Transfer[0]).Status);
             foreach (var item in new[]
             {
                 new Item(" ", Kind.LensCap, "A"), new Item("z", (Kind)99, "A"),
                 new Item("z", Kind.RainFilter, "missing")
             })
-                Assert.AreEqual(Outcome.InvalidData, Replay(Pallets, sites, new[] { item }, moves).Status);
+                Assert.AreEqual(Outcome.InvalidData, Replay(Pallets, sites, new[] { item }, new Transfer[0]).Status);
         }
 
         [Test]
