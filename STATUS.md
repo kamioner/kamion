@@ -8989,3 +8989,5 @@ Model szczytu i dowozu z kontrolą CargoFit gotowy.
 Następny krok: dotnet new console -o artifacts/codex-g132-b10806-s25/proba --no-restore
 Dodano 4 przypadki NUnit EditMode B10806Tests.
 Następny krok: dotnet run --project artifacts/codex-g132-b10806-s25/proba -c Release
+Offline 51/51 asercji, GIS 77/77. Unity UNVERIFIED do odbioru fali.
+Następny krok lidera: git diff --stat eb70e63e0d456469f975cf54a8dd9b84dc025d42 codex-g132-b10806-s25
