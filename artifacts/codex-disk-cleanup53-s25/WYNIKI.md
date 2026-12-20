@@ -85,3 +85,15 @@ D:\kamion-archive i D:\kamion-backup — brak katalogów.
 ~~~
 ## Usunięte przez rmwt.ps1
 - D:\kamion-wt\codex-petla-07-s25 — 6248418275 B. Czysty stan, exit=0, przodek main. Zachowano gałąź.
+## Osierocone katalogi
+- Usunięto C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-disk-cleanup51-s25 — 1939894928 B.
+- Usunięto C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-produkty44-s25 — 1924860359 B.
+- Usunięto E:\kamion-wt\codex-g115-b9114-s25 — 827848330 B.
+- Usunięto E:\kamion-wt\codex-g127-b11114-s25 — 4174448870 B.
+- Usunięto E:\kamion-wt\codex-g129-b10502-s25 — 3821090302 B.
+- Usunięto E:\kamion-wt\codex-g133-b10909-s25 — 1236154304 B.
+- Usunięto E:\kamion-wt\codex-g133-b10910-s25 — 1083497369 B.
+- Usunięto E:\kamion-wt\codex-g133-b10914-s25 — 564609674 B.
+- Usunięto E:\kamion-wt\codex-game-triage132-s25 — 4033034185 B.
+- Usunięto E:\kamion-wt\codex-korytarze-dokoncz-s25 — 3072945211 B.
+- Usunięto E:\kamion-wt\tile-dk19-sokolka-16-s25 — 6452778915 B.
