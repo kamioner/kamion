@@ -8957,3 +8957,6 @@ Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-a
 
 ### codex-g122-b9815-s25 — Wznowienie: gałąź już scalona do main (7d6cc54cfa); potwierdzono 53 asercje offline (.NET), unikalne GUID .meta i zgodność LF z proba/. Bez zmian kodu; Unity UNVERIFIED (D107).
 Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (zbiorczy odbiór fali)
+
+B-10506 • Model JudoBibPeak, zwroty przed wydaniami, sumy Int64 i kontrola palet.
+Następnie: Get-Content game/Assets/_Project/Gameplay/JudoBibPeak.cs (przygotowanie prób).
