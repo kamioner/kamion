@@ -87,3 +87,17 @@ Fast-forward do eb70e63e0d. Pomiary w bajtach logicznych bez punktów ponownej a
 - 6180893592 B D:\kamion-wt\codex-g129-b10515-s25
 - 6180891737 B D:\kamion-wt\codex-g129-b10514-s25
 - 6182965079 B D:\kamion-wt\codex-g129-b10513-s25
+- 6181364982 B C:\kamion-wt\codex-g133-b10907-s25
+- 6180898177 B C:\kamion-wt\codex-g133-b10905-s25
+- 6180893566 B C:\kamion-wt\codex-g133-b10904-s25
+- 6182970666 B C:\kamion-wt\codex-g133-b10903-s25
+- 6180884723 B C:\kamion-wt\codex-g133-b10902-s25
+- 6180886186 B C:\kamion-wt\codex-g133-b10901-s25
+- 6182968061 B C:\kamion-wt\codex-g132-b10815-s25
+- 6181346150 B C:\kamion-wt\codex-g132-b10814-s25
+- 6180893017 B C:\kamion-wt\codex-g132-b10813-s25
+- 6180887222 B C:\kamion-wt\codex-g132-b10812-s25
+- 6183063049 B C:\kamion-wt\codex-g132-b10810-s25
+- 6181348391 B C:\kamion-wt\codex-g132-b10808-s25
+- 6180886500 B C:\kamion-wt\codex-g132-b10807-s25
+- 6180885148 B C:\kamion-wt\codex-g132-b10804-s25
