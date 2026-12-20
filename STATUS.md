@@ -9037,3 +9037,6 @@ Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-k
 
 Etap 3 — 2390 BLOCKED z logów, 4107 z 4136 w kontroli źródeł. Tabele logs.csv i before.csv.
 Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ktl/fetch_s25.py C:/Users/matma/Documents/Claude/kamion/artifacts/codex-etap3-dane-s25
+
+BDOT10k — zweryfikowano 18 ZIP i rozpakowano 72 warstwy dla KTL.
+Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ktl/fetch_s25.py C:/Users/matma/Documents/Claude/kamion/artifacts/codex-etap3-dane-s25 probe
