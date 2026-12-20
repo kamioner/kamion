@@ -1,5 +1,11 @@
 ## tile-dk8-korycin-09-s25 · DK8 Katrynka → Korycin odcinek 8 (ADR 1010)
 
+- Krok 4 (commit `6e525ee7b6`). Krok 5: testy budżetowe `wgpy.ps1 -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` → **75 passed, 2 skipped w 96,27 s** (`artifacts/tile-dk8-korycin-09-s25/pytest_gis.log`).
+- Krok 6 (commit w toku). `qa_report.py` exit 0 (PNG w `docs/reports/map/dk8-korycin-09_*`, obejrzane): teren 134,73–163,21 m missing 0, budynki 243 (LoD1 205, BDOT storeys 24, default 14; p50 4,84 m, max 9,48 m), DK8 wyrównanie OSM–orto mediana 1,38 m (IQR 2,38), BDOT dist 0,36 m — WORKING_VALUE. `junction_checks.authored.json` (8 widoków: 6 skrzyżowań + oba szwy) → `junction_topview.py` exit 0, wszystkie 8 JPG obejrzane: DK8 ciągła 2-pasowa przez oba szwy, skrzyżowania i zabudowa zgodne z ortofoto. Import Win64 + visual-qa High clear/overcast — OCZEKUJE na uzgodnienie z liderem (bez importu).
+- Następny krok: ADR 1010 + `artifacts/tile-dk8-korycin-09-s25/WYNIKI.md`, kopiowanie dowodów do `C:\Users\matma\Documents\Claude\kamion\artifacts\tile-dk8-korycin-09-s25\`, końcowy commit.
+
+## tile-dk8-korycin-09-s25 · DK8 Katrynka → Korycin odcinek 8 (ADR 1010)
+
 - Krok 3 (commit `d2202ab7b5`). Krok 4 (commit w toku). Slot heavy 4/5 zajęty/zwolniony. `build_world.py --region dk8-korycin-09 --context --refresh-restrictions` exit 0 w 537 s: 64 chunki GLB 372 MiB High / 115 MiB Low, 14 łańcuchów, 270 instancji, 8 kamer (4 route + orto + 4 krawędzie), 0 mostów, turn_restrictions 0 relacji, terrain walls 0, road consistency 1 `lane_blind_end` POZA trasą (way 223595135), far_field High 83 627 / Low 8 408 tris. KRTG route.bytes 3,1 KB wygenerowany, NIE commitowany (ADR 0166). `export-route.py` exit 0: 427 pkt / 852 m → `route_start.json`. `Data/SourceManifests/dk8-korycin-09-far-field.manifest.json` wygenerowany.
 - Następny krok: `pwsh -NoProfile -File artifacts/tile-dk8-korycin-09-s25/wgpy.ps1 -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` (cwd worktree, czekać na koniec), potem qa_report + junction_topview i obejrzenie PNG.
 
