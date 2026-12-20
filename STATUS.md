@@ -8960,3 +8960,6 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 B-11109 · Model wyboru rampy, jedno okno na ID, nakładające się rezerwacje dozwolone.
 Dalej: Get-Content game/Assets/_Project/Gameplay/DartsVenueDockSlot.cs
+
+B-11109 · 7 przypadków NUnit EditMode, kopie źródeł do próby offline.
+Dalej: dotnet new console -o artifacts/codex-g127-b11109-s25/proba --no-restore
