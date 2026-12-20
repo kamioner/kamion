@@ -9014,3 +9014,6 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 ## codex-ktl-eksport-023-s25 — weryfikacja
 100 ID w tiles.txt. Brak Q4-08 i końca planu (check_offline.py). Eksport wstrzymany.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ktl/export_batch.py --check --list-file artifacts/codex-ktl-eksport-023-s25/tiles.txt
+
+KTL 023 — --check 36,194 s, 99 BLOCKED, gotowy podlaskie-096-095. Bez zapisu na F:.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
