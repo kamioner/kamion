@@ -8929,3 +8929,4 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 
 - B-11010 model gotowy. Dalej `dotnet build C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g134-b11010-s25\proba` po dodaniu prób.
 - B-11010 dodano 6 prób EditMode. Dalej `dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g134-b11010-s25\proba`.
+- B-11010 offline 42/42, GIS 77/77. Lider po integracji fali uruchamia `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` i sprawdza XML Game.Tests.EditMode.B11010Tests (6).
