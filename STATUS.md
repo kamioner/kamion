@@ -8930,3 +8930,7 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 ### codex-game-triage124-s25 — wznowienie
 Fast-forward do fb5a21600b. S119 już w main, 15/15 kart i rezerwacji, 60 różnych ścieżek, 13 w kolejkach i 2 starty. Bez duplikatów.
 Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+### codex-game-triage124-s25 — zakończenie
+GIS 77/77 w 404,50 s. Brak kolizji z 90 wykazami. Raport i dowody w artifacts/codex-game-triage124-s25/. Odbiór Unity D107 po implementacji.
+Następny krok lidera po scaleniu implementacji — git ls-tree -r --name-only HEAD -- game/Assets/_Project | Select-String 'Curling|B100(0[1-9]|1[0-5])Tests'
