@@ -1,0 +1,94 @@
+{
+ "by_kind": {
+  "lane_blind_end": 3
+ },
+ "cases": [
+  {
+   "chain": "c:w1333734412:839430765-839430474",
+   "dist_from_stop_m": 5.6,
+   "e": 221.86,
+   "junction": "j:n2211399048",
+   "kind": "lane_blind_end",
+   "lane": 0,
+   "lanes_in": 1,
+   "lanes_out": 1,
+   "lat": 53.2654694,
+   "lon": 23.142856,
+   "n": -472.12,
+   "on_route": false,
+   "osm_ways": [
+    211136825,
+    211136824,
+    1333734412
+   ],
+   "to_chain": "c:w1333734411:2211399048-2211399060",
+   "turn_lanes": null,
+   "what": "kerb"
+  },
+  {
+   "chain": "c:w211117766:2211231969-2211231978",
+   "dist_from_stop_m": 5.5,
+   "e": 256.12,
+   "junction": "j:n2211231967",
+   "kind": "lane_blind_end",
+   "lane": 0,
+   "lanes_in": 1,
+   "lanes_out": 1,
+   "lat": 53.2771682,
+   "lon": 23.1445034,
+   "n": 834.34,
+   "on_route": false,
+   "osm_ways": [
+    211117766
+   ],
+   "to_chain": "c:w211117768:9350676524-2211231967",
+   "turn_lanes": null,
+   "what": "kerb"
+  },
+  {
+   "chain": "c:w211117768:9350676524-2211231967",
+   "dist_from_stop_m": 4.1,
+   "e": 280.07,
+   "junction": "j:n2211231967",
+   "kind": "lane_blind_end",
+   "lane": 0,
+   "lanes_in": 1,
+   "lanes_out": 1,
+   "lat": 53.27713,
+   "lon": 23.1448592,
+   "n": 831.48,
+   "on_route": false,
+   "osm_ways": [
+    211117768
+   ],
+   "to_chain": "c:w211117766:2211231969-2211231978",
+   "turn_lanes": null,
+   "what": "kerb"
+  }
+ ],
+ "count": 3,
+ "frame": "e, n = local metres (EPSG:2180 minus region origin); lat, lon = WGS84",
+ "on_route": {},
+ "params": {
+  "dz_m": 0.8,
+  "kerb_ring_m": 0.3,
+  "lane_inset_m": 0.45,
+  "outbound_end_margin_m": 1.0,
+  "outbound_probe_m": 3.0,
+  "prop_inset_m": 0.2,
+  "station_m": 2.0,
+  "through_deg": 35.0
+ },
+ "region": "dk8-korycin-04",
+ "route_band_m": 30.0,
+ "route_segments_s_m": null,
+ "schema": "truck-sim-pl/road-consistency-qa/1",
+ "stats": {
+  "approach_lanes": 88,
+  "kerb_tris": 22243,
+  "lane_samples": 25512,
+  "lane_samples_beyond_tile": 10,
+  "marking_tris": 2415,
+  "props_checked": 377
+ }
+}
