@@ -1,0 +1,30 @@
+{
+ "schema": "truck-sim-pl/place-cameras/1",
+ "provenance": "authored_override ADR 0971, OSM w278995108 (c) OpenStreetMap contributors ODbL. WORKING_VALUE: pozycje 150 m od szwu na osi DK19 (odcinek 510,41 m), parametry kamer wg ADR 0209/0970.",
+ "cameras": [
+  {
+   "id": "dk19_west",
+   "pos_en": [
+    -918.791,
+    766.566
+   ],
+   "heading_deg": 224.42,
+   "eye_m": 2.5,
+   "fov_deg": 60,
+   "pitch_deg": -2,
+   "note": "DK19 w strone szwu 11 (dk19-sokolka-11)"
+  },
+  {
+   "id": "dk19_north",
+   "pos_en": [
+    -771.519,
+    916.845
+   ],
+   "heading_deg": 44.42,
+   "eye_m": 2.5,
+   "fov_deg": 60,
+   "pitch_deg": -2,
+   "note": "DK19 w strone szwu 13 (dk19-sokolka-13)"
+  }
+ ]
+}
