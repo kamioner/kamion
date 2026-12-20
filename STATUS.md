@@ -9019,3 +9019,6 @@ Następnie `wgpy.cmd tools/worldgen/roads/build_world.py --region dk65-grajewo-0
 
 ### tile-dk65-grajewo-04-s25 — Check-route OK
 Następnie `wgpy.cmd tools/worldgen/roads/build_world.py --region dk65-grajewo-04 --context --refresh-restrictions`
+
+### tile-dk65-grajewo-04-s25 — Świat 64 GLB, kontrola drogi bez uwag na trasie
+Następnie `wgpy.cmd scripts/export-route.py --region dk65-grajewo-04`
