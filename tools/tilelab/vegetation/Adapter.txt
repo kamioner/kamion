@@ -1,0 +1,558 @@
+        [Serializable]
+        public sealed class TreeProtoDef
+        {
+            public string name;
+            public float href;
+            public float sink;
+            public bool castShadow;
+            public bool isFloor;
+            public Mesh[] lods;
+            public int[] matStarts;
+            public float[] lodEndM;
+            public float fadeBand;
+        }
+
+        public Material sky;
+        public Texture2D clouds;
+        public Mesh[] props;
+        public string[] propNames;
+        public Material[] propMaterials;
+        public int[] propMaterialStart;
+        public TreeProtoDef[] trees;
+        public Material[] treeMaterials;
+        public Mesh[] farMeshes;
+        public Material farMaterial;
+        public Material vergeMaterial;
+
+        struct RoadSpan
+        {
+            public Vector3 a, b, side;
+            public float half;
+            public int kind;
+            public int edgeIndex;
+            public float chain;
+        }
+
+        readonly List<RoadSpan> roadSpans = new();
+        int[] nmtSteps, nmtOffsets;
+        byte[] nmtBytes;
+        GameObject vergeHost;
+        int vergeCards, vergeTris, farTris;
+
+        WorldInstanceSet visible;
+        readonly Plane[] planes = new Plane[6];
+        // Per prototype, per LOD
+        Matrix4x4[][][] batches;
+        int[][] counts;
+        bool[] protoIsTree;
+        float[] protoSink;
+        bool[] protoCastShadow;
+        float[][] protoLodEnds;
+        float[] protoFadeBand;
+        Camera view;
+
+        // Per-frame telemetry
+        int statLod0, statLod1, statLod2, statFadePairs, statTreeTris, statPropTris, statDraws;
+
+        void PrepareTrees()
+        {
+            int nTree = trees.Length;
+            int nProp = props.Length;
+            int size = nTree + nProp;
+            batches = new Matrix4x4[size][][];
+            counts = new int[size][];
+            protoIsTree = new bool[size];
+            protoSink = new float[size];
+            protoCastShadow = new bool[size];
+            protoLodEnds = new float[size][];
+            protoFadeBand = new float[size];
+
+            library = ScriptableObject.CreateInstance<WorldInstanceSet>();
+            library.prototypes = new WorldInstanceSet.Prototype[size];
+            library.materials = new Material[treeMaterials.Length + propMaterials.Length];
+            for (int i = 0; i < treeMaterials.Length; i++) library.materials[i] = treeMaterials[i];
+            for (int i = 0; i < propMaterials.Length; i++) library.materials[treeMaterials.Length + i] = propMaterials[i];
+
+            for (int i = 0; i < nTree; i++)
+            {
+                var def = trees[i];
+                int nLods = def.lods.Length;
+                library.prototypes[i] = new WorldInstanceSet.Prototype {
+                    name = def.name,
+                    lods = def.lods,
+                    materialStart = def.matStarts,
+                    lodEndM = def.lodEndM
+                };
+                batches[i] = new Matrix4x4[nLods][];
+                counts[i] = new int[nLods];
+                for (int l = 0; l < nLods; l++) batches[i][l] = new Matrix4x4[1023];
+                protoIsTree[i] = true;
+                protoSink[i] = def.sink;
+                protoCastShadow[i] = def.castShadow;
+                protoLodEnds[i] = def.lodEndM;
+                protoFadeBand[i] = def.fadeBand;
+            }
+            for (int p = 0; p < nProp; p++)
+            {
+                int i = nTree + p;
+                var mesh = props[p];
+                int start = treeMaterials.Length + propMaterialStart[p];
+                library.prototypes[i] = new WorldInstanceSet.Prototype {
+                    name = (propNames != null && p < propNames.Length) ? propNames[p] : mesh.name,
+                    lods = new[] { mesh },
+                    materialStart = new[] { start },
+                    lodEndM = new[] { 1500f }
+                };
+                batches[i] = new[] { new Matrix4x4[1023] };
+                counts[i] = new int[1];
+                protoIsTree[i] = false;
+                protoSink[i] = 0f;
+                protoCastShadow[i] = false;
+                protoLodEnds[i] = new[] { 1500f };
+                protoFadeBand[i] = 0f;
+            }
+        }
+
+        void CaptureRoadSpans(BinaryReader input, long startPos, int edges)
+        {
+            long save = input.BaseStream.Position;
+            input.BaseStream.Position = startPos;
+            roadSpans.Clear();
+            for (int i = 0; i < edges; i++)
+            {
+                int flags = input.ReadByte();
+                int kind = flags & 3;
+                if (kind == 1) input.ReadUInt16();
+                input.ReadUInt32(); // node pair
+                float half = input.ReadUInt16() * 0.005f;
+                int count = input.ReadUInt16();
+                var a = Geometry.Point(input);
+                float chain = 0f;
+                for (int j = 1; j < count; j++)
+                {
+                    var b = Geometry.Point(input);
+                    var dir = b - a;
+                    float len = Mathf.Sqrt(dir.x * dir.x + dir.z * dir.z);
+                    if (len > 0.01f)
+                    {
+                        var side = Vector3.Cross(Vector3.up, dir).normalized * half;
+                        roadSpans.Add(new RoadSpan { a = a, b = b, side = side, half = half, kind = kind, edgeIndex = i, chain = chain });
+                        chain += len;
+                    }
+                    a = b;
+                }
+            }
+            input.BaseStream.Position = save;
+        }
+
+        float SampleNmtY(float x, float z)
+        {
+            // Tile is [-1024..1024] E (x), [1024..-1024] N (z)
+            float fx = Mathf.Clamp(x + 1024f, 0f, 2047.999f);
+            float fz = Mathf.Clamp(1024f - z, 0f, 2047.999f);
+            int px = Mathf.Clamp((int)(fx / 64f), 0, 31);
+            int py = Mathf.Clamp((int)(fz / 64f), 0, 31);
+            int patch = py * 32 + px;
+            int step = nmtSteps[patch];
+            int w = 64 / step + 1;
+            int off = nmtOffsets[patch];
+            float lx = (fx - px * 64f) / step;
+            float lz = (fz - py * 64f) / step;
+            int i0 = Mathf.Clamp((int)lx, 0, w - 2);
+            int j0 = Mathf.Clamp((int)lz, 0, w - 2);
+            float tx = lx - i0, tz = lz - j0;
+            float ReadH(int i, int j) {
+                int bIdx = (off + j * w + i) * 2;
+                return (nmtBytes[bIdx] | (nmtBytes[bIdx + 1] << 8)) * 0.01f;
+            }
+            float h00 = ReadH(i0, j0), h10 = ReadH(i0 + 1, j0);
+            float h01 = ReadH(i0, j0 + 1), h11 = ReadH(i0 + 1, j0 + 1);
+            return Mathf.Lerp(Mathf.Lerp(h00, h10, tx), Mathf.Lerp(h01, h11, tx), tz);
+        }
+
+        static uint Hash(uint a, uint b, uint c)
+        {
+            uint h = a * 1597334677u ^ b * 3812015801u ^ c * 2246822519u;
+            h ^= h >> 16; h *= 2246822519u; h ^= h >> 13;
+            return h;
+        }
+        static float H01(uint h) => (h & 0xFFFFFFu) / 16777215f;
+
+        void BuildVergeFlora()
+        {
+            if (vergeHost != null) Destroy(vergeHost);
+            // Spatial grid (16 m cells) of road segments for fast overlap check so no tuft spawns on asphalt.
+            const float cell = 16f;
+            var grid = new Dictionary<long, List<RoadSpan>>();
+            long Key(int cx, int cz) => ((long)cx << 32) ^ (uint)cz;
+            foreach (var sp in roadSpans)
+            {
+                if (sp.kind != 1 && sp.kind != 2) continue;
+                float pad = sp.half + 1.0f;
+                int x0 = Mathf.FloorToInt((Mathf.Min(sp.a.x, sp.b.x) - pad) / cell);
+                int x1 = Mathf.FloorToInt((Mathf.Max(sp.a.x, sp.b.x) + pad) / cell);
+                int z0 = Mathf.FloorToInt((Mathf.Min(sp.a.z, sp.b.z) - pad) / cell);
+                int z1 = Mathf.FloorToInt((Mathf.Max(sp.a.z, sp.b.z) + pad) / cell);
+                for (int cx = x0; cx <= x1; cx++)
+                for (int cz = z0; cz <= z1; cz++)
+                {
+                    long k = Key(cx, cz);
+                    if (!grid.TryGetValue(k, out var list)) grid[k] = list = new List<RoadSpan>();
+                    list.Add(sp);
+                }
+            }
+
+            bool NearRoad(Vector3 p, float extra)
+            {
+                int cx = Mathf.FloorToInt(p.x / cell), cz = Mathf.FloorToInt(p.z / cell);
+                if (!grid.TryGetValue(Key(cx, cz), out var list)) return false;
+                foreach (var sp in list)
+                {
+                    float dx = sp.b.x - sp.a.x, dz = sp.b.z - sp.a.z;
+                    float len2 = dx * dx + dz * dz;
+                    if (len2 < 1e-4f) continue;
+                    float t = Mathf.Clamp01(((p.x - sp.a.x) * dx + (p.z - sp.a.z) * dz) / len2);
+                    float px = sp.a.x + dx * t - p.x, pz = sp.a.z + dz * t - p.z;
+                    float lim = sp.half + extra;
+                    if (px * px + pz * pz < lim * lim) return true;
+                }
+                return false;
+            }
+
+            var verts = new List<Vector3>(32768);
+            var norms = new List<Vector3>(32768);
+            var uvs = new List<Vector2>(32768);
+            var cols = new List<Color>(32768);
+            var tris = new List<int>(49152);
+            vergeCards = 0;
+
+            void AddCard(Vector3 foot, Vector3 right, float w, float h, int colIdx, bool tall, float tone)
+            {
+                // verge_atlas.py: V_SHORT = (0, 0.25), V_TALL = (0.25, 0.5), 8 cells across
+                float u0 = colIdx / 8f + 0.002f;
+                float u1 = (colIdx + 1) / 8f - 0.002f;
+                float v0 = (tall ? 0.25f : 0.0f) + 0.004f;
+                float v1 = (tall ? 0.50f : 0.25f) - 0.004f;
+                Vector3 r = right * (w * 0.5f);
+                Vector3 up = new Vector3(0f, h, 0f);
+                Vector3 n = Vector3.Cross(Vector3.up, right).normalized;
+                int k = verts.Count;
+                verts.Add(foot - r);
+                verts.Add(foot - r + up);
+                verts.Add(foot + r + up);
+                verts.Add(foot + r);
+                norms.Add(n); norms.Add(n); norms.Add(n); norms.Add(n);
+                uvs.Add(new Vector2(u0, v0));
+                uvs.Add(new Vector2(u0, v1));
+                uvs.Add(new Vector2(u1, v1));
+                uvs.Add(new Vector2(u1, v0));
+                Color c = new Color(tone, tone, tone, 1f);
+                cols.Add(c); cols.Add(c); cols.Add(c); cols.Add(c);
+                tris.Add(k); tris.Add(k + 1); tris.Add(k + 2);
+                tris.Add(k); tris.Add(k + 2); tris.Add(k + 3);
+                vergeCards++;
+            }
+
+            // Deterministic weighted picker mirroring verge_flora.py forms.
+            int PickShort(float r) =>
+                r < 0.34f ? 0 : r < 0.54f ? 1 : r < 0.66f ? 2 : r < 0.78f ? 3 :
+                r < 0.88f ? 4 : r < 0.94f ? 5 : r < 0.97f ? 6 : 7;
+            int PickTall(float r, uint colony)
+            {
+                if (colony % 11u == 0u && r < 0.35f) return 4; // tansy stand
+                if (colony % 13u == 0u && r < 0.35f) return 6; // mugwort stand
+                if (colony % 17u == 0u && r < 0.30f) return 3; // dock stand
+                return r < 0.34f ? 0 : r < 0.56f ? 1 : r < 0.74f ? 2 : r < 0.82f ? 5 :
+                       r < 0.88f ? 6 : r < 0.93f ? 4 : r < 0.97f ? 3 : 7;
+            }
+
+            foreach (var sp in roadSpans)
+            {
+                if (sp.kind != 1 && sp.kind != 2) continue;
+                bool rural = sp.kind == 1;
+                Vector3 fwd = sp.b - sp.a;
+                float len = Mathf.Sqrt(fwd.x * fwd.x + fwd.z * fwd.z);
+                if (len < 0.5f) continue;
+                fwd = new Vector3(fwd.x / len, 0f, fwd.z / len);
+                Vector3 outDir = sp.side.normalized;
+                float stepS = rural ? 0.85f : 1.9f; // WORKING_VALUE spacing along road
+                int nSteps = Mathf.Max(1, Mathf.CeilToInt(len / stepS));
+                for (int s = 0; s < nSteps; s++)
+                {
+                    float tBase = (s + 0.5f) / nSteps;
+                    float chainPos = sp.chain + tBase * len;
+                    uint colony = Hash((uint)sp.edgeIndex, (uint)Mathf.FloorToInt(chainPos / 16f), 71u);
+                    for (int side = -1; side <= 1; side += 2)
+                    {
+                        uint h0 = Hash((uint)sp.edgeIndex, (uint)Mathf.FloorToInt(chainPos * 10f), (uint)(side + 3));
+                        // Shoulder-edge low plant (keeps shoulder from looking like a ruler edge)
+                        float dt = (H01(h0) - 0.5f) * (0.8f / nSteps);
+                        float t = Mathf.Clamp01(tBase + dt);
+                        float offEdge = sp.half + (rural ? 0.55f + H01(Hash(h0, 1u, 11u)) * 1.15f : 0.42f + H01(Hash(h0, 1u, 11u)) * 0.70f);
+                        Vector3 pEdge = Vector3.Lerp(sp.a, sp.b, t) + outDir * (side * offEdge);
+                        if (!NearRoad(pEdge, rural ? 0.50f : 0.38f))
+                        {
+                            pEdge.y = SampleNmtY(pEdge.x, pEdge.z) - 0.04f;
+                            float yaw = H01(Hash(h0, 2u, 13u)) * Mathf.PI;
+                            // Orient cards predominantly across the road so the driver sees faces.
+                            Vector3 rDir = Vector3.Lerp(outDir, new Vector3(Mathf.Cos(yaw), 0f, Mathf.Sin(yaw)), 0.35f).normalized;
+                            float w = 0.48f + H01(Hash(h0, 3u, 17u)) * 0.48f;
+                            float h = 0.20f + H01(Hash(h0, 4u, 19u)) * 0.26f;
+                            float tone = 0.84f + H01(Hash(h0, 5u, 23u)) * 0.22f;
+                            AddCard(pEdge, rDir, w, h, PickShort(H01(Hash(h0, 6u, 29u))), false, tone);
+                        }
+
+                        if (!rural) continue;
+                        // Ditch front slope, bottom and back slope (tall grass/weeds/tansy/mugwort/dock)
+                        for (int z = 0; z < 2; z++)
+                        {
+                            uint hz = Hash(h0, (uint)(z + 10), 43u);
+                            if (H01(hz) > (z == 0 ? 0.88f : 0.74f)) continue;
+                            float offD = sp.half + (z == 0 ? 1.65f + H01(Hash(hz, 1u, 5u)) * 1.6f : 3.25f + H01(Hash(hz, 1u, 5u)) * 2.3f);
+                            Vector3 pD = Vector3.Lerp(sp.a, sp.b, t) + outDir * (side * offD);
+                            if (NearRoad(pD, 0.85f)) continue;
+                            pD.y = SampleNmtY(pD.x, pD.z) - 0.05f;
+                            float yaw = H01(Hash(hz, 2u, 7u)) * Mathf.PI;
+                            Vector3 rDir = new Vector3(Mathf.Cos(yaw), 0f, Mathf.Sin(yaw));
+                            rDir = Vector3.Lerp(outDir, rDir, 0.45f).normalized;
+                            float w = 0.54f + H01(Hash(hz, 3u, 9u)) * 0.56f;
+                            float h = (z == 0 ? 0.34f : 0.48f) + H01(Hash(hz, 4u, 11u)) * (z == 0 ? 0.38f : 0.48f);
+                            float tone = 0.82f + H01(Hash(hz, 5u, 13u)) * 0.22f;
+                            int cellIdx = PickTall(H01(Hash(hz, 6u, 15u)), colony);
+                            AddCard(pD, rDir, w, h, cellIdx, true, tone);
+                            // 32% cross-card for volume from above and from the side
+                            if (H01(Hash(hz, 7u, 17u)) < 0.32f)
+                            {
+                                Vector3 rCross = new Vector3(-rDir.z, 0f, rDir.x);
+                                AddCard(pD, rCross, w * 0.9f, h * 0.95f, cellIdx, true, tone * 0.95f);
+                            }
+                        }
+                    }
+                }
+            }
+
+            vergeTris = tris.Count / 3;
+            if (vergeTris == 0) return;
+            var mesh = new Mesh { name = "VergeFlora", indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };
+            mesh.SetVertices(verts);
+            mesh.SetNormals(norms);
+            mesh.SetUVs(0, uvs);
+            mesh.SetColors(cols);
+            mesh.SetTriangles(tris, 0);
+            mesh.RecalculateBounds();
+            vergeHost = new GameObject("VergeFlora");
+            vergeHost.transform.SetParent(transform, false);
+            vergeHost.AddComponent<MeshFilter>().sharedMesh = mesh;
+            var mr = vergeHost.AddComponent<MeshRenderer>();
+            mr.sharedMaterial = vergeMaterial;
+            mr.shadowCastingMode = ShadowCastingMode.Off;
+            mr.receiveShadows = true;
+            Debug.Log($"VERGE cards={vergeCards} tris={vergeTris} spans={roadSpans.Count}");
+        }
+
+        void BuildFarForest()
+        {
+            farTris = 0;
+            if (farMeshes == null || farMaterial == null) return;
+            foreach (var m in farMeshes)
+            {
+                var go = new GameObject("Far_" + m.name);
+                go.transform.SetParent(transform, false);
+                go.AddComponent<MeshFilter>().sharedMesh = m;
+                var mr = go.AddComponent<MeshRenderer>();
+                mr.sharedMaterial = farMaterial;
+                mr.shadowCastingMode = ShadowCastingMode.Off;
+                mr.receiveShadows = false;
+                farTris += m.triangles.Length / 3;
+            }
+            // Horizon ground apron sealing the seam between the 2048x2048 m tile edge and the far forest ring.
+            const int segs = 32;
+            const float inner = 1020f, outer = 1800f;
+            var av = new List<Vector3>();
+            var an = new List<Vector3>();
+            var ai = new List<int>();
+            void AddStrip(Vector3 p0, Vector3 p1, Vector3 dirOut)
+            {
+                int k0 = av.Count;
+                for (int s = 0; s <= segs; s++)
+                {
+                    float t = s / (float)segs;
+                    Vector3 b = Vector3.Lerp(p0, p1, t);
+                    b.y = SampleNmtY(b.x, b.z) - 0.35f;
+                    Vector3 o = b + dirOut * (outer - inner) + Vector3.down * 1.5f;
+                    av.Add(b); av.Add(o);
+                    an.Add(Vector3.up); an.Add(Vector3.up);
+                    if (s < segs)
+                    {
+                        int k = k0 + s * 2;
+                        ai.Add(k); ai.Add(k + 1); ai.Add(k + 2);
+                        ai.Add(k + 2); ai.Add(k + 1); ai.Add(k + 3);
+                    }
+                }
+            }
+            AddStrip(new Vector3(-inner, 0, inner), new Vector3(inner, 0, inner), Vector3.forward);
+            AddStrip(new Vector3(inner, 0, inner), new Vector3(inner, 0, -inner), Vector3.right);
+            AddStrip(new Vector3(inner, 0, -inner), new Vector3(-inner, 0, -inner), Vector3.back);
+            AddStrip(new Vector3(-inner, 0, -inner), new Vector3(-inner, 0, inner), Vector3.left);
+            var apronMesh = new Mesh { name = "FarApron" };
+            apronMesh.SetVertices(av);
+            apronMesh.SetNormals(an);
+            var ac = new Color[av.Count];
+            apronMesh.SetColors(ac);
+            apronMesh.SetTriangles(ai, 0);
+            apronMesh.RecalculateBounds();
+            var apron = new GameObject("FarApron");
+            apron.transform.SetParent(transform, false);
+            apron.AddComponent<MeshFilter>().sharedMesh = apronMesh;
+            var amr = apron.AddComponent<MeshRenderer>();
+            var aMat = new Material(ground);
+            aMat.SetFloat("_UseParcels", 0f);
+            amr.sharedMaterial = aMat;
+            amr.shadowCastingMode = ShadowCastingMode.Off;
+            amr.receiveShadows = false;
+            Debug.Log($"FAR_FOREST meshes={farMeshes.Length} tris={farTris} apron_tris={ai.Count/3}");
+        }
+
+        void LateUpdate()
+        {
+            if (!visible || !view) return;
+            GeometryUtility.CalculateFrustumPlanes(view, planes);
+            Vector3 cp = view.transform.position;
+            float far = view.farClipPlane;
+            for (int p = 0; p < counts.Length; p++) Array.Clear(counts[p], 0, counts[p].Length);
+            statLod0 = statLod1 = statLod2 = statFadePairs = statTreeTris = statPropTris = statDraws = 0;
+
+            foreach (var cell in visible.cells)
+            {
+                if (!GeometryUtility.TestPlanesAABB(planes, cell.bounds)) continue;
+                float dNear = Mathf.Sqrt(cell.bounds.SqrDistance(cp));
+                if (dNear > far) continue;
+                for (int j = cell.runStart; j < cell.runStart + cell.runCount; j++)
+                {
+                    var run = visible.runs[j];
+                    int p = run.prototype;
+                    if (!protoIsTree[p])
+                    {
+                        for (int i = 0; i < run.count; i++)
+                        {
+                            var mat = visible.matrices[run.start + i];
+                            batches[p][0][counts[p][0]++] = mat;
+                            if (counts[p][0] == 1023) { Draw(p, 0, 1023); counts[p][0] = 0; }
+                        }
+                        continue;
+                    }
+                    var ends = protoLodEnds[p];
+                    int nLods = ends.Length;
+                    float band = protoFadeBand[p];
+                    float f0s = ends[0] * (1f - band), e0 = ends[0];
+                    float f1s = nLods > 1 ? ends[1] * (1f - band) : 0f;
+                    float e1 = nLods > 1 ? ends[1] : ends[0];
+                    float cull = ends[nLods - 1];
+                    for (int i = 0; i < run.count; i++)
+                    {
+                        var mat = visible.matrices[run.start + i];
+                        float dx = mat.m03 - cp.x, dy = mat.m13 - cp.y, dz = mat.m23 - cp.z;
+                        float d = Mathf.Sqrt(dx * dx + dy * dy + dz * dz);
+                        if (d >= cull) continue;
+                        bool draw0 = d < e0;
+                        bool draw1 = nLods > 1 && d >= f0s && d < e1;
+                        bool draw2 = nLods > 2 && d >= f1s;
+                        if (draw0)
+                        {
+                            batches[p][0][counts[p][0]++] = mat;
+                            statLod0++;
+                            if (counts[p][0] == 1023) { Draw(p, 0, 1023); counts[p][0] = 0; }
+                        }
+                        if (draw1)
+                        {
+                            batches[p][1][counts[p][1]++] = mat;
+                            statLod1++;
+                            if (counts[p][1] == 1023) { Draw(p, 1, 1023); counts[p][1] = 0; }
+                        }
+                        if (draw2)
+                        {
+                            batches[p][2][counts[p][2]++] = mat;
+                            statLod2++;
+                            if (counts[p][2] == 1023) { Draw(p, 2, 1023); counts[p][2] = 0; }
+                        }
+                        if ((draw0 && draw1) || (draw1 && draw2)) statFadePairs++;
+                    }
+                }
+            }
+            for (int p = 0; p < counts.Length; p++)
+                for (int l = 0; l < counts[p].Length; l++)
+                    if (counts[p][l] > 0) Draw(p, l, counts[p][l]);
+        }
+
+        void Draw(int p, int lod, int n)
+        {
+            var proto = visible.prototypes[p];
+            var mesh = proto.lods[lod];
+            int start = proto.materialStart[lod];
+            bool shadow = protoCastShadow[p] && lod < 2;
+            var mode = shadow ? ShadowCastingMode.On : ShadowCastingMode.Off;
+            for (int s = 0; s < mesh.subMeshCount; s++)
+            {
+                Graphics.DrawMeshInstanced(mesh, s, visible.materials[start + s],
+                    batches[p][lod], n, null, mode, true, 0, null, LightProbeUsage.Off);
+                statDraws++;
+            }
+            int tris = (mesh.triangles.Length / 3) * n;
+            if (protoIsTree[p]) statTreeTris += tris;
+            else statPropTris += tris;
+        }
+
+        void Weather(bool clear, Camera cam, Light sun)
+        {
+            view = cam;
+            var preset = clear ? LightingPreset.CreateClear() : LightingPreset.CreateOvercast();
+            var model = preset.CreateModel();
+            sun.transform.rotation = Quaternion.LookRotation(-model.SunDirection);
+            var c = model.SunColor;
+            float peak = Mathf.Max(.001f, c.maxColorComponent);
+            sun.color = (c / peak).gamma;
+            // WORKING_VALUE: built-in gamma Lambert response, no URP tonemap.
+            sun.intensity = model.SunLightIntensity * peak * (clear ? .40f : .32f);
+            sun.shadows = clear ? LightShadows.Soft : LightShadows.Soft;
+            sun.shadowStrength = clear ? 0.65f : 0.25f;
+            sun.shadowBias = 0.08f;
+            sun.shadowNormalBias = 0.4f;
+            QualitySettings.shadowDistance = 130f;
+            QualitySettings.shadowCascades = 2;
+            RenderSettings.ambientMode = AmbientMode.Custom;
+            RenderSettings.ambientProbe = model.AmbientProbe(preset.groundAlbedo, 24, preset.ambientSkySaturation);
+            model.GetShaderParameters(out var y, out var x, out var yc, out var e, out var zen, out var misc);
+            sky.SetVector("_SkyPerezY", y);
+            sky.SetVector("_SkyPerezX", x);
+            sky.SetVector("_SkyPerezYc", yc);
+            sky.SetVector("_SkyPerezE", e);
+            sky.SetVector("_SkyZenith", zen);
+            sky.SetVector("_SkyMisc", misc);
+            sky.SetVector("_SkySunDir", model.SunDirection);
+            sky.SetVector("_SkySunColor", model.SunColor);
+            sky.SetVector("_SkyFogColor", model.HorizonColorExposed());
+            sky.SetVector("_SkyOvercastColor", model.AdaptedWhite);
+            sky.SetTexture("_SkyChroma", model.CreateChromaTexture());
+            sky.SetTexture("_KamionClearCloudTex", clouds);
+            sky.SetVector("_KamionCloud", new Vector4(preset.cloudContrast, 2, preset.cloudScale, 5));
+            if (!clear)
+            {
+                var az = new Vector2(model.SunDirection.x, model.SunDirection.z).normalized;
+                sky.SetTexture("_KamionCloudTex", CloudNoise.Texture);
+                sky.SetVector("_KamionCloudWind", new Vector4(0, 0, .37f, .11f));
+                sky.SetVector("_KamionCloudSun", new Vector4(az.x, az.y, 1.6f, .035f));
+            }
+            sky.SetMatrix("_KamionClearCloudRotation", Matrix4x4.identity);
+            sky.SetFloat("_KamionClearCloudPhoto", 1);
+            sky.SetFloat("_KamionClearCloudCover", preset.clearCloudCover);
+            sky.SetFloat("_KamionClearSkySaturation", preset.clearSkySaturation);
+            sky.SetVector("_KamionSkyCap", new Vector4(.72f, .94f, 1, 0));
+            RenderSettings.skybox = sky;
+            cam.clearFlags = CameraClearFlags.Skybox;
+            RenderSettings.fog = true;
+            RenderSettings.fogColor = model.HorizonColorExposed().gamma;
+            RenderSettings.fogMode = FogMode.Exponential;
+            RenderSettings.fogDensity = 3.912f / (1000 * preset.visibilityKm);
+            if (farMaterial != null) farMaterial.SetFloat("_FogDensity", RenderSettings.fogDensity);
+            Destroy(preset);
+        }
