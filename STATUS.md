@@ -8963,3 +8963,6 @@ Następnie: dotnet new console -o artifacts/codex-g127-b11101-s25/proba --no-res
 
 B-11101 — 5 przypadków NUnit, uporządkowanie odrzuceń ordinal.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/DartsBarrelWeight.cs,game/Assets/_Project/Gameplay/CargoFit.cs -Destination artifacts/codex-g127-b11101-s25/proba
+
+B-11101 — .NET 43/43, GIS 77/77, raport skopiowany. Unity UNVERIFIED do odbioru fali z XML.
+Następnie: Get-Content artifacts/codex-g127-b11101-s25/WYNIKI.md
