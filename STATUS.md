@@ -8926,3 +8926,8 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 - Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 - B-9806 zakończone. GIS 77/77. Raport artifacts/codex-g122-b9806-s25/WYNIKI.md. Unity UNVERIFIED.
 - Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML dla Game.Tests.EditMode.B9806Tests, 6 przypadków).
+
+## tile-s8-zambrow-08-s25 · s8-zambrow-08 (ADR 1054)
+
+- Krok 1–2. Przeczytano CLAUDE.md, AGENT-RULES.md, docs/06, ADR 0203/0166/0209/0960, plan d67-etap8. Odpięto junctiony `Data/raw/{derived,gugik,osm}` (`cmd /c rmdir`), utworzono prywatne katalogi i skopiowano cache `F:\kamion-archiwum\cache-prep\s8-zambrow-08` (gugik 536,66 MB, 17 plików; osm 74,32 MB, 1 plik). Zweryfikowano SHA-256 i rozmiary 18/18 plików względem manifestów (`ok=18 fail=0`). `ingest.py` dla regionu z kluczem `datasets` w `gugik-availability.json` odsyła wprost do `build_region.py --offline-index` (brak `sources.authored.json`).
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region s8-zambrow-08 --offline-index`
