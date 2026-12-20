@@ -8929,3 +8929,6 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 
 B-10004 — Model przydziela z bieżących stanów partii. Kolejny krok po dodaniu prób offline.
 dotnet run --project artifacts/codex-g124-b10004-s25/proba
+
+B-10004 — 5 prób offline, 23 asercje OK, GUID unikalne. Następnie budżety.
+cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
