@@ -1,3 +1,8 @@
+## tile-dk19-sokolka-05-s25 · DK19 Wasilków – Sokółka, odcinek 5
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, ADR 0203, 0166, 0209, 0960 oraz plan Data/Plans/d67-etap9/PLAN.md. Gałąź tile-dk19-sokolka-05-s25, HEAD 6a00adab7f. Region definition_only, bbox EPSG:2180 [783115, 605439, 785163, 607487], kotwica 784139 606463, powiat 2002. Junctiony Data/raw/{derived,gugik,osm} prowadzą do main; generated regionów to zwykłe katalogi. Cache F:\kamion-archiwum\cache-prep\dk19-sokolka-05 istnieje (12 plików). Wspólnych junctionów nie ruszano. ADR 1068 jeszcze nie zapisany.
+- NASTĘPNY KROK: odpiąć junctiony derived/gugik/osm (cmd /c rmdir), skopiować cache do prywatnego Data/raw, sprawdzić SHA względem Data/SourceManifests.
+
 ## codex-g121-b9706-s25 · B-9706 Nacisk na skrzynie
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S116.md (B-9706) oraz CargoFit.cs. Brak TableTennisCrateMass i B9706Tests.
