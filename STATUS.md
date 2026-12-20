@@ -8947,3 +8947,9 @@ Następny krok: `git diff HEAD~4 --check`
 
 ### codex-audyt-fix-gra-s25 — Raport WYNIKI.md i trzy logi przekazane liderowi. Odbiór Unity zbiorczo D107.
 Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-audyt-fix-gra-s25`
+
+### codex-g124-b10014-s25 — B-10014 CurlingTimerCustody i testy EditMode B10014Tests (4237d34941).
+- Dodano `game/Assets/_Project/Gameplay/CurlingTimerCustody.cs` (czysty C#, C# 9, CargoFit gate) oraz `game/Assets/_Project/Tests/EditMode/B10014Tests.cs` (10 przypadków) z unikalnymi `.meta` (`guid.log`: count=1).
+- Próba offline .NET SDK 10.0.404 (`LangVersion=9`, `CheckForOverflowUnderflow=true`, `TreatWarningsAsErrors=true`): `PASS cases=10 assertions=144` (`artifacts/codex-g124-b10014-s25/offline.log`).
+- Raport: `artifacts/codex-g124-b10014-s25/WYNIKI.md`. Unity EditMode: `UNVERIFIED` (D107). `tests/gis` nieuruchomione (brak zmian GIS, bez zadań w tle).
+- Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (zbiorczy odbiór fali 124, XML dla `Game.Tests.EditMode.B10014Tests`).
