@@ -8950,3 +8950,5 @@ Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-a
 
 B-10606 · Model szczytów i dowozu, dwa niezależne liczniki na rozmiar, zwroty pierwsze.
 Następnie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g130-b10606-s25\proba
+B-10606 · Offline .NET 10.0.404 PASS 24 asercje, 4 przypadki. Unity UNVERIFIED do XML fali.
+Następnie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g130-b10606-s25\proba
