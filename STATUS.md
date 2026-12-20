@@ -8932,3 +8932,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/CurlingSheetSpan.cs
 
 B-10007 | 6 przypadków NUnit EditMode przygotowanych do odbioru D107.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/CurlingSheetSpan.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g124-b10007-s25/proba
+
+B-10007 | Offline 28/28 asercji, GIS 77/77. Raport artifacts/codex-g124-b10007-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po scaleniu i zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
