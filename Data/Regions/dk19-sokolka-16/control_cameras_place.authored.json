@@ -1,0 +1,78 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0975, OSM DK19 EPSG:2180. WORKING_VALUE: offsets 200/160 m, midpoint, heading baseline 10 m, camera settings ADR 0209.",
+  "cameras": [
+    {
+      "id": "west_out",
+      "pos_en": [
+        -944.858,
+        -177.981
+      ],
+      "heading_deg": 23.271,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": -2,
+      "note": "DK19"
+    },
+    {
+      "id": "west_back",
+      "pos_en": [
+        -944.858,
+        -177.981
+      ],
+      "heading_deg": 203.271,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": -2,
+      "note": "DK19"
+    },
+    {
+      "id": "middle_out",
+      "pos_en": [
+        -725.406,
+        331.169
+      ],
+      "heading_deg": 23.436,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": -2,
+      "note": "DK19"
+    },
+    {
+      "id": "middle_back",
+      "pos_en": [
+        -725.406,
+        331.169
+      ],
+      "heading_deg": 203.436,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": -2,
+      "note": "DK19"
+    },
+    {
+      "id": "north_out",
+      "pos_en": [
+        -490.513,
+        877.22
+      ],
+      "heading_deg": 23.455,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": -2,
+      "note": "DK19"
+    },
+    {
+      "id": "north_back",
+      "pos_en": [
+        -490.513,
+        877.22
+      ],
+      "heading_deg": 203.455,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": -2,
+      "note": "DK19"
+    }
+  ]
+}
