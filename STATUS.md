@@ -8986,3 +8986,4 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 B-10714 — Model rozlicza zwroty i sprawdza saldo. Dalej: git diff --check
 B-10714 — 5 przypadków NUnit. Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g131-b10714-s25/proba
+B-10714 — offline 28/28, GIS 77/77. Unity UNVERIFIED. Dalej po odbiorze fali: Select-String -Path <raport.xml> -Pattern Game.Tests.EditMode.B10714Tests
