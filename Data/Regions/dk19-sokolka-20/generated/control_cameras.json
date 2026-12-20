@@ -1,0 +1,149 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0035",
+   "look_at": [
+    966.949,
+    -1009.748,
+    163.142
+   ],
+   "note": "driver eye 2.5 m, control route s = 35 m of 212 m (Białostocka)",
+   "pos": [
+    978.945,
+    -1001.541,
+    164.218
+   ],
+   "route_s_m": 35.269,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0106",
+   "look_at": [
+    990.612,
+    -987.692,
+    162.653
+   ],
+   "note": "driver eye 2.5 m, control route s = 106 m of 212 m (Białostocka)",
+   "pos": [
+    958.098,
+    -1015.709,
+    164.523
+   ],
+   "route_s_m": 105.808,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0176",
+   "look_at": [
+    1024.0,
+    -956.33,
+    161.54
+   ],
+   "note": "driver eye 2.5 m, control route s = 176 m of 212 m (Białostocka)",
+   "pos": [
+    999.638,
+    -981.905,
+    163.693
+   ],
+   "route_s_m": 176.346,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "naroznik-dk19",
+   "look_at": [
+    999.206,
+    -998.289,
+    162.379
+   ],
+   "note": "place camera: Oba brzegi krótkiego kafla i zapory",
+   "pos": [
+    917.833,
+    -940.165,
+    174.658
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 312.056,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    132.132,
+    156.186
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -986.006,
+    131.43,
+    156.706
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    -956.33,
+    162.505
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    1006.524,
+    -972.78,
+    163.074
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    217.895,
+    -1023.0,
+    160.74
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    243.637,
+    -996.252,
+    159.457
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    257.126,
+    1023.0,
+    162.617
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    272.005,
+    989.034,
+    162.804
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "dk19-sokolka-20",
+ "schema": "truck-sim-pl/control-cameras/1"
+}
