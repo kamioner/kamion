@@ -1,0 +1,69 @@
+# Porządki 20.12.2026 • codex-disk-cleanup51-s25
+Fast-forward do eb70e63e0d. Pomiary w bajtach logicznych bez punktów ponownej analizy i zastrzeżonych katalogów. Skan etapowy przy równoległych zmianach. C obejmuje też fizyczne cele aliasów C:\kamion-wt.
+## Wolne przed (B)
+- C 88999915520
+- D 50108850176
+- E 51666771968
+## 30 największych (wt), pierwszy pomiar C i D oraz część E
+- 8705443614 B C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-ktl-q4-08-s25
+- 7991763506 B C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dw670-12-s25
+- 7985410969 B C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dk8-korycin-14-s25
+- 7930442699 B C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dk8-korycin-13-s25
+- 7928946355 B C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-s19-krynice-01-s25
+- 7911315622 B C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dk8-korycin-15-s25
+- 7867279523 B C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dk8-korycin-11-s25
+- 7833347249 B C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dk8-korycin-12-s25
+- 7712535273 B C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-s8-zambrow-04-s25
+- 7676287754 B C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dw670-02-s25
+- 7632346896 B C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-produkty44-s25
+- 7624271298 B C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dw670-11-s25
+- 7610155710 B C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dk19-sokolka-05-s25
+- 7588331080 B C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dk19-sokolka-06-s25
+- 7548557613 B C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dw670-10-s25
+- 7494807347 B C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dw670-09-s25
+- 7477000798 B C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dw670-19-s25
+- 7464174664 B C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dw670-08-s25
+- 7435519819 B C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dw670-06-s25
+- 7385317063 B C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dk65-grajewo-22-s25
+- 7319503465 B C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dw670-07-s25
+- 7315283824 B C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dw670-05-s25
+- 7281013784 B C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dw670-04-s25
+- 7060784601 B C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dw676-suprasl-06-s25
+- 7057586849 B C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dw676-suprasl-07-s25
+- 7018731122 B C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-s19-krynice-02-s25
+- 6894482705 B C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dk65-grajewo-23-s25
+- 6185647417 B C:\kamion-wt\codex-g131-b10701-s25
+- 6183071309 B C:\kamion-wt\codex-g131-b10709-s25
+- 6183063049 B C:\kamion-wt\codex-g132-b10810-s25
+## 30 największych (art), pierwszy pomiar C i D oraz część E
+- 366550408 B C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-q4-05-s25
+- 348188459 B C:\Users\matma\Documents\Claude\kamion\artifacts\lead-s25
+- 208673016 B C:\Users\matma\Documents\Claude\kamion\artifacts\codex-truck-merge-s25
+- 206379960 B C:\Users\matma\Documents\Claude\kamion\artifacts\neon-paving-s24-out
+- 206299015 B C:\Users\matma\Documents\Claude\kamion\artifacts\fields2-s24
+- 202977956 B C:\Users\matma\Documents\Claude\kamion\artifacts\codex-odbior-g39-g41-s25
+- 198531550 B C:\Users\matma\Documents\Claude\kamion\artifacts\neon-farfield-s24
+- 197774293 B C:\Users\matma\Documents\Claude\kamion\artifacts\codex-b268-s25
+- 195728315 B C:\Users\matma\Documents\Claude\kamion\artifacts\codex-odbior-g45-g47-s25
+- 192484708 B C:\Users\matma\Documents\Claude\kamion\artifacts\codex-b975-s25
+- 188812201 B C:\Users\matma\Documents\Claude\kamion\artifacts\codex-odbior-g42-g44-s25
+- 187588295 B C:\Users\matma\Documents\Claude\kamion\artifacts\codex-odbior-g48-g50-s25
+- 186736383 B C:\Users\matma\Documents\Claude\kamion\artifacts\monument2-s24
+- 186196232 B C:\Users\matma\Documents\Claude\kamion\artifacts\codex-pc-low-ab-s25
+- 185509156 B C:\Users\matma\Documents\Claude\kamion\artifacts\codex-odbior-g51-g53-s25
+- 180890447 B C:\Users\matma\Documents\Claude\kamion\artifacts\codex-odbior-g36-g38-s25
+- 179462662 B C:\Users\matma\Documents\Claude\kamion\artifacts\rut-far-s24
+- 178892185 B C:\Users\matma\Documents\Claude\kamion\artifacts\tykocin-plaza-s24
+- 178779649 B C:\Users\matma\Documents\Claude\kamion\artifacts\codex-b978-s25
+- 175055351 B C:\Users\matma\Documents\Claude\kamion\artifacts\codex-odbior-g21-s25
+- 174603901 B C:\Users\matma\Documents\Claude\kamion\artifacts\codex-backlog-r305-s25
+- 173781149 B C:\Users\matma\Documents\Claude\kamion\artifacts\codex-dash-items-s24
+- 172929424 B C:\Users\matma\Documents\Claude\kamion\artifacts\forest-height-s24
+- 172330530 B C:\Users\matma\Documents\Claude\kamion\artifacts\night-polish-s24
+- 171589777 B C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g5-opor-s25
+- 171577099 B C:\Users\matma\Documents\Claude\kamion\artifacts\neon-tykocin-facades-s24
+- 170834746 B C:\Users\matma\Documents\Claude\kamion\artifacts\forest2-s24
+- 170500730 B C:\Users\matma\Documents\Claude\kamion\artifacts\neon-bales-s24
+- 170070757 B C:\Users\matma\Documents\Claude\kamion\artifacts\odbior-bialystok-dojlidy-izabelin-s25
+- 168275273 B C:\Users\matma\Documents\Claude\kamion\artifacts\codex-b073-tyre-s25
+## Usunięte przez rmwt.ps1, bajty przed
