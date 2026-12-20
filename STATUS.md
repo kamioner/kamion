@@ -1,3 +1,9 @@
+## codex-g126-b10214-s25 · B-10214 Kaucje za łuki klubowe
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S121.md (B-10214) oraz CargoFit.cs. Wzorzec: FloorballStickBond.cs + B10210Tests.cs.
+- Krok 2 (commit `98694973b2`). Zapisano `game/Assets/_Project/Gameplay/ArcheryBowBond.cs` + `.meta` (GUID `9580ade4a8ce4731abaf24a9b2b42dfb`, unikalny) oraz `game/Assets/_Project/Tests/EditMode/B10214Tests.cs` + `.meta` (GUID `9a78e3a287104c4abb046de493cc1e0e`, unikalny), 7 przypadków NUnit. Rozliczenie kaucji do `SettleMinute` (włącznie), odrzucanie ponownego zwrotu w oknie rozliczenia, potrącenie ograniczone do kaucji łuku + `UncoveredRepairGrosze`, zachowanie sumy, bramka CargoFit przed walidacją, stabilna kolejność zdarzeń i sortowanie ordinal po `BowId`, ochrona `TryAdd` przed przepełnieniem.
+- Krok 3 (weryfikacja offline, D107 — bez Unity): `dotnet build artifacts/codex-g126-b10214-s25/proba/Probe.csproj -c Release` → 0 błędów / 0 ostrzeżeń (`build.log`, `LangVersion=9.0`, `TreatWarningsAsErrors=true`); `dotnet .../Probe.dll` → `TOTAL 7/7 PASS, 0 FAIL, 163 assertions` (`offline.log`, exit 0). Kopie `CargoFit.cs`, `ArcheryBowBond.cs` i `B10214Tests.cs` zgodne SHA-256 (`sha256.txt`), GUID-y bez kolizji (`guid.log`). GIS nie uruchamiano (brak zmian GIS/świata oraz zakaz zadań w tle w środowisku agy). Raport: `artifacts/codex-g126-b10214-s25/WYNIKI.md` (worktree + kopia w repo głównym).
+- Następny krok dla lidera: `git merge --no-ff codex-g126-b10214-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 7 przypadków `Game.Tests.EditMode.B10214Tests`; Unity UNVERIFIED do odbioru fali).
 ## codex-g123-b9905-s25 · B-9905 Kaski na rozgrzewkę
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S118.md (B-9905) oraz CargoFit.cs. Wzorzec: FloorballRinkRelease.cs + B9910Tests.cs.
@@ -8911,7 +8917,18 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 - Krok 4. Próba offline `.NET SDK 10.0.404` (`net10.0`, `LangVersion=9.0`, `TreatWarningsAsErrors=true`) w `artifacts/codex-g126-b10205-s25/proba`: `build.log` exit 0, 0 ostrzeżeń / 0 błędów (3,07 s); `offline.log` exit 0, **8/8 PASS, 124 asercje**. Kopie SHA-256 zgodne z repo (`sha256.log`), GUID-y po razie w `*.meta` (`guid.log`). WYNIKI.md: `artifacts/codex-g126-b10205-s25/WYNIKI.md` + kopia do `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g126-b10205-s25\`. Unity nie uruchamiano (D107) — UNVERIFIED do zbiorczego odbioru. Testy GIS nie uruchamiane (brak zmian GIS/świata).
 - Następny krok dla lidera: `git merge --no-ff codex-g126-b10205-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 8 przypadków `Game.Tests.EditMode.B10205Tests`).
 
+## B-9806 codex-g122-b9806-s25
+- Po fast-forward d1c55e2c34 dodano model i metadane. Hale według minimum i ID ordinal.
+- Dalej: New-Item -ItemType File game/Assets/_Project/Tests/EditMode/B9806Tests.cs
+- Dodano 6 przypadków NUnit B9806Tests i metadane.
+- Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g122-b9806-s25/proba
+- Próba .NET 6/6, 37 asercji, 0 błędów i ostrzeżeń. GUID unikalne.
+- Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+- B-9806 zakończone. GIS 77/77. Raport artifacts/codex-g122-b9806-s25/WYNIKI.md. Unity UNVERIFIED.
+- Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML dla Game.Tests.EditMode.B9806Tests, 6 przypadków).
 B-10207 | Po git merge main (f14785d2ca) dodano ArcheryGuardSlots i 6 przypadków NUnit. Próba wstępna 30/30.
 Następnie: dotnet run --project artifacts/codex-g126-b10207-s25/proba -c Release
 B-10207 | Kod ae68853ef4, offline 6/6 i 30/30 asercji, GIS 77/77. Dowody artifacts/codex-g126-b10207-s25/WYNIKI.md. Unity UNVERIFIED.
 Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B10207Tests, 6 przypadków).
+B-10207 | Wznowienie, scalono cdbcee4660. Ponowna próba .NET 6/6, 30 asercji.
+Dalej: git diff --stat cdbcee4660 HEAD

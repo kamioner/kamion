@@ -117,9 +117,21 @@ public static class Build
         SaveAsset(p.sky, "Assets/Sky.mat");
         p.foliage = new Material(AssetDatabase.LoadAssetAtPath<Shader>("Assets/Vegetation.shader")) { enableInstancing = true };
         SaveAsset(p.foliage, "Assets/Foliage.mat");
+        p.foliageShadow = new Material(AssetDatabase.LoadAssetAtPath<Shader>("Assets/VegetationShadow.shader")) { enableInstancing = true };
+        SaveAsset(p.foliageShadow, "Assets/FoliageShadow.mat");
+        p.contact = new Material(AssetDatabase.LoadAssetAtPath<Shader>("Assets/Contact.shader")) { enableInstancing = true };
+        SaveAsset(p.contact, "Assets/Contact.mat");
         p.wall.SetTexture("_Grass", AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Grass.png"));
         p.asphalt = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Asphalt.jpg");
         p.gravelMap = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Gravel.jpg");
+        foreach (var path in Directory.GetFiles("Assets", "impostor_tree_*.png"))
+        {
+            var importer = (TextureImporter)AssetImporter.GetAtPath(path.Replace('\\', '/'));
+            importer.wrapMode = TextureWrapMode.Clamp;
+            importer.mipmapEnabled = false;
+            importer.alphaIsTransparency = true;
+            importer.SaveAndReimport();
+        }
         p.atlases = Directory.GetFiles("Assets", "impostor_tree_*.png")
             .OrderBy(x => x, StringComparer.Ordinal)
             .Select(x => AssetDatabase.LoadAssetAtPath<Texture2D>(x.Replace('\\', '/'))).ToArray();
