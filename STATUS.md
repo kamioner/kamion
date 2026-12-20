@@ -8983,3 +8983,6 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 - Ponowna próba offline (.NET SDK `10.0.404`, `dotnet run --project artifacts/codex-g126-b10207-s25/proba -c Release --no-restore`): exit 0, `Cases 6, assertions 30` (`wznowienie-2.log`). GIS 77/77 z pierwszego przebiegu (bez powtórki). Unity `UNVERIFIED` (D107).
 - Zaktualizowano `artifacts/codex-g126-b10207-s25/WYNIKI.md` (worktree + kopia w repo głównym).
 - Następny krok dla lidera: `git merge --no-ff codex-g126-b10207-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (XML dla `Game.Tests.EditMode.B10207Tests`, 6 przypadków).
+
+### tile-s8-zambrow-19-s25 — Przeczytano CLAUDE.md, AGENT-RULES.md, docs/06, ADR 0203/0166/0209/0960 i plan `d67-etap8`. CheckOnly cache `F:\kamion-archiwum\cache-prep\s8-zambrow-19` + PRG: 16/16 OK, 0 FAIL (493,88 MiB). Odpięto junctiony `Data/raw/{derived,gugik,osm}` (`cmd /c rmdir`), skopiowano 15 plików (SHA-256 15/15 OK) i kesze OSM `.pkl`. Izolacja potwierdzona (`LinkType=''`, brak `s8-zambrow-19` w main).
+Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region s8-zambrow-19` oraz `build_region.py --region s8-zambrow-19 --offline-index`.
