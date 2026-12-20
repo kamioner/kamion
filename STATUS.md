@@ -8995,3 +8995,4 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (zbiorczy odbiór fali; szukać 6 przypadków `Game.Tests.EditMode.B9815Tests`).
 K-02 20.12. Audyt main b36e8c90 (identyczne game). 76 sierot według skryptu, kolizje nazw zagnieżdżonych Action i Result. Następnie dotnet run --project artifacts/codex-audyt-k02-sprzatanie-s25 -- graph
 K-02 graf Roslyn, GUID i domknięcie. 55 plików gry i 139 zależności testów mieszanych. Przed zmianą 54 błędy. Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-audyt-k02-sprzatanie-s25/plan.py move
+K-02 przeniesiono 2838 par C# i .meta. Następnie dotnet run --project artifacts/codex-audyt-k02-sprzatanie-s25
