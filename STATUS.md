@@ -8928,3 +8928,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 - Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML dla Game.Tests.EditMode.B9806Tests, 6 przypadków).
 - B-11005 sprawdzono D102–107 i CargoFit. BACKLOG-S129 brak na gałęzi. SDK 10.0.404.
 - Dalej po napisaniu modelu i testów: git diff --check
+- B-11005 model i 5 przypadków NUnit. Następnie próba offline na kopiach.
+- Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g134-b11005-s25/proba
