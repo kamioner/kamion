@@ -73,3 +73,17 @@ Pomiar etapowy w bajtach logicznych bez junctionów, chronionych drzew i aktywny
 - 1441150824 B C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-produkty44-s25\game\Library
 ## Usunięcia przez rmwt.ps1 po DryRun
 - 6124210209 B E:\kamion-wt\codex-g119-b9504-s25
+- 7578721103 B E:\kamion-wt\codex-g121-b9710-s25. Po wyrejestrowaniu przez rmwt pozostał wyłącznie plik nul. Porównano kopię bajt po bajcie i usunięto pozostałość.
+## Pozostałe osierocone z pierwszego pomiaru
+W każdym z poniższych 11 katalogów są pliki .meta. Zakaz ich ręcznego kasowania wyklucza usunięcie całego drzewa poza rmwt. Staging Dojlid wyłączony.
+- 1973873081 B C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-game-triage126-s25
+- 1924860359 B C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-produkty44-s25
+- 827848330 B E:\kamion-wt\codex-g115-b9114-s25
+- 4174448870 B E:\kamion-wt\codex-g127-b11114-s25
+- 3821090302 B E:\kamion-wt\codex-g129-b10502-s25
+- 1236154304 B E:\kamion-wt\codex-g133-b10909-s25
+- 1083497369 B E:\kamion-wt\codex-g133-b10910-s25
+- 564609674 B E:\kamion-wt\codex-g133-b10914-s25
+- 4033034185 B E:\kamion-wt\codex-game-triage132-s25
+- 3072945211 B E:\kamion-wt\codex-korytarze-dokoncz-s25
+- 6452778915 B E:\kamion-wt\tile-dk19-sokolka-16-s25
