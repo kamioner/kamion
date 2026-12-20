@@ -1,0 +1,243 @@
+{
+ "bodies": [
+  {
+   "area_m2": 1120,
+   "kind": "woda stojąca",
+   "name": null,
+   "src": "bdot10k:OT_PTWP_A:2ED380AA-5DEB-5AC4-E053-CA2BA8C0AB34:0"
+  },
+  {
+   "area_m2": 106,
+   "kind": "woda stojąca",
+   "name": null,
+   "src": "bdot10k:OT_PTWP_A:2ED380AA-5FE1-5AC4-E053-CA2BA8C0AB34:0"
+  },
+  {
+   "area_m2": 418,
+   "kind": "woda stojąca",
+   "name": null,
+   "src": "bdot10k:OT_PTWP_A:2ED380AA-5FE9-5AC4-E053-CA2BA8C0AB34:0"
+  },
+  {
+   "area_m2": 1810,
+   "kind": "woda stojąca",
+   "name": null,
+   "src": "bdot10k:OT_PTWP_A:7e461b3d-2a2c-463f-bdcc-0eb4579cf000:0"
+  },
+  {
+   "area_m2": 343,
+   "kind": "woda stojąca",
+   "name": null,
+   "src": "bdot10k:OT_PTWP_A:a73fa520-8306-45be-8d89-4cca7a7e940a:0"
+  },
+  {
+   "area_m2": 1814,
+   "kind": "woda stojąca",
+   "name": null,
+   "src": "bdot10k:OT_PTWP_A:b3f79fec-60f9-4cf6-bc9e-623356f2d1ff:0"
+  },
+  {
+   "area_m2": 535,
+   "kind": "water",
+   "name": null,
+   "src": "osm:way/609209585:0"
+  },
+  {
+   "area_m2": 454,
+   "kind": "water",
+   "name": null,
+   "src": "osm:way/609209591:0"
+  },
+  {
+   "area_m2": 412,
+   "kind": "water",
+   "name": null,
+   "src": "osm:way/812403668:0"
+  },
+  {
+   "area_m2": 1542,
+   "kind": "pond",
+   "name": null,
+   "src": "osm:way/1413419201:0"
+  },
+  {
+   "area_m2": 1554,
+   "kind": "pond",
+   "name": null,
+   "src": "osm:way/1424736096:0"
+  },
+  {
+   "area_m2": 1129,
+   "kind": "pond",
+   "name": null,
+   "src": "osm:way/1424946956:0"
+  }
+ ],
+ "carve": {
+  "bank_nodes_lowered": 6574,
+  "bed_lowered_m_max": 3.01,
+  "bed_nodes": 10031,
+  "lip_nodes_raised": 3344,
+  "water_nodes_kept_by_road": 0
+ },
+ "profiles": [
+  {
+   "kind": "stream",
+   "len_m": 2598,
+   "level_first_m": 145.46,
+   "level_last_m": 135.65,
+   "name": null,
+   "raw_min_max_m": [
+    135.51,
+    145.46
+   ],
+   "reversed": false,
+   "src": "osm:way/269734462:0",
+   "stations": 520
+  },
+  {
+   "kind": "stream",
+   "len_m": 194,
+   "level_first_m": 146.89,
+   "level_last_m": 145.56,
+   "name": null,
+   "raw_min_max_m": [
+    145.54,
+    146.89
+   ],
+   "reversed": false,
+   "src": "osm:way/958134445:0",
+   "stations": 39
+  },
+  {
+   "kind": "stream",
+   "len_m": 246,
+   "level_first_m": 143.78,
+   "level_last_m": 143.74,
+   "name": "Popiołówka",
+   "raw_min_max_m": [
+    143.74,
+    143.78
+   ],
+   "reversed": true,
+   "src": "bdot10k:OT_SWRS_L:19cb1a77-a6e4-4b3b-807d-f41acf0ac06d:0",
+   "stations": 50
+  },
+  {
+   "kind": "stream",
+   "len_m": 313,
+   "level_first_m": 136.45,
+   "level_last_m": 135.65,
+   "name": "Popiołówka",
+   "raw_min_max_m": [
+    135.59,
+    136.48
+   ],
+   "reversed": false,
+   "src": "bdot10k:OT_SWRS_L:20029181-8212-5C99-E053-CC2BA8C01CFC:0",
+   "stations": 63
+  },
+  {
+   "kind": "stream",
+   "len_m": 2228,
+   "level_first_m": 143.78,
+   "level_last_m": 136.52,
+   "name": "Popiołówka",
+   "raw_min_max_m": [
+    136.52,
+    144.14
+   ],
+   "reversed": false,
+   "src": "bdot10k:OT_SWRS_L:2ED380AB-9BDB-5AC4-E053-CA2BA8C0AB34:0",
+   "stations": 446
+  },
+  {
+   "kind": "stream",
+   "len_m": 1088,
+   "level_first_m": 138.93,
+   "level_last_m": 138.44,
+   "name": null,
+   "raw_min_max_m": [
+    138.44,
+    138.93
+   ],
+   "reversed": false,
+   "src": "bdot10k:OT_SWRS_L:6eefe817-443b-49aa-9ba9-67cf095a3b3a:0",
+   "stations": 218
+  }
+ ],
+ "region": "dk8-korycin-14",
+ "schema": "truck-sim-pl/water-qa/1",
+ "seams": [
+  {
+   "edge": "W",
+   "level_m": 135.645,
+   "nodes": 4,
+   "own_m": [
+    135.651,
+    135.652
+   ]
+  },
+  {
+   "edge": "E",
+   "level_m": 146.811,
+   "nodes": 4,
+   "own_m": [
+    146.785,
+    146.807
+   ]
+  }
+ ],
+ "sheet": {
+  "area_m2": 20398,
+  "triangles": 10673
+ },
+ "shore": {
+  "bar_nodes": 1302,
+  "bay_nodes": 4101
+ },
+ "skipped": [],
+ "still_levels": [
+  {
+   "at_local_en": [
+    -411.3,
+    739.0
+   ],
+   "level_m": 148.08,
+   "nodes": 476
+  },
+  {
+   "at_local_en": [
+    -681.3,
+    666.4
+   ],
+   "level_m": 144.88,
+   "nodes": 614
+  },
+  {
+   "at_local_en": [
+    -757.5,
+    666.4
+   ],
+   "level_m": 144.68,
+   "nodes": 131
+  },
+  {
+   "at_local_en": [
+    502.6,
+    76.4
+   ],
+   "level_m": 142.78,
+   "nodes": 1931
+  },
+  {
+   "at_local_en": [
+    -7.6,
+    -527.4
+   ],
+   "level_m": 138.23,
+   "nodes": 1937
+  }
+ ],
+ "water_nodes": 13706
+}

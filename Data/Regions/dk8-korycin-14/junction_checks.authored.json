@@ -1,0 +1,96 @@
+{
+ "region": "dk8-korycin-14",
+ "provenance": "authored (tile-dk8-korycin-14-s25): skrzyzowania z roads.graph.json (stopien>=3) + szwy planu d67-etap5/szwy.csv + most way 1134603972",
+ "junctions": [
+  {
+   "id": "j_773428_622099",
+   "center_2180": [
+    773427.68,
+    622099.333
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie stopnia 3, wezel n292223293"
+  },
+  {
+   "id": "j_773487_622858",
+   "center_2180": [
+    773487.136,
+    622858.414
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie stopnia 3, wezel n3254481532"
+  },
+  {
+   "id": "j_773496_622945",
+   "center_2180": [
+    773495.565,
+    622945.06
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie stopnia 3, wezel n2377784836"
+  },
+  {
+   "id": "j_773513_623122",
+   "center_2180": [
+    773512.666,
+    623122.447
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie stopnia 3, wezel n3254481534"
+  },
+  {
+   "id": "j_773524_623230",
+   "center_2180": [
+    773523.628,
+    623230.035
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie stopnia 3, wezel n7588181894"
+  },
+  {
+   "id": "j_773569_623695",
+   "center_2180": [
+    773569.167,
+    623694.56
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie stopnia 3, wezel n3254481539"
+  },
+  {
+   "id": "j_774841_622188",
+   "center_2180": [
+    774841.261,
+    622187.507
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie stopnia 3, wezel n1639234959"
+  },
+  {
+   "id": "seam_S_z_dk8-korycin-13",
+   "center_2180": [
+    773404.8,
+    621823.0
+   ],
+   "size_m": 200,
+   "note": "szew S planu 773404.8 621823.0 (y=ymin), DK8 way 337082077"
+  },
+  {
+   "id": "seam_N_do_dk8-korycin-15",
+   "center_2180": [
+    773586.2,
+    623871.0
+   ],
+   "size_m": 200,
+   "note": "szew N planu 773586.2 623871.0 (y=ymax), DK8 way 337082072"
+  },
+  {
+   "id": "bridge_way_1134603972",
+   "center_2180": [
+    773442.7,
+    622304.6
+   ],
+   "size_m": 200,
+   "note": "most na DK8 way 1134603972 bridge=yes layer=1, 79.5 m nad Popiolowka"
+  }
+ ]
+}
