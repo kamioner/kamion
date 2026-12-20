@@ -9014,3 +9014,7 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 ### codex-ktl-eksport-021-s25 — kontrola zależności
 100 ID. HEAD nie zawiera Q4-08 ani 733f04305c (brak check_offline.py). Eksport wstrzymany.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ktl/export_batch.py --check --list-file artifacts/codex-ktl-eksport-021-s25/tiles.txt
+
+### codex-ktl-eksport-021-s25 — dane
+--check 3 READY, 97 BLOCKED (97 NMT, 68 także BDOT). Brak plików partii na F: przed kontrolą.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
