@@ -8960,3 +8960,6 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 B-11115 | Model, walidacja i grupowanie po dobie i sali. Przed zmianą brak modelu i testów.
 Następny krok: dotnet new console -o artifacts/codex-g127-b11115-s25/proba --no-restore
+
+B-11115 | 7 przypadków NUnit i kopie do próby D107.
+Następny krok: dotnet run --project artifacts/codex-g127-b11115-s25/proba
