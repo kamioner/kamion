@@ -8947,3 +8947,9 @@ Następny krok: `git diff HEAD~4 --check`
 
 ### codex-audyt-fix-gra-s25 — Raport WYNIKI.md i trzy logi przekazane liderowi. Odbiór Unity zbiorczo D107.
 Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-audyt-fix-gra-s25`
+
+## tile-dw670-17-s25 (ADR 1036)
+- Przeczytano CLAUDE.md, AGENT-RULES.md, docs/06, ADR 0203/0166/0209/0960, PLAN d67-etap6.
+- Odpięto junctiony `Data/raw/{derived,gugik,osm}` (`cmd /c rmdir`) i utworzono prywatne katalogi (dane main nienaruszone).
+- Skopiowano 18/18 plików z `F:\kamion-archiwum\cache-prep\dw670-17`; SHA-256 i rozmiary 18/18 zgodne z `Data/SourceManifests` (`artifacts/tile-dw670-17-s25/staging_sha256.json`).
+- Dalej: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region dw670-17 --offline-index`
