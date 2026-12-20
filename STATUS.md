@@ -8951,3 +8951,6 @@ Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-a
 ### codex-g130-b10613-s25 · B-10613
 Replay sprawdza CargoFit, manifest i przekazania. Pierwszy błąd zatrzymuje odtwarzanie.
 Następny krok — `dotnet new console -o artifacts/codex-g130-b10613-s25/proba --no-restore`
+
+B-10613 · Przygotowano Game.Tests.EditMode.B10613Tests, 10 przypadków oraz kopie do próby.
+Następny krok — `dotnet run --project artifacts/codex-g130-b10613-s25/proba`
