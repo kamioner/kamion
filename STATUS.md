@@ -1,3 +1,9 @@
+## tile-s8-zambrow-15-s25 · S8 Jeżewo – Zambrów, odcinek 15
+
+- Krok 1–2. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, ADR 0203/0166/0209/0960 i plan `Data/Plans/d67-etap8/PLAN.md`. Staging prywatny (`artifacts/tile-s8-zambrow-15-s25/stage.ps1`): 15/15 SHA-256+size zgodne z manifestami, odpięte junctiony `gugik`/`osm`/`derived`, skopiowano kesz OSM `bialystok_layers_0ff26cd42f175a57_22af2a80_08db630d_v1.pkl`.
+- Krok 3. `ingest.py` rc 1 (accepted offline index). `build_region.py --region s8-zambrow-15 --offline-index` exit 0 (60 s): 20 węzłów, 14 krawędzi, 52 budynki (51 `bdot10k_storeys`, 1 `default`), NMT 132.37–159.90 m (śr. 149.659, `missing=0`, kotwica z=154.51 m), orto 8192×8192 (`missing_pixels=0`). S8: 4 odcinki motorway (999.9 m; `way=561339890` 3 pasy 316.63 m) + `motorway_link` (`way=891489107`, 22.84 m); wszystkie motorway `toll:hgv=yes`, `maxaxleload=11.5`, brak `hgv=no`/mostów/budów/torów. W PBF wykryto rzekę Kołomyja (`way=444968640`, 1229.6 m) i 3 `natural=water` (rejestr bez flagi `water` — do decyzji lidera względem `s8-zambrow-16`). Szwy N (14/15, 5/5 dróg) i W (15/16, 6/6 dróg) zgodne; `--check-route` OK (2 węzły).
+- Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-s8-zambrow-15-s25`, potem `build_world.py --region s8-zambrow-15 --context --refresh-restrictions` i `scripts/export-route.py --region s8-zambrow-15`.
+
 ## codex-g126-b10203-s25 · B-10203 Cięcie mat słomianych (wznowienie — dokończone)
 
 - Krok 1 (wznowienie). `git merge main` → "Already up to date." (HEAD = main = `eb70e63e0d`). Model `ArcheryTargetButtCut.cs` (GUID `5c50e29c23524d179a2978662e1d6fd7`) i testy `B10203Tests.cs` (GUID `8025f5e4411047df949c43e7471b22bc`, 7 przypadków `Game.Tests.EditMode.B10203Tests`) już w commitach `8c167c2cd0`/`a4c32d79a9`; GUID-y po 1× w śledzonych `.meta` (`guid.log`).
