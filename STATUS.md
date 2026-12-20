@@ -8931,3 +8931,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 - Model szczytu i dowozu, zwroty przed wydaniami, kontrola CargoFit i sum.
 - Dalej: dotnet new console -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g134-b11006-s25/proba --no-restore
 - Dodano 6 przypadków NUnit B11006Tests i próbę offline. Następny krok: git diff --check HEAD~1
+- B-11006 offline 27/27, GIS 77/77, GUID unikalne. Raport artifacts/codex-g134-b11006-s25/WYNIKI.md. Unity UNVERIFIED.
+- Lider przy odbiorze fali po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B11006Tests, 6 przypadków).
