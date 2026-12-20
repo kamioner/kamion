@@ -1,0 +1,31 @@
+{
+ "bounds": [
+  721675.0,
+  576767.0,
+  723723.0,
+  578815.0
+ ],
+ "file": "Data/raw/derived/s8-zambrow-20/ortho_0p25m.tif",
+ "in_git": false,
+ "res_m": 0.25,
+ "sha256": "d8bf8bd5ce9a7940c1842d17e8e3983aa6911d711268f91d75abc2b307643a05",
+ "size_px": [
+  8192,
+  8192
+ ],
+ "source_crs": [
+  "EPSG:2180"
+ ],
+ "source_manifest": "wave-offline-orto-s8-zambrow-20",
+ "source_mask": {
+  "missing_pixels": 0,
+  "total_pixels": 67108864
+ },
+ "source_res_m": [
+  [
+   0.25,
+   0.25
+  ]
+ ],
+ "use": "visual reference + alignment QA only (docs/05 §3); never a game texture"
+}
