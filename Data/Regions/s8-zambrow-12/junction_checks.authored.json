@@ -1,0 +1,60 @@
+{
+  "schema": "truck-sim-pl/junction-checks/1",
+  "provenance": "wygenerowane ze skryptu dla s8-zambrow-12 (roads.graph.json + szwy planu d67-etap8 + wiadukt w368653272 + restrykcje OSM). Porownanie z ortofoto GUGiK 2024 przez tools/worldgen/qa/junction_topview.py.",
+  "junctions": [
+    {
+      "id": "seam_e_s8_zambrow_11",
+      "center_2180": [
+        731915.0,
+        585466.775
+      ],
+      "size_m": 300,
+      "note": "szew z s8-zambrow-11 (E, x=731915), S8 obie jezdnie (461135564 tam, 543208459 powrot) + 441007386"
+    },
+    {
+      "id": "seam_s_s8_zambrow_13",
+      "center_2180": [
+        730651.986,
+        584959.0
+      ],
+      "size_m": 300,
+      "note": "szew z s8-zambrow-13 (S, y=584959), S8 obie jezdnie (743438927 tam, 743438926 powrot)"
+    },
+    {
+      "id": "viaduct_w368653272_over_s8",
+      "center_2180": [
+        730733.481,
+        585030.489
+      ],
+      "size_m": 220,
+      "note": "wiadukt tertiary way 368653272 (119.071 m, layer=1, width=6.0 m) nad S8 przy szwie S"
+    },
+    {
+      "id": "restr_n2324764991",
+      "center_2180": [
+        731828.427,
+        585962.088
+      ],
+      "size_m": 180,
+      "note": "turn restriction 2966419 only_straight_on (223595149 -> 417266583)"
+    },
+    {
+      "id": "restr_n2324764986",
+      "center_2180": [
+        731777.033,
+        585919.548
+      ],
+      "size_m": 180,
+      "note": "turn restriction 2966423 only_right_turn (223595147 -> 441897732)"
+    },
+    {
+      "id": "s8_via_n6958745284",
+      "center_2180": [
+        731047.126,
+        585244.688
+      ],
+      "size_m": 220,
+      "note": "punkt posredni trasy tam (461135564 -> 743438927)"
+    }
+  ]
+}
