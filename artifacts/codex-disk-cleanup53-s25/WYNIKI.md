@@ -97,3 +97,10 @@ D:\kamion-archive i D:\kamion-backup — brak katalogów.
 - Usunięto E:\kamion-wt\codex-game-triage132-s25 — 4033034185 B.
 - Usunięto E:\kamion-wt\codex-korytarze-dokoncz-s25 — 3072945211 B.
 - Usunięto E:\kamion-wt\tile-dk19-sokolka-16-s25 — 6452778915 B.
+## Cache i logi
+uv cache prune — brak nieużywanych wpisów. Skan artifacts bez dowiązań — 0 plików cli-try*.log powyżej 50 MB. Brak Temp i obj do usunięcia.
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-game-triage126-s25\game\Library — 1456187276 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-ktl-20-ktl_gate-s25\.pytest_cache — 118212 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-ktl-20-ktl_gate-s25\tools\pcperf\__pycache__ — 27485 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-ktl-eksport-042-s25\.pytest_cache — 7305 B
+- C:\kamion-wt\codex-petla-fix-01-s25\.pytest_cache — 7158 B
