@@ -1,0 +1,51 @@
+=== 0. Cross-check availability index vs wave manifests ===
+OK NMT -> wave-offline-nmt-dk65-grajewo-12 (3 files, SHA set match)
+OK ORTO -> wave-offline-orto-dk65-grajewo-12 (3 files, SHA set match)
+=== 1. Collect manifest entries ===
+Total manifest entries: 13
+=== 2. Verify cache files (SHA256 + size) ===
+OK cache [1/13]: Data\raw\gugik\gugik-nmt-2025-d67-etap3\83730_1783893_N-34-94-A-c-3-4.asc (36564790 B)
+OK cache [2/13]: Data\raw\gugik\gugik-nmt-2025-d67-etap3\83730_1783896_N-34-94-A-c-4-3.asc (36592538 B)
+OK cache [3/13]: Data\raw\gugik\gugik-nmt-2025-d67-etap3\83730_1783980_N-34-94-C-a-2-1.asc (36609431 B)
+OK cache [4/13]: Data\raw\gugik\gugik-orto-2025-rgb-0p25-d67-etap3\83839_1526512_N-34-94-A-c-3-4.tif (65112866 B)
+OK cache [5/13]: Data\raw\gugik\gugik-orto-2025-rgb-0p25-d67-etap3\83839_1526515_N-34-94-A-c-4-3.tif (53060662 B)
+OK cache [6/13]: Data\raw\gugik\gugik-orto-2025-rgb-0p25-d67-etap3\83839_1526534_N-34-94-C-a-2-1.tif (66218434 B)
+OK cache [7/13]: Data\raw\gugik\bdot10k-2004\2004_GPKG.zip (26170877 B)
+OK cache [8/13]: Data\raw\gugik\bdot10k-2008\2008_GPKG.zip (44983848 B)
+OK cache [9/13]: Data\raw\gugik\lod1-2024-2004\2004_lod1_2024.zip (6298511 B)
+OK cache [10/13]: Data\raw\gugik\lod1-2024-2008\2008_lod1_2024.zip (8267243 B)
+OK cache [11/13]: Data\raw\gugik\lod2-2017-2004\2004_lod2_gml.zip (10958654 B)
+OK cache [12/13]: Data\raw\gugik\lod2-2017-2008\2008_lod2_gml.zip (14184918 B)
+OK cache [13/13]: Data\raw\osm\podlaskie-261108.osm.pbf (77939164 B)
+=== 3. Detach shared junctions (gugik, osm, derived) ===
+Detaching junction: C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dk65-grajewo-12-s25\Data\raw\gugik -> C:\Users\matma\Documents\Claude\kamion\Data\raw\gugik
+Detaching junction: C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dk65-grajewo-12-s25\Data\raw\osm -> C:\Users\matma\Documents\Claude\kamion\Data\raw\osm
+Detaching junction: C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dk65-grajewo-12-s25\Data\raw\derived -> C:\Users\matma\Documents\Claude\kamion\Data\raw\derived
+=== 4. Copy from cache to private Data\raw and verify SHA256 ===
+COPIED [1/13]: Data\raw\gugik\gugik-nmt-2025-d67-etap3\83730_1783893_N-34-94-A-c-3-4.asc
+COPIED [2/13]: Data\raw\gugik\gugik-nmt-2025-d67-etap3\83730_1783896_N-34-94-A-c-4-3.asc
+COPIED [3/13]: Data\raw\gugik\gugik-nmt-2025-d67-etap3\83730_1783980_N-34-94-C-a-2-1.asc
+COPIED [4/13]: Data\raw\gugik\gugik-orto-2025-rgb-0p25-d67-etap3\83839_1526512_N-34-94-A-c-3-4.tif
+COPIED [5/13]: Data\raw\gugik\gugik-orto-2025-rgb-0p25-d67-etap3\83839_1526515_N-34-94-A-c-4-3.tif
+COPIED [6/13]: Data\raw\gugik\gugik-orto-2025-rgb-0p25-d67-etap3\83839_1526534_N-34-94-C-a-2-1.tif
+COPIED [7/13]: Data\raw\gugik\bdot10k-2004\2004_GPKG.zip
+COPIED [8/13]: Data\raw\gugik\bdot10k-2008\2008_GPKG.zip
+COPIED [9/13]: Data\raw\gugik\lod1-2024-2004\2004_lod1_2024.zip
+COPIED [10/13]: Data\raw\gugik\lod1-2024-2008\2008_lod1_2024.zip
+COPIED [11/13]: Data\raw\gugik\lod2-2017-2004\2004_lod2_gml.zip
+COPIED [12/13]: Data\raw\gugik\lod2-2017-2008\2008_lod2_gml.zip
+COPIED [13/13]: Data\raw\osm\podlaskie-261108.osm.pbf
+=== 5. Verify OSM cache pickle and copy read-only if matching ===
+Expected OSM pickle: bialystok_layers_0ff26cd42f175a57_22af2a80_08db630d_v1.pkl
+Copied read-only OSM pickle: bialystok_layers_0ff26cd42f175a57_22af2a80_08db630d_v1.pkl (101898964 B)
+=== 6. Confirm isolation ===
+  cc0 : PRIVATE
+  derived : PRIVATE
+  fab : Junction
+  gugik : PRIVATE
+  gugik-wave21 : Junction
+  mapillary : Junction
+  nmt-grajewo-2025 : Junction
+  osm : PRIVATE
+  refs : Junction
+=== STAGE DONE ===
