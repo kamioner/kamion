@@ -8960,3 +8960,5 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 B-11102 | Model grupuje partie po gwincie i mm, kontroluje palety i przepełnienia.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/DartsTipShaftPairs.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g127-b11102-s25/proba
+B-11102 | Gotowe 6 przypadków NUnit EditMode.
+Następnie: dotnet run --project artifacts/codex-g127-b11102-s25/proba -c Release
