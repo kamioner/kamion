@@ -8987,3 +8987,4 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 ## B-10813 · codex-g132-b10813-s25
 - Model odtwarza manifest po CargoFit i zatrzymuje się na pierwszym błędzie. Czas niemalejący, indeks od zera.
 - Następny krok po napisaniu prób — dotnet run --project $p -c Release
+- Dodano 7 przypadków NUnit B10813Tests. Następny krok — dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g132-b10813-s25/proba -c Release
