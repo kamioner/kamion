@@ -529,6 +529,7 @@ aw\derived\<kafel> /MIR` dla każdego przebudowanego kafla; przed reimportem spr
 - 22.11 01:2x (s24) :17 — 4 agentów wznowionych po limicie pracuje.
 - 22.11 :xx (s24) **Scalony monuments-s24 (ADR 0325)**: figura Zygmunta Augusta (2380 tris, kryza/korona/łańcuchy/płaszcz bez rąk — jak rzeźba; twarz toporna, w cieniu ciemna), bruk Placu Czarnieckiego: granit w romby z czerwonymi pasami (krata 2,255 m / 53,75° z ortofoto), tekstury +16,6 MB High; EditMode 1412/0. Kafle NIE synchronizowane (fala 6 przebudowuje bez tego kodu → knyszyn/tykocin do przebudowy po fali). Do usunięcia ręcznie: C:\artifacts\monuments-s24 (rendery Blendera poza repo, blokada zabezpieczeń). Pozostali: regen-wave-6, road-surface, banks-verges.
 - 22.11 :17 (s24) — 3 agentów w toku (fala 6/build #4, road-surface, banks-verges).
+- **20.12 11:40 (auto-merge)** scalono 25, pominięto 5 (konflikty).
 - **20.12 11:30 (lider s25):** karty pętli gry 01–08 mają exit=0. **Eksport KTL praktycznie nieudany:** 35 partii z exit=0, ale tylko ok. 11 kafli .ktl, reszta BLOCKED (brak arkuszy NMT GUGiK N-34-70/82/94/106/118/130 i części BDOT10k). Pozostałe eksporty wstrzymane (hold-ktl2.txt). Zlecenie codex-etap3-dane-s25: zebrać braki, pobrać z GUGiK na F:, potem ponowne partie eksport2 z łańcuchem ktl-auto2. Uwaga: exit=0 partii eksportu nie oznacza wyeksportowanych kafli, sprawdzać last-run.json.
 - **20.12 10:38 (auto-merge)** scalono 26, pominięto 4 (konflikty).
 - **20.12 09:34 (auto-merge)** scalono 34, pominięto 4 (konflikty).
