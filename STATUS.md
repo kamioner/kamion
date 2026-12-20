@@ -8989,3 +8989,5 @@ Następnie przygotować testy i sprawdzić zmiany poleceniem `git diff --check`.
 B-10904 • Dopisano 5 przypadków EditMode i przygotowano kopie offline.
 Następnie po przygotowaniu projektu próby wykonać:
 dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g133-b10904-s25/proba
+B-10904 • 27/27 asercji offline, 77/77 GIS. Raport artifacts/codex-g133-b10904-s25/WYNIKI.md. Unity UNVERIFIED.
+Po odbiorze fali sprawdzić XML poleceniem: rg 'Game.Tests.EditMode.B10904Tests' artifacts -g '*.xml'
