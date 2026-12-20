@@ -1,7 +1,8 @@
 ## codex-game-triage132-s25 · fala 132 · S127
 
 - Krok 1. Worktree był niekompletny (brak `.git` i `CLAUDE.md`). Odtworzono gałąź `codex-game-triage132-s25` z `main` `fb5a21600b`. Zarezerwowano `B-10801–10815` w `artifacts/lead-s25/backlog-reserved.txt` (linie 1228–1242). Prefiks `Icefish*` wolny. Zapisano `docs/owner/BACKLOG-S127.md` (15 pozycji, D102 i D107).
-- Następny krok: zapisać 15 kart w `artifacts/codex-game-triage132-s25/zadania/` i `sciezki.txt`.
+- Krok 2 (commit backlogu `b8db8888db`). Zapisano 15 kart `artifacts/codex-game-triage132-s25/zadania/codex-g132-b10801-s25.md` … `b10815-s25.md` oraz `sciezki.txt` (60 ścieżek, unikalne 60). Kolizje: istniejące pliki docelowe 0, `sciezki.txt` innych fal 0/91, inne `zadania/*.md` 0/2127, karty UI i ruchu AI 0.
+- Następny krok: utworzyć `artifacts/codex-g132-b108NN-s25/task.md` i dopisać nazwy do `artifacts/lead-s25/queue.txt`.
 
 ## codex-g126-b10214-s25 · B-10214 Kaucje za łuki klubowe
 
