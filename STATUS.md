@@ -8997,3 +8997,4 @@ tile-dk19-sokolka-16-s25 — Izolacja w artifacts/private per zadanie, junctiony
 tile-dk19-sokolka-16-s25 — Prywatny staging i SHA256 15/15. Dalej: & $wg tools/worldgen/ingest.py --region dk19-sokolka-16
 tile-dk19-sokolka-16-s25 — Offline region 33 węzły 32 krawędzie 228 budynków. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-dk19-sokolka-16-s25
 tile-dk19-sokolka-16-s25 — Uzupełniono prywatne zasoby art-source po błędzie lod_policy. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-dk19-sokolka-16-s25
+tile-dk19-sokolka-16-s25 — Korekta poprzedniego wpisu po błędzie CRLF, teraz potwierdzony lod_policy.json. Dalej: & $wg tools/worldgen/roads/build_world.py --region dk19-sokolka-16 --check-route
