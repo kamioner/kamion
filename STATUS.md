@@ -8957,3 +8957,9 @@ Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-a
 
 ### codex-g122-b9815-s25 — Wznowienie: gałąź już scalona do main (7d6cc54cfa); potwierdzono 53 asercje offline (.NET), unikalne GUID .meta i zgodność LF z proba/. Bez zmian kodu; Unity UNVERIFIED (D107).
 Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (zbiorczy odbiór fali)
+
+## tile-dw670-01-s25 · DW670 odcinek 1 (Goniądz → okolice Suchowoli), ADR 1020
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, ADR 0203/0166/0209/0960 oraz Data/Plans/d67-etap6/PLAN.md + CSV (szwy, styki, arkusze, pokrycie, paczki, queue, przejazd). Gałąź tile-dw670-01-s25, worktree czysty. Izolacja: derived/gugik/osm były junctionami do main.
+- Krok 2 (staging, commit WIP). Odpięto junctiony `Data/raw/{derived,gugik,osm}` (`cmd /c rmdir`, dane main nienaruszone) i utworzono prywatne katalogi; skopiowano 15/15 plików z `F:\kamion-archiwum\cache-prep\dw670-01` (4 NMT 2024, 4 ORTO 2024, BDOT10k/LoD1-2024/LoD2-2017 dla 2004+2008, OSM podlaskie-261108). SHA-256 15/15 zgodne z `Data/SourceManifests` → `artifacts/tile-dw670-01-s25/staging_sha256.json`.
+- Następny krok: `cmd //c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region dw670-01 --offline-index`
