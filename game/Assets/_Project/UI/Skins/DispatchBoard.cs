@@ -9,33 +9,73 @@ namespace Game.UI.Skins
         public string Selected { get; private set; }
         public string[] Ids { get; private set; } = Array.Empty<string>();
         public string[] Labels { get; private set; } = Array.Empty<string>();
-        public string Status { get; private set; }
-        public bool CanConfirm => request != null && Selected != null && Selected != active &&
+        public readonly struct Offer
+        {
+            public readonly string Client, Destination, Freight, Amount;
+            public Offer(string client, string destination, string freight, decimal? paymentPln)
+            {
+                Client = string.IsNullOrWhiteSpace(client) ? "brak danych" : client;
+                Destination = destination;
+                Freight = freight;
+                Amount = paymentPln.HasValue
+                    ? paymentPln.Value.ToString("N2", System.Globalization.CultureInfo.GetCultureInfo("pl-PL")) + " zł"
+                    : "brak danych";
+            }
+        }
+
+        public Func<string, Offer?> ReadOffer { get; set; }
+        public bool Accepted { get; private set; }
+        string pending, notice, rejection;
+        public string Status => pending != null ? "Trwa potwierdzanie…" :
+            Selected == null ? notice :
+            Selected == active ? "Kurs jest już aktywny" :
+            active != null && Array.IndexOf(Ids, active) < 0 ? "Najpierw zakończ aktywny kurs" :
+            request == null ? "Wybór kursu jest niedostępny" : rejection ?? notice;
+        public bool CanConfirm => pending == null && request != null && Selected != null && Selected != active &&
             (active == null || Array.IndexOf(Ids, active) >= 0);
         string active;
         Action<string> request;
 
         public bool Sync(string[] ids, string[] labels, string current, string notice, Action<string> choose)
         {
-            if (Ids == ids && Labels == labels && active == current && Status == notice && request == choose)
+            Accepted = pending != null && pending == current;
+            if (pending == null && Ids == ids && Labels == labels && active == current && this.notice == notice && request == choose)
                 return false;
             Ids = ids ?? Array.Empty<string>();
             Labels = labels ?? Array.Empty<string>();
             active = current;
-            Status = notice;
+            if (pending != null)
+            {
+                rejection = Accepted ? null : "Nie przyjęto kursu. Spróbuj ponownie.";
+                pending = null;
+            }
+            this.notice = notice;
             request = choose;
-            if (Array.IndexOf(Ids, Selected) < 0) Selected = null;
+            if (Array.IndexOf(Ids, Selected) < 0) Select(null);
             return true;
         }
 
-        public void Select(string id) => Selected = Array.IndexOf(Ids, id) >= 0 ? id : null;
+        public void Select(string id)
+        {
+            if (pending != null) return;
+            if (id != Selected) rejection = null;
+            Selected = Array.IndexOf(Ids, id) >= 0 ? id : null;
+        }
+
+        public static string NextRoute(string[] ids, int current, Predicate<string> ordinary)
+        {
+            for (int i = (current + 1) % (ids.Length + 1); i < ids.Length; i++)
+                if (ordinary(ids[i])) return ids[i];
+            return null;
+        }
+
+        // RequestTrip returns void. Sync observes the actual trip after the synchronous request.
 
         public bool Confirm()
         {
             if (!CanConfirm) return false;
-            var id = Selected;
-            Selected = null;
-            request(id);
+            pending = Selected;
+            request(pending);
             return true;
         }
     }
@@ -46,15 +86,22 @@ namespace Game.UI.Skins
         readonly Action close;
         readonly Texture map;
         readonly Station station;
+        readonly Func<string, (string client, decimal? paymentPln)> terms;
         readonly PanelSettings panel;
         readonly UIDocument document;
         bool offers;
 
-        public DispatchBoard(DispatchModel data, Action back, Texture map = null, Navigation.NavigationService nav = null)
+        public DispatchBoard(DispatchModel data, Action back, Texture map = null, Navigation.NavigationService nav = null,
+            Func<string, (string client, decimal? paymentPln)> terms = null)
         {
             model = data;
             this.map = map;
-            if (nav) station = new Station(nav);
+            this.terms = terms;
+            if (nav)
+            {
+                station = new Station(nav);
+                model.ReadOffer = ReadOffer;
+            }
             close = back;
             panel = ScriptableObject.CreateInstance<PanelSettings>();
             panel.themeStyleSheet = Resources.Load<ThemeStyleSheet>("Skins/Runtime");
@@ -74,6 +121,7 @@ namespace Game.UI.Skins
         public void Dispose()
         {
             SkinCatalog.Changed -= Refresh;
+            if (station != null) model.ReadOffer = null;
             station?.Dispose();
             if (document) { document.gameObject.SetActive(false); UnityEngine.Object.Destroy(document.gameObject); }
             UnityEngine.Object.Destroy(panel);
@@ -99,19 +147,31 @@ namespace Game.UI.Skins
             view.Q<Label>("pickup").text = station.Pickup(model.Ids);
         }
 
+        DispatchModel.Offer? ReadOffer(string id)
+        {
+            var job = station.Job(id);
+            if (job == null) return null;
+            var quote = terms?.Invoke(id);
+            var freight = Enum.TryParse<Game.Vehicle.Runtime.CargoPreset>(job.cargoPreset, out var preset)
+                ? Game.Vehicle.Runtime.CargoPresets.DisplayNamePl(preset) : job.cargoPreset;
+            return new DispatchModel.Offer(quote?.client, Station.Place(job.goalTile), freight, quote?.paymentPln);
+        }
+
         void Detail(VisualElement view, int index)
         {
-            if (station == null || index < 0) return;
             var id = model.Ids[index];
-            var route = station.Route(id);
-            var cargo = station.Job(id);
+            var offer = model.ReadOffer?.Invoke(id);
+            var cargo = station?.Job(id);
             view.Q<Label>("number").text = id.ToUpperInvariant();
-            view.Q<Label>("kind").text = cargo != null ? "Zlecenie przewozu" : "Karta trasy";
-            view.Q<Label>("from").text = cargo == null ? station.Region : Station.Place(cargo.tiles[0]);
+            view.Q<Label>("kind").text = offer.HasValue ? "Zlecenie przewozu" : "Karta trasy";
+            view.Q<Label>("from").text = cargo?.tiles?.Length > 0 ? Station.Place(cargo.tiles[0]) : station?.Region;
             view.Q<Label>("to").text = index < model.Labels.Length ? model.Labels[index] : id;
-            view.Q<Label>("freight").text = Enum.TryParse<Game.Vehicle.Runtime.CargoPreset>(cargo?.cargoPreset, out var preset)
-                ? Game.Vehicle.Runtime.CargoPresets.DisplayNamePl(preset) : cargo?.cargoPreset ?? "Przejazd bez zlecenia";
-            view.Q<Label>("end").text = Station.Place(route?.goalTile);
+            view.Q<Label>("freight").text = offer?.Freight ?? "Przejazd bez zlecenia";
+            view.Q<Label>("end").text = offer?.Destination ?? Station.Place(station?.Route(id)?.goalTile);
+            view.Q<Button>("confirm").text = offer.HasValue ? "Przyjmij zlecenie" : "Wyznacz trasę";
+            var termsLabel = view.Q<Label>("terms");
+            termsLabel.style.display = offer.HasValue ? DisplayStyle.Flex : DisplayStyle.None;
+            if (offer.HasValue) termsLabel.text = $"Klient: {offer.Value.Client}   ·   Kwota: {offer.Value.Amount}";
         }
 
         public void Refresh()
@@ -144,7 +204,21 @@ namespace Game.UI.Skins
             }
             var choices = view.Q<ScrollView>("choices");
             var confirm = view.Q<Button>("confirm");
-            confirm.clicked += () => { if (model.Confirm()) close(); };
+            var termsLabel = new Label { name = "terms" };
+            termsLabel.style.width = Length.Percent(99);
+            confirm.parent.Insert(confirm.parent.IndexOf(confirm), termsLabel);
+            // A rejection can arrive between the two presses of a double click.
+            confirm.RegisterCallback<PointerDownEvent>(e =>
+            {
+                if (e.clickCount > 1) e.StopImmediatePropagation();
+            }, TrickleDown.TrickleDown);
+            confirm.clicked += () =>
+            {
+                if (!model.Confirm()) return;
+                confirm.SetEnabled(false);
+                choices.SetEnabled(false);
+                view.Q<Label>("status").text = model.Status;
+            };
             confirm.SetEnabled(model.CanConfirm);
             int previewIndex = Array.IndexOf(model.Ids, model.Selected);
             if (model.Ids.Length > 0) Detail(view, Math.Max(0, previewIndex));
@@ -157,7 +231,7 @@ namespace Game.UI.Skins
                 var row = SkinCatalog.Current.Fragment("Departure");
                 row.Q<Label>("order").text = (i + 1).ToString("00");
                 row.Q<Label>("direction").text = i < model.Labels.Length ? model.Labels[i] : id;
-                row.Q<Label>("service").text = station?.Job(id) != null ? "Przewóz" : "Trasa";
+                row.Q<Label>("service").text = model.ReadOffer?.Invoke(id) != null ? "Przewóz" : "Trasa";
                 b.Add(row);
                 choices.Add(b);
                 if (id == model.Selected) { selected = b; b.AddToClassList("selected"); }
@@ -168,6 +242,7 @@ namespace Game.UI.Skins
                     b.AddToClassList("selected");
                     model.Select(id);
                     Detail(view, index);
+                    view.Q<Label>("status").text = model.Status;
                     confirm.SetEnabled(model.CanConfirm);
                 };
             }
