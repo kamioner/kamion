@@ -9011,3 +9011,6 @@ Dalej: $ wgpy.cmd scripts/export-route.py --region dk19-sokolka-13
 
 ## tile-dk19-sokolka-13-s25 — Eksport trasy startowej
 Dalej: $ wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+## tile-dk19-sokolka-13-s25 — Testy GIS, kod wyjścia 0
+Dalej: $ wgpy.cmd tools/worldgen/qa/junction_topview.py --region dk19-sokolka-13 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-dk19-sokolka-13-s25/plan
