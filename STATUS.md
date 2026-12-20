@@ -9001,3 +9001,11 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 - Styki arkuszy z `s8-zambrow-01` (2 NMT, 2 ORTO) i `s8-zambrow-03` (2 NMT, 2 ORTO): 100 % zgodne daty i SHA (`seam_sheets_check.json`). `osm_extract.BBOX_WGS84=(22.19, 52.96, 23.65, 53.66)` pokrywa rdzeń i ±4200 m.
 Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region s8-zambrow-02` i `build_region.py --region s8-zambrow-02 --offline-index`.
 
+### tile-s8-zambrow-02-s25 — `build_region --offline-index` i audyt szwów/OSM
+- `ingest.py --region s8-zambrow-02`: oczekiwane odrzucenie (`accepted offline index; run build_region.py --offline-index`).
+- `build_region.py --region s8-zambrow-02 --offline-index`: exit 0 (`64 s`), `35` węzłów, `32` krawędzie (`7697,16 m`), `112` budynków (`bdot10k`: 102, `osm`: 10; `bdot10k_storeys`: 101, `gugik_lod1_2024`: 1, `default`: 10; wys. `4,50–10,50 m`). NMT `missing_samples=0` (`115,18–133,86 m`, `origin.z=123,86 m`), ORTO `missing_pixels=0 / 67 108 864`.
+- Szwy planu vs graf: wszystkie 4 punkty S8 Δ ≤ `0,0001 m`. Przejazd skierowany (`oneway`): FWD `1063,335 m` (7 krawędzi), REV `1118,279 m` (6 krawędzi), oba osiągalne.
+- Audyt OSM (bufor +50 m): `0` mostów, `0` `construction`, `0` `proposed`, **`4` tunele (`tunnel=yes`, bez `layer`)** na szwie N (`543211019` S8 12,7 m w kaflu, `543211021` S8 60,4 m w kaflu, `532055655` unclassified 75,3 m, `543211017` tertiary w buforze N). `S8`: `maxaxleload=11.5`, `toll:hgv=yes`, `maxspeed=120`; `4` `service` `access=no`.
+Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-s8-zambrow-02-s25` → `wgpy.cmd tools/worldgen/roads/build_world.py --region s8-zambrow-02 --context --refresh-restrictions` → `--check-route` → `export-route.py`.
+
+
