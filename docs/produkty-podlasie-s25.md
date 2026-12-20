@@ -207,3 +207,15 @@ W dwóch ostatnich kaflach końcowy commit zmienił wyłącznie STATUS.md. Przed
 Wybierz wiersz z artifacts/codex-podlasie-produkty43-s25/removed.csv. Pole rev identyfikuje commit produktów. Przez junction artifacts/produkty-podlasie/podlaskie-XXX-YYY otwórz revisions/<rev>/manifest.json. Dla Lipin (117-079) użyj kopii lipiny.json z raportu i licz ścieżki względem korzenia kafla, bo zawierają już revisions/<rev>. Porównaj SHA-256 manifestu z polem manifest w pliku <nazwa-gałęzi>.json z raportu.
 
 Dla 107-154 pole worlds wskazuje katalog world. W pozostałych paczkach zacznij od katalogu zawierającego wskazany GLB. Sprawdź 130 GLB świata według world_manifest.json i trasę KRTG według routes, a potem wykonaj kroki odbioru z początku dokumentu.
+
+## Odbiór trzech kafli R3 z rundy 44
+
+Przez junction `artifacts/produkty-podlasie/podlaskie-XXX-YYY` na C otwórz na F plik `revisions/<commit>/manifest.json`. Porównaj pole `commit` i SHA-256 manifestu z tabelą. Ścieżki w `files` licz względem katalogu tej rewizji. Sprawdź rozmiar i SHA-256 każdego pliku, nagłówek glTF 2 w GLB oraz `KRTG` w trasie.
+
+| Kafel | commit | manifest SHA-256 | Katalog danych | Trasa |
+|---|---|---|---|---|
+| 062-099 | 2d4ab18af046cc6625a6aefe348d6f17d2c86e49 | 7414fd37b09bc3f3a8bca4747a2d93750befd983108dab869b866e5e5d0ca6bc | Data | routes |
+| 063-107 | 1339a60fb8ef8d90b123791a578db31cc40f84e5 | 7bd49ecc46a79e90edcf58b5d76ed96abd907a7a79cb40bfa8f81d38f517cc34 | Data | routes |
+| 067-106 | 7a63e06c843a5eb5d9656a7f1902a203475ae55f | 9932ebef438880abfa06d2491da19458abd3136dfa2699c68dcef980da5f9a0c | Data | artifacts kafla |
+
+W izolowanym projekcie odbiorowym odtwórz `Data/raw/derived/<kafel>` i `Data/Regions/<kafel>/generated` z tej samej rewizji. Importuj 130 GLB wskazanych przez `world_manifest.json`. Licznik 131 GLB obejmuje jeden model pomocniczy poza katalogiem `world`. Dla 067-106 trasa leży w dowodach worktree, nie w zasobach Nav. Przed aktywacją wykonaj punkty 4 i 5 z początku dokumentu. Nie mieszaj tych rewizji z wcześniejszym manifestem w korzeniu kafla.

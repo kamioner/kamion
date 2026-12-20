@@ -1,7 +1,8 @@
 ## codex-podlasie-produkty44-s25 · magazyn scalonych kafli R3
 
 - Krok 1. Audyt: 15 worktree tile-podlaskie-*-s25, scalone i exit=0 są 3: tile-podlaskie-062-099-r3-s25 (E:), tile-podlaskie-063-107-r3-s25 (D:), tile-podlaskie-067-106-r3-s25 (C:). Wolne przed: C 143595552768 B, D 52860956672 B, E 6955937792 B, F 3637635444736 B. Dowody: artifacts/codex-podlasie-produkty44-s25/audit-merge.txt, before.csv.
-- Następny krok: `uv run --no-project python artifacts/codex-podlasie-produkty44-s25/copy_tile.py tile-podlaskie-062-099-r3-s25`
+- Krok 2. Ponownie zweryfikowano trzy paczki na F: SHA-256, glTF 2 i KRTG. Usunięto pozostałość E:\kamion-wt\tile-podlaskie-062-099-r3-s25 oraz alias po skanie bez junctionów. Gałąź 062-099-r3 była już usunięta. Globalnego prune nie wykonano, bo wskazywał cudzy wpis. Trwa czyszczenie Library w zakończonych scalonych worktree na E:.
+- Następny krok: dokończyć `pwsh -NoProfile -Command "Set-Location -LiteralPath 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-produkty44-s25'; & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -X utf8 -B 'artifacts\codex-podlasie-produkty44-s25\clean_remaining.py'"`, potem WYNIKI.md i commit.
 ## codex-g123-b9905-s25 · B-9905 Kaski na rozgrzewkę
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S118.md (B-9905) oraz CargoFit.cs. Wzorzec: FloorballRinkRelease.cs + B9910Tests.cs.
