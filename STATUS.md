@@ -8988,3 +8988,5 @@ B-10810 · Model odbiorów częściowych z kontrolą CargoFit i sum checked.
 Następnie: dotnet build artifacts/codex-g132-b10810-s25/proba/proba.csproj
 B-10810 · Model .NET 0 błędów i ostrzeżeń. Dodano 6 przypadków NUnit.
 Następnie: dotnet run --project artifacts/codex-g132-b10810-s25/proba -c Release
+B-10810 · Offline 6/6, 51 asercji, GIS 77/77. Raport artifacts/codex-g132-b10810-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po scaleniu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B10810Tests, 6).
