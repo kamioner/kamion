@@ -1,0 +1,182 @@
+{
+ "region": "s8-zambrow-12",
+ "bbox": [
+  729867.0,
+  584959.0,
+  731915.0,
+  587007.0
+ ],
+ "terrain": {
+  "max": 161.89,
+  "mean": 135.803,
+  "min": 113.24,
+  "missing_samples": 0,
+  "slope_deg_p50": 2.37,
+  "slope_deg_p99": 24.93,
+  "route_ground_min_max_m": [
+   147.28,
+   155.97
+  ]
+ },
+ "graph": {
+  "nodes": 124,
+  "edges": 145,
+  "length_km": 21.05,
+  "length_by_class_m": {
+   "living_street": 987,
+   "motorway": 2777,
+   "residential": 6138,
+   "secondary": 2127,
+   "service": 2115,
+   "tertiary": 4846,
+   "unclassified": 2060
+  },
+  "boundary_nodes": 18,
+  "weak_components": 2,
+  "largest_component_nodes": 111,
+  "small_components": [
+   [
+    "Bw441007386:2916233805-1111886788:0e",
+    "Bw441007386:3725053867-6958745911:0s",
+    "Bw543208459:2916233794-6958745261:0e",
+    "..."
+   ]
+  ],
+  "strong_largest_nodes": 108,
+  "degree_hist": {
+   "1": 39,
+   "2": 13,
+   "3": 63,
+   "4": 9
+  },
+  "dangling_non_boundary_nodes": 21,
+  "zero_length_edges": [],
+  "sharp_vertices_gt100deg": [],
+  "sharp_count": 0,
+  "bridges": 1,
+  "bridge_without_layer": [],
+  "low_confidence_counts": {
+   "design_clearance_m": 145,
+   "lanes": 124,
+   "maxspeed": 139,
+   "surface": 20,
+   "turn:lanes": 49
+  },
+  "major_coverage_by_length_osm": {
+   "lanes": 0.303,
+   "maxspeed": 0.0,
+   "surface": 1.0,
+   "turn:lanes": 0.0
+  },
+  "major_length_m": 6973,
+  "route_coverage_by_length_osm": {
+   "lanes": 1.0,
+   "maxspeed": 1.0,
+   "surface": 1.0,
+   "turn:lanes": 0.0
+  },
+  "route_length_m": 1405.8,
+  "route_edges": 3,
+  "width_from": {
+   "bdot10k": 106
+  },
+  "bdot10k_matched_edges": 117,
+  "bdot10k_width_per_osm_lane_major_m": {
+   "p10": 4.05,
+   "p50": 4.3,
+   "p90": 5.55,
+   "n": 15
+  },
+  "width_osm_vs_bdot10k_disagree_gt2m": []
+ },
+ "buildings": {
+  "count": 713,
+  "height_source": {
+   "bdot10k_storeys": 656,
+   "default": 57
+  },
+  "footprint_source": {
+   "bdot10k": 660,
+   "osm": 53
+  },
+  "roof_only": 1,
+  "lod1_minus_lod2_m": null,
+  "height_m": {
+   "p50": 4.5,
+   "max": 16.5
+  }
+ },
+ "alignment": {
+  "method": "see tools/worldgen/qa_report.py docstring",
+  "ortho": "wave-offline-orto-s8-zambrow-12",
+  "edges_tested": [
+   "w441897732:1130353509-4097080845",
+   "w97650128:2261464519-1130284072",
+   "w333552563:598630569-13353307661",
+   "w1191410252:1123731265-598630560",
+   "w97649941:1130285371-1130395669",
+   "w441897732:2324764986-1130353509",
+   "w1191410252:1123731296-1130348988",
+   "w368653271:3725053890-2916233792"
+  ],
+  "results": [
+   {
+    "edge": "w441897732:1130353509-4097080845",
+    "name": null,
+    "highway": "tertiary",
+    "samples": 99,
+    "offset_median_m": 0.75,
+    "offset_iqr_m": 3.81,
+    "pavement_width_median_m": 9.5,
+    "osm_lanes": 2,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.38,
+    "bdot10k_width_m": 11.1,
+    "mid": [
+     731307.0,
+     585525.4
+    ]
+   },
+   {
+    "edge": "w1191410252:1123731265-598630560",
+    "name": "Zawadzka",
+    "highway": "secondary",
+    "samples": 23,
+    "offset_median_m": -5.38,
+    "offset_iqr_m": 1.12,
+    "pavement_width_median_m": 6.8,
+    "osm_lanes": 2,
+    "lanes_src": "default",
+    "bdot10k_dist_m": 0.37,
+    "bdot10k_width_m": 5.2,
+    "mid": [
+     730918.8,
+     586316.9
+    ]
+   },
+   {
+    "edge": "w441897732:2324764986-1130353509",
+    "name": null,
+    "highway": "tertiary",
+    "samples": 10,
+    "offset_median_m": 0.44,
+    "offset_iqr_m": 2.47,
+    "pavement_width_median_m": 6.6,
+    "osm_lanes": 2,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.31,
+    "bdot10k_width_m": 11.1,
+    "mid": [
+     731678.6,
+     585837.1
+    ]
+   }
+  ]
+ },
+ "png_bytes": {
+  "s8-zambrow-12_hillshade_roads.png": 323887,
+  "s8-zambrow-12_buildings_height_source.png": 202184,
+  "s8-zambrow-12_roads_confidence.png": 146736,
+  "s8-zambrow-12_ortho_alignment.png": 126037
+ }
+}

@@ -2,7 +2,6 @@ id: s8-zambrow-12
 title: S8 Jeżewo – Zambrów, odcinek 12
 status: WORKING_ASSUMPTION (etap 8, ADR 0203, komórka (-23,-5))
 candidate: S8_etap8
-definition_only: true
 crs:
   horizontal: EPSG:2180 (ETRF2000-PL / CS92)
   vertical: PL-EVRF2007-NH (EPSG:9651)
@@ -12,22 +11,58 @@ bbox:
   ymin: 584959.0
   xmax: 731915.0
   ymax: 587007.0
-  width_m: 2048
-  height_m: 2048
+  width_m: 2048.0
+  height_m: 2048.0
 origin:
   x: 730891.0
   y: 585983.0
-  z: null
-  note: UNVERIFIED — rzędną wyznaczy build_region z NMT
+  z: 131.43
+  note: 'floating-origin anchor: Unity (0,0,0) = this point; z = NMT height at the point (EVRF2007)'
 teryt_powiat: '2014'
-products: {}
-big_products_not_in_git: []
+products:
+  buildings.geojson: Data/Regions/s8-zambrow-12/buildings.geojson
+  ortho.json: Data/Regions/s8-zambrow-12/ortho.json
+  roads.graph.json: Data/Regions/s8-zambrow-12/roads.graph.json
+  terrain.json: Data/Regions/s8-zambrow-12/terrain.json
+big_products_not_in_git:
+- Data/raw/derived/s8-zambrow-12/heightmap_2049.r16
+- Data/raw/derived/s8-zambrow-12/ortho_0p25m.tif
 sources:
 - id: osm-geofabrik-podlaskie
   license: ODbL 1.0
   attribution: © OpenStreetMap contributors
   manifest: Data/SourceManifests/osm-geofabrik-podlaskie.json
-  manifest_sha256: 3a63ebb442f2e09904c18a62cbf1eec9bce2fccf8c8d0dfd6264bef37843b3c0
+  manifest_sha256: dc6d5828b063d6b395b7b071e0a4674d61ce74649bcc739ed5ef375374684a90
+- id: wave-offline-nmt-s8-zambrow-12
+  license: 'GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a
+    ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)'
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)'
+  manifest: Data/SourceManifests/wave-offline-nmt-s8-zambrow-12.json
+  manifest_sha256: 0b10d354b12318fd18f2687c97ef6958472b1a6aac19a2882a18842d61ebac5c
+- id: wave-offline-orto-s8-zambrow-12
+  license: 'GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a
+    ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)'
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)'
+  manifest: Data/SourceManifests/wave-offline-orto-s8-zambrow-12.json
+  manifest_sha256: 26b11e6d3941cb97e3633af4f1b52603128112971775aab8c8ab503e53fe5567
+- id: gugik-bdot10k-2014
+  license: 'GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a
+    ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)'
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)'
+  manifest: Data/SourceManifests/gugik-bdot10k-2014.json
+  manifest_sha256: 7ee078db9c86b2984a7d243685133f8aa6214ec81db31da85b0f7dfc3e37e5c1
+- id: gugik-lod1-2024-2014
+  license: 'CC BY 4.0 (stated in GUGiK WMS GetFeatureInfo download panel, checked 2026-11-09); geoportal.gov.pl: ''dostępne
+    bezpłatnie i możliwe do dowolnego wykorzystania'''
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl), CC BY 4.0'
+  manifest: Data/SourceManifests/gugik-lod1-2024-2014.json
+  manifest_sha256: 14765c234ce44daed29a0460f44706a14899b5c76c9b3a85b399aedea6c4ee3e
+- id: gugik-lod2-2017-2014
+  license: 'CC BY 4.0 (stated in GUGiK WMS GetFeatureInfo download panel, checked 2026-11-09); geoportal.gov.pl: ''dostępne
+    bezpłatnie i możliwe do dowolnego wykorzystania'''
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl), CC BY 4.0'
+  manifest: Data/SourceManifests/gugik-lod2-2017-2014.json
+  manifest_sha256: 22c77fb146cc14a181131aa59944c67d8ea73f24a78ac832cdd6e71077041ca2
 rebuild:
-- wgpy.cmd tools/worldgen/ingest.py --region s8-zambrow-12
-- wgpy.cmd tools/worldgen/build_region.py --region s8-zambrow-12 --offline-index
+- uv run --project tools/worldgen tools/worldgen/ingest.py --region s8-zambrow-12
+- uv run --project tools/worldgen tools/worldgen/build_region.py --region s8-zambrow-12
