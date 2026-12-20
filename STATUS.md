@@ -8963,3 +8963,6 @@ Następny krok: Get-Content game/Assets/_Project/Gameplay/PetanqueMidnightLedger
 
 B-10415 · 6 przypadków NUnit EditMode, w tym 1439/1440 i obie sumy.
 Następny krok: Copy-Item game/Assets/_Project/Gameplay/PetanqueMidnightLedger.cs,game/Assets/_Project/Gameplay/CargoFit.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g128-b10415-s25/proba
+
+B-10415 · .NET 6/6, 69 asercji, GIS 77/77. Unity UNVERIFIED do XML fali.
+Następny krok: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g128-b10415-s25/WYNIKI.md
