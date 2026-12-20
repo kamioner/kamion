@@ -70,10 +70,13 @@ namespace Game.Gameplay
             return offers?.Active == flow && manifest != null && manifest.LoadedId == flow.DeliveryId &&
                 pickup != null && pickup.Ready && attached != null && truck.Coupled &&
                 truck.Combination.Trailer == attached.Model &&
+                ((attached.Preset == CargoPreset.Cargo24t && offers.CargoPreset == nameof(CargoPreset.Cargo24t)) ||
+                 (attached.Preset == CargoPreset.Gross40t && offers.CargoPreset == nameof(CargoPreset.Gross40t))) &&
                 (flow.Current == DeliveryFlow.Stage.Driving || flow.Current == DeliveryFlow.Stage.AtDock) &&
                 Evaluate(observedDock, dock, trailer, tolerance) == UnloadGate.Result.Ready &&
                 offers.TrailerId == attached.GetEntityId().ToString();
         }
+
         // Supply fresh footprints in the same frame. A null result means the cargo was not released.
         public Receipt? Confirm(string observedDock, DockEnvelope.Footprint dock,
             DockEnvelope.Footprint trailer, double tolerance, double simulationSeconds,

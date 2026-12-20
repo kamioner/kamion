@@ -9036,3 +9036,4 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport-021-s25\WYNIKI.md
 S25 Petla06 — wspólna kontrola manifestu, zestawu i rampy przy wyświetleniu i kliknięciu. Dalej: Get-Content game/Assets/_Project/UI/Skins/DispatchBoard.cs
 S25 Petla06 — adapter sceny i pokwitowanie w skórkach. Dalej: dotnet test tools/loop-runner/Tests/LoopTests.csproj -c Release
+S25 Petla06 — rozdzielone potwierdzenie i zamknięcie, kontrola ładunku, test obu skórek. Offline 11/11, LoopTests 38/38, GIS 77/77. Dalej: git diff --check  bb1ca88396^ HEAD

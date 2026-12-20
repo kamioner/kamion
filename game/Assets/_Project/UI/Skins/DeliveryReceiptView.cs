@@ -8,8 +8,9 @@ namespace Game.UI.Skins
     {
         readonly UIDocument document;
         readonly PanelSettings panel;
-        readonly Button action;
-        bool paid;
+        readonly Button action, close;
+        readonly Label receipt;
+        public VisualElement Root => document.rootVisualElement;
 
         public DeliveryReceiptView(Action confirm)
         {
@@ -27,9 +28,14 @@ namespace Game.UI.Skins
             var root = document.rootVisualElement;
             root.pickingMode = PickingMode.Ignore;
             root.style.alignItems = Align.Center;
-            action = new Button(() => { if (paid) Hide(); else confirm(); }) { name = "unload" };
+            action = new Button(() => { if (action.enabledSelf) confirm(); }) { name = "unload" };
             action.style.marginTop = Length.Percent(12);
             root.Add(action);
+            receipt = new Label { name = "receipt" };
+            receipt.style.marginTop = Length.Percent(12);
+            root.Add(receipt);
+            close = new Button(Hide) { name = "close-receipt", text = "Zamknij" };
+            root.Add(close);
             Hide();
             SkinCatalog.Changed += Style;
             Style();
@@ -38,6 +44,14 @@ namespace Game.UI.Skins
         void Style()
         {
             var skin = SkinCatalog.Current;
+            receipt.style.backgroundColor = skin.Panel;
+            receipt.style.color = skin.Ink;
+            receipt.style.fontSize = skin.Data.size;
+            receipt.style.paddingTop = receipt.style.paddingBottom = skin.Data.gap;
+            receipt.style.paddingLeft = receipt.style.paddingRight = skin.Data.gap;
+            close.style.backgroundColor = skin.Accent;
+            close.style.color = skin.OnAccent;
+            close.style.fontSize = skin.Data.size;
             action.style.backgroundColor = skin.Accent;
             action.style.color = skin.OnAccent;
             action.style.fontSize = skin.Data.size;
@@ -45,20 +59,25 @@ namespace Game.UI.Skins
             action.style.paddingLeft = action.style.paddingRight = skin.Data.gap * 2;
         }
 
-        public void Hide() => action.style.display = DisplayStyle.None;
+        public void Hide()
+        {
+            action.SetEnabled(false);
+            action.style.display = receipt.style.display = close.style.display = DisplayStyle.None;
+        }
 
         public void ShowReady()
         {
-            paid = false;
+            Hide();
+            action.SetEnabled(true);
             action.text = "Potwierdź rozładunek";
             action.style.display = DisplayStyle.Flex;
         }
 
         public void ShowPaid(Guid id, decimal payment, decimal balance)
         {
-            paid = true;
-            action.text = $"Pokwitowanie {id:N}\nWypłacono {payment:N2} PLN    Saldo {balance:N2} PLN\nZamknij";
-            action.style.display = DisplayStyle.Flex;
+            Hide();
+            receipt.text = $"Pokwitowanie {id:N}\nWypłacono {payment:N2} PLN    Saldo {balance:N2} PLN";
+            receipt.style.display = close.style.display = DisplayStyle.Flex;
         }
 
         public void Dispose()
