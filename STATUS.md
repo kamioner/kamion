@@ -1,3 +1,10 @@
+## codex-g126-b10203-s25 · B-10203 Cięcie mat słomianych (wznowienie — dokończone)
+
+- Krok 1 (wznowienie). `git merge main` → "Already up to date." (HEAD = main = `eb70e63e0d`). Model `ArcheryTargetButtCut.cs` (GUID `5c50e29c23524d179a2978662e1d6fd7`) i testy `B10203Tests.cs` (GUID `8025f5e4411047df949c43e7471b22bc`, 7 przypadków `Game.Tests.EditMode.B10203Tests`) już w commitach `8c167c2cd0`/`a4c32d79a9`; GUID-y po 1× w śledzonych `.meta` (`guid.log`).
+- Krok 2. Próba offline w `artifacts/codex-g126-b10203-s25/proba` (.NET SDK 10.0.404, LangVersion 9, checked, TreatWarningsAsErrors): `dotnet build --nologo` → 0 ostrzeżeń / 0 błędów (`build.log`); `dotnet run --no-build` → **7/7 PASS, 58 asercji** (`offline.log`); SHA-256 kopii == źródeł (`sha256.log`).
+- Krok 3. Budżety GIS przez wgpy.cmd (MSYS_NO_PATHCONV=1): `77 passed in 78.86s` (`gis.log`). WYNIKI.md w `artifacts/codex-g126-b10203-s25/` + kopia do `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g126-b10203-s25\` (SHA zgodne). Unity UNVERIFIED (D107).
+- Następny krok dla lidera: zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` — w XML szukać 7 przypadków `Game.Tests.EditMode.B10203Tests`.
+
 ## tile-dk65-grajewo-15-s25 · DK65 Mońki – Grajewo, odcinek 15
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06, ADR 0203/0166/0209/0960 i plan Data/Plans/d67-etap3/PLAN.md. Gałąź tile-dk65-grajewo-15-s25. Region definition_only, bbox [733963 636159 736011 638207], kotwica 734987 637183, powiat 2004. Brak sources.authored.json (brak pinu NMT). Junctiony Data/raw/{gugik,osm,derived} wskazują main — przed zapisem odpiąć rmdir, nie pisać do wspólnych. Cache F:\kamion-archiwum\cache-prep\dk65-grajewo-15 tylko do odczytu. ADR 0994 jeszcze nie istnieje.
