@@ -8947,3 +8947,6 @@ Następny krok: `git diff HEAD~4 --check`
 
 ### codex-audyt-fix-gra-s25 — Raport WYNIKI.md i trzy logi przekazane liderowi. Odbiór Unity zbiorczo D107.
 Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-audyt-fix-gra-s25`
+
+### codex-g128-b10403-s25 — B-10403. Model liczy odcinki osobno dla każdej rolki, sumuje w long i zwraca niedobór.
+Następny krok: `Get-Content game/Assets/_Project/Gameplay/PetanqueBorderTapeCut.cs` (przygotowanie prób NUnit).
