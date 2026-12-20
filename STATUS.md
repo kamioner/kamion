@@ -9029,3 +9029,6 @@ Dalej: $ wgpy.cmd tools/worldgen/qa/junction_topview.py --region dk19-sokolka-13
 
 ## tile-dk19-sokolka-13-s25 — Porównano orto, szwy i PBF. Przywrócono definition_only oraz odbudowę offline przez authored override
 Dalej: $ Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-dk19-sokolka-13-s25/audit.txt
+
+## tile-dk19-sokolka-13-s25 — ADR 0972 i raport. Odbiór Win64 oczekuje na lidera
+Dalej: $ pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-dk19-sokolka-13-s25
