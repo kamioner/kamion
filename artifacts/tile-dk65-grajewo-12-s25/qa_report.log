@@ -1,0 +1,49 @@
+{
+ "terrain": {
+  "max": 117.76,
+  "mean": 111.912,
+  "min": 108.14,
+  "missing_samples": 0,
+  "slope_deg_p50": 1.74,
+  "slope_deg_p99": 14.39,
+  "route_ground_min_max_m": [
+   113.1,
+   116.4
+  ]
+ },
+ "buildings": {
+  "count": 2,
+  "height_source": {
+   "bdot10k_storeys": 2
+  },
+  "footprint_source": {
+   "bdot10k": 2
+  },
+  "roof_only": 0,
+  "lod1_minus_lod2_m": null,
+  "height_m": {
+   "p50": 6.0,
+   "max": 7.5
+  }
+ }
+}
+[
+ {
+  "edge": "w58807380:504662421-1204342365",
+  "name": null,
+  "highway": "primary",
+  "samples": 6,
+  "offset_median_m": 5.5,
+  "offset_iqr_m": 1.34,
+  "pavement_width_median_m": 7.0,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 0.11,
+  "bdot10k_width_m": 7.0,
+  "mid": [
+   737513.1,
+   632417.4
+  ]
+ }
+]
+{'dk65-grajewo-12_hillshade_roads.png': 274520, 'dk65-grajewo-12_buildings_height_source.png': 58467, 'dk65-grajewo-12_roads_confidence.png': 86217, 'dk65-grajewo-12_ortho_alignment.png': 213169}
