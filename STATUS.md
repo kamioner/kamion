@@ -1,3 +1,8 @@
+## tile-dw670-14-s25 · DW670 odcinek 14 (ADR 1033)
+
+- Krok 1+2. Przeczytano CLAUDE.md, AGENT-RULES.md, docs/06, ADR 0166/0203/0209/0960 i `Data/Plans/d67-etap6/PLAN.md`. Odpięto junctiony `Data/raw/{derived,gugik,osm}` (`cmd /c rmdir`) i utworzono prywatne katalogi w worktree. Skopiowano cache `F:\kamion-archiwum\cache-prep\dw670-14\Data\raw` do prywatnego `Data/raw` (`robocopy`, exit 3). SHA-256: 16/16 OK (`bad=0`, `missing=0`). `sources.authored.json` brak. Styk roczników NMT: `dw670-13`, `dw670-14`, `dw670-15` wszystkie 2025 (wspólne arkusze `N-34-94-B-d-2-3` i `2-4` z 2025-05-27). Zakres OSM: tile lon `22.9655..22.9981`, lat `53.5419..53.5613` wewnątrz `BBOX_WGS84 = (22.19, 52.96, 23.65, 53.66)`.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region dw670-14 --offline-index`
+
 ## codex-g126-b10214-s25 · B-10214 Kaucje za łuki klubowe
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S121.md (B-10214) oraz CargoFit.cs. Wzorzec: FloorballStickBond.cs + B10210Tests.cs.
