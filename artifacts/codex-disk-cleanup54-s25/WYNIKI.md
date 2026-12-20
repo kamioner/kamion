@@ -264,3 +264,5 @@ Lista obejmuje również gałęzie bez worktree. 182 zakończyły się kodem 0. 
 Oba znajdują się w .claude/worktrees na C. Usunięto 0.
 - codex-game-triage126-s25 — 483346342 B. exit=0, git merge-base --is-ancestor względem main zwrócił 1. Zachowano do integracji.
 - tile-bialystok-dojlidy-gorne-s25 — 6226487325 B. Chroniony staging.
+## Cache i logi
+Wszystkie 227 niepustych ścieżek cache wykrytych w worktree leży w katalogach chronionych. Dotyczy to też Library, Temp i obj. uv cache prune nie znalazł zbędnych wpisów. W skanowanych katalogach artifacts nie było cli-try*.log powyżej 50 MB. Nie utworzono ZIP.
