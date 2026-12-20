@@ -8926,3 +8926,8 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 - Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 - B-9806 zakończone. GIS 77/77. Raport artifacts/codex-g122-b9806-s25/WYNIKI.md. Unity UNVERIFIED.
 - Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML dla Game.Tests.EditMode.B9806Tests, 6 przypadków).
+
+# tile-dk8-korycin-03-s25 · DK8 Katrynka → Korycin, odcinek 2 (ADR 1004)
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, ADR 0203/0166/0209/0960, `Data/Plans/d67-etap5/PLAN.md` + CSV (arkusze/cache/hgv/paczki/pokrycie/queue/szwy), PRZEPIS (artifacts/codex-bialystok-plan-s25/PRZEPIS.md), raport codex-korytarze-dokoncz-s25. Rejestr regions.py ma kafel; `Data/Regions/dk8-korycin-03/` = definition_only. Junctiony `Data/raw/*` wskazują do main; cache F:\kamion-archiwum\cache-prep\dk8-korycin-03 kompletny (OSM PBF, 4×NMT 2025, 4×orto 2024, bdot10k/lod1/lod2 2002). Zapisano ADR 1004 (docs/adr/1004-dk8-korycin-03.md).
+- Następny krok: prywatny staging — odpiąć junctiony `Data/raw/{gugik,osm,derived}` (tylko link, bez danych main), skopiować pliki z cache F: i zweryfikować SHA-256 vs `Data/SourceManifests` (wave-offline-nmt/orto-dk8-korycin-03, gugik-bdot10k-2002, gugik-lod1-2024-2002, gugik-lod2-2017-2002, osm-geofabrik-podlaskie), potem `wgpy.cmd tools/worldgen/wave_inputs.py Data/Plans/d67-etap5 --tiles dk8-korycin-03 --write`.
