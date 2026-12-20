@@ -8931,3 +8931,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 - Dalej przygotować testy i sprawdzić diff poleceniem git diff --cached --check.
 - B-11002 WIP. Dodano 5 przypadków NUnit z danymi WORKING_VALUE.
 - Dalej dotnet run --project artifacts/codex-g134-b11002-s25/proba
+- B-11002 offline PASS. 5 przypadków, 24 asercje, GIS 77/77. Raport artifacts/codex-g134-b11002-s25/WYNIKI.md. Unity UNVERIFIED.
+- Lider po scaleniu uruchamia pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 i sprawdza XML Game.Tests.EditMode.B11002Tests.
