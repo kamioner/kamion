@@ -8960,3 +8960,5 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 ### codex-g129-b10501-s25 — B-10501. Model wspólnej puli, walidacja, CargoFit, braki i odrzuty na pole.
 Następny krok po dodaniu testów — `dotnet run --project artifacts/codex-g129-b10501-s25/proba`.
+B-10501 — dodano 6 przypadków NUnit i kopie do próby offline.
+Następny krok — `dotnet run -c Release --project artifacts/codex-g129-b10501-s25/proba`.
