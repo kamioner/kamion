@@ -1,3 +1,9 @@
+# STATUS tile-dw670-06-s25 (kafel dw670-06, ADR 1025, plan d67-etap6)
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06, ADR 0203/0166/0209/0960, PLAN.md d67-etap6, CSV (arkusze/pokrycie/szwy/queue/przejazd/paczki-powiatowe dla dw670-06), regions.py, wzór ADR 1022 (dw670-03) i 1036 (dw670-17). Rejestr: komórka (-12,18), bbox [752395 632063 754443 634111], kotwica 753419 633087, powiat 2008, bez flag water/rail, definition_only. Brak `sources.authored.json` → bez pinu NMT.
+- Krok 2. Izolacja: odpięto junctiony `Data/raw/{derived,gugik,osm}` w worktree przez `cmd /c rmdir` z poziomu pwsh (z Git Bash `/c` jest przekształcane — nie działało). Prywatny staging z `F:\kamion-archiwum\cache-prep\dw670-06` (12 plików: OSM podlaskie-261108, NMT 2025 ×4, ORTO 2024 ×4, BDOT10k/LoD1-2024/LoD2-2017 powiatu 2008), SHA-256 12/12 OK vs Data/SourceManifests (`artifacts/tile-dw670-06-s25/staging_sha256.txt`, skrypt `verify_staging.py`). Styki roczników: NMT wszystkie 2025-05-27, wspólne arkusze z dw670-05 (B-c-3-4, D-a-1-2) i dw670-07 (B-c-3-4, B-c-4-3) mają identyczne SHA; ORTO wszystkie 2024-06-27, wspólne arkusze identyczne SHA (`seam_roczniki.txt`).
+- Następny krok: `pwsh -NoProfile -File artifacts/tile-dw670-06-s25/w.ps1 tools/worldgen/ingest.py --region dw670-06` (potem `build_region.py --region dw670-06 --offline-index`).
+
 ## codex-g121-b9706-s25 · B-9706 Nacisk na skrzynie
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S116.md (B-9706) oraz CargoFit.cs. Brak TableTennisCrateMass i B9706Tests.
