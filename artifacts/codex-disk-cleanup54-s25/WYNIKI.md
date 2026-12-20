@@ -266,3 +266,13 @@ Oba znajdują się w .claude/worktrees na C. Usunięto 0.
 - tile-bialystok-dojlidy-gorne-s25 — 6226487325 B. Chroniony staging.
 ## Cache i logi
 Wszystkie 227 niepustych ścieżek cache wykrytych w worktree leży w katalogach chronionych. Dotyczy to też Library, Temp i obj. uv cache prune nie znalazł zbędnych wpisów. W skanowanych katalogach artifacts nie było cli-try*.log powyżej 50 MB. Nie utworzono ZIP.
+## Wolne miejsce po pracach
+Odzyskano 0 GB na każdym dysku. Zmiany wolnego miejsca obejmują równoległą pracę i zapis raportu. GB liczone dziesiętnie.
+| Dysk | Przed GB | Po GB | Zmiana GB |
+|---|---:|---:|---:|
+| C | 319.1588 | 315.3971 | -3.7618 |
+| D | 162.7642 | 162.7635 | -0.0007 |
+| E | 259.1629 | 259.1629 | 0 |
+## Decyzje lidera
+Najpierw zweryfikować i scalić wyniki exit=0, w tym codex-game-triage126-s25. Po integracji ponowić kontrolę statusów i kolejek. Po odbiorze produktów rozważyć archiwizację artefaktów tile-podlaskie. Chronione Library pozostają wyłączone z czyszczenia.
+Zmiany ograniczono do raportu. Bez Unity, visual-qa i testów GIS, ponieważ nie zmieniano gry ani generatorów.
