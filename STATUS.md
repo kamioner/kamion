@@ -8932,3 +8932,6 @@ Następnie: dotnet --list-sdks
 
 B-11013 | Dodano 6 przypadków NUnit i sprawdzono oba GUID-y. Próba offline w artifacts/codex-g134-b11013-s25/proba.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-11013 | .NET 6/6, 38 asercji, GIS 77/77. Raport artifacts/codex-g134-b11013-s25/WYNIKI.md. Unity UNVERIFIED.
+Następnie (lider, odbiór fali po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
