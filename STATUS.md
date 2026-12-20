@@ -8953,3 +8953,6 @@ Następny krok — dotnet build C:/Users/matma/Documents/Claude/kamion/artifacts
 
 B-10607 — 6 przypadków NUnit, 2 unikalne GUID. Kompilacja kopii przez SDK 10.
 Następny krok — dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g130-b10607-s25/proba/proba.csproj --no-restore
+
+B-10607 — offline 26/26, budżety 77/77, raport artifacts/codex-g130-b10607-s25/WYNIKI.md. Unity UNVERIFIED.
+Następny krok lidera po odbiorze fali — rg "Game.Tests.EditMode.B10607Tests" artifacts/tests -g "*.xml"
