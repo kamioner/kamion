@@ -1,5 +1,10 @@
 ## tile-dk19-sokolka-14-s25 · DK19 Wasilków – Sokółka, odcinek 14
 
+- Krok 6. ADR 0973 (`docs/adr/0973-region-dk19-sokolka-14.md`) + `Data/SourceManifests/dk19-sokolka-14-far-field.manifest.json` (wygenerowany przez build_world). Slot heavy zwolniony (`-Release`). `dk19-sokolka-14_route.bytes` (KRTG) NIE commitowany — jak ADR 0166 / ADR 0994 (brak .meta bez Unity). Brak zmian w ProjectSettings/Packages/asmdef. Testy budżetowe zielone (75 passed, 2 skipped). Odbiór playera (import Win64 + visual-qa High clear/overcast) **oczekekuje** — bez importu.
+- Następny krok: WYNIKI.md w `artifacts/tile-dk19-sokolka-14-s25/`, kopia artefaktów do `C:\Users\matma\Documents\Claude\kamion\artifacts\tile-dk19-sokolka-14-s25\`, końcowy commit. Dla lidera: uzgodnić import Win64; `pwsh scripts/import-region.ps1 -Region dk19-sokolka-14` potem visual-qa High clear/overcast.
+
+## tile-dk19-sokolka-14-s25 · DK19 Wasilków – Sokółka, odcinek 14
+
 - Krok 5. Slot heavy `tile-dk19-sokolka-14-s25` (5/5). `build_world.py --region dk19-sokolka-14 --context --refresh-restrictions` zakończone „done” w **707,2 s**: 64 GLB **380 MiB High / 119 MiB Low** (93 chunki: 64 terrain + 29 road), road consistency **0** na trasie, terrain walls >0.15 m: **0**, far_field High 78 687 / Low 9 105, KRTG przebudowany (39 węzłów / 42 krawędzie, 15 krawędzi z limitami, 1 silna składowa, off-reach 0), turn_restrictions odświeżone z PBF (0 relacji). `export-route.py`: **1236 pkt / 2471 m** → route_start.json (maxspeed 90/50). `--check-route` przed i po: trasa OK (16 węzłów). `route_obstacles.py --tiles dk19-sokolka-14`: 2471 m, **colliders 0 / visual 0 / no-surface 0**. Testy budżetowe: **75 passed, 2 skipped in 87.30 s**. Topview 24 JPG (10 skrzyżowań + 2 szwy + pozostałe) — obejrzane: DK19 ciągła do obu szwów, skrzyżowania zgodne z orto.
 - Następny krok: ADR 0973 + WYNIKI.md, commit, `pwsh scripts/unity-slot.ps1 -Release -Pool heavy -Owner tile-dk19-sokolka-14-s25`, kopia artefaktów do `C:\Users\matma\Documents\Claude\kamion\artifacts\tile-dk19-sokolka-14-s25\`.
 
