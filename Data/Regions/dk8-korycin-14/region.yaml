@@ -2,7 +2,6 @@ id: dk8-korycin-14
 title: DK8 — Katrynka → Korycin, odcinek 13
 status: WORKING_ASSUMPTION (etap 5, ADR 0203, komórka (-2,13))
 candidate: DK8_etap5
-definition_only: true
 crs:
   horizontal: EPSG:2180 (ETRF2000-PL / CS92)
   vertical: PL-EVRF2007-NH (EPSG:9651)
@@ -17,21 +16,77 @@ bbox:
 origin:
   x: 773899
   y: 622847
-  z: null
-  note: UNVERIFIED — wysokość kotwicy wyznaczy build_region z NMT
+  z: 144.78
+  note: 'floating-origin anchor: Unity (0,0,0) = this point; z = NMT height at the point (EVRF2007)'
 teryt_powiat: '2011'
-products: {}
-big_products_not_in_git: []
+teryt_powiat_extra:
+- '2008'
+products:
+  buildings.geojson: Data/Regions/dk8-korycin-14/buildings.geojson
+  ortho.json: Data/Regions/dk8-korycin-14/ortho.json
+  roads.graph.json: Data/Regions/dk8-korycin-14/roads.graph.json
+  terrain.json: Data/Regions/dk8-korycin-14/terrain.json
+big_products_not_in_git:
+- Data/raw/derived/dk8-korycin-14/heightmap_2049.r16
+- Data/raw/derived/dk8-korycin-14/ortho_0p25m.tif
 sources:
 - id: osm-geofabrik-podlaskie
   license: ODbL 1.0
   attribution: © OpenStreetMap contributors
   manifest: Data/SourceManifests/osm-geofabrik-podlaskie.json
-  manifest_sha256: 3a63ebb442f2e09904c18a62cbf1eec9bce2fccf8c8d0dfd6264bef37843b3c0
+  manifest_sha256: dc6d5828b063d6b395b7b071e0a4674d61ce74649bcc739ed5ef375374684a90
+- id: wave-offline-nmt-dk8-korycin-14
+  license: 'GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a
+    ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)'
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)'
+  manifest: Data/SourceManifests/wave-offline-nmt-dk8-korycin-14.json
+  manifest_sha256: a145c4e22036af8fb87dffa42dba1dad1ddc6881084760e6f12626e2803b689f
+- id: wave-offline-orto-dk8-korycin-14
+  license: 'GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a
+    ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)'
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)'
+  manifest: Data/SourceManifests/wave-offline-orto-dk8-korycin-14.json
+  manifest_sha256: 7866b15217b483fae4e032ba98ebae04ce122b76328c73cb04d2493a29b2b118
+- id: gugik-bdot10k-2011
+  license: 'GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a
+    ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)'
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)'
+  manifest: Data/SourceManifests/gugik-bdot10k-2011.json
+  manifest_sha256: 7b387c9359302f101f269de0edcceb5d4f76c6294d66a2ccd0c735e385feddd0
+- id: gugik-lod1-2024-2011
+  license: 'CC BY 4.0 (stated in GUGiK WMS GetFeatureInfo download panel, checked 2026-11-09); geoportal.gov.pl: ''dostępne
+    bezpłatnie i możliwe do dowolnego wykorzystania'''
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl), CC BY 4.0'
+  manifest: Data/SourceManifests/gugik-lod1-2024-2011.json
+  manifest_sha256: c20e28d9d1351dc4613ebe844fe11c4b364885f96e9d3960570d27c30d27c602
+- id: gugik-lod2-2017-2011
+  license: 'CC BY 4.0 (stated in GUGiK WMS GetFeatureInfo download panel, checked 2026-11-09); geoportal.gov.pl: ''dostępne
+    bezpłatnie i możliwe do dowolnego wykorzystania'''
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl), CC BY 4.0'
+  manifest: Data/SourceManifests/gugik-lod2-2017-2011.json
+  manifest_sha256: 8afd1c3e5cdcf4b22aa324577372d9cda9d060e8eee731525af12a185c74e195
+- id: gugik-bdot10k-2008
+  license: 'GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a
+    ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)'
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)'
+  manifest: Data/SourceManifests/gugik-bdot10k-2008.json
+  manifest_sha256: 613ecb72f3b468d59604b3f8252430d1d219785825c0456b605fcf2df52f0d9c
+- id: gugik-lod1-2024-2008
+  license: 'CC BY 4.0 (stated in GUGiK WMS GetFeatureInfo download panel, checked 2026-11-09); geoportal.gov.pl: ''dostępne
+    bezpłatnie i możliwe do dowolnego wykorzystania'''
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl), CC BY 4.0'
+  manifest: Data/SourceManifests/gugik-lod1-2024-2008.json
+  manifest_sha256: f1fe2da30b4f907b9e0ef1c0b4ec394ca22725aab4fa4cf93387711ce699de8f
+- id: gugik-lod2-2017-2008
+  license: 'CC BY 4.0 (stated in GUGiK WMS GetFeatureInfo download panel, checked 2026-11-09); geoportal.gov.pl: ''dostępne
+    bezpłatnie i możliwe do dowolnego wykorzystania'''
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl), CC BY 4.0'
+  manifest: Data/SourceManifests/gugik-lod2-2017-2008.json
+  manifest_sha256: 91ea1bc66967fc49eb8127efe46fcedb56d6d53c7fc7d3386f12d2ba17eae2b8
 rebuild:
-- wgpy.cmd tools/worldgen/ingest.py --region dk8-korycin-14
-- wgpy.cmd tools/worldgen/build_region.py --region dk8-korycin-14
-teryt_powiat_extra:
-- '2008'
+- uv run --project tools/worldgen tools/worldgen/ingest.py --region dk8-korycin-14
+- uv run --project tools/worldgen tools/worldgen/build_region.py --region dk8-korycin-14
 water:
   enabled: true
+  sources: Data/Regions/dk8-korycin-14/generated/water_sources.json
+  note: BDOT10k OT_PTWP_A / OT_SWRS_L + OSM waterway / natural=water (ADR 0210)
