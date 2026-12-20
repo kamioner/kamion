@@ -8929,3 +8929,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 
 B-11003 · Model cięcia z kontrolą CargoFit, walidacją i sumą Int64. BACKLOG-S129 nieobecny.
 Dalej przygotować NUnit i próbę offline. Kopie przez `Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/PuppetCurtainCuts.cs artifacts/codex-g134-b11003-s25/proba`.
+B-11003 · Dodano Game.Tests.EditMode.B11003Tests, 7 przypadków NUnit.
+Dalej po przygotowaniu kopii i asercji: dotnet run --project artifacts/codex-g134-b11003-s25/proba -c Release
