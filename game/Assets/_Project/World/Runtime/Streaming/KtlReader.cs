@@ -1,18 +1,19 @@
 using System;
 using System.Buffers.Binary;
 using System.IO;
+using System.Threading;
 
 namespace TileLab
 {
-    // ADR 0546, provisional wire layout pending integration with schema.py.
-    // Python LE: <4sIIIqqqiQ32s32s32sI then <HHIIIII per section.
+    // ADR 0546, tools/worldgen/ktl/schema.py.
+    // Python LE: <4sIIIqqqiQ32s32s32sI then <7I per section.
     // SHA-256 order: sources, authored overrides, library. CRC32 covers stored bytes.
     public static class KtlReader
     {
-        const int HeaderSize = 152, EntrySize = 24;
-        const ushort Critical = 0x8000;
+        const int HeaderSize = 152, EntrySize = 28;
+        const int MaxBlock = 16 << 20;
         // WORKING_VALUE safety ceilings, independent of the tile size target.
-        const int MaxSections = 64, MaxBytes = 64 << 20, MaxRecords = 1 << 22;
+        const int MaxSections = 256, MaxBytes = 64 << 20, MaxRecords = 1_000_000;
 
         public readonly struct Header
         {
@@ -34,22 +35,20 @@ namespace TileLab
 
         public readonly struct Section
         {
-            public readonly int Type, Version, Offset, StoredBytes, RawBytes, Count;
-            public readonly bool IsCritical;
+            public readonly uint Type, Version;
+            public readonly int Offset, StoredBytes, RawBytes, Count;
             public readonly uint Crc32;
             public bool Supported => Type >= 1 && Type <= 7 && Version == 1;
 
             internal Section(ReadOnlySpan<byte> entry)
             {
-                int tag = BinaryPrimitives.ReadUInt16LittleEndian(entry);
-                Type = tag & ~Critical;
-                IsCritical = (tag & Critical) != 0;
-                Version = BinaryPrimitives.ReadUInt16LittleEndian(entry.Slice(2));
-                Offset = Limit(entry, 4, MaxBytes);
-                StoredBytes = Limit(entry, 8, MaxBytes);
-                RawBytes = Limit(entry, 12, MaxBytes);
-                Count = Limit(entry, 16, MaxRecords);
-                Crc32 = UInt(entry, 20);
+                Type = UInt(entry, 0);
+                Version = UInt(entry, 4);
+                Offset = Limit(entry, 8, MaxBytes);
+                StoredBytes = Limit(entry, 12, MaxBlock);
+                RawBytes = Limit(entry, 16, MaxBlock);
+                Count = Limit(entry, 20, MaxRecords);
+                Crc32 = UInt(entry, 24);
             }
         }
 
@@ -66,9 +65,32 @@ namespace TileLab
         static Section Entry(ReadOnlySpan<byte> data, int index) =>
             new Section(data.Slice(HeaderSize + EntrySize * index, EntrySize));
 
-        // Keep the input immutable until decoding completes. No payload allocation.
+        // Stage 3 export_batch.py versions. KTL1 (including sidecars) is unsupported.
+        public static byte[] ReadTile(string path, byte[] expectedHash, CancellationToken token,
+            int limit = MaxBytes)
+        {
+            if (expectedHash == null || expectedHash.Length != 32)
+                throw new InvalidDataException("Expected library SHA-256 required");
+            token.ThrowIfCancellationRequested();
+            using var file = File.OpenRead(path);
+            long length = file.Length;
+            if (length < HeaderSize || length > Math.Min(limit, MaxBytes))
+                throw new InvalidDataException("Invalid KTL2 file length");
+            var bytes = new byte[(int)length];
+            for (int at = 0; at < bytes.Length;)
+            {
+                token.ThrowIfCancellationRequested();
+                int n = file.Read(bytes, at, Math.Min(65536, bytes.Length - at));
+                if (n == 0) throw new EndOfStreamException(path);
+                at += n;
+            }
+            if (file.ReadByte() != -1) throw new InvalidDataException("KTL2 changed during read");
+            Validate(bytes, 2, 1, expectedHash, token);
+            return bytes;
+        }
+
         public static Header Validate(ReadOnlySpan<byte> data, uint generator, uint library,
-            ReadOnlySpan<byte> libraryHash)
+            ReadOnlySpan<byte> libraryHash, CancellationToken token = default)
         {
             if (data.Length < HeaderSize || data.Length > MaxBytes || UInt(data, 0) != 0x324C544B ||
                 UInt(data, 4) != 2 || UInt(data, 8) != generator || UInt(data, 12) != library)
@@ -81,26 +103,26 @@ namespace TileLab
             if (count == 0 || next > data.Length)
                 throw new InvalidDataException("Invalid KTL2 directory");
 
-            int total = 0, records = 0, previous = 0;
+            int total = 0;
+            uint previous = 0;
             for (int i = 0; i < count; i++)
             {
                 Section s = Entry(data, i);
                 // Canonical order by type, one independent LZ4 block per type.
-                if (s.Type <= previous || s.Version == 0 || (s.IsCritical && !s.Supported))
+                if (s.Type <= previous || !s.Supported)
                     throw new InvalidDataException("Invalid or incompatible KTL2 section");
                 if (s.Offset != next || s.StoredBytes == 0 || s.StoredBytes > data.Length - next ||
-                    s.RawBytes > MaxBytes - total || s.Count > MaxRecords - records ||
-                    s.Count > s.RawBytes)
+                    s.RawBytes > MaxBytes - total)
                     throw new InvalidDataException("Invalid KTL2 section range");
                 next += s.StoredBytes;
                 total += s.RawBytes;
-                records += s.Count;
                 previous = s.Type;
             }
             if (next != data.Length) throw new InvalidDataException("Trailing KTL2 bytes");
             for (int i = 0; i < count; i++)
             {
                 Section s = Entry(data, i);
+                token.ThrowIfCancellationRequested();
                 var block = data.Slice(s.Offset, s.StoredBytes);
                 if (Checksum(block) != s.Crc32)
                     throw new InvalidDataException("KTL2 CRC32 mismatch");
