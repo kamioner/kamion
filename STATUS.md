@@ -8951,3 +8951,7 @@ Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-a
 ### codex-g128-b10402-s25 — B-10402
 Model grupuje partie po kodzie, powierzchni i klasie. Brak zestawu zachowuje reszty.
 Następny krok: `dotnet new console -o artifacts/codex-g128-b10402-s25/proba --no-restore`
+
+### codex-g128-b10402-s25 — próba D107
+4 przypadki NUnit przygotowane. Odpowiednik .NET SDK 10.0.404 przeszedł 40 asercji.
+Następny krok: `git diff HEAD~2 HEAD --check`
