@@ -1,3 +1,10 @@
+## tile-dw670-16-s25 · DW670 odcinek 16 (WIP)
+
+- Krok 1–2: przeczytano CLAUDE.md, AGENT-RULES.md, docs/06, ADR 0203/0166/0209/0960, PLAN.md (`d67-etap6`). Odpięto junctiony `Data/raw/{derived,gugik,osm}` (`[IO.Directory]::Delete`, dane main nienaruszone); skopiowano 18/18 plików z `F:\kamion-archiwum\cache-prep\dw670-16` do prywatnego `Data/raw` — SHA-256 i rozmiary 18/18 OK (`artifacts/tile-dw670-16-s25/staging_sha256.json`).
+- Krok 3: audyt OSM/NMT (`artifacts/tile-dw670-16-s25/audit_inputs.json`): styki NMT z `dw670-15` (3 arkusze) i `dw670-17` (2 arkusze) identyczne SHA i data `2025-05-27` (`PL-EVRF2007-NH`). `osm_extract.BBOX_WGS84` pokrywa rdzeń i ±4200 m. Mosty: 0, kolej: 0, budowy: 0, restrykcje: 0, tagi HGV/maxspeed: 0 (`UNVERIFIED`), woda: 1× `waterway=drain` (240499884, wykluczona wg ADR 0210), 3 słupki km DW670 (26, 27, 28 poza E).
+- Krok 4: `build_region.py --region dw670-16 --offline-index` exit 0 (`6 węzłów, 5 krawędzi, 16 budynków`, `origin.z=134.93`, NMT `missing_samples=0`, ORTO `missing_pixels=0`). Szew W z `dw670-15`: `dy=0.0000 m, dz=0.0000 m` (Δ vs plan `0.0001 m`); szew E do `dw670-17`: Δ vs plan `0.0012 m`. Trasa DW670 dwukierunkowa `2373.678 m`; `build_world --check-route`: OK (5 węzłów).
+- Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-dw670-16-s25`, potem `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region dw670-16 --context --refresh-restrictions`, `export-route.py --region dw670-16`, `-Release`.
+
 ## codex-g125-b10106-s25 · B-10106 Narzutki bramkarskie według partii
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S120.md (B-10106) oraz CargoFit.cs. Wzorzec: HandballBallSize.cs + B10102Tests.cs.
