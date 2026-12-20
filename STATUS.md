@@ -8951,3 +8951,5 @@ Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-a
 ## B-10005 codex-g124-b10005-s25
 - Dodano model `CurlingSliderLoan.cs` (czysty C#, `Game.Gameplay`, zagnieżdżone typy, `CargoFit.Feature.Pallets`, przedziały `[od, do)`, zwroty przed wydaniami w tej samej minucie, kontrola ID/odwołań/zakresów/przepełnień, rozróżnienie `InvalidData` vs `DeliveryRequired`) i `.meta` z unikalnym GUID `e3c71ea30ef3463ca244c7778a3a9ab0`.
 - Następny krok: utworzyć `game/Assets/_Project/Tests/EditMode/B10005Tests.cs` i `.meta` (GUID `34786d3d53c84edfbfe43be085f5ca41`).
+- Dodano 6 testów NUnit EditMode w `Game.Tests.EditMode.B10005Tests` (`B10005Tests.cs` + `.meta`).
+- Następny krok: utworzyć i uruchomić offline próbę .NET w `artifacts/codex-g124-b10005-s25/proba`.
