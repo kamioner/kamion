@@ -8960,3 +8960,6 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 B-11105 · Model przydziału z CargoFit, walidacją i domkniętymi zakresami mm.
 Następny krok po napisaniu testów: Copy-Item game/Assets/_Project/Tests/EditMode/B11105Tests.cs artifacts/codex-g127-b11105-s25/proba
+
+B-11105 · 6 przypadków NUnit, kopie w proba.
+Następny krok: dotnet run --project artifacts/codex-g127-b11105-s25/proba
