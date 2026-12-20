@@ -8929,3 +8929,6 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 
 B-10013 · Model liczy pierwszy brak i maksimum deficytu po sprawdzeniu palet.
 Dalej przygotować NUnit i sprawdzić kopie przez dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g124-b10013-s25\proba
+
+B-10013 · 5 przypadków NUnit skompilowanych, 28/28 asercji konsolowych, oba GUID unikalne.
+Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
