@@ -1,3 +1,8 @@
+## tile-dk8-korycin-15-s25 · DK8 Katrynka → Korycin, odcinek 14 (plan d67-etap5, ADR 1016)
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06, ADR 0203/0166/0209/0960 i plan Data/Plans/d67-etap5/PLAN.md. Gałąź tile-dk8-korycin-15-s25. Region definition_only, bbox [772875 623871 774923 625919], kotwica 773899 624895, powiat 2011. Szwy planu: S z dk8-korycin-14 (773586.2 623871.0), W do dk8-korycin-16 (772875.0 625511.7). Brak flag rail/water w rejestrze. Junctiony Data/raw/{gugik,osm,derived} wskazują main — przed stagingiem odpiąć rmdir w tym worktree, nie pisać do wspólnych. Cache F:\kamion-archiwum\cache-prep\dk8-korycin-15 tylko do odczytu. ADR 1016 jeszcze nie istnieje (do stworzenia). Wzorce: artifacts/tile-dk8-korycin-14-s25 i -16-s25 w main.
+- Następny krok: pwsh -File artifacts/tile-dk8-korycin-15-s25/stage.ps1 -CheckOnly
+
 ## tile-dk65-grajewo-15-s25 · DK65 Mońki – Grajewo, odcinek 15
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06, ADR 0203/0166/0209/0960 i plan Data/Plans/d67-etap3/PLAN.md. Gałąź tile-dk65-grajewo-15-s25. Region definition_only, bbox [733963 636159 736011 638207], kotwica 734987 637183, powiat 2004. Brak sources.authored.json (brak pinu NMT). Junctiony Data/raw/{gugik,osm,derived} wskazują main — przed zapisem odpiąć rmdir, nie pisać do wspólnych. Cache F:\kamion-archiwum\cache-prep\dk65-grajewo-15 tylko do odczytu. ADR 0994 jeszcze nie istnieje.
