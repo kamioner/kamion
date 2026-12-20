@@ -8932,3 +8932,5 @@ B-10207 | Kod ae68853ef4, offline 6/6 i 30/30 asercji, GIS 77/77. Dowody artifac
 Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B10207Tests, 6 przypadków).
 B-10207 | Wznowienie, scalono cdbcee4660. Ponowna próba .NET 6/6, 30 asercji.
 Dalej: git diff --stat cdbcee4660 HEAD
+B-10207 | WYNIKI.md uzupełnione. Po scaleniu zgodne 3/3 kopie SHA-256, 5 plików różnicy. GIS 77/77 z pierwszego przebiegu. Unity UNVERIFIED.
+Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B10207Tests, 6 przypadków).
