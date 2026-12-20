@@ -9061,3 +9061,4 @@ codex-odbior-petla-unity-s25 — EditMode 2974 pass, 1 fail, 189 pominiętych, d
 codex-odbior-petla-unity-s25 — PlayMode 655 pass, 41 fail, 3 nierozstrzygnięte, 43 pominięte, Petla 11/11. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-odbior-petla-unity-s25
 codex-odbior-petla-unity-s25 — odbudowano lokalne pojazdy, odizolowano profile testowe i poprawiono ID GPS. Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter NavStreamFollowTests
 codex-odbior-petla-unity-s25 — wybór oferty D105 przez RequestTrip, próba 2/2. Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+codex-odbior-petla-unity-s25 — EditMode: 3164 total, 3003 passed, 0 failed, 0 inconclusive, 161 skipped . Dalej: git status --short
