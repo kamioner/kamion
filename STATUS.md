@@ -8953,3 +8953,6 @@ NASTĘPNY KROK: Get-Content game/Assets/_Project/Gameplay/PetanqueGravelLotOrder
 
 B-10404: 5 przypadków EditMode, próba .NET 24/24 asercje, GUID unikalne.
 NASTĘPNY KROK: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-10404: GIS 77/77, raport WYNIKI.md gotowy. Unity UNVERIFIED do odbioru fali.
+NASTĘPNY KROK: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g128-b10404-s25\WYNIKI.md'
