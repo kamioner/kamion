@@ -1,0 +1,111 @@
+{
+ "region": "dk65-grajewo-13",
+ "bbox": [
+  736011,
+  634111,
+  738059,
+  636159
+ ],
+ "terrain": {
+  "max": 118.7,
+  "mean": 111.138,
+  "min": 109.24,
+  "missing_samples": 0,
+  "slope_deg_p50": 1.28,
+  "slope_deg_p99": 9.37,
+  "route_ground_min_max_m": [
+   115.87,
+   115.89
+  ]
+ },
+ "graph": {
+  "nodes": 8,
+  "edges": 5,
+  "length_km": 1.21,
+  "length_by_class_m": {
+   "primary": 28,
+   "service": 749,
+   "unclassified": 437
+  },
+  "boundary_nodes": 4,
+  "weak_components": 3,
+  "largest_component_nodes": 3,
+  "small_components": [
+   [
+    "Bw295554387:1204342417-13501141454:0s",
+    "n13501141454",
+    "n13501141458"
+   ],
+   [
+    "Bw23356619:1204342365-7163279275:0e",
+    "Bw23356619:1204342365-7163279275:0s"
+   ]
+  ],
+  "strong_largest_nodes": 3,
+  "degree_hist": {
+   "1": 6,
+   "2": 2
+  },
+  "dangling_non_boundary_nodes": 2,
+  "zero_length_edges": [],
+  "sharp_vertices_gt100deg": [],
+  "sharp_count": 0,
+  "bridges": 0,
+  "bridge_without_layer": [],
+  "low_confidence_counts": {
+   "design_clearance_m": 5,
+   "lanes": 5,
+   "maxspeed": 4,
+   "turn:lanes": 1
+  },
+  "major_coverage_by_length_osm": {
+   "lanes": 0.0,
+   "maxspeed": 1.0,
+   "surface": 1.0,
+   "turn:lanes": 0.0
+  },
+  "major_length_m": 28,
+  "route_coverage_by_length_osm": {
+   "lanes": 0.0,
+   "maxspeed": 1.0,
+   "surface": 1.0,
+   "turn:lanes": 0.0
+  },
+  "route_length_m": 27.7,
+  "route_edges": 1,
+  "width_from": {
+   "bdot10k": 1
+  },
+  "bdot10k_matched_edges": 4,
+  "bdot10k_width_per_osm_lane_major_m": null,
+  "width_osm_vs_bdot10k_disagree_gt2m": []
+ },
+ "buildings": {
+  "count": 6,
+  "height_source": {
+   "bdot10k_storeys": 5,
+   "osm_levels": 1
+  },
+  "footprint_source": {
+   "bdot10k": 5,
+   "osm": 1
+  },
+  "roof_only": 0,
+  "lod1_minus_lod2_m": null,
+  "height_m": {
+   "p50": 4.5,
+   "max": 4.5
+  }
+ },
+ "alignment": {
+  "method": "see tools/worldgen/qa_report.py docstring",
+  "ortho": "wave-offline-orto-dk65-grajewo-13",
+  "edges_tested": [],
+  "results": []
+ },
+ "png_bytes": {
+  "dk65-grajewo-13_hillshade_roads.png": 214388,
+  "dk65-grajewo-13_buildings_height_source.png": 48327,
+  "dk65-grajewo-13_roads_confidence.png": 54813
+ }
+}
