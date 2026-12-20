@@ -1,4 +1,5 @@
 using Game.Core;
+using Game.Vehicle.Physics;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
@@ -138,6 +139,14 @@ namespace Game.Vehicle.Runtime
         public static float MirrorFarClipFor(int level) => level switch { 0 => 150f, 1 => 250f, _ => 400f };
         /// <summary>Convex mirrors show a small, minified image; their far clip is this fraction of MirrorFarClip.</summary>
         public const float ConvexFarClipScale = 0.5f;
+        // At docking speed the motion filter reports standing. Keep the visible wide mirrors
+        // live in R without enabling spare-slot fill or accelerating kerb/front views.
+        public static float ScheduledInterval(int level, int cls, bool standing, bool insets, GearSelector selector)
+        {
+            bool docking = level == 2 && cls == 4 && insets && selector == GearSelector.Reverse;
+            return MirrorIntervalFor(level, cls, standing && !docking, insets);
+        }
+
         public static int ReverseCamHeight => Level switch { 0 => 180, 1 => 216, 2 => 288, _ => 360 };
         public static int ReverseCamInterval => Level <= 1 ? 2 : 1;
     }
@@ -282,6 +291,7 @@ namespace Game.Vehicle.Runtime
         // Shared motion state (all mirrors move with the cab): sampled by the first mirror each frame.
         static int s_MotionFrame = -1;
         static float s_StandingFor;
+        VehicleBody m_Body;
         float m_Debt;
         bool m_Started;
         bool m_Candidate;
@@ -393,6 +403,7 @@ namespace Game.Vehicle.Runtime
 
         void OnEnable()
         {
+            m_Body = GetComponentInParent<VehicleBody>();
             HookCulling();
             if (!s_All.Contains(this)) s_All.Add(this);
             if (s_Entries.Length < s_All.Count) System.Array.Resize(ref s_Entries, s_All.Count * 2);   // on enable only, never per frame
@@ -531,7 +542,8 @@ namespace Game.Vehicle.Runtime
                 s_Entries[i].phase = m.phase;
                 s_Entries[i].main = m.main;
                 s_Entries[i].candidate = m.m_Candidate;
-                s_Entries[i].interval = VehicleCameraBudget.MirrorIntervalFor(level, cls, Standing, insets);
+                s_Entries[i].interval = VehicleCameraBudget.ScheduledInterval(level, cls, Standing, insets,
+                    m.m_Body != null ? m.m_Body.Input.Selector : GearSelector.Neutral);
                 s_Entries[i].fill = cls <= 4;
             }
             int n = due

@@ -9038,3 +9038,7 @@ Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-k
 ### codex-petla-05-s25 · diagnoza
 High przy pełzaniu po 0,5 s wydłuża interwał klasy IV z 4 do 8 klatek. Układ PC liczy DesktopHudLayout.
 Następny krok: dotnet test tools/loop-runner/Tests/LoopTests.csproj -c Release
+
+### codex-petla-05-s25 · kod i regresje
+High R przy aktywnych oknach głównych zachowuje interwał 4 klatek dla widocznej klasy IV. Probe 5/5, LoopTests 38/38.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
