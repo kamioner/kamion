@@ -8952,3 +8952,5 @@ Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-a
 Model wspólnej puli, walidacja i powody odrzuceń. Następny krok `dotnet new console -o artifacts/codex-g128-b10401-s25/proba --no-restore`
 B-10401 — 6 przypadków NUnit EditMode przygotowanych do odbioru D107.
 Następny krok `dotnet add artifacts/codex-g128-b10401-s25/proba package NUnit --version 3.14.0 --no-restore`
+B-10401 — offline 42/42, budżety 77/77. Raport i logi w artifacts/codex-g128-b10401-s25. Unity UNVERIFIED.
+Następny krok lidera po zajęciu slotu D107 `pwsh scripts/test.ps1 -Platform EditMode` i kontrola 6 przypadków Game.Tests.EditMode.B10401Tests w XML.
