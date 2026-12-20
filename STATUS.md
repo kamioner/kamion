@@ -8951,3 +8951,5 @@ Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-a
 Następny krok: `New-Item game/Assets/_Project/Tests/EditMode/B10410Tests.cs -ItemType File`
 B-10410 — 6 testów NUnit gotowych. Kopie w artifacts/codex-g128-b10410-s25/proba.
 Następny krok: `dotnet test C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g128-b10410-s25\proba`
+B-10410 — NUnit offline 6/6, 36 asercji, GIS 77/77. Raport artifacts/codex-g128-b10410-s25/WYNIKI.md. Unity UNVERIFIED.
+Następny krok lidera po odbiorze D107: `Select-String -Path artifacts/tests/*.xml -SimpleMatch Game.Tests.EditMode.B10410Tests`
