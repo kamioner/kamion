@@ -9000,3 +9000,9 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 - `build_region.py --region s8-zambrow-10 --offline-index` exit 0 (1m50s): 55 węzłów, 57 krawędzi (10 824,12 m), 222 budynki (`bdot10k_storeys: 202`, `default: 20`; rozjazd UUID powiatu 2014 BDOT vs CityGML → 0 trafień LoD1/LoD2), `origin.z = 122.75 m`.
 - Szwy S8 zgodne z planem i ADR 1055/1057 (< 0.6 mm): N rozstaw `53.828 m` (69.15° / 70.88°), W rozstaw `26.946 m` (45.46° / 45.67°). Mosty S8: `296987202` (50.13 m) i `630342477` (48.09 m). Budowy: 0, kolej: 0, woda w OSM: stream 5, ditch 4, water poly 1. Przejazdy jednokierunkowe OK: tam 861.920 m, powrót 923.184 m.
 - Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-s8-zambrow-10-s25` → `wgpy.cmd tools\worldgen\roads\build_world.py --region s8-zambrow-10 --context --refresh-restrictions` → `export-route.py` (w `finally` `-Release`).
+
+## tile-s8-zambrow-10-s25 · WIP (2026-12-20, krok 4: build_world + export-route)
+- Slot `heavy` zajęty i zwolniony w `finally` (`elapsed_s=1204.2`).
+- `build_world.py --region s8-zambrow-10 --context --refresh-restrictions` exit 0 (`1061.8 s`): 64 GLB High `407 MiB` / Low `135 MiB`, `far_field` High `55 554` / Low `6 193` tris, `road consistency: 0`, `terrain walls > 0.15 m: 4 (max 0.5 m)`, KRTG v2 `8.2 KB` (55 węzłów, 57 krawędzi, oneway 29, unmapped restriction 1, limit-tagged 11).
+- `--check-route` exit 0 (`trasa OK (6 węzłów)`), `export-route.py` exit 0 (`432 points, 863 m`).
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` oraz audyt `world/*_qa.json` i `junction_topview.py`.
