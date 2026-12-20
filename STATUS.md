@@ -8992,3 +8992,6 @@ Następny krok: dotnet run --project C:/Users/matma/Documents/Claude/kamion/arti
 
 B-10908: rozdzielone ograniczenia miejsc i masy w przypadku typowym.
 Następny krok: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g133-b10908-s25/proba
+
+B-10908: offline 71/71, GIS 77/77, raport C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g133-b10908-s25/WYNIKI.md. Unity UNVERIFIED (D107).
+Następny krok lidera przy odbiorze fali po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
