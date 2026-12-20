@@ -8988,3 +8988,5 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 Model z kontrolą palet, walidacją i sumą long. Następny krok: dotnet new console --no-restore -o artifacts/codex-g133-b10903-s25/proba
 Dodano 9 przypadków NUnit B10903Tests i kopie do próby offline.
 Następny krok: dotnet build artifacts/codex-g133-b10903-s25/proba
+Offline 4541/4541 asercji, budżety 77/77. Unity UNVERIFIED do odbioru fali z XML.
+Następny krok lidera po integracji i zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
