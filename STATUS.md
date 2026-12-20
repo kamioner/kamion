@@ -8986,3 +8986,5 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 B-10907 · Model BrassPercussionSlots, 4 rodzaje naruszeń, bramka CargoFit.
 Następny krok — dotnet new console -o artifacts/codex-g133-b10907-s25/proba --no-restore
+B-10907 · 6 przypadków NUnit EditMode. Próba offline w przygotowaniu.
+Następny krok — dotnet run --project artifacts/codex-g133-b10907-s25/proba
