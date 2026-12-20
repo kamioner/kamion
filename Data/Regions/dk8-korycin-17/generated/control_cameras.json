@@ -1,0 +1,282 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0143",
+   "look_at": [
+    692.949,
+    -847.415,
+    153.548
+   ],
+   "note": "driver eye 2.5 m, control route s = 143 m of 2288 m (unnamed)",
+   "pos": [
+    723.965,
+    -898.802,
+    155.214
+   ],
+   "route_s_m": 143.015,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0429",
+   "look_at": [
+    552.86,
+    -598.041,
+    146.836
+   ],
+   "note": "driver eye 2.5 m, control route s = 429 m of 2288 m (unnamed)",
+   "pos": [
+    583.714,
+    -649.526,
+    149.503
+   ],
+   "route_s_m": 429.044,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0715",
+   "look_at": [
+    412.963,
+    -348.558,
+    140.083
+   ],
+   "note": "driver eye 2.5 m, control route s = 715 m of 2288 m (unnamed)",
+   "pos": [
+    443.693,
+    -400.117,
+    142.63
+   ],
+   "route_s_m": 715.074,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1001",
+   "look_at": [
+    272.789,
+    -99.235,
+    141.722
+   ],
+   "note": "driver eye 2.5 m, control route s = 1001 m of 2288 m (unnamed)",
+   "pos": [
+    303.597,
+    -150.747,
+    142.169
+   ],
+   "route_s_m": 1001.103,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1287",
+   "look_at": [
+    134.21,
+    150.953,
+    140.949
+   ],
+   "note": "driver eye 2.5 m, control route s = 1287 m of 2288 m (unnamed)",
+   "pos": [
+    164.387,
+    99.108,
+    142.424
+   ],
+   "route_s_m": 1287.132,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1573",
+   "look_at": [
+    32.052,
+    416.606,
+    138.761
+   ],
+   "note": "driver eye 2.5 m, control route s = 1573 m of 2288 m (Białostocka)",
+   "pos": [
+    48.122,
+    358.929,
+    141.291
+   ],
+   "route_s_m": 1573.162,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1859",
+   "look_at": [
+    -27.051,
+    696.441,
+    132.175
+   ],
+   "note": "driver eye 2.5 m, control route s = 1859 m of 2288 m (Białostocka)",
+   "pos": [
+    -12.379,
+    638.231,
+    133.741
+   ],
+   "route_s_m": 1859.191,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s2145",
+   "look_at": [
+    -143.888,
+    955.85,
+    130.7
+   ],
+   "note": "driver eye 2.5 m, control route s = 2145 m of 2288 m (Białostocka)",
+   "pos": [
+    -112.469,
+    904.84,
+    132.244
+   ],
+   "route_s_m": 2145.221,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 50.0,
+   "id": "korycin_dk8_s",
+   "look_at": [
+    117.7,
+    414.135,
+    180.066
+   ],
+   "note": "place camera: Południowy dojazd, fasada i transept",
+   "pos": [
+    49.5,
+    341.0,
+    141.68
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "korycin_dk8_n",
+   "look_at": [
+    102.715,
+    378.568,
+    177.811
+   ],
+   "note": "place camera: Północny dojazd, dzwonnica przed kościołem",
+   "pos": [
+    25.0,
+    441.5,
+    139.425
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 63.0,
+   "id": "korycin_front",
+   "look_at": [
+    120.769,
+    409.643,
+    182.268
+   ],
+   "note": "place camera: Zachodnia fasada i obie iglice",
+   "pos": [
+    22.0,
+    394.0,
+    139.82
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 49.0,
+   "id": "korycin_belfry",
+   "look_at": [
+    -31.619,
+    413.084,
+    162.922
+   ],
+   "note": "place camera: Kamień, prześwit i dach dzwonnicy od dziedzińca",
+   "pos": [
+    68.0,
+    421.8,
+    141.666
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 290.614,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    131.604,
+    140.484
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -997.101,
+    158.445,
+    140.34
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    91.961,
+    132.755
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    988.929,
+    78.668,
+    132.378
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    793.112,
+    -1023.0,
+    155.473
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    774.364,
+    -990.947,
+    155.341
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    -191.263,
+    1023.0,
+    131.357
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    -169.206,
+    993.057,
+    131.366
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "dk8-korycin-17",
+ "schema": "truck-sim-pl/control-cameras/1"
+}
