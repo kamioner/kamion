@@ -8988,3 +8988,5 @@ B-10704 · Model przydziału gotowy. Jedno zgłoszenie na ID stanowiska, stan pr
 Następny krok po dodaniu prób: dotnet run --project "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g131-b10704-s25\proba"
 B-10704 · 5 przypadków NUnit, 23 asercje. Kopie w katalogu próby.
 Następny krok: dotnet run --project "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g131-b10704-s25\proba"
+B-10704 · Offline 23/23, GIS 77/77, kompilacja bez ostrzeżeń. Unity UNVERIFIED do zbiorczego XML.
+Następny krok lidera przed odbiorem: Get-Content "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g131-b10704-s25\WYNIKI.md"
