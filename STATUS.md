@@ -8986,3 +8986,6 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 B-10901 · Model z bramką CargoFit, 3 przyczynami odrzucenia i niedoborem na sekcję. Baza eb70e63 bez obu plików.
 Następny krok — Copy-Item game/Assets/_Project/Gameplay/BrassCaseMassMatch.cs,game/Assets/_Project/Gameplay/CargoFit.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g133-b10901-s25\proba
+
+B-10901 · NUnit EditMode, 7 przypadków. Kopie modelu i CargoFit w proba.
+Następny krok — dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g133-b10901-s25\proba
