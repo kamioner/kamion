@@ -9038,3 +9038,5 @@ Petla08 offline. Wznowienie w trasie, na rampie i po zapłacie, kontrola GUID i 
 Dalej: Get-Content game/Assets/_Project/UI/Skins/DispatchBoard.cs
 Petla08 PlayMode. Dyspozytornia, GPS, manifest, warunki rampy i ponowny odczyt pokwitowania. Roslyn offline, bez Unity.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+Petla08 offline 38/38, GIS 77/77, saldo 320 → 420 PLN, 1 wypłata, dwa różne GUID w loop.log. Raport artifacts/codex-petla-08-s25/WYNIKI.md. Player UNVERIFIED.
+Dalej dla lidera po integracji: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-petla-08-s25

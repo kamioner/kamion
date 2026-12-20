@@ -9,6 +9,9 @@ using Payment = Game.Gameplay.DeliveryLedger.Result;
 
 public sealed class DeliveryAuditTests : IDisposable
 {
+    readonly Xunit.Abstractions.ITestOutputHelper output;
+    public DeliveryAuditTests(Xunit.Abstractions.ITestOutputHelper output) => this.output = output;
+
     readonly string dir = Directory.CreateTempSubdirectory().FullName;
     string FileName => Path.Combine(dir, "deliveries.bin");
     DeliveryLedger Open() => new DeliveryLedger(FileName);
@@ -37,6 +40,7 @@ public sealed class DeliveryAuditTests : IDisposable
             Assert.Equal(paid ? DeliveryReceipt.Status.Paid : DeliveryReceipt.Status.Pending, receipt.State);
             Assert.Equal(paid ? agreed : (decimal?)null, receipt.Payment);
             Assert.Equal(paid ? agreed : 0m, snapshot.Balance - opening);
+            output.WriteLine($"{id} {resumed.Current} saldo {snapshot.Balance} PLN, wypłata {receipt.Payment ?? 0m} PLN");
             return resumed;
         }
         var flow = new DeliveryFlow(id, offer);
@@ -73,6 +77,7 @@ public sealed class DeliveryAuditTests : IDisposable
         Assert.Equal(back, Assert.Single(final.Deliveries, d => d.Id == next).DefinitionId);
         Assert.Equal(DeliveryReceipt.Status.Pending, DeliveryReceipt.Find(final, next).State);
         Assert.Equal(agreed, final.Balance - opening);
+        output.WriteLine($"Powrót {next}, saldo {opening} -> {final.Balance} PLN, jedna wypłata {agreed} PLN");
     }
 
     [Fact]
