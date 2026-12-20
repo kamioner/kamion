@@ -1,3 +1,10 @@
+## tile-s8-zambrow-05-s25 · S8 Jeżewo – Zambrów, odcinek 5 (ADR 1051)
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, ADR 0203, 0166, 0209, 0960 oraz Data/Plans/d67-etap8/PLAN.md. Potwierdzono, że worktree wskazuje na D:\kamion-wt\tile-s8-zambrow-05-s25, a Data/raw/{derived,gugik,osm} były junctionami do main.
+- Krok 2. Odpięto junctiony Data/raw/{derived,gugik,osm} przez `cmd /c rmdir`, utworzono prywatne katalogi i skopiowano 18 plików z cache `F:\kamion-archiwum\cache-prep\s8-zambrow-05` z pełną weryfikacją SHA-256 względem `Data/SourceManifests` (0 błędów). Brak `sources.authored.json` (nie dodawano pinu).
+- Krok 3–4. `build_region.py --region s8-zambrow-05 --offline-index` (`artifacts/tile-s8-zambrow-05-s25/build_region.log`, exit 0, 2m09s): 62 węzły, 62 krawędzie, 69 budynków (48 LoD1 2024, 18 BDOT10k, 3 default), NMT missing_samples=0 (121.46–146.39 m, mean 128.814 m, origin z=126.99 m, r16 sha256 `f3e24499ea041559`), orto missing_pixels=0/67108864 (8192×8192, sha256 `00638fc6455c6c0e`), woda ADR 0210 (`OT_PTWP_A=3`, `OT_SWRS_L=3`, OSM areas=6, lines=5). Szwy z planem (EPSG:2180): 04→05 tam 0.000006 m / powr 0.000371 m; 05→06 tam 0.000486 m / powr 0.000419 m. Trasa `--check-route`: OK (11 węzłów, exit 0); kierunki oba na S8: tam 1735.74 m (11 węzłów), powrót 1697.16 m (12 węzłów). Mosty/wiadukty: 6 odcinków S8 (18.92–55.39 m). Brak `hgv=no`/`maxweight`/`maxheight`, `maxaxleload=11.5`. Budowy/proposed w tile+200m: 0.
+- Następny krok: zająć slot `heavy`, uruchomić `build_world.py --region s8-zambrow-05 --context --refresh-restrictions`, `export-route.py --region s8-zambrow-05`, testy budżetowe i zwolnić slot (`finally -Release`).
+
 ## codex-g125-b10106-s25 · B-10106 Narzutki bramkarskie według partii
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S120.md (B-10106) oraz CargoFit.cs. Wzorzec: HandballBallSize.cs + B10102Tests.cs.
