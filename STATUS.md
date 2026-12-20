@@ -8,6 +8,12 @@
 
 ## tile-dk8-korycin-14-s25 · DK8 Katrynka → Korycin, odcinek 13 (plan d67-etap5, ADR 1015)
 
+- Krok 3. ingest rc 1 "dk8-korycin-14: accepted offline index" (konwencja SystemExit; cache F: read-only); build_region --offline-index exit 0: 21 węzłów / 20 krawędzi, 189 budynków (LoD1 2024: 166, BDOT: 171 obrysów), teren 2049² missing 0 (NMT 2025, z 135,35–161,04 m, śr. 147,53, kotwica z=144,78), orto 8192² 0,25 m 2024 missing_pixels 0/67108864. build_manifest.json zapisany. water_sources.json wygenerowany (flaga water, ADR 0210: Popiołówka + stawy BDOT/OT_PTWP_A + OSM natural=water).
+- Krok 4. QA (qa_probe.json/qa_probe2.json): DK8 ref=8 → 12 krawędzi, 2056,2 m, ways 337082072/337082077/1134603971-975, oneway=no, maxspeed 30/70/90, lanes 2, maxaxleload=11.5, szer. BDOT 8,0 m. Szwy planu: S 773404.8 621823.0 Δ0,017 m (Bw337082077:3441790460-292223293:0s), N 773586.2 623871.0 Δ0,021 m (Bw337082072:3254481539-3441735961:0e); S→N i N→S oba reachable; --check-route OK (13 węzłów). Zakazy: maxweight=8 na way 151082758 (unclassified, krawędź boczna przy E 774923 622227,2 — zgodne z hgv.csv km 19,600); maxaxleload 11.5 na DK8. Most: way 1134603972 bridge=yes layer=1, 79,5 m, prześwit 4,5 m (nad Popiołówką). Budowa: 0 krawędzi construction/proposed. qa_report: wyrównanie OSM–orto mediana ~0,4–1,4 m, szer. asfaltu 9,5–10,8 m vs BDOT 8,0 m (WORKING_VALUE); 4 PNG mapy w docs/reports/map/.
+- Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-dk8-korycin-14-s25; potem wgpy.ps1 tools/worldgen/roads/build_world.py --region dk8-korycin-14 --context --refresh-restrictions; export-route; testy; na końcu -Release
+
+## tile-dk8-korycin-14-s25 · DK8 Katrynka → Korycin, odcinek 13 (plan d67-etap5, ADR 1015)
+
 - Krok 2b. Pełny staging prywatny (stage.log): odpięte junctiony gugik/osm/derived w TYM worktree (main nietknięty, pozostałe junctiony wciąż Junction), skopiowane 18 plików z cache F: (SHA 18/18 OK przy kopiowaniu i w weryfikacji końcowej) + kesz OSM pkl 101898964 B (SHA EDAF7652… OK). Pin nmt_year=2025 w Data/Regions/dk8-korycin-14/sources.authored.json (godła kafli 13/14/15 wszystkie akt_rok 2025).
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region dk8-korycin-14 --offline-index
 
