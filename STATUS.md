@@ -8987,3 +8987,4 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 ## B-10807 · codex-g132-b10807-s25
 - Model przydziału i kontrola masy brutto gotowe. Dalej po dodaniu prób uruchomić `dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g132-b10807-s25\proba`.
 - Dodano 6 prób NUnit. Wszystkie przeszły offline. Dalej `git diff --check eb70e63e HEAD` i kontrola GUID.
+- GUID unikalne, kopie zgodne, GIS 77/77. Raport artifacts/codex-g132-b10807-s25/WYNIKI.md. Unity UNVERIFIED. Lider po integracji fali: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`, sprawdzić XML Game.Tests.EditMode.B10807Tests (6).
