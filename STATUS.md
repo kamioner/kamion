@@ -9057,3 +9057,6 @@ Petla07 — dodano dwa przypadki PlayMode manifestu, kompilacja offline bez bł�
 
 codex-petla-07-scal-s25 — połączono skan firmy i wznowienie kursu, zachowano obie historie STATUS.
 Dalej: dotnet test tools/loop-runner/Tests/LoopTests.csproj -c Release -p:NuGetAudit=false
+
+codex-petla-07-scal-s25 — merge 29319fced3. Roslyn 0 błędów, 8 ostrzeżeń. Próby 01–06 OK, LoopTests 42/42 (07–08), GIS 77/77. Raport artifacts/codex-petla-07-scal-s25/WYNIKI.md.
+Dalej dla lidera przed zbiorczym odbiorem D107: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-petla-07-scal-s25
