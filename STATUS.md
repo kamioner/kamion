@@ -8960,3 +8960,6 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 ### tile-s8-zambrow-14-s25 — Staging prywatnego Data/raw (derived, gugik, osm odpięte od junctionów) i weryfikacja SHA-256 (16/16 OK względem manifestów). `ingest.py` potwierdził indeks offline.
 Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region s8-zambrow-14 --offline-index`
+
+### tile-s8-zambrow-14-s25 — `build_region.py --offline-index` OK (1m39s): 67 węzłów, 65 krawędzi, 165 budynków, NMT missing_samples=0 (127.1–165.69 m, origin.z=154.71 m), ORTO missing_pixels=0. `--check-route`: OK (10 węzłów). Izolacja derived potwierdzona.
+Następny krok: analiza szwów, mostów, HGV, budowy, a potem `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-s8-zambrow-14-s25` i `build_world.py --region s8-zambrow-14 --context --refresh-restrictions`.
