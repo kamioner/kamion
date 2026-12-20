@@ -8931,3 +8931,5 @@ B-11007 WIP: model, 4 rodzaje naruszeń, masa checked. BACKLOG-S129 brak.
 Następnie: dotnet run --project artifacts/codex-g134-b11007-s25/proba
 B-11007: 5 przypadków, 21 asercji offline PASS. Unity UNVERIFIED.
 Następnie: git diff --check fb5a21600b HEAD
+B-11007: GIS 77/77 PASS, GUID unikalne, dowody w artifacts/codex-g134-b11007-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po odbiorze fali: Select-String -Path *.xml -Pattern Game.Tests.EditMode.B11007Tests
