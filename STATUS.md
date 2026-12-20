@@ -8986,3 +8986,6 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 B-10914 · Model kaucji z kontrolą CargoFit i sumy manifestu. Drugi zwrot jest niewykonalny.
 Następny krok po dodaniu prób: dotnet run --project artifacts/codex-g133-b10914-s25/proba
+
+B-10914 · Dodano 6 przypadków NUnit EditMode, w tym koszt naprawy long.MaxValue.
+Następny krok: dotnet run --project artifacts/codex-g133-b10914-s25/proba
