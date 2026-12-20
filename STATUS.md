@@ -8957,3 +8957,6 @@ Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-a
 
 ### codex-g122-b9815-s25 — Wznowienie: gałąź już scalona do main (7d6cc54cfa); potwierdzono 53 asercje offline (.NET), unikalne GUID .meta i zgodność LF z proba/. Bez zmian kodu; Unity UNVERIFIED (D107).
 Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (zbiorczy odbiór fali)
+
+B-11102 | Model grupuje partie po gwincie i mm, kontroluje palety i przepełnienia.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/DartsTipShaftPairs.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g127-b11102-s25/proba
