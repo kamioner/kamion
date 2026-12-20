@@ -260,3 +260,7 @@ Lista obejmuje również gałęzie bez worktree. 182 zakończyły się kodem 0. 
 - tile-podlaskie-090-138-s25 — exit=0
 - tile-podlaskie-091-136-s25 — exit=0
 - tile-podlaskie-104-151-r2-s25 — exit=0
+## Osierocone katalogi
+Oba znajdują się w .claude/worktrees na C. Usunięto 0.
+- codex-game-triage126-s25 — 483346342 B. exit=0, git merge-base --is-ancestor względem main zwrócił 1. Zachowano do integracji.
+- tile-bialystok-dojlidy-gorne-s25 — 6226487325 B. Chroniony staging.
