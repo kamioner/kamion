@@ -1,0 +1,29 @@
+{
+  "provenance": "authored_override: punkty kontrolne GIS dla dk19-sokolka-18 (etap 9, ADR 0977)",
+  "junctions": [
+    {
+      "id": "dk19_corner",
+      "center_2180": [795331.55, 621892.82],
+      "size_m": 260,
+      "note": "DK19 w1266568393 (199.7 m) + oba szwy 17->18 (S) i 18->19 (E), bariery nasypu"
+    },
+    {
+      "id": "bridge_soko",
+      "center_2180": [795049.14, 622485.89],
+      "size_m": 160,
+      "note": "Most tertiary w34168061 (14.5 m) nad rzeka Sokolda, poza trasa DK19"
+    },
+    {
+      "id": "blind_end_w34168062",
+      "center_2180": [794870.0, 622608.0],
+      "size_m": 380,
+      "note": "2 przypadki lane_blind_end (poza trasa) na w34168062 (j:n391943962, j:n391943958)"
+    },
+    {
+      "id": "village_d42",
+      "center_2180": [795060.0, 623400.0],
+      "size_m": 320,
+      "note": "Zabudowa w28099413 (granica D-42/D-43 estymowana z BDOT10k)"
+    }
+  ]
+}
