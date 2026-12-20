@@ -8962,3 +8962,5 @@ B-11102 | Model grupuje partie po gwincie i mm, kontroluje palety i przepełnien
 Następnie: Copy-Item game/Assets/_Project/Gameplay/DartsTipShaftPairs.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g127-b11102-s25/proba
 B-11102 | Gotowe 6 przypadków NUnit EditMode.
 Następnie: dotnet run --project artifacts/codex-g127-b11102-s25/proba -c Release
+B-11102 | Offline 6/6, 39 asercji, GIS 77/77. Raport artifacts/codex-g127-b11102-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
