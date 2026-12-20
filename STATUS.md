@@ -8964,3 +8964,6 @@ Następny krok po dodaniu testów i próby offline — dotnet run --project C:/U
 
 B-11113 — dodano 6 przypadków NUnit EditMode i meta.
 Następny krok — pwsh C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g127-b11113-s25/offline.ps1
+
+B-11113 — offline 43/43, GIS 77/77, GUID unikalne. Raport artifacts/codex-g127-b11113-s25/WYNIKI.md.
+Unity UNVERIFIED. Lider w odbiorze fali — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (6 przypadków w XML).
