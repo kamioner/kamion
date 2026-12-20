@@ -8996,3 +8996,6 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 [dk19-sokolka-19] Prywatne derived i katalogi wejściowe, generated nie istnieje. ADR 0978 do utworzenia.
 Dalej: Get-ChildItem F:\kamion-archiwum\cache-prep\dk19-sokolka-19 -Recurse -File
+
+[dk19-sokolka-19] Staging i SHA 12 plików. Ingest kieruje do indeksu offline.
+Dalej: wgpy.cmd tools/worldgen/build_region.py --region dk19-sokolka-19 --offline-index
