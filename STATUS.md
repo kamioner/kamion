@@ -9008,4 +9008,12 @@ Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\
 - Audyt OSM (bufor +50 m): `0` mostów, `0` `construction`, `0` `proposed`, **`4` tunele (`tunnel=yes`, bez `layer`)** na szwie N (`543211019` S8 12,7 m w kaflu, `543211021` S8 60,4 m w kaflu, `532055655` unclassified 75,3 m, `543211017` tertiary w buforze N). `S8`: `maxaxleload=11.5`, `toll:hgv=yes`, `maxspeed=120`; `4` `service` `access=no`.
 Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-s8-zambrow-02-s25` → `wgpy.cmd tools/worldgen/roads/build_world.py --region s8-zambrow-02 --context --refresh-restrictions` → `--check-route` → `export-route.py`.
 
+### tile-s8-zambrow-02-s25 — `build_world`, `export-route`, testy budżetowe i ADR 1048 (GOTOWE do decyzji lidera o Win64)
+- `build_world.py --region s8-zambrow-02 --context --refresh-restrictions`: exit 0 (`452,6 s`; slot `heavy` 4/5 zajęty i zwolniony w `finally`), `--check-route`: OK (`8` węzłów), `export-route.py`: exit 0 (`532` pkt, `1063,27 m`).
+- Produkty: `64` GLB High (`341,20 MiB`), `64` GLB Low (`88,97 MiB`), `51 438` instancji, `far_field` High `2,93 MiB` (`44 520` tris) / Low `0,29 MiB` (`5 398` tris). `route_s0133..s0930`: High `596–1170` tys. tris, Low `115–255` tys. tris.
+- Budżetowe testy GIS: **75 passed, 2 skipped** (`114,92 s`, rc=0). Izolacja `Data/raw` potwierdzona (`main/Data/raw/derived/s8-zambrow-02` = `False`). `*_route.bytes` (`4713 B`) niecommitowany (ADR 0166).
+- Otwarte ryzyko do weryfikacji z `s8-zambrow-01`: `tunnel=yes` bez `layer` na szwie N (`tunnel0`/`tunnel1`: `cover_m` ujemne, `wall_gaps` `w415548600`, `terrain_walls=2` max `0,884 m`, `grade_over_limit` `0,0714`/`0,0813`, `obstacle_in_lane=2` na jezdni powrotnej `w543211021`). Import Win64 i visual-qa High oczekują na lidera.
+- Zapisano `docs/adr/1048-region-s8-zambrow-02.md` i `artifacts/tile-s8-zambrow-02-s25/WYNIKI.md` (kopia także w `C:\Users\matma\Documents\Claude\kamion\artifacts\tile-s8-zambrow-02-s25\`).
+Następny krok dla lidera: `git merge --no-ff tile-s8-zambrow-02-s25` i po uzgodnieniu kolejki Win64 `pwsh scripts/import-region.ps1 -Region s8-zambrow-02`.
+
 
