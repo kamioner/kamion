@@ -8986,3 +8986,4 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 B-10902 — Model par według kalibru i klasy, ID ordinal. Dalej dopisać testy i sprawdzić `git diff --check`.
 B-10902 — 4 przypadki NUnit. Dalej próba offline w artifacts/codex-g133-b10902-s25/proba przez `dotnet run`.
+B-10902 — .NET 22/22, GIS 77/77, raport artifacts/codex-g133-b10902-s25/WYNIKI.md. Lider po zajęciu slotu w odbiorze fali D107: `pwsh scripts/test.ps1 -Platform EditMode`, sprawdzić XML Game.Tests.EditMode.B10902Tests.
