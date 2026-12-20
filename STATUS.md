@@ -8997,3 +8997,7 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 ### codex-audyt-plan-petla-s25 · diagnoza 51ba5dd64b
 13 ofert bez odbioru, brak konstrukcji RampSettlement w grze. Plan w docs/owner/PETLA-S25.md.
 Następny krok: dotnet test tools/loop-runner/Tests/LoopTests.csproj -c Release --filter FullyQualifiedName~Delivery
+
+### codex-audyt-plan-petla-s25 · plan i kolejka
+8 kart 01–08 z task.md dopisano do lead-s25/queue.txt. K-02 zgodne 14/14 blobów, LoopTests 38/38, GIS 77/77. Unity dopiero przy odbiorze D107.
+Następny krok lidera po integracji: dotnet test tools/loop-runner/Tests/LoopTests.csproj -c Release
