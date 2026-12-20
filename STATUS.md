@@ -8947,3 +8947,7 @@ Następny krok: `git diff HEAD~4 --check`
 
 ### codex-audyt-fix-gra-s25 — Raport WYNIKI.md i trzy logi przekazane liderowi. Odbiór Unity zbiorczo D107.
 Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-audyt-fix-gra-s25`
+
+## B-10005 codex-g124-b10005-s25
+- Dodano model `CurlingSliderLoan.cs` (czysty C#, `Game.Gameplay`, zagnieżdżone typy, `CargoFit.Feature.Pallets`, przedziały `[od, do)`, zwroty przed wydaniami w tej samej minucie, kontrola ID/odwołań/zakresów/przepełnień, rozróżnienie `InvalidData` vs `DeliveryRequired`) i `.meta` z unikalnym GUID `e3c71ea30ef3463ca244c7778a3a9ab0`.
+- Następny krok: utworzyć `game/Assets/_Project/Tests/EditMode/B10005Tests.cs` i `.meta` (GUID `34786d3d53c84edfbfe43be085f5ca41`).
