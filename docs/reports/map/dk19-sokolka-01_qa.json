@@ -1,0 +1,291 @@
+{
+ "region": "dk19-sokolka-01",
+ "bbox": [
+  779019,
+  601343,
+  781067,
+  603391
+ ],
+ "terrain": {
+  "max": 152.47,
+  "mean": 129.605,
+  "min": 116.22,
+  "missing_samples": 0,
+  "slope_deg_p50": 2.86,
+  "slope_deg_p99": 31.24,
+  "route_ground_min_max_m": [
+   121.19,
+   152.29
+  ]
+ },
+ "graph": {
+  "nodes": 224,
+  "edges": 254,
+  "length_km": 24.03,
+  "length_by_class_m": {
+   "living_street": 523,
+   "residential": 12950,
+   "secondary": 870,
+   "service": 3724,
+   "tertiary": 873,
+   "trunk": 2439,
+   "unclassified": 2649
+  },
+  "boundary_nodes": 29,
+  "weak_components": 6,
+  "largest_component_nodes": 204,
+  "small_components": [
+   [
+    "Bw448011883:4075816918-1166095461:0e",
+    "Bw569433543:2489049899-5476342243:0s",
+    "Bw703484277:2181277825-9429481778:0s",
+    "..."
+   ],
+   [
+    "Bw1488798672:1154971919-1154988667:0e",
+    "Bw784938850:1154971919-1154971961:0e",
+    "n1154971919"
+   ],
+   [
+    "Bw99899429:1154978509-1154984634:0s",
+    "n1154984634"
+   ],
+   [
+    "Bw99899440:1154988621-1154991831:0s",
+    "n1154991831"
+   ],
+   [
+    "Bw99900443:1154993782-1154981713:0s",
+    "n1154981713"
+   ]
+  ],
+  "strong_largest_nodes": 203,
+  "degree_hist": {
+   "1": 70,
+   "2": 37,
+   "3": 104,
+   "4": 13
+  },
+  "dangling_non_boundary_nodes": 41,
+  "zero_length_edges": [],
+  "sharp_vertices_gt100deg": [],
+  "sharp_count": 0,
+  "bridges": 3,
+  "bridge_without_layer": [],
+  "low_confidence_counts": {
+   "design_clearance_m": 254,
+   "turn:lanes": 39,
+   "lanes": 239,
+   "maxspeed": 229,
+   "surface": 14
+  },
+  "major_coverage_by_length_osm": {
+   "lanes": 0.583,
+   "maxspeed": 0.791,
+   "surface": 1.0,
+   "turn:lanes": 0.073
+  },
+  "major_length_m": 4182,
+  "route_coverage_by_length_osm": {
+   "lanes": 1.0,
+   "maxspeed": 1.0,
+   "surface": 1.0,
+   "turn:lanes": 0.036
+  },
+  "route_length_m": 2089.0,
+  "route_edges": 7,
+  "width_from": {
+   "bdot10k": 203
+  },
+  "bdot10k_matched_edges": 231,
+  "bdot10k_width_per_osm_lane_major_m": {
+   "p10": 3.87,
+   "p50": 4.0,
+   "p90": 8.0,
+   "n": 10
+  },
+  "width_osm_vs_bdot10k_disagree_gt2m": []
+ },
+ "buildings": {
+  "count": 1312,
+  "height_source": {
+   "bdot10k_storeys": 125,
+   "gugik_lod1_2024": 1010,
+   "osm_levels": 30,
+   "default": 147
+  },
+  "footprint_source": {
+   "bdot10k": 1135,
+   "osm": 177
+  },
+  "roof_only": 0,
+  "lod1_minus_lod2_m": {
+   "n": 827,
+   "p10": -2.31,
+   "p50": -1.45,
+   "p90": -0.58
+  },
+  "height_m": {
+   "p50": 6.0,
+   "max": 17.89
+  }
+ },
+ "alignment": {
+  "method": "see tools/worldgen/qa_report.py docstring",
+  "ortho": "wave-offline-orto-dk19-sokolka-01",
+  "edges_tested": [
+   "w687047962:295545461-770181559",
+   "w703484277:2181277825-9429481778",
+   "w448011883:4075816918-1166095461",
+   "w1548837204:4879251992-3014115348",
+   "w696080696:770181559-2228908974",
+   "w208063122:1166095500-4075816912",
+   "w1022405626:9429481777-1838303657",
+   "w623784290:2607984310-2229816398"
+  ],
+  "results": [
+   {
+    "edge": "w687047962:295545461-770181559",
+    "name": "Grodzieńska",
+    "highway": "secondary",
+    "samples": 41,
+    "offset_median_m": 0.5,
+    "offset_iqr_m": 0.62,
+    "pavement_width_median_m": 6.0,
+    "osm_lanes": 2,
+    "lanes_src": "default",
+    "bdot10k_dist_m": 0.74,
+    "bdot10k_width_m": 8.0,
+    "mid": [
+     780979.1,
+     601731.8
+    ]
+   },
+   {
+    "edge": "w703484277:2181277825-9429481778",
+    "name": null,
+    "highway": "trunk",
+    "samples": 63,
+    "offset_median_m": -0.88,
+    "offset_iqr_m": 0.38,
+    "pavement_width_median_m": 10.5,
+    "osm_lanes": 2,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 1.14,
+    "bdot10k_width_m": 8.0,
+    "mid": [
+     779153.4,
+     603124.6
+    ]
+   },
+   {
+    "edge": "w448011883:4075816918-1166095461",
+    "name": null,
+    "highway": "trunk",
+    "samples": 14,
+    "offset_median_m": -0.62,
+    "offset_iqr_m": 0.34,
+    "pavement_width_median_m": 9.0,
+    "osm_lanes": 3,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.54,
+    "bdot10k_width_m": 8.0,
+    "mid": [
+     781033.2,
+     603211.5
+    ]
+   },
+   {
+    "edge": "w1548837204:4879251992-3014115348",
+    "name": "Kościelna",
+    "highway": "tertiary",
+    "samples": 6,
+    "offset_median_m": 5.69,
+    "offset_iqr_m": 3.56,
+    "pavement_width_median_m": 12.5,
+    "osm_lanes": 2,
+    "lanes_src": "default",
+    "bdot10k_dist_m": 0.42,
+    "bdot10k_width_m": 7.0,
+    "mid": [
+     780819.9,
+     601376.9
+    ]
+   },
+   {
+    "edge": "w696080696:770181559-2228908974",
+    "name": "Grodzieńska",
+    "highway": "secondary",
+    "samples": 19,
+    "offset_median_m": 0.12,
+    "offset_iqr_m": 0.31,
+    "pavement_width_median_m": 6.2,
+    "osm_lanes": 2,
+    "lanes_src": "default",
+    "bdot10k_dist_m": 0.08,
+    "bdot10k_width_m": 7.1,
+    "mid": [
+     781021.1,
+     602003.0
+    ]
+   },
+   {
+    "edge": "w208063122:1166095500-4075816912",
+    "name": null,
+    "highway": "trunk",
+    "samples": 19,
+    "offset_median_m": -1.75,
+    "offset_iqr_m": 0.12,
+    "pavement_width_median_m": 5.5,
+    "osm_lanes": 1,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 2.48,
+    "bdot10k_width_m": 8.0,
+    "mid": [
+     780803.7,
+     603119.3
+    ]
+   },
+   {
+    "edge": "w1022405626:9429481777-1838303657",
+    "name": null,
+    "highway": "trunk",
+    "samples": 23,
+    "offset_median_m": -0.88,
+    "offset_iqr_m": 0.62,
+    "pavement_width_median_m": 10.5,
+    "osm_lanes": 2,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 1.19,
+    "bdot10k_width_m": 8.0,
+    "mid": [
+     779359.7,
+     603100.5
+    ]
+   },
+   {
+    "edge": "w623784290:2607984310-2229816398",
+    "name": "Kościelna",
+    "highway": "tertiary",
+    "samples": 13,
+    "offset_median_m": 6.75,
+    "offset_iqr_m": 4.0,
+    "pavement_width_median_m": 17.5,
+    "osm_lanes": 2,
+    "lanes_src": "default",
+    "bdot10k_dist_m": 0.33,
+    "bdot10k_width_m": 6.0,
+    "mid": [
+     780835.5,
+     601847.3
+    ]
+   }
+  ]
+ },
+ "png_bytes": {
+  "dk19-sokolka-01_hillshade_roads.png": 366636,
+  "dk19-sokolka-01_buildings_height_source.png": 237288,
+  "dk19-sokolka-01_roads_confidence.png": 136423,
+  "dk19-sokolka-01_ortho_alignment.png": 279843
+ }
+}
