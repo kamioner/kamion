@@ -8999,3 +8999,6 @@ Dalej: Get-ChildItem F:\kamion-archiwum\cache-prep\dk19-sokolka-19 -Recurse -Fil
 
 [dk19-sokolka-19] Staging i SHA 12 plików. Ingest kieruje do indeksu offline.
 Dalej: wgpy.cmd tools/worldgen/build_region.py --region dk19-sokolka-19 --offline-index
+
+[dk19-sokolka-19] Offline NMT 2025, graf 67 węzłów i 72 krawędzie, 203 budynki.
+Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region dk19-sokolka-19 --check-route
