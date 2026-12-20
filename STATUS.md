@@ -8997,3 +8997,4 @@ K-02 20.12. Audyt main b36e8c90 (identyczne game). 76 sierot według skryptu, ko
 K-02 graf Roslyn, GUID i domknięcie. 55 plików gry i 139 zależności testów mieszanych. Przed zmianą 54 błędy. Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-audyt-k02-sprzatanie-s25/plan.py move
 K-02 przeniesiono 2838 par C# i .meta. Następnie dotnet run --project artifacts/codex-audyt-k02-sprzatanie-s25
 K-02 Roslyn 1240 plików, 0 błędów. GIS 77/77. Następnie git log --all -1 -- docs/adr/1070*
+K-02 ADR 1070 i reguła dla planistów. Wyniki i lista rdzenia w artifacts/codex-audyt-k02-sprzatanie-s25/WYNIKI.md i core.txt. Lider przed integracją sprawdza git diff b36e8c90 main -- game/Assets
