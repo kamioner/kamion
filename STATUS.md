@@ -8963,3 +8963,6 @@ Następnie: git diff --no-index -- /dev/null game/Assets/_Project/Tests/EditMode
 
 B-10507 WIP — 5 przypadków NUnit, kompilacja offline bez ostrzeżeń i błędów.
 Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g129-b10507-s25/proba/Offline.csproj
+
+B-10507 — 25/25 asercji offline, 77/77 testów GIS. Unity UNVERIFIED do odbioru fali (5 przypadków, XML).
+Następnie: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g129-b10507-s25/WYNIKI.md'
