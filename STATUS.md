@@ -9006,3 +9006,9 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 - `build_world.py --region s8-zambrow-10 --context --refresh-restrictions` exit 0 (`1061.8 s`): 64 GLB High `407 MiB` / Low `135 MiB`, `far_field` High `55 554` / Low `6 193` tris, `road consistency: 0`, `terrain walls > 0.15 m: 4 (max 0.5 m)`, KRTG v2 `8.2 KB` (55 węzłów, 57 krawędzi, oneway 29, unmapped restriction 1, limit-tagged 11).
 - `--check-route` exit 0 (`trasa OK (6 węzłów)`), `export-route.py` exit 0 (`432 points, 863 m`).
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` oraz audyt `world/*_qa.json` i `junction_topview.py`.
+
+## tile-s8-zambrow-10-s25 · GOTOWE DO ODBIORU LIDER (2026-12-20)
+- ADR 1056 (`docs/adr/1056-s8-zambrow-10.md`), `Data/SourceManifests/s8-zambrow-10-far-field.manifest.json`, `Data/Regions/s8-zambrow-10/junction_checks.authored.json` oraz raport `artifacts/tile-s8-zambrow-10-s25/WYNIKI.md` (skopiowany do repo głównego) gotowe.
+- Wyniki: 18/18 SHA OK, `build_region` 55 węzłów / 57 krawędzi / 222 budynki, `build_world` 64 GLB (High 407.89 MiB / Low 135.51 MiB), `road_consistency_qa = 0`, `terrain_walls_qa = 4 (max 0.5 m)`, estymacja kamer max High `811 962` / Low `250 599` tris, testy budżetowe GIS **75 passed, 2 skipped (158.24 s)**.
+- Obejrzane 5 par `[ortofoto | GLB]` (`junctions/j1..j5.jpg`). Krytyczne do odbioru Win64 z `09` i `11`: skośny nawis N `09/10` (`road_asphalt 5.76 m`, `barrier_steel 5.61 m`), nawis W `10/11` (`barrier_steel 6.22 m`), 2 wiadukty S8 (`296987202`, `630342477`), rozjazd UUID powiatu `2014` (0 trafień LoD1/LoD2).
+- Następny krok (lider): `pwsh scripts/import-region.ps1 -Region s8-zambrow-10` → `pwsh scripts/visual-qa.ps1 -Scene World_s8-zambrow-10 -Tier High -Lighting clear|overcast`. (Import Win64 oczekujący — nie wykonywano.)
