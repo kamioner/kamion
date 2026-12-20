@@ -8949,3 +8949,5 @@ Następny krok: `git diff HEAD~4 --check`
 Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-audyt-fix-gra-s25`
 ### codex-g128-b10410-s25 — B-10410 model odbiorów częściowych, 3 werdykty CargoFit.
 Następny krok: `New-Item game/Assets/_Project/Tests/EditMode/B10410Tests.cs -ItemType File`
+B-10410 — 6 testów NUnit gotowych. Kopie w artifacts/codex-g128-b10410-s25/proba.
+Następny krok: `dotnet test C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g128-b10410-s25\proba`
