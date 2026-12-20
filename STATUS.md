@@ -8950,3 +8950,5 @@ Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-a
 
 ### codex-g128-b10403-s25 — B-10403. Model liczy odcinki osobno dla każdej rolki, sumuje w long i zwraca niedobór.
 Następny krok: `Get-Content game/Assets/_Project/Gameplay/PetanqueBorderTapeCut.cs` (przygotowanie prób NUnit).
+B-10403 — Dodano 7 przypadków NUnit i metadane.
+Następny krok: `dotnet run --project artifacts/codex-g128-b10403-s25/proba` po przygotowaniu kopii.
