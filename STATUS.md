@@ -8950,3 +8950,6 @@ Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-a
 
 ### codex-g130-b10607-s25 — model z tarą i 4 rodzajami naruszeń, kopia w proba.
 Następny krok — dotnet build C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g130-b10607-s25/proba/proba.csproj
+
+B-10607 — 6 przypadków NUnit, 2 unikalne GUID. Kompilacja kopii przez SDK 10.
+Następny krok — dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g130-b10607-s25/proba/proba.csproj --no-restore
