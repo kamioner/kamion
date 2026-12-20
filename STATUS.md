@@ -8996,3 +8996,4 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 ### tile-dk19-sokolka-07-s25 · ADR 1070
 Izolacja raw/derived, osm i gugik, brak generated. Dalej `Copy-Item "$cache/Data/raw/*" Data/raw -Recurse -Force`.
+- tile-dk19-sokolka-07-s25 SHA OK 12. Dalej wgpy.cmd tools/worldgen/ingest.py --region dk19-sokolka-07 --dry-run
