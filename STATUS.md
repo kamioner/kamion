@@ -8988,3 +8988,5 @@ B-10702 · WIP — model dla pojedynczych ID, dwie cechy zgodności, trzy listy 
 Następny krok — przygotować testy i próbę przez `dotnet new console -o artifacts/codex-g131-b10702-s25/proba --no-restore`.
 B-10702 · WIP — 6 przypadków NUnit EditMode, oba GUID sprawdzone w Git.
 Następny krok — `dotnet run --project artifacts/codex-g131-b10702-s25/proba` po wstawieniu kopii i asercji.
+B-10702 · .NET 27/27 asercji, budżety 77/77. Raport w artifacts/codex-g131-b10702-s25/WYNIKI.md.
+Następny krok dla lidera przy odbiorze fali po zajęciu slotu — `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`, sprawdzić XML Game.Tests.EditMode.B10702Tests.
