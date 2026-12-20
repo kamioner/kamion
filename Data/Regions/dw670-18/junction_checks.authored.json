@@ -1,56 +1,58 @@
-[
-  {
-    "id": "seam_s_dw670-17_w631046407",
-    "center_2180": [767585.664, 642303.0],
-    "size_m": 160,
-    "note": "Szew poludniowy dw670-17 <-> dw670-18 (DW670, osm_way 631046407, y=642303.0)"
-  },
-  {
-    "id": "seam_s_dw670-17_w1551051457",
-    "center_2180": [767898.792, 642303.0],
-    "size_m": 140,
-    "note": "Szew poludniowy dw670-17 <-> dw670-18 (droga boczna service, osm_way 1551051457)"
-  },
-  {
-    "id": "seam_s_brzozowka_outflow",
-    "center_2180": [768151.11, 642303.0],
-    "size_m": 180,
-    "note": "Wyplyw Brzozowki (576892800) przez poludniowa krawedz do dw670-17 (E 768151.11, wg PLAN.md)"
-  },
-  {
-    "id": "seam_e_dw670-19_w407755677",
-    "center_2180": [768779.0, 643005.543],
-    "size_m": 160,
-    "note": "Szew wschodni dw670-18 <-> dw670-19 (DW670, osm_way 407755677, x=768779.0)"
-  },
-  {
-    "id": "seam_e_w231028636",
-    "center_2180": [768779.0, 642510.367],
-    "size_m": 140,
-    "note": "Szew wschodni (droga boczna tertiary, osm_way 231028636, x=768779.0)"
-  },
-  {
-    "id": "seam_w_w163841820",
-    "center_2180": [766731.0, 642896.365],
-    "size_m": 140,
-    "note": "Szew zachodni (droga boczna unclassified, osm_way 163841820, x=766731.0)"
-  },
-  {
-    "id": "junc_dw670_n1755135545",
-    "center_2180": [767594.849, 642510.181],
-    "size_m": 160,
-    "note": "Skrzyzowanie DW670 (631046407/173216803) x unclassified (1163946916) x tertiary (231028654)"
-  },
-  {
-    "id": "bridge_dw670_407755676",
-    "center_2180": [767830.122, 642712.097],
-    "size_m": 180,
-    "note": "Most DW670 (osm_way 407755676, 62.84 m) nad Brzozowka (576892800)"
-  },
-  {
-    "id": "bridge_tertiary_231028637",
-    "center_2180": [768060.922, 642451.233],
-    "size_m": 180,
-    "note": "Most tertiary (osm_way 231028637, 54.08 m) nad Brzozowka"
-  }
-]
+{
+  "junctions": [
+    {
+      "id": "seam_s_dw670-17_w631046407",
+      "center_2180": [767585.664, 642303.0],
+      "size_m": 160,
+      "note": "Szew poludniowy dw670-17 <-> dw670-18 (DW670, osm_way 631046407, y=642303.0)"
+    },
+    {
+      "id": "seam_s_dw670-17_w1551051457",
+      "center_2180": [767898.792, 642303.0],
+      "size_m": 140,
+      "note": "Szew poludniowy dw670-17 <-> dw670-18 (droga boczna service, osm_way 1551051457)"
+    },
+    {
+      "id": "seam_s_brzozowka_outflow",
+      "center_2180": [768151.11, 642303.0],
+      "size_m": 180,
+      "note": "Wyplyw Brzozowki (576892800) przez poludniowa krawedz do dw670-17 (E 768151.11, wg PLAN.md)"
+    },
+    {
+      "id": "seam_e_dw670-19_w407755677",
+      "center_2180": [768779.0, 643005.543],
+      "size_m": 160,
+      "note": "Szew wschodni dw670-18 <-> dw670-19 (DW670, osm_way 407755677, x=768779.0)"
+    },
+    {
+      "id": "seam_e_w231028636",
+      "center_2180": [768779.0, 642510.367],
+      "size_m": 140,
+      "note": "Szew wschodni (droga boczna tertiary, osm_way 231028636, x=768779.0)"
+    },
+    {
+      "id": "seam_w_w163841820",
+      "center_2180": [766731.0, 642896.365],
+      "size_m": 140,
+      "note": "Szew zachodni (droga boczna unclassified, osm_way 163841820, x=766731.0)"
+    },
+    {
+      "id": "junc_dw670_n1755135545",
+      "center_2180": [767594.849, 642510.181],
+      "size_m": 160,
+      "note": "Skrzyzowanie DW670 (631046407/173216803) x unclassified (1163946916) x tertiary (231028654)"
+    },
+    {
+      "id": "bridge_dw670_407755676",
+      "center_2180": [767830.122, 642712.097],
+      "size_m": 180,
+      "note": "Most DW670 (osm_way 407755676, 62.84 m) nad Brzozowka (576892800)"
+    },
+    {
+      "id": "bridge_tertiary_231028637",
+      "center_2180": [768060.922, 642451.233],
+      "size_m": 180,
+      "note": "Most tertiary (osm_way 231028637, 54.08 m) nad Brzozowka"
+    }
+  ]
+}
