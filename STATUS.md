@@ -8928,3 +8928,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 - Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML dla Game.Tests.EditMode.B9806Tests, 6 przypadków).
 - B-11014 baza fb5a2160, brak modelu i testów, GIS 77/77. D102–107 przeczytane, brak BACKLOG-S129.
 - Dalej po dodaniu modelu `git diff --check`
+- B-11014 model aktywnych niezwróconych wypożyczeń, suma zespołu i teatru, limit włącznie.
+- Dalej po dodaniu prób `dotnet run --project artifacts/codex-g134-b11014-s25/proba`
