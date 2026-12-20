@@ -8964,3 +8964,6 @@ Następny krok po dodaniu testów — dotnet build C:/Users/matma/Documents/Clau
 
 B-11104 · Dodano 5 przypadków NUnit i kopie do próby offline.
 Następny krok — dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g127-b11104-s25/proba
+
+B-11104 · 1778079a9e · offline 5/5, 21 asercji, GIS 77/77. Raport C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g127-b11104-s25/WYNIKI.md. Unity UNVERIFIED.
+Następny krok lidera przy odbiorze fali — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (sprawdzić XML).
