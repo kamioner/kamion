@@ -4,6 +4,8 @@
 - Następny krok: pwsh -File artifacts/tile-dk8-korycin-15-s25/stage.ps1 -CheckOnly
 - Krok 2. Staging prywatny: CheckOnly 18/18 SHA256+size OK z cache F:; pełny staging 18 plików + kesz OSM pkl 101898964 B (SHA EDAF76…37F5). Junctiony gugik/osm/derived odpięte tylko w tym worktree (plain dirs), main nietknięty (sprawdzone). Styki roczników NMT: wszystkie 4 godła 2025; godła szwów S (C-c-2-2, C-d-1-1 z kaflem 14) i W (C-a-4-4, C-c-2-2 z kaflem 16) byte-identyczne (ten sam local_path+SHA) — brak szwu roczników. Orto 2024 na wszystkich godłach. Pin nmt_year=2025 w sources.authored.json (wzorzec ADR 0209, jak kafelek 16).
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region dk8-korycin-15
+- Krok 3. ingest rc 1 "accepted offline index". build_region --offline-index EXIT 0: 19 węzłów / 19 krawędzi, 175 budynków (LoD1 159 / storeys 9 / OSM 1 / default 6), NMT 2049² missing 0 (z 139,59–167,85, kotwica z=146,17, PL-EVRF2007-NH), orto 8192² 0,25 m missing_pixels 0. DK8 way 337082072: 5 krawędzi / 1830,1 m, trunk ref=8, oneway=no, 2 pasy, maxspeed 90. Szwy: S (773586.2 623871.0) węzeł Δ0,021 m, W (772875.0 625511.7) Δ0,035 m — oba na way 337082072; szew W dwustronnie zgodny z kaflem 16 (te same way/atrybuty/węzły, ADR 1017), S zgodny z opublikowanym ADR 1015 kafla 14 (ten sam way 337082072, Δ0,021). Tylko maxaxleload=11.5; 0 mostów; 0 construction; 0 relacji restriction; kafel w pełni w nagłówku PBF (sha 0ff26cd4…). junction_checks.authored.json (skrzyżowania st.≥3 + oba szwy), qa_report → 4 PNG + qa.json w docs/reports/map/.
+- Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-dk8-korycin-15-s25
 
 ## tile-dk65-grajewo-15-s25 · DK65 Mońki – Grajewo, odcinek 15
 
