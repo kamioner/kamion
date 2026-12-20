@@ -1,0 +1,14 @@
+{
+  "schema": "truck-sim-pl/junction-checks/1",
+  "provenance": "authored_override (ADR 1041); współrzędne EPSG:2180 z grafu dróg i audytu OSM podlaskie-261108",
+  "junctions": [
+    {"id": "dw676_poludnie", "center_2180": [783745.41, 599295.0], "size_m": 120, "note": "Szew południowy DW676 z dw676-suprasl-03 (w350968544, 2 pasy)"},
+    {"id": "dw676_skrzyzowanie_4p", "center_2180": [784284.9, 599554.2], "size_m": 150, "note": "Skrzyżowanie DW676 przy n5058478755 (odcinki 3-4 pasowe w672186799/w1336884740/w1336884742)"},
+    {"id": "dw676_srodek", "center_2180": [784553.7, 599820.0], "size_m": 120, "note": "Włączenie boczne DW676 przy n8955319498"},
+    {"id": "dw676_wschod", "center_2180": [785100.0, 600112.0], "size_m": 160, "note": "Skrzyżowanie n5058478730 (3 pasy) i szew wschodni DW676 z dw676-suprasl-05 (w672186795)"},
+    {"id": "bialostocka_most", "center_2180": [784559.4, 599586.1], "size_m": 100, "note": "Most drogowy tertiary Białostocka (w453383610, 37,6 m, bridge=yes)"},
+    {"id": "most_307301782", "center_2180": [784870.7, 600124.5], "size_m": 90, "note": "Most drogowy residential (w307301782, 13,8 m, bridge=yes)"},
+    {"id": "wasilkowska_poludnie", "center_2180": [783308.01, 599295.0], "size_m": 100, "note": "Szew południowy ul. Wasilkowskiej (w674080048) z dw676-suprasl-03"},
+    {"id": "karakule_poludnie", "center_2180": [784719.02, 599295.0], "size_m": 100, "note": "Szew południowy ul. Karakule (w81710297) z dw676-suprasl-03"}
+  ]
+}
