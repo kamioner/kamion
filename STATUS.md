@@ -8930,3 +8930,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 - Dalej po napisaniu modelu i testów: git diff --check
 - B-11005 model i 5 przypadków NUnit. Następnie próba offline na kopiach.
 - Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g134-b11005-s25/proba
+- B-11005 PASS .NET 24/24, GIS 77/77. Raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g134-b11005-s25/WYNIKI.md. Unity UNVERIFIED.
+- Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B11005Tests, 5 przypadków).
