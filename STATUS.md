@@ -1,3 +1,10 @@
+## tile-dk19-sokolka-08-s25 · ADR 1071 — DK19 Wasilków – Sokółka, odcinek 8
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06, ADR 0203/0166/0209/0960, plan Data/Plans/d67-etap9/PLAN.md. Gałąź tile-dk19-sokolka-08-s25. Region definition_only, bbox [785163 609535 787211 611583], kotwica 786187 610559, powiat 2002, pin NMT 2025 w sources.authored.json.
+- Krok 2. Staging prywatny (`artifacts/tile-dk19-sokolka-08-s25/stage.ps1`): CheckOnly 12/12, potem odpięte junctiony Data/raw/{gugik,osm,derived} (main nietknięty — w main to zwykłe katalogi), skopiowane 12 plików z cache F:\kamion-archiwum\cache-prep\dk19-sokolka-08, SHA256+size 12/12 zgodne z manifestami w miejscu docelowym (sha.csv). Izolacja derived/generated potwierdzona (brak reparse point).
+- Krok 3. Zakres OSM: PBF bbox WGS84 [21.58465 52.27112 24.31467 55.08646] ⊇ kafel [23.278715 53.273021 23.311200 53.292490]. NMT 4 arkusze wszystkie akt_rok 2025 (brak styków roczników w kaflu), orto 4 arkusze 2024. `check_range.py` w artifacts.
+- Następny krok: `cmd //c "C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd" tools/worldgen/ingest.py --region dk19-sokolka-08 --dry-run` (potem bez --dry-run), log do artifacts/tile-dk19-sokolka-08-s25/ingest.log.
+
 ## codex-g126-b10203-s25 · B-10203 Cięcie mat słomianych (wznowienie — dokończone)
 
 - Krok 1 (wznowienie). `git merge main` → "Already up to date." (HEAD = main = `eb70e63e0d`). Model `ArcheryTargetButtCut.cs` (GUID `5c50e29c23524d179a2978662e1d6fd7`) i testy `B10203Tests.cs` (GUID `8025f5e4411047df949c43e7471b22bc`, 7 przypadków `Game.Tests.EditMode.B10203Tests`) już w commitach `8c167c2cd0`/`a4c32d79a9`; GUID-y po 1× w śledzonych `.meta` (`guid.log`).
