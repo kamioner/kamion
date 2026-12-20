@@ -9014,3 +9014,4 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 ### codex-petla-04-s25 — diagnoza
 Offline przed zmianą obcy preset pozwala rozładować. Dowód before.txt. Następnie po poprawce powtórzyć dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-petla-04-s25 -c Release.
 Petla04 WIP — kontrola GUID, modelu i presetu w TrailerPickup i ManifestLoad. Offline 8/8 obserwacji, jeden zapis. Dalej dotnet test tools/loop-runner/Tests/LoopTests.csproj -c Release
+Petla04 — PlayMode Petla04Tests do odbioru. LoopTests 38/38, GIS 77/77, model naczepy 7000 → 31000 kg, jeden załadunek. Lider przed Unity: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-petla-04-s25
