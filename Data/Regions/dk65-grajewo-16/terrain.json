@@ -1,0 +1,35 @@
+{
+ "bbox": [
+  733963,
+  638207,
+  736011,
+  640255
+ ],
+ "encoding": {
+  "decode": "z_m = offset_m + value * scale_m_per_unit",
+  "dtype": "uint16 little-endian",
+  "file": "Data/raw/derived/dk65-grajewo-16/heightmap_2049.r16",
+  "offset_m": 112.0,
+  "quantisation_step_mm": 0.1678,
+  "scale_m_per_unit": 0.00016784924086366064,
+  "span_m": 11.0
+ },
+ "height_datum": "PL-EVRF2007-NH (EPSG:9651)",
+ "missing_samples": 0,
+ "node_ij_to_xy": "x = bbox.xmin + i, y = bbox.ymax - j  (row 0 = north edge)",
+ "samples": [
+  2049,
+  2049
+ ],
+ "sampling": "exact: tile nodes coincide with NMT cell centres (xllcenter at integer metres); no interpolation",
+ "sha256_r16": "71b3b496e48803af8d63eed85878f0d2df2f93e3fac320a0845593dff3a38b17",
+ "source_crs": "EPSG:2180",
+ "source_manifest": "wave-offline-nmt-dk65-grajewo-16",
+ "spacing_m": 1.0,
+ "stats_m": {
+  "max": 121.15,
+  "mean": 116.326,
+  "min": 113.11
+ },
+ "unity_hint": "Unity Terrain RAW import: 16-bit, Windows byte order, flip vertically (Unity row 0 = south); terrain size x/z = bbox width/height, y = span_m, position y = offset_m - origin_z"
+}
