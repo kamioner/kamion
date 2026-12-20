@@ -8960,3 +8960,6 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 ### tile-s8-zambrow-11-s25 — Odpięto junctiony Data/raw/{derived,gugik,osm}, skopiowano 15/15 plików z cache-prep do prywatnego Data/raw, SHA-256 ok=15 bad=0.
 Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region s8-zambrow-11`
+
+### tile-s8-zambrow-11-s25 — build_region.py --offline-index exit 0 (1m52s): 96 węzłów, 105 krawędzi, 282 budynki, origin.z=137,41 m, NMT missing=0, ORTO missing=0.
+Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-s8-zambrow-11-s25/audit_graph_s8_11.py`
