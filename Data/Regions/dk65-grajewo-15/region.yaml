@@ -1,9 +1,8 @@
 id: dk65-grajewo-15
 title: DK65 Mońki – Grajewo, odcinek 15
-status: 'WORKING_ASSUMPTION (etap 3, komórka (-21,20), powiaty: UNVERIFIED — udział
-  BDOT 2008 i przebieg w powiecie grajewskim; potwierdzić w pełnym PRG)'
+status: 'WORKING_ASSUMPTION (etap 3, komórka (-21,20), powiaty: UNVERIFIED — udział BDOT 2008 i przebieg w powiecie grajewskim;
+  potwierdzić w pełnym PRG)'
 candidate: M_dk65_grajewo
-definition_only: true
 crs:
   horizontal: EPSG:2180 (ETRF2000-PL / CS92)
   vertical: PL-EVRF2007-NH (EPSG:9651)
@@ -13,22 +12,58 @@ bbox:
   ymin: 636159
   xmax: 736011
   ymax: 638207
-  width_m: 2048.0
-  height_m: 2048.0
+  width_m: 2048
+  height_m: 2048
 origin:
   x: 734987
   y: 637183
-  z: null
-  note: UNVERIFIED — wysokość kotwicy wyznaczy build_region z NMT
+  z: 115.64
+  note: 'floating-origin anchor: Unity (0,0,0) = this point; z = NMT height at the point (EVRF2007)'
 teryt_powiat: '2004'
-products: {}
-big_products_not_in_git: []
+products:
+  buildings.geojson: Data/Regions/dk65-grajewo-15/buildings.geojson
+  ortho.json: Data/Regions/dk65-grajewo-15/ortho.json
+  roads.graph.json: Data/Regions/dk65-grajewo-15/roads.graph.json
+  terrain.json: Data/Regions/dk65-grajewo-15/terrain.json
+big_products_not_in_git:
+- Data/raw/derived/dk65-grajewo-15/heightmap_2049.r16
+- Data/raw/derived/dk65-grajewo-15/ortho_0p25m.tif
 sources:
 - id: osm-geofabrik-podlaskie
   license: ODbL 1.0
   attribution: © OpenStreetMap contributors
   manifest: Data/SourceManifests/osm-geofabrik-podlaskie.json
-  manifest_sha256: 3a63ebb442f2e09904c18a62cbf1eec9bce2fccf8c8d0dfd6264bef37843b3c0
+  manifest_sha256: dc6d5828b063d6b395b7b071e0a4674d61ce74649bcc739ed5ef375374684a90
+- id: wave-offline-nmt-dk65-grajewo-15
+  license: 'GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a
+    ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)'
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)'
+  manifest: Data/SourceManifests/wave-offline-nmt-dk65-grajewo-15.json
+  manifest_sha256: e3234f38d995ca3e3e1de6a0bdbf9d73aa330feb56f75b5758605c06ce0e5133
+- id: wave-offline-orto-dk65-grajewo-15
+  license: 'GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a
+    ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)'
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)'
+  manifest: Data/SourceManifests/wave-offline-orto-dk65-grajewo-15.json
+  manifest_sha256: 0bebbd34b6c985b98b2d0c64238ff0c9c59e53b9ee919c3cf21e56ff2fdb56a9
+- id: gugik-bdot10k-2004
+  license: 'GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a
+    ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)'
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)'
+  manifest: Data/SourceManifests/gugik-bdot10k-2004.json
+  manifest_sha256: 51efcd5330843491bfc1b28b5fe79106b6613260f9969851894e18d5bc520a05
+- id: gugik-lod1-2024-2004
+  license: 'CC BY 4.0 (stated in GUGiK WMS GetFeatureInfo download panel, checked 2026-11-09); geoportal.gov.pl: ''dostępne
+    bezpłatnie i możliwe do dowolnego wykorzystania'''
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl), CC BY 4.0'
+  manifest: Data/SourceManifests/gugik-lod1-2024-2004.json
+  manifest_sha256: 98235bedb9a677fb13eb2c5a89216fa9bcc8543423862586b1f4a334b562947c
+- id: gugik-lod2-2017-2004
+  license: 'CC BY 4.0 (stated in GUGiK WMS GetFeatureInfo download panel, checked 2026-11-09); geoportal.gov.pl: ''dostępne
+    bezpłatnie i możliwe do dowolnego wykorzystania'''
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl), CC BY 4.0'
+  manifest: Data/SourceManifests/gugik-lod2-2017-2004.json
+  manifest_sha256: 1d4718175e31c077aef844d8d4fc9de21a66893d721f06ff6117a6932a5c5c60
 rebuild:
-- wgpy.cmd tools/worldgen/ingest.py --region dk65-grajewo-15
-- wgpy.cmd tools/worldgen/build_region.py --region dk65-grajewo-15
+- uv run --project tools/worldgen tools/worldgen/ingest.py --region dk65-grajewo-15
+- uv run --project tools/worldgen tools/worldgen/build_region.py --region dk65-grajewo-15

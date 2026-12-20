@@ -1,3 +1,14 @@
+## tile-dk65-grajewo-15-s25 · DK65 Mońki – Grajewo, odcinek 15
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06, ADR 0203/0166/0209/0960 i plan Data/Plans/d67-etap3/PLAN.md. Gałąź tile-dk65-grajewo-15-s25. Region definition_only, bbox [733963 636159 736011 638207], kotwica 734987 637183, powiat 2004. Brak sources.authored.json (brak pinu NMT). Junctiony Data/raw/{gugik,osm,derived} wskazują main — przed zapisem odpiąć rmdir, nie pisać do wspólnych. Cache F:\kamion-archiwum\cache-prep\dk65-grajewo-15 tylko do odczytu. ADR 0994 jeszcze nie istnieje.
+- Następny krok: pwsh -File artifacts/tile-dk65-grajewo-15-s25/stage.ps1
+- Krok 2. Staging prywatny: CheckOnly 12/12 SHA256+size zgodne z manifestami. Odpięte junctiony gugik/osm/derived (rmdir, main nietknięty). Skopiowane 12 plików z cache F: + kesz OSM pkl 101898964 B. Kafel WGS84 22.532–22.564 E, 53.537–53.557 N — wewnątrz BBOX OSM (22.19, 52.96, 23.65, 53.66). Pozostałe junctiony Data/raw nietknięte.
+- Następny krok: cmd //c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region dk65-grajewo-15
+- Krok 3. ingest rc 1 (accepted offline index). build_region --offline-index exit 0: 19 węzłów / 16 krawędzi, 13 budynków, NMT missing_samples=0 (111.48–122.18 m), orto missing_pixels=0, kotwica z=115.64 m. DK65 way 23356619: 2255.235 m, primary, maxaxleload=10, maxspeed=90, brak mostu/budowy/hgv=no. Szwy: S 735281.062 636159.000 i N 734349.758 638207.000 zgodne z planem; S→N i N→S po 3 węzły. --check-route OK. Rail Baltica w kaflu (równolegle, min 27.73 m od DK65), 2 przejazdy; rejestr bez flagi rail.
+- Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-dk65-grajewo-15-s25
+- Krok 4. build_world --context --refresh-restrictions exit 0, 426,7 s, slot heavy 4/5 zwolniony. 64 GLB 318 MiB High / 65 MiB Low. export-route 1128 pkt / 2255 m. check-route OK. Testy budżetowe 75 passed, 2 skipped, 83,50 s. route_obstacles: 0/0/1 no-surface. Topview 8 widoków obejrzane. ADR 0994. Odbiór playera oczekuje.
+- Następny krok dla lidera: uzgodnić import Win64; `pwsh scripts/import-region.ps1 -Region dk65-grajewo-15` potem visual-qa High clear/overcast.
+
 ## codex-g121-b9706-s25 · B-9706 Nacisk na skrzynie
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S116.md (B-9706) oraz CargoFit.cs. Brak TableTennisCrateMass i B9706Tests.
