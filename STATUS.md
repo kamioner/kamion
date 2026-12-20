@@ -8964,3 +8964,6 @@ Model rozlicza kaucje w groszach i odrzuca powtórne zwroty. Następny krok po d
 
 B-11114 · Dodano 6 przypadków NUnit EditMode. Następna próba offline
 dotnet run --project artifacts/codex-g127-b11114-s25/proba
+
+B-11114 · Offline 32/32, GIS 77/77. Raport artifacts/codex-g127-b11114-s25/WYNIKI.md. Unity UNVERIFIED, lider sprawdza 6 przypadków w XML po zbiorczym odbiorze
+`pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
