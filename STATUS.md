@@ -8993,3 +8993,8 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 ### codex-g122-b9815-s25 — Wznowienie 2 (lider): gałąź == main (eb70e63e0d, `git merge main` → Already up to date); zadanie scalone wcześniej (7d6cc54cfa, e3148a2492). Ponownie zweryfikowano offline: proba/ odświeżona z bieżących plików (SHA-256 zgodne, wznowienie2-sha256.log), `dotnet run --project artifacts/codex-g122-b9815-s25/proba -c Release` → exit 0, 6/6 PASS, 53 asercje (wznowienie2-offline.log); `dotnet build -p:TreatWarningsAsErrors=true -p:LangVersion=9.0` → 0 błędów/0 ostrzeżeń (wznowienie2-build.log); GUID-y .meta unikalne count=1 (wznowienie2-guid.log); GIS budżetowe 77 passed in 74.48s (wznowienie2-gis.log). Bez zmian kodu; Unity UNVERIFIED (D107).
 Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (zbiorczy odbiór fali; szukać 6 przypadków `Game.Tests.EditMode.B9815Tests`).
+
+## codex-audyt-fix-sfx-s25 — rejestr licencji SFX (2026-12-20)
+- Ustalone: 398 plikow audio w `game/Assets` (119 698 852 B): voice-gps 100, elevenlabs-clips 89, generated-engine 122, generated-sfx 87. Wszystkie `*.wav` to LFS, w worktree smudged (RIFF), SHA-256 liczone z tresci; krzyzowanie `gps_manifest.json` 100/100 OK, `el_manifest.json` grid engine/ebrake 32/32 OK (57 klipow SFX poza manifestem — prompty w docs/owner/ELEVENLABS-*.md).
+- Zrobione: `tools/licenses/sfx_register.py` (commit 3433622da6) — JSON + markdown + `--check`; log `artifacts/codex-audyt-fix-sfx-s25/sfx-register-run1.log`.
+- Nastepny krok: `cmd //c "C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd" -m pytest -q tools/licenses/tests/test_sfx_register.py` (nowy test, potem wklejenie wygenerowanej sekcji do docs/LICENSES.md)
