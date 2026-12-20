@@ -2,7 +2,6 @@ id: dw670-09
 title: DW670 — Goniądz → okolice Suchowoli, odcinek 9
 status: WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-10,19))
 candidate: L_dw670_etap6
-definition_only: true
 crs:
   horizontal: EPSG:2180 (ETRF2000-PL / CS92)
   vertical: PL-EVRF2007-NH (EPSG:9651)
@@ -12,22 +11,58 @@ bbox:
   ymin: 634111.0
   xmax: 758539.0
   ymax: 636159.0
-  width_m: 2048
-  height_m: 2048
+  width_m: 2048.0
+  height_m: 2048.0
 origin:
   x: 757515
   y: 635135
-  z: null
-  note: UNVERIFIED — wysokość kotwicy wyznaczy build_region z NMT
+  z: 127.81
+  note: 'floating-origin anchor: Unity (0,0,0) = this point; z = NMT height at the point (EVRF2007)'
 teryt_powiat: '2008'
-products: {}
-big_products_not_in_git: []
+products:
+  buildings.geojson: Data/Regions/dw670-09/buildings.geojson
+  ortho.json: Data/Regions/dw670-09/ortho.json
+  roads.graph.json: Data/Regions/dw670-09/roads.graph.json
+  terrain.json: Data/Regions/dw670-09/terrain.json
+big_products_not_in_git:
+- Data/raw/derived/dw670-09/heightmap_2049.r16
+- Data/raw/derived/dw670-09/ortho_0p25m.tif
 sources:
 - id: osm-geofabrik-podlaskie
   license: ODbL 1.0
   attribution: © OpenStreetMap contributors
   manifest: Data/SourceManifests/osm-geofabrik-podlaskie.json
-  manifest_sha256: 3a63ebb442f2e09904c18a62cbf1eec9bce2fccf8c8d0dfd6264bef37843b3c0
+  manifest_sha256: dc6d5828b063d6b395b7b071e0a4674d61ce74649bcc739ed5ef375374684a90
+- id: wave-offline-nmt-dw670-09
+  license: 'GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a
+    ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)'
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)'
+  manifest: Data/SourceManifests/wave-offline-nmt-dw670-09.json
+  manifest_sha256: bcfd2e6da63fc38e26ec35d3c8a9a3ab712ad8986e67dc9bd0a20cd0e412ba2c
+- id: wave-offline-orto-dw670-09
+  license: 'GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a
+    ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)'
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)'
+  manifest: Data/SourceManifests/wave-offline-orto-dw670-09.json
+  manifest_sha256: ba1e96f82cb7026b8bff0a0104796c83565ae70f604c85ec048093f3adaa4240
+- id: gugik-bdot10k-2008
+  license: 'GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a
+    ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)'
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)'
+  manifest: Data/SourceManifests/gugik-bdot10k-2008.json
+  manifest_sha256: 613ecb72f3b468d59604b3f8252430d1d219785825c0456b605fcf2df52f0d9c
+- id: gugik-lod1-2024-2008
+  license: 'CC BY 4.0 (stated in GUGiK WMS GetFeatureInfo download panel, checked 2026-11-09); geoportal.gov.pl: ''dostępne
+    bezpłatnie i możliwe do dowolnego wykorzystania'''
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl), CC BY 4.0'
+  manifest: Data/SourceManifests/gugik-lod1-2024-2008.json
+  manifest_sha256: f1fe2da30b4f907b9e0ef1c0b4ec394ca22725aab4fa4cf93387711ce699de8f
+- id: gugik-lod2-2017-2008
+  license: 'CC BY 4.0 (stated in GUGiK WMS GetFeatureInfo download panel, checked 2026-11-09); geoportal.gov.pl: ''dostępne
+    bezpłatnie i możliwe do dowolnego wykorzystania'''
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl), CC BY 4.0'
+  manifest: Data/SourceManifests/gugik-lod2-2017-2008.json
+  manifest_sha256: 91ea1bc66967fc49eb8127efe46fcedb56d6d53c7fc7d3386f12d2ba17eae2b8
 rebuild:
-- wgpy.cmd tools/worldgen/ingest.py --region dw670-09
-- wgpy.cmd tools/worldgen/build_region.py --region dw670-09
+- uv run --project tools/worldgen tools/worldgen/ingest.py --region dw670-09
+- uv run --project tools/worldgen tools/worldgen/build_region.py --region dw670-09
