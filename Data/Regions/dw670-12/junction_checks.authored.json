@@ -1,0 +1,42 @@
+{
+ "schema": "truck-sim-pl/junction-checks/1",
+ "provenance": "wygenerowane przez artifacts/tile-dw670-12-s25/gen_junction_checks.py z roads.graph.json + route_endpoints.json (szwy planu d67-etap6); centres EPSG:2180. Porownanie z ortofoto GUGiK 2025 przez tools/worldgen/qa/junction_topview.py.",
+ "junctions": [
+  {
+   "id": "junc_n2394460697",
+   "center_2180": [
+    762418.301,
+    636651.39
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n2394460697 (degree 4)"
+  },
+  {
+   "id": "junc_n2394460790",
+   "center_2180": [
+    761443.949,
+    637556.939
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n2394460790 (degree 3)"
+  },
+  {
+   "id": "seam_w_dw670-11_w173424493",
+   "center_2180": [
+    760587.0,
+    638156.2911054402
+   ],
+   "size_m": 300,
+   "note": "szew z dw670-11 (W, x=760587), way 173424493, przeciecie planu (760587.000, 638156.291)"
+  },
+  {
+   "id": "seam_n_dw670-13_w173424493",
+   "center_2180": [
+    760674.1964114187,
+    638207.0
+   ],
+   "size_m": 300,
+   "note": "szew z dw670-13 (N, y=638207), way 173424493, przeciecie planu (760674.196, 638207.000)"
+  }
+ ]
+}
