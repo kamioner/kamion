@@ -62,6 +62,18 @@ namespace Game.Gameplay
                 attached != null && Still(truck.Body) && Still(attached.Body), truck.Input.ParkingBrake);
         }
 
+        public bool CanConfirm(string observedDock, DockEnvelope.Footprint dock,
+            DockEnvelope.Footprint trailer, double tolerance)
+        {
+            var offers = navigation.Offers;
+            var attached = truck.Trailer;
+            return offers?.Active == flow && manifest != null && manifest.LoadedId == flow.DeliveryId &&
+                pickup != null && pickup.Ready && attached != null && truck.Coupled &&
+                truck.Combination.Trailer == attached.Model &&
+                (flow.Current == DeliveryFlow.Stage.Driving || flow.Current == DeliveryFlow.Stage.AtDock) &&
+                Evaluate(observedDock, dock, trailer, tolerance) == UnloadGate.Result.Ready &&
+                offers.TrailerId == attached.GetEntityId().ToString();
+        }
         // Supply fresh footprints in the same frame. A null result means the cargo was not released.
         public Receipt? Confirm(string observedDock, DockEnvelope.Footprint dock,
             DockEnvelope.Footprint trailer, double tolerance, double simulationSeconds,
@@ -69,14 +81,11 @@ namespace Game.Gameplay
         {
             var offers = navigation.Offers;
             var id = flow.DeliveryId;
-            if (offers?.Active != flow || manifest.LoadedId != id || !(simulationSeconds >= 0) ||
+            if (offers?.Active != flow || manifest == null || pickup == null || manifest.LoadedId != id || !(simulationSeconds >= 0) ||
                 double.IsInfinity(simulationSeconds)) return null;
 
             pickup.Observe(offers);
-            if (!pickup.Ready || truck.Trailer == null || !truck.Coupled ||
-                truck.Combination.Trailer != truck.Trailer.Model ||
-                offers.TrailerId != truck.Trailer.GetEntityId().ToString() ||
-                Evaluate(observedDock, dock, trailer, tolerance) != UnloadGate.Result.Ready) return null;
+            if (!CanConfirm(observedDock, dock, trailer, tolerance)) return null;
 
             if (flow.Current == DeliveryFlow.Stage.Driving)
                 flow.TryApply(id, pickup.NextSequence(), DeliveryFlow.Event.DockReached);
