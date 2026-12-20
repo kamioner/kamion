@@ -22,3 +22,6 @@ Przerwano dalsze usuwanie na E po kolizji z innym procesem rmwt dla codex-g114-b
 - C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g122-b9812-s25 — 6137793206 B
 - C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g123-b9906-s25 — 6137793206 B
 - C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g126-b10302-s25 — 6129862901 B
+
+## Osierocone katalogi i cache
+uv cache prune po zwolnieniu blokady usunął 1225 plików (69,5 MiB). Automatyczna kontrola odrzuciła polecenie rekurencyjnego usunięcia trzech osieroconych katalogów na E (codex-g126-b10214-s25, codex-g126-b10303-s25, codex-ktl-auto-s25). Pozostałe zawierały .meta lub miały odpowiedniki na niescalonych gałęziach. Nie usunąłem osieroconych katalogów.
