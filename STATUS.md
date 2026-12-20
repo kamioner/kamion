@@ -1,3 +1,9 @@
+## tile-dk65-grajewo-08-s25 · DK65 Mońki – Grajewo, odcinek 08
+
+- Krok 1. Przeczytano `CLAUDE.md`, `docs/owner/AGENT-RULES.md`, `docs/06_GRAFIKA_ANTI_AI_SLOP.md`, ADR 0203, 0166, 0209, 0960 i `Data/Plans/d67-etap3/PLAN.md`. Gałąź `tile-dk65-grajewo-08-s25` (HEAD `1f5707047a`). Region `dk65-grajewo-08` (`definition_only: true`), bbox EPSG:2180 [740107, 627967, 742155, 630015], kotwica (741131, 628991), powiaty 2008 + 2004 (PRG). Brak `sources.authored.json` (brak pinu NMT). ADR 0988 do utworzenia.
+- Krok 2. Staging prywatny: odpięto junctiony `Data\raw\{gugik,osm,derived}` (`cmd /c rmdir` z pwsh; main nietknięty — zweryfikowano zawartość main). Skopiowano 15 plików z `F:\kamion-archiwum\cache-prep\dk65-grajewo-08` do prywatnego `Data/raw` (4 NMT 2024, 4 ORTO 2024/2025, PBF podlaskie-261108, BDOT10k/LoD1-2024/LoD2-2017 dla 2004 i 2008) + kesz OSM `bialystok_layers_0ff26cd42f175a57_22af2a80_08db630d_v1.pkl` (101898964 B) z main. SHA-256: **15/15 OK (`bad: 0`)** względem `Data/SourceManifests` (`artifacts/tile-dk65-grajewo-08-s25/sha-report.txt`, skrypt `verify_sha.py`). Izolacja `derived` potwierdzona (brak junctionu).
+- NASTĘPNY KROK: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region dk65-grajewo-08` potem `... build_region.py --region dk65-grajewo-08 --offline-index`
+
 ## tile-dw670-19-s25 · DW670 — Goniądz → okolice Suchowoli, odcinek 19
 
 - Krok 1. Przeczytano `CLAUDE.md`, `docs/owner/AGENT-RULES.md`, `docs/06_GRAFIKA_ANTI_AI_SLOP.md`, ADR 0203, 0166, 0209, 0960 i `Data/Plans/d67-etap6/PLAN.md`. Gałąź `tile-dw670-19-s25` (HEAD `b7cd48ae8f`). Region `dw670-19` (`definition_only: true`), bbox [768779, 642303, 770827, 644351], kotwica (769803, 643327), powiat 2011 (100%). Brak `sources.authored.json` (brak pinu NMT). ADR 1038 jeszcze nie istnieje.
