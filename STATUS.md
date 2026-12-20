@@ -8964,3 +8964,6 @@ Następnie: Copy-Item game/Assets/_Project/Gameplay/JudoJudogiPairs.cs C:/Users/
 
 B-10502 · 6 przypadków NUnit EditMode, kopie modelu i CargoFit w proba.
 Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g129-b10502-s25/proba -c Release
+
+B-10502 · .NET 6/6, 26 asercji, pytest 77/77. Raport artifacts/codex-g129-b10502-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po scaleniu fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
