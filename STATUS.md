@@ -8947,3 +8947,6 @@ Następny krok: `git diff HEAD~4 --check`
 
 ### codex-audyt-fix-gra-s25 — Raport WYNIKI.md i trzy logi przekazane liderowi. Odbiór Unity zbiorczo D107.
 Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-audyt-fix-gra-s25`
+
+### codex-g124-b10012-s25 — B-10012 · CurlingRearUnload (rozładunek od tyłu LIFO), B10012Tests (8 przypadków) i dwa .meta z unikalnymi GUID (skan 4995 plików). Commit kodu: `33ce6caeb2`. Offline .NET 10.0.404: `build.log` 0 błędów / 0 ostrzeżeń, `run.log` 50/50 asercji (8/8 metod NUnit). Unity i pytest GIS UNVERIFIED (D107 / zakaz zadań w tle). Dowody w `artifacts/codex-g124-b10012-s25/`.
+Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (zbiorczy odbiór fali 124 — `Game.Tests.EditMode.B10012Tests`, 8 przypadków)
