@@ -1,0 +1,201 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0154",
+   "look_at": [
+    823.117,
+    -22.84,
+    137.563
+   ],
+   "note": "driver eye 2.5 m, control route s = 154 m of 2159 m (unnamed)",
+   "pos": [
+    878.776,
+    -0.371,
+    138.997
+   ],
+   "route_s_m": 154.196,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0463",
+   "look_at": [
+    531.25,
+    -122.429,
+    134.502
+   ],
+   "note": "driver eye 2.5 m, control route s = 463 m of 2159 m (unnamed)",
+   "pos": [
+    587.451,
+    -101.325,
+    136.532
+   ],
+   "route_s_m": 462.589,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0771",
+   "look_at": [
+    238.445,
+    -219.232,
+    129.934
+   ],
+   "note": "driver eye 2.5 m, control route s = 771 m of 2159 m (unnamed)",
+   "pos": [
+    294.668,
+    -198.148,
+    132.073
+   ],
+   "route_s_m": 770.981,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1079",
+   "look_at": [
+    -54.726,
+    -314.915,
+    125.279
+   ],
+   "note": "driver eye 2.5 m, control route s = 1079 m of 2159 m (unnamed)",
+   "pos": [
+    1.538,
+    -293.938,
+    127.424
+   ],
+   "route_s_m": 1079.374,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1388",
+   "look_at": [
+    -347.723,
+    -411.138,
+    122.277
+   ],
+   "note": "driver eye 2.5 m, control route s = 1388 m of 2159 m (unnamed)",
+   "pos": [
+    -291.459,
+    -390.16,
+    123.842
+   ],
+   "route_s_m": 1387.766,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1696",
+   "look_at": [
+    -640.599,
+    -507.725,
+    120.765
+   ],
+   "note": "driver eye 2.5 m, control route s = 1696 m of 2159 m (unnamed)",
+   "pos": [
+    -584.373,
+    -486.649,
+    122.309
+   ],
+   "route_s_m": 1696.159,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s2005",
+   "look_at": [
+    -933.946,
+    -602.856,
+    121.209
+   ],
+   "note": "driver eye 2.5 m, control route s = 2005 m of 2159 m (unnamed)",
+   "pos": [
+    -877.424,
+    -582.584,
+    122.154
+   ],
+   "route_s_m": 2004.551,
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 274.972,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    -630.476,
+    122.664
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -987.624,
+    -619.485,
+    122.453
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    34.289,
+    139.559
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    988.529,
+    20.657,
+    139.361
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    -60.0,
+    -1023.0,
+    126.64
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    -60.0,
+    -986.0,
+    128.56
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    0.0,
+    1023.0,
+    127.2
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    0.0,
+    986.0,
+    128.57
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "s8-zambrow-08",
+ "schema": "truck-sim-pl/control-cameras/1"
+}
