@@ -1,0 +1,121 @@
+{
+ "by_kind": {
+  "obstacle_in_lane": 5
+ },
+ "cases": [
+  {
+   "chain": "c:w253656386:2595557890-2595557880#0",
+   "e": -1023.85,
+   "junction": null,
+   "kind": "obstacle_in_lane",
+   "lane": 0,
+   "lat": 53.0123599,
+   "lon": 22.3055841,
+   "n": -798.11,
+   "on_route": false,
+   "osm_ways": [
+    253656386,
+    461145063
+   ],
+   "s": 0.5,
+   "what": "none"
+  },
+  {
+   "chain": "c:w461139243:13251998105-6455473811",
+   "e": 732.22,
+   "junction": null,
+   "kind": "obstacle_in_lane",
+   "lane": 0,
+   "lat": 53.0279849,
+   "lon": 22.3329837,
+   "n": 1023.82,
+   "on_route": false,
+   "osm_ways": [
+    461156606,
+    688420894,
+    461139243
+   ],
+   "s": 2.5,
+   "what": "none"
+  },
+  {
+   "chain": "c:w461139243:13251998105-6455473811",
+   "e": 734.83,
+   "junction": null,
+   "kind": "obstacle_in_lane",
+   "lane": 0,
+   "lat": 53.0279839,
+   "lon": 22.3330225,
+   "n": 1023.83,
+   "on_route": false,
+   "osm_ways": [
+    461156606,
+    688420894,
+    461139243
+   ],
+   "s": 0.5,
+   "what": "none"
+  },
+  {
+   "chain": "c:w1195195088:6455473808-11093053536",
+   "e": 772.33,
+   "junction": null,
+   "kind": "obstacle_in_lane",
+   "lane": 0,
+   "lat": 53.027969,
+   "lon": 22.333581,
+   "n": 1023.91,
+   "on_route": false,
+   "osm_ways": [
+    1195195088,
+    688420892,
+    461139245
+   ],
+   "s": 2.5,
+   "what": "none"
+  },
+  {
+   "chain": "c:w1195195088:6455473808-11093053536",
+   "e": 775.05,
+   "junction": null,
+   "kind": "obstacle_in_lane",
+   "lane": 0,
+   "lat": 53.0279671,
+   "lon": 22.3336215,
+   "n": 1023.82,
+   "on_route": false,
+   "osm_ways": [
+    1195195088,
+    688420892,
+    461139245
+   ],
+   "s": 0.5,
+   "what": "none"
+  }
+ ],
+ "count": 5,
+ "frame": "e, n = local metres (EPSG:2180 minus region origin); lat, lon = WGS84",
+ "on_route": {},
+ "params": {
+  "dz_m": 0.8,
+  "kerb_ring_m": 0.3,
+  "lane_inset_m": 0.45,
+  "outbound_end_margin_m": 1.0,
+  "outbound_probe_m": 3.0,
+  "prop_inset_m": 0.2,
+  "station_m": 2.0,
+  "through_deg": 35.0
+ },
+ "region": "s8-zambrow-20",
+ "route_band_m": 30.0,
+ "route_segments_s_m": null,
+ "schema": "truck-sim-pl/road-consistency-qa/1",
+ "stats": {
+  "approach_lanes": 32,
+  "kerb_tris": 21918,
+  "lane_samples": 38556,
+  "lane_samples_beyond_tile": 90,
+  "marking_tris": 13319,
+  "props_checked": 322
+ }
+}
