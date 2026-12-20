@@ -8941,3 +8941,8 @@ Następny krok: `git diff HEAD~4 --check`
 
 ### codex-audyt-fix-gra-s25 — Raport WYNIKI.md i trzy logi przekazane liderowi. Odbiór Unity zbiorczo D107.
 Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-audyt-fix-gra-s25`
+
+## codex-g123-b9902-s25 · B-9902 Twardość piłek
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S118.md (B-9902) oraz CargoFit.cs. Wzorzec analogiczny: VolleyballBallPressure.cs + B9803Tests.cs; styl fali 123: FloorballStickPairs.cs. Brak FloorballBallHardness i B9902Tests.
+- Następny krok: zapisać `game/Assets/_Project/Gameplay/FloorballBallHardness.cs` oraz `.meta`.
