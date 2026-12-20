@@ -1,0 +1,51 @@
+{
+ "schema": "truck-sim-pl/junction-checks/1",
+ "provenance": "wygenerowane przez artifacts/tile-dk65-grajewo-13-s25/gen_junction_checks13.py z roads.graph.json + route_endpoints.json (szwy planu d67-etap3); centres EPSG:2180. Porownanie z ortofoto GUGiK 2025 przez tools/worldgen/qa/junction_topview.py.",
+ "junctions": [
+  {
+   "id": "corner_sw_both_seams_23356619",
+   "center_2180": [
+    736011.0,
+    634111.0
+   ],
+   "size_m": 200,
+   "note": "naroznik SW (736011, 634111): oba szwy (12->13 i 13->14) oraz brakujaca cwiartka"
+  },
+  {
+   "id": "seam_s_dk65_23356619",
+   "center_2180": [
+    736020.3543364163,
+    634111.0
+   ],
+   "size_m": 160,
+   "note": "szew z dk65-grajewo-12, way 23356619, przeciecie planu (736020.354, 634111.000)"
+  },
+  {
+   "id": "seam_w_dk65_23356619",
+   "center_2180": [
+    736011.0,
+    634137.0731994049
+   ],
+   "size_m": 160,
+   "note": "szew z dk65-grajewo-14, way 23356619, przeciecie planu (736011.000, 634137.073)"
+  },
+  {
+   "id": "seam_other_Bw1416972469",
+   "center_2180": [
+    736011.0,
+    634296.647
+   ],
+   "size_m": 200,
+   "note": "inny wezel brzegowy Bw1416972469:7163279275-7163279312:0s"
+  },
+  {
+   "id": "seam_other_Bw295554387",
+   "center_2180": [
+    737481.589,
+    636159.0
+   ],
+   "size_m": 200,
+   "note": "inny wezel brzegowy Bw295554387:1204342417-13501141454:0s"
+  }
+ ]
+}

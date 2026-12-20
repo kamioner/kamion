@@ -9038,3 +9038,8 @@ Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-k
 ### tile-dk65-grajewo-13-s25 — staging prywatny
 - Odpięto junctiony `Data/raw/{gugik,osm,derived}` (`rmdir`, main nietknięty), skopiowano i zweryfikowano SHA-256+size 17/17 plików z `F:\kamion-archiwum\cache-prep\dk65-grajewo-13` (5 NMT 2025, 5 orto 2025 RGB 0,25 m, BDOT10k/LoD1-2024/LoD2-2017 dla 2004 i 2008, PBF podlaskie-261108) + kesz OSM pickle z main (101 898 964 B). Cross-check availability vs manifesty falowe OK. Brak `sources.authored.json` (bez pinu NMT; wspólne godła z 12 i 14 wszystkie 2025).
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region dk65-grajewo-13` i `build_region.py --region dk65-grajewo-13 --offline-index`.
+
+### tile-dk65-grajewo-13-s25 — build_region offline + audyty
+- `ingest.py` -> rc 1 (`accepted offline index`), `build_region.py --region dk65-grajewo-13 --offline-index` -> exit 0. Graf: 8 węzłów, 5 krawędzi (DK65 way 23356619 **27,70 m**, primary 65, 2 pasy, maxspeed 90, maxaxleload=10, width BDOT10k **7,5 m** vs **7,0 m** w 12!), 6 budynków (5 BDOT10k + 1 OSM). NMT 2025 `missing_samples=0` (109,24–118,70 m, kotwica z=**110,18 m**); orto 2025 8192² `missing_pixels=0`.
+- Szwy planu: 12→13 `(736020.354, 634111.000)` delta 0,000 m (z=115,89, zgodne z `dk65-grajewo-12` dxy=0,0000 m, dz=0,0000 m); 13→14 `(736011.000, 634137.073)` delta 0,000 m (z=115,87); oba kierunki OK (2 węzły, 27,7 m). Dystans do narożnika SW 8,805 m, kąt 70,26°. Kolej/woda PBF+50 m: 0/0.
+- Następny krok: zająć slot `heavy` i uruchomić `build_world.py --region dk65-grajewo-13 --context --refresh-restrictions`, `export-route.py`, `--check-route`.
