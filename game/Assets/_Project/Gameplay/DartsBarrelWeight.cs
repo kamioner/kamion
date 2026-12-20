@@ -59,6 +59,9 @@ namespace Game.Gameplay
                     else if (assigned.Count < player.Demand && used.Add(kit.Id)) assigned.Add(kit.Id);
                 }
                 assigned.Sort(StringComparer.Ordinal);
+                damaged.Sort(StringComparer.Ordinal);
+                wrong.Sort(StringComparer.Ordinal);
+                outside.Sort(StringComparer.Ordinal);
                 Assigned = assigned.AsReadOnly();
                 Damaged = damaged.AsReadOnly();
                 WrongThread = wrong.AsReadOnly();

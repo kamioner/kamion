@@ -8960,3 +8960,6 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 B-11101 — model wspólnej puli i 2 GUID. Braki liczone osobno bez sumowania zapotrzebowania.
 Następnie: dotnet new console -o artifacts/codex-g127-b11101-s25/proba --no-restore
+
+B-11101 — 5 przypadków NUnit, uporządkowanie odrzuceń ordinal.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/DartsBarrelWeight.cs,game/Assets/_Project/Gameplay/CargoFit.cs -Destination artifacts/codex-g127-b11101-s25/proba
