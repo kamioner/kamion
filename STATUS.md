@@ -8989,3 +8989,6 @@ Następny krok: git diff --cached --check (po dodaniu B10908Tests.cs i meta).
 
 B-10908: 7 przypadków NUnit EditMode, w tym przeciążenie o 1 g.
 Następny krok: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g133-b10908-s25/proba
+
+B-10908: rozdzielone ograniczenia miejsc i masy w przypadku typowym.
+Następny krok: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g133-b10908-s25/proba

@@ -13,7 +13,7 @@ namespace Game.Tests.EditMode
         public void BothLimitsPreserveQueueAndRepeatExactly()
         {
             var queue = new[] { new Pallet("Z", 30000), new Pallet("a", 20000),
-                new Pallet("A", 60000), new Pallet("B", 50000), new Pallet("C", 50000) };
+                new Pallet("A", 40000), new Pallet("B", 70000), new Pallet("C", 30000) };
             var original = (Pallet[])queue.Clone();
             for (int run = 0; run < 2; run++)
             {
@@ -25,7 +25,7 @@ namespace Game.Tests.EditMode
                 Assert.That(result.Batches[0].PalletIds, Is.EqualTo(new[] { "Z", "a" }));
                 Assert.That(result.Batches[0].MassG, Is.EqualTo(50000));
                 Assert.That(result.Batches[1].PalletIds, Is.EqualTo(new[] { "A" }));
-                Assert.That(result.Batches[1].MassG, Is.EqualTo(60000));
+                Assert.That(result.Batches[1].MassG, Is.EqualTo(40000));
                 Assert.That(result.Batches[2].PalletIds, Is.EqualTo(new[] { "B", "C" }));
                 Assert.That(result.Batches[2].MassG, Is.EqualTo(100000));
                 Assert.That(queue, Is.EqualTo(original));
