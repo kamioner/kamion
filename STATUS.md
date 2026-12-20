@@ -8957,3 +8957,8 @@ Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-a
 
 ### codex-g122-b9815-s25 — Wznowienie: gałąź już scalona do main (7d6cc54cfa); potwierdzono 53 asercje offline (.NET), unikalne GUID .meta i zgodność LF z proba/. Bez zmian kodu; Unity UNVERIFIED (D107).
 Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (zbiorczy odbiór fali)
+
+### tile-dw670-04-s25 — DW670 odcinek 4 (Goniądz → okolice Suchowoli), ADR 1023
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, ADR 0203/0166/0209/0960, Data/Plans/d67-etap6/PLAN.md + szwy/queue/arkusze/pokrycie/paczki/przejazd dla dw670-04. Rejestr: komórka (-14,18), bbox [748299 632063 750347 634111], kotwica (749323, 633087), TERYT 2008, bez flag water/rail. `powiaty_for_bbox` = ('2008',) — tylko powiat 2008.
+- Krok 2 (staging offline). Odpięto junctiony `Data/raw/{derived,gugik,osm}` wyłącznie w worktree (`unlink`; main nietknięty — sprawdzone). Skopiowano 10 plików (443 MB) z `F:\kamion-archiwum\cache-prep\dw670-04` do prywatnego `Data/raw`. SHA-256 vs `Data/SourceManifests`: **12/12 OK, 0 FAIL** (`artifacts/tile-dw670-04-s25/staging_sha256.txt`). NMT 4 arkusze 2025-05-27 PL-EVRF2007-NH, orto 4 arkusze 2024 (0,25 m), BDOT10k/LoD1-2024/LoD2-2017 powiatu 2008, OSM podlaskie-261108.
+- Następny krok: `cmd //c "C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd" tools/worldgen/ingest.py --region dw670-04` (oczekiwane: accepted offline index), potem `cmd //c "C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd" tools/worldgen/build_region.py --region dw670-04 --offline-index`.
