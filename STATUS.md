@@ -1,3 +1,8 @@
+## codex-g125-b10104-s25 · B-10104 Cięcie taśmy linii boiska
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S120.md (B-10104) oraz CargoFit.cs. Wzorzec: VolleyballLineTape.cs + B9807Tests.cs (taśma z rzazem tylko między odcinkami). Brak HandballTapeCuts i B10104Tests w worktree.
+- Następny krok: zapisać `game/Assets/_Project/Gameplay/HandballTapeCuts.cs` + `.meta` oraz `game/Assets/_Project/Tests/EditMode/B10104Tests.cs` + `.meta`, potem `git add` i commit WIP.
+
 ## codex-g125-b10106-s25 · B-10106 Narzutki bramkarskie według partii
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S120.md (B-10106) oraz CargoFit.cs. Wzorzec: HandballBallSize.cs + B10102Tests.cs.
