@@ -9002,3 +9002,6 @@ Dalej: wgpy.cmd tools/worldgen/build_region.py --region dk19-sokolka-19 --offlin
 
 [dk19-sokolka-19] Offline NMT 2025, graf 67 węzłów i 72 krawędzie, 203 budynki.
 Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region dk19-sokolka-19 --check-route
+
+[dk19-sokolka-19] Kontrola trasy OK, eksport 2748 m i trzy kamery QA.
+Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region dk19-sokolka-19 --context --refresh-restrictions
