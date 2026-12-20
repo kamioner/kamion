@@ -9007,3 +9007,6 @@ Następnie `Copy-Item "$cache/Data/raw/*" Data/raw -Recurse -Force`
 
 ### tile-dk65-grajewo-04-s25 — Staging i SHA256 cache
 Następnie `wgpy.cmd tools/worldgen/ingest.py --region dk65-grajewo-04`
+
+### tile-dk65-grajewo-04-s25 — Ingest potwierdził lokalny OSM i przekazał indeks offline do build_region
+Następnie `wgpy.cmd tools/worldgen/build_region.py --region dk65-grajewo-04 --offline-index`
