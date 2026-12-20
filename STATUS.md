@@ -1,7 +1,8 @@
 ## tile-dw670-08-s25 · DW670 Goniądz → okolice Suchowoli, odcinek 8
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06, ADR 0203/0166/0209/0960 i plan Data/Plans/d67-etap6/PLAN.md (+ CSV: szwy, przejazd, arkusze, pokrycie, cache, queue). Gałąź tile-dw670-08-s25. Region definition_only, bbox [754443 634111 756491 636159], kotwica 755467 635135, powiat 2008, komórka (-11,19) siatki ADR 0203. Brak sources.authored.json (brak pinu NMT). Junctiony Data/raw/{gugik,osm,derived,...} wskazują main — przed zapisem odpiąć rmdir, nie pisać do wspólnych. Cache F:\kamion-archiwum\cache-prep\dw670-08 tylko do odczytu (12 plików, 440 MiB). Szwy planu: 07→08 (754443.000000 634300.264717), 08→09 (756491.000000 635778.162488) — zgodne z region.yaml i route_endpoints.json (patch szew-07-08 NIE zastosowany; pierwotne granice). Kesz OSM: bialystok_layers_0ff26cd42f175a57_22af2a80_08db630d_v1.pkl. ADR 1027 do utworzenia wg wzoru 1066.
-- Następny krok: pwsh -File artifacts/tile-dw670-08-s25/stage.ps1 -CheckOnly
+- Krok 2. Staging prywatny: CheckOnly 12/12 SHA256+size zgodne z manifestami (wave-offline-nmt/orto-dw670-08, bdot10k/lod1-2024/lod2-2017-2008, osm-geofabrik-podlaskie). Odpięte junctiony gugik/osm/derived (pozostałe junctiony nietknięte, main bez zapisu). Skopiowane 12 plików z cache F: (440 MiB) + kesz OSM bialystok_layers_0ff26cd42f175a57_22af2a80_08db630d_v1.pkl 101898964 B. Kafel WGS84 22.8388–22.8713 E, 53.5102–53.5276 N — wewnątrz BBOX OSM (22.19, 52.96, 23.65, 53.66). Brak sources.authored.json → brak pinu NMT. Data/raw gitignored.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region dw670-08 --offline-index
 
 ## tile-dk65-grajewo-15-s25 · DK65 Mońki – Grajewo, odcinek 15
 
