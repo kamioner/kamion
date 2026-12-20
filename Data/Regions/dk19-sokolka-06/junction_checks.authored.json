@@ -1,0 +1,132 @@
+{
+ "schema": "truck-sim-pl/junction-checks/1",
+ "provenance": "wygenerowane przez artifacts/tile-dk19-sokolka-06-s25/gen_junction_checks.py z roads.graph.json + szwow planu d67-etap9 + OSM S19/mostow budowy/strumienia; centres EPSG:2180. Porownanie z ortofoto GUGiK 2024 przez tools/worldgen/qa/junction_topview.py.",
+ "junctions": [
+  {
+   "id": "junc_n146969088",
+   "center_2180": [
+    783414.235,
+    607573.589
+   ],
+   "size_m": 160,
+   "note": "wezel n146969088 (degree 3)"
+  },
+  {
+   "id": "junc_n2097643577",
+   "center_2180": [
+    783406.746,
+    607561.344
+   ],
+   "size_m": 160,
+   "note": "wezel n2097643577 (degree 3)"
+  },
+  {
+   "id": "junc_n2102243287",
+   "center_2180": [
+    783400.41,
+    609503.821
+   ],
+   "size_m": 160,
+   "note": "wezel n2102243287 (degree 3)"
+  },
+  {
+   "id": "junc_n2405215482",
+   "center_2180": [
+    783528.349,
+    607757.103
+   ],
+   "size_m": 160,
+   "note": "wezel n2405215482 (degree 3)"
+  },
+  {
+   "id": "junc_n316706204",
+   "center_2180": [
+    784392.347,
+    609158.335
+   ],
+   "size_m": 160,
+   "note": "wezel n316706204 (degree 3)"
+  },
+  {
+   "id": "junc_n316706207",
+   "center_2180": [
+    783741.834,
+    609374.452
+   ],
+   "size_m": 160,
+   "note": "wezel n316706207 (degree 3)"
+  },
+  {
+   "id": "junc_n392007964",
+   "center_2180": [
+    783639.962,
+    607936.188
+   ],
+   "size_m": 160,
+   "note": "wezel n392007964 (degree 3)"
+  },
+  {
+   "id": "junc_n7345685267",
+   "center_2180": [
+    783697.837,
+    609380.102
+   ],
+   "size_m": 160,
+   "note": "wezel n7345685267 (degree 3)"
+  },
+  {
+   "id": "junc_n7365315602",
+   "center_2180": [
+    783460.3,
+    607647.661
+   ],
+   "size_m": 160,
+   "note": "wezel n7365315602 (degree 3)"
+  },
+  {
+   "id": "seam_05_06",
+   "center_2180": [
+    783360.276,
+    607487.0
+   ],
+   "size_m": 180,
+   "note": "szew planu 05->06, wezel Bw1190043743:2514964614-2097643577:0s"
+  },
+  {
+   "id": "seam_06_07",
+   "center_2180": [
+    784623.662,
+    609535.0
+   ],
+   "size_m": 180,
+   "note": "szew planu 06->07, wezel Bw569433549:316706204-412171869:0e"
+  },
+  {
+   "id": "s19_bridge_south",
+   "center_2180": [
+    783402.893,
+    607555.18
+   ],
+   "size_m": 200,
+   "note": "OSM 1547623000 construction bridge=yes przecina DK19"
+  },
+  {
+   "id": "s19_bridge_north",
+   "center_2180": [
+    784391.135,
+    609156.362
+   ],
+   "size_m": 200,
+   "note": "OSM 1547622987 construction bridge=yes przecina DK19"
+  },
+  {
+   "id": "stream_culvert",
+   "center_2180": [
+    783577.02,
+    607835.193
+   ],
+   "size_m": 160,
+   "note": "OSM stream 787795319 przecina DK19 (przepust, graf bridges=0)"
+  }
+ ]
+}
