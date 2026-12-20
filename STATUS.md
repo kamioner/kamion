@@ -1,3 +1,9 @@
+## tile-dk8-korycin-11-s25 · DK8 Katrynka → Korycin, odcinek 11 — GOTOWE DO ODBIORU (ADR 1012)
+
+- Krok 5 (commit `c3e73bf6e3` + końcowy). QA wizualne GIS: junction_checks.authored.json (1 skrzyżowanie + 2 szwy), topview 3 widoki + qa_report 4 PNG — wszystkie obejrzane: DK8 ciągła 2-pasowa z oznakowaniem do obu szwów (S Δ0,034 m, E Δ0,003 m), T-junction zgodny z orto, oś OSM vs orto mediana −0,88 m (WORKING_VALUE). ADR 1012 + WYNIKI.md zapisane. Testy: 75 passed / 2 skipped (70,51 s). Region nadal `definition_only`; Nav bytes nie commitowane (ADR 0166); slot heavy zwolniony; ProjectSettings/Packages/asmdef nietknięte.
+- Import Win64 / visual-qa High clear+overcast w playerze — **OCZEKUJĄCY na uzgodnienie z liderem**.
+- Następny krok dla lidera: przegląd ADR 1012 + dowodów w `artifacts/tile-dk8-korycin-11-s25/`, `git merge --no-ff tile-dk8-korycin-11-s25`; po uzgodnieniu importu: slot heavy → `pwsh scripts/import-region.ps1 -Region dk8-korycin-11` → visual-qa High clear+overcast → przejazd szwów 10↔11↔12 w obie strony → zwolnienie slotu.
+
 ## tile-dk8-korycin-11-s25 · DK8 Katrynka → Korycin, odcinek 11
 
 - Krok 3. ingest rc 1 (offline index), build_region --offline-index EXIT 0 (8 węzłów/5 krawędzi/74 budynki, NMT missing 0, orto missing 0, kotwica z=137,14), pin NMT 2025, check-route OK (4 węzły), qa_probe (szwy Δ0,034/Δ0,003 m, tylko maxaxleload=11.5 w pasie, 0 mostów/budów/relacji).
