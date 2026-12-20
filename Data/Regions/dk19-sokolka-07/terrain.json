@@ -1,0 +1,35 @@
+{
+ "bbox": [
+  783115,
+  609535,
+  785163,
+  611583
+ ],
+ "encoding": {
+  "decode": "z_m = offset_m + value * scale_m_per_unit",
+  "dtype": "uint16 little-endian",
+  "file": "Data/raw/derived/dk19-sokolka-07/heightmap_2049.r16",
+  "offset_m": 136.0,
+  "quantisation_step_mm": 0.6867,
+  "scale_m_per_unit": 0.000686655985351339,
+  "span_m": 45.0
+ },
+ "height_datum": "PL-EVRF2007-NH (EPSG:9651)",
+ "missing_samples": 0,
+ "node_ij_to_xy": "x = bbox.xmin + i, y = bbox.ymax - j  (row 0 = north edge)",
+ "samples": [
+  2049,
+  2049
+ ],
+ "sampling": "exact: tile nodes coincide with NMT cell centres (xllcenter at integer metres); no interpolation",
+ "sha256_r16": "7a6699dc8f87d6425ca703d46fc2a2184c1e5c2dfbe51bf1a7664a80f6ee0715",
+ "source_crs": "EPSG:2180",
+ "source_manifest": "wave-offline-nmt-dk19-sokolka-07",
+ "spacing_m": 1.0,
+ "stats_m": {
+  "max": 179.48,
+  "mean": 149.319,
+  "min": 137.14
+ },
+ "unity_hint": "Unity Terrain RAW import: 16-bit, Windows byte order, flip vertically (Unity row 0 = south); terrain size x/z = bbox width/height, y = span_m, position y = offset_m - origin_z"
+}
