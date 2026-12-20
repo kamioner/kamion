@@ -139,13 +139,15 @@ namespace Game.Core.Settings
         public PcSettingsData Load(out PcSettingsLoadReport report)
         {
             report = new PcSettingsLoadReport();
+            using var guard = TryLockForLoad();
             if (File.Exists(FilePath))
             {
-                var d = PcSettingsJson.TryParse(ReadOrNull(FilePath), report);
+                var text = ReadOrNull(FilePath);
+                var d = PcSettingsJson.TryParse(text, report);
                 if (d != null) { report.Source = PcSettingsLoadReport.Origin.File; return d; }
                 report.Corrupt = true;
                 report.FixedFields.Clear();
-                TryMove(FilePath, CorruptPath);
+                if (guard != null && text != null) TryMove(FilePath, CorruptPath);
             }
             if (File.Exists(BackupPath))
             {
@@ -162,16 +164,18 @@ namespace Game.Core.Settings
         /// <summary>Sanitizes a copy and writes it atomically. Throws on I/O errors (caller logs; the old file stays intact).</summary>
         public void Save(PcSettingsData data)
         {
+            System.IO.Directory.CreateDirectory(Directory);
+            using var guard = LockStore();
             var copy = data.Clone().Sanitize();
             string json = PcSettingsJson.ToJson(copy);
-            string prior = File.Exists(FilePath) ? File.ReadAllText(FilePath) : null;
+            string prior = File.Exists(FilePath) ? ReadBaseline(FilePath) : null;
             var report = new PcSettingsLoadReport();
             var baseline = PcSettingsJson.TryParse(prior, report);
             // Choose before reading .bak: it may be the only readable version throughout the swap.
             string previousPath = baseline == null ? CorruptPath : BackupPath;
             if (baseline == null && File.Exists(BackupPath))
             {
-                prior = File.ReadAllText(BackupPath);
+                prior = ReadBaseline(BackupPath);
                 baseline = PcSettingsJson.TryParse(prior, report);
             }
             if (baseline != null)
@@ -183,7 +187,8 @@ namespace Game.Core.Settings
                 ApplyFields(document, changes);
                 json = UserJson.WriteRawObject(document);
             }
-            System.IO.Directory.CreateDirectory(Directory);
+            if (System.Text.Encoding.UTF8.GetByteCount(json) > MaxBytes)
+                throw new InvalidDataException("Settings too large.");
             using (var fs = new FileStream(TempPath, FileMode.Create, FileAccess.Write, FileShare.None))
             using (var w = new StreamWriter(fs, new System.Text.UTF8Encoding(false)))
             {
@@ -191,16 +196,9 @@ namespace Game.Core.Settings
                 w.Flush();
                 fs.Flush(true);
             }
-            if (File.Exists(FilePath))
-            {
-                try { File.Replace(TempPath, FilePath, previousPath, true); return; }
-                catch (PlatformNotSupportedException) { }
-                catch (IOException) { }
-                // Rotate only readable files into .bak. Keep corrupt input in .bad for diagnosis.
-                if (File.Exists(previousPath)) File.Delete(previousPath);
-                File.Move(FilePath, previousPath);
-            }
-            File.Move(TempPath, FilePath);
+            // Fail closed if atomic replacement is unavailable. Never unlink the live file.
+            if (File.Exists(FilePath)) File.Replace(TempPath, FilePath, previousPath, true);
+            else File.Move(TempPath, FilePath);
         }
 
         // Compare the older game's sanitized views, leaving unchanged fields in their original, possibly newer format.
@@ -229,9 +227,32 @@ namespace Game.Core.Settings
             }
         }
 
+        const int MaxBytes = 1024 * 1024; // WORKING_VALUE
+
+        // Busy or read-only profiles can still read a snapshot, but must not move files.
+        FileStream TryLockForLoad()
+        {
+            try { return System.IO.Directory.Exists(Directory) ? LockStore() : null; }
+            catch (IOException) { return null; }
+            catch (UnauthorizedAccessException) { return null; }
+        }
+
+        FileStream LockStore() => new FileStream(FilePath + ".lock", FileMode.OpenOrCreate,
+            FileAccess.ReadWrite, FileShare.None);
+
+        // A temporarily inaccessible baseline may contain unknown future fields.
+        static string ReadBaseline(string path) => ReadOrNull(path)
+            ?? throw new IOException("Cannot safely merge settings: " + path);
+
         static string ReadOrNull(string path)
         {
-            try { return File.ReadAllText(path); }
+            try
+            {
+                using var stream = File.OpenRead(path);
+                if (stream.Length > MaxBytes) return null;
+                using var reader = new StreamReader(stream);
+                return reader.ReadToEnd();
+            }
             catch (IOException) { return null; }
             catch (UnauthorizedAccessException) { return null; }
         }

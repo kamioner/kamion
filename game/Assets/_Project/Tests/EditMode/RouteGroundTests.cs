@@ -96,8 +96,8 @@ namespace Game.Tests
         [TestCase(SurfaceKind.DryAsphalt, new double[] { 1, 0.625, 0.8125, 1 })]
         [TestCase(SurfaceKind.WetAsphalt, new double[] { 0.625, 0.625, 0.625, 0.625 })]
         [TestCase(SurfaceKind.Gravel, new double[] { 0.70, 0.70, 0.70, 0.70 })]
-        [TestCase(null, new double[] { 1, 1, 1, 1 })]
-        public void GroundQuery_UsesCurrentWetnessOnTaggedDryAsphalt(SurfaceKind? kind, double[] expected)
+        [TestCase(null, new double[] { 1, 0.625, 0.8125, 1 })]
+        public void GroundQuery_UsesCurrentWetnessOnDryAsphalt(SurfaceKind? kind, double[] expected)
         {
             var road = new GameObject("B-183 pavement");
             road.AddComponent<BoxCollider>();
