@@ -3,7 +3,8 @@
 - Krok 1. Worktree był niekompletny (brak `.git` i `CLAUDE.md`). Odtworzono gałąź `codex-game-triage132-s25` z `main` `fb5a21600b`. Zarezerwowano `B-10801–10815` w `artifacts/lead-s25/backlog-reserved.txt` (linie 1228–1242). Prefiks `Icefish*` wolny. Zapisano `docs/owner/BACKLOG-S127.md` (15 pozycji, D102 i D107).
 - Krok 2 (commit backlogu `b8db8888db`). Zapisano 15 kart `artifacts/codex-game-triage132-s25/zadania/codex-g132-b10801-s25.md` … `b10815-s25.md` oraz `sciezki.txt` (60 ścieżek, unikalne 60). Kolizje: istniejące pliki docelowe 0, `sciezki.txt` innych fal 0/91, inne `zadania/*.md` 0/2127, karty UI i ruchu AI 0.
 - Krok 3 (commit kart `2d11962469`). Utworzono 15 plików `artifacts/codex-g132-b108NN-s25/task.md` i dopisano 15 nazw do `queue.txt` (linie kolejki po dopisaniu: 116). Nie utworzono kolejnego planisty.
-- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+- Krok 4 (commit kolejki `b874e3bca1`). GIS przez `wgpy.cmd`: `--collect-only` 77 tests collected in 3.67s; pełny zestaw `77 passed in 259.76s`. Raport: `artifacts/codex-game-triage132-s25/WYNIKI.md` (kopia w repo głównym). Unity nie uruchamiano (D107).
+- Następny krok dla lidera: `git merge --no-ff codex-game-triage132-s25`, potem kolejka `codex-g132-b10801-s25` … `codex-g132-b10815-s25`.
 
 ## codex-g126-b10214-s25 · B-10214 Kaucje za łuki klubowe
 
