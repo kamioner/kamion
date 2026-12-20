@@ -8957,5 +8957,9 @@ Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-a
 
 ### codex-g122-b9815-s25 — Wznowienie: gałąź już scalona do main (7d6cc54cfa); potwierdzono 53 asercje offline (.NET), unikalne GUID .meta i zgodność LF z proba/. Bez zmian kodu; Unity UNVERIFIED (D107).
 Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (zbiorczy odbiór fali)
-`n### codex-g127-b11107-s25 — model B-11107, 4 rodzaje naruszeń, walidacja i CargoFit.
+
+### codex-g127-b11107-s25 — model B-11107, 4 rodzaje naruszeń, walidacja i CargoFit.
 Następny krok — przygotować testy i próbę poleceniem `dotnet new console -o artifacts/codex-g127-b11107-s25/proba --no-restore`.
+
+B-11107 — 6 przypadków NUnit, projekt próby utworzony.
+Następny krok po skopiowaniu źródeł — `dotnet run --project artifacts/codex-g127-b11107-s25/proba`.
