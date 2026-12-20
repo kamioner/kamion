@@ -8,6 +8,8 @@
 - Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-dk8-korycin-12-s25
 - Krok 4. Slot heavy 1/5 zajęty (brak blokady PHONE_RUN). build_world --context --refresh-restrictions exit 0 w 589,4 s: 64 GLB 348 MiB High / 88 MiB Low, budynki house 18/shed 53/office 8, road clearance 100371 checked violations_after 0, road consistency 0 (0 na trasie), terrain walls 0 (max 0,0), far_field 66593/6425, KRTG 19 węzłów/15 krawędzi (4 SCC, główna 11/10), turn_restrictions 0 relacji. export-route 1454 pkt / 2907 m → route_start.json (końce na szwach W/N, max odchyłka od osi DK8 1,94 m — pas prawy). Testy budżetowe: 75 passed, 2 skipped, 113,36 s. Slot zwolniony. Nav bytes wygenerowane, NIE commitowane (ADR 0166).
 - Następny krok: pwsh -NoProfile -Command "& 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa_report.py --region dk8-korycin-12"
+- Krok 5. QA wizualne bez Unity (import Win64 czeka na lidera — odbiór playera OCZEKUJĄCY): qa_report 4 PNG + qa.json (OSM–orto mediana +0,06 m, IQR 3,47, 40 próbek; jezdnia z orto ~8–12 m vs BDOT 8,0 m, odległość osi BDOT 0,52 m — WORKING_VALUE); junction_topview 7 widoków (5 skrzyżowań + oba szwy) — wszystkie obejrzane: DK8 ciągła 2-pasowa z oznakowaniem (P-1 krawędziowe + przerywana oś) do krawędzi W (772875 618064,3) i N (773225,1 619775,0), skrzyżowania zgodne z ortofoto 2024. junction_checks.authored.json wygenerowany (gen_junction_checks.py).
+- Następny krok: napisać docs/adr/1013-region-dk8-korycin-12.md + WYNIKI.md, skopiować artifacts do main, finalny commit
 
 ## tile-dk65-grajewo-15-s25 · DK65 Mońki – Grajewo, odcinek 15
 
