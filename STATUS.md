@@ -1,3 +1,9 @@
+## codex-g123-b9913-s25 · B-9913 Gdzie zostały piloty tablic
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S118.md (B-9913) oraz CargoFit.cs. Wzorzec custody: VolleyballWhistleCustody / ArcheryTimerCustody; styl S118: FloorballStickBond.
+- Krok 2. Zapisano `game/Assets/_Project/Gameplay/FloorballRemoteCustody.cs` + `.meta` (GUID `2d49a6a4b6d4448da1668fed4003fee5`). Replay: CargoFit przed walidacją, manifest + przekazania auto/hale/baza, ta sama minuta = kolejność wejścia, niezgodny nadawca = Infeasible z indeksem i ostatnim poprawnym stanem, InvalidData bez stanu, lista ordinal po RemoteId.
+- Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9913Tests.cs` oraz `.meta`.
+
 ## codex-g126-b10214-s25 · B-10214 Kaucje za łuki klubowe
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S121.md (B-10214) oraz CargoFit.cs. Wzorzec: FloorballStickBond.cs + B10210Tests.cs.
