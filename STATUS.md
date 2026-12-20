@@ -8986,3 +8986,5 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 B-10407 WIP model palety, 4 rodzaje naruszeń, kontrola CargoFit i sumy checked.
 Dalej: Get-Content game/Assets/_Project/Gameplay/PetanqueScoreSlotPack.cs (przygotowanie prób NUnit).
+B-10407 WIP 6 przypadków NUnit, w tym 1000 i 1001 g.
+Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g128-b10407-s25\proba
