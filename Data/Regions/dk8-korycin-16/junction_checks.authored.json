@@ -1,0 +1,42 @@
+{
+ "schema": "truck-sim-pl/junction-checks/1",
+ "provenance": "authored_override (ADR 1017): checkpointy kafla dk8-korycin-16 z roads.graph.json (wezly stopnia >=3) + punkty szwow planu d67-etap5 + stacje route_start.json; porownanie z ortofoto GUGiK 2024 przez tools/worldgen/qa/junction_topview.py",
+ "junctions": [
+  {
+   "id": "jx_n1639235901",
+   "center_2180": [772847.9, 625559.7],
+   "size_m": 220,
+   "note": "junction degree 3 (rozjazd DK8/DW671)"
+  },
+  {
+   "id": "jx_n1639235997",
+   "center_2180": [771090.5, 625697.8],
+   "size_m": 220,
+   "note": "junction degree 4"
+  },
+  {
+   "id": "seam_e_dk8",
+   "center_2180": [772875.0, 625511.7],
+   "size_m": 260,
+   "note": "szew E x=772875 z dk8-korycin-15, os DK8 way 337082072 w punkcie planu"
+  },
+  {
+   "id": "seam_n_dk8",
+   "center_2180": [772644.1, 625919.0],
+   "size_m": 260,
+   "note": "szew N y=625919 do dk8-korycin-17, os DK8 way 337082072 w punkcie planu"
+  },
+  {
+   "id": "route_s25",
+   "center_2180": [772716.9, 625794.5],
+   "size_m": 260,
+   "note": "stacja trasy 25% (route_start, 1296 m)"
+  },
+  {
+   "id": "route_s75",
+   "center_2180": [772804.7, 625639.7],
+   "size_m": 260,
+   "note": "stacja trasy 75% (route_start, 1296 m)"
+  }
+ ]
+}
