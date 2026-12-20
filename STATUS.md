@@ -9004,3 +9004,6 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 ### tile-dk65-grajewo-04-s25 — Izolacja katalogów i kontrola definicji
 Następnie `Copy-Item "$cache/Data/raw/*" Data/raw -Recurse -Force`
+
+### tile-dk65-grajewo-04-s25 — Staging i SHA256 cache
+Następnie `wgpy.cmd tools/worldgen/ingest.py --region dk65-grajewo-04`
