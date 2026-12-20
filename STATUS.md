@@ -9002,3 +9002,6 @@ Dalej: $ wgpy.cmd tools/worldgen/ingest.py --region dk19-sokolka-13
 
 ## tile-dk19-sokolka-13-s25 — Offline ingest przez zaakceptowany indeks, build_region zakończony
 Dalej: $ Get-Content Data/Regions/dk19-sokolka-13/roads.graph.json
+
+## tile-dk19-sokolka-13-s25 — Dodano pięć punktów QA, check-route OK
+Dalej: $ wgpy.cmd tools/worldgen/roads/build_world.py --region dk19-sokolka-13 --context --refresh-restrictions

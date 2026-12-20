@@ -1,0 +1,51 @@
+{
+  "schema": "truck-sim-pl/junction-checks/1",
+  "provenance": "authored_override ADR 0972, route_endpoints i roads.graph EPSG:2180, size_m WORKING_VALUE",
+  "junctions": [
+    {
+      "id": "south12",
+      "center_2180": [
+        789616.4458076718,
+        615679.0
+      ],
+      "size_m": 220,
+      "note": "DK19 12/13"
+    },
+    {
+      "id": "j_1041483722",
+      "center_2180": [
+        790397.709,
+        616258.991
+      ],
+      "size_m": 220,
+      "note": "service"
+    },
+    {
+      "id": "j_1119822651",
+      "center_2180": [
+        790183.249,
+        616235.944
+      ],
+      "size_m": 220,
+      "note": "unclassified"
+    },
+    {
+      "id": "j_783983164",
+      "center_2180": [
+        790818.027,
+        616244.735
+      ],
+      "size_m": 220,
+      "note": "service"
+    },
+    {
+      "id": "east14",
+      "center_2180": [
+        791307.0,
+        616320.7577343192
+      ],
+      "size_m": 220,
+      "note": "DK19 13/14"
+    }
+  ]
+}
