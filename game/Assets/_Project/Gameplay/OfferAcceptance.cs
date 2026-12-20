@@ -6,6 +6,16 @@ namespace Game.Gameplay
     /// <summary>One map selection per offer scan. Called synchronously on the Unity main thread.</summary>
     public sealed class OfferAcceptance
     {
+        readonly CompanyProfile.Store store;
+        CompanyProfile scanned;
+        public CompanyProfile Profile { get; private set; }
+
+        public OfferAcceptance(CompanyProfile.Store store, decimal openingBalance)
+        {
+            this.store = store ?? throw new ArgumentNullException(nameof(store));
+            this.openingBalance = openingBalance;
+        }
+
         readonly DeliveryLedger ledger;
         readonly decimal openingBalance;
         string pendingTrailerId;
@@ -20,7 +30,11 @@ namespace Game.Gameplay
             this.openingBalance = openingBalance;
         }
 
-        public void Begin(string trailerId) => pendingTrailerId = trailerId;
+        public void Begin(string trailerId)
+        {
+            scanned = store?.Active;
+            pendingTrailerId = trailerId;
+        }
         public void Cancel() => pendingTrailerId = null;
 
         public bool TryConfirm(string definitionId, string trailerId, string cargoPreset)
@@ -31,7 +45,13 @@ namespace Game.Gameplay
                 return false;
 
             // Keep the attempt available if the profile is temporarily locked.
-            Guid id = ledger.Accept(definitionId, openingBalance);
+            Guid id;
+            if (store == null) id = ledger.Accept(definitionId, openingBalance);
+            else
+            {
+                if (!store.TryDispatch(scanned, definitionId, openingBalance, out id)) return false;
+                Profile = scanned;
+            }
             Cancel();
             Active = new DeliveryFlow(id, definitionId);
             TrailerId = trailerId;

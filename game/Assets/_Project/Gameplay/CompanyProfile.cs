@@ -44,6 +44,53 @@ namespace Game.Gameplay
 
             public CompanyProfile Active { get; private set; }
 
+            // Only dispatch starts a driving session. Accounting also supports late payments
+            // across companies, so a pending bookkeeping entry alone is not a session.
+            static string DispatchMarker(CompanyProfile profile) =>
+                Path.Combine(profile.DirectoryPath, "dispatch.active");
+
+            static bool HasPending(CompanyProfile profile)
+            {
+                foreach (var delivery in profile.ReadDeliveries().Deliveries)
+                    if (!delivery.Payment.HasValue) return true;
+                return false;
+            }
+
+            void EnsureCanChange()
+            {
+                if (Active == null && !File.Exists(Selection)) return;
+                if (Active == null || File.ReadAllText(Selection) != Active.Id.ToString("N"))
+                    throw new InvalidOperationException("Company selection changed. Reopen the store.");
+                var marker = DispatchMarker(Active);
+                if (!File.Exists(marker)) return;
+                if (HasPending(Active)) throw new InvalidOperationException("Delivery in progress.");
+                File.Delete(marker);
+            }
+
+            public CompanyProfile ResolveForDispatch()
+            {
+                if (Active != null) return Active;
+                // Never guess ownership of a root ledger or silently replace a lost selection.
+                var legacy = Path.Combine(Path.GetDirectoryName(root), "deliveries.bin");
+                if (File.Exists(legacy) || File.Exists(legacy + ".bak") ||
+                    Directory.GetDirectories(root).Length != 0 || File.Exists(Selection))
+                    throw new InvalidDataException("Select a company before dispatch.");
+                return Create("Moja firma");
+            }
+
+            internal bool TryDispatch(CompanyProfile scanned, string definitionId, decimal opening, out Guid id)
+            {
+                id = Guid.Empty;
+                if (scanned == null || scanned != Active ||
+                    File.ReadAllText(Selection) != scanned.Id.ToString("N") || HasPending(scanned))
+                    return false;
+
+                // Persist the guard first. After a crash the ledger decides whether it still applies.
+                File.WriteAllText(DispatchMarker(scanned), string.Empty);
+                id = Accept(definitionId, opening).DeliveryId;
+                return true;
+            }
+
             public DeliveryReceipt.Acceptance Accept(string definitionId, decimal openingBalanceIfNew)
             {
                 var profile = Active ?? throw new InvalidOperationException("No active company.");
@@ -97,6 +144,7 @@ namespace Game.Gameplay
             {
                 if (string.IsNullOrWhiteSpace(displayName))
                     throw new ArgumentException("Company name required.", nameof(displayName));
+                EnsureCanChange();
                 var id = Guid.NewGuid();
                 var directory = Folder(id);
                 Directory.CreateDirectory(directory);
@@ -106,7 +154,9 @@ namespace Game.Gameplay
 
             public CompanyProfile SwitchTo(Guid id)
             {
+                if (Active?.Id == id) return Active;
                 var next = Open(id);
+                EnsureCanChange();
                 var temp = Selection + "." + Guid.NewGuid().ToString("N");
                 try
                 {

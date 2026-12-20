@@ -50,6 +50,8 @@ namespace Game.Gameplay
         public float logEveryS = -1f;
         NavTripsData m_Trips;
         NavTripsData m_Jobs;
+        public CompanyProfile.Store Companies { get; private set; }
+        public CompanyProfile ActiveProfile => Companies?.Active;
         public OfferAcceptance Offers { get; private set; }
         IEnumerator<NavTrip> m_OfferSearch;
         readonly Dictionary<string, NavTrip> m_OfferPlans = new Dictionary<string, NavTrip>();
@@ -261,10 +263,21 @@ namespace Game.Gameplay
             SetOrdinaryChoices();
             m_OfferRegion = nav.regionId;
             m_OfferPreset = CoupledPreset();
-            // Single local profile. WORKING_VALUE until profile settings supply the initial balance.
-            Offers ??= new OfferAcceptance(new DeliveryLedger(
-                System.IO.Path.Combine(Application.persistentDataPath, "deliveries.bin")), 0m);
-            Offers.Begin(CoupledTrailerId());
+            try
+            {
+                Companies ??= new CompanyProfile.Store();
+                Companies.ResolveForDispatch();
+                Offers ??= new OfferAcceptance(Companies, 0m); // WORKING_VALUE opening balance
+                Offers.Begin(CoupledTrailerId());
+            }
+            catch (System.Exception ex) when (ex is System.IO.IOException ||
+                ex is System.UnauthorizedAccessException || ex is System.IO.InvalidDataException ||
+                ex is KeyNotFoundException || ex is System.ArgumentException)
+            {
+                Debug.LogWarning($"[NAV] company unavailable: {ex.Message}");
+                nav.CargoOfferStatus = "Sprawdź profil firmy i zapis gry.";
+                return;
+            }
             var eligible = new List<NavTripData>();
             nav.OfferX = anchorX + nav.Position.x;
             nav.OfferY = anchorY + nav.Position.y;
