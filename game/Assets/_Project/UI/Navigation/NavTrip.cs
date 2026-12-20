@@ -90,7 +90,7 @@ namespace Game.UI.Navigation
             foreach (var job in trips ?? Array.Empty<NavTripData>())
             {
                 if (job?.tiles == null || job.tiles.Length == 0 || !DeliveryAvailable(job, job.tiles[0], built) ||
-                    !job.ValidJoins()) continue;
+                    !job.ValidJoins() || !job.ValidDeliveryTerms()) continue;
                 packaged = true;
                 if (!positioned || !job.AtPickup(region, x, y)) continue;
                 atPickup = true;
@@ -119,10 +119,35 @@ namespace Game.UI.Navigation
         public bool surveyAccepted;
         public double pickupX, pickupY, pickupRadiusM;
 
+        // EPSG:2180 dock centre. Yaw from north towards east, pointing out into the yard.
+        // The GPS goal may be on the access road. Zero yaw is a valid measured direction.
+        public string companyId, gateId;
+        public double dockX, dockY, dockWidthM, dockLengthM, dockYawRad;
+        public bool dockYawMeasured;
+        public int agreedGrosz, grossKg, maxGrossKg;
+        public decimal AgreedPln => agreedGrosz / 100m;
+
+        static bool Positive(double value) => value > 0 && !double.IsInfinity(value);
+
+        // DeliveryAvailable checks scene coverage. Require settlement and manoeuvre
+        // data at offer scan time, preserving older catalog entries without these fields.
+        internal bool ValidDeliveryTerms()
+        {
+            if (!string.Equals(id, "dw669-palety", StringComparison.OrdinalIgnoreCase)) return true;
+            return cargoPreset == "Cargo24t" && grossKg > 24000 && grossKg <= maxGrossKg &&
+                agreedGrosz > 0 && !string.IsNullOrWhiteSpace(companyId) && !string.IsNullOrWhiteSpace(gateId) &&
+                Positive(pickupX) && Positive(pickupY) && Positive(pickupRadiusM) &&
+                Positive(goalX) && Positive(goalY) && Positive(dockX) && Positive(dockY) &&
+                Positive(dockWidthM) && Positive(dockLengthM) && dockYawMeasured &&
+                !double.IsNaN(dockYawRad) && !double.IsInfinity(dockYawRad);
+        }
+
         internal bool ValidJoins()
         {
             for (int i = 0; i < joins.Length; i++)
-                if (joins[i] == null || joins[i].from != tiles[i] || joins[i].to != tiles[i + 1]) return false;
+                if (joins[i] == null || joins[i].from != tiles[i] || joins[i].to != tiles[i + 1] ||
+                    NavTrip.SideDir(joins[i].side) == Vector2.zero ||
+                    !Positive(joins[i].x) || !Positive(joins[i].y)) return false;
             return true;
         }
 
@@ -139,7 +164,13 @@ namespace Game.UI.Navigation
 
     /// <summary>Seam crossing between tiles[i] and tiles[i+1] (EPSG:2180); side = side of the seam seen from "from".</summary>
     [Serializable]
-    public sealed class NavTripJoin { public string from, to, side; public double x, y; }
+    public sealed class NavTripJoin
+    {
+        public string from, to, side;
+        public double x, y;
+        // Optional outgoing road tangent at the cut, in the frame of the departing tile.
+        public float exitEast, exitNorth;
+    }
 
     /// <summary>
     /// ADR 0302: a GPS route over several streamed tiles. The routing graphs stay per tile (ADR 0150); the trip is a chain
@@ -181,6 +212,7 @@ namespace Game.UI.Navigation
 
         public readonly string Id, Label;
         public readonly bool Strict;
+        readonly int maxGrossKg;
         public readonly Leg[] Legs;
         readonly List<string> m_Names = new List<string> { "" };
         readonly Dictionary<string, ushort> m_NameIx = new Dictionary<string, ushort> { { "", 0 } };
@@ -225,6 +257,7 @@ namespace Game.UI.Navigation
         public NavTrip(NavTripData data, Func<string, (bool ok, double x, double y)> anchorOf, bool strict = false)
         {
             Strict = strict;
+            maxGrossKg = data.maxGrossKg;
             Id = data.id; Label = string.IsNullOrEmpty(data.label) ? data.id : data.label;
             m_LabelName = Intern(Label);
             int n = data.tiles != null ? data.tiles.Length : 0;
@@ -250,7 +283,17 @@ namespace Game.UI.Navigation
                 var a = Legs[i]; var b = Legs[i + 1];
                 a.ExitPortal = new Vector2((float)(j.x - a.AnchorX), (float)(j.y - a.AnchorY));
                 b.EntryPortal = new Vector2((float)(j.x - b.AnchorX), (float)(j.y - b.AnchorY));
-                a.Exit = a.ExitPortal - dir * SeamInsetM;
+                // At a fork the normal to the tile can snap to a neighbouring slip road.
+                // Keep both portals fixed. Only inset the approach along the surveyed road.
+                var approach = new Vector2(j.exitEast, j.exitNorth);
+                if (approach == Vector2.zero) approach = dir;
+                else if (!(Vector2.Dot(dir, approach) > 0) || float.IsInfinity(approach.sqrMagnitude))
+                {
+                    Failed = true;
+                    FailReason = $"invalid exit direction at join {i}";
+                    break;
+                }
+                a.Exit = a.ExitPortal - approach.normalized * SeamInsetM;
                 b.Entry = b.EntryPortal + dir * SeamInsetM;
                 b.EntryHeadingDeg = Mathf.Atan2(dir.x, dir.y) * Mathf.Rad2Deg;
                 b.HasEntry = true;
@@ -352,6 +395,12 @@ namespace Game.UI.Navigation
         public bool PlanLeg(int i, Vector2 pos, float headingDeg)
         {
             var leg = Legs[i];
+            if (Strict && maxGrossKg > 0 && (Truck.WeightCt <= 0 || Truck.WeightCt * 10L > maxGrossKg))
+            {
+                leg.Planned = false;
+                leg.Status = PlanStatus.NoPath;
+                return false;
+            }
             if (leg.Planner == null)
             {
                 leg.Graph ??= RouteGraph.Load(leg.RegionId);
