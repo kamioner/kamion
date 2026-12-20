@@ -58,8 +58,8 @@ namespace Game.Gameplay
 
             void EnsureCanChange()
             {
-                if (Active == null) return;
-                if (File.ReadAllText(Selection) != Active.Id.ToString("N"))
+                if (Active == null && !File.Exists(Selection)) return;
+                if (Active == null || File.ReadAllText(Selection) != Active.Id.ToString("N"))
                     throw new InvalidOperationException("Company selection changed. Reopen the store.");
                 var marker = DispatchMarker(Active);
                 if (!File.Exists(marker)) return;

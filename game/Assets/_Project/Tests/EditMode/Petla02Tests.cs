@@ -23,6 +23,7 @@ namespace Game.Tests.EditMode
         public void DoubleClickAndRestartKeepOneIdAndLockSelectionUntilPaid()
         {
             var store = Open();
+            var stale = Open();
             var other = store.Create("B");
             var company = store.Create("A");
             var offers = new OfferAcceptance(store, 0m);
@@ -32,6 +33,7 @@ namespace Game.Tests.EditMode
             Assert.AreSame(company, offers.Profile);
             var id = offers.Active.DeliveryId;
             Assert.Throws<InvalidOperationException>(() => store.SwitchTo(other.Id));
+            Assert.Throws<InvalidOperationException>(() => stale.SwitchTo(other.Id));
             store = Open();
             Assert.Throws<InvalidOperationException>(() => store.Create("C"));
             Assert.AreEqual(2, store.Profiles().Count());
