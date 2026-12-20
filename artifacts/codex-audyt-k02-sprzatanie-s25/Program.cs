@@ -35,7 +35,7 @@ foreach(var d in t.GetRoot().DescendantNodes().OfType<TypeDeclarationSyntax>()){
 for(var b=model.GetDeclaredSymbol(d)?.BaseType;b!=null;b=b.BaseType)
 if(b.ToString() is "UnityEngine.MonoBehaviour" or "UnityEngine.ScriptableObject")deps.Add("UNITY");
 }
-return t.FilePath+" "+string.Join(" ",deps.Order());
+return (t.FilePath+" "+string.Join(" ",deps.Order())).TrimEnd();
 });
 File.WriteAllLines(dir+"graph.txt",rows.Order());
 }
