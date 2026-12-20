@@ -57,8 +57,13 @@ namespace Game.Gameplay
             stage = default;
             var gate = SaveVersionGate.Check(json, Version);
             if (gate != Result.Allowed) return gate;
+            var header = Game.Core.Settings.UserJson.ReadObjectOrNull(json);
+            if (header == null || !header.TryGetValue("stage", out var name) || !(name is string) ||
+                !header.TryGetValue("checkpoint", out var payload) || !(payload is string) ||
+                (header.TryGetValue("binding", out var data) && !(data is string)) ||
+                (header.TryGetValue("fingerprint", out var hash) && !(hash is string))) return Result.Invalid;
             var record = JsonUtility.FromJson<Record>(json);
-            if (!Game.Core.Settings.UserJson.ReadObjectOrNull(json).ContainsKey(nameof(Record.fingerprint)))
+            if (!header.ContainsKey(nameof(Record.fingerprint)))
                 integrity = SaveCohort.Integrity.LegacyWithoutFingerprint;
             else if (record.fingerprint != record.ComputeFingerprint())
             {
@@ -70,7 +75,10 @@ namespace Game.Gameplay
             {
                 var fields = Game.Core.Settings.UserJson.ReadObjectOrNull(record.binding);
                 if (integrity != SaveCohort.Integrity.Verified || fields == null ||
-                    !fields.ContainsKey(nameof(Binding.leg))) return Result.Invalid;
+                    !fields.TryGetValue(nameof(Binding.leg), out var leg) || !(leg is double index) ||
+                    index < 0 || index > int.MaxValue || index != Math.Truncate(index) ||
+                    !fields.TryGetValue(nameof(Binding.grosz), out var price) || !(price is double amount) ||
+                    amount <= 0 || amount > int.MaxValue || amount != Math.Truncate(amount)) return Result.Invalid;
                 binding = JsonUtility.FromJson<Binding>(record.binding);
                 if (binding == null || !binding.Valid) return Result.Invalid;
             }
@@ -104,6 +112,10 @@ namespace Game.Gameplay
 
         public Result Restore(out DriveCheckpoint checkpoint, out DeliveryFlow flow,
             out SaveCohort.Integrity integrity, out Binding binding)
+            => RestoreCore(null, out checkpoint, out flow, out integrity, out binding);
+
+        Result RestoreCore(DeliveryLedger.Snapshot snapshot, out DriveCheckpoint checkpoint, out DeliveryFlow flow,
+            out SaveCohort.Integrity integrity, out Binding binding)
         {
             binding = null;
             integrity = SaveCohort.Integrity.Unknown;
@@ -112,7 +124,7 @@ namespace Game.Gameplay
             if (!File.Exists(path)) return Result.Missing;
             var gate = Decode(File.ReadAllText(path), out var point, out var stage, out integrity, out var saved);
             if (gate != Result.Allowed) return gate;
-            var entry = Resolve(ledger.Read(), point, ref stage);
+            var entry = Resolve(snapshot ?? ledger.Read(), point, ref stage);
             if (entry == null || (saved != null && saved.definition != entry.DefinitionId)) return Result.Invalid;
 
             var restored = new DeliveryFlow(entry.Id, entry.DefinitionId);
@@ -143,7 +155,7 @@ namespace Game.Gameplay
             catch (FileNotFoundException) { return exists ? Result.Invalid : Result.Missing; }
             var entries = snapshot.Deliveries;
             if (!exists) return entries.Count == 0 ? Result.Missing : Result.Invalid;
-            var gate = Restore(out var saved, out var trip, out _, out var binding);
+            var gate = RestoreCore(snapshot, out var saved, out var trip, out _, out var binding);
             if (gate != Result.Allowed) return gate == Result.Missing ? Result.Invalid : gate;
             if (binding == null || !Guid.TryParse(binding.profile, out var owner) || owner != profile ||
                 entries.Count == 0 || entries[entries.Count - 1].Id != trip.DeliveryId) return Result.Invalid;
@@ -161,12 +173,13 @@ namespace Game.Gameplay
             using var guard = new FileStream(path + ".lock", FileMode.OpenOrCreate,
                 FileAccess.Write, FileShare.None);
             bool exists = File.Exists(path);
+            if (!exists && File.Exists(path + ".bak")) return Result.Invalid;
             if (exists)
             {
                 var gate = Decode(File.ReadAllText(path), out var previous, out _, out _, out var prior);
                 if (gate != Result.Allowed) return gate;
                 if (prior != null && (binding == null || prior.profile != binding.profile ||
-                    (previous.tripId == point?.tripId && (prior.definition != binding.definition ||
+                    (Guid.TryParse(previous.tripId, out var priorId) && priorId == flow?.DeliveryId && (prior.definition != binding.definition ||
                     prior.grosz != binding.grosz || prior.preset != binding.preset ||
                     prior.tractor != binding.tractor || prior.trailer != binding.trailer)))) return Result.Invalid;
             }
@@ -174,7 +187,11 @@ namespace Game.Gameplay
                 !Guid.TryParse(point.tripId, out var id) || id != flow.DeliveryId)
                 return Result.Invalid;
             var stage = flow.Current;
-            var entry = Resolve(ledger.Read(), point, ref stage);
+            var snapshot = ledger.Read();
+            var entries = snapshot.Deliveries;
+            if (binding != null && (entries.Count == 0 || entries[entries.Count - 1].Id != id))
+                return Result.Invalid;
+            var entry = Resolve(snapshot, point, ref stage);
             if (entry == null || entry.DefinitionId != flow.DefinitionId) return Result.Invalid;
 
             if (binding != null && (!binding.Valid || binding.definition != flow.DefinitionId))

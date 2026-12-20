@@ -164,6 +164,7 @@ namespace Game.Gameplay
             StepChoices();
             SyncPlan(WorldStreamer.Active, nav != null ? nav.Trip : null, nav != null && nav.TripPlanning,
                 nav != null ? nav.Guidance : default, nav != null ? nav.SpeedMs : 0);
+            SaveDelivery(WorldStreamer.Active, false);
             m_T -= Time.unscaledDeltaTime;
             if (m_T > 0f) return;
             m_T = intervalS;
@@ -212,7 +213,6 @@ namespace Game.Gameplay
             if (autoTrip && nav.RefreshTripChoices == null) BindChoices(ws);
             if (!m_TripTried && autoTrip && navTile >= 0 && nav.HasPosition) { m_TripTried = true; ResumeCompany(ws); }
             if (m_Restoring != null) FinishResume(ws);
-            SaveDelivery(ws, false);
         }
 
         void ResumeError(System.Exception error)
@@ -273,6 +273,13 @@ namespace Game.Gameplay
                 if (!paid && nav.regionId != m_Point.regionId && !Switch(ws, ws.Graph.IndexOf(nav.regionId), tile))
                     throw new System.IO.InvalidDataException("Nie można przełączyć GPS.");
                 m_Resume.Restore(ws, m_Point, m_Restoring, m_Binding);
+                // Replay consumes sequence 0 (Coupled) and 1 (DockReached).
+                // Observe resets TrailerPickup's counter for this newly bound flow.
+                if (!paid && TryGetComponent(out TrailerPickup pickup))
+                {
+                    pickup.Observe(Offers);
+                    if (m_Restoring.Current == DeliveryFlow.Stage.AtDock) pickup.NextSequence();
+                }
                 m_Restoring = null;
                 if (paid) return;
                 m_CargoTrip.Truck = nav.CurrentTruckLimits();
@@ -286,11 +293,13 @@ namespace Game.Gameplay
 
         void SaveDelivery(WorldStreamer ws, bool force)
         {
-            if (ws == null || m_ResumeError != null || m_Restoring != null || m_CargoTrip == null) return;
+            if (ws == null || nav == null || m_ResumeError != null || m_Restoring != null || m_CargoTrip == null) return;
             try
             {
-                m_CargoTrip.SetCurrent(nav.regionId);
+                if (m_CargoTrip.Current < 0 || m_CargoTrip.Legs[m_CargoTrip.Current].RegionId != nav.regionId)
+                    m_CargoTrip.SetCurrent(nav.regionId);
                 m_Resume.Save(ws, nav.regionId, m_CargoTrip.Current, force);
+                if (Offers.Active.Current == DeliveryFlow.Stage.Unloaded) m_CargoTrip = null;
             }
             catch (System.Exception ex) { ResumeError(ex); }
         }

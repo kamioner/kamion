@@ -22,6 +22,27 @@ public sealed class Petla07Tests : IDisposable
         Assert.Single(Ledger.Read().Deliveries);
     }
 
+    [Fact]
+    public void StalePaidSessionCannotReplaceNewCheckpoint()
+    {
+        var terms = new DeliveryRecovery.Binding { profile = profile.ToString(), definition = "job",
+            grosz = 123, tractor = "truck", trailer = "box", preset = "Cargo24t" };
+        var first = Ledger.Accept("job", 0);
+        var old = new DeliveryFlow(first, "job");
+        var point = new DriveCheckpoint { version = 1, tripId = first.ToString(), roadId = "r", regionId = "a", nextRegionId = "" };
+        Assert.Equal(Gate.Allowed, Session.AutoSave(point, old, terms));
+        Ledger.ConfirmUnload(first, 1.23m);
+        var next = Ledger.Accept("job", 0);
+        Assert.Equal(Gate.Invalid, Session.Inspect(profile, out _, out _, out _));
+        point.tripId = next.ToString();
+        Assert.Equal(Gate.Allowed, Session.AutoSave(point, new DeliveryFlow(next, "job"), terms));
+        point.tripId = first.ToString();
+        Assert.Equal(Gate.Invalid, Session.AutoSave(point, old, terms));
+        Assert.Equal(Gate.Allowed, Session.Inspect(profile, out _, out var current, out _));
+        Assert.Equal(next, current.DeliveryId);
+        Assert.Equal(DeliveryFlow.Stage.AwaitingCoupling, current.Current);
+    }
+
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
