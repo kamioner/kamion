@@ -29,7 +29,46 @@
         "dw669-wiadukt"
       ],
       "goalTile": "dw669-wiadukt",
-      "joins": []
+      "surveyStatus": "UNVERIFIED",
+        "pickupX": 0,
+        "pickupY": 0,
+        "pickupRadiusM": 0,
+        "goalX": 0,
+        "goalY": 0,
+        "companyId": "",
+        "gateId": "",
+        "dockX": 0,
+        "dockY": 0,
+        "dockWidthM": 0,
+        "dockLengthM": 0,
+        "dockYawRad": 0,
+        "dockYawMeasured": false,
+        "agreedGrosz": 0,
+        "grossKg": 0,
+        "maxGrossKg": 0,
+        "joins": [
+          {
+            "from": "dw669-bacieczki",
+            "to": "dw669-starosielce",
+            "side": "S",
+            "x": 773403.263,
+            "y": 593151.0
+          },
+          {
+            "from": "dw669-starosielce",
+            "to": "dw669-paderewskiego",
+            "side": "S",
+            "x": 774480.218,
+            "y": 591103.0
+          },
+          {
+            "from": "dw669-paderewskiego",
+            "to": "dw669-wiadukt",
+            "side": "E",
+            "x": 774923.0,
+            "y": 590751.104
+          }
+        ]
     },
     {
       "id": "jezewo-materialy",
