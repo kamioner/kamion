@@ -8997,3 +8997,5 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 ## codex-ktl-eksport-013-s25
 HEAD b36e8c90c5. Lista partii 013 przygotowana. Q4-08 i etap3-plan poza historią HEAD.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ktl/export_batch.py --check --list-file artifacts/codex-ktl-eksport-013-s25/tiles.txt
+Kontrola --check: 99 BLOCKED, gotowy podlaskie-085-116. Brak check_offline.py i wymaganych scaleń.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
