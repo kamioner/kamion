@@ -8955,3 +8955,7 @@ Następny krok: `dotnet new console -o artifacts/codex-g128-b10402-s25/proba --n
 ### codex-g128-b10402-s25 — próba D107
 4 przypadki NUnit przygotowane. Odpowiednik .NET SDK 10.0.404 przeszedł 40 asercji.
 Następny krok: `git diff HEAD~2 HEAD --check`
+
+### codex-g128-b10402-s25 — dowody
+77/77 GIS, diff czysty, GUID unikalne. WYNIKI.md i próba w artifacts/codex-g128-b10402-s25. Unity UNVERIFIED.
+Następny krok lidera po integracji i zajęciu slotu: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
