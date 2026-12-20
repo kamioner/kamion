@@ -1,0 +1,213 @@
+{
+ "by_kind": {
+  "lane_blind_end": 8,
+  "marking_off_carriageway": 1
+ },
+ "cases": [
+  {
+   "chain": "c:w305194000:1154990564-5501542288",
+   "dist_from_stop_m": 16.3,
+   "e": -1024.23,
+   "junction": "j:n5501542288",
+   "kind": "lane_blind_end",
+   "lane": 0,
+   "lanes_in": 1,
+   "lanes_out": 1,
+   "lat": 53.217372,
+   "lon": 23.1809313,
+   "n": 474.82,
+   "on_route": false,
+   "osm_ways": [
+    305194000
+   ],
+   "to_chain": "c:w305194000:5501542288-2181277866",
+   "turn_lanes": null,
+   "what": "none"
+  },
+  {
+   "chain": "c:w99900123:1154978899-3097824415",
+   "dist_from_stop_m": 5.1,
+   "e": -377.77,
+   "junction": "j:n3097824415",
+   "kind": "lane_blind_end",
+   "lane": 0,
+   "lanes_in": 1,
+   "lanes_out": 1,
+   "lat": 53.2038458,
+   "lon": 23.1893011,
+   "n": -995.61,
+   "on_route": false,
+   "osm_ways": [
+    99900123
+   ],
+   "to_chain": "c:w1547873705:3097824416-2607967254",
+   "turn_lanes": null,
+   "what": "kerb"
+  },
+  {
+   "chain": "c:w298292230:2181277818-2181277853",
+   "dist_from_stop_m": 10.1,
+   "e": -344.28,
+   "junction": "j:n2181277818",
+   "kind": "lane_blind_end",
+   "lane": 0,
+   "lanes_in": 1,
+   "lanes_out": 1,
+   "lat": 53.218211,
+   "lon": 23.191207,
+   "n": 608.23,
+   "on_route": false,
+   "osm_ways": [
+    305194000,
+    298292233,
+    298292230
+   ],
+   "to_chain": "c:w147038771:2717035959-1154971105",
+   "turn_lanes": null,
+   "what": "kerb"
+  },
+  {
+   "chain": "c:w255048605:3021943620-3021943614",
+   "dist_from_stop_m": 9.1,
+   "e": 312.46,
+   "junction": "j:n3021943620",
+   "kind": "lane_blind_end",
+   "lane": 0,
+   "lanes_in": 1,
+   "lanes_out": 1,
+   "lat": 53.2083609,
+   "lon": 23.2000879,
+   "n": -451.59,
+   "on_route": false,
+   "osm_ways": [
+    255048605
+   ],
+   "to_chain": "c:w255048605:6390510725-3021943620",
+   "turn_lanes": null,
+   "what": "kerb"
+  },
+  {
+   "chain": "c:w255048602:2607984290-2607984297",
+   "dist_from_stop_m": 18.9,
+   "e": 393.38,
+   "junction": "j:n2607984297",
+   "kind": "lane_blind_end",
+   "lane": 0,
+   "lanes_in": 1,
+   "lanes_out": 1,
+   "lat": 53.2064443,
+   "lon": 23.2011131,
+   "n": -660.55,
+   "on_route": false,
+   "osm_ways": [
+    255048602
+   ],
+   "to_chain": "c:w1119828665:2607984297-10242199118",
+   "turn_lanes": null,
+   "what": "kerb"
+  },
+  {
+   "chain": "c:w99900149:1154986905-5452366855",
+   "dist_from_stop_m": 9.6,
+   "e": 493.94,
+   "junction": "j:n1154986905",
+   "kind": "lane_blind_end",
+   "lane": 0,
+   "lanes_in": 1,
+   "lanes_out": 1,
+   "lat": 53.2041712,
+   "lon": 23.2023975,
+   "n": -908.11,
+   "on_route": false,
+   "osm_ways": [
+    99900149
+   ],
+   "to_chain": "c:w99900149:1154976410-1154986905",
+   "turn_lanes": null,
+   "what": "kerb"
+  },
+  {
+   "chain": "c:w1548837204:4879251990-4879251991",
+   "dist_from_stop_m": 3.5,
+   "e": 777.52,
+   "junction": "j:n4879251991",
+   "kind": "lane_blind_end",
+   "lane": 0,
+   "lanes_in": 1,
+   "lanes_out": 1,
+   "lat": 53.2044682,
+   "lon": 23.2066769,
+   "n": -858.29,
+   "on_route": false,
+   "osm_ways": [
+    1548837204
+   ],
+   "to_chain": "c:w1548837204:4879251991-4879251992",
+   "turn_lanes": null,
+   "what": "sidewalk"
+  },
+  {
+   "chain": "c:w302116205:1154982688-1154975857",
+   "dist_from_stop_m": 9.0,
+   "e": 839.58,
+   "junction": "j:n1154975857",
+   "kind": "lane_blind_end",
+   "lane": 0,
+   "lanes_in": 1,
+   "lanes_out": 1,
+   "lat": 53.2146632,
+   "lon": 23.2086076,
+   "n": 282.23,
+   "on_route": false,
+   "osm_ways": [
+    302116205
+   ],
+   "to_chain": "c:w302116205:1154975857-1154969621",
+   "turn_lanes": null,
+   "what": "kerb"
+  },
+  {
+   "chain": "c:w203936139:5476342243-1154984414",
+   "e": 1023.99,
+   "junction": null,
+   "kind": "marking_off_carriageway",
+   "lat": 53.2198492,
+   "lon": 23.2118816,
+   "n": 871.42,
+   "on_route": false,
+   "osm_ways": [
+    569433543,
+    203936139,
+    569433545
+   ],
+   "surface": "none",
+   "what": "P-7b"
+  }
+ ],
+ "count": 9,
+ "frame": "e, n = local metres (EPSG:2180 minus region origin); lat, lon = WGS84",
+ "on_route": {},
+ "params": {
+  "dz_m": 0.8,
+  "kerb_ring_m": 0.3,
+  "lane_inset_m": 0.45,
+  "outbound_end_margin_m": 1.0,
+  "outbound_probe_m": 3.0,
+  "prop_inset_m": 0.2,
+  "station_m": 2.0,
+  "through_deg": 35.0
+ },
+ "region": "dk19-sokolka-01",
+ "route_band_m": 30.0,
+ "route_segments_s_m": null,
+ "schema": "truck-sim-pl/road-consistency-qa/1",
+ "stats": {
+  "approach_lanes": 304,
+  "kerb_tris": 59736,
+  "lane_samples": 58526,
+  "lane_samples_beyond_tile": 41,
+  "lane_samples_in_taper": 13,
+  "marking_tris": 6305,
+  "props_checked": 788
+ }
+}

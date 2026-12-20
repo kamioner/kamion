@@ -2,7 +2,8 @@
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, ADR 0203/0166/0209/0960 i plan d67-etap9. Region `definition_only`. Junctiony `Data/raw/{derived,gugik,osm}` odpięte (rmdir); cache F: skopiowany do prywatnego `Data/raw` (15/15 SHA zgodne z manifestami). `sources.authored.json` zachowany (pin NMT 2025). ADR 0962 zajęty (KTL) — w tym zadaniu użyję wolnego numeru po sprawdzeniu.
 - Krok 2. Ingest: exit 1 „accepted offline index”. `build_region.py --offline-index` exit 0: 224 węzły, 254 krawędzie, 1312 budynków; NMT missing_samples=0 (116.22–152.47 m); orto missing_pixels=0; origin.z=126.38 m. Szwy planu: zachód 0,000 m, wschód 0,0003/0,0004 m. Via na way 211148000 (0,0 m). OSM bbox rdzeń i pierścień wewnątrz pipeline.
-- Następny krok: slot heavy, potem `build_world.py --region dk19-sokolka-01 --check-route` oraz `--context --refresh-restrictions`.
+- Krok 3. Slot heavy zajęty. `build_world.py --check-route` OK; `--context --refresh-restrictions` exit 0 w 1955,5 s: 64 GLB, 541 MiB High / 196 MiB Low; 217 łańcuchów / 101 skrzyżowań; ściany terenu 0; road consistency 9 poza trasą eksportu, 0 na trasie tam. `export-route.py`: 1046 pkt, 2090,38 m. Pytest GIS: 75 passed, 2 skipped w 96,41 s.
+- Następny krok: `cmd.exe //c "C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region dk19-sokolka-01"` oraz `junction_topview.py`, obejrzeć PNG, ADR, WYNIKI.
 
 ## codex-g125-b10106-s25 · B-10106 Narzutki bramkarskie według partii
 
