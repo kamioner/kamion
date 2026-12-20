@@ -9014,3 +9014,7 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 ### codex-petla-01-s25 · DW669
 Porównano route_endpoints z węzłami obu grafów. Wpisano 3 szwy S/S/E, brakujące pomiary i warunki handlowe oznaczono UNVERIFIED. Oferta zamknięta.
 Dalej wykonaj: dotnet test tools/loop-runner/Tests/LoopTests.csproj -c Release
+
+### codex-petla-01-s25 · kwalifikacja
+QualifyOffers sprawdza punkty szwów, dane rampy, klienta, kwotę i masę DW669. PlanLeg ponownie kontroluje limit zestawu.
+Dalej wykonaj: dotnet test tools/loop-runner/Tests/LoopTests.csproj -c Release
