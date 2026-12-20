@@ -8998,3 +8998,4 @@ tile-dk19-sokolka-16-s25 — Prywatny staging i SHA256 15/15. Dalej: & $wg tools
 tile-dk19-sokolka-16-s25 — Offline region 33 węzły 32 krawędzie 228 budynków. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-dk19-sokolka-16-s25
 tile-dk19-sokolka-16-s25 — Uzupełniono prywatne zasoby art-source po błędzie lod_policy. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-dk19-sokolka-16-s25
 tile-dk19-sokolka-16-s25 — Korekta poprzedniego wpisu po błędzie CRLF, teraz potwierdzony lod_policy.json. Dalej: & $wg tools/worldgen/roads/build_world.py --region dk19-sokolka-16 --check-route
+tile-dk19-sokolka-16-s25 — Trasa OK, świat 577 s, eksport 755 punktów, slot zwolniony. Dalej: & $wg -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
