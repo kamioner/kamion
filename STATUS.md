@@ -2,6 +2,8 @@
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06, ADR 0203/0166/0209/0960 i plan Data/Plans/d67-etap5/PLAN.md. Gałąź tile-dk8-korycin-15-s25. Region definition_only, bbox [772875 623871 774923 625919], kotwica 773899 624895, powiat 2011. Szwy planu: S z dk8-korycin-14 (773586.2 623871.0), W do dk8-korycin-16 (772875.0 625511.7). Brak flag rail/water w rejestrze. Junctiony Data/raw/{gugik,osm,derived} wskazują main — przed stagingiem odpiąć rmdir w tym worktree, nie pisać do wspólnych. Cache F:\kamion-archiwum\cache-prep\dk8-korycin-15 tylko do odczytu. ADR 1016 jeszcze nie istnieje (do stworzenia). Wzorce: artifacts/tile-dk8-korycin-14-s25 i -16-s25 w main.
 - Następny krok: pwsh -File artifacts/tile-dk8-korycin-15-s25/stage.ps1 -CheckOnly
+- Krok 2. Staging prywatny: CheckOnly 18/18 SHA256+size OK z cache F:; pełny staging 18 plików + kesz OSM pkl 101898964 B (SHA EDAF76…37F5). Junctiony gugik/osm/derived odpięte tylko w tym worktree (plain dirs), main nietknięty (sprawdzone). Styki roczników NMT: wszystkie 4 godła 2025; godła szwów S (C-c-2-2, C-d-1-1 z kaflem 14) i W (C-a-4-4, C-c-2-2 z kaflem 16) byte-identyczne (ten sam local_path+SHA) — brak szwu roczników. Orto 2024 na wszystkich godłach. Pin nmt_year=2025 w sources.authored.json (wzorzec ADR 0209, jak kafelek 16).
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region dk8-korycin-15
 
 ## tile-dk65-grajewo-15-s25 · DK65 Mońki – Grajewo, odcinek 15
 
