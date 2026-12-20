@@ -4,6 +4,8 @@
 - Następny krok: pwsh -File artifacts/tile-dk65-grajewo-15-s25/stage.ps1
 - Krok 2. Staging prywatny: CheckOnly 12/12 SHA256+size zgodne z manifestami. Odpięte junctiony gugik/osm/derived (rmdir, main nietknięty). Skopiowane 12 plików z cache F: + kesz OSM pkl 101898964 B. Kafel WGS84 22.532–22.564 E, 53.537–53.557 N — wewnątrz BBOX OSM (22.19, 52.96, 23.65, 53.66). Pozostałe junctiony Data/raw nietknięte.
 - Następny krok: cmd //c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region dk65-grajewo-15
+- Krok 3. ingest rc 1 (accepted offline index). build_region --offline-index exit 0: 19 węzłów / 16 krawędzi, 13 budynków, NMT missing_samples=0 (111.48–122.18 m), orto missing_pixels=0, kotwica z=115.64 m. DK65 way 23356619: 2255.235 m, primary, maxaxleload=10, maxspeed=90, brak mostu/budowy/hgv=no. Szwy: S 735281.062 636159.000 i N 734349.758 638207.000 zgodne z planem; S→N i N→S po 3 węzły. --check-route OK. Rail Baltica w kaflu (równolegle, min 27.73 m od DK65), 2 przejazdy; rejestr bez flagi rail.
+- Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-dk65-grajewo-15-s25
 
 ## codex-g121-b9706-s25 · B-9706 Nacisk na skrzynie
 
