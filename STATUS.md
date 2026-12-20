@@ -8945,4 +8945,6 @@ Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-a
 ## codex-g123-b9902-s25 · B-9902 Twardość piłek
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S118.md (B-9902) oraz CargoFit.cs. Wzorzec analogiczny: VolleyballBallPressure.cs + B9803Tests.cs; styl fali 123: FloorballStickPairs.cs. Brak FloorballBallHardness i B9902Tests.
-- Następny krok: zapisać `game/Assets/_Project/Gameplay/FloorballBallHardness.cs` oraz `.meta`.
+- Krok 2 (commit `5e5df0d7ef`). Zapisano `game/Assets/_Project/Gameplay/FloorballBallHardness.cs` + `.meta` (GUID `5f1209d96b934a5b9490ea61dc861bf4`, unikalny). Domknięty zakres twardości, pokrycie sprawnymi sztukami w kolejności zdarzeń, ID poza zakresem, CargoFit przed walidacją, InvalidData vs Infeasible, hale sortowane ordinal.
+- Krok 3. Zapisano `game/Assets/_Project/Tests/EditMode/B9902Tests.cs` + `.meta` (GUID `ed11e32492fc4c74ae9ca3a24fd910f3`, unikalny), 8 przypadków NUnit EditMode. Unity nie uruchamiano (D107).
+- Następny krok: próba offline .NET w `artifacts/codex-g123-b9902-s25/proba` — `dotnet build` i uruchomienie asercji, potem pytest GIS przez wgpy.cmd, WYNIKI.md.
