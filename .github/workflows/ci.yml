@@ -27,6 +27,7 @@ jobs:
           for runner in controls hud about loop spawn; do
             dotnet test "tools/$runner-runner/Tests" -c Release
           done
+          dotnet test tools/lamp-check -c Release
       - name: Clock, wiper and cloud scenarios
         run: |
           dotnet run -c Release --project tools/clock-runner -- artifacts/clock

@@ -4,13 +4,16 @@
 param([Parameter(Mandatory)][ValidatePattern('^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$')][string]$Name, [ValidateSet('neon','mistral','codex','grok')][string]$Tool = 'neon', [switch]$CopyDerived,
       [string]$Model = 'gemini-4-neon-high', [double]$MaxPrice = 3, [int]$TimeLimit = 5400)
 $ErrorActionPreference = 'Stop'
-$R = (Resolve-Path "$PSScriptRoot/../..").Path; Set-Location $R
+$common = git -C $PSScriptRoot rev-parse --path-format=absolute --git-common-dir
+if ($LASTEXITCODE -ne 0) { throw "Cannot locate repository for $PSScriptRoot" }
+$R = Split-Path -Parent $common
+Set-Location -LiteralPath $R
 $o = "$R\artifacts\$Name"; New-Item -ItemType Directory -Force $o | Out-Null
-$wt = "$R\.claude\worktrees\$Name"
+$wt = Join-Path $R ".claude/worktrees/$Name"
 if (-not (Test-Path $wt)) {
     # worktree może być na innym dysku (D:/E: kamion-wt) — weź ścieżkę z git worktree list
     $hit = git -C $R worktree list --porcelain | Select-String -Pattern '^worktree ' | ForEach-Object { $_.Line.Substring(9) } | Where-Object { (Split-Path $_ -Leaf) -eq $Name } | Select-Object -First 1
-    if ($hit) { $wt = $hit -replace '/', '\' }
+    if ($hit) { $wt = [IO.Path]::GetFullPath($hit) }
 }
 if (-not (Test-Path $wt)) {
     $a = @('-NoProfile','-File','scripts/new-agent-worktree.ps1','-Name',$Name,'-NoLibrary'); if ($CopyDerived) { $a += '-CopyDerived' }
@@ -19,7 +22,7 @@ if (-not (Test-Path $wt)) {
     # new-agent-worktree może założyć worktree na D:/E: — ponownie ustal ścieżkę
     if (-not (Test-Path $wt)) {
         $hit = git -C $R worktree list --porcelain | Select-String -Pattern '^worktree ' | ForEach-Object { $_.Line.Substring(9) } | Where-Object { (Split-Path $_ -Leaf) -eq $Name } | Select-Object -First 1
-        if ($hit) { $wt = $hit -replace '/', '\' }
+        if ($hit) { $wt = [IO.Path]::GetFullPath($hit) }
     }
 }
 & "$PSScriptRoot/assert-job-worktree.ps1" $wt $Name $R
@@ -43,10 +46,10 @@ if (Test-Path $chf) { $codexHome = (Get-Content $chf -TotalCount 1).Trim() }
 $chLine = if ($codexHome) { "`$env:CODEX_HOME = '$codexHome'" } else { '' }
 Set-Content (Join-Path $o 'codex-home.txt') ($(if ($codexHome) { $codexHome } else { 'default' }))
 @"
-$chLine
 `$ErrorActionPreference = 'Stop'
 & '$PSScriptRoot/assert-job-worktree.ps1' '$wt' '$Name' '$R'
 Set-Location -LiteralPath '$wt'
+$chLine
 Get-Content '$o\prompt.full.md' -Raw | codex exec --skip-git-repo-check -m $Model -c service_tier=fast --dangerously-bypass-approvals-and-sandbox -C '$wt' - *> '$o\cli.log'
 "exit=`$LASTEXITCODE `$(Get-Date -Format s)" | Out-File '$o\cli.status'
 Get-ChildItem '$R\artifacts\locks\heavy-slots' -Filter '$Name*.slot' -EA SilentlyContinue | Remove-Item -Force

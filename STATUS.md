@@ -8942,3 +8942,7 @@ Dalej: dotnet test tools/spawn-runner/Tests -c Release -p:NuGetAudit=false
 ## codex-audyt-fix-infra-s25 — CI
 8 lekkich runnerów, uzupełnione zależności spawn (63/63), budżety 77/77. YAML odczytany.
 Dalej: dotnet test tools/physics-runner/Tests -c Release -p:NuGetAudit=false
+
+## codex-audyt-fix-infra-s25 — weryfikacja końcowa
+Physics Release 450/450 i 170/170 scenariuszy (1057 sprawdzeń), lamp 187/187, pytest infra 27/27 z 4 wariantami run.ps1. Raport w artifacts/codex-audyt-fix-infra-s25/WYNIKI.md.
+Dalej dla lidera: git diff --stat main...codex-audyt-fix-infra-s25
