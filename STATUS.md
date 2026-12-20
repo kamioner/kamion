@@ -8930,3 +8930,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 B-11008 · Sprawdzone D102–D107 i CargoFit. Brak BACKLOG-S129 i modelu na starcie.
 Następny krok po napisaniu modelu i testów: git diff --check
 B-11008 · Model i 7 przypadków NUnit gotowe. Następny krok: dotnet run --project artifacts/codex-g134-b11008-s25/proba
+B-11008 · .NET 7/7 i 42 asercje, GIS 77/77, raport WYNIKI.md. Unity UNVERIFIED do zbiorczego XML.
+Następny krok lidera po odbiorze fali: Select-String -Path <plik-XML-fali> -Pattern 'Game.Tests.EditMode.B11008Tests'
