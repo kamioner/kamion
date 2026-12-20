@@ -1,3 +1,8 @@
+## tile-dk8-korycin-02-s25 · DK8 Katrynka → Korycin, odcinek 1 (ADR 1003, plan d67-etap5)
+
+- Krok 1 (2026-12-20). Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, ADR 0203/0166/0209/0960, `Data/Plans/d67-etap5/PLAN.md` + csv, raport `artifacts/codex-korytarze-dokoncz-s25/WYNIKI.md`. Izolacja potwierdzona: `Data/raw/derived` = Junction do main (wspólny, NIE odpinam; dk8-korycin-01 już w main derived, dk8-korycin-02 jeszcze nie), `Data/Regions/dk8-korycin-02/generated` nie istnieje (będzie prywatny), `gugik`/`osm` = junctiony do odpięcia pod staging z cache F:. Git czysty, PHONE_RUN brak, sloty puste. Zakres: tylko `Data/Regions/dk8-korycin-02/`, manifesty `*dk8-korycin-02*`, ADR 1003, STATUS.md.
+- Następny krok: staging z cache — `pwsh artifacts/tile-dk8-korycin-02-s25/stage-dk8-korycin-02.ps1` (weryfikacja SHA vs `Data/SourceManifests`, odpięcie junctionów `gugik`+`osm`, kopiowanie do prywatnego `Data/raw`).
+
 ## codex-g126-b10214-s25 · B-10214 Kaucje za łuki klubowe
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S121.md (B-10214) oraz CargoFit.cs. Wzorzec: FloorballStickBond.cs + B10210Tests.cs.
