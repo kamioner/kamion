@@ -1,3 +1,8 @@
+## codex-g126-b10201-s25 · B-10201 Strzały według sztywności
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S121.md (B-10201) oraz CargoFit.cs. Wzorzec: HandballBallSize.cs + B10102Tests.cs (domknięty przedział, pokrycie sprawnymi sztukami, próba na górnej granicy). Brak ArcheryArrowSpine / B10201Tests.
+- Następny krok: zapisać `game/Assets/_Project/Gameplay/ArcheryArrowSpine.cs` oraz `.meta`.
+
 ## codex-g126-b10214-s25 · B-10214 Kaucje za łuki klubowe
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S121.md (B-10214) oraz CargoFit.cs. Wzorzec: FloorballStickBond.cs + B10210Tests.cs.
