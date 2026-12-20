@@ -1,3 +1,9 @@
+## tile-dk8-korycin-10-s25 · DK8 Katrynka → Korycin odcinek 9 (ADR 1011) — GOTOWE DO ODBIORU
+
+- Krok 5 (commit w toku). QA wizualne GIS: `qa_report.py` (4 PNG w `docs/reports/map/dk8-korycin-10_*`) + `junction_topview.py` (9 widoków: 7 skrzyżowań + oba szwy, `junction_checks.authored.json` wygenerowany) — wszystkie obejrzane: DK8 ciągła 2-pasowa z oznakowaniem do obu szwów (W way 337082082 Δ0,03 m, N way 269734470 Δ0,034 m), skrzyżowania zgodne z orto, oś OSM vs orto mediana +0,50…+0,62 m (WORKING_VALUE). ADR 1011 + WYNIKI.md zapisane. Testy: 75 passed / 2 skipped (131,37 s). Region nadal `definition_only`.
+- Import Win64 / visual-qa High clear+overcast w playerze — **OCZEKUJĄCY na uzgodnienie z liderem**.
+- Następny krok dla lidera: przegląd ADR 1011 + dowodów w `artifacts/tile-dk8-korycin-10-s25/`, `git merge --no-ff tile-dk8-korycin-10-s25`; po uzgodnieniu importu: slot heavy → `pwsh scripts/import-region.ps1 -Region dk8-korycin-10` → visual-qa High clear+overcast → przejazd szwów 09↔10↔11 w obie strony → zwolnienie slotu.
+
 ## tile-dk8-korycin-10-s25 · DK8 Katrynka → Korycin odcinek 9 (ADR 1011)
 
 - Krok 1–3. Kontekst, staging prywatny z cache F: (18/18 SHA OK, junctiony odpięte, pin NMT 2025), `build_region --offline-index` exit 0 (graf 22/22, 255 budynków, terrain 2049² missing=0, orto 8192² missing=0), `--check-route` OK (13 węzłów), sonda szwów: W Δ0,03 m (way 337082082), N Δ0,034 m (way 269734470); DK8 1415,3 m lanes 2 maxspeed 90; 1 most (way 269734472 44,5 m); tylko maxaxleload=11.5 w paśmie 300 m; 0 budów, 0 relacji zakazu.
