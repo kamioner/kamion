@@ -8999,3 +8999,6 @@ Dalej: $ Copy-Item F:\kamion-archiwum\cache-prep\dk19-sokolka-13\Data\raw\* Data
 
 ## tile-dk19-sokolka-13-s25 — Cache skopiowany, zgodność SHA-256 z manifestami dla 15 plików
 Dalej: $ wgpy.cmd tools/worldgen/ingest.py --region dk19-sokolka-13
+
+## tile-dk19-sokolka-13-s25 — Offline ingest przez zaakceptowany indeks, build_region zakończony
+Dalej: $ Get-Content Data/Regions/dk19-sokolka-13/roads.graph.json
