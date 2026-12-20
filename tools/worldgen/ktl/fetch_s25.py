@@ -104,7 +104,16 @@ if __name__=='__main__':
             p=Path(f['local_path'])
             if p.exists() and p.stat().st_size==f['size_bytes']:files[p.stem.split('_',2)[2]]=f
     todo=[item for item in jobs.items() if item[0] not in files]
-    with ThreadPoolExecutor(4) as pool:
+    if 'sample' in sys.argv:
+        import random
+        logs=json.loads((out/'logs.json').read_text())
+        rows=json.loads((out/'before.json').read_text())
+        wanted={t:set(rows[t][0][4:].split(',')) for t in sorted(logs.keys() & rows.keys())}
+        sample=random.Random(20261220).sample([t for t,v in wanted.items() if v<=jobs.keys()],10)
+        (out/'sample.txt').write_text('\n'.join(sample)+'\n')
+        selected=set.union(*(wanted[t] for t in sample))
+        todo=[item for item in todo if item[0] in selected]
+    with ThreadPoolExecutor(6) as pool:
         for i in range(0,len(todo),20):
             free=shutil.disk_usage(raw).free
             if free<20_000_000_000:sys.exit('disk reserve')
@@ -116,3 +125,4 @@ if __name__=='__main__':
             if files:save('nmt',[files[k] for k in sorted(files)])
             if 'probe' in sys.argv:break
     log('done',len(files),sum(f['size_bytes'] for f in files.values()))
+
