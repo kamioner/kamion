@@ -1,0 +1,290 @@
+{
+ "bodies": [
+  {
+   "area_m2": 230,
+   "kind": "woda stojąca",
+   "name": null,
+   "src": "bdot10k:OT_PTWP_A:0dd93b7e-3579-11ef-9919-480fcf3c9bd7:0"
+  },
+  {
+   "area_m2": 252,
+   "kind": "woda stojąca",
+   "name": null,
+   "src": "bdot10k:OT_PTWP_A:0de06765-3579-11ef-a95a-480fcf3c9bd7:0"
+  },
+  {
+   "area_m2": 275,
+   "kind": "woda stojąca",
+   "name": null,
+   "src": "bdot10k:OT_PTWP_A:0dea0469-3579-11ef-820d-480fcf3c9bd7:0"
+  },
+  {
+   "area_m2": 216,
+   "kind": "woda stojąca",
+   "name": null,
+   "src": "bdot10k:OT_PTWP_A:0e06b445-3579-11ef-8682-480fcf3c9bd7:0"
+  },
+  {
+   "area_m2": 22213,
+   "kind": "woda płynąca",
+   "name": "Ślina",
+   "src": "bdot10k:OT_PTWP_A:0e3194aa-3579-11ef-9958-480fcf3c9bd7:0"
+  },
+  {
+   "area_m2": 16,
+   "kind": "woda płynąca",
+   "name": "Ślina",
+   "src": "bdot10k:OT_PTWP_A:0e3194aa-3579-11ef-9958-480fcf3c9bd7:1"
+  },
+  {
+   "area_m2": 829,
+   "kind": "woda stojąca",
+   "name": null,
+   "src": "bdot10k:OT_PTWP_A:0e63a136-3579-11ef-b50d-480fcf3c9bd7:0"
+  },
+  {
+   "area_m2": 229,
+   "kind": "water",
+   "name": null,
+   "src": "osm:way/485376920:0"
+  },
+  {
+   "area_m2": 714,
+   "kind": "pond",
+   "name": null,
+   "src": "osm:way/587431524:0"
+  }
+ ],
+ "carve": {
+  "bank_nodes_lowered": 16601,
+  "bed_lowered_m_max": 2.45,
+  "bed_nodes": 22595,
+  "lip_nodes_raised": 288,
+  "water_nodes_kept_by_road": 0
+ },
+ "profiles": [
+  {
+   "kind": "river",
+   "len_m": 2504,
+   "level_first_m": 113.95,
+   "level_last_m": 111.26,
+   "name": "Ślina",
+   "raw_min_max_m": [
+    111.25,
+    113.98
+   ],
+   "reversed": false,
+   "src": "osm:way/179606279:0",
+   "stations": 501
+  },
+  {
+   "kind": "stream",
+   "len_m": 172,
+   "level_first_m": 112.96,
+   "level_last_m": 111.9,
+   "name": null,
+   "raw_min_max_m": [
+    111.87,
+    112.96
+   ],
+   "reversed": true,
+   "src": "bdot10k:OT_SWRS_L:69873bd7-3579-11ef-9f94-480fcf3c9bd7:0",
+   "stations": 35
+  },
+  {
+   "kind": "river",
+   "len_m": 36,
+   "level_first_m": 112.75,
+   "level_last_m": 112.69,
+   "name": "Ślina",
+   "raw_min_max_m": [
+    112.69,
+    112.94
+   ],
+   "reversed": false,
+   "src": "bdot10k:OT_SWRS_L:698e67b8-3579-11ef-870a-480fcf3c9bd7:0",
+   "stations": 8
+  },
+  {
+   "kind": "stream",
+   "len_m": 1000,
+   "level_first_m": 113.36,
+   "level_last_m": 112.2,
+   "name": null,
+   "raw_min_max_m": [
+    112.15,
+    115.5
+   ],
+   "reversed": false,
+   "src": "bdot10k:OT_SWRS_L:69a8a67e-3579-11ef-b5e2-480fcf3c9bd7:0",
+   "stations": 200
+  },
+  {
+   "kind": "river",
+   "len_m": 2459,
+   "level_first_m": 113.96,
+   "level_last_m": 111.26,
+   "name": "Ślina",
+   "raw_min_max_m": [
+    111.25,
+    113.97
+   ],
+   "reversed": false,
+   "src": "bdot10k:OT_SWRS_L:69afd26d-3579-11ef-a33d-480fcf3c9bd7:0",
+   "stations": 492
+  },
+  {
+   "kind": "stream",
+   "len_m": 570,
+   "level_first_m": 116.56,
+   "level_last_m": 113.6,
+   "name": null,
+   "raw_min_max_m": [
+    113.58,
+    117.59
+   ],
+   "reversed": false,
+   "src": "bdot10k:OT_SWRS_L:69b48d61-3579-11ef-8beb-480fcf3c9bd7:0",
+   "stations": 114
+  },
+  {
+   "kind": "stream",
+   "len_m": 65,
+   "level_first_m": 117.08,
+   "level_last_m": 116.58,
+   "name": null,
+   "raw_min_max_m": [
+    116.58,
+    117.29
+   ],
+   "reversed": false,
+   "src": "bdot10k:OT_SWRS_L:69bbb95a-3579-11ef-9374-480fcf3c9bd7:0",
+   "stations": 14
+  },
+  {
+   "kind": "stream",
+   "len_m": 13,
+   "level_first_m": 112.1,
+   "level_last_m": 112.1,
+   "name": null,
+   "raw_min_max_m": [
+    112.1,
+    113.85
+   ],
+   "reversed": true,
+   "src": "bdot10k:OT_SWRS_L:69bbb960-3579-11ef-bdba-480fcf3c9bd7:0",
+   "stations": 3
+  },
+  {
+   "kind": "stream",
+   "len_m": 214,
+   "level_first_m": 112.03,
+   "level_last_m": 112.03,
+   "name": null,
+   "raw_min_max_m": [
+    111.96,
+    112.09
+   ],
+   "reversed": false,
+   "src": "bdot10k:OT_SWRS_L:69cc5b3f-3579-11ef-8dc7-480fcf3c9bd7:0",
+   "stations": 43
+  },
+  {
+   "kind": "stream",
+   "len_m": 1176,
+   "level_first_m": 117.19,
+   "level_last_m": 113.29,
+   "name": null,
+   "raw_min_max_m": [
+    113.28,
+    117.28
+   ],
+   "reversed": false,
+   "src": "bdot10k:OT_SWRS_L:69e699f0-3579-11ef-a3bb-480fcf3c9bd7:0",
+   "stations": 236
+  }
+ ],
+ "region": "s8-zambrow-03",
+ "schema": "truck-sim-pl/water-qa/1",
+ "seams": [
+  {
+   "edge": "N",
+   "level_m": 111.443,
+   "nodes": 8,
+   "own_m": [
+    111.26,
+    111.26
+   ]
+  },
+  {
+   "edge": "S",
+   "level_m": 114.023,
+   "nodes": 12,
+   "own_m": [
+    113.942,
+    113.952
+   ]
+  }
+ ],
+ "sheet": {
+  "area_m2": 31369,
+  "triangles": 10713
+ },
+ "shore": {
+  "bar_nodes": 1033,
+  "bay_nodes": 3388
+ },
+ "skipped": [
+  {
+   "src": "osm:way/561329734:0",
+   "why": "intermittent=yes"
+  },
+  {
+   "src": "osm:way/561329737:0",
+   "why": "intermittent=yes"
+  },
+  {
+   "src": "osm:way/561329738:0",
+   "why": "intermittent=yes"
+  },
+  {
+   "src": "osm:way/582896775:0",
+   "why": "intermittent=yes"
+  }
+ ],
+ "still_levels": [
+  {
+   "at_local_en": [
+    706.4,
+    500.8
+   ],
+   "level_m": 115.82,
+   "nodes": 289
+  },
+  {
+   "at_local_en": [
+    -431.1,
+    -118.6
+   ],
+   "level_m": 112.54,
+   "nodes": 269
+  },
+  {
+   "at_local_en": [
+    -223.4,
+    -503.3
+   ],
+   "level_m": 114.34,
+   "nodes": 890
+  },
+  {
+   "at_local_en": [
+    617.9,
+    -542.6
+   ],
+   "level_m": 117.03,
+   "nodes": 361
+  }
+ ],
+ "water_nodes": 25713
+}

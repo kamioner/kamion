@@ -1,0 +1,12 @@
+{
+  "schema": "truck-sim-pl/junction-checks/1",
+  "provenance": "authored_override (ADR 1049): szwy, mosty S8, węzeł na krawędzi E i rz. Ślina w kaflu s8-zambrow-03 porównane z ortofoto GUGiK 2024 (tools/worldgen/qa/junction_topview.py).",
+  "junctions": [
+    {"id": "j1_seam_e_interchange", "center_2180": [746070.0, 590775.0], "size_m": 420, "note": "Szew E z s8-zambrow-02 (x=746251), obie jezdnie S8 i węzeł (łącznice motorway_link)"},
+    {"id": "j2_bridge_543211010", "center_2180": [745384.0, 590549.9], "size_m": 220, "note": "Para mostów S8 way 543211010/543211013 (32.8/32.5 m)"},
+    {"id": "j3_slina_bridge", "center_2180": [744726.7, 590338.0], "size_m": 260, "note": "Para mostów S8 way 519307027/519307024 nad rz. Ślina (50.2/48.5 m)"},
+    {"id": "j4_viaduct_519307021", "center_2180": [744271.7, 590186.7], "size_m": 220, "note": "Para wiaduktów S8 way 519307021/519307019 (20.2/18.1 m)"},
+    {"id": "j5_seam_w", "center_2180": [744360.0, 590151.0], "size_m": 380, "note": "Szew W z s8-zambrow-04 (x=744203), obie jezdnie S8 + tertiary/unclassified"},
+    {"id": "j6_tile_s8_overview", "center_2180": [745227.0, 590079.0], "size_m": 2048, "note": "Cały kafel s8-zambrow-03 (2048x2048 m), S8 i rz. Ślina"}
+  ]
+}
