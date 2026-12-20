@@ -91,6 +91,8 @@ namespace Game.UI.Navigation
         Skins.DispatchBoard m_Board;
         readonly Skins.DispatchModel m_Dispatch = new Skins.DispatchModel();
 
+        public Func<string, (string client, decimal? paymentPln)> OfferTerms { get; set; }
+
         bool SyncDispatch() => m_Dispatch.Sync(m_Nav.TripIds, m_Nav.TripLabels, m_Nav.Trip?.Id,
             m_Nav.CargoOfferStatus ?? m_Nav.Trip?.Label ?? NavText.TripNone, m_Nav.RequestTrip);
 
@@ -102,7 +104,7 @@ namespace Game.UI.Navigation
             SyncDispatch();
             m_Dispatch.Select(null);
             DrawMap(Skins.SkinCatalog.Current);
-            m_Board = new Skins.DispatchBoard(m_Dispatch, ReturnToMap, m_Canvas?.Texture, m_Nav);
+            m_Board = new Skins.DispatchBoard(m_Dispatch, ReturnToMap, m_Canvas?.Texture, m_Nav, OfferTerms);
             GetComponent<GraphicRaycaster>().enabled = false;
             m_UiCanvas.enabled = false;
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
@@ -475,6 +477,8 @@ namespace Game.UI.Navigation
         }
 
         /// <summary>ADR 0302: next destination of the multi-tile trip (the corridor trips, then none).</summary>
+        NavTripsData m_OrdinaryTrips;
+
         public void CycleTrip()
         {
             var ids = m_Nav.TripIds;
@@ -482,7 +486,10 @@ namespace Game.UI.Navigation
             int cur = m_Nav.Trip != null ? System.Array.IndexOf(ids, m_Nav.Trip.Id) : ids.Length;
             // Pickup offers expire on departure. Keep the current trip until explicitly cleared.
             if (cur < 0) return;
+            // The GPS shortcut may only start catalogued ordinary routes.
+            m_OrdinaryTrips ??= NavTripsData.LoadDefault();
             int next = (cur + 1) % (ids.Length + 1);
+            while (next < ids.Length && m_OrdinaryTrips.Find(ids[next]) == null) next++;
             m_Nav.RequestTrip(next < ids.Length ? ids[next] : null);
             m_StateKey = int.MinValue;
             m_Dirty = true;
@@ -513,7 +520,11 @@ namespace Game.UI.Navigation
             if (!m_Visible) return;
             if (m_Board != null)
             {
-                if (SyncDispatch()) m_Board.Refresh();
+                if (SyncDispatch())
+                {
+                    if (m_Dispatch.Accepted) ReturnToMap();
+                    else m_Board.Refresh();
+                }
                 return;
             }
             int key = StateKey();
