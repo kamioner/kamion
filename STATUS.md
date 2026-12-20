@@ -1,3 +1,9 @@
+## tile-dk65-grajewo-16-s25 · DK65 Mońki – Grajewo, odcinek 16 (ADR 0995)
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, ADR 0203/0166/0209/0960 oraz plan Data/Plans/d67-etap3/PLAN.md. Izolacja: Data/raw/{gugik,osm,derived} to junctiony do main; main derived/generated dk65-grajewo-16 nie istnieje. Region definition_only, 4 pliki zlecone, brak sources.authored.json. Cache F:\kamion-archiwum\cache-prep\dk65-grajewo-16 zawiera OSM+NMT+orto+paczki 2004. Sąsiedzi 15 i 17: NMT/orto 2025 — brak szwu roczników. Junctionów nie ruszano.
+- Krok 2. CheckOnly 12/12 SHA+size zgodne z manifestami. Odpięto junctiony gugik/osm/derived (rmdir, main nietknięty). Skopiowano 12 plików z cache F: do prywatnego Data/raw + kesz OSM pkl z main (101898964 B). Pozostałe junctiony nadal wskazują main, nie F:. Brak sources.authored.json — bez pinu NMT.
+- NASTĘPNY KROK: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region dk65-grajewo-16
+
 ## codex-g121-b9706-s25 · B-9706 Nacisk na skrzynie
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S116.md (B-9706) oraz CargoFit.cs. Brak TableTennisCrateMass i B9706Tests.
