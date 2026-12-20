@@ -9014,3 +9014,7 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 ### codex-petla-03-s25 · D105
 Obie skórki czekają na zgodny Trip.Id. GPS filtruje katalog tras. Brak źródła klienta i kwoty w NavTripData, dodano OfferTerms.
 Następny krok: dotnet test tools/loop-runner/Tests/LoopTests.csproj -c Release
+
+### codex-petla-03-s25 · sprawdzenie offline
+Roslyn UI i Petla03Tests OK, rejestrator 10/10, LoopTests 38/38, GIS 77/77. Test PlayMode i obrazy czekają na odbiór.
+Następny krok po integracji dla lidera: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-petla-03-s25

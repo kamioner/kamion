@@ -17,8 +17,9 @@ namespace Game.UI.Skins
                 Client = string.IsNullOrWhiteSpace(client) ? "brak danych" : client;
                 Destination = destination;
                 Freight = freight;
-                Amount = paymentPln?.ToString("N2", System.Globalization.CultureInfo.GetCultureInfo("pl-PL"))
-                    + (paymentPln.HasValue ? " zł" : "brak danych");
+                Amount = paymentPln.HasValue
+                    ? paymentPln.Value.ToString("N2", System.Globalization.CultureInfo.GetCultureInfo("pl-PL")) + " zł"
+                    : "brak danych";
             }
         }
 
@@ -59,6 +60,13 @@ namespace Game.UI.Skins
             if (pending != null) return;
             if (id != Selected) rejection = null;
             Selected = Array.IndexOf(Ids, id) >= 0 ? id : null;
+        }
+
+        public static string NextRoute(string[] ids, int current, Predicate<string> ordinary)
+        {
+            for (int i = (current + 1) % (ids.Length + 1); i < ids.Length; i++)
+                if (ordinary(ids[i])) return ids[i];
+            return null;
         }
 
         // RequestTrip returns void. Sync observes the actual trip after the synchronous request.
@@ -199,6 +207,11 @@ namespace Game.UI.Skins
             var termsLabel = new Label { name = "terms" };
             termsLabel.style.width = Length.Percent(99);
             confirm.parent.Insert(confirm.parent.IndexOf(confirm), termsLabel);
+            // A rejection can arrive between the two presses of a double click.
+            confirm.RegisterCallback<PointerDownEvent>(e =>
+            {
+                if (e.clickCount > 1) e.StopImmediatePropagation();
+            }, TrickleDown.TrickleDown);
             confirm.clicked += () =>
             {
                 if (!model.Confirm()) return;
@@ -218,7 +231,7 @@ namespace Game.UI.Skins
                 var row = SkinCatalog.Current.Fragment("Departure");
                 row.Q<Label>("order").text = (i + 1).ToString("00");
                 row.Q<Label>("direction").text = i < model.Labels.Length ? model.Labels[i] : id;
-                row.Q<Label>("service").text = station?.Job(id) != null ? "Przewóz" : "Trasa";
+                row.Q<Label>("service").text = model.ReadOffer?.Invoke(id) != null ? "Przewóz" : "Trasa";
                 b.Add(row);
                 choices.Add(b);
                 if (id == model.Selected) { selected = b; b.AddToClassList("selected"); }
