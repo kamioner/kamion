@@ -1,0 +1,31 @@
+{
+ "bounds": [
+  736011.0,
+  632063.0,
+  738059.0,
+  634111.0
+ ],
+ "file": "Data/raw/derived/dk65-grajewo-12/ortho_0p25m.tif",
+ "in_git": false,
+ "res_m": 0.25,
+ "sha256": "ea3ac3ce3671fd95d826b376420c06392068acfa8b789979c942427c7e8eadb2",
+ "size_px": [
+  8192,
+  8192
+ ],
+ "source_crs": [
+  "EPSG:2180"
+ ],
+ "source_manifest": "wave-offline-orto-dk65-grajewo-12",
+ "source_mask": {
+  "missing_pixels": 0,
+  "total_pixels": 67108864
+ },
+ "source_res_m": [
+  [
+   0.25,
+   0.25
+  ]
+ ],
+ "use": "visual reference + alignment QA only (docs/05 §3); never a game texture"
+}

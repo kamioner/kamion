@@ -1,0 +1,41 @@
+pickle keys: ['buildings', 'landuse', 'points', 'roads']
+OSM roads intersecting tile: 16
+by highway: Counter({'track': 13, 'primary': 2, 'unclassified': 1})
+by ref: Counter({'65': 2})
+DK65 ways: [(23356619, '65', 'primary', None, '90', '10'), (58807380, '65', 'primary', None, '90', '10')]
+way 58807380 present: True ('65', 'primary', None)
+way 23356619 present: True ('65', 'primary', None)
+== HGV/zakazy/bridge/construction/rail on tile roads ==
+  w23356619 primary 65 None lanes= None bridge= None maxaxleload= 10 hgv= None maxweight= None maxheight= None construction= None maxspeed= 90 flags= ['maxaxleload']
+  w58807380 primary 65 None lanes= None bridge= None maxaxleload= 10 hgv= None maxweight= None maxheight= None construction= None maxspeed= 90 flags= ['maxaxleload']
+  w104387263 track None None lanes= None bridge= None maxaxleload= None hgv= None maxweight= None maxheight= None construction= None maxspeed= None flags= []
+  w160662623 track None None lanes= None bridge= None maxaxleload= None hgv= None maxweight= None maxheight= None construction= None maxspeed= None flags= []
+  w297063820 track None None lanes= None bridge= None maxaxleload= None hgv= None maxweight= None maxheight= None construction= None maxspeed= None flags= []
+  w297063828 track None None lanes= None bridge= None maxaxleload= None hgv= None maxweight= None maxheight= None construction= None maxspeed= None flags= []
+  w297063836 track None None lanes= None bridge= None maxaxleload= None hgv= None maxweight= None maxheight= None construction= None maxspeed= None flags= []
+  w767086103 track None None lanes= None bridge= None maxaxleload= None hgv= None maxweight= None maxheight= None construction= None maxspeed= None flags= []
+  w767402761 unclassified None None lanes= None bridge= None maxaxleload= None hgv= None maxweight= None maxheight= None construction= None maxspeed= None flags= []
+  w767402765 track None None lanes= None bridge= None maxaxleload= None hgv= None maxweight= None maxheight= None construction= None maxspeed= None flags= []
+  w767402768 track None None lanes= None bridge= None maxaxleload= None hgv= None maxweight= None maxheight= None construction= None maxspeed= None flags= []
+  w767402769 track None None lanes= None bridge= None maxaxleload= None hgv= None maxweight= None maxheight= None construction= None maxspeed= None flags= []
+  w1221543008 track None None lanes= None bridge= None maxaxleload= None hgv= None maxweight= None maxheight= None construction= None maxspeed= None flags= []
+  w1552453732 track None None lanes= None bridge= None maxaxleload= None hgv= None maxweight= None maxheight= None construction= None maxspeed= None flags= []
+  w1552453733 track None None lanes= None bridge= None maxaxleload= None hgv= None maxweight= None maxheight= None construction= None maxspeed= None flags= []
+  w1575794444 track None None lanes= None bridge= None maxaxleload= None hgv= None maxweight= None maxheight= None construction= None maxspeed= None flags= []
+no railways/rail layer in pickle
+OSM buildings in tile: 2
+OSM landuse in tile: Counter()
+graph nodes: 5 edges: 3
+ node Bw23356619:1204342365-7015605967:0e 736020.354 634111.0 boundary= True degree= 1 z= 115.89
+ node Bw58807380:504662421-1204342365:0s 738059.0 632118.29 boundary= True degree= 1 z= 114.06
+ node Bw767402761:3009044014-7165112142:0s 738059.0 633195.601 boundary= True degree= 1 z= 110.38
+ node n1204342365 736964.442 632712.001 boundary= None degree= 2 z= 113.45
+ node n7165112142 738044.521 633181.158 boundary= None degree= 1 z= 110.87
+ edge w23356619:1204342365-7015605967 way 23356619 len 1740.581 {'design_clearance_m': 4.5, 'highway': 'primary', 'lanes': 2, 'maxaxleload': '10', 'maxspeed': 90, 'oneway': 'no', 'ref': '65', 'surface': 'asphalt', 'turn:lanes': None, 'width': 7.0}
+ edge w58807380:504662421-1204342365 way 58807380 len 1245.5 {'design_clearance_m': 4.5, 'highway': 'primary', 'lanes': 2, 'maxaxleload': '10', 'maxspeed': 90, 'oneway': 'no', 'ref': '65', 'surface': 'asphalt', 'turn:lanes': None, 'width': 7.0}
+ edge w767402761:3009044014-7165112142 way 767402761 len 20.451 {'design_clearance_m': 4.5, 'highway': 'unclassified', 'lanes': 2, 'maxspeed': 50, 'oneway': 'no', 'surface': 'unpaved', 'width': 5.0}
+terrain missing 0 stats {'max': 117.76, 'mean': 111.912, 'min': 108.14} manifest wave-offline-nmt-dk65-grajewo-12
+ortho missing {'missing_pixels': 0, 'total_pixels': 67108864} size [8192, 8192] manifest wave-offline-orto-dk65-grajewo-12
+buildings.geojson features: 2
+  bld bdot:728858b2-5b0f-11ef-8046-b8ca3aa2e5c2 budynek gospodarczy 4.5 bdot10k bdot10k_storeys
+  bld bdot:72c95951-5b0f-11ef-a829-b8ca3aa2e5c2 leśniczówka 7.5 bdot10k bdot10k_storeys
