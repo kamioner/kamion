@@ -8985,3 +8985,5 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 - Następny krok dla lidera: `git merge --no-ff codex-g126-b10207-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (XML dla `Game.Tests.EditMode.B10207Tests`, 6 przypadków).
 B-10812 WIP — model objazdu i kontrola CargoFit, 4 stany po dopuszczeniu palet.
 Następnie: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g132-b10812-s25\proba --no-restore
+B-10812 WIP — 7 przypadków NUnit EditMode, projekt konsoli w dowodach.
+Następnie po przygotowaniu kopii: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g132-b10812-s25\proba
