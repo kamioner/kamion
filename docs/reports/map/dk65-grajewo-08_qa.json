@@ -1,0 +1,117 @@
+{
+ "region": "dk65-grajewo-08",
+ "bbox": [
+  740107,
+  627967,
+  742155,
+  630015
+ ],
+ "terrain": {
+  "max": 128.9,
+  "mean": 110.172,
+  "min": 106.2,
+  "missing_samples": 0,
+  "slope_deg_p50": 3.17,
+  "slope_deg_p99": 29.47,
+  "route_ground_min_max_m": [
+   110.31,
+   110.9
+  ]
+ },
+ "graph": {
+  "nodes": 16,
+  "edges": 17,
+  "length_km": 6.9,
+  "length_by_class_m": {
+   "primary": 475,
+   "service": 6375,
+   "unclassified": 53
+  },
+  "boundary_nodes": 7,
+  "weak_components": 2,
+  "largest_component_nodes": 12,
+  "small_components": [
+   [
+    "Bw272699574:1134847077-728738139:0e",
+    "Bw272699574:13504853168-1134847077:0s",
+    "Bw98071491:1134847077-1134844734:0e",
+    "..."
+   ]
+  ],
+  "strong_largest_nodes": 12,
+  "degree_hist": {
+   "1": 7,
+   "3": 9
+  },
+  "dangling_non_boundary_nodes": 0,
+  "zero_length_edges": [],
+  "sharp_vertices_gt100deg": [],
+  "sharp_count": 0,
+  "bridges": 0,
+  "bridge_without_layer": [],
+  "low_confidence_counts": {
+   "design_clearance_m": 17,
+   "lanes": 15,
+   "maxspeed": 15,
+   "surface": 8,
+   "turn:lanes": 2
+  },
+  "major_coverage_by_length_osm": {
+   "lanes": 1.0,
+   "maxspeed": 1.0,
+   "surface": 1.0,
+   "turn:lanes": 0.0
+  },
+  "major_length_m": 475,
+  "route_coverage_by_length_osm": {
+   "lanes": 1.0,
+   "maxspeed": 1.0,
+   "surface": 1.0,
+   "turn:lanes": 0.0
+  },
+  "route_length_m": 474.9,
+  "route_edges": 2,
+  "width_from": {
+   "bdot10k": 9
+  },
+  "bdot10k_matched_edges": 9,
+  "bdot10k_width_per_osm_lane_major_m": {
+   "p10": 3.52,
+   "p50": 3.58,
+   "p90": 3.63,
+   "n": 2
+  },
+  "width_osm_vs_bdot10k_disagree_gt2m": []
+ },
+ "buildings": {
+  "count": 1,
+  "height_source": {
+   "gugik_lod1_2024": 1
+  },
+  "footprint_source": {
+   "bdot10k": 1
+  },
+  "roof_only": 0,
+  "lod1_minus_lod2_m": {
+   "n": 1,
+   "p10": -0.3,
+   "p50": -0.3,
+   "p90": -0.3
+  },
+  "height_m": {
+   "p50": 6.89,
+   "max": 6.89
+  }
+ },
+ "alignment": {
+  "method": "see tools/worldgen/qa_report.py docstring",
+  "ortho": "wave-offline-orto-dk65-grajewo-08",
+  "edges_tested": [],
+  "results": []
+ },
+ "png_bytes": {
+  "dk65-grajewo-08_hillshade_roads.png": 382213,
+  "dk65-grajewo-08_buildings_height_source.png": 71034,
+  "dk65-grajewo-08_roads_confidence.png": 83667
+ }
+}
