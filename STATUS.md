@@ -8962,3 +8962,5 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 Następny krok po dodaniu testów — `dotnet run --project artifacts/codex-g129-b10501-s25/proba`.
 B-10501 — dodano 6 przypadków NUnit i kopie do próby offline.
 Następny krok — `dotnet run -c Release --project artifacts/codex-g129-b10501-s25/proba`.
+B-10501 — offline 6/6, 62 asercje, GIS 77/77. Raport artifacts/codex-g129-b10501-s25/WYNIKI.md. Unity UNVERIFIED.
+Następny krok lidera po scaleniu fali — `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` i kontrola XML.
