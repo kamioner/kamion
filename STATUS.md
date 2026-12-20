@@ -9017,3 +9017,6 @@ Dalej: $ wgpy.cmd tools/worldgen/qa/junction_topview.py --region dk19-sokolka-13
 
 ## tile-dk19-sokolka-13-s25 — Via na n5476342305 usuwa nawrót, dodano QA mostu i manifest tła
 Dalej: $ wgpy.cmd tools/worldgen/roads/build_world.py --region dk19-sokolka-13 --check-route
+
+## tile-dk19-sokolka-13-s25 — Powtórzono budowę po korekcie via
+Dalej: $ wgpy.cmd scripts/export-route.py --region dk19-sokolka-13
