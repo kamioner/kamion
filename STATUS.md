@@ -8963,3 +8963,5 @@ Dodano JudoMatLift, walidację pełnej kolejki i podział do pierwszej blokady p
 Następny krok — `Copy-Item game/Assets/_Project/Gameplay/JudoMatLift.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g129-b10508-s25/proba/`
 Przygotowano 7 przypadków NUnit B10508Tests i kopie modelu oraz CargoFit. Unity UNVERIFIED.
 Następny krok — `dotnet run --project artifacts/codex-g129-b10508-s25/proba` po utworzeniu próby.
+Offline .NET 10.0.404 — 7 przypadków, 74/74 asercje. GIS 77/77. Oba GUID unikalne. Dowody w artifacts/codex-g129-b10508-s25/.
+Następny krok lidera po scaleniu fali — `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` i kontrola XML Game.Tests.EditMode.B10508Tests (7).
