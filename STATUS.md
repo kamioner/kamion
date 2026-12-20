@@ -1,3 +1,10 @@
+## tile-dk8-korycin-11-s25 · DK8 Katrynka → Korycin, odcinek 11
+
+- Krok 1. Docs/ADR/plan przeczytane; inspekcja regionu i cache F:.
+- Krok 2. Staging prywatny: CheckOnly 18/18 SHA OK + kesz OSM; junctiony gugik/osm/derived odpięte, 18 plików + pkl skopiowane do prywatnego Data/raw (stage.log).
+- Krok 3. sources.authored.json pin nmt_year=2025 (ADR 0209, wszystkie godła 2025). ingest rc 1 "accepted offline index"; build_region --offline-index EXIT 0: 8 węzłów / 5 krawędzi, 74 budynki, NMT missing_samples=0 (131,37–160,79 m, kotwica z=137,14), orto missing_pixels=0 (8192²). check-route OK (4 węzły). qa_probe: DK8 = way 269734470, 1 krawędź 349,1 m, lanes 2, maxspeed 90, oneway=no; szwy S (772785.1 617727.0) Δ0,034 m i E (772875.0 618064.3) Δ0,003 m = plan; route_endpoints Δ0,0; pas 300 m: tylko maxaxleload=11.5; 0 mostów na DK8, 0 construction/proposed, 0 relacji zakazu; rejestr bez flag rail/water.
+- Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-dk8-korycin-11-s25
+
 ## tile-dk8-korycin-08-s25 · DK8 Katrynka → Korycin odcinek 7 (ADR 1009)
 
 - Krok 1. Kontekst przeczytany: CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06, ADR 0203/0166/0209/0960, `Data/Plans/d67-etap5/PLAN.md` + queue/szwy/arkusze/pokrycie/paczki-powiatowe. Region `dk8-korycin-08` = definition_only, bbox [772875 613631 774923 615679], kotwica 773899 614655, TERYT 2008 + extra 2002.
