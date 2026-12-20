@@ -8928,3 +8928,4 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 - Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML dla Game.Tests.EditMode.B9806Tests, 6 przypadków).
 
 - B-11010 model gotowy. Dalej `dotnet build C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g134-b11010-s25\proba` po dodaniu prób.
+- B-11010 dodano 6 prób EditMode. Dalej `dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g134-b11010-s25\proba`.
