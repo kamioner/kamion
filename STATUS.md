@@ -8996,3 +8996,6 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 ## tile-dk19-sokolka-13-s25 — Odpięto lokalne junctiony derived, osm i gugik. Brak generated
 Dalej: $ Copy-Item F:\kamion-archiwum\cache-prep\dk19-sokolka-13\Data\raw\* Data/raw -Recurse -Force
+
+## tile-dk19-sokolka-13-s25 — Cache skopiowany, zgodność SHA-256 z manifestami dla 15 plików
+Dalej: $ wgpy.cmd tools/worldgen/ingest.py --region dk19-sokolka-13
