@@ -8961,3 +8961,6 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 ### codex-g127-b11114-s25 · B-11114
 Model rozlicza kaucje w groszach i odrzuca powtórne zwroty. Następny krok po dodaniu prób offline
 `dotnet run --project artifacts/codex-g127-b11114-s25/proba`
+
+B-11114 · Dodano 6 przypadków NUnit EditMode. Następna próba offline
+dotnet run --project artifacts/codex-g127-b11114-s25/proba
