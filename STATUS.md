@@ -8989,3 +8989,5 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 - Następnie przygotować testy i próbę przez `dotnet new console -o artifacts/codex-g133-b10910-s25/proba --no-restore`.
 - Dodano 5 przypadków NUnit, w tym wspólne domknięcie dwóch kategorii.
 - Następnie próba offline: `dotnet run --project artifacts/codex-g133-b10910-s25/proba`.
+- Offline 26/26 asercji, budżety 77/77. Raport artifacts/codex-g133-b10910-s25/WYNIKI.md. Unity UNVERIFIED.
+- Lider po scaleniu: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` i XML Game.Tests.EditMode.B10910Tests (5 przypadków).
