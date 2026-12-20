@@ -9050,3 +9050,14 @@ Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-k
 - Szwy: 02↔03 (x=748299) 5/5 węzłów dxy=0,0000 m dz=0,0 m (`w98072434` zgodny; `w98071895` unclassified ma szer. 5,0 m w 03 vs 7,0 m w 02); 03↔04 (y=625919) 5/5 węzłów dxy=0,0000 m dz=0,0 m, wszystkie `meta_eq=True` (`w407798960` zgodny). `route_endpoints` różnica 0,000000 m na obu szwach.
 - Trasa DK65: 813,964 m (6 krawędzi, 7 węzłów) w obie strony po `w98072434`, `w272699573` (`bridge=yes`, 18,0 m nad rowem `w272699556`), `w407798960`. `maxaxleload=10`, brak hgv/maxweight/maxheight/tuneli/budów/relacji `restriction` (0). Kolej: 0. Woda: 4 cieki (`w272699556` przecina DK65 pod mostem).
 - Następny krok: `pwsh -NoProfile -File artifacts\tile-dk65-grajewo-03-s25\run_world.ps1`
+
+## tile-dk65-grajewo-03-s25 — build_world i export-route
+- Heavy slot zajęty (2/5), `--check-route` OK w obu kierunkach (7 węzłów S→N i N→S; `route_endpoints.json` przywrócony bajt w bajt).
+- `build_world.py --region dk65-grajewo-03 --context --refresh-restrictions`: exit 0, **708,5 s**; 64 GLB (**424 MiB High / 157 MiB Low**), 103 łańcuchy / 40 skrzyżowań, 219 budynków (shed 153, house 57, office 9), far_field 53 813 High / 6 424 Low tris, ściany terenu >0,15 m: **0** (max 0,0), `road_consistency`: 9 `lane_blind_end` (**0 na trasie**), KRTG v2 8,3 KB (113 węzłów / 110 krawędzi, 0 relacji `restriction`).
+- `export-route.py --region dk65-grajewo-03`: 408 pkt, 815 m → `route_start.json`. Heavy slot zwolniony.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+## tile-dk65-grajewo-03-s25 — Testy, QA, ADR 0983 i oddanie
+- Testy budżetowe (`test_budget_0221`, `test_typology_0238`, `test_world_v31`, `test_hero_bridge`): **75 passed, 2 skipped (125,30 s)**. `qa_report.py` i `junction_topview.py` (8/8 widoków) obejrzane — oś DK65 na linii środkowej asfaltu, most `w272699573` i oba szwy zgodne z ortofoto. `route_obstacles`: **colliders 0 / visual 0** (`no_surface: 4`, wszystkie poza bbox ±1024 m).
+- Napisano `docs/adr/0983-dk65-grajewo-03.md` i `artifacts/tile-dk65-grajewo-03-s25/WYNIKI.md` (kopia w głównym `artifacts/`). Import Win64 i visual-qa High clear/overcast oczekują na lidera. Bez zmian `ProjectSettings/`, `Packages/`, `.asmdef`, `.meta`.
+- Następny krok dla lidera: `git merge --no-ff tile-dk65-grajewo-03-s25` i po uzgodnieniu import Win64 + visual-qa High clear/overcast + odbiór szwów 02↔03, 03↔04 i mostu `w272699573`.
