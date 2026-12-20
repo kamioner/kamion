@@ -1,3 +1,9 @@
+## codex-g125-b10110-s25 · B-10110 Otwarcie boiska meczowego
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S120.md (B-10110) oraz CargoFit.cs. Wzorzec: FloorballRinkRelease.cs + B9910Tests.cs.
+- Krok 2. Zapisano `game/Assets/_Project/Gameplay/HandballCourtRelease.cs` + `.meta` (GUID `e6e28717e6654fa3936c487dd2a26c32`) oraz `game/Assets/_Project/Tests/EditMode/B10110Tests.cs` + `.meta` (GUID `992e83bedbf74bd6b594d1d1b2a3051c`), 7 przypadków NUnit. Pierwsza minuta gotowości boiska po odbiorach częściowych; niegotowe boiska z brakującymi kategoriami; ostatnia dostawa może domknąć dwie kategorie naraz; CargoFit przed walidacją; kolejność zdarzeń w tej samej minucie; remisy wyjścia po ID ordinal.
+- Następny krok: próba offline .NET — skopiować model i CargoFit do `artifacts/codex-g125-b10110-s25/proba`, `dotnet build` + uruchomić asercje, potem WYNIKI.md.
+
 ## codex-g125-b10106-s25 · B-10106 Narzutki bramkarskie według partii
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S120.md (B-10106) oraz CargoFit.cs. Wzorzec: HandballBallSize.cs + B10102Tests.cs.
