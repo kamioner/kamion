@@ -8997,3 +8997,5 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 [dk19-sokolka-10] Izolacja raw i derived, brak generated, przegląd ADR i planu. Dalej: robocopy $cache\Data\raw Data\raw /E
 
 [dk19-sokolka-10] 17 zgodnych SHA, ingest rozpoznał indeks offline. Dalej: wgpy.cmd tools/worldgen/build_region.py --region dk19-sokolka-10 --offline-index --output-root artifacts/private
+
+[dk19-sokolka-10] NMT 158,84 m, graf DK19 i kamery szwów. Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region dk19-sokolka-10 --check-route
