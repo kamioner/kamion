@@ -84,3 +84,7 @@ Na D nie znaleziono kamion-archive ani kamion-backup.
 - C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a492e5af856a32ed3\game\Library — 2878327423 B, chroniony
 - C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\win-build\game\Library — 18830890837 B, chroniony
 - E:\kamion-wt\build12-s25\game\Library — 48942055242 B, chroniony
+
+## Zakończone worktree
+
+Sprawdzono 66 zarejestrowanych worktree z końcowym exit=. Dla każdego git merge-base --is-ancestor względem main zwróciło 1. Usunięto 0 worktree i 0 gałęzi. Nie uruchamiano rmwt. Kontrola git worktree prune -n -v nie wykazała wpisów do usunięcia. Sprawdzono queue.txt i research-pending.txt. Plików /tmp/p i /tmp/p2 nie znaleziono.
