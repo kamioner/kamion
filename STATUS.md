@@ -1,7 +1,8 @@
 ## tile-dk65-grajewo-17-s25 · DK65 Mońki – Grajewo, odcinek 17
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06, ADR 0203/0166/0209/0960, plan d67-etap3. Gałąź `tile-dk65-grajewo-17-s25`. Junctiony `Data/raw/{gugik,osm,derived}` odpięte (rmdir, main nietknięty). Cache F: 12/12 SHA256+size zgodne z manifestami. Skopiowano do prywatnego `Data/raw`. `sources.authored.json` brak — bez pinu NMT. PBF pokrywa bbox (WGS84 lon 22.503–22.535, lat 53.557–53.576; extract N 53.66). Roczniki NMT/orto 2025, styki z 16 i 18 też 2025.
-- NASTĘPNY KROK: `cmd //c "C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools\worldgen\ingest.py --region dk65-grajewo-17"` potem `build_region.py --region dk65-grajewo-17 --offline-index`.
+- Krok 2. ingest exit 1 (accepted offline index). `build_region --offline-index` exit 0: 4 węzły / 3 krawędzie / 1 budynek; NMT 2049² missing=0 (116.4–135.4 m), kotwica z=127.78; orto 8192² missing=0. `--check-route` OK (3 węzły). Szwy: E 733963.000 639249.929 i N 733600.726 640255.000, delta 0.0 m, obie strony 1068.4 m. HGV: maxaxleload=10, brak hgv/maxweight/maxheight/bridge/construction. OSM rail: Rail Baltica + perony Podlasek (rejestr bez flagi rail).
+- NASTĘPNY KROK: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-dk65-grajewo-17-s25` potem `build_world.py --region dk65-grajewo-17 --context --refresh-restrictions`.
 
 ## codex-g121-b9706-s25 · B-9706 Nacisk na skrzynie
 
