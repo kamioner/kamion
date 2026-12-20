@@ -8960,3 +8960,6 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 B-10415 · Model raportu, walidacja i CargoFit. Doby od zera, null = brak płatności.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/PetanqueMidnightLedger.cs
+
+B-10415 · 6 przypadków NUnit EditMode, w tym 1439/1440 i obie sumy.
+Następny krok: Copy-Item game/Assets/_Project/Gameplay/PetanqueMidnightLedger.cs,game/Assets/_Project/Gameplay/CargoFit.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g128-b10415-s25/proba
