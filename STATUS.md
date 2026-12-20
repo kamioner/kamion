@@ -8950,3 +8950,5 @@ Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-a
 
 ### codex-g128-b10401-s25 — B-10401
 Model wspólnej puli, walidacja i powody odrzuceń. Następny krok `dotnet new console -o artifacts/codex-g128-b10401-s25/proba --no-restore`
+B-10401 — 6 przypadków NUnit EditMode przygotowanych do odbioru D107.
+Następny krok `dotnet add artifacts/codex-g128-b10401-s25/proba package NUnit --version 3.14.0 --no-restore`
