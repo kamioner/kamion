@@ -1,0 +1,72 @@
+{
+ "by_kind": {
+  "lane_blind_end": 2
+ },
+ "cases": [
+  {
+   "chain": "c:w1471753540:13504853196-13504853195",
+   "dist_from_stop_m": 24.1,
+   "e": 247.91,
+   "junction": "j:n13504853196",
+   "kind": "lane_blind_end",
+   "lane": 0,
+   "lanes_in": 1,
+   "lanes_out": 1,
+   "lat": 53.485955,
+   "lon": 22.7013118,
+   "n": -110.07,
+   "on_route": false,
+   "osm_ways": [
+    1471753540
+   ],
+   "to_chain": "c:w1471753542:13504853204-13504853199",
+   "turn_lanes": null,
+   "what": "verge_grass"
+  },
+  {
+   "chain": "c:w186190434:1134847281-13504853196",
+   "dist_from_stop_m": 10.7,
+   "e": 342.69,
+   "junction": "j:n1134847281",
+   "kind": "lane_blind_end",
+   "lane": 0,
+   "lanes_in": 1,
+   "lanes_out": 1,
+   "lat": 53.4868173,
+   "lon": 22.7028166,
+   "n": -9.04,
+   "on_route": false,
+   "osm_ways": [
+    186190434
+   ],
+   "to_chain": "c:w186190434:1134822448-1134847281",
+   "turn_lanes": null,
+   "what": "kerb"
+  }
+ ],
+ "count": 2,
+ "frame": "e, n = local metres (EPSG:2180 minus region origin); lat, lon = WGS84",
+ "on_route": {},
+ "params": {
+  "dz_m": 0.8,
+  "kerb_ring_m": 0.3,
+  "lane_inset_m": 0.45,
+  "outbound_end_margin_m": 1.0,
+  "outbound_probe_m": 3.0,
+  "prop_inset_m": 0.2,
+  "station_m": 2.0,
+  "through_deg": 35.0
+ },
+ "region": "dw670-01",
+ "route_band_m": 30.0,
+ "route_segments_s_m": null,
+ "schema": "truck-sim-pl/road-consistency-qa/1",
+ "stats": {
+  "approach_lanes": 67,
+  "kerb_tris": 17354,
+  "lane_samples": 19128,
+  "lane_samples_beyond_tile": 17,
+  "marking_tris": 568,
+  "props_checked": 242
+ }
+}
