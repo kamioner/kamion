@@ -8920,3 +8920,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 - Następny krok — `git worktree list --porcelain` i kontrola zakończonych katalogów Unity.
 - Uzupełniono instrukcję importu o trzy rewizje i SHA-256 manifestów. Cztery zestawy testów GIS przez wgpy.cmd, 77/77 OK.
 - Następny krok — `git worktree list --porcelain` i końcowy pomiar C/D/E.
+- Usunięto Library w zakończonym i scalonym codex-g119-b9506-s25 na E (dysk wskazany przez lidera, sprzętowo HDD). Runda 44 obsługuje pozostałości 062-099 po rmwt.
+- Następny krok — `Get-PhysicalDisk` i końcowy przegląd Library/Temp na SSD C i D.
