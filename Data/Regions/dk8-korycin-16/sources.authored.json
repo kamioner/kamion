@@ -1,0 +1,8 @@
+{
+ "provenance": "authored_override (mechanism of ADR 0209/0212): source pins of region dk8-korycin-16, read by ingest.py and build_region.py",
+ "pins": {
+  "nmt_year": "2025"
+ },
+ "reason": "The DK8 seam chain runs on NMT 2025; the wave-offline index of this tile (wave-offline-nmt-dk8-korycin-16) is the 2025 series on all four sheets, and the seam sheets N-34-95-C-a-4-4 / C-c-2-2 (E, x=772875, to dk8-korycin-15) and N-34-95-C-a-4-3 / C-a-4-4 (N, y=625919, to dk8-korycin-17) are byte-identical to the neighbour manifests (same local_path + sha256), so the shared edge column comes from the same files (ADR 0209). ORTO 2024 RGB 0.25 m on all four sheets. Use --offline-index.",
+ "verify": "stage-dk8-korycin-16.ps1 checks the seam godla against wave-offline-nmt-dk8-korycin-15.json and wave-offline-nmt-dk8-korycin-17.json; ingest.py exits with 'accepted offline index' for this tile - run build_region.py --offline-index"
+}
