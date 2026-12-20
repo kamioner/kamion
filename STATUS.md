@@ -8986,3 +8986,6 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 B-10706: model szczytu i dowozu, zwroty przed wydaniami. D107 offline.
 Nastepnie: Copy-Item game/Assets/_Project/Gameplay/BirdingRadioPeak.cs,game/Assets/_Project/Gameplay/CargoFit.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g131-b10706-s25/proba
+
+B-10706: NUnit i proba SDK, 4 przypadki, 30 asercji OK.
+Nastepnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
