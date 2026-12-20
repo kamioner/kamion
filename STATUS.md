@@ -9010,3 +9010,15 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 - Streaming: `s8` load+act p99 `9 124 ms`, `Ready_m` min 249 m, rebase p99 `5,29 ms`; `tykocin` load+act p99 **`21 312 ms`** (`World_tykocin_High_Tile`), `Ready_m` min **65 m**, `update_gap` max **16 508 ms** (`gcDelta=0/0/0`), rebase p99 `4,93 ms`; `resident_mb_est` max 1 525 MB (PASS ≤ 2 000). 0 błędów/wyjątków/`OverBudget`/`SAFETY reset`.
 - Testy offline: `wgpy.cmd -m pytest -q tools/pcperf/tests/test_pc_metrics.py tools/pcperf/tests/test_streaming_budgets.py` → **290 passed in 45.98s**. Raport: `artifacts/codex-audyt-fix-pomiar-s25/WYNIKI.md` (+ kopia w głównym `artifacts/`).
 - Następny krok dla lidera: `uv run --no-project python artifacts/codex-audyt-fix-pomiar-s25/measure_build12.py` (po deduplikacji PBR i izolowanym przebiegu `scripts/pc-metrics.ps1` z `-metrics` bez współbieżnego slotu heavy).
+
+### codex-ktl-eksport-021-s25 — kontrola zależności
+100 ID. HEAD nie zawiera Q4-08 ani 733f04305c (brak check_offline.py). Eksport wstrzymany.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ktl/export_batch.py --check --list-file artifacts/codex-ktl-eksport-021-s25/tiles.txt
+
+### codex-ktl-eksport-021-s25 — dane
+--check 3 READY, 97 BLOCKED (97 NMT, 68 także BDOT). Brak plików partii na F: przed kontrolą.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+### codex-ktl-eksport-021-s25 — raport
+77/77 testów, 0 eksportów. Lider musi zintegrować Q4-08 oraz aktualny plan przed eksportem.
+Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport-021-s25\WYNIKI.md
