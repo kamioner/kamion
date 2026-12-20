@@ -8986,3 +8986,6 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 B-10406: model szczytu i dowozu, CargoFit, walidacja i zwroty przed wydaniami.
 Następnie: Get-Content game/Assets/_Project/Gameplay/PetanqueRakePeak.cs (przygotowanie prób NUnit i .NET).
+
+B-10406: 11 przypadków NUnit, kopie źródeł do próby offline.
+Następnie: dotnet build artifacts/codex-g128-b10406-s25/proba -p:OutputType=Library
