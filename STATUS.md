@@ -1,3 +1,8 @@
+## tile-dk8-korycin-09-s25 · DK8 Katrynka → Korycin odcinek 8 (ADR 1010)
+
+- Krok 1. Kontekst przeczytany: CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06, ADR 0203/0166/0209/0960, `Data/Plans/d67-etap5/PLAN.md` + queue/szwy/arkusze/cache/pokrycie/paczki-powiatowe/hgv. Region `dk8-korycin-09` = definition_only, bbox [772875 615679 774923 617727], kotwica 773899 616703, TERYT 2011 + extra 2002 2008. Szwy: S z dk8-korycin-08 (773361.3 615679.0), W do dk8-korycin-10 (772875.0 616365.4) — zgodne z route_endpoints.json. Cache `F:\kamion-archiwum\cache-prep\dk8-korycin-09`: 16 plików (3 NMT 2025, 3 orto 2024, 9 paczek 2002/2008/2011, OSM podlaskie-261108.pbf). Wzorzec: gałąź tile-dk8-korycin-08-s25 (ADR 1009).
+- Następny krok: własny skrypt `artifacts/tile-dk8-korycin-09-s25/stage.ps1` (stage-podlasie.ps1 zna tylko podlaskie-NNN-NNN): CheckOnly SHA 16/16 z cache F:, potem odpięcie junctionów `Data/raw/{gugik,osm,derived}` i kopiowanie do prywatnego raw + kesz OSM pkl z main.
+
 ## codex-g125-b10106-s25 · B-10106 Narzutki bramkarskie według partii
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S120.md (B-10106) oraz CargoFit.cs. Wzorzec: HandballBallSize.cs + B10102Tests.cs.
