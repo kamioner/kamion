@@ -8947,3 +8947,6 @@ Następny krok: `git diff HEAD~4 --check`
 
 ### codex-audyt-fix-gra-s25 — Raport WYNIKI.md i trzy logi przekazane liderowi. Odbiór Unity zbiorczo D107.
 Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-audyt-fix-gra-s25`
+
+B-10614 | Model kaucji, 4 stany, limit na rakietę i kontrola bilansu.
+Dalej: Get-Content game/Assets/_Project/Gameplay/SquashLoanRacketBond.cs
