@@ -21,16 +21,19 @@ Powiązane: ADR 0203 (siatka kafli), ADR 0166 (potok regionu ≠ C), ADR 0209 (p
 |---|---|
 | staging cache F: | 12 plików, SHA 12/12 OK (hashes.csv) |
 | `build_region --offline-index` | EXIT 0; graf 9 węzłów / 7 krawędzi (DK8 trunk ×4, residential ×2, unclassified ×1), 73 budynki, terrain missing_samples=0 (z 123,52–178,98, śr. 139,78; margines 32 m), orto 8192² px 0,25 m missing_pixels=0 |
-| `build_world --context --refresh-restrictions` | EXIT 0, 565 s; 64 chunki GLB, 342 MiB High / 90 MiB Low; KRTG 1,3 KB (9 węzłów, 7 krawędzi, limit-tagged 4); ściany terenu >0,15 m: 0; road consistency: 0 na trasie; hero bridges: pusto |
+| `build_world --context --refresh-restrictions` | EXIT 0, 565 s; 64 chunki GLB, 342 MiB High / 90 MiB Low; KRTG 1,3 KB (9 węzłów, 7 krawędzi, limit-tagged 4); ściany terenu >0,15 m: 0; road consistency: 0 na trasie; hero bridges: pusto; kamery QA 12 (7 stacji trasy + orto_tile + 4 krawędzie) |
 | `--check-route` / export-route | OK (7 węzłów) / 1103 pkt, 2204,37 m |
-| testy budżetowe | patrz WYNIKI.md (tests.log) |
+| testy budżetowe | `test_budget_0221.py + test_typology_0238.py + test_world_v31.py + test_hero_bridge.py`: **77 passed in 84.81 s, EXIT 0** (tests.log) |
+| wizualna kontrola (GIS) | `junction_topview.py` (GLB vs ortofoto 2024, 6 checkpointów: oba szwy, 2 skrzyżowania, 2 stacje trasy) — oś DK8 i wjazdy zgodne z orto na wszystkich kadrach; PNG/JPG obejrzane: `artifacts/tile-dk8-korycin-02-s25/topview/` |
+| Unity import / visual-qa | **OCZEKUJĄCE** — batchmode Unity na main jest obecnie zablokowany błędami kompilacji w cudzych plikach testowych EditMode (B3110/B3209 CS1503, B6508/B7303 kolizja `Platform` vs namespace `Game.Platform`, B9611/B9707/B9711/B9808 — wszystkie preegzystujące na main, weryfikowane tam tylko offline D107); import Win64 wymaga uzgodnienia z liderem. „przed” nie istnieje (kafelek był definition_only). |
 
 ## Otwarte
 
 1. Szew N z `dk8-korycin-03`: porównać way/klasy/węzły po obu stronach po buildzie sąsiada (kolejność kolejki: 03 czeka na 02).
 2. Przejazd zestawu przez szew E w obie strony przy odłączeniu sąsiada (ADR 0224/0275/0319) — do jazdy po imporcie; odbiór playera **oczekujący** (import Win64 po uzgodnieniu z liderem).
 3. Nacisk na oś vs maxaxleload=11.5 — UNVERIFIED (porównanie z danymi pojazdu).
-4. visual-qa: patrz WYNIKI.md — PNG High clear/overcast z kamer kafla obejrzane; „przed” nie istnieje (kafelek był definition_only, brak bazy buildu).
+4. visual-qa (Unity, High clear/overcast): **oczekujące** — j.w.; zastępczo wykonano topview GLB-vs-orto (6 kadrów, zgodne). „przed” nie istnieje (kafelek był definition_only, brak bazy buildu). Po odblokowaniu kompilacji main: `pwsh scripts/import-region.ps1 -Region dk8-korycin-02` (slot heavy+unity) → `pwsh scripts/visual-qa.ps1 -Scene World_dk8-korycin-02_High -Tier High -Lighting clear|overcast -OutputDir artifacts/tile-dk8-korycin-02-s25/vqa`.
+5. `fidelity/run.py` (fidelity_qa.json) nie uruchomiony — osobny ciężki job lidera; wymagane 4 testy budżetowe są zielone bez niego.
 
 ## Odtworzenie
 
