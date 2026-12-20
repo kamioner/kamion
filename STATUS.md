@@ -1,3 +1,10 @@
+## codex-g121-b9706-s25 · B-9706 Nacisk na skrzynie
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S116.md (B-9706) oraz CargoFit.cs. Brak TableTennisCrateMass i B9706Tests.
+- Krok 2 (commit `dbff7de26d`). Zapisano `game/Assets/_Project/Gameplay/TableTennisCrateMass.cs` + `.meta` (GUID `4781bfbcad034602b720390c60b5e86f`, unikalny) oraz `game/Assets/_Project/Tests/EditMode/B9706Tests.cs` + `.meta` (GUID `829b7335dae14fdc85178db84081d09a`, unikalny), 8 przypadków NUnit. Nacisk z góry bez masy własnej skrzyni, zapas ze znakiem, raport wszystkich przeciążeń od dołu do góry, bramka `CargoFit.Check(CargoFit.Feature.Pallets, declared)` przed walidacją, `InvalidData` vs `Overloaded`, ochrona `checked` przed przepełnieniem, brak mutacji wejścia.
+- Krok 3 (weryfikacja offline, D107 — bez Unity): `dotnet build C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g121-b9706-s25\proba\Probe.csproj -c Release --nologo` → 0 błędów / 0 ostrzeżeń (`build.log`, `LangVersion=9.0`, `TreatWarningsAsErrors=true`); `dotnet ...\Probe.dll` → `TOTAL 8/8 PASS, 0 FAIL, 201 assertions` (`offline.log`, exit 0). Kopie `CargoFit.cs`, `TableTennisCrateMass.cs` i `B9706Tests.cs` zgodne SHA-256 (`sha256.txt`), GUID-y bez kolizji (`guid.log`). Testy GIS nie uruchamiano (brak zmian GIS/świata). Raport: `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g121-b9706-s25\WYNIKI.md`. Unity `UNVERIFIED` do zbiorczego odbioru fali.
+- Następny krok dla lidera: `git merge --no-ff codex-g121-b9706-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 8 przypadków `Game.Tests.EditMode.B9706Tests`).
+
 ## codex-g125-b10106-s25 · B-10106 Narzutki bramkarskie według partii
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S120.md (B-10106) oraz CargoFit.cs. Wzorzec: HandballBallSize.cs + B10102Tests.cs.
