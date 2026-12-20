@@ -9010,3 +9010,6 @@ Następnie `wgpy.cmd tools/worldgen/ingest.py --region dk65-grajewo-04`
 
 ### tile-dk65-grajewo-04-s25 — Ingest potwierdził lokalny OSM i przekazał indeks offline do build_region
 Następnie `wgpy.cmd tools/worldgen/build_region.py --region dk65-grajewo-04 --offline-index`
+
+### tile-dk65-grajewo-04-s25 — Build offline 109 krawędzi i 248 budynków
+Następnie `wgpy.cmd tools/worldgen/roads/build_world.py --region dk65-grajewo-04 --check-route`
