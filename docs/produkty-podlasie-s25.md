@@ -208,7 +208,7 @@ Wybierz wiersz z artifacts/codex-podlasie-produkty43-s25/removed.csv. Pole rev i
 
 Dla 107-154 pole worlds wskazuje katalog world. W pozostałych paczkach zacznij od katalogu zawierającego wskazany GLB. Sprawdź 130 GLB świata według world_manifest.json i trasę KRTG według routes, a potem wykonaj kroki odbioru z początku dokumentu.
 
-## Odbiór trzech kafli R3 z rundy 45
+## Odbiór trzech kafli R3 z rund 44 i 45
 
 Otwórz `artifacts/produkty-podlasie/podlaskie-XXX-YYY/revisions/<commit>/manifest.json` przez junction na F:. Manifest w katalogu głównym kafla dotyczy innej paczki. Tabela podaje pełne identyfikatory i sumy manifestów.
 
@@ -219,3 +219,5 @@ Otwórz `artifacts/produkty-podlasie/podlaskie-XXX-YYY/revisions/<commit>/manife
 | 067-106 | 7a63e06c843a5eb5d9656a7f1902a203475ae55f | 9932ebef438880abfa06d2491da19458abd3136dfa2699c68dcef980da5f9a0c |
 
 Przed importem porównaj SHA-256 manifestu z tabelą. Ścieżki z `files` licz od katalogu rewizji. Porównaj rozmiar i SHA-256 z dwoma pierwszymi elementami wpisu. Trzeci element wskazuje dawny plik źródłowy. Do odbioru użyj katalogu zawierającego GLB z `worlds`, metadanych z `manifests` i trasy KRTG z `routes`. Dla 067-106 trasa pochodzi z dowodów. Sprawdź 130 fragmentów świata i wykonaj procedurę z początku dokumentu.
+
+W izolowanym projekcie odbiorowym odtwórz `Data/raw/derived/<kafel>` i `Data/Regions/<kafel>/generated` z tej samej rewizji. Importuj 130 GLB wskazanych przez `world_manifest.json`. Licznik 131 GLB obejmuje jeden model pomocniczy poza katalogiem `world`. Dla 067-106 trasa leży w dowodach worktree, nie w zasobach Nav. Przed aktywacją wykonaj punkty 4 i 5 z początku dokumentu. Nie mieszaj tych rewizji z wcześniejszym manifestem w korzeniu kafla.
