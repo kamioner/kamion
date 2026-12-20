@@ -1,3 +1,10 @@
+## codex-g123-b9912-s25 · B-9912 Czy zdążę po zapasowe piłki
+
+- Krok 1 (wznowienie 2026-12-20). `git merge main` → `Already up to date.` (HEAD `0e30d9e679`). Pliki `FloorballSpareBalls.cs` (`b7f25e7d52`, GUID `3a016ea3e342432eb56b7b4350a56de9`) i `B9912Tests.cs` (`866fa59c67`, GUID `27cb8aeedfed4ab4904d7d51061e3fb1`) są już obecne i scalone w `main`; oba GUID-y mają po 1 trafieniu w śledzonych `.meta`.
+- Krok 2 (audyt i weryfikacja offline, D107 — bez Unity). Audyt logiki zgodny z B-9912 i D102–D107 (CargoFit przed walidacją, brak mutacji wejścia, `[od, do)`, `InvalidData` vs `NoStock` vs `Late` vs `Selected`, `checked`, remisy dystans → powrót → ID ordinal). Kopie w `proba/`: `CargoFit.cs` identyczny bajtowo, `FloorballSpareBalls.cs` i `B9912Tests.cs` różnią się wyłącznie końcowym `\r\n` vs `\n` (`lfEq=True`). `dotnet build ... --no-restore -t:Rebuild` → 0 błędów / 0 ostrzeżeń (1,99 s); `dotnet run ... --no-build` → 7/7 przypadków, 45/45 asercji PASS (`neon-recheck.log`).
+- GIS nieuruchamiane ponownie w tym wznowieniu (brak zmian GIS/świata oraz limit synchroniczności 10 s bez zadań w tle w agy); poprzednie logi na tym samym kodzie: `gis.log` (`77 passed in 132.10s`) i `gis-recheck.log` (`77 passed in 128.11s`). Raport zaktualizowany: `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g123-b9912-s25\WYNIKI.md`.
+- Następny krok dla lidera: zbiorczy odbiór EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 7 przypadków `Game.Tests.EditMode.B9912Tests`; Unity UNVERIFIED do odbioru z XML).
+
 ## codex-g125-b10106-s25 · B-10106 Narzutki bramkarskie według partii
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S120.md (B-10106) oraz CargoFit.cs. Wzorzec: HandballBallSize.cs + B10102Tests.cs.
