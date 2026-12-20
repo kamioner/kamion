@@ -164,7 +164,13 @@ namespace Game.UI.Navigation
 
     /// <summary>Seam crossing between tiles[i] and tiles[i+1] (EPSG:2180); side = side of the seam seen from "from".</summary>
     [Serializable]
-    public sealed class NavTripJoin { public string from, to, side; public double x, y; }
+    public sealed class NavTripJoin
+    {
+        public string from, to, side;
+        public double x, y;
+        // Optional outgoing road tangent at the cut, in the frame of the departing tile.
+        public float exitEast, exitNorth;
+    }
 
     /// <summary>
     /// ADR 0302: a GPS route over several streamed tiles. The routing graphs stay per tile (ADR 0150); the trip is a chain
@@ -277,7 +283,17 @@ namespace Game.UI.Navigation
                 var a = Legs[i]; var b = Legs[i + 1];
                 a.ExitPortal = new Vector2((float)(j.x - a.AnchorX), (float)(j.y - a.AnchorY));
                 b.EntryPortal = new Vector2((float)(j.x - b.AnchorX), (float)(j.y - b.AnchorY));
-                a.Exit = a.ExitPortal - dir * SeamInsetM;
+                // At a fork the normal to the tile can snap to a neighbouring slip road.
+                // Keep both portals fixed. Only inset the approach along the surveyed road.
+                var approach = new Vector2(j.exitEast, j.exitNorth);
+                if (approach == Vector2.zero) approach = dir;
+                else if (!(Vector2.Dot(dir, approach) > 0) || float.IsInfinity(approach.sqrMagnitude))
+                {
+                    Failed = true;
+                    FailReason = $"invalid exit direction at join {i}";
+                    break;
+                }
+                a.Exit = a.ExitPortal - approach.normalized * SeamInsetM;
                 b.Entry = b.EntryPortal + dir * SeamInsetM;
                 b.EntryHeadingDeg = Mathf.Atan2(dir.x, dir.y) * Mathf.Rad2Deg;
                 b.HasEntry = true;

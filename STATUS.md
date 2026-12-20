@@ -9018,3 +9018,7 @@ Dalej wykonaj: dotnet test tools/loop-runner/Tests/LoopTests.csproj -c Release
 ### codex-petla-01-s25 · kwalifikacja
 QualifyOffers sprawdza punkty szwów, dane rampy, klienta, kwotę i masę DW669. PlanLeg ponownie kontroluje limit zestawu.
 Dalej wykonaj: dotnet test tools/loop-runner/Tests/LoopTests.csproj -c Release
+
+### codex-petla-01-s25 · próba KRTG
+Wyjazd Paderewskiego trafiał na łącznik 97. Styczna krawędzi 193 w definicji daje 4/4 odcinki strict (7532,821 m), wyłącznie między punktami kontrolnymi. Loop 38/38, budżety 77/77.
+Dalej wykonaj: dotnet run --project artifacts/codex-petla-01-s25/Petla01.csproj -c Release
