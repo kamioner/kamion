@@ -529,6 +529,7 @@ aw\derived\<kafel> /MIR` dla każdego przebudowanego kafla; przed reimportem spr
 - 22.11 01:2x (s24) :17 — 4 agentów wznowionych po limicie pracuje.
 - 22.11 :xx (s24) **Scalony monuments-s24 (ADR 0325)**: figura Zygmunta Augusta (2380 tris, kryza/korona/łańcuchy/płaszcz bez rąk — jak rzeźba; twarz toporna, w cieniu ciemna), bruk Placu Czarnieckiego: granit w romby z czerwonymi pasami (krata 2,255 m / 53,75° z ortofoto), tekstury +16,6 MB High; EditMode 1412/0. Kafle NIE synchronizowane (fala 6 przebudowuje bez tego kodu → knyszyn/tykocin do przebudowy po fali). Do usunięcia ręcznie: C:\artifacts\monuments-s24 (rendery Blendera poza repo, blokada zabezpieczeń). Pozostali: regen-wave-6, road-surface, banks-verges.
 - 22.11 :17 (s24) — 3 agentów w toku (fala 6/build #4, road-surface, banks-verges).
+- **20.12 20:25 (lider s25):** spokojnie. codex-etap3-dane-s25 pobiera dalej (fetch_s25.py żyje, ok. 140 plików/h, gugik na F: ma 101 GB). Eksport KTL czeka. Mistral i Helium bez pracy, Grok do 22.12. Zbudowane 788 kafli.
 - **20.12 20:02 (auto-merge)** scalono 0, pominięto 4 (konflikty).
 - **20.12 19:36 (auto-merge)** scalono 0, pominięto 4 (konflikty).
 - **20.12 19:10 (auto-merge)** scalono 0, pominięto 4 (konflikty).
