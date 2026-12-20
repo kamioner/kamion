@@ -8986,3 +8986,5 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 B-10810 · Model odbiorów częściowych z kontrolą CargoFit i sum checked.
 Następnie: dotnet build artifacts/codex-g132-b10810-s25/proba/proba.csproj
+B-10810 · Model .NET 0 błędów i ostrzeżeń. Dodano 6 przypadków NUnit.
+Następnie: dotnet run --project artifacts/codex-g132-b10810-s25/proba -c Release
