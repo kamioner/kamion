@@ -8985,3 +8985,5 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 - Następny krok dla lidera: `git merge --no-ff codex-g126-b10207-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (XML dla `Game.Tests.EditMode.B10207Tests`, 6 przypadków).
 
 B-10713 WIP – Replay, walidacja i stan po poprawnym prefiksie. Dalej: dotnet new console -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g131-b10713-s25/proba --no-restore
+
+B-10713 WIP – 6 przypadków NUnit. Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g131-b10713-s25/proba -c Release
