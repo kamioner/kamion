@@ -9015,3 +9015,5 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 Roslyn 1246 źródeł bez błędów. Poza rdzeniem 3 klasy Brass i 3 testy. Następnie `git mv game/Assets/_Project/Gameplay/BrassHarnessPeak.cs archive/gameplay-s25/Gameplay/` i pozostałe pary.
 
 K-02 · Przeniesiono 6 par C# i .meta, indeks obejmuje 2844 pary. Następnie `dotnet run --project artifacts/codex-audyt-k02-sprzatanie-s25`.
+
+K-02 · Po przenosinach 1240 źródeł, 0 błędów Roslyn, 77 zaliczonych pytest. Następnie `git mv docs/adr/1070-gameplay-k02.md docs/adr/1071-gameplay-k02.md` po kontroli numeru.
