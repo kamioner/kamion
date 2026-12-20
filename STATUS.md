@@ -8947,3 +8947,11 @@ Następny krok: `git diff HEAD~4 --check`
 
 ### codex-audyt-fix-gra-s25 — Raport WYNIKI.md i trzy logi przekazane liderowi. Odbiór Unity zbiorczo D107.
 Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-audyt-fix-gra-s25`
+
+## codex-korytarze-dokoncz-s25 (audyt powtórnego uruchomienia, 20.12.2026)
+- Poprzedni przebieg był już scalony do `main` w `2f7c2dc559` (19.12 22:31). Nie dopisano duplikatów do `queue-grok.txt` / `queue-mistral.txt` / `queue-helium.txt`.
+- Zweryfikowano 105/105 kafli: `regions.py` OK, manifesty `availability`+`wave-offline-nmt/orto` OK, fallback `dk65-grajewo-04` OK (SHA-256 `e6a2df9fcaf6afba…`), cache `F:\kamion-archiwum\cache-prep` 105/105 katalogów i 1538/1538 wpisów `sha.csv` (rozmiar OK), wyrywkowe SHA-256 15/15 OK, struktura `task.md` 105/105 OK.
+- Wykryto i naprawiono kolizję ADR: 6 nierozpoczętych `tile-dk19-sokolka-0{4..9}-s25/task.md` zmieniono z `0963`–`0968` na `1067`–`1072` (pierwsze wolne w `docs/adr/`); w `adr-map.csv` zarezerwowano `1073` dla uruchomionego `dk19-sokolka-01` (`pid=41448`, `task.md` nie ruszany).
+- Stan live 105 kafli: 6 scalonych (`build_manifest.json`), 5 `exit=0` czeka na merge (`dk65-grajewo-22`, `dk8-korycin-02..05`), 3 w toku (`dk19-sokolka-01`, `dk8-korycin-06`, `dk8-korycin-07`), 5 `exit≠0` (`dk65-grajewo-20`, `23`, `s8-zambrow-08`, `09`, `23`), 86 w kolejce.
+- Raport: `artifacts/codex-korytarze-dokoncz-s25/WYNIKI.md` (także kopia w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-korytarze-dokoncz-s25\WYNIKI.md`).
+- Następny krok dla lidera: `git merge --no-ff codex-korytarze-dokoncz-s25`, potem zmiana ADR `dk19-sokolka-01` (`0962`→`1073`) i scalenie 5 gotowych kafli; pierwszy wolny ADR = `1074`.
