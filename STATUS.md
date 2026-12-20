@@ -8935,3 +8935,6 @@ Następny krok: `dotnet test tools/loop-runner/Tests -c Release`
 
 ### codex-audyt-fix-gra-s25 — Kurs z dwoma restartami, kopia potwierdzonej wypłaty i testy zapisu. 37 z 37 zielonych.
 Następny krok: `dotnet test tools/physics-runner/Tests -c Release`
+
+### codex-audyt-fix-gra-s25 — Odczyt przy blokadzie, retry księgi, licznik nagłówka B941 i kontrola checkpointu. 38 z 38, fizyka 456 z 456, GIS 77 z 77.
+Następny krok: `git diff HEAD~4 --check`

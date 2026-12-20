@@ -42,17 +42,32 @@ namespace Game.Gameplay
         // WORKING_VALUE: resource limits, including legacy imports.
         const int MaxEntries = 100000, MaxBytes = 32 * 1024 * 1024, MaxNameBytes = 4096;
 
+        static readonly uint[] CrcTable = BuildCrcTable();
+        static uint[] BuildCrcTable()
+        {
+            var table = new uint[256];
+            for (int i = 0; i < table.Length; i++)
+            {
+                uint value = (uint)i;
+                for (int bit = 0; bit < 8; bit++)
+                    value = (value >> 1) ^ ((value & 1) == 0 ? 0u : 0xedb88320u);
+                table[i] = value;
+            }
+            return table;
+        }
+
         static uint Checksum(Stream stream, long length)
         {
             stream.Position = 0;
             uint crc = uint.MaxValue;
-            while (length-- > 0)
+            byte[] buffer = new byte[Math.Min(length, 8192)];
+            while (length > 0)
             {
-                int b = stream.ReadByte();
-                if (b < 0) throw new InvalidDataException("Short ledger.");
-                crc ^= (byte)b;
-                for (int bit = 0; bit < 8; bit++)
-                    crc = (crc >> 1) ^ ((crc & 1) == 0 ? 0u : 0xedb88320u);
+                int read = stream.Read(buffer, 0, (int)Math.Min(length, buffer.Length));
+                if (read == 0) throw new InvalidDataException("Short ledger.");
+                for (int i = 0; i < read; i++)
+                    crc = (crc >> 8) ^ CrcTable[(crc ^ buffer[i]) & 255];
+                length -= read;
             }
             return ~crc;
         }
@@ -76,7 +91,15 @@ namespace Game.Gameplay
         FileStream LockProfile()
         {
             Directory.CreateDirectory(Path.GetDirectoryName(path));
-            return new FileStream(path + ".lock", FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
+            // WORKING_VALUE: bounded retry for brief contention between profile writers.
+            for (int attempt = 0; ; attempt++)
+            {
+                try
+                {
+                    return new FileStream(path + ".lock", FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
+                }
+                catch (IOException) when (attempt < 2) { System.Threading.Thread.Sleep(2); }
+            }
         }
 
         public Snapshot Read()
@@ -144,6 +167,8 @@ namespace Game.Gameplay
             }
         }
 
+        static readonly UTF8Encoding StrictUtf8 = new UTF8Encoding(false, true);
+
         static Snapshot Replay(BinaryReader reader)
         {
             var stream = reader.BaseStream;
@@ -172,7 +197,7 @@ namespace Game.Gameplay
                 if (size >= 128) size = (size & 127) | (reader.ReadByte() << 7);
                 if (size > MaxNameBytes || size > end - stream.Position)
                     throw new InvalidDataException("Invalid definition length.");
-                string definition = new UTF8Encoding(false, true).GetString(reader.ReadBytes(size));
+                string definition = StrictUtf8.GetString(reader.ReadBytes(size));
                 byte paid = reader.ReadByte();
                 if (paid > 1 || !ids.Add(id) || string.IsNullOrWhiteSpace(definition))
                     throw new InvalidDataException("Invalid delivery.");
@@ -210,7 +235,6 @@ namespace Game.Gameplay
                 if (stream.Position + sizeof(uint) > MaxBytes) throw new InvalidDataException("Ledger too large.");
                 uint crc = Checksum(stream, stream.Position);
                 writer.Write(crc);
-                headerBytes += sizeof(uint);
                 writer.Flush();
                 stream.Flush(true);
             }

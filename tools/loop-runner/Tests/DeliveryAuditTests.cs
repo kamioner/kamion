@@ -51,6 +51,14 @@ public sealed class DeliveryAuditTests : IDisposable
         var id = Open().Accept("a", 0);
         Open().ConfirmUnload(id, 100);
         var data = File.ReadAllBytes(FileName);
+        uint crc = uint.MaxValue;
+        foreach (byte value in data[..^4])
+        {
+            crc ^= value;
+            for (int bit = 0; bit < 8; bit++)
+                crc = (crc >> 1) ^ ((crc & 1) == 0 ? 0u : 0xedb88320u);
+        }
+        Assert.Equal(~crc, BitConverter.ToUInt32(data, data.Length - 4));
         data[^20] ^= 1;
         File.WriteAllBytes(FileName, data);
         Assert.Equal(100m, Open().Read().Balance);
@@ -70,6 +78,8 @@ public sealed class DeliveryAuditTests : IDisposable
             w.Write(1); w.Write(8m); w.Write(1); w.Write(id.ToByteArray()); w.Write("łódź"); w.Write(false);
         }
         var original = File.ReadAllBytes(FileName);
+        using (File.Create(FileName + ".lock"))
+            Assert.Throws<IOException>(() => Open().ConfirmUnload(id, 2));
         using (File.Create(FileName + ".tmp"))
             Assert.Throws<IOException>(() => Open().ConfirmUnload(id, 2));
         Assert.Equal(original, File.ReadAllBytes(FileName));
@@ -95,6 +105,23 @@ public sealed class DeliveryAuditTests : IDisposable
     }
 
     [Fact]
+    public void EmbeddedDuplicateBlocksRestoreAndOverwrite()
+    {
+        var id = Open().Accept("a", 0);
+        var flow = new DeliveryFlow(id, "a");
+        var point = new DriveCheckpoint { version = 1, tripId = id.ToString(), regionId = "r",
+            roadId = "dock", nextRegionId = "" };
+        string checkpoint = point.ToJson().Insert(1, "\"vers\\u0069on\":2,");
+        string json = System.Text.Json.JsonSerializer.Serialize(new { version = 1, checkpoint, stage = "AwaitingCoupling" });
+        string path = Path.Combine(dir, DeliveryRecovery.FileName);
+        File.WriteAllText(path, json);
+        var recovery = new DeliveryRecovery(dir);
+        Assert.Equal(Gate.Invalid, recovery.Restore(out _, out _));
+        Assert.Equal(Gate.Invalid, recovery.AutoSave(point, flow));
+        Assert.Equal(json, File.ReadAllText(path));
+    }
+
+    [Fact]
     public void SettingsBusyAndBackup()
     {
         var store = new PcSettingsStore(dir);
@@ -102,7 +129,11 @@ public sealed class DeliveryAuditTests : IDisposable
         store.Save(data);
         var original = File.ReadAllText(store.FilePath);
         using (File.Open(store.FilePath + ".lock", FileMode.OpenOrCreate, FileAccess.Write, FileShare.None))
+        {
+            store.Load(out var busy);
+            Assert.Equal(PcSettingsLoadReport.Origin.File, busy.Source);
             Assert.Throws<IOException>(() => store.Save(data));
+        }
         using (File.Open(store.FilePath, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
             Assert.Throws<IOException>(() => store.Save(data));
         Assert.Equal(original, File.ReadAllText(store.FilePath));

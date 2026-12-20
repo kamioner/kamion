@@ -139,7 +139,7 @@ namespace Game.Core.Settings
         public PcSettingsData Load(out PcSettingsLoadReport report)
         {
             report = new PcSettingsLoadReport();
-            using var guard = System.IO.Directory.Exists(Directory) ? LockStore() : null;
+            using var guard = TryLockForLoad();
             if (File.Exists(FilePath))
             {
                 var text = ReadOrNull(FilePath);
@@ -147,7 +147,7 @@ namespace Game.Core.Settings
                 if (d != null) { report.Source = PcSettingsLoadReport.Origin.File; return d; }
                 report.Corrupt = true;
                 report.FixedFields.Clear();
-                if (text != null) TryMove(FilePath, CorruptPath);
+                if (guard != null && text != null) TryMove(FilePath, CorruptPath);
             }
             if (File.Exists(BackupPath))
             {
@@ -228,6 +228,14 @@ namespace Game.Core.Settings
         }
 
         const int MaxBytes = 1024 * 1024; // WORKING_VALUE
+
+        // Busy or read-only profiles can still read a snapshot, but must not move files.
+        FileStream TryLockForLoad()
+        {
+            try { return System.IO.Directory.Exists(Directory) ? LockStore() : null; }
+            catch (IOException) { return null; }
+            catch (UnauthorizedAccessException) { return null; }
+        }
 
         FileStream LockStore() => new FileStream(FilePath + ".lock", FileMode.OpenOrCreate,
             FileAccess.ReadWrite, FileShare.None);
