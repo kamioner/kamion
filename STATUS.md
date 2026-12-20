@@ -8932,3 +8932,6 @@ Następny krok: dotnet new console -o artifacts/codex-g121-b9705-s25/proba --no-
 
 B-9705 · 5 przypadków NUnit, projekt próby z kopiami źródeł.
 Następny krok: dotnet run --project artifacts/codex-g121-b9705-s25/proba -c Release
+
+B-9705 · .NET 24/24, budżety 77/77. Raport artifacts/codex-g121-b9705-s25/WYNIKI.md. Unity UNVERIFIED.
+Następny krok lidera po odbiorze fali: Select-String -Path artifacts/**/*.xml -Pattern 'Game.Tests.EditMode.B9705Tests'
