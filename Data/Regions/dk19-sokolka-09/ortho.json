@@ -1,0 +1,31 @@
+{
+ "bounds": [
+  785163.0,
+  611583.0,
+  787211.0,
+  613631.0
+ ],
+ "file": "Data/raw/derived/dk19-sokolka-09/ortho_0p25m.tif",
+ "in_git": false,
+ "res_m": 0.25,
+ "sha256": "73339f4a935e830ba20a5cd4453cb213c12a5a34dcbb491d0782b771250d4db2",
+ "size_px": [
+  8192,
+  8192
+ ],
+ "source_crs": [
+  "EPSG:2180"
+ ],
+ "source_manifest": "wave-offline-orto-dk19-sokolka-09",
+ "source_mask": {
+  "missing_pixels": 0,
+  "total_pixels": 67108864
+ },
+ "source_res_m": [
+  [
+   0.25,
+   0.25
+  ]
+ ],
+ "use": "visual reference + alignment QA only (docs/05 §3); never a game texture"
+}

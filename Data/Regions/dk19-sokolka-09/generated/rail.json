@@ -1,0 +1,292 @@
+{
+ "approach": [],
+ "approach_attach": {
+  "crossings": 0,
+  "kerb_cut_m": 0.0,
+  "missed": []
+ },
+ "approach_outside_tile": [],
+ "approach_rules": [],
+ "bed_qa": {
+  "buried_crown_stations": 0,
+  "crown_edge_above_terrain_m": {
+   "max": 0.16,
+   "min": 0.089,
+   "p50": 0.12
+  },
+  "open_toe_stations": 0,
+  "stations": 281,
+  "step_m": 2.0,
+  "toe_buried_m": {
+   "max": 0.227,
+   "min": 0.14,
+   "p50": 0.188
+  },
+  "visible_width_m": {
+   "model": 3.86,
+   "orthophoto_m": [
+    3.5,
+    4.5
+   ],
+   "p50": 3.86,
+   "status": "ESTIMATED (GUGiK 0.1 m 2025, n = 10)"
+  }
+ },
+ "clearance": {
+  "frame": "(lateral from track axis, height above top of rail)",
+  "min_marker_distance_m": null,
+  "profile_m": [
+   [
+    -1.6,
+    0.0
+   ],
+   [
+    -2.2,
+    0.4
+   ],
+   [
+    -2.2,
+    4.0
+   ],
+   [
+    -1.6,
+    6.0
+   ],
+   [
+    1.6,
+    6.0
+   ],
+   [
+    2.2,
+    4.0
+   ],
+   [
+    2.2,
+    0.4
+   ],
+   [
+    1.6,
+    0.0
+   ]
+  ],
+  "status": "UNVERIFIED simplified structure gauge (ADR 0217)"
+ },
+ "conform": {
+  "abs_p95_m": 3.751,
+  "cut_max_m": 3.905,
+  "fill_max_m": 0.019,
+  "nodes": 6300
+ },
+ "crossings": [],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "heading": "compass degrees clockwise from north (Unity: Y rotation)",
+ "markers": [],
+ "region": "dk19-sokolka-09",
+ "schema": "truck-sim-pl/rail/1",
+ "skipped": [
+  {
+   "src": "osm:way/99900192:0",
+   "why": "railway=disused"
+  },
+  {
+   "src": "osm:way/297522569:0",
+   "why": "railway=platform"
+  },
+  {
+   "src": "osm:way/297522569:1",
+   "why": "railway=platform"
+  },
+  {
+   "src": "osm:way/404540208:0",
+   "why": "railway=narrow_gauge"
+  },
+  {
+   "src": "osm:way/718066097:0",
+   "why": "railway=disused"
+  },
+  {
+   "src": "osm:way/1410839584:0",
+   "why": "railway=disused"
+  },
+  {
+   "src": "osm:way/1410839585:0",
+   "why": "railway=disused"
+  },
+  {
+   "src": "osm:node/3014164880",
+   "why": "railway=switch"
+  },
+  {
+   "src": "osm:node/3014164881",
+   "why": "railway=switch"
+  },
+  {
+   "src": "osm:node/3016679883",
+   "why": "railway=crossing (pedestrian/cycle crossing; no footway mesh)"
+  },
+  {
+   "src": "osm:node/3016679884",
+   "why": "railway=crossing (pedestrian/cycle crossing; no footway mesh)"
+  },
+  {
+   "src": "osm:node/3308164775",
+   "why": "railway=derail"
+  },
+  {
+   "src": "osm:node/3308164777",
+   "why": "railway=switch"
+  },
+  {
+   "src": "osm:node/10240041964",
+   "why": "railway=crossing (pedestrian/cycle crossing; no footway mesh)"
+  },
+  {
+   "src": "osm:node/10240081055",
+   "why": "railway=crossing (pedestrian/cycle crossing; no footway mesh)"
+  },
+  {
+   "src": "osm:node/11233588285",
+   "why": "railway=crossing (pedestrian/cycle crossing; no footway mesh)"
+  },
+  {
+   "src": "osm:node/11233588286",
+   "why": "railway=crossing (pedestrian/cycle crossing; no footway mesh)"
+  },
+  {
+   "src": "osm:node/11233588287",
+   "why": "railway=crossing (pedestrian/cycle crossing; no footway mesh)"
+  },
+  {
+   "src": "osm:node/11233588288",
+   "why": "railway=crossing (pedestrian/cycle crossing; no footway mesh)"
+  },
+  {
+   "src": "osm:node/11235370476",
+   "why": "railway=crossing (pedestrian/cycle crossing; no footway mesh)"
+  },
+  {
+   "src": "osm:node/11867466277",
+   "why": "railway=milestone"
+  },
+  {
+   "src": "osm:node/12460973438",
+   "why": "railway=crossing (pedestrian/cycle crossing; no footway mesh)"
+  },
+  {
+   "src": "osm:node/12468691962",
+   "why": "railway=crossing (pedestrian/cycle crossing; no footway mesh)"
+  },
+  {
+   "src": "osm:node/14288036721",
+   "why": "railway=crossing (pedestrian/cycle crossing; no footway mesh)"
+  }
+ ],
+ "track_km": 0.559,
+ "tracks": [
+  {
+   "bridge": false,
+   "electrified": "contact_line",
+   "gauge_mm": 1435.0,
+   "gauge_src": "osm",
+   "length_m": 41.6,
+   "maxspeed_kmh": null,
+   "name": null,
+   "ref": null,
+   "service": "siding",
+   "src": "osm:way/297523640:0",
+   "tracks": 1,
+   "tracks_src": "default",
+   "usage": null
+  },
+  {
+   "bridge": false,
+   "electrified": "contact_line",
+   "gauge_mm": 1435.0,
+   "gauge_src": "osm",
+   "length_m": 472.2,
+   "maxspeed_kmh": 100.0,
+   "name": null,
+   "ref": "6",
+   "service": null,
+   "src": "osm:way/1412287090:0",
+   "tracks": 1,
+   "tracks_src": "default",
+   "usage": "main"
+  },
+  {
+   "bridge": false,
+   "electrified": "contact_line",
+   "gauge_mm": 1435.0,
+   "gauge_src": "osm",
+   "length_m": 45.5,
+   "maxspeed_kmh": 100.0,
+   "name": null,
+   "ref": "6",
+   "service": null,
+   "src": "osm:way/1412287091:0",
+   "tracks": 1,
+   "tracks_src": "default",
+   "usage": "main"
+  }
+ ],
+ "triangles": {
+  "rail_crossing": 0,
+  "rail_lod0": 7644,
+  "rail_lod1": 1044,
+  "rail_lod2": 60
+ },
+ "warnings": [
+  {
+   "src": "osm:node/301425212",
+   "why": "level_crossing node far from any rail"
+  },
+  {
+   "src": "osm:node/1154972782",
+   "why": "level_crossing node far from any rail"
+  },
+  {
+   "src": "osm:node/1949776894",
+   "why": "level_crossing node far from any rail"
+  },
+  {
+   "src": "osm:node/1949776956",
+   "why": "level_crossing node far from any rail"
+  },
+  {
+   "src": "osm:node/2139391688",
+   "why": "level_crossing node far from any rail"
+  },
+  {
+   "src": "osm:node/2139391689",
+   "why": "level_crossing node far from any rail"
+  },
+  {
+   "src": "osm:node/2139391690",
+   "why": "level_crossing node far from any rail"
+  },
+  {
+   "src": "osm:node/3014164873",
+   "why": "level_crossing node far from any rail"
+  },
+  {
+   "src": "osm:node/3014164874",
+   "why": "level_crossing node far from any rail"
+  },
+  {
+   "src": "osm:node/3014171777",
+   "why": "level_crossing node far from any rail"
+  },
+  {
+   "src": "osm:node/11235431170",
+   "why": "level_crossing node far from any rail"
+  },
+  {
+   "src": "osm:node/13547440603",
+   "why": "level_crossing node far from any rail"
+  },
+  {
+   "src": "osm:node/13764899139",
+   "why": "level_crossing node far from any rail"
+  }
+ ]
+}
