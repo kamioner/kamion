@@ -1,4 +1,10 @@
+## codex-g125-b10101-s25 · B-10101 Komplety koszulek i getrów
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S120.md (B-10101) oraz CargoFit.cs. Wzorzec: HandballBibLots.cs + FloorballStickPairs.cs + B10106Tests.cs. Brak HandballJerseyMatch i B10101Tests.
+- Następny krok: zapisać `game/Assets/_Project/Gameplay/HandballJerseyMatch.cs` + `.meta` (GUID `a4218efd09b64274a89e30282e1e294a`).
+
 ## codex-g125-b10106-s25 · B-10106 Narzutki bramkarskie według partii
+
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S120.md (B-10106) oraz CargoFit.cs. Wzorzec: HandballBallSize.cs + B10102Tests.cs.
 - Krok 2 (commit `88b7074816`, poprawka testu `1f3cf1e070`). Zapisano `game/Assets/_Project/Gameplay/HandballBibLots.cs` + `.meta` (GUID `948fd001026d4bfd9bee907ab40606e7`, unikalny) oraz `game/Assets/_Project/Tests/EditMode/B10106Tests.cs` + `.meta` (GUID `688d2c1919f940dca37629ed696d8325`, unikalny), 8 przypadków NUnit. Przydział w kolejności zgłoszeń z jednej najmniejszej wystarczającej partii tego samego koloru (remis po ID partii ordinal); nieudana rezerwacja zostawia pełny stan kolejnej drużynie; bramka `CargoFit.Check(CargoFit.Feature.Pallets, declared)` przed walidacją; ochrona przed przepełnieniem `checked`.
