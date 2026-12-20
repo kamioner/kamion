@@ -8989,3 +8989,6 @@ Następnie przygotować testy i próbę offline — dotnet new console -o artifa
 
 B-10808 · 7 przypadków NUnit EditMode, w tym przepełnienie, powtarzalność i blokada CargoFit. Utworzono projekt próby.
 Następnie po skopiowaniu źródeł i dodaniu asercji — dotnet run --project artifacts/codex-g132-b10808-s25/proba
+
+B-10808 · .NET 42/42, GIS 77/77, raport i próba w artifacts/codex-g132-b10808-s25. Unity UNVERIFIED.
+Lider po zbiorczym odbiorze — Select-String -Path artifacts/tests/*.xml -SimpleMatch Game.Tests.EditMode.B10808Tests
