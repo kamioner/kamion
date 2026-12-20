@@ -8987,3 +8987,5 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 ## B-10801 (codex-g132-b10801-s25)
 Model przydziela wspólną pulę bez powtórzeń i raportuje braki oraz trzy powody odrzucenia.
 Następny krok po dodaniu testów: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g132-b10801-s25/proba
+B-10801: Game.Tests.EditMode.B10801Tests, 6 prób równoważnych offline, 47 asercji OK. Unity UNVERIFIED.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
