@@ -1,0 +1,297 @@
+{
+ "bodies": [
+  {
+   "area_m2": 2619,
+   "kind": "woda stojąca",
+   "name": null,
+   "src": "bdot10k:OT_PTWP_A:2ED380AA-605E-5AC4-E053-CA2BA8C0AB34:0"
+  },
+  {
+   "area_m2": 906,
+   "kind": "woda stojąca",
+   "name": null,
+   "src": "bdot10k:OT_PTWP_A:2ED380AA-6184-5AC4-E053-CA2BA8C0AB34:0"
+  },
+  {
+   "area_m2": 1249,
+   "kind": "woda stojąca",
+   "name": null,
+   "src": "bdot10k:OT_PTWP_A:632c95ba-3f48-4f97-bfbc-7bdaa657ff47:0"
+  },
+  {
+   "area_m2": 28246,
+   "kind": "woda płynąca",
+   "name": "Sokołda",
+   "src": "bdot10k:OT_PTWP_A:832f9d61-29da-4814-b3c1-16ef4d618df4:0"
+  },
+  {
+   "area_m2": 2630,
+   "kind": "water",
+   "name": null,
+   "src": "osm:way/569433551:0"
+  },
+  {
+   "area_m2": 1056,
+   "kind": "pond",
+   "name": null,
+   "src": "osm:way/783983162:0"
+  }
+ ],
+ "carve": {
+  "bank_nodes_lowered": 14760,
+  "bed_lowered_m_max": 2.21,
+  "bed_nodes": 35447,
+  "lip_nodes_raised": 1308,
+  "water_nodes_kept_by_road": 0
+ },
+ "profiles": [
+  {
+   "kind": "river",
+   "len_m": 3615,
+   "level_first_m": 139.92,
+   "level_last_m": 138.82,
+   "name": "Sokołda",
+   "raw_min_max_m": [
+    138.82,
+    139.92
+   ],
+   "reversed": false,
+   "src": "osm:way/41552026:0",
+   "stations": 724
+  },
+  {
+   "kind": "river",
+   "len_m": 703,
+   "level_first_m": 139.66,
+   "level_last_m": 139.04,
+   "name": "Kamionka",
+   "raw_min_max_m": [
+    139.04,
+    139.83
+   ],
+   "reversed": false,
+   "src": "osm:way/239915479:0",
+   "stations": 141
+  },
+  {
+   "kind": "river",
+   "len_m": 69,
+   "level_first_m": 140.49,
+   "level_last_m": 140.42,
+   "name": "Jałówka",
+   "raw_min_max_m": [
+    140.42,
+    140.55
+   ],
+   "reversed": false,
+   "src": "osm:way/1035741955:0",
+   "stations": 14
+  },
+  {
+   "kind": "river",
+   "len_m": 341,
+   "level_first_m": 139.67,
+   "level_last_m": 139.4,
+   "name": "Jałówka",
+   "raw_min_max_m": [
+    139.4,
+    140.11
+   ],
+   "reversed": false,
+   "src": "osm:way/1035741958:0",
+   "stations": 69
+  },
+  {
+   "kind": "river",
+   "len_m": 976,
+   "level_first_m": 139.82,
+   "level_last_m": 139.4,
+   "name": "Sokołda",
+   "raw_min_max_m": [
+    139.39,
+    139.82
+   ],
+   "reversed": false,
+   "src": "bdot10k:OT_SWRS_L:2ED380AB-99CD-5AC4-E053-CA2BA8C0AB34:0",
+   "stations": 196
+  },
+  {
+   "kind": "river",
+   "len_m": 1923,
+   "level_first_m": 139.4,
+   "level_last_m": 139.04,
+   "name": "Sokołda",
+   "raw_min_max_m": [
+    139.02,
+    139.64
+   ],
+   "reversed": false,
+   "src": "bdot10k:OT_SWRS_L:2ED380AB-99CE-5AC4-E053-CA2BA8C0AB34:0",
+   "stations": 385
+  },
+  {
+   "kind": "river",
+   "len_m": 655,
+   "level_first_m": 139.04,
+   "level_last_m": 138.8,
+   "name": "Sokołda",
+   "raw_min_max_m": [
+    138.8,
+    139.25
+   ],
+   "reversed": false,
+   "src": "bdot10k:OT_SWRS_L:2ED380AB-99CF-5AC4-E053-CA2BA8C0AB34:0",
+   "stations": 131
+  },
+  {
+   "kind": "stream",
+   "len_m": 11,
+   "level_first_m": 140.11,
+   "level_last_m": 140.07,
+   "name": "Kamionka",
+   "raw_min_max_m": [
+    140.07,
+    140.11
+   ],
+   "reversed": true,
+   "src": "bdot10k:OT_SWRS_L:2ED380AB-9BDE-5AC4-E053-CA2BA8C0AB34:0",
+   "stations": 3
+  },
+  {
+   "kind": "stream",
+   "len_m": 690,
+   "level_first_m": 139.66,
+   "level_last_m": 139.05,
+   "name": "Kamionka",
+   "raw_min_max_m": [
+    139.04,
+    139.86
+   ],
+   "reversed": false,
+   "src": "bdot10k:OT_SWRS_L:2ED380AB-9BDE-5AC4-E053-CA2BA8C0AB34:1",
+   "stations": 138
+  },
+  {
+   "kind": "stream",
+   "len_m": 7,
+   "level_first_m": 139.04,
+   "level_last_m": 139.04,
+   "name": "Kamionka",
+   "raw_min_max_m": [
+    139.04,
+    139.04
+   ],
+   "reversed": false,
+   "src": "bdot10k:OT_SWRS_L:2ED380AB-9CBA-5AC4-E053-CA2BA8C0AB34:0",
+   "stations": 2
+  },
+  {
+   "kind": "stream",
+   "len_m": 411,
+   "level_first_m": 139.81,
+   "level_last_m": 139.41,
+   "name": "Jałówka",
+   "raw_min_max_m": [
+    139.41,
+    139.97
+   ],
+   "reversed": false,
+   "src": "bdot10k:OT_SWRS_L:2ED380AB-9CE0-5AC4-E053-CA2BA8C0AB34:0",
+   "stations": 83
+  }
+ ],
+ "region": "dk19-sokolka-13",
+ "schema": "truck-sim-pl/water-qa/1",
+ "seams": [
+  {
+   "edge": "E",
+   "level_m": 139.82,
+   "nodes": 6,
+   "own_m": [
+    139.745,
+    139.781
+   ]
+  },
+  {
+   "edge": "E",
+   "level_m": 139.4,
+   "nodes": 41,
+   "own_m": [
+    139.516,
+    139.645
+   ]
+  },
+  {
+   "edge": "E",
+   "level_m": 139.609,
+   "nodes": 44,
+   "own_m": [
+    139.462,
+    139.501
+   ]
+  },
+  {
+   "edge": "E",
+   "level_m": 139.066,
+   "nodes": 14,
+   "own_m": [
+    139.179,
+    139.389
+   ]
+  },
+  {
+   "edge": "E",
+   "level_m": 138.796,
+   "nodes": 12,
+   "own_m": [
+    138.825,
+    138.832
+   ]
+  },
+  {
+   "edge": "N",
+   "level_m": 139.524,
+   "nodes": 13,
+   "own_m": [
+    139.586,
+    139.672
+   ]
+  }
+ ],
+ "sheet": {
+  "area_m2": 49353,
+  "triangles": 17008
+ },
+ "shore": {
+  "bar_nodes": 1663,
+  "bay_nodes": 5384
+ },
+ "skipped": [],
+ "still_levels": [
+  {
+   "at_local_en": [
+    567.8,
+    -290.7
+   ],
+   "level_m": 139.46,
+   "nodes": 1356
+  },
+  {
+   "at_local_en": [
+    931.3,
+    -333.3
+   ],
+   "level_m": 139.1,
+   "nodes": 1202
+  },
+  {
+   "at_local_en": [
+    88.1,
+    -595.2
+   ],
+   "level_m": 143.77,
+   "nodes": 2828
+  }
+ ],
+ "water_nodes": 40611
+}

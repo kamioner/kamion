@@ -9005,3 +9005,6 @@ Dalej: $ Get-Content Data/Regions/dk19-sokolka-13/roads.graph.json
 
 ## tile-dk19-sokolka-13-s25 — Dodano pięć punktów QA, check-route OK
 Dalej: $ wgpy.cmd tools/worldgen/roads/build_world.py --region dk19-sokolka-13 --context --refresh-restrictions
+
+## tile-dk19-sokolka-13-s25 — Wygenerowano świat i odświeżono restrykcje
+Dalej: $ wgpy.cmd scripts/export-route.py --region dk19-sokolka-13
