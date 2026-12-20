@@ -101,3 +101,5 @@ Fast-forward do eb70e63e0d. Pomiary w bajtach logicznych bez punktów ponownej a
 - 6181348391 B C:\kamion-wt\codex-g132-b10808-s25
 - 6180886500 B C:\kamion-wt\codex-g132-b10807-s25
 - 6180885148 B C:\kamion-wt\codex-g132-b10804-s25
+- 6123736076 B E:\kamion-wt\codex-g119-b9501-s25
+- 6124285581 B E:\kamion-wt\codex-g115-b9115-s25
