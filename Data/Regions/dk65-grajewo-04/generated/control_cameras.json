@@ -1,0 +1,263 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0157",
+   "look_at": [
+    155.28,
+    -941.641,
+    133.424
+   ],
+   "note": "driver eye 2.5 m, control route s = 157 m of 1568 m (unnamed)",
+   "pos": [
+    211.485,
+    -962.714,
+    135.463
+   ],
+   "route_s_m": 156.799,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0470",
+   "look_at": [
+    -128.964,
+    -810.556,
+    128.472
+   ],
+   "note": "driver eye 2.5 m, control route s = 470 m of 1568 m (unnamed)",
+   "pos": [
+    -76.422,
+    -839.474,
+    130.783
+   ],
+   "route_s_m": 470.397,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0784",
+   "look_at": [
+    -399.202,
+    -651.454,
+    126.532
+   ],
+   "note": "driver eye 2.5 m, control route s = 784 m of 1568 m (unnamed)",
+   "pos": [
+    -346.643,
+    -680.461,
+    128.693
+   ],
+   "route_s_m": 783.995,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1098",
+   "look_at": [
+    -669.665,
+    -492.73,
+    126.955
+   ],
+   "note": "driver eye 2.5 m, control route s = 1098 m of 1568 m (unnamed)",
+   "pos": [
+    -616.934,
+    -521.432,
+    127.865
+   ],
+   "route_s_m": 1097.593,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1411",
+   "look_at": [
+    -940.44,
+    -334.541,
+    129.155
+   ],
+   "note": "driver eye 2.5 m, control route s = 1411 m of 1568 m (unnamed)",
+   "pos": [
+    -887.693,
+    -363.195,
+    129.77
+   ],
+   "route_s_m": 1411.191,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "dk65_south_grajewo",
+   "look_at": [
+    87.516,
+    -913.964,
+    131.609
+   ],
+   "note": "place camera: DK65 grajewo",
+   "pos": [
+    180.09,
+    -951.78,
+    135.101
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "dk65_south_monki",
+   "look_at": [
+    272.664,
+    -989.596,
+    131.609
+   ],
+   "note": "place camera: DK65 monki",
+   "pos": [
+    180.09,
+    -951.78,
+    135.101
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "dk65_middle_grajewo",
+   "look_at": [
+    -433.436,
+    -630.756,
+    125.237
+   ],
+   "note": "place camera: DK65 grajewo",
+   "pos": [
+    -347.54,
+    -681.96,
+    128.729
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "dk65_middle_monki",
+   "look_at": [
+    -261.644,
+    -733.164,
+    125.237
+   ],
+   "note": "place camera: DK65 monki",
+   "pos": [
+    -347.54,
+    -681.96,
+    128.729
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "dk65_west_grajewo",
+   "look_at": [
+    -980.874,
+    -310.973,
+    126.377
+   ],
+   "note": "place camera: DK65 grajewo",
+   "pos": [
+    -894.49,
+    -361.35,
+    129.869
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "dk65_west_monki",
+   "look_at": [
+    -808.106,
+    -411.727,
+    126.377
+   ],
+   "note": "place camera: DK65 monki",
+   "pos": [
+    -894.49,
+    -361.35,
+    129.869
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 276.228,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    -285.676,
+    131.245
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -991.216,
+    -304.891,
+    130.806
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    -644.575,
+    147.571
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    989.319,
+    -660.106,
+    146.845
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    355.826,
+    -1023.0,
+    136.799
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    320.697,
+    -1009.51,
+    136.398
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    -769.884,
+    1023.0,
+    136.993
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    -788.779,
+    991.031,
+    137.342
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "dk65-grajewo-04",
+ "schema": "truck-sim-pl/control-cameras/1"
+}

@@ -1,0 +1,41 @@
+{
+ "bbox": [
+  746251,
+  625919,
+  748299,
+  627967
+ ],
+ "encoding": {
+  "decode": "z_m = offset_m + value * scale_m_per_unit",
+  "dtype": "uint16 little-endian",
+  "file": "Data/raw/derived/dk65-grajewo-04/heightmap_2049.r16",
+  "offset_m": 118.0,
+  "quantisation_step_mm": 0.4883,
+  "scale_m_per_unit": 0.0004882887006942855,
+  "span_m": 32.0
+ },
+ "height_datum": "PL-EVRF2007-NH (EPSG:9651)",
+ "missing_samples": 0,
+ "nmt_fallback": {
+  "margin_m": 32,
+  "margin_samples": 0,
+  "samples": 1,
+  "source_manifest": "wave-offline-nmt-fallback-dk65-grajewo-04"
+ },
+ "node_ij_to_xy": "x = bbox.xmin + i, y = bbox.ymax - j  (row 0 = north edge)",
+ "samples": [
+  2049,
+  2049
+ ],
+ "sampling": "exact: tile nodes coincide with NMT cell centres (xllcenter at integer metres); no interpolation",
+ "sha256_r16": "6cdbed1745d6d2a0026b1c26a3d3677ece0bcbc8e00b57c07f35af6897fca717",
+ "source_crs": "EPSG:2180",
+ "source_manifest": "wave-offline-nmt-dk65-grajewo-04",
+ "spacing_m": 1.0,
+ "stats_m": {
+  "max": 148.37,
+  "mean": 133.453,
+  "min": 119.06
+ },
+ "unity_hint": "Unity Terrain RAW import: 16-bit, Windows byte order, flip vertically (Unity row 0 = south); terrain size x/z = bbox width/height, y = span_m, position y = offset_m - origin_z"
+}
