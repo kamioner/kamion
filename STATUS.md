@@ -8947,3 +8947,7 @@ Następny krok: `git diff HEAD~4 --check`
 
 ### codex-audyt-fix-gra-s25 — Raport WYNIKI.md i trzy logi przekazane liderowi. Odbiór Unity zbiorczo D107.
 Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-audyt-fix-gra-s25`
+
+### codex-g130-b10608-s25 — B-10608
+Model FIFO, walidacja całej kolejki, kontrola CargoFit i obu limitów.
+Następnie przygotować testy i kopię offline — `Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/SquashPanelLiftBatches.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g130-b10608-s25\proba`
