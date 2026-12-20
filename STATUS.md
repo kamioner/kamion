@@ -8950,3 +8950,6 @@ Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-a
 
 B-10614 | Model kaucji, 4 stany, limit na rakietę i kontrola bilansu.
 Dalej: Get-Content game/Assets/_Project/Gameplay/SquashLoanRacketBond.cs
+
+B-10614 | 6 przypadków NUnit do odbioru D107.
+Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g130-b10614-s25\proba
