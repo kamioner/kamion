@@ -8963,3 +8963,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/DartsVenueDockSlot.cs
 
 B-11109 · 7 przypadków NUnit EditMode, kopie źródeł do próby offline.
 Dalej: dotnet new console -o artifacts/codex-g127-b11109-s25/proba --no-restore
+
+B-11109 · Offline 29/29, budżety 77/77, raport artifacts/codex-g127-b11109-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po scaleniu fali: pwsh scripts/test.ps1 -Platform EditMode
