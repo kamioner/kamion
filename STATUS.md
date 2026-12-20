@@ -8989,3 +8989,6 @@ Następny krok: Get-Content game/Assets/_Project/Gameplay/BrassStandSpanFit.cs i
 
 B-10905 · 6 przypadków NUnit przygotowanych do D107. Unity UNVERIFIED.
 Następny krok: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g133-b10905-s25\proba po przygotowaniu kopii.
+
+B-10905 · .NET 26/26, pytest 77/77. Raport w artifacts/codex-g133-b10905-s25/WYNIKI.md.
+Następny krok lidera po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (D107, sprawdzić XML).
