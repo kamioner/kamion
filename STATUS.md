@@ -9011,3 +9011,6 @@ Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typolo
 
 [dk19-sokolka-19] Testy budżetowe 75 OK, 2 pominięte. Ostrzeżenie sidewalk przy n11764306181.
 Dalej: wgpy.cmd Data/raw/derived/dk19-sokolka-19/audit.py
+
+[dk19-sokolka-19] ADR 0978, oba szwy i audyt PBF bez konfliktów relacji. Odbiór playera oczekuje.
+Dalej: pwsh scripts/import-region.ps1 -Region dk19-sokolka-19 (po uzgodnieniu z liderem i zajęciu slotu)
