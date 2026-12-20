@@ -8956,3 +8956,9 @@ Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-a
 - `build_region.py --region dw670-17 --offline-index` OK (1m12s): 24 węzłów, 22 krawędzie, 79 budynków, `origin.z=119,42 m`, `missing_samples=0`, `missing_pixels=0`.
 - Audyt PBF/szwów OK (`artifacts/tile-dw670-17-s25/osm_audit.json`): oba szwy Δ≤0,002 m, przejazd dwukierunkowy 16↔18 OK (1024,99 m), 0 mostów/kolei/budów/restrykcji/HGV, **uwaga: 7 odcinków waterway=river (Brzozówka) bez flagi water w rejestrze**.
 - Dalej: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-dw670-17-s25` i `build_world.py --region dw670-17 --context --refresh-restrictions`.
+- `build_world.py --region dw670-17 --context --refresh-restrictions` OK (310,4 s; z `--check-route` i `export-route.py` 368,9 s); slot `heavy` zwolniony.
+- Produkty: 64 GLB (305,82 MiB High / 56,43 MiB Low), 9149 instancji, `far_field` High 34 092 / Low 4 380 tris, `terrain_walls` 0, `road_consistency` 1 (0 na trasie), `road_clearance` violations_after=0, trasa 514 pkt / 1026,06 m.
+- Testy budżetowe GIS: **75 passed, 2 skipped** (78,57 s).
+- Zapisano `docs/adr/1036-region-dw670-17.md` oraz `artifacts/tile-dw670-17-s25/WYNIKI.md` (skopiowano do main `artifacts/tile-dw670-17-s25/`).
+- Otwarte dla lidera: decyzja ws. `water=True` dla rzeki Brzozówka (7 odcinków `waterway=river` w PBF), domyślny `maxspeed=50 km/h` na DW670, brak `P-7`, import Win64 i `visual-qa` High (`clear`/`overcast`).
+- Dalej (lider, po decyzji ws. wody i uzgodnieniu importu): `pwsh scripts/import-region.ps1 -Region dw670-17` oraz `visual-qa.ps1` High `clear` + `overcast`.
