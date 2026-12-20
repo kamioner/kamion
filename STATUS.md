@@ -8987,3 +8987,5 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 ## B-10515 codex-g129-b10515-s25
 - Model rozlicza kursy paletowe według doby i hali. Cena z danych, koszt paliwa zaokrąglany na kurs.
 - Następny krok po dodaniu prób — `dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g129-b10515-s25/proba -c Release`.
+- Dodano Game.Tests.EditMode.B10515Tests (6 przypadków). Offline 36/36 asercji, GIS 77/77. Unity UNVERIFIED wg D107.
+- Następny krok dla lidera po scaleniu fali — `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` i kontrola XML.
