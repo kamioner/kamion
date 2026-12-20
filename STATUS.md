@@ -8954,3 +8954,6 @@ Następny krok — `dotnet new console -o artifacts/codex-g130-b10613-s25/proba 
 
 B-10613 · Przygotowano Game.Tests.EditMode.B10613Tests, 10 przypadków oraz kopie do próby.
 Następny krok — `dotnet run --project artifacts/codex-g130-b10613-s25/proba`
+
+B-10613 · .NET 51/51, budżety 77/77. Raport i logi w artifacts/codex-g130-b10613-s25. Unity UNVERIFIED do XML fali D107.
+Następny krok lidera przed zbiorczym odbiorem — `Get-Content artifacts/codex-g130-b10613-s25/WYNIKI.md`
