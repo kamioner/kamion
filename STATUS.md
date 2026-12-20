@@ -1,3 +1,9 @@
+## tile-dk19-sokolka-17-s25 · DK19 Wasilków – Sokółka, odcinek 17
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06, ADR 0203/0166/0209/0960 i plan Data/Plans/d67-etap9/PLAN.md (+ szwy/queue/arkusze/pokrycie/paczki-powiatowe/hgv/mosty/kolej/obwiednie/przejazd). Gałąź tile-dk19-sokolka-17-s25, worktree własny. Region definition_only, bbox [793355 619775 795403 621823], kotwica 794379 620799, powiat 2011 kafel+far_field, 2002 far_field. sources.authored.json: pin NMT nmt_year=2025. turn_restrictions.json: 1 relacja (17392007 only_straight_on). Junctiony Data/raw/{gugik,osm,derived} wskazują main — przed zapisem odpinamy rmdir. Cache F:\kamion-archiwum\cache-prep\dk19-sokolka-17 tylko do odczytu. ADR 0976 jeszcze nie istnieje (do utworzenia).
+- Krok 2. `artifacts/tile-dk19-sokolka-17-s25/stage.ps1` (wzór stage.ps1 kafla 14; stage-podlasie.ps1 nie zna tego kafla) `-CheckOnly`: **15/15 plików SHA256+size zgodne z manifestami** (4 NMT 2025, 4 orto 2024, bdot10k/lod1-2024/lod2-2017 dla 2011 i 2002, PBF podlaskie-261108) — stage.log.
+- Następny krok: `pwsh -NoProfile -File artifacts/tile-dk19-sokolka-17-s25/stage.ps1` (pełny staging prywatny: odpięcie junctionów, kopia 15 plików + kesz OSM pkl do prywatnego Data/raw).
+
 ## codex-g126-b10203-s25 · B-10203 Cięcie mat słomianych (wznowienie — dokończone)
 
 - Krok 1 (wznowienie). `git merge main` → "Already up to date." (HEAD = main = `eb70e63e0d`). Model `ArcheryTargetButtCut.cs` (GUID `5c50e29c23524d179a2978662e1d6fd7`) i testy `B10203Tests.cs` (GUID `8025f5e4411047df949c43e7471b22bc`, 7 przypadków `Game.Tests.EditMode.B10203Tests`) już w commitach `8c167c2cd0`/`a4c32d79a9`; GUID-y po 1× w śledzonych `.meta` (`guid.log`).
