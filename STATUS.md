@@ -8999,3 +8999,11 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 - Brakujący `tools/worldgen/ktl/check_offline.py` przywrócony z `codex-etap3-plan-s25` (`git checkout 733f04305c -- ...`); oczekuje sekcji {1,2,3,4,5,7} — zgodne z eksporterem v2.
 - tiles.txt zweryfikowane: 100 linii, 100 unikalnych ID, dokładnie lista z zadania; SHA-256 `d98cc92d11f895cebe58c13f4daaa959b2754c155420fd2cddfe59d6f3c2026d`.
 - Następny krok: `uv pip install --target artifacts/codex-etap3-plan-s25/deps --python-version 3.12 --only-binary :all: lz4==4.4.5` (+ kopia do `artifacts/codex-ktl-q4-05-s25/deps`), potem `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ktl/export_batch.py --check --list-file artifacts/codex-ktl-eksport-003-s25/tiles.txt`
+
+### codex-ktl-eksport-003-s25 — Wznowienie: eksport wykonany, partia 003 w całości BLOCKED (wynik kontroli danych)
+- Integracja: `git merge main` → ff do `b36e8c90c5` (q4-05/06/07/09 w main, eksporter v2 + schema.decode utwardzony); `check_offline.py` przywrócony z `733f04305c`. lz4 4.4.5 do `artifacts/codex-etap3-plan-s25/deps` i `artifacts/codex-ktl-q4-05-s25/deps`. tiles.txt = dokładnie 100 ID z zadania, SHA `d98cc92d11f895cebe58c13f4daaa959b2754c155420fd2cddfe59d6f3c2026d`.
+- Eksport (`--list-file tiles.txt --out F:\kamion-archiwum\ktl-podlasie`): rc=1, **exported=0, BLOCKED=100**, 55.622 s, 0 B. Powody: 100× nmt (148 arkuszy N-34-117-A-a-*/N-34-105-A-*/C-*), 53× bdot (2006/1416/2062/2816). Brak pustych .ktl; manifest.json bez zmian dla tej partii. Logi: export.log, check.log.
+- Kontrola offline 066-089 / 064-117 / 064-101: wszystkie BLOCKED, rc=1 FileNotFoundError → zapisano BLOCKED w WYNIKI. Czytnik schema.decode zweryfikowany na kaflach innych partii (077-093, 078-120, 081-119): sekcje [1,2,3,4,5,7], SHA zgodne z manifest.
+- Testy budżetowe 4 plików: **77 passed in 155.64s** (budget-resume.log). Bez Unity (D107).
+- WYNIKI.md w `artifacts/codex-ktl-eksport-003-s25/WYNIKI.md` (+ kopia do repo głównego `artifacts/`).
+- Następny krok dla lidera: prep NMT (N-34-117-A-a-*, N-34-105-A-*/C-*) + BDOT (2006/1416/2062/2816) dla obszaru partii 003, potem wznowić eksport tej partii; scalić tę gałąź do main.
