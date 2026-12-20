@@ -8989,3 +8989,6 @@ Model z walidacja i przydzialem par. Dalej: dotnet build C:\Users\matma\Document
 
 ## codex-g132-b10805-s25 · B-10805
 6 przypadkow NUnit, kompilacja SDK bez bledow, unikalne GUID. Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g132-b10805-s25\proba/Offline.csproj
+
+## codex-g132-b10805-s25 · B-10805
+Offline 28/28, GIS 77/77, WYNIKI.md w artifacts/codex-g132-b10805-s25. Lider przy odbiorze D107: pwsh scripts/test.ps1 -Platform EditMode (XML Game.Tests.EditMode.B10805Tests).
