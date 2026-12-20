@@ -8960,3 +8960,6 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 B-10507 WIP — model, 4 rodzaje naruszeń, masa checked z tarą. Bramka CargoFit przed walidacją.
 Następnie: git diff --no-index -- /dev/null game/Assets/_Project/Tests/EditMode/B10507Tests.cs
+
+B-10507 WIP — 5 przypadków NUnit, kompilacja offline bez ostrzeżeń i błędów.
+Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g129-b10507-s25/proba/Offline.csproj
