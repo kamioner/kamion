@@ -1,0 +1,825 @@
+{
+ "schema": "truck-sim-pl/junction-checks/1",
+ "provenance": "wygenerowane przez artifacts/codex-audyt-fix-dk65-s25/gen_junction_checks_dk65_01.py z roads.graph.json + route_endpoints.json (audyt 20.12, TOP 6: styk dk65-01 z sąsiadami); centres EPSG:2180. Porównanie z ortofoto GUGiK 2024 0.25 m przez tools/worldgen/qa/junction_topview.py.",
+ "junctions": [
+  {
+   "id": "junc_n10712325772",
+   "center_2180": [
+    769288.102,
+    596805.611
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n10712325772 (degree 4)"
+  },
+  {
+   "id": "junc_n10712325782",
+   "center_2180": [
+    769138.808,
+    596096.665
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n10712325782 (degree 3)"
+  },
+  {
+   "id": "junc_n10712325784",
+   "center_2180": [
+    769103.686,
+    595852.124
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n10712325784 (degree 3)"
+  },
+  {
+   "id": "junc_n10712325863",
+   "center_2180": [
+    769048.152,
+    595820.912
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n10712325863 (degree 3)"
+  },
+  {
+   "id": "junc_n10712325866",
+   "center_2180": [
+    769093.221,
+    595795.601
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n10712325866 (degree 3)"
+  },
+  {
+   "id": "junc_n10712325872",
+   "center_2180": [
+    769080.56,
+    595809.448
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n10712325872 (degree 3)"
+  },
+  {
+   "id": "junc_n10712325873",
+   "center_2180": [
+    769082.701,
+    595818.186
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n10712325873 (degree 3)"
+  },
+  {
+   "id": "junc_n10712325878",
+   "center_2180": [
+    769094.451,
+    595825.382
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n10712325878 (degree 3)"
+  },
+  {
+   "id": "junc_n10712325879",
+   "center_2180": [
+    769103.626,
+    595823.223
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n10712325879 (degree 3)"
+  },
+  {
+   "id": "junc_n10712325886",
+   "center_2180": [
+    769103.075,
+    595797.427
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n10712325886 (degree 3)"
+  },
+  {
+   "id": "junc_n11329813750",
+   "center_2180": [
+    770157.234,
+    596503.137
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n11329813750 (degree 3)"
+  },
+  {
+   "id": "junc_n1151921473",
+   "center_2180": [
+    770687.791,
+    596293.923
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n1151921473 (degree 3)"
+  },
+  {
+   "id": "junc_n12008994768",
+   "center_2180": [
+    769058.905,
+    595607.061
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n12008994768 (degree 3)"
+  },
+  {
+   "id": "junc_n12061319682",
+   "center_2180": [
+    770784.109,
+    595326.553
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n12061319682 (degree 3)"
+  },
+  {
+   "id": "junc_n12114569074",
+   "center_2180": [
+    770526.195,
+    595747.141
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n12114569074 (degree 3)"
+  },
+  {
+   "id": "junc_n12114571804",
+   "center_2180": [
+    770523.459,
+    595722.324
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n12114571804 (degree 3)"
+  },
+  {
+   "id": "junc_n12114572062",
+   "center_2180": [
+    770520.778,
+    595697.957
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n12114572062 (degree 3)"
+  },
+  {
+   "id": "junc_n12114572064",
+   "center_2180": [
+    770518.031,
+    595672.984
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n12114572064 (degree 3)"
+  },
+  {
+   "id": "junc_n12114572066",
+   "center_2180": [
+    770515.297,
+    595648.234
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n12114572066 (degree 3)"
+  },
+  {
+   "id": "junc_n12114572068",
+   "center_2180": [
+    770512.585,
+    595623.586
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n12114572068 (degree 3)"
+  },
+  {
+   "id": "junc_n12114572074",
+   "center_2180": [
+    770504.582,
+    595550.955
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n12114572074 (degree 3)"
+  },
+  {
+   "id": "junc_n13198664591",
+   "center_2180": [
+    770546.385,
+    596347.252
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n13198664591 (degree 3)"
+  },
+  {
+   "id": "junc_n13236416985",
+   "center_2180": [
+    769385.505,
+    595231.306
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n13236416985 (degree 3)"
+  },
+  {
+   "id": "junc_n13269002750",
+   "center_2180": [
+    770296.897,
+    597006.165
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n13269002750 (degree 3)"
+  },
+  {
+   "id": "junc_n13371461040",
+   "center_2180": [
+    769101.155,
+    595770.618
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n13371461040 (degree 3)"
+  },
+  {
+   "id": "junc_n13551257446",
+   "center_2180": [
+    768967.599,
+    596893.637
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n13551257446 (degree 3)"
+  },
+  {
+   "id": "junc_n13551257451",
+   "center_2180": [
+    769094.157,
+    596857.835
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n13551257451 (degree 3)"
+  },
+  {
+   "id": "junc_n13551257460",
+   "center_2180": [
+    769102.575,
+    596886.649
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n13551257460 (degree 3)"
+  },
+  {
+   "id": "junc_n13551257461",
+   "center_2180": [
+    769072.189,
+    596927.514
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n13551257461 (degree 3)"
+  },
+  {
+   "id": "junc_n13551257462",
+   "center_2180": [
+    769111.226,
+    596916.335
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n13551257462 (degree 3)"
+  },
+  {
+   "id": "junc_n13851588551",
+   "center_2180": [
+    770621.174,
+    596317.82
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n13851588551 (degree 3)"
+  },
+  {
+   "id": "junc_n13851588552",
+   "center_2180": [
+    770687.048,
+    596291.886
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n13851588552 (degree 3)"
+  },
+  {
+   "id": "junc_n13851689408",
+   "center_2180": [
+    770529.262,
+    595774.975
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n13851689408 (degree 3)"
+  },
+  {
+   "id": "junc_n13851689410",
+   "center_2180": [
+    770499.859,
+    595508.098
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n13851689410 (degree 3)"
+  },
+  {
+   "id": "junc_n13851689412",
+   "center_2180": [
+    770507.617,
+    595578.542
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n13851689412 (degree 3)"
+  },
+  {
+   "id": "junc_n14304143987",
+   "center_2180": [
+    768967.616,
+    595818.282
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n14304143987 (degree 3)"
+  },
+  {
+   "id": "junc_n14315720210",
+   "center_2180": [
+    769137.055,
+    596144.539
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n14315720210 (degree 3)"
+  },
+  {
+   "id": "junc_n14315731180",
+   "center_2180": [
+    769416.016,
+    595206.392
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n14315731180 (degree 3)"
+  },
+  {
+   "id": "junc_n14315731620",
+   "center_2180": [
+    769010.417,
+    595678.67
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n14315731620 (degree 3)"
+  },
+  {
+   "id": "junc_n14315731621",
+   "center_2180": [
+    769014.042,
+    595766.369
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n14315731621 (degree 3)"
+  },
+  {
+   "id": "junc_n14315731622",
+   "center_2180": [
+    769028.359,
+    595764.979
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n14315731622 (degree 3)"
+  },
+  {
+   "id": "junc_n14315731623",
+   "center_2180": [
+    768996.959,
+    595683.341
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n14315731623 (degree 3)"
+  },
+  {
+   "id": "junc_n14315731624",
+   "center_2180": [
+    769011.852,
+    595720.056
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n14315731624 (degree 4)"
+  },
+  {
+   "id": "junc_n14315732346",
+   "center_2180": [
+    768790.007,
+    595447.782
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n14315732346 (degree 3)"
+  },
+  {
+   "id": "junc_n2070722509",
+   "center_2180": [
+    770485.445,
+    595377.408
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n2070722509 (degree 3)"
+  },
+  {
+   "id": "junc_n2070722587",
+   "center_2180": [
+    770768.111,
+    596448.242
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n2070722587 (degree 3)"
+  },
+  {
+   "id": "junc_n2268776069",
+   "center_2180": [
+    770332.153,
+    597109.75
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n2268776069 (degree 4)"
+  },
+  {
+   "id": "junc_n2559254737",
+   "center_2180": [
+    770384.457,
+    597181.736
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n2559254737 (degree 3)"
+  },
+  {
+   "id": "junc_n2559254740",
+   "center_2180": [
+    770342.148,
+    597201.08
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n2559254740 (degree 3)"
+  },
+  {
+   "id": "junc_n2559254743",
+   "center_2180": [
+    770316.475,
+    597213.429
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n2559254743 (degree 3)"
+  },
+  {
+   "id": "junc_n2559254744",
+   "center_2180": [
+    770349.794,
+    597214.892
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n2559254744 (degree 3)"
+  },
+  {
+   "id": "junc_n2840897623",
+   "center_2180": [
+    770011.503,
+    595446.521
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n2840897623 (degree 3)"
+  },
+  {
+   "id": "junc_n2840897625",
+   "center_2180": [
+    769875.241,
+    595469.302
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n2840897625 (degree 3)"
+  },
+  {
+   "id": "junc_n3012492218",
+   "center_2180": [
+    769383.475,
+    595213.944
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n3012492218 (degree 3)"
+  },
+  {
+   "id": "junc_n3085048006",
+   "center_2180": [
+    769209.197,
+    595257.467
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n3085048006 (degree 3)"
+  },
+  {
+   "id": "junc_n3085048012",
+   "center_2180": [
+    769220.309,
+    595294.917
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n3085048012 (degree 3)"
+  },
+  {
+   "id": "junc_n3160890426",
+   "center_2180": [
+    768932.63,
+    595226.248
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n3160890426 (degree 3)"
+  },
+  {
+   "id": "junc_n3160890433",
+   "center_2180": [
+    768887.569,
+    595233.021
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n3160890433 (degree 3)"
+  },
+  {
+   "id": "junc_n3160890441",
+   "center_2180": [
+    769170.153,
+    595212.757
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n3160890441 (degree 3)"
+  },
+  {
+   "id": "junc_n3160890449",
+   "center_2180": [
+    768986.883,
+    595255.702
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n3160890449 (degree 3)"
+  },
+  {
+   "id": "junc_n3160890454",
+   "center_2180": [
+    769174.956,
+    595251.568
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n3160890454 (degree 3)"
+  },
+  {
+   "id": "junc_n3160890661",
+   "center_2180": [
+    768855.519,
+    595287.027
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n3160890661 (degree 3)"
+  },
+  {
+   "id": "junc_n3160890664",
+   "center_2180": [
+    768993.898,
+    595295.006
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n3160890664 (degree 3)"
+  },
+  {
+   "id": "junc_n3160890674",
+   "center_2180": [
+    768856.795,
+    595326.977
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n3160890674 (degree 3)"
+  },
+  {
+   "id": "junc_n3160890699",
+   "center_2180": [
+    768958.345,
+    595347.778
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n3160890699 (degree 3)"
+  },
+  {
+   "id": "junc_n3160890707",
+   "center_2180": [
+    768913.855,
+    595361.45
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n3160890707 (degree 3)"
+  },
+  {
+   "id": "junc_n3160890784",
+   "center_2180": [
+    770079.012,
+    596535.325
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n3160890784 (degree 3)"
+  },
+  {
+   "id": "junc_n3993784057",
+   "center_2180": [
+    770393.093,
+    597177.698
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n3993784057 (degree 4)"
+  },
+  {
+   "id": "junc_n4236127135",
+   "center_2180": [
+    768949.7,
+    595532.503
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n4236127135 (degree 3)"
+  },
+  {
+   "id": "junc_n4236127136",
+   "center_2180": [
+    768993.987,
+    595520.626
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n4236127136 (degree 3)"
+  },
+  {
+   "id": "junc_n4236127140",
+   "center_2180": [
+    769017.582,
+    595784.406
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n4236127140 (degree 3)"
+  },
+  {
+   "id": "junc_n4881628415",
+   "center_2180": [
+    768848.049,
+    595483.212
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n4881628415 (degree 3)"
+  },
+  {
+   "id": "junc_n5195148434",
+   "center_2180": [
+    769958.116,
+    595454.876
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n5195148434 (degree 3)"
+  },
+  {
+   "id": "junc_n5540883095",
+   "center_2180": [
+    770767.022,
+    596446.162
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n5540883095 (degree 3)"
+  },
+  {
+   "id": "junc_n6173808535",
+   "center_2180": [
+    770520.353,
+    595694.098
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n6173808535 (degree 3)"
+  },
+  {
+   "id": "junc_n6732513480",
+   "center_2180": [
+    770517.198,
+    595665.444
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n6732513480 (degree 3)"
+  },
+  {
+   "id": "junc_n6732654004",
+   "center_2180": [
+    770740.192,
+    596394.794
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n6732654004 (degree 3)"
+  },
+  {
+   "id": "junc_n6732654015",
+   "center_2180": [
+    770804.07,
+    596500.953
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n6732654015 (degree 3)"
+  },
+  {
+   "id": "junc_n6732654106",
+   "center_2180": [
+    770474.641,
+    595279.655
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n6732654106 (degree 3)"
+  },
+  {
+   "id": "junc_n7622641843",
+   "center_2180": [
+    770523.809,
+    595725.488
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n7622641843 (degree 3)"
+  },
+  {
+   "id": "junc_n7694828550",
+   "center_2180": [
+    769033.027,
+    595783.236
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n7694828550 (degree 3)"
+  },
+  {
+   "id": "junc_n8709731662",
+   "center_2180": [
+    770513.92,
+    595635.748
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n8709731662 (degree 3)"
+  },
+  {
+   "id": "junc_n8709731664",
+   "center_2180": [
+    770511.103,
+    595610.124
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n8709731664 (degree 3)"
+  },
+  {
+   "id": "junc_n8709731666",
+   "center_2180": [
+    770508.247,
+    595584.23
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n8709731666 (degree 3)"
+  },
+  {
+   "id": "junc_n9445202418",
+   "center_2180": [
+    770241.375,
+    595276.834
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n9445202418 (degree 3)"
+  },
+  {
+   "id": "junc_n9445202432",
+   "center_2180": [
+    769349.588,
+    595221.956
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n9445202432 (degree 3)"
+  },
+  {
+   "id": "seam_e_bialystok_knyszynska_w234919333",
+   "center_2180": [
+    770827.0,
+    597006.8
+   ],
+   "size_m": 220,
+   "note": "east tile edge x = 770827 (seam with bialystok-knyszynska, check j9_seam_w_dk65_01 od strony miasta): DK65 way 234919333, route start"
+  },
+  {
+   "id": "seam_n_dk65_02_w396566354",
+   "center_2180": [
+    770244.6,
+    597247.0
+   ],
+   "size_m": 300,
+   "note": "north tile edge y = 597247 (seam with dk65-02): DK65 way 396566354, route end"
+  },
+  {
+   "id": "seam_w_s8_01_S8",
+   "center_2180": [
+    768779.0,
+    595325.5
+   ],
+   "size_m": 150,
+   "note": "west tile edge x = 768779 (seam with s8-01): S8 ways 183639794 (595318.34) / 305447699 (595332.66), seam_z OK"
+  },
+  {
+   "id": "seam_s_dk8s8jeroniki_w310634008",
+   "center_2180": [
+    768841.0,
+    595199.0
+   ],
+   "size_m": 120,
+   "note": "south tile edge y = 595199 (seam with dk8-s8-jeroniki): zjazd/rampa S8 way 310634008 biegnie WZDŁUŻ szwu (Bw...:0s-0e tylko w dk8-s8-jeroniki); strona dk65-01 nie ma tego odcinka -> klin bez asfaltu x 768830-768851 (seam_z.py: None / 133.892 UNVERIFIED, audyt 20.12 ustalenie 9)"
+  },
+  {
+   "id": "seam_s_dk8s8jeroniki_S8",
+   "center_2180": [
+    769312.0,
+    595199.0
+   ],
+   "size_m": 150,
+   "note": "south tile edge y = 595199 (seam with dk8-s8-jeroniki): S8 motorway ways 183639794 (769283.49) / 305447699 (769340.82), seam_z OK"
+  }
+ ]
+}

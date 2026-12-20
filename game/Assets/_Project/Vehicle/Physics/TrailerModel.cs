@@ -142,6 +142,18 @@ namespace Game.Vehicle.Physics
             LandingGearFootY = down ? Def.landingGear.loweredFootY : Def.landingGear.raisedFootY;
         }
 
+        /// <summary>
+        /// Floating-origin rebase (ADR 0235): the world moved by <paramref name="offset"/> (new = old + offset), so the
+        /// sticking leg anchors — kept in world space in <see cref="LegContact"/> — must move with it. Without this the
+        /// whole rebase offset enters the tangential spring on the next step and pins the friction at its limit.
+        /// Called by the Unity host from <c>FloatingOrigin.Moved</c>; inactive legs are left alone.
+        /// </summary>
+        public void OffsetWorldAnchors(Vec3 offset)
+        {
+            for (int k = 0; k < _legAnchor.Length; k++)
+                if (_legStick[k]) _legAnchor[k] += offset;
+        }
+
         public void Step(double dt, in ChassisState chassis, double redLine, double controlLine, IGroundQuery ground)
         {
             Time += dt;

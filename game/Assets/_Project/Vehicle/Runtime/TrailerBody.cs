@@ -60,7 +60,20 @@ namespace Game.Vehicle.Runtime
         internal void ApplyRoadContact(float dt, in ChassisState state, Vec3 force, Vec3 torque) =>
             m_Road.Apply(dt, state, Model.MassProps, force, torque);
 
-        void OnDisable() => ClearRoadContact();
+        void OnEnable() => Game.Core.FloatingOrigin.Moved += OnOriginMoved;
+
+        void OnDisable()
+        {
+            Game.Core.FloatingOrigin.Moved -= OnOriginMoved;
+            ClearRoadContact();
+        }
+
+        /// <summary>
+        /// ADR 0235: after an origin rebase the rigidbody was already shifted by the streamer; the landing-gear anchors
+        /// live in world space inside <see cref="TrailerModel"/> and must get the same offset (same pattern as
+        /// <c>CameraRig.OnOriginMoved</c>).
+        /// </summary>
+        void OnOriginMoved(Vector3 offset) => Model?.OffsetWorldAnchors(offset.ToCore());
 
         void OnDestroy() => m_Road?.Dispose();
 
