@@ -8986,3 +8986,6 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 B-10911 — model rozładunku, walidacja i bramka CargoFit. Dane wejściowe kopiowane przed rozładunkiem.
 Następny krok — Copy-Item game/Assets/_Project/Gameplay/{CargoFit,BrassRearUnload}.cs artifacts/codex-g133-b10911-s25/proba/ (bash)
+
+B-10911 — 6 przypadków NUnit EditMode, w tym wspólna przeszkoda i ponowne planowanie.
+Następny krok — dotnet run --project artifacts/codex-g133-b10911-s25/proba -c Release
