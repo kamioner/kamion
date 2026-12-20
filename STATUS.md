@@ -8947,3 +8947,7 @@ Następny krok: `git diff HEAD~4 --check`
 
 ### codex-audyt-fix-gra-s25 — Raport WYNIKI.md i trzy logi przekazane liderowi. Odbiór Unity zbiorczo D107.
 Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-audyt-fix-gra-s25`
+
+### codex-g130-b10613-s25 · B-10613
+Replay sprawdza CargoFit, manifest i przekazania. Pierwszy błąd zatrzymuje odtwarzanie.
+Następny krok — `dotnet new console -o artifacts/codex-g130-b10613-s25/proba --no-restore`
