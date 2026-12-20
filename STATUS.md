@@ -9042,3 +9042,7 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 ## codex-ktl-eksport-041-s25 — raport
 77 testów zaliczonych w 117,11 s. Bez zapisu na F:. Raport artifacts/codex-ktl-eksport-041-s25/WYNIKI.md.
 Lider przed ponowieniem: git log --oneline HEAD..codex-etap3-plan-s25; git log --oneline HEAD..codex-ktl-q4-08-s25
+
+## 041 — wznowienie
+Merge 4568e4b841 z main 973161b16f zmienił tylko HANDOVER.md. Nadal poza HEAD są 733f04305c i 56ab4daa5b.
+Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_hero_bridge.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py
