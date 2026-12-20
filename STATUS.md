@@ -8959,7 +8959,10 @@ Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-a
 Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (zbiorczy odbiór fali)
 
 B-10503 · Model JudoBorderStripCut i meta. Bilans każdej rolki w mm, suma w long, braki w pasach.
-Następnie przygotować testy i skopiować źródła poleceniem Copy-Item game/Assets/_Project/Gameplay/{CargoFit,JudoBorderStripCut}.cs proba/
+Następnie przygotować testy i skopiować źródła poleceniem Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/JudoBorderStripCut.cs 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g129-b10503-s25\proba'
 
 B-10503 · 6 przypadków NUnit, 30 asercji. Kopie 3 plików gotowe w katalogu próby.
 Następnie po przygotowaniu projektu offline uruchomić dotnet run --project "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g129-b10503-s25\proba"
+
+B-10503 · Offline 30/30 asercji, 22 220 porównań zgodnych, budżety 77/77. Raport artifacts/codex-g129-b10503-s25/WYNIKI.md.
+Unity UNVERIFIED. Lider po scaleniu fali uruchamia pwsh scripts/test.ps1 -Platform EditMode i sprawdza 6 przypadków w XML.
