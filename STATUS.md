@@ -1,3 +1,9 @@
+## codex-g126-b10301-s25 · B-10301 Wysokość choinek według stoiska
+
+- Krok 1 (wznowienie). `git merge main` → `Already up to date.` (`fb5a21600b`). Pliki modelu, testów i oba `.meta` (SHA kodu/testów `059b6905908f828f5646ee06273be974f0c98648`) są już scalone do `main` (`6f83ea481e`); `git diff main -- game/` pusty. `BACKLOG-S122.md` niedostępny.
+- Krok 2 (weryfikacja offline, D107 — bez Unity). GUID-y potwierdzone jako unikalne w `game/Assets` (`bc4f55b25672472cb65ad6c4968f9d6c` i `6600c86aa88a485db53c8b1eb1fcd354`, `count=1`; `guid.log`). SHA-256 kopii zgodne (`sha256.log`). Ścisła kompilacja C# 9.0 (`Verify.csproj`: `LangVersion=9.0`, `ImplicitUsings=disable`, `TreatWarningsAsErrors=true`, `CheckForOverflowUnderflow=true`): 0 błędów / 0 ostrzeżeń (`build-cs9.log`); `Verify.dll` → `TOTAL 6/6 PASS, 0 FAIL` (`offline-cs9.log`); `check.ps1` → `6/6` PASS, `55 assertions` (`dotnet-resume2.log`). GIS nie powtarzano w tym wznowieniu (brak zmian GIS/świata i zakaz zadań w tle w agy; wcześniejsze logi na tych samych plikach C#: `gis.log` `77 passed in 154.11s`, `gis-resume.log` `77 passed in 118.29s`). Raport: `artifacts/codex-g126-b10301-s25/WYNIKI.md` (worktree + kopia w repo głównym).
+- Następny krok dla lidera: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (zbiorczy odbiór D107 — szukać 6 przypadków `Game.Tests.EditMode.B10301Tests`; Unity `UNVERIFIED`).
+
 ## codex-g126-b10214-s25 · B-10214 Kaucje za łuki klubowe
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S121.md (B-10214) oraz CargoFit.cs. Wzorzec: FloorballStickBond.cs + B10210Tests.cs.
