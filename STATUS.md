@@ -9022,3 +9022,7 @@ Dalej wykonaj: dotnet test tools/loop-runner/Tests/LoopTests.csproj -c Release
 ### codex-petla-01-s25 · próba KRTG
 Wyjazd Paderewskiego trafiał na łącznik 97. Styczna krawędzi 193 w definicji daje 4/4 odcinki strict (7532,821 m), wyłącznie między punktami kontrolnymi. Loop 38/38, budżety 77/77.
 Dalej wykonaj: dotnet run --project artifacts/codex-petla-01-s25/Petla01.csproj -c Release
+
+### codex-petla-01-s25 · odbiór D107
+Skompilowano 2 testy Petla01 PlayMode bez Unity. Osobny program .NET wykonał 23 kontrole. Nadal brak odbioru placów, potwierdzenia scen i kwoty.
+Dalej lider po integracji i zajęciu slotu heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
