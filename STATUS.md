@@ -8963,3 +8963,6 @@ Następny krok: Get-Content game/Assets/_Project/Gameplay/PetanqueTimerCustody.c
 
 B-10413 — 5 przypadków NUnit EditMode, WORKING_VALUE.
 Następny krok: dotnet new console -o "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g128-b10413-s25\proba" --no-restore
+
+B-10413 — .NET Release 34/34, pytest 77/77. Unity UNVERIFIED do odbioru fali, filtr Game.Tests.EditMode.B10413Tests.
+Następny krok: Get-Content "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g128-b10413-s25\WYNIKI.md"
