@@ -1,3 +1,8 @@
+## tile-dw676-suprasl-07-s25 · DW676 — Wygoda → Supraśl, odcinek 7 (ADR 1044)
+
+- Krok 1–2 (staging prywatny). Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, ADR 0203/0166/0209/0960/1042/0994 i `Data/Plans/d67-etap4/PLAN.md`. Brak `sources.authored.json` (brak pinu NMT). Odpięto junctiony `Data/raw/{derived,gugik,osm}` przez `cmd /c rmdir` (dane main nietknięte). Skopiowano 12/12 plików (`548 889 083 B`, `523,46 MiB`) z `F:\kamion-archiwum\cache-prep\dw676-suprasl-07` + kesz OSM pickle `bialystok_layers_0ff26cd42f175a57_22af2a80_08db630d_v1.pkl`; SHA-256 i rozmiary 12/12 zgodne z manifestami (`artifacts/tile-dw676-suprasl-07-s25/staging_sha256.json`: `ok=12, bad_cache=0, bad_dst=0`). Roczniki NMT 2025-05-21 i ORTO 2024 zgodne ze szwami sąsiadów 06 i 08.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region dw676-suprasl-07`
+
 ## codex-g126-b10203-s25 · B-10203 Cięcie mat słomianych (wznowienie — dokończone)
 
 - Krok 1 (wznowienie). `git merge main` → "Already up to date." (HEAD = main = `eb70e63e0d`). Model `ArcheryTargetButtCut.cs` (GUID `5c50e29c23524d179a2978662e1d6fd7`) i testy `B10203Tests.cs` (GUID `8025f5e4411047df949c43e7471b22bc`, 7 przypadków `Game.Tests.EditMode.B10203Tests`) już w commitach `8c167c2cd0`/`a4c32d79a9`; GUID-y po 1× w śledzonych `.meta` (`guid.log`).
