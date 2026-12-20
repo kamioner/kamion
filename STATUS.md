@@ -8987,3 +8987,5 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 ### codex-g133-b10915-s25 · B-10915
 - Model BrassMidnightLedger na podstawie ArcheryMidnightLedger. Walidacja odwołań, sumy checked, grupy według doby i ID domu kultury.
 - Następny krok po dodaniu testów i próby offline — `dotnet run --project artifacts/codex-g133-b10915-s25/proba -c Release`.
+- Przygotowano Game.Tests.EditMode.B10915Tests (6 przypadków) i kopie źródeł. Unity UNVERIFIED zgodnie z D107.
+- Następny krok — `dotnet run --project artifacts/codex-g133-b10915-s25/proba -c Release` po przygotowaniu programu próbnego.
