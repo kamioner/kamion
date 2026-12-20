@@ -1,7 +1,8 @@
 ## codex-g125-b10104-s25 · B-10104 Cięcie taśmy linii boiska
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S120.md (B-10104) oraz CargoFit.cs. Wzorzec: VolleyballLineTape.cs + B9807Tests.cs (taśma z rzazem tylko między odcinkami). Brak HandballTapeCuts i B10104Tests w worktree.
-- Następny krok: zapisać `game/Assets/_Project/Gameplay/HandballTapeCuts.cs` + `.meta` oraz `game/Assets/_Project/Tests/EditMode/B10104Tests.cs` + `.meta`, potem `git add` i commit WIP.
+- Krok 2. Zapisano `game/Assets/_Project/Gameplay/HandballTapeCuts.cs` + `.meta` (GUID `48f8df75733e479198c5dd81de536ed0`, unikalny) oraz `game/Assets/_Project/Tests/EditMode/B10104Tests.cs` + `.meta` (GUID `8a097a857b0f44b4988334119775142e`, unikalny), 6 przypadków NUnit. Z każdej rolki po odjęciu uszkodzonego początku i końca liczone są całe odcinki linii z naddatkiem cięcia tylko między odcinkami (ostatni odcinek może kończyć się na krawędzi użytecznego odcinka); suma i braki do zamówienia; bramka `CargoFit.Check(CargoFit.Feature.Pallets, declared)` przed walidacją; `InvalidData` vs `Shortage`; sortowanie rolek po ID ordinal; ochrona `checked`. Unity nie uruchamiano (D107).
+- Następny krok: skopiować model i CargoFit do `artifacts/codex-g125-b10104-s25/proba`, skompilować `dotnet build` i uruchomić asercje offline, potem WYNIKI.md.
 
 ## codex-g125-b10106-s25 · B-10106 Narzutki bramkarskie według partii
 
