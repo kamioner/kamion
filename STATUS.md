@@ -1,3 +1,9 @@
+# STATUS tile-dw670-05-s25 (kafel dw670-05, ADR 1024, plan d67-etap6)
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06, ADR 0203/0166/0209/0960, PLAN.md d67-etap6, CSV (arkusze/pokrycie/szwy/queue/przejazd dla dw670-05), regions.py. Izolacja potwierdzona: `Data/raw/{derived,gugik,osm}` były junctionami do main.
+- Krok 2. Odpięto junctiony (`cmd //c rmdir`), prywatny staging z `F:\kamion-archiwum\cache-prep\dw670-05` (12 plików: OSM podlaskie-261108, NMT 2025 ×4, ORTO 2024 ×4, BDOT10k/LoD1/LoD2 2008), SHA-256 12/12 OK vs Data/SourceManifests (`artifacts/tile-dw670-05-s25/staging_sha256.txt`). Styki roczników NMT/ORTO zgodne z dw670-04 (W: B-c-3-3, D-a-1-1) i dw670-06 (E: B-c-3-4, D-a-1-2) — identyczne SHA, wszystko 2025-05-27 / 2024-06-27, brak pinu NMT.
+- Następny krok: `pwsh -NoProfile -File artifacts/tile-dw670-05-s25/run_ingest.ps1` (ingest --offline-index + build_region --region dw670-05 --offline-index + audyt PBF/szwów).
+
 ## codex-g121-b9706-s25 · B-9706 Nacisk na skrzynie
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S116.md (B-9706) oraz CargoFit.cs. Brak TableTennisCrateMass i B9706Tests.
