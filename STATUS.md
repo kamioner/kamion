@@ -8989,3 +8989,7 @@ Następnie sprawdź model i GUID po dodaniu plików poleceniem `git diff --cache
 
 B-10707 — model sprawdza 4 rodzaje naruszeń, sumuje masę w checked i porządkuje ID ordinal.
 Następnie przygotuj kopie do próby poleceniem `Copy-Item game/Assets/_Project/Gameplay/{CargoFit,BirdingRingCaseSlots}.cs artifacts/codex-g131-b10707-s25/proba` (bash).
+
+B-10707 — 6 przypadków NUnit. Korekta komendy PowerShell do kopii modelu i zależności
+`Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/BirdingRingCaseSlots.cs artifacts/codex-g131-b10707-s25/proba`.
+Następnie `dotnet run --project artifacts/codex-g131-b10707-s25/proba`.
