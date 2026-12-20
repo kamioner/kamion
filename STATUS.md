@@ -8989,3 +8989,5 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 - Następny krok — przygotować testy i wykonać próbę przez `dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g131-b10703-s25\proba -c Release`.
 - Dodano 8 przypadków NUnit EditMode, w tym dokładną krawędź i skrócenie o 1 mm.
 - Następny krok — `dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g131-b10703-s25\proba -c Release`.
+- B-10703 offline 8/8, 29 asercji, GIS 77/77. Raport artifacts/codex-g131-b10703-s25/WYNIKI.md. Unity UNVERIFIED.
+- Lider po integracji i zajęciu slotu — `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`, sprawdzić w XML Game.Tests.EditMode.B10703Tests (8).
