@@ -9022,3 +9022,6 @@ Następnie `wgpy.cmd tools/worldgen/roads/build_world.py --region dk65-grajewo-0
 
 ### tile-dk65-grajewo-04-s25 — Świat 64 GLB, kontrola drogi bez uwag na trasie
 Następnie `wgpy.cmd scripts/export-route.py --region dk65-grajewo-04`
+
+### tile-dk65-grajewo-04-s25 — Export trasy 784 punkty
+Następnie `wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
