@@ -8953,3 +8953,6 @@ Następny krok: Get-Content game/Assets/_Project/Gameplay/PetanqueRearUnload.cs 
 
 B-10411 | 5 przypadków NUnit przygotowanych do odbioru D107.
 Następny krok: dotnet run --project artifacts/codex-g128-b10411-s25/proba -c Release (po przygotowaniu kopii).
+
+B-10411 | Offline 48/48 asercji, GIS 77/77. Raport artifacts/codex-g128-b10411-s25/WYNIKI.md. Unity UNVERIFIED.
+Następny krok lidera po fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
