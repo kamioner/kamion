@@ -8960,3 +8960,6 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 ### codex-g129-b10510-s25 — Model odbiorów, braki i pierwsza minuta gotowości. D107 offline.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/JudoMatAreaRelease.cs
+
+B-10510 — 5 przypadków NUnit EditMode wraz z granicą dwóch kategorii.
+Następny krok: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g129-b10510-s25/proba
