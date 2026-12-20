@@ -1,0 +1,183 @@
+{
+ "region": "dk19-sokolka-20",
+ "bbox": [
+  795403,
+  623871,
+  797451,
+  625919
+ ],
+ "terrain": {
+  "max": 173.06,
+  "mean": 153.702,
+  "min": 147.76,
+  "missing_samples": 0,
+  "slope_deg_p50": 2.7,
+  "slope_deg_p99": 22.54,
+  "route_ground_min_max_m": [
+   160.34,
+   162.16
+  ]
+ },
+ "graph": {
+  "nodes": 51,
+  "edges": 53,
+  "length_km": 5.82,
+  "length_by_class_m": {
+   "residential": 2022,
+   "service": 1400,
+   "tertiary": 2304,
+   "trunk": 99
+  },
+  "boundary_nodes": 18,
+  "weak_components": 5,
+  "largest_component_nodes": 20,
+  "small_components": [
+   [
+    "Bw27339556:410504543-410242208:0s",
+    "Bw28252882:308665993-308665398:0s",
+    "Bw28584393:308665294-308665398:0s",
+    "..."
+   ],
+   [
+    "Bw1375980355:5295954903-5295954898:0s",
+    "Bw548175946:5295954893-5295954880:0e",
+    "n12740130100",
+    "..."
+   ],
+   [
+    "Bw28099519:308665993-3990770166:0s",
+    "Bw340117152:12737655218-3990770166:0s",
+    "n3990770166"
+   ],
+   [
+    "Bw821974639:313930962-9156100355:1e",
+    "Bw821974639:313930962-9156100355:1s"
+   ]
+  ],
+  "strong_largest_nodes": 20,
+  "degree_hist": {
+   "1": 20,
+   "2": 10,
+   "3": 18,
+   "4": 3
+  },
+  "dangling_non_boundary_nodes": 2,
+  "zero_length_edges": [],
+  "sharp_vertices_gt100deg": [],
+  "sharp_count": 0,
+  "bridges": 1,
+  "bridge_without_layer": [],
+  "low_confidence_counts": {
+   "design_clearance_m": 53,
+   "lanes": 50,
+   "maxspeed": 49,
+   "surface": 10,
+   "turn:lanes": 14
+  },
+  "major_coverage_by_length_osm": {
+   "lanes": 0.04,
+   "maxspeed": 0.041,
+   "surface": 1.0,
+   "turn:lanes": 0.0
+  },
+  "major_length_m": 2403,
+  "route_coverage_by_length_osm": {
+   "lanes": 0.982,
+   "maxspeed": 1.0,
+   "surface": 1.0,
+   "turn:lanes": 0.0
+  },
+  "route_length_m": 99.1,
+  "route_edges": 4,
+  "width_from": {
+   "bdot10k": 29,
+   "osm": 3
+  },
+  "bdot10k_matched_edges": 41,
+  "bdot10k_width_per_osm_lane_major_m": {
+   "p10": 4.1,
+   "p50": 4.1,
+   "p90": 4.1,
+   "n": 3
+  },
+  "width_osm_vs_bdot10k_disagree_gt2m": []
+ },
+ "buildings": {
+  "count": 144,
+  "height_source": {
+   "gugik_lod1_2024": 117,
+   "bdot10k_storeys": 14,
+   "gugik_lod2_2017": 1,
+   "osm_levels": 3,
+   "default": 9
+  },
+  "footprint_source": {
+   "bdot10k": 132,
+   "osm": 12
+  },
+  "roof_only": 0,
+  "lod1_minus_lod2_m": {
+   "n": 89,
+   "p10": -2.24,
+   "p50": -1.64,
+   "p90": -0.68
+  },
+  "height_m": {
+   "p50": 5.21,
+   "max": 11.86
+  }
+ },
+ "alignment": {
+  "method": "see tools/worldgen/qa_report.py docstring",
+  "ortho": "wave-offline-orto-dk19-sokolka-20",
+  "edges_tested": [
+   "w26824208:130740578-373371950",
+   "w821974639:10240136174-313930962",
+   "w28584393:308665294-308665398",
+   "w33085093:373371954-4052669801",
+   "w28584393:308665398-308665431"
+  ],
+  "results": [
+   {
+    "edge": "w26824208:130740578-373371950",
+    "name": null,
+    "highway": "tertiary",
+    "samples": 61,
+    "offset_median_m": 11.12,
+    "offset_iqr_m": 0.25,
+    "pavement_width_median_m": 17.5,
+    "osm_lanes": 2,
+    "lanes_src": "default",
+    "bdot10k_dist_m": 0.64,
+    "bdot10k_width_m": 5.5,
+    "mid": [
+     796536.7,
+     625099.0
+    ]
+   },
+   {
+    "edge": "w28584393:308665398-308665431",
+    "name": "Targowa",
+    "highway": "tertiary",
+    "samples": 10,
+    "offset_median_m": 11.38,
+    "offset_iqr_m": 1.44,
+    "pavement_width_median_m": 17.0,
+    "osm_lanes": 2,
+    "lanes_src": "default",
+    "bdot10k_dist_m": 0.13,
+    "bdot10k_width_m": 5.5,
+    "mid": [
+     797194.0,
+     625057.8
+    ]
+   }
+  ]
+ },
+ "png_bytes": {
+  "dk19-sokolka-20_hillshade_roads.png": 358799,
+  "dk19-sokolka-20_buildings_height_source.png": 75993,
+  "dk19-sokolka-20_roads_confidence.png": 77025,
+  "dk19-sokolka-20_ortho_alignment.png": 251147
+ }
+}
