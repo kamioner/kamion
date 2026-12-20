@@ -1,0 +1,147 @@
+using System;
+using Game.UI.Navigation;
+using Game.UI.Skins;
+using Game.Vehicle.Runtime;
+using Game.World.Streaming;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using Footprint = Game.Gameplay.DockEnvelope.Footprint;
+
+namespace Game.Gameplay
+{
+    public sealed class DeliveryDockAdapter : MonoBehaviour
+    {
+        NavStreamFollower navigation;
+        VehicleBody truck;
+        DeliveryFlow flow;
+        CompanyProfile profile;
+        RampSettlement settlement;
+        DeliveryReceiptView view;
+        Footprint dock;
+        string region, key;
+        bool initialized, visible;
+        CompanyProfile.Store store;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        static void Register()
+        {
+            SceneManager.sceneLoaded -= Install;
+            SceneManager.sceneLoaded += Install;
+        }
+
+        static void Install(Scene scene, LoadSceneMode mode)
+        {
+            foreach (var lab in FindObjectsByType<DrivingLabBootstrap>(FindObjectsSortMode.None))
+                if (lab.gameObject.scene == scene && lab.TryGetComponent(out NavStreamFollower follower)
+                    && !lab.TryGetComponent<DeliveryDockAdapter>(out _))
+                {
+                    var adapter = lab.gameObject.AddComponent<DeliveryDockAdapter>();
+                    adapter.navigation = follower;
+                    adapter.truck = lab.vehicle;
+                }
+        }
+
+        void OnDestroy() => view?.Dispose();
+        void OnDisable()
+        {
+            view?.Hide();
+            visible = initialized = false;
+        }
+
+        CompanyProfile Active => (store ?? new CompanyProfile.Store()).Active;
+
+        // Acceptance/recovery can supply the original terms and the live profile selection.
+        public void Bind(CompanyProfile.Store profiles, NavTripData accepted)
+        {
+            store = profiles;
+            initialized = true;
+            visible = false;
+            view?.Hide();
+            settlement = null;
+            flow = navigation.Offers?.Active;
+            profile = Active;
+            if (profile == null) return;
+            var snapshot = profile.ReadDeliveries();
+            var entries = snapshot.Deliveries;
+            if (entries.Count == 0) return;
+            var last = entries[entries.Count - 1];
+            if (flow != null && (last.Id != flow.DeliveryId || last.DefinitionId != flow.DefinitionId)) return;
+            var receipt = DeliveryReceipt.Find(snapshot, last.Id);
+            if (receipt.State == DeliveryReceipt.Status.Paid)
+            {
+                Show(receipt);
+                return;
+            }
+            if (flow == null || receipt.State != DeliveryReceipt.Status.Pending) return;
+            if (accepted == null)
+            {
+                var asset = Resources.Load<TextAsset>("Nav/cargo_trips.authored");
+                if (asset != null) accepted = JsonUtility.FromJson<NavTripsData>(asset.text)?.Find(flow.DefinitionId);
+            }
+            if (accepted == null || accepted.id != flow.DefinitionId || !accepted.surveyAccepted ||
+                !accepted.dockYawMeasured || accepted.AgreedPln <= 0 ||
+                accepted.cargoPreset != navigation.Offers.CargoPreset ||
+                string.IsNullOrWhiteSpace(accepted.goalTile) || string.IsNullOrWhiteSpace(accepted.companyId) ||
+                string.IsNullOrWhiteSpace(accepted.gateId) || !(accepted.dockX > 0 && accepted.dockY > 0)) return;
+
+            region = accepted.goalTile;
+            key = region + "/" + accepted.companyId + "/" + accepted.gateId;
+            dock = new Footprint(accepted.dockX, accepted.dockY, accepted.dockYawRad,
+                accepted.dockWidthM, accepted.dockLengthM);
+            settlement = new RampSettlement(profile.Ledger, navigation, truck, key,
+                accepted.companyId, accepted.AgreedPln);
+        }
+
+        void LateUpdate()
+        {
+            if (!navigation || !truck) return;
+            if (!initialized || flow != navigation.Offers?.Active || (store != null && profile != store.Active))
+                Bind(store, null);
+            if (settlement == null) return;
+            bool ready = Observe(out var box) && settlement.CanConfirm(key, dock, box, 0);
+            if (ready == visible) return;
+            visible = ready;
+            if (ready) (view ??= new DeliveryReceiptView(Confirm)).ShowReady();
+            else view?.Hide();
+        }
+
+        bool Observe(out Footprint box)
+        {
+            box = default;
+            var world = WorldStreamer.Active;
+            var trailer = truck.Trailer;
+            if (!world || navigation.CurrentTile != region || !trailer || !trailer.Initialized) return false;
+            var body = trailer.Body;
+            var rotation = body.rotation;
+            var forward = rotation * Vector3.forward;
+            double left = double.PositiveInfinity, rear = left, right = -left, front = -left;
+            foreach (var part in trailer.Model.Def.bodyBoxes)
+            {
+                left = Math.Min(left, part.center.x - part.size.x / 2);
+                right = Math.Max(right, part.center.x + part.size.x / 2);
+                rear = Math.Min(rear, part.center.z - part.size.z / 2);
+                front = Math.Max(front, part.center.z + part.size.z / 2);
+            }
+            if (!(left < right && rear < front)) return false;
+            var center = body.position + rotation * new Vector3((float)((left + right) / 2), 0,
+                (float)((rear + front) / 2));
+            box = new Footprint(world.AnchorX + center.x, world.AnchorY + center.z,
+                Math.Atan2(forward.x, forward.z), right - left, front - rear);
+            return DockEnvelope.Fits(dock, box, 0);
+        }
+
+        void Confirm()
+        {
+            if (!visible || settlement == null || Active?.Id != profile.Id || !Observe(out var box)) return;
+            var result = settlement.Confirm(key, dock, box, 0, Time.timeAsDouble);
+            if (!result.HasValue) return;
+            visible = false;
+            settlement = null;
+            Show(result.Value.Entry);
+        }
+
+        void Show(DeliveryReceipt receipt) =>
+            (view ??= new DeliveryReceiptView(Confirm)).ShowPaid(receipt.DeliveryId,
+                receipt.Payment.Value, profile.Balance);
+    }
+}

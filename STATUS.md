@@ -9035,3 +9035,4 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 77/77 testów, 0 eksportów. Lider musi zintegrować Q4-08 oraz aktualny plan przed eksportem.
 Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport-021-s25\WYNIKI.md
 S25 Petla06 — wspólna kontrola manifestu, zestawu i rampy przy wyświetleniu i kliknięciu. Dalej: Get-Content game/Assets/_Project/UI/Skins/DispatchBoard.cs
+S25 Petla06 — adapter sceny i pokwitowanie w skórkach. Dalej: dotnet test tools/loop-runner/Tests/LoopTests.csproj -c Release
