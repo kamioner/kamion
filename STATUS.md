@@ -1,5 +1,11 @@
 ## tile-dk19-sokolka-08-s25 · ADR 1071 — DK19 Wasilków – Sokółka, odcinek 8
 
+- Krok 4. `build_region.py --region dk19-sokolka-08 --offline-index` exit 0: 16 węzłów / 15 krawędzi / 2 budynki. NMT missing_samples=0 (143,10–181,04 m, średnia 153,958), kotwica (786187, 610559) z=152,49 m PL-EVRF2007-NH. Orto missing_pixels=0 / 67 108 864. Pin NMT 2025 z sources.authored.json zachowany.
+- Krok 5. Audyt grafu/OSM (`analyze_graph.py`, `osm_audit.py`, `osm_cross.py` w artifacts): DK19 w kaflu 1369,427 m w grafie (4 krawędzie: way 569433549 ×2, 1111506728, 1111506729; PBF in-tile 1369,433 m), trunk ref=19 lanes=2 maxspeed=90 maxaxleload=11.5, bez hgv=no/maxweight/bridge na DK19. Szwy: 07/08 (785163.000, 610413.925) odchylenie 0,000381 m od planu, 08/09 (785876.156, 611583.000) odchylenie 0,000059 m. Budowa S19 w kaflu (10 ways construction, 3 wiadukty bridge=yes layer=1) — 2 przecięcia z osią DK19 w (785426.373, 610842.940) i (785286.526, 610614.851), bez mostu na DK19. Brak przejazdów kolejowych w kaflu (zgodne z rejestrem bez flagi rail).
+- Następny krok: `cmd //c "C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd" tools/worldgen/roads/build_world.py --region dk19-sokolka-08 --check-route` → log artifacts/tile-dk19-sokolka-08-s25/check.log.
+
+## tile-dk19-sokolka-08-s25 · ADR 1071 — DK19 Wasilków – Sokółka, odcinek 8
+
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06, ADR 0203/0166/0209/0960, plan Data/Plans/d67-etap9/PLAN.md. Gałąź tile-dk19-sokolka-08-s25. Region definition_only, bbox [785163 609535 787211 611583], kotwica 786187 610559, powiat 2002, pin NMT 2025 w sources.authored.json.
 - Krok 2. Staging prywatny (`artifacts/tile-dk19-sokolka-08-s25/stage.ps1`): CheckOnly 12/12, potem odpięte junctiony Data/raw/{gugik,osm,derived} (main nietknięty — w main to zwykłe katalogi), skopiowane 12 plików z cache F:\kamion-archiwum\cache-prep\dk19-sokolka-08, SHA256+size 12/12 zgodne z manifestami w miejscu docelowym (sha.csv). Izolacja derived/generated potwierdzona (brak reparse point).
 - Krok 3. Zakres OSM: PBF bbox WGS84 [21.58465 52.27112 24.31467 55.08646] ⊇ kafel [23.278715 53.273021 23.311200 53.292490]. NMT 4 arkusze wszystkie akt_rok 2025 (brak styków roczników w kaflu), orto 4 arkusze 2024. `check_range.py` w artifacts.
