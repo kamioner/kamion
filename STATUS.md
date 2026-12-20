@@ -8988,3 +8988,5 @@ B-10815 | Model kursów i .meta. Doby od zera, null dla nieopłaconych, sumy che
 Następny krok po dodaniu testów: dotnet run --project artifacts/codex-g132-b10815-s25/proba
 B-10815 | 6 przypadków NUnit EditMode, oba GUID sprawdzone.
 Następny krok: dotnet run --project artifacts/codex-g132-b10815-s25/proba
+B-10815 | Offline 28/28, GIS 77/77, raport artifacts/codex-g132-b10815-s25/WYNIKI.md. Unity UNVERIFIED do XML fali.
+Następny krok lidera po odbiorze: Select-String -Path '.\*.xml' -Pattern 'Game.Tests.EditMode.B10815Tests'
