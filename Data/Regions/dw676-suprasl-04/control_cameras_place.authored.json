@@ -1,0 +1,11 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override (ADR 1041); lokalne E/N względem (784139, 600319), kadrowanie WORKING_VALUE",
+  "cameras": [
+    {"id": "dw676_poludnie", "pos_en": [-365, -1010], "heading_deg": 65, "eye_m": 2.5, "fov_deg": 62, "pitch_deg": -4, "note": "Wjazd DW676 od szwu z dw676-suprasl-03"},
+    {"id": "dw676_skrzyzowanie_4p", "pos_en": [84, -814], "heading_deg": 52, "eye_m": 2.5, "fov_deg": 62, "pitch_deg": -4, "note": "Odcinek 3-4 pasowy DW676 przed skrzyżowaniem n5058478755"},
+    {"id": "dw676_srodek", "pos_en": [415, -499], "heading_deg": 45, "eye_m": 2.5, "fov_deg": 62, "pitch_deg": -4, "note": "DW676 w środku kafla przy n8955319498"},
+    {"id": "dw676_wschod", "pos_en": [929, -215], "heading_deg": 78, "eye_m": 2.5, "fov_deg": 62, "pitch_deg": -4, "note": "DW676 3 pasy w stronę szwu z dw676-suprasl-05"},
+    {"id": "bialostocka_most", "pos_en": [420, -733], "heading_deg": 120, "eye_m": 3.0, "fov_deg": 62, "pitch_deg": -5, "note": "Most na ul. Białostockiej (w453383610, 37,6 m)"}
+  ]
+}
