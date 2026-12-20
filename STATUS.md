@@ -8941,3 +8941,7 @@ Następny krok: `git diff HEAD~4 --check`
 
 ### codex-audyt-fix-gra-s25 — Raport WYNIKI.md i trzy logi przekazane liderowi. Odbiór Unity zbiorczo D107.
 Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-audyt-fix-gra-s25`
+
+### B-10603 — model
+Dodano SquashBoundaryTapeCuts, walidację rolek i bramkę CargoFit. BACKLOG-S125 nieobecny.
+Następny krok po dodaniu testów — dotnet build artifacts/codex-g130-b10603-s25/proba
