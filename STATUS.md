@@ -8987,3 +8987,5 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 ## B-10804 — przydział przynęt
 Model wybiera partię według pozostałej liczby sztuk, bez łączenia partii. Bramka CargoFit przed walidacją.
 Następny krok: dotnet new console -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g132-b10804-s25/proba --no-restore
+Dodano 6 przypadków NUnit B10804Tests, w tym brak częściowego wydania i int.MaxValue.
+Następny krok: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g132-b10804-s25/proba
