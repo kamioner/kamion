@@ -9001,3 +9001,4 @@ Izolacja raw/derived, osm i gugik, brak generated. Dalej `Copy-Item "$cache/Data
 - tile-dk19-sokolka-07-s25 Kontrola trasy OK. Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region dk19-sokolka-07 --context --refresh-restrictions
 - tile-dk19-sokolka-07-s25 GEOS F964, uproszczenie dachu. Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region dk19-sokolka-07 --context --refresh-restrictions
 - tile-dk19-sokolka-07-s25 Świat i eksport, kod 0. Dalej wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
+- tile-dk19-sokolka-07-s25 pytest kod 0. Dalej Get-Content Data/Regions/dk19-sokolka-07/generated/control_cameras.json
