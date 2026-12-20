@@ -8951,3 +8951,5 @@ Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-a
 ### codex-g130-b10611-s25
 Model rozładunku i 1 GUID. Następny krok — `Get-Content game/Assets/_Project/Gameplay/SquashRearUnload.cs` przed testami B10611.
 4 przypadki NUnit, model skompilowany bez ostrzeżeń. Następny krok — `dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g130-b10611-s25/proba` po przygotowaniu próby.
+B-10611 — 54/54 asercje offline, 77/77 pytest. Raport w artifacts/codex-g130-b10611-s25/WYNIKI.md. Unity UNVERIFIED.
+Następny krok lidera po odbiorze fali — `Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B10611Tests'`
