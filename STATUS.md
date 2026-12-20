@@ -8960,3 +8960,6 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 B-10503 · Model JudoBorderStripCut i meta. Bilans każdej rolki w mm, suma w long, braki w pasach.
 Następnie przygotować testy i skopiować źródła poleceniem Copy-Item game/Assets/_Project/Gameplay/{CargoFit,JudoBorderStripCut}.cs proba/
+
+B-10503 · 6 przypadków NUnit, 30 asercji. Kopie 3 plików gotowe w katalogu próby.
+Następnie po przygotowaniu projektu offline uruchomić dotnet run --project "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g129-b10503-s25\proba"
