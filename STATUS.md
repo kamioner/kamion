@@ -8983,3 +8983,7 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 - Ponowna próba offline (.NET SDK `10.0.404`, `dotnet run --project artifacts/codex-g126-b10207-s25/proba -c Release --no-restore`): exit 0, `Cases 6, assertions 30` (`wznowienie-2.log`). GIS 77/77 z pierwszego przebiegu (bez powtórki). Unity `UNVERIFIED` (D107).
 - Zaktualizowano `artifacts/codex-g126-b10207-s25/WYNIKI.md` (worktree + kopia w repo głównym).
 - Następny krok dla lidera: `git merge --no-ff codex-g126-b10207-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (XML dla `Game.Tests.EditMode.B10207Tests`, 6 przypadków).
+
+## tile-dk19-sokolka-06-s25 · DK19 Wasilków – Sokółka, odcinek 6
+- Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, ADR 0203/0166/0209/0960 i plan d67-etap9. Junctiony `Data/raw/{derived,gugik,osm}` odpięte (`rmdir`); dane main nienaruszone. Skopiowano 12/12 plików z `F:\kamion-archiwum\cache-prep\dk19-sokolka-06` do prywatnego `Data/raw`; SHA-256 12/12 zgodne z manifestami (`artifacts/tile-dk19-sokolka-06-s25/staging_sha256.json`). Zachowano `sources.authored.json` (`nmt_year=2025`). `Data/Regions/dk19-sokolka-06/generated` jeszcze nie istnieje.
+- Następny krok: `cmd //c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region dk19-sokolka-06` potem `.../wgpy.cmd tools/worldgen/build_region.py --region dk19-sokolka-06 --offline-index`.
