@@ -8932,3 +8932,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/CurlingDockWindow.cs (przy
 
 B-10010 — 7 przypadków NUnit EditMode, w tym granice, powtarzalność i skrajne czasy.
 Następnie: dotnet run --project artifacts/codex-g124-b10010-s25/proba
+
+B-10010 — .NET 39/39, GIS 77/77. Unity UNVERIFIED do zbiorczego XML (7 przypadków).
+Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g124-b10010-s25/WYNIKI.md
