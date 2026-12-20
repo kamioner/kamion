@@ -8961,3 +8961,5 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 ### codex-g129-b10505-s25 · B-10505
 Model JudoScaleSpan z bramką palet, walidacją i przydziałem po maksimum. Kopie w proba.
 Następny krok po dodaniu prób — `dotnet run --project artifacts/codex-g129-b10505-s25/proba`
+B-10505 · 6 przypadków NUnit, 24 asercje PASS na kopii bez atrybutów Test w .NET 10.
+Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
