@@ -8957,3 +8957,7 @@ Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-a
 
 ### codex-g122-b9815-s25 — Wznowienie: gałąź już scalona do main (7d6cc54cfa); potwierdzono 53 asercje offline (.NET), unikalne GUID .meta i zgodność LF z proba/. Bez zmian kodu; Unity UNVERIFIED (D107).
 Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (zbiorczy odbiór fali)
+
+### tile-dw670-02-s25 — DW670 odcinek 2 (Goniądz → okolice Suchowoli), ADR 1021
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06, ADR 0203/0166/0209/0960, Data/Plans/d67-etap6/PLAN.md + CSV. Rejestr: komórka (-15,17), bbox [746251 630015 748299 632063], kotwica 747275 631039, powiat 2008 (core i ring), bez flag rail/water, status definition_only. Junctiony Data/raw/{derived,gugik,osm} wskazują na main (OK). NMT 2-1/2-3 (2024) SHA byte-identyczne z manifestem dw670-01 → szew W z tych samych plików, pin nmt_year niepotrzebny (brak sources.authored.json). Zapisano ADR 1021 (Proposed).
+- Następny krok: `pwsh artifacts/tile-dw670-02-s25/stage.ps1 -Region dw670-02 -CheckOnly` (weryfikacja cache F: vs manifesty), potem pełny staging.
