@@ -9016,3 +9016,5 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 77 testów budżetowych OK (106,81 s). Oba scalenia potwierdzone w obiekcie Git 8bd2cbd799. Następnie z biblioteką tej rewizji
 cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ktl/export_batch.py --list-file artifacts/codex-ktl-eksport-025-s25/tiles.txt --out F:\kamion-archiwum\ktl-podlasie
+Pierwszy przebieg 98 BLOCKED, 0 OK, wyjątek NMT has gaps na 099-102. Tymczasowa obsługa tego wyjątku w gaps.patch.
+Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ktl/export_batch.py --list-file artifacts/codex-ktl-eksport-025-s25/tiles.txt --out F:\kamion-archiwum\ktl-podlasie
