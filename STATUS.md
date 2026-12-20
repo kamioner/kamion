@@ -8947,3 +8947,7 @@ Następny krok: `git diff HEAD~4 --check`
 
 ### codex-audyt-fix-gra-s25 — Raport WYNIKI.md i trzy logi przekazane liderowi. Odbiór Unity zbiorczo D107.
 Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-audyt-fix-gra-s25`
+
+### codex-g124-b10011-s25 — B-10011 `CurlingSheetRelease` + `B10011Tests` + unikalne `.meta`
+Zrobione: model otwarcia torów po odbiorach częściowych (z kontrolą `CargoFit.Check(Pallets, declared)`, walidacją ID/odwołań/zakresów/przepełnień, stabilnym zachowaniem kolejności zdarzeń i ordinal sortowaniem wyników). Testy offline `.NET 10.0` (`LangVersion 9.0`, `TreatWarningsAsErrors`): 6/6 przypadków, 119 asercji zielone. Unity `UNVERIFIED` (odbiór zbiorczy D107).
+Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (zbiorczy odbiór fali 124 w Unity, z XML)
