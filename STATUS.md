@@ -9010,3 +9010,6 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 - Streaming: `s8` load+act p99 `9 124 ms`, `Ready_m` min 249 m, rebase p99 `5,29 ms`; `tykocin` load+act p99 **`21 312 ms`** (`World_tykocin_High_Tile`), `Ready_m` min **65 m**, `update_gap` max **16 508 ms** (`gcDelta=0/0/0`), rebase p99 `4,93 ms`; `resident_mb_est` max 1 525 MB (PASS ≤ 2 000). 0 błędów/wyjątków/`OverBudget`/`SAFETY reset`.
 - Testy offline: `wgpy.cmd -m pytest -q tools/pcperf/tests/test_pc_metrics.py tools/pcperf/tests/test_streaming_budgets.py` → **290 passed in 45.98s**. Raport: `artifacts/codex-audyt-fix-pomiar-s25/WYNIKI.md` (+ kopia w głównym `artifacts/`).
 - Następny krok dla lidera: `uv run --no-project python artifacts/codex-audyt-fix-pomiar-s25/measure_build12.py` (po deduplikacji PBR i izolowanym przebiegu `scripts/pc-metrics.ps1` z `-metrics` bez współbieżnego slotu heavy).
+
+## codex-ktl-eksport-029-s25
+Scalenia c0ffe8b145 i 8bd2cbd799 potwierdzone. Kopia KTL z 8bd2cbd799 w artefaktach, 100 ID, 0 plików przed eksportem. Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-ktl-eksport-029-s25/run.py export_batch.py --list-file artifacts/codex-ktl-eksport-029-s25/tiles.txt --out F:\kamion-archiwum\ktl-podlasie
