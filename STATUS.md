@@ -1,3 +1,9 @@
+## tile-dw676-suprasl-05-s25 · DW676 — Wygoda → Supraśl, odcinek 5 (ADR 1042)
+
+- Krok 1–2. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, ADR 0166/0203/0209/0960, plan `Data/Plans/d67-etap4/PLAN.md`. Odpięto junctiony `Data/raw/{derived,gugik,osm}` (`cmd /c rmdir`), skopiowano 15/15 plików z `F:\kamion-archiwum\cache-prep\dw676-suprasl-05` do prywatnego `Data/raw`, SHA-256 `ok=15, bad=0` (`artifacts/tile-dw676-suprasl-05-s25/staging_sha256.json`).
+- Krok 3. `wgpy.cmd tools/worldgen/build_region.py --region dw676-suprasl-05 --offline-index` → exit 0 (`1m53s`): `58` węzłów, `55` krawędzi, `165` budynków, `origin.z = 157,96 m`, NMT `missing_samples=0`, orto `missing_pixels=0 / 67 108 864`. Audyt PBF (`osm_audit.json`, `graph_audit.json`): DW676 `2551,755 m` (11 krawędzi, dwukierunkowe `04↔06`), wiadukt `542977574` (`621,228 m`, `bridge=viaduct`, `layer=2`), most lokalny `307305332` (`13,154 m`), cieki Pilnica (`stream` ×7, 3 przepusty), 2 relacje `turn_restrictions` (`8908656`, `8908657`). Szwy: `04→05` Δ=`0,0169 m`, `05→06` Δ=`0,0098 m`.
+- Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-dw676-suprasl-05-s25` → `wgpy.cmd tools/worldgen/roads/build_world.py --region dw676-suprasl-05 --context --refresh-restrictions` → `--check-route` → `export-route.py` → `-Release`.
+
 ## codex-g121-b9706-s25 · B-9706 Nacisk na skrzynie
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S116.md (B-9706) oraz CargoFit.cs. Brak TableTennisCrateMass i B9706Tests.
