@@ -8950,3 +8950,6 @@ Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-a
 
 B-10408 WIP — model FIFO, walidacja całej kolejki, wynik do pierwszej blokady.
 Następnie: Get-Content game/Assets/_Project/Gameplay/PetanqueCanopyLiftBatches.cs
+
+B-10408 WIP — 7 przypadków NUnit, kopie w proba.
+Następnie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g128-b10408-s25\proba
