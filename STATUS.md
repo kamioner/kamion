@@ -1,3 +1,10 @@
+## tile-dk19-sokolka-08-s25 · ADR 1071 — DK19 Wasilków – Sokółka, odcinek 8 — ZAKOŃCZONE
+
+- Krok 9. WYNIKI.md zapisane w `artifacts/tile-dk19-sokolka-08-s25/WYNIKI.md` (worktree) + kopia do `C:\Users\matma\Documents\Claude\kamion\artifacts\tile-dk19-sokolka-08-s25\`. Commit końcowy. Brak zmian w game/ProjectSettings, game/Packages, asmdef; brak push/merge; main nietknięty.
+- Wynik: staging 12/12 SHA OK; build_region --offline-index exit 0 (16 węzłów/15 krawędzi/2 budynki, NMT 0 braków, orto 0 braków, kotwica z=152,49 m); szwy Δ<0,001 m; check-route OK (5 węzłów); build_world exit 0 453,8 s (64 GLB 301 MiB High/52 MiB Low, consistency 0, 10 kamer); export-route 685 pkt/1369,47 m; testy GIS 75 passed 2 skipped (111,47 s); ADR 1071.
+- Otwarte (dla lidera): import Win64 + visual-qa High clear/overcast (odbiór playera oczekujący); merge gałęzi. Komendy w WYNIKI.md.
+- Następny krok: `git merge --no-ff tile-dk19-sokolka-08-s25` (lider), potem `pwsh scripts/import-region.ps1 -Region dk19-sokolka-08`.
+
 ## tile-dk19-sokolka-08-s25 · ADR 1071 — DK19 Wasilków – Sokółka, odcinek 8
 
 - Krok 7. Slot heavy złapany (4/5) i zwolniony po pracy. `build_world.py --region dk19-sokolka-08 --context --refresh-restrictions` exit 0 w 453,8 s (world.log): 64 GLB 301 MiB High / 52 MiB Low, 12 chunków dróg, consistency 0, kamery 10, KRTG route.bytes 1,2 KB (16 węzłów/15 krawędzi). `export-route.py` exit 0: 685 pkt, 1369,47 m → route_start.json. Testy budżetowe: 75 passed, 2 skipped in 111,47 s (gis.log). ADR 1071 dopięty sekcją „Kontrola po build_world".
