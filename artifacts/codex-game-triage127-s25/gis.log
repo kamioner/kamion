@@ -1,0 +1,28 @@
+# GIS budget tests — codex-game-triage127-s25 (S130 / fala 127)
+# Python: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd
+
+## --collect-only
+cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest --collect-only -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+-> 77 tests collected in 2.42s (exit 0)
+
+## test_budget_0221.py
+cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py -k "not frame_budget"
+-> 6 passed, 1 deselected in 1.17s (exit 0)
+
+## test_hero_bridge.py
+cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_hero_bridge.py -k "not (osowiec or suprasl or biezenstwa)"
+-> 12 passed, 3 deselected in 2.22s (exit 0)
+
+## test_world_v31.py
+cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_world_v31.py -k "not (frame_budget or house_roof or forest_bakes or lod1_wall)"
+-> 15 passed, 6 deselected in 1.80s (exit 0)
+
+## test_typology_0238.py
+cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_typology_0238.py -k "not (region or triangle_budget or authored or float_noise)"
+-> 24 passed, 10 deselected in 10.66s (exit 0; wall ~12s, zakonczony przez task-57)
+
+## Podsumowanie
+Uruchomione: 57/77 passed, 0 failed.
+Pominiete (UNVERIFIED, ciezsze testy poza limitem 10 s): 20 deselected (frame_budget, osowiec, suprasl, biezenstwa, house_roof, forest_bakes, lod1_wall, region, triangle_budget, authored, float_noise).
+Pelna komenda dla lidera:
+cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
