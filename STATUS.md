@@ -1,3 +1,9 @@
+## tile-dk8-korycin-10-s25 · DK8 Katrynka → Korycin odcinek 9 (ADR 1011)
+
+- Krok 1. Kontekst przeczytany: CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06, ADR 0203/0166/0209/0960/0210, plan `Data/Plans/d67-etap5/PLAN.md` + queue/szwy/arkusze/pokrycie/paczki-powiatowe/hgv. Region `dk8-korycin-10` = definition_only, bbox [770827 615679 772875 617727], kotwica 771851 616703, TERYT 2008 + extra 2011 (2002 tylko far_field). Szwy planu: W 09→10 (772875.0 616365.4), N 10→11 (772785.1 617727.0), oba „do Korycina”.
+- Krok 2 (commit w toku). Staging prywatny z cache F: 18/18 plików SHA256+size zgodne z `Data/SourceManifests` przed i po kopii (4 NMT 2025 N-34-95-C-c-4-1/2/3/4, 4 orto 2024, 9 paczek powiatowych 2002/2008/2011, OSM podlaskie-261108.pbf) + kesz OSM pkl (`edaf7652…`) do prywatnego derived. Junctiony `Data/raw/{gugik,osm,derived}` odpięte (tylko reparse point), main nietknięty; pozostałe junctiony nietknięte. `sources.authored.json` z pinem `nmt_year: "2025"` (łańcuch DK8, ADR 0209; godła 09/10/11 wszystkie 2025 — brak szwu roczników NMT).
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region dk8-korycin-10 --offline-index` (cwd = worktree, czekać na koniec), potem `wgpy.cmd tools/worldgen/build_region.py --region dk8-korycin-10 --offline-index`.
+
 ## codex-g125-b10106-s25 · B-10106 Narzutki bramkarskie według partii
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S120.md (B-10106) oraz CargoFit.cs. Wzorzec: HandballBallSize.cs + B10102Tests.cs.
