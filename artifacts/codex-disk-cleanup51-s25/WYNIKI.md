@@ -67,3 +67,23 @@ Fast-forward do eb70e63e0d. Pomiary w bajtach logicznych bez punktów ponownej a
 - 170070757 B C:\Users\matma\Documents\Claude\kamion\artifacts\odbior-bialystok-dojlidy-izabelin-s25
 - 168275273 B C:\Users\matma\Documents\Claude\kamion\artifacts\codex-b073-tyre-s25
 ## Usunięte przez rmwt.ps1, bajty przed
+- 6182977085 B D:\kamion-wt\codex-g133-b10912-s25
+- 6181358463 B D:\kamion-wt\codex-g133-b10911-s25
+- 6180892594 B D:\kamion-wt\codex-g133-b10908-s25
+- 6181349922 B D:\kamion-wt\codex-g132-b10811-s25
+- 6182959791 B D:\kamion-wt\codex-g132-b10809-s25
+- 6181354720 B D:\kamion-wt\codex-g132-b10806-s25
+- 6180892717 B D:\kamion-wt\codex-g132-b10805-s25
+- 6180884207 B D:\kamion-wt\codex-g132-b10803-s25
+- 6181858736 B D:\kamion-wt\codex-g132-b10802-s25
+- 6180885124 B D:\kamion-wt\codex-g131-b10714-s25
+- 6181028574 B D:\kamion-wt\codex-g131-b10712-s25
+- 6180896384 B D:\kamion-wt\codex-g131-b10710-s25
+- 6182950719 B D:\kamion-wt\codex-g131-b10708-s25
+- 6182980087 B D:\kamion-wt\codex-g131-b10707-s25
+- 6180892320 B D:\kamion-wt\codex-g131-b10705-s25
+- 6180892231 B D:\kamion-wt\codex-g131-b10703-s25
+- 6182976886 B D:\kamion-wt\codex-g131-b10702-s25
+- 6180893592 B D:\kamion-wt\codex-g129-b10515-s25
+- 6180891737 B D:\kamion-wt\codex-g129-b10514-s25
+- 6182965079 B D:\kamion-wt\codex-g129-b10513-s25
