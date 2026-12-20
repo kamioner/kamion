@@ -1,0 +1,193 @@
+{
+ "region": "s8-zambrow-04",
+ "bbox": [
+  742155.0,
+  589055.0,
+  744203.0,
+  591103.0
+ ],
+ "terrain": {
+  "max": 141.38,
+  "mean": 125.466,
+  "min": 113.18,
+  "missing_samples": 0,
+  "slope_deg_p50": 1.91,
+  "slope_deg_p99": 22.91,
+  "route_ground_min_max_m": [
+   124.5,
+   132.73
+  ]
+ },
+ "graph": {
+  "nodes": 71,
+  "edges": 74,
+  "length_km": 15.89,
+  "length_by_class_m": {
+   "motorway": 4266,
+   "motorway_link": 872,
+   "residential": 1481,
+   "service": 2253,
+   "tertiary": 4589,
+   "unclassified": 2430
+  },
+  "boundary_nodes": 14,
+  "weak_components": 4,
+  "largest_component_nodes": 56,
+  "small_components": [
+   [
+    "Bw362620665:5064018516-3668924616:0s",
+    "Bw561329712:2709163997-3668924616:0s",
+    "Bw743442345:5186992502-5063992239:0e",
+    "..."
+   ],
+   [
+    "Bw176507017:1870214982-1900410957:0s",
+    "Bw176507017:1900410957-13551215630:0e",
+    "n13551215627",
+    "..."
+   ],
+   [
+    "Bw1195205560:11093177872-11093177871:0e",
+    "n11093177872",
+    "n1900410851"
+   ]
+  ],
+  "strong_largest_nodes": 46,
+  "degree_hist": {
+   "1": 27,
+   "2": 13,
+   "3": 29,
+   "4": 2
+  },
+  "dangling_non_boundary_nodes": 13,
+  "zero_length_edges": [],
+  "sharp_vertices_gt100deg": [],
+  "sharp_count": 0,
+  "bridges": 3,
+  "bridge_without_layer": [],
+  "low_confidence_counts": {
+   "design_clearance_m": 74,
+   "lanes": 50,
+   "maxspeed": 61,
+   "turn:lanes": 31,
+   "surface": 3
+  },
+  "major_coverage_by_length_osm": {
+   "lanes": 0.503,
+   "maxspeed": 0.0,
+   "surface": 1.0,
+   "turn:lanes": 0.0
+  },
+  "major_length_m": 4589,
+  "route_coverage_by_length_osm": {
+   "lanes": 1.0,
+   "maxspeed": 1.0,
+   "surface": 1.0,
+   "turn:lanes": 0.196
+  },
+  "route_length_m": 2133.1,
+  "route_edges": 7,
+  "width_from": {
+   "bdot10k": 62
+  },
+  "bdot10k_matched_edges": 70,
+  "bdot10k_width_per_osm_lane_major_m": {
+   "p10": 2.75,
+   "p50": 3.95,
+   "p90": 5.15,
+   "n": 6
+  },
+  "width_osm_vs_bdot10k_disagree_gt2m": []
+ },
+ "buildings": {
+  "count": 168,
+  "height_source": {
+   "bdot10k_storeys": 160,
+   "osm_levels": 1,
+   "default": 7
+  },
+  "footprint_source": {
+   "bdot10k": 160,
+   "osm": 8
+  },
+  "roof_only": 0,
+  "lod1_minus_lod2_m": null,
+  "height_m": {
+   "p50": 4.5,
+   "max": 13.5
+  }
+ },
+ "alignment": {
+  "method": "see tools/worldgen/qa_report.py docstring",
+  "ortho": "wave-offline-orto-s8-zambrow-04",
+  "edges_tested": [
+   "w362620662:12003530674-5063992243",
+   "w688393121:1900410844-5064018516",
+   "w176507019:1870214982-1870214972",
+   "w176507019:1900410874-1870214970",
+   "w102591126:1184703671-1184703676",
+   "w176507019:9556281530-1900410993",
+   "w362620662:6455115002-12003530674",
+   "w688393120:12003519548-5272505588"
+  ],
+  "results": [
+   {
+    "edge": "w362620662:12003530674-5063992243",
+    "name": null,
+    "highway": "tertiary",
+    "samples": 50,
+    "offset_median_m": -0.25,
+    "offset_iqr_m": 1.25,
+    "pavement_width_median_m": 6.0,
+    "osm_lanes": 2,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.93,
+    "bdot10k_width_m": 10.3,
+    "mid": [
+     743681.9,
+     589915.2
+    ]
+   },
+   {
+    "edge": "w688393121:1900410844-5064018516",
+    "name": null,
+    "highway": "tertiary",
+    "samples": 29,
+    "offset_median_m": 5.0,
+    "offset_iqr_m": 3.38,
+    "pavement_width_median_m": 9.5,
+    "osm_lanes": 2,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.43,
+    "bdot10k_width_m": 10.3,
+    "mid": [
+     742330.1,
+     589497.1
+    ]
+   },
+   {
+    "edge": "w362620662:6455115002-12003530674",
+    "name": null,
+    "highway": "tertiary",
+    "samples": 74,
+    "offset_median_m": -1.88,
+    "offset_iqr_m": 3.16,
+    "pavement_width_median_m": 7.2,
+    "osm_lanes": 2,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 1.06,
+    "bdot10k_width_m": 10.3,
+    "mid": [
+     742913.1,
+     589666.2
+    ]
+   }
+  ]
+ },
+ "png_bytes": {
+  "s8-zambrow-04_hillshade_roads.png": 281076,
+  "s8-zambrow-04_buildings_height_source.png": 120713,
+  "s8-zambrow-04_roads_confidence.png": 121082,
+  "s8-zambrow-04_ortho_alignment.png": 129294
+ }
+}
