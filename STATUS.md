@@ -8986,3 +8986,6 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 B-10709 · Model BirdingPierDock i .meta. Wybór po czasie i ID ordinal, rezerwacje sortowane na kopii.
 Następny krok po dodaniu prób: dotnet run --project artifacts/codex-g131-b10709-s25/proba
+
+B-10709 · 6 przypadków Game.Tests.EditMode.B10709Tests, kompilacja NUnit OK, offline 27/27. Unity UNVERIFIED do XML fali 131.
+Następny krok: dotnet run --project artifacts/codex-g131-b10709-s25/proba -c Release
