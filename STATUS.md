@@ -8963,3 +8963,5 @@ Następny krok — przygotować testy i próbę poleceniem `dotnet new console -
 
 B-11107 — 6 przypadków NUnit, projekt próby utworzony.
 Następny krok po skopiowaniu źródeł — `dotnet run --project artifacts/codex-g127-b11107-s25/proba`.
+B-11107 — 32/32 asercje .NET, 77/77 GIS, raport i logi w artifacts/codex-g127-b11107-s25. Unity UNVERIFIED.
+Następny krok lidera po zajęciu slotu — `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` i weryfikacja 6 przypadków w XML.
