@@ -8986,3 +8986,6 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 B-10905 · Model przydziału, dwa domknięte końce, osobne ID i kontrola palet.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/BrassStandSpanFit.cs i przygotowanie testów B10905.
+
+B-10905 · 6 przypadków NUnit przygotowanych do D107. Unity UNVERIFIED.
+Następny krok: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g133-b10905-s25\proba po przygotowaniu kopii.
