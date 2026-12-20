@@ -8929,3 +8929,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 
 - B-11011 WIP. Model, bramka CargoFit, walidacja i stabilne usuwanie dostaw. BACKLOG-S129 brak w gałęzi.
 - Dalej: Get-Content game/Assets/_Project/Gameplay/PuppetRearUnload.cs (przygotowanie prób NUnit).
+- B-11011 WIP. 6 przypadków NUnit, w tym wspólna przeszkoda i ponowne użycie danych.
+- Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g134-b11011-s25\proba
