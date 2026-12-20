@@ -1,0 +1,13 @@
+all 51208 1892077097 cs 4244 unity 2
+artifacts/ 15655 459922755 cs 462 unity 0
+game/ 9471 37019279 cs 3696 unity 2
+research/ 3481 442667973 cs 0 unity 0
+game/Assets/_Project/Gameplay/ 2864 5763379 cs 1422 unity 0
+game/Assets/_Project/Tests/EditMode/ 3282 8306040 cs 1640 unity 0
+game/Assets/_Project/Tests/PlayMode/ 360 1438519 cs 179 unity 0
+exe []
+seams Counter({'PASS': 7, 'UNVERIFIED': 1})
+backlog 101
+ktl factory 47c22d2d:game/Assets/_Project/World/Runtime/Streaming/WorldStreamer.cs:71:        public static System.Func<string, byte[], GameObject> KtlRootFactory;
+47c22d2d:game/Assets/_Project/World/Runtime/Streaming/WorldStreamer.cs:1832:            try { go = KtlRootFactory != null ? KtlRootFactory(region, bytes) : null; }
+
