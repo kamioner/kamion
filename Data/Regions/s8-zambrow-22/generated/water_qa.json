@@ -1,0 +1,384 @@
+{
+ "bodies": [
+  {
+   "area_m2": 487,
+   "kind": "woda stojąca",
+   "name": null,
+   "src": "bdot10k:OT_PTWP_A:8130a3ae-357c-11ef-8603-480fcf3c9bd7:0"
+  },
+  {
+   "area_m2": 194,
+   "kind": "woda stojąca",
+   "name": null,
+   "src": "bdot10k:OT_PTWP_A:813c8a60-357c-11ef-a7e4-480fcf3c9bd7:0"
+  },
+  {
+   "area_m2": 112,
+   "kind": "woda stojąca",
+   "name": null,
+   "src": "bdot10k:OT_PTWP_A:813c8a96-357c-11ef-9a6f-480fcf3c9bd7:0"
+  },
+  {
+   "area_m2": 858,
+   "kind": "woda stojąca",
+   "name": null,
+   "src": "bdot10k:OT_PTWP_A:813ed473-357c-11ef-a52c-480fcf3c9bd7:0"
+  },
+  {
+   "area_m2": 122,
+   "kind": "woda stojąca",
+   "name": null,
+   "src": "bdot10k:OT_PTWP_A:81520e52-357c-11ef-81bd-480fcf3c9bd7:0"
+  },
+  {
+   "area_m2": 995,
+   "kind": "reservoir",
+   "name": null,
+   "src": "osm:way/1043263363:0"
+  }
+ ],
+ "carve": {
+  "bank_nodes_lowered": 8771,
+  "bed_lowered_m_max": 2.15,
+  "bed_nodes": 18207,
+  "lip_nodes_raised": 332,
+  "water_nodes_kept_by_road": 171
+ },
+ "profiles": [
+  {
+   "kind": "river",
+   "len_m": 234,
+   "level_first_m": 118.21,
+   "level_last_m": 118.21,
+   "name": "Dąb",
+   "raw_min_max_m": [
+    118.2,
+    118.95
+   ],
+   "reversed": false,
+   "src": "osm:way/257958689:0",
+   "stations": 47
+  },
+  {
+   "kind": "river",
+   "len_m": 899,
+   "level_first_m": 116.85,
+   "level_last_m": 115.79,
+   "name": "Dąb",
+   "raw_min_max_m": [
+    115.77,
+    117.28
+   ],
+   "reversed": false,
+   "src": "osm:way/622645812:0",
+   "stations": 180
+  },
+  {
+   "kind": "river",
+   "len_m": 181,
+   "level_first_m": 118.82,
+   "level_last_m": 118.26,
+   "name": "Dąb",
+   "raw_min_max_m": [
+    118.25,
+    118.82
+   ],
+   "reversed": false,
+   "src": "osm:way/622645813:0",
+   "stations": 37
+  },
+  {
+   "kind": "river",
+   "len_m": 420,
+   "level_first_m": 119.3,
+   "level_last_m": 119.08,
+   "name": "Dąb",
+   "raw_min_max_m": [
+    119.08,
+    119.73
+   ],
+   "reversed": false,
+   "src": "osm:way/622645815:0",
+   "stations": 84
+  },
+  {
+   "kind": "river",
+   "len_m": 100,
+   "level_first_m": 118.24,
+   "level_last_m": 118.02,
+   "name": "Dąb",
+   "raw_min_max_m": [
+    118.02,
+    118.32
+   ],
+   "reversed": false,
+   "src": "osm:way/622645824:0",
+   "stations": 21
+  },
+  {
+   "kind": "river",
+   "len_m": 42,
+   "level_first_m": 117.98,
+   "level_last_m": 117.97,
+   "name": "Dąb",
+   "raw_min_max_m": [
+    117.9,
+    118.05
+   ],
+   "reversed": false,
+   "src": "osm:way/622645834:0",
+   "stations": 9
+  },
+  {
+   "kind": "river",
+   "len_m": 101,
+   "level_first_m": 117.91,
+   "level_last_m": 117.34,
+   "name": "Dąb",
+   "raw_min_max_m": [
+    117.14,
+    117.91
+   ],
+   "reversed": false,
+   "src": "osm:way/622645842:0",
+   "stations": 21
+  },
+  {
+   "kind": "river",
+   "len_m": 265,
+   "level_first_m": 117.68,
+   "level_last_m": 116.94,
+   "name": "Dąb",
+   "raw_min_max_m": [
+    116.77,
+    117.68
+   ],
+   "reversed": false,
+   "src": "osm:way/622645844:0",
+   "stations": 53
+  },
+  {
+   "kind": "stream",
+   "len_m": 123,
+   "level_first_m": 130.27,
+   "level_last_m": 129.7,
+   "name": null,
+   "raw_min_max_m": [
+    129.63,
+    130.27
+   ],
+   "reversed": false,
+   "src": "osm:way/963217636:0",
+   "stations": 25
+  },
+  {
+   "kind": "river",
+   "len_m": 168,
+   "level_first_m": 119.46,
+   "level_last_m": 119.22,
+   "name": "Dąb",
+   "raw_min_max_m": [
+    119.22,
+    119.48
+   ],
+   "reversed": false,
+   "src": "osm:way/1444238296:0",
+   "stations": 34
+  },
+  {
+   "kind": "stream",
+   "len_m": 2423,
+   "level_first_m": 119.46,
+   "level_last_m": 115.79,
+   "name": "Dąb",
+   "raw_min_max_m": [
+    115.77,
+    119.77
+   ],
+   "reversed": false,
+   "src": "bdot10k:OT_SWRS_L:bc4aa4ee-357c-11ef-b4f1-480fcf3c9bd7:0",
+   "stations": 485
+  }
+ ],
+ "region": "s8-zambrow-22",
+ "schema": "truck-sim-pl/water-qa/1",
+ "seams": [
+  {
+   "edge": "W",
+   "level_m": 115.797,
+   "nodes": 10,
+   "own_m": [
+    115.79,
+    115.79
+   ]
+  },
+  {
+   "edge": "E",
+   "level_m": 119.552,
+   "nodes": 9,
+   "own_m": [
+    119.458,
+    119.46
+   ]
+  },
+  {
+   "edge": "N",
+   "level_m": 118.238,
+   "nodes": 45,
+   "own_m": [
+    118.159,
+    118.233
+   ]
+  },
+  {
+   "edge": "N",
+   "level_m": 118.23,
+   "nodes": 72,
+   "own_m": [
+    118.21,
+    118.217
+   ]
+  },
+  {
+   "edge": "N",
+   "level_m": 118.25,
+   "nodes": 58,
+   "own_m": [
+    118.21,
+    118.217
+   ]
+  },
+  {
+   "edge": "N",
+   "level_m": 118.602,
+   "nodes": 28,
+   "own_m": [
+    118.73,
+    118.82
+   ]
+  },
+  {
+   "edge": "N",
+   "level_m": 119.061,
+   "nodes": 38,
+   "own_m": [
+    119.024,
+    119.107
+   ]
+  },
+  {
+   "edge": "N",
+   "level_m": 119.1,
+   "nodes": 16,
+   "own_m": [
+    119.103,
+    119.108
+   ]
+  },
+  {
+   "edge": "N",
+   "level_m": 119.315,
+   "nodes": 16,
+   "own_m": [
+    119.102,
+    119.108
+   ]
+  },
+  {
+   "edge": "N",
+   "level_m": 119.15,
+   "nodes": 16,
+   "own_m": [
+    119.122,
+    119.179
+   ]
+  },
+  {
+   "edge": "N",
+   "level_m": 119.315,
+   "nodes": 18,
+   "own_m": [
+    119.277,
+    119.283
+   ]
+  },
+  {
+   "edge": "N",
+   "level_m": 119.792,
+   "nodes": 95,
+   "own_m": [
+    119.231,
+    119.445
+   ]
+  }
+ ],
+ "sheet": {
+  "area_m2": 26054,
+  "triangles": 10183
+ },
+ "shore": {
+  "bar_nodes": 926,
+  "bay_nodes": 2978
+ },
+ "skipped": [
+  {
+   "src": "osm:way/653069259:0",
+   "why": "intermittent=yes"
+  },
+  {
+   "src": "osm:way/653069260:0",
+   "why": "intermittent=yes"
+  }
+ ],
+ "still_levels": [
+  {
+   "at_local_en": [
+    698.3,
+    847.3
+   ],
+   "level_m": 124.73,
+   "nodes": 538
+  },
+  {
+   "at_local_en": [
+    -197.7,
+    719.2
+   ],
+   "level_m": 120.23,
+   "nodes": 1130
+  },
+  {
+   "at_local_en": [
+    600.2,
+    -628.2
+   ],
+   "level_m": 130.39,
+   "nodes": 137
+  },
+  {
+   "at_local_en": [
+    540.5,
+    -816.6
+   ],
+   "level_m": 130.58,
+   "nodes": 229
+  },
+  {
+   "at_local_en": [
+    514.9,
+    -842.8
+   ],
+   "level_m": 130.65,
+   "nodes": 151
+  },
+  {
+   "at_local_en": [
+    470.1,
+    -985.3
+   ],
+   "level_m": 132.35,
+   "nodes": 921
+  }
+ ],
+ "water_nodes": 21145
+}
