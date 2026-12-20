@@ -8986,3 +8986,5 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 ## B-10903 — codex-g133-b10903-s25
 Model z kontrolą palet, walidacją i sumą long. Następny krok: dotnet new console --no-restore -o artifacts/codex-g133-b10903-s25/proba
+Dodano 9 przypadków NUnit B10903Tests i kopie do próby offline.
+Następny krok: dotnet build artifacts/codex-g133-b10903-s25/proba
