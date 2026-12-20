@@ -8989,3 +8989,6 @@ Następny krok po dodaniu testów: dotnet run --project artifacts/codex-g129-b10
 
 B-10513 | Dodano 11 przypadków NUnit. Oba GUID występują po jednym razie w plikach meta.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-10513 | Offline 11/11 i 48 asercji, budżety 77/77. Raport i logi w artifacts/codex-g129-b10513-s25. Unity UNVERIFIED.
+Następny krok lidera po scaleniu fali i zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
