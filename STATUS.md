@@ -8996,3 +8996,6 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 019 | Przygotowano 100 ID. Brak Q4-08 i 733f04305c, eksport wstrzymany.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ktl/export_batch.py --check --list-file artifacts/codex-ktl-eksport-019-s25/tiles.txt
+
+019 | 99 BLOCKED, gotowy 091-105, 77 testów OK. Bez zapisu na F. Raport artifacts/codex-ktl-eksport-019-s25/WYNIKI.md.
+Po integracji Q4-08 i planu przez lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ktl/export_batch.py --list-file artifacts/codex-ktl-eksport-019-s25/tiles.txt --out F:\kamion-archiwum\ktl-podlasie
