@@ -9028,3 +9028,6 @@ Następnie `wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_t
 
 ### tile-dk65-grajewo-04-s25 — Audyt PBF i ADR 0303, prywatny KRTG w dowodach
 Następnie `wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+### tile-dk65-grajewo-04-s25 — Testy budżetowe GIS zielone
+Następnie `git diff --stat fe54befa7f~1 HEAD`
