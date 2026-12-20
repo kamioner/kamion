@@ -1,3 +1,8 @@
+# tile-dw670-11-s25 — DW670 — Goniądz → okolice Suchowoli, odcinek 11
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06 (anti-slop), ADR 0203/0166/0209/0960 i plan Data/Plans/d67-etap6/PLAN.md (oraz ADR 1035 wzorzec dw670-16). Gałąź tile-dw670-11-s25, własny worktree. Region definition_only, komórka (-9,20), bbox EPSG:2180 [758539 636159 760587 638207], kotwica 759563 637183, powiat TERYT 2008 (+2001 far_field). Brak sources.authored.json (wszystkie 4 arkusze NMT rok 2025, akt_data 2025-05-27 — pin niepotrzebny). Junctiony Data/raw wskazują main: derived/gugik/osm Junction — przed zapisem odpiąć w worktree (rmdir / [IO.Directory]::Delete), nie pisać do wspólnych. Cache F:\kamion-archiwum\cache-prep\dw670-11 tylko do odczytu (15 plików: 4 NMT asc, 4 ORTO tif, 6 paczek 2001/2008, podlaskie-261108.osm.pbf). Szwy planu: W z dw670-10 (758539.000000 636967.222302), E do dw670-12 (760587.000000 638156.291105). Zależność kolejki: dw670-10 (zbudowany, gałąź tile-dw670-10-s25). ADR 1030 do utworzenia.
+- Następny krok: `pwsh -NoProfile -File artifacts/tile-dw670-11-s25/stage.ps1 -CheckOnly` (po zapisaniu skryptu), potem pełny staging.
+
 ## tile-dk65-grajewo-15-s25 · DK65 Mońki – Grajewo, odcinek 15
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06, ADR 0203/0166/0209/0960 i plan Data/Plans/d67-etap3/PLAN.md. Gałąź tile-dk65-grajewo-15-s25. Region definition_only, bbox [733963 636159 736011 638207], kotwica 734987 637183, powiat 2004. Brak sources.authored.json (brak pinu NMT). Junctiony Data/raw/{gugik,osm,derived} wskazują main — przed zapisem odpiąć rmdir, nie pisać do wspólnych. Cache F:\kamion-archiwum\cache-prep\dk65-grajewo-15 tylko do odczytu. ADR 0994 jeszcze nie istnieje.
