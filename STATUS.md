@@ -8960,3 +8960,6 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 B-10506 • Model JudoBibPeak, zwroty przed wydaniami, sumy Int64 i kontrola palet.
 Następnie: Get-Content game/Assets/_Project/Gameplay/JudoBibPeak.cs (przygotowanie prób).
+
+B-10506 • Dodano 5 przypadków NUnit EditMode, w tym północ i sumę ponad Int32.
+Następnie: dotnet run --project artifacts/codex-g129-b10506-s25/proba (po przygotowaniu kopii offline).
