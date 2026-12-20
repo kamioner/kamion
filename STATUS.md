@@ -8957,3 +8957,6 @@ Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-a
 
 ### codex-g122-b9815-s25 — Wznowienie: gałąź już scalona do main (7d6cc54cfa); potwierdzono 53 asercje offline (.NET), unikalne GUID .meta i zgodność LF z proba/. Bez zmian kodu; Unity UNVERIFIED (D107).
 Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (zbiorczy odbiór fali)
+### codex-g127-b11106-s25 — B-11106
+Model szczytu i dowozu, dwa zdarzenia na rezerwację, zwroty pierwsze.
+Następny krok — `Copy-Item game/Assets/_Project/Gameplay/DartsMarkerBoardPeak.cs artifacts/codex-g127-b11106-s25/proba`
