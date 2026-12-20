@@ -2,10 +2,10 @@ id: dk19-sokolka-14
 title: DK19 Wasilków – Sokółka, odcinek 14
 status: WORKING_ASSUMPTION (etap 9, ADR 0203, komórka (7, 10))
 candidate: DK19_wasilkow_sokolka_etap9
-definition_only: true
 crs:
-  horizontal: EPSG:2180
+  horizontal: EPSG:2180 (ETRF2000-PL / CS92)
   vertical: PL-EVRF2007-NH (EPSG:9651)
+  axes_unity: X = east (EPSG:2180 x), Y = up, Z = north (EPSG:2180 y)  [ADR 0003]
 bbox:
   xmin: 791307
   ymin: 615679
@@ -16,15 +16,53 @@ bbox:
 origin:
   x: 792331
   y: 616703
-  z: null
+  z: 148.47
+  note: 'floating-origin anchor: Unity (0,0,0) = this point; z = NMT height at the point (EVRF2007)'
 teryt_powiat: '2011'
-products: {}
-big_products_not_in_git: []
+products:
+  buildings.geojson: Data/Regions/dk19-sokolka-14/buildings.geojson
+  ortho.json: Data/Regions/dk19-sokolka-14/ortho.json
+  roads.graph.json: Data/Regions/dk19-sokolka-14/roads.graph.json
+  terrain.json: Data/Regions/dk19-sokolka-14/terrain.json
+big_products_not_in_git:
+- Data/raw/derived/dk19-sokolka-14/heightmap_2049.r16
+- Data/raw/derived/dk19-sokolka-14/ortho_0p25m.tif
 sources:
 - id: osm-geofabrik-podlaskie
   license: ODbL 1.0
   attribution: © OpenStreetMap contributors
   manifest: Data/SourceManifests/osm-geofabrik-podlaskie.json
-  manifest_sha256: 3a63ebb442f2e09904c18a62cbf1eec9bce2fccf8c8d0dfd6264bef37843b3c0
+  manifest_sha256: dc6d5828b063d6b395b7b071e0a4674d61ce74649bcc739ed5ef375374684a90
+- id: wave-offline-nmt-dk19-sokolka-14
+  license: 'GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a
+    ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)'
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)'
+  manifest: Data/SourceManifests/wave-offline-nmt-dk19-sokolka-14.json
+  manifest_sha256: 6c733f74b9f78657727200a33ffd5b022a9b1be33912be24f9d04d70b0db680f
+- id: wave-offline-orto-dk19-sokolka-14
+  license: 'GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a
+    ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)'
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)'
+  manifest: Data/SourceManifests/wave-offline-orto-dk19-sokolka-14.json
+  manifest_sha256: f5320b0b3848198df76e262bc3ccdc4af83c02950c1760c81d1e23713bb09ddc
+- id: gugik-bdot10k-2011
+  license: 'GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a
+    ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)'
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)'
+  manifest: Data/SourceManifests/gugik-bdot10k-2011.json
+  manifest_sha256: 7b387c9359302f101f269de0edcceb5d4f76c6294d66a2ccd0c735e385feddd0
+- id: gugik-lod1-2024-2011
+  license: 'CC BY 4.0 (stated in GUGiK WMS GetFeatureInfo download panel, checked 2026-11-09); geoportal.gov.pl: ''dostępne
+    bezpłatnie i możliwe do dowolnego wykorzystania'''
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl), CC BY 4.0'
+  manifest: Data/SourceManifests/gugik-lod1-2024-2011.json
+  manifest_sha256: c20e28d9d1351dc4613ebe844fe11c4b364885f96e9d3960570d27c30d27c602
+- id: gugik-lod2-2017-2011
+  license: 'CC BY 4.0 (stated in GUGiK WMS GetFeatureInfo download panel, checked 2026-11-09); geoportal.gov.pl: ''dostępne
+    bezpłatnie i możliwe do dowolnego wykorzystania'''
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl), CC BY 4.0'
+  manifest: Data/SourceManifests/gugik-lod2-2017-2011.json
+  manifest_sha256: 8afd1c3e5cdcf4b22aa324577372d9cda9d060e8eee731525af12a185c74e195
 rebuild:
-- wgpy.cmd tools/worldgen/build_region.py --region dk19-sokolka-14 --offline-index
+- uv run --project tools/worldgen tools/worldgen/ingest.py --region dk19-sokolka-14
+- uv run --project tools/worldgen tools/worldgen/build_region.py --region dk19-sokolka-14
