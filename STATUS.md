@@ -8986,3 +8986,6 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 B-10712 · Model objazdu, kontrola palet i przepełnień. Następnie testy B10712Tests i próba offline.
 Komenda: dotnet run --project artifacts/codex-g131-b10712-s25/proba
+
+B-10712 · 7 przypadków EditMode, 51/51 asercji offline, unikalne GUID. Unity UNVERIFIED.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
