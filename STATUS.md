@@ -8986,3 +8986,5 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 B-10704 · Model przydziału gotowy. Jedno zgłoszenie na ID stanowiska, stan prywatny, bez łączenia partii.
 Następny krok po dodaniu prób: dotnet run --project "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g131-b10704-s25\proba"
+B-10704 · 5 przypadków NUnit, 23 asercje. Kopie w katalogu próby.
+Następny krok: dotnet run --project "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g131-b10704-s25\proba"
