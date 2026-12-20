@@ -95,3 +95,7 @@ Zachowano oba katalogi w .claude/worktrees na C. Nie ma osieroconych katalogów 
 
 - codex-game-triage126-s25 — 483346342 B, exit=0, gałąź niescalona. Przed usunięciem lider powinien porównać zawartość z wynikiem gałęzi.
 - tile-bialystok-dojlidy-gorne-s25 — 6226487325 B, staging wyłączony z porządków.
+
+## Cache i logi
+
+Wszystkie wykryte Library, Temp, __pycache__ i .pytest_cache należą do chronionych katalogów. Nie znaleziono game/obj. uv cache prune na C nie znalazł zbędnych wpisów. W objętych skanem artifacts brak cli-try*.log powyżej 50 000 000 B. Nie utworzono ZIP. Bez zmian gry, Unity, visual QA i testów GIS.
