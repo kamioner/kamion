@@ -8963,3 +8963,6 @@ Następny krok po napisaniu testów: Copy-Item game/Assets/_Project/Tests/EditMo
 
 B-11105 · 6 przypadków NUnit, kopie w proba.
 Następny krok: dotnet run --project artifacts/codex-g127-b11105-s25/proba
+
+B-11105 · Offline 26/26 asercji, GIS 77/77. Raport artifacts/codex-g127-b11105-s25/WYNIKI.md. Unity UNVERIFIED.
+Następny krok lidera po scaleniu i zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B11105Tests, 6 przypadków).
