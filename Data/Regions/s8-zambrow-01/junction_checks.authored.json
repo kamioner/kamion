@@ -1,0 +1,42 @@
+{
+ "schema": "truck-sim-pl/junction-checks/1",
+ "provenance": "authored dla s8-zambrow-01 (plan d67-etap8); centres EPSG:2180. Porównanie z ortofoto GUGiK 2024 przez tools/worldgen/qa/junction_topview.py.",
+ "junctions": [
+  {
+   "id": "seam_e_s8-12",
+   "center_2180": [
+    748299.0,
+    591446.0
+   ],
+   "size_m": 260,
+   "note": "szew E z s8-12 (x=748299): obie jezdnie S8 (957612911/536436347) i service 536436345"
+  },
+  {
+   "id": "seam_s_s8-zambrow-02_tunnel0",
+   "center_2180": [
+    747290.0,
+    591103.0
+   ],
+   "size_m": 300,
+   "note": "szew S z s8-zambrow-02 (y=591103): obie jezdnie S8 (543211019/543211021) pod przejsciem dla zwierzat (tunnel0)"
+  },
+  {
+   "id": "s8_mop_exit_536436343",
+   "center_2180": [
+    748050.0,
+    591360.0
+   ],
+   "size_m": 280,
+   "note": "pas zjazdowy MOP na S8 powrot (536436343, lanes=3) i zmiana way 957612911->251431126"
+  },
+  {
+   "id": "dk64_n1900413394",
+   "center_2180": [
+    747990.0,
+    592670.0
+   ],
+   "size_m": 220,
+   "note": "skrzyzowanie na DK64 (183373471) w polnocnej czesci kafla"
+  }
+ ]
+}
