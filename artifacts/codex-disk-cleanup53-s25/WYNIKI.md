@@ -83,3 +83,5 @@ D:\kamion-archive i D:\kamion-backup — brak katalogów.
 1441150824 REPO\.claude\worktrees\codex-podlasie-produkty44-s25\game\Library
 580964730 REPO\.claude\worktrees\agent-a1e9a7a0a869fb425\game\Library
 ~~~
+## Usunięte przez rmwt.ps1
+- D:\kamion-wt\codex-petla-07-s25 — 6248418275 B. Czysty stan, exit=0, przodek main. Zachowano gałąź.
