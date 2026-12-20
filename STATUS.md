@@ -6,6 +6,11 @@
 
 ## tile-dk65-grajewo-15-s25 · DK65 Mońki – Grajewo, odcinek 15
 
+## tile-dk8-korycin-14-s25 · DK8 Katrynka → Korycin, odcinek 13 (plan d67-etap5, ADR 1015)
+
+- Krok 2b. Pełny staging prywatny (stage.log): odpięte junctiony gugik/osm/derived w TYM worktree (main nietknięty, pozostałe junctiony wciąż Junction), skopiowane 18 plików z cache F: (SHA 18/18 OK przy kopiowaniu i w weryfikacji końcowej) + kesz OSM pkl 101898964 B (SHA EDAF7652… OK). Pin nmt_year=2025 w Data/Regions/dk8-korycin-14/sources.authored.json (godła kafli 13/14/15 wszystkie akt_rok 2025).
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region dk8-korycin-14 --offline-index
+
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06, ADR 0203/0166/0209/0960 i plan Data/Plans/d67-etap3/PLAN.md. Gałąź tile-dk65-grajewo-15-s25. Region definition_only, bbox [733963 636159 736011 638207], kotwica 734987 637183, powiat 2004. Brak sources.authored.json (brak pinu NMT). Junctiony Data/raw/{gugik,osm,derived} wskazują main — przed zapisem odpiąć rmdir, nie pisać do wspólnych. Cache F:\kamion-archiwum\cache-prep\dk65-grajewo-15 tylko do odczytu. ADR 0994 jeszcze nie istnieje.
 - Następny krok: pwsh -File artifacts/tile-dk65-grajewo-15-s25/stage.ps1
 - Krok 2. Staging prywatny: CheckOnly 12/12 SHA256+size zgodne z manifestami. Odpięte junctiony gugik/osm/derived (rmdir, main nietknięty). Skopiowane 12 plików z cache F: + kesz OSM pkl 101898964 B. Kafel WGS84 22.532–22.564 E, 53.537–53.557 N — wewnątrz BBOX OSM (22.19, 52.96, 23.65, 53.66). Pozostałe junctiony Data/raw nietknięte.
