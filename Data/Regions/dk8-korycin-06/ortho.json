@@ -1,0 +1,31 @@
+{
+ "bounds": [
+  772875.0,
+  609535.0,
+  774923.0,
+  611583.0
+ ],
+ "file": "Data/raw/derived/dk8-korycin-06/ortho_0p25m.tif",
+ "in_git": false,
+ "res_m": 0.25,
+ "sha256": "fd5f852b1259f5075dfda4c02c3033a26ab51784a61151e839e9e2c495d9ea59",
+ "size_px": [
+  8192,
+  8192
+ ],
+ "source_crs": [
+  "EPSG:2180"
+ ],
+ "source_manifest": "wave-offline-orto-dk8-korycin-06",
+ "source_mask": {
+  "missing_pixels": 0,
+  "total_pixels": 67108864
+ },
+ "source_res_m": [
+  [
+   0.25,
+   0.25
+  ]
+ ],
+ "use": "visual reference + alignment QA only (docs/05 §3); never a game texture"
+}
