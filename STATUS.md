@@ -8985,7 +8985,10 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 - Następny krok dla lidera: `git merge --no-ff codex-g126-b10207-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (XML dla `Game.Tests.EditMode.B10207Tests`, 6 przypadków).
 
 B-10911 — model rozładunku, walidacja i bramka CargoFit. Dane wejściowe kopiowane przed rozładunkiem.
-Następny krok — Copy-Item game/Assets/_Project/Gameplay/{CargoFit,BrassRearUnload}.cs artifacts/codex-g133-b10911-s25/proba/ (bash)
+Następny krok — Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/BrassRearUnload.cs artifacts/codex-g133-b10911-s25/proba/
 
 B-10911 — 6 przypadków NUnit EditMode, w tym wspólna przeszkoda i ponowne planowanie.
 Następny krok — dotnet run --project artifacts/codex-g133-b10911-s25/proba -c Release
+
+B-10911 — .NET 43/43, pytest 77/77, GUID unikalne, raport w artifacts/codex-g133-b10911-s25/WYNIKI.md.
+Lider po integracji w odbiorze fali — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (6 przypadków Game.Tests.EditMode.B10911Tests, XML UNVERIFIED).
