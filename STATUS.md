@@ -1,3 +1,10 @@
+## tile-s8-zambrow-09-s25 · S8 Jeżewo – Zambrów, odcinek 9 (ADR 1055)
+
+- Krok 1–2. Przeczytano CLAUDE.md, AGENT-RULES.md, docs/06, ADR 0166/0203/0209/0960 oraz plan `Data/Plans/d67-etap8/PLAN.md`. Odpięto junctiony `Data/raw/{derived,gugik,osm}` (`cmd /c rmdir`, main nietknięty).
+- Krok 3. Skopiowano 18 plików z cache `F:\kamion-archiwum\cache-prep\s8-zambrow-09` do prywatnego `Data/raw`; SHA-256 i rozmiary 18/18 OK (`sha-check.log`), indeks NMT/ORTO spójny, `sources.authored.json` brak. Roczniki zgodne z sąsiadami `-08` i `-10`: NMT 2025-05-01, ORTO 2024-05-27. BBOX_WGS84 `(22.19, 52.96, 23.65, 53.66)` obejmuje otoczenie ±4200 m.
+- Krok 4. `build_region.py --region s8-zambrow-09 --offline-index` exit 0 (2m21s): 57 węzłów, 52 krawędzie, 156 budynków, origin.z 117.44 m, NMT missing 0, ORTO missing 0/67 108 864, woda ADR 0210 wygenerowana. Odchyłki szwów vs plan < 0,4 mm; S8: 7 krawędzi `motorway` (2723,7 m), 5 mostów (`w743441560`/`w743441558` S8 nad strumieniem 36,9/37,0 m, `w441897731` tertiary 85,1 m, `w1078586970` 8,0 m, `w633345031` 5,3 m), `maxaxleload=11.5`, `toll:hgv=yes`, 0 budów/proposed. Izolacja main potwierdzona.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region s8-zambrow-09 --check-route`, następnie w slocie `heavy`: `build_world.py --region s8-zambrow-09 --context --refresh-restrictions` i `export-route.py`.
+
 ## codex-g126-b10214-s25 · B-10214 Kaucje za łuki klubowe
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S121.md (B-10214) oraz CargoFit.cs. Wzorzec: FloorballStickBond.cs + B10210Tests.cs.
