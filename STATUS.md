@@ -8995,3 +8995,4 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (zbiorczy odbiór fali; szukać 6 przypadków `Game.Tests.EditMode.B9815Tests`).
 - dk65-grajewo-01 — Gałąź zgodna, generated kafla brak, derived wymaga odpięcia. Dalej: Get-Item Data/raw/derived
 - dk65-grajewo-01 — Prywatne raw, SHA 12/12 zgodne. Dalej: wgpy.cmd tools/worldgen/ingest.py --region dk65-grajewo-01
+- dk65-grajewo-01 — Ingest potwierdził cache OSM i wskazał indeks offline. Dalej: wgpy.cmd tools/worldgen/build_region.py --region dk65-grajewo-01 --offline-index
