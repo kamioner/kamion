@@ -8960,3 +8960,6 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 B-10504 · Model przydziału z kontrolą CargoFit i stanem lokalnym. 0 uruchomień Unity.
 Następnie: Get-Content game/Assets/_Project/Gameplay/JudoBeltLotOrder.cs
+
+B-10504 · 5 przypadków NUnit, 25 asercji.
+Następnie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g129-b10504-s25\proba
