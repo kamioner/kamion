@@ -8960,3 +8960,4 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 ### codex-g127-b11106-s25 — B-11106
 Model szczytu i dowozu, dwa zdarzenia na rezerwację, zwroty pierwsze.
 Następny krok — `Copy-Item game/Assets/_Project/Gameplay/DartsMarkerBoardPeak.cs artifacts/codex-g127-b11106-s25/proba`
+B-11106 — 5 przypadków NUnit. Następny krok — `dotnet run --project artifacts/codex-g127-b11106-s25/proba` po przygotowaniu kopii.
