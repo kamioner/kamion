@@ -9031,3 +9031,6 @@ Następnie `wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_t
 
 ### tile-dk65-grajewo-04-s25 — Testy budżetowe GIS zielone
 Następnie `git diff --stat fe54befa7f~1 HEAD`
+
+### tile-dk65-grajewo-04-s25 — Pomiary styku roczników i przegląd szwy.png
+Następnie `git diff --name-only fe54befa7f~1 HEAD`
