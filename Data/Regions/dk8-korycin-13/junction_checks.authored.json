@@ -1,0 +1,114 @@
+{
+ "schema": "truck-sim-pl/junction-checks/1",
+ "provenance": "wygenerowane przez artifacts/tile-dk8-korycin-13-s25/gen_junction_checks.py z roads.graph.json + route_endpoints.json (szwy planu d67-etap5); centres EPSG:2180. Porownanie z ortofoto GUGiK 2024 przez tools/worldgen/qa/junction_topview.py.",
+ "junctions": [
+  {
+   "id": "junc_n13508656220",
+   "center_2180": [
+    774382.613,
+    619969.358
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n13508656220 (degree 3)"
+  },
+  {
+   "id": "junc_n13508656222",
+   "center_2180": [
+    774372.43,
+    619970.173
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n13508656222 (degree 3)"
+  },
+  {
+   "id": "junc_n1639234453",
+   "center_2180": [
+    773253.74,
+    620101.58
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n1639234453 (degree 4)"
+  },
+  {
+   "id": "junc_n1639234756",
+   "center_2180": [
+    773374.928,
+    621482.518
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n1639234756 (degree 4)"
+  },
+  {
+   "id": "junc_n2377784820",
+   "center_2180": [
+    773617.106,
+    620067.899
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n2377784820 (degree 3)"
+  },
+  {
+   "id": "junc_n2377784852",
+   "center_2180": [
+    773262.529,
+    620202.16
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n2377784852 (degree 3)"
+  },
+  {
+   "id": "junc_n3415021521",
+   "center_2180": [
+    774699.168,
+    619944.232
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n3415021521 (degree 3)"
+  },
+  {
+   "id": "junc_n6603266932",
+   "center_2180": [
+    774155.532,
+    619987.548
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n6603266932 (degree 3)"
+  },
+  {
+   "id": "junc_n9278551042",
+   "center_2180": [
+    774339.63,
+    621380.204
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n9278551042 (degree 4)"
+  },
+  {
+   "id": "junc_n9288627811",
+   "center_2180": [
+    774493.166,
+    619960.506
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n9288627811 (degree 3)"
+  },
+  {
+   "id": "seam_s_dk8-korycin-12_w269734470",
+   "center_2180": [
+    773225.1,
+    619775.0
+   ],
+   "size_m": 300,
+   "note": "szew z dk8-korycin-12, way 269734470, przecięcie planu (773225.1, 619775.0)"
+  },
+  {
+   "id": "seam_n_dk8-korycin-14_w337082077",
+   "center_2180": [
+    773404.8,
+    621823.0
+   ],
+   "size_m": 300,
+   "note": "szew do dk8-korycin-14, way 337082077, przecięcie planu (773404.8, 621823.0)"
+  }
+ ]
+}
