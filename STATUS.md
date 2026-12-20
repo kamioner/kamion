@@ -8953,3 +8953,6 @@ Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-a
 - Następny krok: utworzyć `game/Assets/_Project/Tests/EditMode/B10005Tests.cs` i `.meta` (GUID `34786d3d53c84edfbfe43be085f5ca41`).
 - Dodano 6 testów NUnit EditMode w `Game.Tests.EditMode.B10005Tests` (`B10005Tests.cs` + `.meta`).
 - Następny krok: utworzyć i uruchomić offline próbę .NET w `artifacts/codex-g124-b10005-s25/proba`.
+- Próba offline .NET (`artifacts/codex-g124-b10005-s25/proba`, `LangVersion=9`, `CheckForOverflowUnderflow=true`, `TreatWarningsAsErrors=true`): `Game.Tests.EditMode.B10005Tests` — 6/6 przypadków, 157 asercji, 0 błędów i 0 ostrzeżeń. SHA-256 kopii zgodne z worktree; GUID-y `.meta` unikalne.
+- Testy budżetowe GIS przerwane (przekroczyły limit synchroniczny 10 s przy obciążeniu CPU; brak zmian w plikach GIS). Raport: `artifacts/codex-g124-b10005-s25/WYNIKI.md`. Unity: `UNVERIFIED` (D107).
+- Następny krok dla lidera: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (weryfikacja XML dla `Game.Tests.EditMode.B10005Tests`, 6 przypadków) oraz opcjonalnie zbiorczo GIS.
