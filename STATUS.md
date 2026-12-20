@@ -9046,3 +9046,5 @@ Lider przed ponowieniem: git log --oneline HEAD..codex-etap3-plan-s25; git log -
 ## 041 — wznowienie
 Merge 4568e4b841 z main 973161b16f zmienił tylko HANDOVER.md. Nadal poza HEAD są 733f04305c i 56ab4daa5b.
 Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_hero_bridge.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py
+Kontrola availability() w 23,58 s — 100 BLOCKED z brakami NMT, 55 także BDOT. Bez eksportu.
+Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_hero_bridge.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py
