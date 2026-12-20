@@ -8987,3 +8987,5 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 ## B-10806 codex-g132-b10806-s25
 Model szczytu i dowozu z kontrolą CargoFit gotowy.
 Następny krok: dotnet new console -o artifacts/codex-g132-b10806-s25/proba --no-restore
+Dodano 4 przypadki NUnit EditMode B10806Tests.
+Następny krok: dotnet run --project artifacts/codex-g132-b10806-s25/proba -c Release
