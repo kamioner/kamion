@@ -1,3 +1,8 @@
+## tile-s8-zambrow-04-s25 · S8 Jeżewo – Zambrów, odcinek 4 (ADR 1050)
+
+- Krok 1–2. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, ADR 0203/0166/0209/0960 oraz Data/Plans/d67-etap8/PLAN.md. Odpięto junctiony Data/raw/{derived,gugik,osm} (cmd /c rmdir, dane main nienaruszone). Skopiowano 18/18 plików z F:\kamion-archiwum\cache-prep\s8-zambrow-04 (537,75 MiB gugik + 77,94 MB OSM PBF) oraz kesz ialystok_layers_0ff26cd42f175a57_22af2a80_08db630d_v1.pkl (101,90 MB, tylko odczyt z main). SHA-256 i rozmiary 18/18 OK (ad=0, rtifacts/tile-s8-zambrow-04-s25/staging_sha256.json). Brak sources.authored.json; roczniki NMT 2025-05-20 i ORTO 2024-05-27 oraz SHA wspólnych arkuszy identyczne z s8-zambrow-03 i s8-zambrow-05.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region s8-zambrow-04
+
 ## codex-g121-b9706-s25 · B-9706 Nacisk na skrzynie
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S116.md (B-9706) oraz CargoFit.cs. Brak TableTennisCrateMass i B9706Tests.
