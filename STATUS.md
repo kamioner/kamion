@@ -8957,3 +8957,6 @@ Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-a
 
 ### codex-g122-b9815-s25 — Wznowienie: gałąź już scalona do main (7d6cc54cfa); potwierdzono 53 asercje offline (.NET), unikalne GUID .meta i zgodność LF z proba/. Bez zmian kodu; Unity UNVERIFIED (D107).
 Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (zbiorczy odbiór fali)
+
+### codex-g129-b10501-s25 — B-10501. Model wspólnej puli, walidacja, CargoFit, braki i odrzuty na pole.
+Następny krok po dodaniu testów — `dotnet run --project artifacts/codex-g129-b10501-s25/proba`.
