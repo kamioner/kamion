@@ -8953,3 +8953,6 @@ Następnie: Copy-Item game/Assets/_Project/Gameplay/SquashCourtRelease.cs,game/A
 
 B-10610 WIP — 5 przypadków NUnit i próba offline w artifacts/codex-g130-b10610-s25/proba.
 Następnie: dotnet run --project artifacts/codex-g130-b10610-s25/proba -c Release
+
+B-10610 — 33/33 asercje offline, 77/77 GIS. Raport i dowody w artifacts/codex-g130-b10610-s25. Unity UNVERIFIED (D107).
+Lider po scaleniu i zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode
