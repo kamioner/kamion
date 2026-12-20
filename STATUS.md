@@ -8988,3 +8988,5 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 - Model odtwarza manifest po CargoFit i zatrzymuje się na pierwszym błędzie. Czas niemalejący, indeks od zera.
 - Następny krok po napisaniu prób — dotnet run --project $p -c Release
 - Dodano 7 przypadków NUnit B10813Tests. Następny krok — dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g132-b10813-s25/proba -c Release
+- Offline 7/7, 46 asercji, GIS 77/77. Raport artifacts/codex-g132-b10813-s25/WYNIKI.md. Unity UNVERIFIED do XML.
+- Lider po integracji fali — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
