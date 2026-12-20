@@ -1,3 +1,9 @@
+## tile-dw670-15-s25 · DW670 — Goniądz → okolice Suchowoli, odcinek 15 (ADR 1034)
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, ADR 0203/0166/0209/0960 oraz plan `Data/Plans/d67-etap6/PLAN.md`. Brak `sources.authored.json` dla `dw670-15`; `dw670-15.gugik-availability.json` ma `datasets` (tryb `--offline-index` bez `ingest.py`).
+- Krok 2. Odpięto junctiony `Data/raw/{derived,gugik,osm}` (dane main nienaruszone) i utworzono prywatne katalogi. Skopiowano 20/20 plików z `F:\kamion-archiwum\cache-prep\dw670-15` (5 NMT 2025, 5 ORTO 2025, OSM `podlaskie-261108.osm.pbf`, BDOT10k/LoD1/LoD2 dla powiatów 2001/2008/2011) i zweryfikowano rozmiar + SHA-256 (`artifacts/tile-dw670-15-s25/staging_sha256.json`). Styki NMT `dw670-14`/`15`/`16` mają identyczne SHA i datę `2025-05-27` (`PL-EVRF2007-NH`).
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools\worldgen\build_region.py --region dw670-15 --offline-index`
+
 ## codex-g126-b10214-s25 · B-10214 Kaucje za łuki klubowe
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S121.md (B-10214) oraz CargoFit.cs. Wzorzec: FloorballStickBond.cs + B10210Tests.cs.
