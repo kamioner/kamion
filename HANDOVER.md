@@ -529,6 +529,7 @@ aw\derived\<kafel> /MIR` dla każdego przebudowanego kafla; przed reimportem spr
 - 22.11 01:2x (s24) :17 — 4 agentów wznowionych po limicie pracuje.
 - 22.11 :xx (s24) **Scalony monuments-s24 (ADR 0325)**: figura Zygmunta Augusta (2380 tris, kryza/korona/łańcuchy/płaszcz bez rąk — jak rzeźba; twarz toporna, w cieniu ciemna), bruk Placu Czarnieckiego: granit w romby z czerwonymi pasami (krata 2,255 m / 53,75° z ortofoto), tekstury +16,6 MB High; EditMode 1412/0. Kafle NIE synchronizowane (fala 6 przebudowuje bez tego kodu → knyszyn/tykocin do przebudowy po fali). Do usunięcia ręcznie: C:\artifacts\monuments-s24 (rendery Blendera poza repo, blokada zabezpieczeń). Pozostali: regen-wave-6, road-surface, banks-verges.
 - 22.11 :17 (s24) — 3 agentów w toku (fala 6/build #4, road-surface, banks-verges).
+- **20.12 23:25 (właściciel: więcej połączeń):** do codex-etap3-dane-s25 dołożono dwa pomocniki artifacts/lead-s25/fetch_helper.py (12 wątków każdy, od końca i losowo, bez zapisu manifestu, .part-helper potem os.replace; log w fetch_helper.log). Tempo wzrosło z ok. 63 do ok. 200 MB/min, zostało ok. 1777 plików / ok. 90 GB, czyli ok. 7 h. Uruchomienie: cwd D:/kamion-wt/codex-etap3-dane-s25, PYTHONPATH jak w wgpy.cmd + deps etap3-plan + tools/worldgen/ktl, argument ścieżka artifacts/codex-etap3-dane-s25.
 - **20.12 23:05 (auto-merge)** scalono 0, pominięto 4 (konflikty).
 - **20.12 22:39 (auto-merge)** scalono 0, pominięto 4 (konflikty).
 - **20.12 22:13 (auto-merge)** scalono 0, pominięto 4 (konflikty).
