@@ -61,13 +61,14 @@ namespace Game.World.Streaming
         public static bool? EnabledOverride;
 
         /// <summary>
-        /// ADR 0546: launch <c>-ktl 1</c> (or this override) lets a neighbour load from a KTL file instead of a tile scene.
+        /// Editor only, ADR 0546: launch <c>-ktl 1</c> (or this override) lets a neighbour load from a KTL file instead of a tile scene.
         /// Null / unset keeps the #12 scene path. Reset after tests.
         /// </summary>
         public static bool? KtlOverride;
+        public static byte[] KtlExpectedLibrarySha256;
         /// <summary>Directory of <c>&lt;region&gt;.ktl</c> files. Launch <c>-ktlDir</c>; default StreamingAssets/KTL.</summary>
         public static string KtlRootOverride;
-        /// <summary>Leader hook: build a region root from validated KTL bytes. Null = streamer publishes a placement root.</summary>
+        /// <summary>Leader hook: build a region root from validated KTL bytes. Missing factory closes the seam.</summary>
         public static System.Func<string, byte[], GameObject> KtlRootFactory;
 
         /// <summary>World-space point the safety net would restore the vehicle to (ADR 0273 §8). false = no safe pose yet,
@@ -163,6 +164,7 @@ namespace Game.World.Streaming
             public bool ktl;
             public bool ktlFailed;
             public Task<byte[]> ktlRead;
+            public System.Threading.CancellationTokenSource ktlCancel;
 
             public void ReleaseRead()
             {
@@ -578,7 +580,9 @@ namespace Game.World.Streaming
             if (Policy == null || vehicle == null) return;
             LogUpdateGap();
             ProgressLoads();
+#if UNITY_EDITOR
             ProgressKtlLoads();
+#endif
             ProgressActivation();
             ProgressUnloads();
             // UnloadUnusedAssets is an async operation too. Do not enqueue a new scene load/unload behind it.
@@ -1615,44 +1619,19 @@ namespace Game.World.Streaming
 
         // ------------------------------------------------------------------ KTL (ADR 0546)
 
-        const int k_KtlHeaderSize = 152;
-        const int k_KtlMaxBytes = 64 << 20;   // WORKING_VALUE, same ceiling as KtlReader
-        static readonly uint[] s_Crc32 = BuildCrc32();
+        // Editor launch settings
+#if UNITY_EDITOR
         static bool? s_KtlLaunch;
         static string s_KtlDirLaunch;
+#endif
 
-        static uint[] BuildCrc32()
-        {
-            var table = new uint[256];
-            for (uint i = 0; i < table.Length; i++)
-            {
-                uint c = i;
-                for (int bit = 0; bit < 8; bit++)
-                    c = (c >> 1) ^ ((c & 1) == 0 ? 0u : 0xEDB88320u);
-                table[i] = c;
-            }
-            return table;
-        }
-
-        static uint Crc32(byte[] data, int offset, int length)
-        {
-            uint crc = uint.MaxValue;
-            int end = offset + length;
-            for (int i = offset; i < end; i++)
-                crc = s_Crc32[(crc ^ data[i]) & 255] ^ (crc >> 8);
-            return ~crc;
-        }
-
-        static uint U32(byte[] data, int at) =>
-            (uint)(data[at] | (data[at + 1] << 8) | (data[at + 2] << 16) | (data[at + 3] << 24));
-
-        static ushort U16(byte[] data, int at) => (ushort)(data[at] | (data[at + 1] << 8));
-
-        /// <summary>True when the KTL path is opted in. Without the flag the #12 scene streamer is unchanged.</summary>
         public static bool KtlEnabled
         {
             get
             {
+#if !UNITY_EDITOR
+                return false;
+#else
                 if (KtlOverride.HasValue) return KtlOverride.Value;
                 if (s_KtlLaunch.HasValue) return s_KtlLaunch.Value;
                 s_KtlLaunch = false;
@@ -1665,14 +1644,17 @@ namespace Game.World.Streaming
                         s_KtlDirLaunch = args[i + 1];
                 }
                 return s_KtlLaunch.Value;
+#endif
             }
         }
 
         static string KtlDirectory()
         {
             if (!string.IsNullOrEmpty(KtlRootOverride)) return KtlRootOverride;
+#if UNITY_EDITOR
             if (s_KtlDirLaunch == null && !s_KtlLaunch.HasValue) { var _ = KtlEnabled; }
             if (!string.IsNullOrEmpty(s_KtlDirLaunch)) return s_KtlDirLaunch;
+#endif
             return Path.Combine(Application.streamingAssetsPath, "KTL");
         }
 
@@ -1683,77 +1665,15 @@ namespace Game.World.Streaming
         {
             if (!KtlEnabled || string.IsNullOrEmpty(region)) return false;
             try { return File.Exists(KtlPath(region)); }
-            catch (System.Exception) { return false; }
+            catch (System.Exception ex) { Debug.LogException(ex); return false; }
         }
 
-        /// <summary>Validates KTL2 CRC32 (reader 24 B entries or schema 28 B entries) or a KTL1 sidecar .crc.
-        /// Returns null when the bytes may be published; otherwise a reason and the seam stays closed.</summary>
-        public static string KtlRejectReason(byte[] data, string crcSidecarPath = null)
+        void FailKtl(Tile t, System.Exception error)
         {
-            if (data == null || data.Length < 4) return "empty";
-            if (data.Length > k_KtlMaxBytes) return "too large";
-            uint magic = U32(data, 0);
-            if (magic == 0x314C544B)   // KTL1
-            {
-                if (string.IsNullOrEmpty(crcSidecarPath) || !File.Exists(crcSidecarPath)) return null;
-                string text = File.ReadAllText(crcSidecarPath).Trim();
-                if (!uint.TryParse(text, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out uint expect) &&
-                    !uint.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out expect))
-                    return "sidecar CRC unreadable";
-                return Crc32(data, 0, data.Length) == expect ? null : "CRC32 mismatch";
-            }
-            if (magic != 0x324C544B) return "bad magic";
-            if (data.Length < k_KtlHeaderSize) return "truncated header";
-            if (U32(data, 4) != 2) return "schema version";
-            int count = (int)U32(data, 148);
-            if (count <= 0 || count > 256) return "section count";
-            string reader = CheckKtl2Directory(data, count, 24, packedType: true);
-            if (reader == null) return null;
-            string schema = CheckKtl2Directory(data, count, 28, packedType: false);
-            if (schema == null) return null;
-            if (reader == "CRC32 mismatch" || schema == "CRC32 mismatch") return "CRC32 mismatch";
-            return schema;
-        }
-
-        static string CheckKtl2Directory(byte[] data, int count, int entrySize, bool packedType)
-        {
-            int next = k_KtlHeaderSize + count * entrySize;
-            if (next > data.Length) return "directory";
-            int previous = 0;
-            for (int i = 0; i < count; i++)
-            {
-                int at = k_KtlHeaderSize + i * entrySize;
-                int type, version, offset, stored, raw, records;
-                uint crc;
-                if (packedType)
-                {
-                    int tag = U16(data, at);
-                    type = tag & 0x7FFF;
-                    version = U16(data, at + 2);
-                    offset = (int)U32(data, at + 4);
-                    stored = (int)U32(data, at + 8);
-                    raw = (int)U32(data, at + 12);
-                    records = (int)U32(data, at + 16);
-                    crc = U32(data, at + 20);
-                }
-                else
-                {
-                    type = (int)U32(data, at);
-                    version = (int)U32(data, at + 4);
-                    offset = (int)U32(data, at + 8);
-                    stored = (int)U32(data, at + 12);
-                    raw = (int)U32(data, at + 16);
-                    records = (int)U32(data, at + 20);
-                    crc = U32(data, at + 24);
-                }
-                if (type <= previous || version == 0) return "section order";
-                if (offset != next || stored <= 0 || stored > data.Length - next || raw < 0 || records < 0)
-                    return "section range";
-                if (Crc32(data, offset, stored) != crc) return "CRC32 mismatch";
-                next += stored;
-                previous = type;
-            }
-            return next == data.Length ? null : "trailing bytes";
+            t.ktlFailed = true;
+            t.ktl = false;
+            Debug.LogWarning($"[STREAM] ktl {Graph.Tiles[t.index].id}: {error}, seam stays closed");
+            MarkMissing(t.index);
         }
 
         static void ObserveKtlRead(Tile t)
@@ -1761,7 +1681,14 @@ namespace Game.World.Streaming
             var task = t.ktlRead;
             t.ktlRead = null;
             if (task == null) return;
-            task.ContinueWith(done => { var _ = done.Exception; }, TaskContinuationOptions.ExecuteSynchronously);
+            var cancel = t.ktlCancel;
+            t.ktlCancel = null;
+            cancel.Cancel();
+            task.ContinueWith(done =>
+            {
+                _ = done.Exception;
+                cancel.Dispose();
+            }, TaskContinuationOptions.ExecuteSynchronously);
         }
 
         void StartKtlLoad(Tile t, string region)
@@ -1775,42 +1702,36 @@ namespace Game.World.Streaming
             string path = KtlPath(region);
             t.ktl = true;
             t.loadStart = Time.realtimeSinceStartup;
-            t.ktlRead = Task.Run(() => File.ReadAllBytes(path));
+            var hash = (byte[])KtlExpectedLibrarySha256?.Clone();
+            t.ktlCancel = new System.Threading.CancellationTokenSource();
+            var token = t.ktlCancel.Token;
+            t.ktlRead = Task.Run(() => TileLab.KtlReader.ReadTile(path, hash, token), token);
             LoadCount++;
             Debug.Log($"[STREAM] ktl load {region} from {path} (resident {Policy.ResidentCount()} tiles)");
         }
 
         void ProgressKtlLoads()
         {
-            if (m_Tiles == null || !KtlEnabled) return;
+            if (m_Tiles == null) return;
             for (int i = 0; i < m_Tiles.Length; i++)
             {
                 var t = m_Tiles[i];
                 if (!t.ktl || t.ktlRead == null) continue;
                 if (Policy.StateOf(i) != TileState.Loading)
                 {
-                    if (t.ktlRead.IsCompleted) ObserveKtlRead(t);
+                    ObserveKtlRead(t);
                     continue;
                 }
                 if (!t.ktlRead.IsCompleted) continue;
                 var task = t.ktlRead;
                 t.ktlRead = null;
-                string region = Graph.Tiles[i].id;
-                if (task.IsFaulted || task.IsCanceled)
+                t.ktlCancel.Dispose();
+                t.ktlCancel = null;
+                byte[] bytes;
+                try { bytes = task.GetAwaiter().GetResult(); }
+                catch (System.Exception ex)
                 {
-                    Debug.LogWarning($"[STREAM] ktl {region}: read failed, seam stays closed");
-                    t.ktl = false;
-                    MarkMissing(i);
-                    continue;
-                }
-                byte[] bytes = task.Result;
-                string reject = KtlRejectReason(bytes, KtlPath(region) + ".crc");
-                if (reject != null)
-                {
-                    t.ktlFailed = true;
-                    t.ktl = false;
-                    Debug.LogWarning($"[STREAM] ktl {region}: {reject}, seam stays closed");
-                    MarkMissing(i);
+                    FailKtl(t, ex);
                     continue;
                 }
                 LastLoadMs = (Time.realtimeSinceStartup - t.loadStart) * 1000f;
@@ -1829,13 +1750,21 @@ namespace Game.World.Streaming
             }
             string region = Graph.Tiles[t.index].id;
             GameObject go = null;
-            try { go = KtlRootFactory != null ? KtlRootFactory(region, bytes) : null; }
+            try
+            {
+                if (!KtlEnabled || KtlRootFactory == null)
+                    throw new System.InvalidOperationException("KTL factory unavailable");
+                go = KtlRootFactory(region, bytes);
+                if (go == null || go.GetComponentInChildren<Renderer>(true) == null ||
+                    go.GetComponentInChildren<Collider>(true) == null)
+                    throw new System.InvalidOperationException("Incomplete KTL geometry or collision");
+            }
             catch (System.Exception ex)
             {
-                Debug.LogException(ex);
-                go = null;
+                if (go != null) { go.SetActive(false); Destroy(go); }
+                FailKtl(t, ex);
+                return;
             }
-            if (go == null) go = BuildKtlPlacementRoot(t.index);
             var root = go.GetComponent<WorldRegionRoot>();
             if (root == null) root = go.AddComponent<WorldRegionRoot>();
             var d = Graph.Tiles[t.index];
@@ -1860,21 +1789,6 @@ namespace Game.World.Streaming
             Policy.SetState(t.index, TileState.Activating);
             PushFarRects();
             Debug.Log(string.Format(CultureInfo.InvariantCulture, "[STREAM] ktl {0} validated in {1:F0} ms, activating", region, LastLoadMs));
-        }
-
-        /// <summary>Placement root until the leader wires TileLab Jobs. Region-local rectangle matches the tile graph.</summary>
-        GameObject BuildKtlPlacementRoot(int tile)
-        {
-            var d = Graph.Tiles[tile];
-            var go = new GameObject("KTL_" + d.id);
-            float minE = (float)(d.xmin - d.anchorX), minN = (float)(d.ymin - d.anchorY);
-            float maxE = (float)(d.xmax - d.anchorX), maxN = (float)(d.ymax - d.anchorY);
-            var floor = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            floor.name = "Chunk_KTL";
-            floor.transform.SetParent(go.transform, false);
-            floor.transform.localPosition = new Vector3((minE + maxE) * 0.5f, (float)d.anchorZ - 0.5f, (minN + maxN) * 0.5f);
-            floor.transform.localScale = new Vector3(Mathf.Max(1f, maxE - minE), 1f, Mathf.Max(1f, maxN - minN));
-            return go;
         }
 
         void OnDestroy()

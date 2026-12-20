@@ -26,7 +26,7 @@ Render i kolizja dostają ten sam profil. Przebudowa wstęgi hero czyta ten sam 
 a `_station` specyfikacji hero odczytuje jego zewnętrzne krawędzie. Generator mostu
 pomija osprzęt nieistniejącej kapy; regułowe bariery nie wracają na krawędź flush.
 Osobne przebiegi profili nie pożyczają stacji flush do odtworzenia podniesionej kapy.
-Parametry i konsekwencje: [ADR 0317](../adr/0317-mosty-przekroj-poza-jezdniami.md).
+Parametry i konsekwencje: [ADR 0964](../adr/0964-mosty-przekroj-poza-jezdniami.md).
 
 ## Dowody i zakres walidacji
 

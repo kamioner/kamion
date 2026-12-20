@@ -1,3 +1,16 @@
+## codex-g121-b9706-s25 · B-9706 Nacisk na skrzynie
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S116.md (B-9706) oraz CargoFit.cs. Brak TableTennisCrateMass i B9706Tests.
+- Krok 2 (commit `dbff7de26d`). Zapisano `game/Assets/_Project/Gameplay/TableTennisCrateMass.cs` + `.meta` (GUID `4781bfbcad034602b720390c60b5e86f`, unikalny) oraz `game/Assets/_Project/Tests/EditMode/B9706Tests.cs` + `.meta` (GUID `829b7335dae14fdc85178db84081d09a`, unikalny), 8 przypadków NUnit. Nacisk z góry bez masy własnej skrzyni, zapas ze znakiem, raport wszystkich przeciążeń od dołu do góry, bramka `CargoFit.Check(CargoFit.Feature.Pallets, declared)` przed walidacją, `InvalidData` vs `Overloaded`, ochrona `checked` przed przepełnieniem, brak mutacji wejścia.
+- Krok 3 (weryfikacja offline, D107 — bez Unity): `dotnet build C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g121-b9706-s25\proba\Probe.csproj -c Release --nologo` → 0 błędów / 0 ostrzeżeń (`build.log`, `LangVersion=9.0`, `TreatWarningsAsErrors=true`); `dotnet ...\Probe.dll` → `TOTAL 8/8 PASS, 0 FAIL, 201 assertions` (`offline.log`, exit 0). Kopie `CargoFit.cs`, `TableTennisCrateMass.cs` i `B9706Tests.cs` zgodne SHA-256 (`sha256.txt`), GUID-y bez kolizji (`guid.log`). Testy GIS nie uruchamiano (brak zmian GIS/świata). Raport: `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g121-b9706-s25\WYNIKI.md`. Unity `UNVERIFIED` do zbiorczego odbioru fali.
+- Następny krok dla lidera: `git merge --no-ff codex-g121-b9706-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 8 przypadków `Game.Tests.EditMode.B9706Tests`).
+
+## codex-g125-b10106-s25 · B-10106 Narzutki bramkarskie według partii
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S120.md (B-10106) oraz CargoFit.cs. Wzorzec: HandballBallSize.cs + B10102Tests.cs.
+- Krok 2 (commit `88b7074816`, poprawka testu `1f3cf1e070`). Zapisano `game/Assets/_Project/Gameplay/HandballBibLots.cs` + `.meta` (GUID `948fd001026d4bfd9bee907ab40606e7`, unikalny) oraz `game/Assets/_Project/Tests/EditMode/B10106Tests.cs` + `.meta` (GUID `688d2c1919f940dca37629ed696d8325`, unikalny), 8 przypadków NUnit. Przydział w kolejności zgłoszeń z jednej najmniejszej wystarczającej partii tego samego koloru (remis po ID partii ordinal); nieudana rezerwacja zostawia pełny stan kolejnej drużynie; bramka `CargoFit.Check(CargoFit.Feature.Pallets, declared)` przed walidacją; ochrona przed przepełnieniem `checked`.
+- Krok 3 (weryfikacja offline, D107 — bez Unity): próba 1 wykryła błąd w założeniu danych testowych (`7/8 PASS, 1 FAIL`); po poprawce testu `dotnet build artifacts/codex-g125-b10106-s25/proba/Probe.csproj -c Release --no-restore` → 0 błędów / 0 ostrzeżeń (`build.log`, `LangVersion=9.0`, `TreatWarningsAsErrors=true`); `dotnet .../Probe.dll` → `TOTAL 8/8 PASS, 0 FAIL, 151 assertions` (`offline.log`, exit 0). Kopie `CargoFit.cs`, `HandballBibLots.cs` i `B10106Tests.cs` zgodne SHA-256 (`sha256.txt`), GUID-y bez kolizji (`guid.log`). GIS nie uruchamiano (brak zmian GIS/świata oraz zakaz zadań w tle w środowisku agy). Raport: `artifacts/codex-g125-b10106-s25/WYNIKI.md` (worktree + kopia w repo głównym).
+- Następny krok dla lidera: `git merge --no-ff codex-g125-b10106-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 8 przypadków `Game.Tests.EditMode.B10106Tests`; Unity UNVERIFIED do odbioru fali).
 ## codex-g126-b10214-s25 · B-10214 Kaucje za łuki klubowe
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S121.md (B-10214) oraz CargoFit.cs. Wzorzec: FloorballStickBond.cs + B10210Tests.cs.
@@ -8934,3 +8947,28 @@ B-10207 | Wznowienie, scalono cdbcee4660. Ponowna próba .NET 6/6, 30 asercji.
 Dalej: git diff --stat cdbcee4660 HEAD
 B-10207 | WYNIKI.md uzupełnione. Po scaleniu zgodne 3/3 kopie SHA-256, 5 plików różnicy. GIS 77/77 z pierwszego przebiegu. Unity UNVERIFIED.
 Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B10207Tests, 6 przypadków).
+
+### codex-audyt-fix-gra-s25 — Księga v2 CRC32, migracja v1, kopia, limity, blokada ustawień i odrzucanie duplikatów. Testy w toku.
+Następny krok: `Get-Content game/Assets/_Project/Vehicle/Physics/CombinationModel.cs`
+
+### codex-audyt-fix-gra-s25 — Fizyka, ograniczenie pamięci, mokry asfalt i rozpinanie. 6 z 6 prób offline zielonych.
+Następny krok: `dotnet test tools/loop-runner/Tests -c Release`
+
+### codex-audyt-fix-gra-s25 — Kurs z dwoma restartami, kopia potwierdzonej wypłaty i testy zapisu. 37 z 37 zielonych.
+Następny krok: `dotnet test tools/physics-runner/Tests -c Release`
+
+### codex-audyt-fix-gra-s25 — Odczyt przy blokadzie, retry księgi, licznik nagłówka B941 i kontrola checkpointu. 38 z 38, fizyka 456 z 456, GIS 77 z 77.
+Następny krok: `git diff HEAD~4 --check`
+
+### codex-audyt-fix-gra-s25 — Raport WYNIKI.md i trzy logi przekazane liderowi. Odbiór Unity zbiorczo D107.
+Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-audyt-fix-gra-s25`
+
+### codex-g122-b9815-s25 — Wznowienie: gałąź już scalona do main (7d6cc54cfa); potwierdzono 53 asercje offline (.NET), unikalne GUID .meta i zgodność LF z proba/. Bez zmian kodu; Unity UNVERIFIED (D107).
+Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (zbiorczy odbiór fali)
+
+## codex-g126-b10207-s25 · Wznowienie 20.12.2026 (2)
+- Scalono `main` (`11dae920404c3414595ef7aff97b07372c967397`); jedyny konflikt w `STATUS.md` rozwiązano z zachowaniem obu stron. SHA kodu bez zmian (`ae68853ef4849f900856ea33245eecb2188a055c`).
+- Zweryfikowano SHA-256 kopii w `proba/` (3/3 MATCH=True) i unikalność obu GUID-ów (`112340b6bbcc4c44bbae40d5336c636b`, `3f04366c850a41f4a4bfdc12360e6d74`) w `game/Assets/_Project/**/*.meta`.
+- Ponowna próba offline (.NET SDK `10.0.404`, `dotnet run --project artifacts/codex-g126-b10207-s25/proba -c Release --no-restore`): exit 0, `Cases 6, assertions 30` (`wznowienie-2.log`). GIS 77/77 z pierwszego przebiegu (bez powtórki). Unity `UNVERIFIED` (D107).
+- Zaktualizowano `artifacts/codex-g126-b10207-s25/WYNIKI.md` (worktree + kopia w repo głównym).
+- Następny krok dla lidera: `git merge --no-ff codex-g126-b10207-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (XML dla `Game.Tests.EditMode.B10207Tests`, 6 przypadków).

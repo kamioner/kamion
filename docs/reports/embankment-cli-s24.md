@@ -29,7 +29,7 @@ drogi używa siatki z danych repozytorium i syntetycznego nasypu.
   179 słupów z QA dw671-tykocin-09 koszt maksymalny rośnie o 34 368 tris;
   rzeczywista liczba Low zależy od istniejącego odsiewu. FPS nie mierzono.
 
-Decyzja: [ADR 0311](../adr/0311-ciagly-obrys-skarpy-i-kratownice-far-field.md).
+Decyzja: [ADR 0963](../adr/0963-ciagly-obrys-skarpy-i-kratownice-far-field.md).
 
 ## Walidacja
 

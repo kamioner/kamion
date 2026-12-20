@@ -207,3 +207,15 @@ W dwóch ostatnich kaflach końcowy commit zmienił wyłącznie STATUS.md. Przed
 Wybierz wiersz z artifacts/codex-podlasie-produkty43-s25/removed.csv. Pole rev identyfikuje commit produktów. Przez junction artifacts/produkty-podlasie/podlaskie-XXX-YYY otwórz revisions/<rev>/manifest.json. Dla Lipin (117-079) użyj kopii lipiny.json z raportu i licz ścieżki względem korzenia kafla, bo zawierają już revisions/<rev>. Porównaj SHA-256 manifestu z polem manifest w pliku <nazwa-gałęzi>.json z raportu.
 
 Dla 107-154 pole worlds wskazuje katalog world. W pozostałych paczkach zacznij od katalogu zawierającego wskazany GLB. Sprawdź 130 GLB świata według world_manifest.json i trasę KRTG według routes, a potem wykonaj kroki odbioru z początku dokumentu.
+
+## Odbiór trzech kafli R3 z rundy 45
+
+Otwórz `artifacts/produkty-podlasie/podlaskie-XXX-YYY/revisions/<commit>/manifest.json` przez junction na F:. Manifest w katalogu głównym kafla dotyczy innej paczki. Tabela podaje pełne identyfikatory i sumy manifestów.
+
+| Kafel | Commit | SHA-256 manifestu |
+|---|---|---|
+| 062-099 | 2d4ab18af046cc6625a6aefe348d6f17d2c86e49 | 7414fd37b09bc3f3a8bca4747a2d93750befd983108dab869b866e5e5d0ca6bc |
+| 063-107 | 1339a60fb8ef8d90b123791a578db31cc40f84e5 | 7bd49ecc46a79e90edcf58b5d76ed96abd907a7a79cb40bfa8f81d38f517cc34 |
+| 067-106 | 7a63e06c843a5eb5d9656a7f1902a203475ae55f | 9932ebef438880abfa06d2491da19458abd3136dfa2699c68dcef980da5f9a0c |
+
+Przed importem porównaj SHA-256 manifestu z tabelą. Ścieżki z `files` licz od katalogu rewizji. Porównaj rozmiar i SHA-256 z dwoma pierwszymi elementami wpisu. Trzeci element wskazuje dawny plik źródłowy. Do odbioru użyj katalogu zawierającego GLB z `worlds`, metadanych z `manifests` i trasy KRTG z `routes`. Dla 067-106 trasa pochodzi z dowodów. Sprawdź 130 fragmentów świata i wykonaj procedurę z początku dokumentu.

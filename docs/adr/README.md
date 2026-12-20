@@ -4,8 +4,8 @@ Automatycznie generowany przez `tools/docs/adr_index.py` — nie edytuj ręcznie
 Uruchom `uv run --no-project python tools/docs/adr_index.py` z katalogu głównego repo.
 Opcja `--check` sprawdza aktualność indeksu i wyświetla audyt.
 
-Liczba dokumentów ADR: **349**. Zakres numerów: **0001–0360**. Szkice bez numeru: **15**.
-Brakujące rodziny numerów w zakresie: **30**. Powtórzone numery: **0311, 0317, 0318**.
+Liczba dokumentów ADR: **946**. Zakres numerów: **0001–0968**. Szkice bez numeru: **15**.
+Brakujące rodziny numerów w zakresie: **38**. Powtórzone numery: **brak**.
 Rodziny z dokumentami tylko z sufiksem (0): **brak**.
 Kolumna Status przytacza deklaracje z dokumentów źródłowych.
 
@@ -292,7 +292,6 @@ Kolumna Status przytacza deklaracje z dokumentów źródłowych.
 | 0308 | Drzewa bez „brokułów”: korony z płatów na konarach, atlasy gałązek, topola, drzewa ogrodowe z biblioteki (trees-s24) | Proposed, 2026-11-19 (agent trees-s24; numer zarezerwowany przez lidera). | 2026-11-19 | [0308-drzewa-korony-z-platow-i-galazek.md](0308-drzewa-korony-z-platow-i-galazek.md) |
 | 0309 | Spójne budżety pamięci streamingu PC | wdrożone w gałęzi `tier-budget-cli`, do integracji przez lidera, 2026-11-19. | 2026-11-19 | [0309-spojne-budzety-pamieci-streamingu-pc.md](0309-spojne-budzety-pamieci-streamingu-pc.md) |
 | 0310 | Końcowe przycinanie barier i P-10 do nawierzchni | przyjęta w gałęzi guardrail-zebra-cli; walidacja playera po integracji. | 2026-11-19 | [0310-guardrail-zebra-surface-safety.md](0310-guardrail-zebra-surface-safety.md) |
-| 0311 | Ciągły obrys skarpy i ażurowe pylony far-field | przyjęte w generatorze; kontrola playera po regeneracji pozostaje otwarta. | 2026-11-20 | [0311-ciagly-obrys-skarpy-i-kratownice-far-field.md](0311-ciagly-obrys-skarpy-i-kratownice-far-field.md) |
 | 0311 | Far-field poza korytarzem streamingu | Accepted (implementacja źródłowa, 2026-11-19); walidacja Windows/obrazu po przebudowie otwarta. | 2026-11-19 | [0311-far-field-building-streaming-ownership.md](0311-far-field-building-streaming-ownership.md) |
 | 0312 | Sterowanie PC: limit przyspieszenia bocznego, progresywny klawisz, lusterko klasy II za naczepą | przyjęta w gałęzi `drive-feel-s24` (D93 pkt 3). Ocena odczucia przez właściciela otwarta. | 2026-11-20 | [0312-sterowanie-pc-limit-boczny-onset-klawisza-lusterko-za-naczepa.md](0312-sterowanie-pc-limit-boczny-onset-klawisza-lusterko-za-naczepa.md) |
 | 0313 | Głośność kabiny −18 LUFS: szyna słuchacza z kalibracją z pomiaru i limiterem | Proposed (agent audio-lufs-s24, gałąź `audio-lufs-s24`), 2026-11-20. Numer: 0311 zajęty na main (dwa pliki: | 2026-11-20 | [0313-glosnosc-kabiny-18-lufs.md](0313-glosnosc-kabiny-18-lufs.md) |
@@ -300,8 +299,6 @@ Kolumna Status przytacza deklaracje z dokumentów źródłowych.
 | 0315 | korytarz DK8 na północ: Białystok → węzeł Wasilków → w stronę Korycina | Proposed (agent s8-north-s24, 2026-11-20). 0314 = krywlany (scalony), więc 0315 jest wolny. | 2026-11-20 | [0315-dk8-polnoc-wasilkow-korycin.md](0315-dk8-polnoc-wasilkow-korycin.md) |
 | 0316 | Dachówka ceramiczna (esówka, karpiówka, zakładkowa) i rzędy płotów działek (roof-tiles-s24) | Proposed, 2026-11-20 (agent roof-tiles-s24; numer wg HANDOVER „Ostatni przydzielony ADR” + gałęzie 0314 / 0315). | 2026-11-20 | [0316-dachowka-ceramiczna-i-ploty-dzialek.md](0316-dachowka-ceramiczna-i-ploty-dzialek.md) |
 | 0317 | kontekst sąsiadów kafla z danych authored (D95) | przyjęte w zakresie zadania neighbour-ctx-cli. | 2026-11-20 | [0317-authored-neighbour-context.md](0317-authored-neighbour-context.md) |
-| 0317 | przekrój mostu poza obiema jezdniami | Accepted — naprawa zlecona przez właściciela, 2026-11-20, `bridge-kerb-cli`. | 2026-11-20 | [0317-mosty-przekroj-poza-jezdniami.md](0317-mosty-przekroj-poza-jezdniami.md) |
-| 0318 | Budżet Low tła po wprowadzeniu kratownic | Proposed, 2026-11-21, c-regress-cli. | 2026-11-21 | [0318-far-field-low-budget-po-kratownicach.md](0318-far-field-low-budget-po-kratownicach.md) |
 | 0318 | Woda: Narew pod mostem w Tykocinie i korytarz DW671 | Proposed (agent water-tykocin-s24, gałąź `water-tykocin-s24`), 2026-11-21. Do scalenia przez lidera. | 2026-11-21 | [0318-woda-narew-korytarz-dw671.md](0318-woda-narew-korytarz-dw671.md) |
 | 0319 | Skośny koniec łańcucha drogi na szwie kafla | Proposed (seam-knw-s24, 2026-11-21). Powiązane: 0224 (seams.py), 0233 (seam_section), 0275 (seam_taper), | 2026-11-21 | [0319-skosny-koniec-lancucha-na-szwie.md](0319-skosny-koniec-lancucha-na-szwie.md) |
 | 0320 | obiekty charakterystyczne miasteczek: most kratownicowy na Narwi, pomnik króla w Knyszynie, Rynek w Tykocinie | Proposed (agent landmarks-s24, 2026-11-21). Numer nadany przez lidera. | 2026-11-21 | [0320-obiekty-charakterystyczne-tykocin-knyszyn.md](0320-obiekty-charakterystyczne-tykocin-knyszyn.md) |
@@ -345,6 +342,606 @@ Kolumna Status przytacza deklaracje z dokumentów źródłowych.
 | 0358 | Skrajnia projektowa i dostęp HGV w grafie | do odbioru przez lidera | 2026-12-02 | [0358-skrajnia-i-dostep-hgv.md](0358-skrajnia-i-dostep-hgv.md) |
 | 0359 | dopasowanie terenu do przyziemi regionu C | proponowany, 2026-12-03. B-035, runda 2. Powiązane ADR 0012, 0185, 0196, 0238 i 0242. | 2026-12-03 | [0359-przyziemia-regionu-c.md](0359-przyziemia-regionu-c.md) |
 | 0360 | Ścisły audyt KRTG z przypiętym PBF | proponowany, 2026-12-05. Bloker buildu #12. Uzupełnia ADR 0150 i 0358 oraz §5 procedury BUILD-12. | 2026-12-05 | [0360-krtg-audyt-przypietego-pbf.md](0360-krtg-audyt-przypietego-pbf.md) |
+| 0361 | 0361 — Kafel Białystok Skorupy | ⚠ brak statusu | — | [0361-kafel-bialystok-skorupy.md](0361-kafel-bialystok-skorupy.md) |
+| 0362 | 0362 — Dojlidy-Kolonia | ⚠ brak statusu | — | [0362-kafel-bialystok-dojlidy-kolonia.md](0362-kafel-bialystok-dojlidy-kolonia.md) |
+| 0363 | 0363. Kafel Białystok – Antoniuk | ⚠ brak statusu | — | [0363-kafel-bialystok-antoniuk.md](0363-kafel-bialystok-antoniuk.md) |
+| 0364 | 0364 — Kafel Białystok Sienkiewicza | ⚠ brak statusu | — | [0364-kafel-bialystok-sienkiewicza.md](0364-kafel-bialystok-sienkiewicza.md) |
+| 0365 | 0365 — Białystok Bema, pole (−1, −2) | ⚠ brak statusu | — | [0365-kafel-bialystok-bema.md](0365-kafel-bialystok-bema.md) |
+| 0366 | 0366 — Białystok Piaski, pole (0, −2) | ⚠ brak statusu | — | [0366-kafel-bialystok-piaski.md](0366-kafel-bialystok-piaski.md) |
+| 0367 | 0367 — Kafel Białystok Pieczurki | ⚠ brak statusu | — | [0367-kafel-bialystok-pieczurki.md](0367-kafel-bialystok-pieczurki.md) |
+| 0368 | 0368 — Białystok, Bagnówka (2,0) | ⚠ brak statusu | — | [0368-kafel-bialystok-bagnowka.md](0368-kafel-bialystok-bagnowka.md) |
+| 0369 | Starosielce Zachód, połączenie z Elewatorską | ⚠ brak statusu | — | [0369-kafel-bialystok-starosielce-zachod.md](0369-kafel-bialystok-starosielce-zachod.md) |
+| 0370 | Kafel Białystok Dojlidy Górne | do odbioru lidera. Kafel nr 10, fala miejska 2. | — | [0370-kafel-bialystok-dojlidy-gorne.md](0370-kafel-bialystok-dojlidy-gorne.md) |
+| 0371 | Kafel Białystok Dojlidy–Stoczni Gdańskiej | PROPOSED, odbiór lidera. | — | [0371-kafel-bialystok-dojlidy-stoczni.md](0371-kafel-bialystok-dojlidy-stoczni.md) |
+| 0372 | kafel Białystok Dojlidy / Zabłudowska | ⚠ brak statusu | — | [0372-kafel-bialystok-dojlidy-zabludowska.md](0372-kafel-bialystok-dojlidy-zabludowska.md) |
+| 0373 | kafel Białystok Pieczurki–Grabówka | proponowany. Siatka (3, −1), pole 13, fala miejska 2. | — | [0373-kafel-bialystok-pieczurki-grabowka.md](0373-kafel-bialystok-pieczurki-grabowka.md) |
+| 0374 | Białystok Bacieczki Północ | proponowany. Kafel 14, fala miejska 2. Powiązane ADR 0203, 0206, 0209, 0219, 0275 i 0295. | — | [0374-kafel-bialystok-bacieczki-polnoc.md](0374-kafel-bialystok-bacieczki-polnoc.md) |
+| 0375 | Białystok, Zawady Zachód | ⚠ brak statusu | — | [0375-kafel-bialystok-zawady-zachod.md](0375-kafel-bialystok-zawady-zachod.md) |
+| 0376 | Krywlany i Olmonty | ⚠ brak statusu | — | [0376-kafel-bialystok-krywlany-olmonty.md](0376-kafel-bialystok-krywlany-olmonty.md) |
+| 0377 | 0377 — Białystok Dojlidy / Izabelin | ⚠ brak statusu | — | [0377-kafel-bialystok-dojlidy-izabelin.md](0377-kafel-bialystok-dojlidy-izabelin.md) |
+| 0378 | Bagnówka / Sowlany | ⚠ brak statusu | — | [0378-kafel-bialystok-bagnowka-sowlany.md](0378-kafel-bialystok-bagnowka-sowlany.md) |
+| 0379 | 0379 — Bacieczki / Dobrzyniewo | ⚠ brak statusu | — | [0379-kafel-bialystok-bacieczki-dobrzyniewo.md](0379-kafel-bialystok-bacieczki-dobrzyniewo.md) |
+| 0380 | Białystok, Dojlidy / Solniczki | ⚠ brak statusu | — | [0380-kafel-bialystok-dojlidy-solniczki.md](0380-kafel-bialystok-dojlidy-solniczki.md) |
+| 0381 | Kafel Białystok Starosielce / Klepacze | ⚠ brak statusu | — | [0381-kafel-bialystok-starosielce-klepacze.md](0381-kafel-bialystok-starosielce-klepacze.md) |
+| 0382 | Białystok, Bacieczki / Leńce | ⚠ brak statusu | — | [0382-kafel-bialystok-bacieczki-lence.md](0382-kafel-bialystok-bacieczki-lence.md) |
+| 0383 | kafel DW676 Supraśl 01 | proponowany. Odbiór po stronie lidera etapu 4. | — | [0383-kafel-dw676-suprasl-01.md](0383-kafel-dw676-suprasl-01.md) |
+| 0384 | Kafel DW676 od Jaroszówki do Ogrodniczek | ⚠ brak statusu | — | [0384-kafel-dw676-suprasl-02.md](0384-kafel-dw676-suprasl-02.md) |
+| 0385 | DW676 w kaflu Supraśl 03 | proponowany. Odbiór etapu 4 prowadzi lider. Powiązane ADR 0203 i 0209. | — | [0385-kafel-dw676-suprasl-03.md](0385-kafel-dw676-suprasl-03.md) |
+| 0386 | Podlaskie 104-096, pilot DK19 | ⚠ brak statusu | — | [0386-kafel-podlaskie-104-096.md](0386-kafel-podlaskie-104-096.md) |
+| 0387 | DK19 przez podlaskie-104-095 | ⚠ brak statusu | — | [0387-kafel-podlaskie-104-095.md](0387-kafel-podlaskie-104-095.md) |
+| 0388 | DK19 na polu podlaskie-105-095 | ⚠ brak statusu | — | [0388-podlaskie-105-095.md](0388-podlaskie-105-095.md) |
+| 0389 | DK19 w podlaskie-105-094 | ⚠ brak statusu | — | [0389-podlaskie-105-094.md](0389-podlaskie-105-094.md) |
+| 0390 | DK19 w podlaskie-105-093 | ⚠ brak statusu | — | [0390-kafel-podlaskie-105-093.md](0390-kafel-podlaskie-105-093.md) |
+| 0391 | Zabłudów, DK19 i włączenie DW685 | ⚠ brak statusu | — | [0391-podlaskie-106-093-zabludow.md](0391-podlaskie-106-093-zabludow.md) |
+| 0392 | 0392 — Zabłudów, DK19 i DW685 na polu 106-092 | ⚠ brak statusu | — | [0392-podlaskie-106-092.md](0392-podlaskie-106-092.md) |
+| 0393 | 0393 — Podlaskie 106-091, DK19 na południe od Zabłudowa | ⚠ brak statusu | — | [0393-podlaskie-106-091.md](0393-podlaskie-106-091.md) |
+| 0394 | DK19 na kaflu podlaskie-106-090 | ⚠ brak statusu | — | [0394-podlaskie-106-090.md](0394-podlaskie-106-090.md) |
+| 0395 | DK19, podlaskie-105-090 | ⚠ brak statusu | — | [0395-podlaskie-105-090.md](0395-podlaskie-105-090.md) |
+| 0396 | podlaskie-105-089, DK19 przy północno-zachodnim narożniku | ⚠ brak statusu | — | [0396-podlaskie-105-089.md](0396-podlaskie-105-089.md) |
+| 0397 | DK19 w podlaskie-104-089 | ⚠ brak statusu | — | [0397-podlaskie-104-089.md](0397-podlaskie-104-089.md) |
+| 0398 | Ryboły, DK19 przez podlaskie-104-088 | ⚠ brak statusu | — | [0398-podlaskie-104-088.md](0398-podlaskie-104-088.md) |
+| 0399 | 0399. Podlaskie 104-087, Ryboły i skraj Wojszek | ⚠ brak statusu | — | [0399-region-podlaskie-104-087.md](0399-region-podlaskie-104-087.md) |
+| 0400 | podlaskie-103-087, DK19 | ⚠ brak statusu | — | [0400-podlaskie-103-087.md](0400-podlaskie-103-087.md) |
+| 0401 | DK19 przez Wojszki i Ploski | ⚠ brak statusu | — | [0401-podlaskie-103-086.md](0401-podlaskie-103-086.md) |
+| 0402 | Podlaskie 103-085, DK19 | ⚠ brak statusu | — | [0402-region-podlaskie-103-085.md](0402-region-podlaskie-103-085.md) |
+| 0403 | 0403 — Deniski, DK19 i S19 (podlaskie-102-085) | ⚠ brak statusu | — | [0403-podlaskie-102-085.md](0403-podlaskie-102-085.md) |
+| 0404 | 0404. Chraboły, dwie jezdnie S19 na polu podlaskie-102-084 | ⚠ brak statusu | — | [0404-podlaskie-102-084.md](0404-podlaskie-102-084.md) |
+| 0405 | Podlaskie 102-083, Haćki i Chraboły | ⚠ brak statusu | — | [0405-podlaskie-102-083.md](0405-podlaskie-102-083.md) |
+| 0406 | S8 w polu podlaskie-070-090 | ⚠ brak statusu | — | [0406-podlaskie-070-090.md](0406-podlaskie-070-090.md) |
+| 0407 | Podlaskie 070-089, S8 i Zambrów | ⚠ brak statusu | — | [0407-podlaskie-070-089.md](0407-podlaskie-070-089.md) |
+| 0408 | podlaskie-069-089, S8 i DK66 | ⚠ brak statusu | — | [0408-podlaskie-069-089.md](0408-podlaskie-069-089.md) |
+| 0409 | S8 przez Sędziwuje, podlaskie-069-088 | ⚠ brak statusu | — | [0409-podlaskie-069-088.md](0409-podlaskie-069-088.md) |
+| 0410 | Krajewo-Korytki, S8 od północy do zachodniego szwu | ⚠ brak statusu | — | [0410-podlaskie-069-087.md](0410-podlaskie-069-087.md) |
+| 0411 | S8 przez Ostrożne, podlaskie-068-087 | ⚠ brak statusu | — | [0411-podlaskie-068-087.md](0411-podlaskie-068-087.md) |
+| 0412 | Ostrożne, narożnik S8 w podlaskie-068-086 | ⚠ brak statusu | — | [0412-podlaskie-068-086.md](0412-podlaskie-068-086.md) |
+| 0413 | S8 w Żabikowie i Ostrożnem | ⚠ brak statusu | — | [0413-podlaskie-067-086.md](0413-podlaskie-067-086.md) |
+| 0414 | 0414 — S8 w Żabikowie, podlaskie-067-085 | ⚠ brak statusu | — | [0414-podlaskie-067-085.md](0414-podlaskie-067-085.md) |
+| 0415 | S8, Szumowo, podlaskie-066-085 | ⚠ brak statusu | — | [0415-podlaskie-066-085.md](0415-podlaskie-066-085.md) |
+| 0416 | S8 podlaskie-066-084, karta 31 | ⚠ brak statusu | — | [0416-podlaskie-066-084.md](0416-podlaskie-066-084.md) |
+| 0417 | Wyszomierz Wielki, S8 | ⚠ brak statusu | — | [0417-podlaskie-065-084.md](0417-podlaskie-065-084.md) |
+| 0418 | Podlaskie 064-084, S8 i Radwany-Zaorze | ⚠ brak statusu | — | [0418-podlaskie-064-084.md](0418-podlaskie-064-084.md) |
+| 0419 | S8 podlaskie-064-083, granica województw | ⚠ brak statusu | — | [0419-podlaskie-064-083.md](0419-podlaskie-064-083.md) |
+| 0420 | Podlaskie 064-082, przejście S8 przez narożnik | ⚠ brak statusu | — | [0420-podlaskie-064-082.md](0420-podlaskie-064-082.md) |
+| 0421 | Choroszcz i zachodni skraj S19 | ⚠ brak statusu | — | [0421-podlaskie-095-099.md](0421-podlaskie-095-099.md) |
+| 0422 | Rajsk i S19, podlaskie-101-083 | ⚠ brak statusu | — | [0422-podlaskie-101-083.md](0422-podlaskie-101-083.md) |
+| 0423 | S19 przy Rajsku, podlaskie-101-082 | ⚠ brak statusu | — | [0423-podlaskie-101-082.md](0423-podlaskie-101-082.md) |
+| 0424 | S19 na wysokości Haciek, podlaskie-102-082 | ⚠ brak statusu | — | [0424-podlaskie-102-082.md](0424-podlaskie-102-082.md) |
+| 0425 | Proniewicze, podlaskie-102-081 | ⚠ brak statusu | — | [0425-podlaskie-102-081.md](0425-podlaskie-102-081.md) |
+| 0426 | S19 Bielsk Podlaski i Proniewicze | ⚠ brak statusu | — | [0426-podlaskie-102-080.md](0426-podlaskie-102-080.md) |
+| 0427 | S19 pod Bielskiem Podlaskim, podlaskie-101-080 | ⚠ brak statusu | — | [0427-podlaskie-101-080.md](0427-podlaskie-101-080.md) |
+| 0428 | S19 przy Augustowie i DW659 | ⚠ brak statusu | — | [0428-podlaskie-101-079.md](0428-podlaskie-101-079.md) |
+| 0429 | S19 i DK66 na południe od podlaskie-101-079 | ⚠ brak statusu | — | [0429-podlaskie-101-078.md](0429-podlaskie-101-078.md) |
+| 0430 | Piliki, S19 z północy na zachód | ⚠ brak statusu | — | [0430-piliki-s19.md](0430-piliki-s19.md) |
+| 0431 | Piliki, S19 przez podlaskie-100-077 | ⚠ brak statusu | — | [0431-piliki-s19.md](0431-piliki-s19.md) |
+| 0432 | S19 przez podlaskie-100-076 | ⚠ brak statusu | — | [0432-podlaskie-100-076.md](0432-podlaskie-100-076.md) |
+| 0433 | 0433 — Knorydy, S19 z północy na zachód | ⚠ brak statusu | — | [0433-podlaskie-100-075-knorydy.md](0433-podlaskie-100-075-knorydy.md) |
+| 0434 | S19 na kaflu podlaskie-099-075 | ⚠ brak statusu | — | [0434-podlaskie-099-075.md](0434-podlaskie-099-075.md) |
+| 0435 | S19 przez Starowieś, podlaskie-099-074 | ⚠ brak statusu | — | [0435-podlaskie-099-074.md](0435-podlaskie-099-074.md) |
+| 0436 | podlaskie-099-073, zjazd z S19 na DK19 | ⚠ brak statusu | — | [0436-podlaskie-099-073.md](0436-podlaskie-099-073.md) |
+| 0437 | Boćki i Dubno, podlaskie-099-072 | ⚠ brak statusu | — | [0437-podlaskie-099-072.md](0437-podlaskie-099-072.md) |
+| 0438 | Boćki, podlaskie-098-072 | ⚠ brak statusu | — | [0438-podlaskie-098-072.md](0438-podlaskie-098-072.md) |
+| 0439 | Boćki, podlaskie-098-071 | ⚠ brak statusu | — | [0439-podlaskie-098-071.md](0439-podlaskie-098-071.md) |
+| 0440 | Podlaskie 098-070, S19 i lokalna trasa kontrolna | ⚠ brak statusu | — | [0440-podlaskie-098-070.md](0440-podlaskie-098-070.md) |
+| 0441 | podlaskie-098-069, S19 i Wandalin | ⚠ brak statusu | — | [0441-podlaskie-098-069.md](0441-podlaskie-098-069.md) |
+| 0442 | Wygonowo i Wandalinek, podlaskie-097-069 | ⚠ brak statusu | — | [0442-podlaskie-097-069.md](0442-podlaskie-097-069.md) |
+| 0443 | S19 Wygonowo, podlaskie-097-068 | ⚠ brak statusu | — | [0443-podlaskie-097-068.md](0443-podlaskie-097-068.md) |
+| 0444 | S19 w rejonie Osmoli | ⚠ brak statusu | — | [0444-podlaskie-096-068.md](0444-podlaskie-096-068.md) |
+| 0445 | Osmola i Hornowo, podlaskie-096-067 | ⚠ brak statusu | — | [0445-podlaskie-096-067.md](0445-podlaskie-096-067.md) |
+| 0446 | zamknięta S19 w Malewicach | ⚠ brak statusu | — | [0446-podlaskie-095-067.md](0446-podlaskie-095-067.md) |
+| 0447 | Żurobice i Jasienówka, podlaskie-095-066 | ⚠ brak statusu | — | [0447-podlaskie-095-066.md](0447-podlaskie-095-066.md) |
+| 0448 | Żurobice, przerwa w ciągłości S19 | ⚠ brak statusu | — | [0448-podlaskie-094-066.md](0448-podlaskie-094-066.md) |
+| 0449 | DK19 na zachód od Żurobic, podlaskie-094-065 | ⚠ brak statusu | — | [0449-podlaskie-094-065.md](0449-podlaskie-094-065.md) |
+| 0450 | Żurobice, podlaskie-093-065 | ⚠ brak statusu | — | [0450-podlaskie-093-065.md](0450-podlaskie-093-065.md) |
+| 0451 | Wiercień Duży, DK19 między 093-065 i 093-063 | ⚠ brak statusu | — | [0451-wiercien-duzy-dk19.md](0451-wiercien-duzy-dk19.md) |
+| 0452 | DK19 przez podlaskie-093-063 | ⚠ brak statusu | — | [0452-podlaskie-093-063.md](0452-podlaskie-093-063.md) |
+| 0453 | DK19 przez Leszczkę i Laskowszczyznę | ⚠ brak statusu | — | [0453-podlaskie-093-062.md](0453-podlaskie-093-062.md) |
+| 0454 | Czartajew, DK19 od wschodu na południe | ⚠ brak statusu | — | [0454-podlaskie-092-062.md](0454-podlaskie-092-062.md) |
+| 0455 | DK19 od Czartajewa do Siemiatycz | ⚠ brak statusu | — | [0455-podlaskie-092-061.md](0455-podlaskie-092-061.md) |
+| 0456 | Siemiatycze, DK19 przez podlaskie-092-060 | ⚠ brak statusu | — | [0456-podlaskie-092-060-siemiatycze.md](0456-podlaskie-092-060-siemiatycze.md) |
+| 0457 | Siemiatycze, podlaskie-093-060 | ⚠ brak statusu | — | [0457-siemiatycze-093-060.md](0457-siemiatycze-093-060.md) |
+| 0458 | 0458 — Siemiatycze, DK19 przez 11 Listopada | ⚠ brak statusu | — | [0458-podlaskie-093-059.md](0458-podlaskie-093-059.md) |
+| 0459 | Siemiatycze, DK19 przez Weskę i rondo DK62/DW640 | ⚠ brak statusu | — | [0459-siemiatycze-dk19-093-058.md](0459-siemiatycze-dk19-093-058.md) |
+| 0460 | DK19, Turna Mała i Turna Duża | ⚠ brak statusu | — | [0460-podlaskie-093-057.md](0460-podlaskie-093-057.md) |
+| 0461 | DK19 przez Bug, Turna Mała i Kózki | ⚠ brak statusu | — | [0461-podlaskie-093-056.md](0461-podlaskie-093-056.md) |
+| 0462 | DK8 przez Kumiałę i Zagórze (097-117) | ⚠ brak statusu | — | [0462-podlaskie-097-117.md](0462-podlaskie-097-117.md) |
+| 0463 | DK8 na polu podlaskie-097-118 | ⚠ brak statusu | — | [0463-podlaskie-097-118.md](0463-podlaskie-097-118.md) |
+| 0464 | DK8, Dryga i Skindzierz | ⚠ brak statusu | — | [0464-podlaskie-097-119.md](0464-podlaskie-097-119.md) |
+| 0465 | DK8 koło Chodorówki Nowej | ⚠ brak statusu | — | [0465-podlaskie-097-120.md](0465-podlaskie-097-120.md) |
+| 0466 | 0466 — Łomża, podlaskie-065-099 | ⚠ brak statusu | — | [0466-lomza-podlaskie-065-099.md](0466-lomza-podlaskie-065-099.md) |
+| 0467 | Łomża, podlaskie-064-099 | ⚠ brak statusu | — | [0467-podlaskie-064-099.md](0467-podlaskie-064-099.md) |
+| 0468 | Łomża, podlaskie-064-098 | ⚠ brak statusu | — | [0468-podlaskie-064-098.md](0468-podlaskie-064-098.md) |
+| 0469 | Łomża, obrzeże północno-zachodnie, podlaskie-064-100 | ⚠ brak statusu | — | [0469-podlaskie-064-100.md](0469-podlaskie-064-100.md) |
+| 0470 | Piątnica i obrzeże Łomży, podlaskie-065-100 | ⚠ brak statusu | — | [0470-podlaskie-065-100.md](0470-podlaskie-065-100.md) |
+| 0471 | • Suwałki • podlaskie-090-151 | ⚠ brak statusu | — | [0471-podlaskie-090-151.md](0471-podlaskie-090-151.md) |
+| 0472 | Suwałki, podlaskie-090-150 | ⚠ brak statusu | — | [0472-podlaskie-090-150.md](0472-podlaskie-090-150.md) |
+| 0473 | Suwałki, zachodnie obrzeże, podlaskie-089-151 | GIS zbudowany, odbiór szwów i Win64 oczekuje. Karta 88, plan 531, ADR 0166 i 0203. | — | [0473-podlaskie-089-151.md](0473-podlaskie-089-151.md) |
+| 0474 | Suwałki, podlaskie-089-150 | ⚠ brak statusu | — | [0474-podlaskie-089-150.md](0474-podlaskie-089-150.md) |
+| 0475 | · Suwałki, podlaskie-090-152 | ⚠ brak statusu | — | [0475-podlaskie-090-152-suwalki.md](0475-podlaskie-090-152-suwalki.md) |
+| 0476 | Augustów, podlaskie-092-137 | ⚠ brak statusu | — | [0476-podlaskie-092-137.md](0476-podlaskie-092-137.md) |
+| 0477 | Augustów, południowe obrzeże, podlaskie-092-136 | ⚠ brak statusu | — | [0477-augustow-podlaskie-092-136.md](0477-augustow-podlaskie-092-136.md) |
+| 0478 | Augustów, podlaskie-093-137 | ⚠ brak statusu | — | [0478-podlaskie-093-137.md](0478-podlaskie-093-137.md) |
+| 0479 | Augustów, południowo-zachodni węzeł DK8 i DK16 | ⚠ brak statusu | — | [0479-podlaskie-091-137-augustow.md](0479-podlaskie-091-137-augustow.md) |
+| 0480 | Augustów, DW664, podlaskie-093-136 | ⚠ brak statusu | — | [0480-podlaskie-093-136.md](0480-podlaskie-093-136.md) |
+| 0481 | Bielsk Podlaski, podlaskie-102-079 | ⚠ brak statusu | — | [0481-podlaskie-102-079.md](0481-podlaskie-102-079.md) |
+| 0482 | Bielsk Podlaski, podlaskie-102-078 | ⚠ brak statusu | — | [0482-podlaskie-102-078.md](0482-podlaskie-102-078.md) |
+| 0483 | Bielsk Podlaski, podlaskie-103-079 | ⚠ brak statusu | — | [0483-podlaskie-103-079.md](0483-podlaskie-103-079.md) |
+| 0484 | 0484 — Bielsk Podlaski, obrzeże wschodnie, podlaskie-103-078 | ⚠ brak statusu | — | [0484-podlaskie-103-078.md](0484-podlaskie-103-078.md) |
+| 0485 | Hajnówka, podlaskie-115-078 | ⚠ brak statusu | — | [0485-podlaskie-115-078.md](0485-podlaskie-115-078.md) |
+| 0486 | Hajnówka i Dubiny, DW685 na polu podlaskie-115-079 | ⚠ brak statusu | — | [0486-podlaskie-115-079.md](0486-podlaskie-115-079.md) |
+| 0487 | 0487 • Hajnówka i Sacharewo, podlaskie-115-077 | ⚠ brak statusu | — | [0487-podlaskie-115-077.md](0487-podlaskie-115-077.md) |
+| 0488 | Hajnówka, pole 103 | ⚠ brak statusu | — | [0488-podlaskie-116-079.md](0488-podlaskie-116-079.md) |
+| 0489 | Zambrów, podlaskie-071-089 | ⚠ brak statusu | — | [0489-podlaskie-071-089-zambrow.md](0489-podlaskie-071-089-zambrow.md) |
+| 0490 | Zambrów, pole 105 podlaskie-071-088 | ⚠ brak statusu | — | [0490-podlaskie-071-088-zambrow.md](0490-podlaskie-071-088-zambrow.md) |
+| 0491 | Zambrów, Wądołkowska i Ogrodowa | ⚠ brak statusu | — | [0491-podlaskie-070-088.md](0491-podlaskie-070-088.md) |
+| 0492 | Grajewo, obrzeże północne, podlaskie-076-126 | ⚠ brak statusu | — | [0492-grajewo-076-126.md](0492-grajewo-076-126.md) |
+| 0493 | Grajewo, obrzeże zachodnie, podlaskie-075-125 | ⚠ brak statusu | — | [0493-podlaskie-075-125.md](0493-podlaskie-075-125.md) |
+| 0494 | Grajewo, obrzeże przemysłowe (podlaskie-076-124) | ⚠ brak statusu | — | [0494-podlaskie-076-124.md](0494-podlaskie-076-124.md) |
+| 0495 | Grajewo, obrzeże podlaskie-075-126 | ⚠ brak statusu | — | [0495-podlaskie-075-126.md](0495-podlaskie-075-126.md) |
+| 0496 | 0496 — Sokółka, podlaskie-111-114 | ⚠ brak statusu | — | [0496-podlaskie-111-114.md](0496-podlaskie-111-114.md) |
+| 0497 | Sokółka, obrzeże DW674, podlaskie-111-113 | ⚠ brak statusu | — | [0497-podlaskie-111-113.md](0497-podlaskie-111-113.md) |
+| 0498 | Sokółka, obrzeże południowe, podlaskie-110-113 | ⚠ brak statusu | — | [0498-podlaskie-110-113.md](0498-podlaskie-110-113.md) |
+| 0499 | Sokółka, obrzeże północne, podlaskie-111-115 | ⚠ brak statusu | — | [0499-podlaskie-111-115.md](0499-podlaskie-111-115.md) |
+| 0500 | Siemiatycze, obrzeże zachodnie, podlaskie-092-059 | ⚠ brak statusu | — | [0500-podlaskie-092-059.md](0500-podlaskie-092-059.md) |
+| 0501 | 0501. Siemiatycze, obrzeże w polu podlaskie-093-061 | ⚠ brak statusu | — | [0501-podlaskie-093-061.md](0501-podlaskie-093-061.md) |
+| 0502 | Siemiatycze, obrzeże zachodnie, karta 117 | ⚠ brak statusu | — | [0502-podlaskie-091-060.md](0502-podlaskie-091-060.md) |
+| 0503 | Mońki, podlaskie-087-112 | ⚠ brak statusu | — | [0503-podlaskie-087-112.md](0503-podlaskie-087-112.md) |
+| 0504 | Mońki, Ciesze i Przytulanka, podlaskie-089-112 | ⚠ brak statusu | — | [0504-podlaskie-089-112.md](0504-podlaskie-089-112.md) |
+| 0505 | Potoczyzna i obrzeże Moniek, podlaskie-089-113 | ⚠ brak statusu | — | [0505-podlaskie-089-113.md](0505-podlaskie-089-113.md) |
+| 0506 | Kolno, podlaskie-059-112 | ⚠ brak statusu | — | [0506-kolno-podlaskie-059-112.md](0506-kolno-podlaskie-059-112.md) |
+| 0507 | Kolno, obrzeże i obwodnica DW647 | ⚠ brak statusu | — | [0507-kolno-podlaskie-060-112.md](0507-kolno-podlaskie-060-112.md) |
+| 0508 | 0508 — Kolno, obrzeże południowe (podlaskie-059-111) | ⚠ brak statusu | — | [0508-kolno-podlaskie-059-111.md](0508-kolno-podlaskie-059-111.md) |
+| 0509 | Sejny, podlaskie-103-152 | ⚠ brak statusu | — | [0509-sejny.md](0509-sejny.md) |
+| 0510 | Sejny, zachodnie obrzeże, podlaskie-102-152 | ⚠ brak statusu | — | [0510-podlaskie-102-152.md](0510-podlaskie-102-152.md) |
+| 0511 | Sejny, południowe obrzeże, podlaskie-103-151 | ⚠ brak statusu | — | [0511-podlaskie-103-151.md](0511-podlaskie-103-151.md) |
+| 0512 | Wysokie Mazowieckie, podlaskie-079-086 | ⚠ brak statusu | — | [0512-podlaskie-079-086.md](0512-podlaskie-079-086.md) |
+| 0513 | Wysokie Mazowieckie, DW678 i obrzeże wschodnie | ⚠ brak statusu | — | [0513-podlaskie-080-086.md](0513-podlaskie-080-086.md) |
+| 0514 | Podlaskie 080-085, obrzeże Wysokiego Mazowieckiego | ⚠ brak statusu | — | [0514-podlaskie-080-085.md](0514-podlaskie-080-085.md) |
+| 0515 | Brańsk, podlaskie-091-077 | ⚠ brak statusu | — | [0515-bransk-podlaskie-091-077.md](0515-bransk-podlaskie-091-077.md) |
+| 0516 | Choroszcz, podlaskie-094-099 | ⚠ brak statusu | — | [0516-podlaskie-094-099.md](0516-podlaskie-094-099.md) |
+| 0517 | Choroszcz, południowe obrzeże, podlaskie-094-098 | ⚠ brak statusu | — | [0517-podlaskie-094-098.md](0517-podlaskie-094-098.md) |
+| 0518 | 0518. Ciechanowiec, pole 133, podlaskie-080-073 | ⚠ brak statusu | — | [0518-podlaskie-080-073.md](0518-podlaskie-080-073.md) |
+| 0519 | Czarna Białostocka, podlaskie-103-108 | ⚠ brak statusu | — | [0519-podlaskie-103-108.md](0519-podlaskie-103-108.md) |
+| 0520 | Dąbrowa Białostocka, podlaskie-104-127 | ⚠ brak statusu | — | [0520-dabrowa-bialostocka-104-127.md](0520-dabrowa-bialostocka-104-127.md) |
+| 0521 | Drohiczyn, podlaskie-086-058 | ⚠ brak statusu | — | [0521-region-podlaskie-086-058.md](0521-region-podlaskie-086-058.md) |
+| 0522 | Goniądz, obrzeże podlaskie-085-118 | ⚠ brak statusu | — | [0522-podlaskie-085-118.md](0522-podlaskie-085-118.md) |
+| 0523 | Janów, podlaskie-101-117 | ⚠ brak statusu | — | [0523-janow-dw671.md](0523-janow-dw671.md) |
+| 0524 | Jedwabne, podlaskie-072-105 | ⚠ brak statusu | — | [0524-jedwabne.md](0524-jedwabne.md) |
+| 0525 | Kleszczele, podlaskie-107-069 | ⚠ brak statusu | — | [0525-kleszczele-podlaskie-107-069.md](0525-kleszczele-podlaskie-107-069.md) |
+| 0526 | Podlaskie 098-115, obrzeże Korycina | ⚠ brak statusu | — | [0526-region-podlaskie-098-115.md](0526-region-podlaskie-098-115.md) |
+| 0527 | Krynki, pole graniczne podlaskie-120-107 | ⚠ brak statusu | — | [0527-krynki.md](0527-krynki.md) |
+| 0528 | Łapy, podlaskie-091-091 | ⚠ brak statusu | — | [0528-podlaskie-091-091-lapy.md](0528-podlaskie-091-091-lapy.md) |
+| 0529 | Łapy, podlaskie-091-090 (144/160) | ⚠ brak statusu | — | [0529-podlaskie-091-090-lapy.md](0529-podlaskie-091-090-lapy.md) |
+| 0530 | Lipsk, podlaskie-106-132 | ⚠ brak statusu | — | [0530-podlaskie-106-132-lipsk.md](0530-podlaskie-106-132-lipsk.md) |
+| 0531 | Michałowo, podlaskie-115-094 | ⚠ brak statusu | — | [0531-podlaskie-115-094-michalowo.md](0531-podlaskie-115-094-michalowo.md) |
+| 0532 | Narew, podlaskie-113-087 | ⚠ brak statusu | — | [0532-region-podlaskie-113-087.md](0532-region-podlaskie-113-087.md) |
+| 0533 | Nowogród, podlaskie-058-102 | ⚠ brak statusu | — | [0533-podlaskie-058-102-nowogrod.md](0533-podlaskie-058-102-nowogrod.md) |
+| 0534 | Rajgród, podlaskie-083-130 | ⚠ brak statusu | — | [0534-podlaskie-083-130.md](0534-podlaskie-083-130.md) |
+| 0535 | Stawiski, podlaskie-067-110 | ⚠ brak statusu | — | [0535-stawiski.md](0535-stawiski.md) |
+| 0536 | obwodnica Suchowoli, podlaskie-097-122 | ⚠ brak statusu | — | [0536-podlaskie-097-122.md](0536-podlaskie-097-122.md) |
+| 0537 | Podsupraśl, pole 152, siatka (6, 4) | ⚠ brak statusu | — | [0537-podlaskie-106-104.md](0537-podlaskie-106-104.md) |
+| 0538 | Szczuczyn, podlaskie-070-120 | ⚠ brak statusu | — | [0538-szczuczyn.md](0538-szczuczyn.md) |
+| 0539 | • Sztabin, podlaskie-096-128 | ⚠ brak statusu | — | [0539-podlaskie-096-128-sztabin.md](0539-podlaskie-096-128-sztabin.md) |
+| 0540 | 0540 Wasilków, podlaskie-101-102 | ⚠ brak statusu | — | [0540-podlaskie-101-102.md](0540-podlaskie-101-102.md) |
+| 0541 | Zabłudów, wschodnie obrzeże | ⚠ brak statusu | — | [0541-podlaskie-107-093.md](0541-podlaskie-107-093.md) |
+| 0542 | 0542 — Dobrzyniówka, podlaskie-107-094 | ⚠ brak statusu | — | [0542-podlaskie-107-094.md](0542-podlaskie-107-094.md) |
+| 0543 | Piątnica Poduchowna i Czarnocin, podlaskie-065-101 | ⚠ brak statusu | — | [0543-podlaskie-065-101.md](0543-podlaskie-065-101.md) |
+| 0544 | Wizna, podlaskie-075-101, karta 159 | ⚠ brak statusu | — | [0544-wizna-dk64.md](0544-wizna-dk64.md) |
+| 0545 | Zawady, DK64, pole 160 | ⚠ brak statusu | — | [0545-podlaskie-084-099.md](0545-podlaskie-084-099.md) |
+| 0546 | Kafel semantyczny i wspólna biblioteka | ⚠ brak statusu | — | [0546-kafel-runtime.md](0546-kafel-runtime.md) |
+| 0547 | Zaścianki i Sobolewo, podlaskie-103-098 | ⚠ brak statusu | — | [0547-podlaskie-103-098.md](0547-podlaskie-103-098.md) |
+| 0548 | Sobolewo, podlaskie-104-098 | ⚠ brak statusu | — | [0548-podlaskie-104-098.md](0548-podlaskie-104-098.md) |
+| 0549 | Sobolewo, podlaskie-105-098, karta 163 | ⚠ brak statusu | — | [0549-podlaskie-105-098.md](0549-podlaskie-105-098.md) |
+| 0550 | Podlaskie 105-099, DK65 przy Sobolewie | ⚠ brak statusu | — | [0550-podlaskie-105-099.md](0550-podlaskie-105-099.md) |
+| 0551 | DK65, Podlaskie 106-099 | ⚠ brak statusu | — | [0551-podlaskie-106-099.md](0551-podlaskie-106-099.md) |
+| 0552 | Kołodno, podlaskie-107-099 | ⚠ brak statusu | — | [0552-podlaskie-107-099.md](0552-podlaskie-107-099.md) |
+| 0553 | Podlaskie 108-099, DK65 | ⚠ brak statusu | — | [0553-podlaskie-108-099.md](0553-podlaskie-108-099.md) |
+| 0554 | Kołodno, podlaskie-109-099 | ⚠ brak statusu | — | [0554-podlaskie-109-099.md](0554-podlaskie-109-099.md) |
+| 0555 | Podlaskie 110-099, karta 169 | ⚠ brak statusu | — | [0555-podlaskie-110-099.md](0555-podlaskie-110-099.md) |
+| 0556 | Kołodno, podlaskie-110-100 | ⚠ brak statusu | — | [0556-podlaskie-110-100.md](0556-podlaskie-110-100.md) |
+| 0557 | Podlaskie 111-100, DK65 | ⚠ brak statusu | — | [0557-podlaskie-111-100.md](0557-podlaskie-111-100.md) |
+| 0558 | Sofipol i Załuki, podlaskie-112-100 | ⚠ brak statusu | — | [0558-podlaskie-112-100.md](0558-podlaskie-112-100.md) |
+| 0559 | Podlaskie 113-100, karta 173 | ⚠ brak statusu | — | [0559-podlaskie-113-100.md](0559-podlaskie-113-100.md) |
+| 0560 | Pieszczaniki i Waliły, podlaskie-113-099 | ⚠ brak statusu | — | [0560-podlaskie-113-099.md](0560-podlaskie-113-099.md) |
+| 0561 | Waliły, pole 175, podlaskie-114-099 | ⚠ brak statusu | — | [0561-podlaskie-114-099.md](0561-podlaskie-114-099.md) |
+| 0562 | Kapice-Lipniki, pole podlaskie-085-099 | ⚠ brak statusu | — | [0562-podlaskie-085-099.md](0562-podlaskie-085-099.md) |
+| 0563 | DK65 na południe od zabudowy Walił | ⚠ brak statusu | — | [0563-podlaskie-115-099.md](0563-podlaskie-115-099.md) |
+| 0564 | Waliły, podlaskie-115-098 | ⚠ brak statusu | — | [0564-podlaskie-115-098.md](0564-podlaskie-115-098.md) |
+| 0565 | 0565 — Gródek i Waliły-Stacja, DK65 | ⚠ brak statusu | — | [0565-podlaskie-116-098.md](0565-podlaskie-116-098.md) |
+| 0566 | Zawady-Kolonia, podlaskie-083-099 | ⚠ brak statusu | — | [0566-podlaskie-083-099.md](0566-podlaskie-083-099.md) |
+| 0567 | 0567 • Targonie-Wity i DK64 | ⚠ brak statusu | — | [0567-region-podlaskie-083-100.md](0567-region-podlaskie-083-100.md) |
+| 0568 | DK65 koło Gródka, podlaskie-117-098 | ⚠ brak statusu | — | [0568-podlaskie-117-098.md](0568-podlaskie-117-098.md) |
+| 0569 | Targonie-Krytuły, podlaskie-082-100 | ⚠ brak statusu | — | [0569-podlaskie-082-100.md](0569-podlaskie-082-100.md) |
+| 0570 | podlaskie-082-101, DK64 między szwami S i W | ⚠ brak statusu | — | [0570-podlaskie-082-101.md](0570-podlaskie-082-101.md) |
+| 0571 | DK65 na polu podlaskie-118-098 | ⚠ brak statusu | — | [0571-podlaskie-118-098.md](0571-podlaskie-118-098.md) |
+| 0572 | Rudniki, podlaskie-081-101 | ⚠ brak statusu | — | [0572-region-podlaskie-081-101.md](0572-region-podlaskie-081-101.md) |
+| 0573 | Straszewo, podlaskie-119-098 | ⚠ brak statusu | — | [0573-podlaskie-119-098.md](0573-podlaskie-119-098.md) |
+| 0574 | Grzybowce, podlaskie-119-099 | ⚠ brak statusu | — | [0574-podlaskie-119-099.md](0574-podlaskie-119-099.md) |
+| 0575 | 0575 — Podlaskie 111-116, węzeł Sokółka Północ | ⚠ brak statusu | — | [0575-podlaskie-111-116.md](0575-podlaskie-111-116.md) |
+| 0576 | S19, podlaskie-112-116, karta 190 | ⚠ brak statusu | — | [0576-podlaskie-112-116.md](0576-podlaskie-112-116.md) |
+| 0577 | Podlaskie 080-101, DK64 między zachodnim a wschodnim szwem | ⚠ brak statusu | — | [0577-podlaskie-080-101.md](0577-podlaskie-080-101.md) |
+| 0578 | podlaskie-120-099, DK65 koło Zubek | ⚠ brak statusu | — | [0578-podlaskie-120-099.md](0578-podlaskie-120-099.md) |
+| 0579 | 0579 — Podlaskie 112-117, Popławce i Zadworzany | ⚠ brak statusu | — | [0579-podlaskie-112-117.md](0579-podlaskie-112-117.md) |
+| 0580 | DK64 w polu podlaskie-079-101 | ⚠ brak statusu | — | [0580-podlaskie-079-101.md](0580-podlaskie-079-101.md) |
+| 0581 | Skroblaki, podlaskie-121-099 | ⚠ brak statusu | — | [0581-region-podlaskie-121-099.md](0581-region-podlaskie-121-099.md) |
+| 0582 | 0582. Podlaskie 079-102, DK64 między granicą południową i zachodnią | ⚠ brak statusu | — | [0582-podlaskie-079-102.md](0582-podlaskie-079-102.md) |
+| 0583 | Podlaskie 097-121, obwodnica Suchowoli | ⚠ brak statusu | — | [0583-podlaskie-097-121.md](0583-podlaskie-097-121.md) |
+| 0584 | Popławce, podlaskie-113-117 | ⚠ brak statusu | — | [0584-podlaskie-113-117.md](0584-podlaskie-113-117.md) |
+| 0585 | pole 199, podlaskie-078-101 | ⚠ brak statusu | — | [0585-podlaskie-078-101.md](0585-podlaskie-078-101.md) |
+| 0586 | Augustowo, podlaskie-100-078 | ⚠ brak statusu | — | [0586-podlaskie-100-078.md](0586-podlaskie-100-078.md) |
+| 0587 | Szastały, podlaskie-099-078 | ⚠ brak statusu | — | [0587-podlaskie-099-078.md](0587-podlaskie-099-078.md) |
+| 0588 | Podlasie 122-099, DK65 i granica pokrycia PRG | ⚠ brak statusu | — | [0588-podlaskie-122-099.md](0588-podlaskie-122-099.md) |
+| 0589 | Podlaskie 078-102, DK64 | ⚠ brak statusu | — | [0589-podlaskie-078-102.md](0589-podlaskie-078-102.md) |
+| 0590 | Grabowiec, DK66, karta 204 | ⚠ brak statusu | — | [0590-podlaskie-098-078.md](0590-podlaskie-098-078.md) |
+| 0591 | Grabowiec, DK66, podlaskie-097-078 | ⚠ brak statusu | — | [0591-grabowiec-dk66.md](0591-grabowiec-dk66.md) |
+| 0592 | Łosośna Wielka, podlaskie-113-118 | ⚠ brak statusu | — | [0592-podlaskie-113-118.md](0592-podlaskie-113-118.md) |
+| 0593 | Łubin Kościelny, podlaskie-096-078 | ⚠ brak statusu | — | [0593-podlaskie-096-078.md](0593-podlaskie-096-078.md) |
+| 0594 | podlaskie-077-101, karta 208 | ⚠ brak statusu | — | [0594-podlaskie-077-101.md](0594-podlaskie-077-101.md) |
+| 0595 | Podlaskie 113-119, Cimanie i S19 | ⚠ brak statusu | — | [0595-podlaskie-113-119.md](0595-podlaskie-113-119.md) |
+| 0596 | Narejki, podlaskie-123-099, karta 210 | ⚠ brak statusu | — | [0596-podlaskie-123-099.md](0596-podlaskie-123-099.md) |
+| 0597 | Bobrowniki, podlaskie-123-100 | ⚠ brak statusu | — | [0597-podlaskie-123-100.md](0597-podlaskie-123-100.md) |
+| 0598 | Podlaskie 102-077, DK66 na południe od Bielska Podlaskiego | ⚠ brak statusu | — | [0598-podlaskie-102-077.md](0598-podlaskie-102-077.md) |
+| 0599 | Lewki i południowy wylot z Bielska Podlaskiego | ⚠ brak statusu | — | [0599-podlaskie-103-077.md](0599-podlaskie-103-077.md) |
+| 0600 | Podlaskie 096-077, karta 214 | ⚠ brak statusu | — | [0600-podlaskie-096-077.md](0600-podlaskie-096-077.md) |
+| 0601 | Kadłubówka i Koszewo, podlaskie-095-077 | ⚠ brak statusu | — | [0601-podlaskie-095-077.md](0601-podlaskie-095-077.md) |
+| 0602 | Kruglany, podlaskie-114-119, karta 216 | ⚠ brak statusu | — | [0602-podlaskie-114-119.md](0602-podlaskie-114-119.md) |
+| 0603 | Podlasie 094-077, DK66 | ⚠ brak statusu | — | [0603-podlaskie-094-077.md](0603-podlaskie-094-077.md) |
+| 0604 | Bobrowniki, podlaskie-124-100 | ⚠ brak statusu | — | [0604-bobrowniki.md](0604-bobrowniki.md) |
+| 0605 | podlaskie-076-101, karta 219 | ⚠ brak statusu | — | [0605-podlaskie-076-101.md](0605-podlaskie-076-101.md) |
+| 0606 | Kalnica, podlaskie-093-077 | ⚠ brak statusu | — | [0606-podlaskie-093-077.md](0606-podlaskie-093-077.md) |
+| 0607 | 0607 — Podlaskie 103-076, kontrola DK66 między szwami E i N | ⚠ brak statusu | — | [0607-podlaskie-103-076.md](0607-podlaskie-103-076.md) |
+| 0608 | Podlaskie 104-076, Spiczki | ⚠ brak statusu | — | [0608-podlaskie-104-076.md](0608-podlaskie-104-076.md) |
+| 0609 | Brańsk, podlaskie-092-077 | ⚠ brak statusu | — | [0609-podlaskie-092-077.md](0609-podlaskie-092-077.md) |
+| 0610 | Wojnowce, podlaskie-114-120, karta 224 | ⚠ brak statusu | — | [0610-podlaskie-114-120.md](0610-podlaskie-114-120.md) |
+| 0611 | Brańsk, podlaskie-090-077 | ⚠ brak statusu | — | [0611-bransk.md](0611-bransk.md) |
+| 0612 | 0612 — Podlaskie 097-125, DK8 między szwami N i S | ⚠ brak statusu | — | [0612-podlaskie-097-125.md](0612-podlaskie-097-125.md) |
+| 0613 | Kowale, podlaskie-114-121 | ⚠ brak statusu | — | [0613-kowale-podlaskie-114-121.md](0613-kowale-podlaskie-114-121.md) |
+| 0614 | Podlaskie 104-075, karta 228 | ⚠ brak statusu | — | [0614-podlaskie-104-075.md](0614-podlaskie-104-075.md) |
+| 0615 | Bogusze, podlaskie-108-114 | ⚠ brak statusu | — | [0615-podlaskie-108-114.md](0615-podlaskie-108-114.md) |
+| 0616 | Kraśniany, podlaskie-109-115 | ⚠ brak statusu | — | [0616-podlaskie-109-115.md](0616-podlaskie-109-115.md) |
+| 0617 | DW673 między Kraśnianami i Sokółką | ⚠ brak statusu | — | [0617-podlaskie-110-115.md](0617-podlaskie-110-115.md) |
+| 0618 | Podlaskie 088-114, na północ od monki-e | ⚠ brak statusu | — | [0618-podlaskie-088-114.md](0618-podlaskie-088-114.md) |
+| 0619 | Podlaskie 112-114, Szyszki (karta 233) | ⚠ brak statusu | — | [0619-podlaskie-112-114.md](0619-podlaskie-112-114.md) |
+| 0620 | Kraśniany, podlaskie-110-116 | ⚠ brak statusu | — | [0620-podlaskie-110-116.md](0620-podlaskie-110-116.md) |
+| 0621 | Hornostaje, podlaskie-087-114 | ⚠ brak statusu | — | [0621-podlaskie-087-114.md](0621-podlaskie-087-114.md) |
+| 0622 | Podlaskie 112-115, Orłowicze i Buchwałowo | ⚠ brak statusu | — | [0622-podlaskie-112-115.md](0622-podlaskie-112-115.md) |
+| 0623 | Bielsk Podlaski, podlaskie-103-080 | ⚠ brak statusu | — | [0623-podlaskie-103-080.md](0623-podlaskie-103-080.md) |
+| 0624 | Brzóski, podlaskie-081-085 | ⚠ brak statusu | — | [0624-podlaskie-081-085.md](0624-podlaskie-081-085.md) |
+| 0625 | Podlaskie 081-086, karta 239 | ⚠ brak statusu | — | [0625-podlaskie-081-086.md](0625-podlaskie-081-086.md) |
+| 0626 | Podlaskie 080-087, karta 240 | ⚠ brak statusu | — | [0626-podlaskie-080-087.md](0626-podlaskie-080-087.md) |
+| 0627 | Podlaskie 079-087, droga 2052B | ⚠ brak statusu | — | [0627-podlaskie-079-087.md](0627-podlaskie-079-087.md) |
+| 0628 | Podlaskie 081-084, oś 2070B | ⚠ brak statusu | — | [0628-podlaskie-081-084.md](0628-podlaskie-081-084.md) |
+| 0629 | Podlaskie 072-087, karta 243 | ⚠ brak statusu | — | [0629-podlaskie-072-087.md](0629-podlaskie-072-087.md) |
+| 0630 | Poryte-Jabłoń, podlaskie-070-091 | ⚠ brak statusu | — | [0630-podlaskie-070-091.md](0630-podlaskie-070-091.md) |
+| 0631 | Szymany, podlaskie-078-124, karta 245 | ⚠ brak statusu | — | [0631-podlaskie-078-124.md](0631-podlaskie-078-124.md) |
+| 0632 | podlaskie-070-087, Zambrów, karta 246 | ⚠ brak statusu | — | [0632-podlaskie-070-087.md](0632-podlaskie-070-087.md) |
+| 0633 | Grajewo, pole podlaskie-076-123 | ⚠ brak statusu | — | [0633-podlaskie-076-123.md](0633-podlaskie-076-123.md) |
+| 0634 | Podlaskie 066-097, karta 248 | ⚠ brak statusu | — | [0634-podlaskie-066-097.md](0634-podlaskie-066-097.md) |
+| 0635 | Grajewo, podlaskie-075-124 | ⚠ brak statusu | — | [0635-region-podlaskie-075-124.md](0635-region-podlaskie-075-124.md) |
+| 0636 | DW665 na polu podlaskie-077-126 | ⚠ brak statusu | — | [0636-podlaskie-077-126.md](0636-podlaskie-077-126.md) |
+| 0637 | Augustów, DW665, podlaskie-091-135 | ⚠ brak statusu | — | [0637-podlaskie-091-135.md](0637-podlaskie-091-135.md) |
+| 0638 | podlaskie-076-128, Toczyłowo i Kosówka | ⚠ brak statusu | — | [0638-podlaskie-076-128.md](0638-podlaskie-076-128.md) |
+| 0639 | 0639 — Augustów, DW662, pole 253 | ⚠ brak statusu | — | [0639-podlaskie-093-138.md](0639-podlaskie-093-138.md) |
+| 0640 | Podlaskie 092-138, Augustów, karta 254 | ⚠ brak statusu | — | [0640-podlaskie-092-138.md](0640-podlaskie-092-138.md) |
+| 0641 | Augustów, podlaskie-091-138 | ⚠ brak statusu | — | [0641-podlaskie-091-138.md](0641-podlaskie-091-138.md) |
+| 0642 | Siemiatycze i Baciki, podlaskie-094-061 | ⚠ brak statusu | — | [0642-region-podlaskie-094-061.md](0642-region-podlaskie-094-061.md) |
+| 0643 | Czartajew, podlaskie-091-061 | ⚠ brak statusu | — | [0643-region-podlaskie-091-061.md](0643-region-podlaskie-091-061.md) |
+| 0644 | Podlaskie 094-060, Siemiatycze i Baciki Bliższe | ⚠ brak statusu | — | [0644-region-podlaskie-094-060.md](0644-region-podlaskie-094-060.md) |
+| 0645 | Siemiatycze, podlaskie-091-059 | ⚠ brak statusu | — | [0645-podlaskie-091-059.md](0645-podlaskie-091-059.md) |
+| 0646 | Stara Kamionka i DW674 | ⚠ brak statusu | — | [0646-podlaskie-112-112.md](0646-podlaskie-112-112.md) |
+| 0647 | Zambrów, podlaskie-071-087 | ⚠ brak statusu | — | [0647-podlaskie-071-087.md](0647-podlaskie-071-087.md) |
+| 0648 | podlaskie-092-135, Augustów | ⚠ brak statusu | — | [0648-podlaskie-092-135.md](0648-podlaskie-092-135.md) |
+| 0649 | 0649 — Toczyłowo, podlaskie-076-127 | ⚠ brak statusu | — | [0649-podlaskie-076-127.md](0649-podlaskie-076-127.md) |
+| 0650 | 0650. Suwałki, pole podlaskie-089-152 | ⚠ brak statusu | — | [0650-podlaskie-089-152.md](0650-podlaskie-089-152.md) |
+| 0651 | Horodnianka, podlaskie-097-126 | ⚠ brak statusu | — | [0651-podlaskie-097-126.md](0651-podlaskie-097-126.md) |
+| 0652 | Horodnianka, podlaskie-097-127 | ⚠ brak statusu | — | [0652-podlaskie-097-127.md](0652-podlaskie-097-127.md) |
+| 0653 | Sztabin, podlaskie-097-128 | ⚠ brak statusu | — | [0653-podlaskie-097-128.md](0653-podlaskie-097-128.md) |
+| 0654 | podlaskie-091-058, karta 268 | ⚠ brak statusu | — | [0654-podlaskie-091-058.md](0654-podlaskie-091-058.md) |
+| 0655 | Karta 269, podlaskie-090-058 | ⚠ brak statusu | — | [0655-podlaskie-090-058.md](0655-podlaskie-090-058.md) |
+| 0656 | podlaskie-089-058, karta 270 | ⚠ brak statusu | — | [0656-podlaskie-089-058.md](0656-podlaskie-089-058.md) |
+| 0657 | Zajęczniki, DK62, podlaskie-088-058 | ⚠ brak statusu | — | [0657-podlaskie-088-058.md](0657-podlaskie-088-058.md) |
+| 0658 | DK62 na wschód od Drohiczyna, podlaskie-087-058 | ⚠ brak statusu | — | [0658-podlaskie-087-058.md](0658-podlaskie-087-058.md) |
+| 0659 | Podlaskie 073-087, karta 273 | ⚠ brak statusu | — | [0659-podlaskie-073-087.md](0659-podlaskie-073-087.md) |
+| 0660 | podlaskie-074-087, karta 274 | ⚠ brak statusu | — | [0660-podlaskie-074-087.md](0660-podlaskie-074-087.md) |
+| 0661 | Podlaskie 075-087, DK66 | ⚠ brak statusu | — | [0661-podlaskie-075-087.md](0661-podlaskie-075-087.md) |
+| 0662 | Podlaskie 076-087, połączenie 7 | ⚠ brak statusu | — | [0662-podlaskie-076-087.md](0662-podlaskie-076-087.md) |
+| 0663 | 0663 — Podlaskie 077-087, DK66 | ⚠ brak statusu | — | [0663-podlaskie-077-087.md](0663-podlaskie-077-087.md) |
+| 0664 | 0664 — Wiśniówek, podlaskie-077-086 | ⚠ brak statusu | — | [0664-podlaskie-077-086.md](0664-podlaskie-077-086.md) |
+| 0665 | Osipy, podlaskie-078-086 | ⚠ brak statusu | — | [0665-podlaskie-078-086.md](0665-podlaskie-078-086.md) |
+| 0666 | Łomża, podlaskie-063-099 | ⚠ brak statusu | — | [0666-podlaskie-063-099.md](0666-podlaskie-063-099.md) |
+| 0667 | Łomża, podlaskie-063-098 | ⚠ brak statusu | — | [0667-podlaskie-063-098.md](0667-podlaskie-063-098.md) |
+| 0668 | podlaskie-063-097, karta 282 | ⚠ brak statusu | — | [0668-podlaskie-063-097.md](0668-podlaskie-063-097.md) |
+| 0669 | Konarzyce i Boguszyce, pole 283 | ⚠ brak statusu | — | [0669-podlaskie-063-096.md](0669-podlaskie-063-096.md) |
+| 0670 | podlaskie-064-096, karta 284 | ⚠ brak statusu | — | [0670-podlaskie-064-096.md](0670-podlaskie-064-096.md) |
+| 0671 | Podlaskie 065-096, DK63 | ⚠ brak statusu | — | [0671-podlaskie-065-096.md](0671-podlaskie-065-096.md) |
+| 0672 | 0672 — Podgórze, podlaskie-066-096 | ⚠ brak statusu | — | [0672-podlaskie-066-096.md](0672-podlaskie-066-096.md) |
+| 0673 | Podlaskie 107-070, DK66 | ⚠ brak statusu | — | [0673-podlaskie-107-070.md](0673-podlaskie-107-070.md) |
+| 0674 | Suchowolce, podlaskie-107-071, karta 288 | ⚠ brak statusu | — | [0674-podlaskie-107-071.md](0674-podlaskie-107-071.md) |
+| 0675 | 0675 — Podlaskie 107-072, karta 289 | ⚠ brak statusu | — | [0675-region-podlaskie-107-072.md](0675-region-podlaskie-107-072.md) |
+| 0676 | podlaskie-106-072, karta 290 | ⚠ brak statusu | — | [0676-podlaskie-106-072.md](0676-podlaskie-106-072.md) |
+| 0677 | 0677 — Malinniki, podlaskie-106-073 | ⚠ brak statusu | — | [0677-podlaskie-106-073.md](0677-podlaskie-106-073.md) |
+| 0678 | Gregorowce, podlaskie-105-073 | ⚠ brak statusu | — | [0678-podlaskie-105-073.md](0678-podlaskie-105-073.md) |
+| 0679 | podlaskie-105-074, połączenie 9 | ⚠ brak statusu | — | [0679-podlaskie-105-074.md](0679-podlaskie-105-074.md) |
+| 0680 | Podlaskie 104-074, karta 294 | ⚠ brak statusu | — | [0680-podlaskie-104-074.md](0680-podlaskie-104-074.md) |
+| 0681 | Poryte-Jabłoń, karta 295 | ⚠ brak statusu | — | [0681-podlaskie-069-091.md](0681-podlaskie-069-091.md) |
+| 0682 | Zbrzeźnica, podlaskie-068-091 | ⚠ brak statusu | — | [0682-podlaskie-068-091.md](0682-podlaskie-068-091.md) |
+| 0683 | podlaskie-068-092, karta 297 | ⚠ brak statusu | — | [0683-region-podlaskie-068-092.md](0683-region-podlaskie-068-092.md) |
+| 0684 | podlaskie-068-093, połączenie 10 | ⚠ brak statusu | — | [0684-podlaskie-068-093.md](0684-podlaskie-068-093.md) |
+| 0685 | DK63, podlaskie-067-093 | ⚠ brak statusu | — | [0685-podlaskie-067-093.md](0685-podlaskie-067-093.md) |
+| 0686 | DK63, Stare Modzele, karta 300 | ⚠ brak statusu | — | [0686-podlaskie-067-094.md](0686-podlaskie-067-094.md) |
+| 0687 | Podlaskie 067-095, połączenie 10 | ⚠ brak statusu | — | [0687-podlaskie-067-095.md](0687-podlaskie-067-095.md) |
+| 0688 | DK63 w polu podlaskie-066-095 | ⚠ brak statusu | — | [0688-podlaskie-066-095.md](0688-podlaskie-066-095.md) |
+| 0689 | DK8 przez podlaskie-092-134 | ⚠ brak statusu | — | [0689-podlaskie-092-134.md](0689-podlaskie-092-134.md) |
+| 0690 | podlaskie-093-134, karta 304 | ⚠ brak statusu | — | [0690-podlaskie-093-134.md](0690-podlaskie-093-134.md) |
+| 0692 | Podlaskie 095-134, DK8 w rejonie Kolnicy | ⚠ brak statusu | — | [0692-podlaskie-095-134.md](0692-podlaskie-095-134.md) |
+| 0693 | podlaskie-095-133, karta 307, połączenie 11 | ⚠ brak statusu | — | [0693-podlaskie-095-133.md](0693-podlaskie-095-133.md) |
+| 0694 | DK8 przez podlaskie-096-133 | ⚠ brak statusu | — | [0694-podlaskie-096-133.md](0694-podlaskie-096-133.md) |
+| 0695 | 0695 — DK8 przez podlaskie-096-132 | ⚠ brak statusu | — | [0695-podlaskie-096-132.md](0695-podlaskie-096-132.md) |
+| 0696 | Podlaskie 096-131, karta 310 | ⚠ brak statusu | — | [0696-podlaskie-096-131.md](0696-podlaskie-096-131.md) |
+| 0697 | podlaskie-096-130, DK8 między polami 131 i 129 | ⚠ brak statusu | — | [0697-podlaskie-096-130.md](0697-podlaskie-096-130.md) |
+| 0698 | Sztabin, pole 096-129 | ⚠ brak statusu | — | [0698-podlaskie-096-129.md](0698-podlaskie-096-129.md) |
+| 0699 | podlaskie-065-102, połączenie 12 | ⚠ brak statusu | — | [0699-podlaskie-065-102.md](0699-podlaskie-065-102.md) |
+| 0700 | Murawy, Kisielnica, karta 314 | ⚠ brak statusu | — | [0700-podlaskie-065-103.md](0700-podlaskie-065-103.md) |
+| 0701 | Kisielnica, podlaskie-066-103 | ⚠ brak statusu | — | [0701-podlaskie-066-103.md](0701-podlaskie-066-103.md) |
+| 0702 | 0702 — Podlaskie 066-104, karta 316 | ⚠ brak statusu | — | [0702-podlaskie-066-104.md](0702-podlaskie-066-104.md) |
+| 0703 | 0703 — S61, Górki-Sypniewo, karta 317 | ⚠ brak statusu | — | [0703-podlaskie-066-105.md](0703-podlaskie-066-105.md) |
+| 0704 | S61, pole 318, podlaskie-067-105 | ⚠ brak statusu | — | [0704-podlaskie-067-105.md](0704-podlaskie-067-105.md) |
+| 0705 | podlaskie-067-106, Kobylin, połączenie 12 | ⚠ brak statusu | — | [0705-podlaskie-067-106.md](0705-podlaskie-067-106.md) |
+| 0706 | Karwowo, S61, karta 320 | ⚠ brak statusu | — | [0706-podlaskie-067-107.md](0706-podlaskie-067-107.md) |
+| 0707 | S61, karta 321, podlaskie-067-108 | ⚠ brak statusu | — | [0707-podlaskie-067-108.md](0707-podlaskie-067-108.md) |
+| 0708 | S61 w podlaskie-067-109 | ⚠ brak statusu | — | [0708-podlaskie-067-109.md](0708-podlaskie-067-109.md) |
+| 0709 | DK63 w Rogienicach Wielkich i Murawach, karta 323 | ⚠ brak statusu | — | [0709-podlaskie-065-104.md](0709-podlaskie-065-104.md) |
+| 0710 | podlaskie-064-104, karta 324 | ⚠ brak statusu | — | [0710-podlaskie-064-104.md](0710-podlaskie-064-104.md) |
+| 0711 | DK63 przez podlaskie-064-105 | ⚠ brak statusu | — | [0711-podlaskie-064-105.md](0711-podlaskie-064-105.md) |
+| 0712 | Podlaskie 063-105, połączenie 13 | ⚠ brak statusu | — | [0712-podlaskie-063-105.md](0712-podlaskie-063-105.md) |
+| 0713 | Mały Płock, podlaskie-063-106 | ⚠ brak statusu | — | [0713-podlaskie-063-106.md](0713-podlaskie-063-106.md) |
+| 0714 | podlaskie-063-107, połączenie 13 | ⚠ brak statusu | — | [0714-podlaskie-063-107.md](0714-podlaskie-063-107.md) |
+| 0715 | DK63, Mały Płock, karta 329 | ⚠ brak statusu | — | [0715-podlaskie-062-107.md](0715-podlaskie-062-107.md) |
+| 0716 | 0716 — Korzeniste, podlaskie-062-108 | ⚠ brak statusu | — | [0716-podlaskie-062-108.md](0716-podlaskie-062-108.md) |
+| 0717 | 0717 — Nowe Rakowo i Stare Rakowo, podlaskie-061-108 | ⚠ brak statusu | — | [0717-podlaskie-061-108.md](0717-podlaskie-061-108.md) |
+| 0718 | Borkowo, połączenie 13, karta 332 | ⚠ brak statusu | — | [0718-podlaskie-061-109.md](0718-podlaskie-061-109.md) |
+| 0720 | Kolno i Borkowo, DK63 na polu podlaskie-060-110 | ⚠ brak statusu | — | [0720-podlaskie-060-110.md](0720-podlaskie-060-110.md) |
+| 0721 | Kolno, karta 335, połączenie 13 | ⚠ brak statusu | — | [0721-podlaskie-060-111.md](0721-podlaskie-060-111.md) |
+| 0722 | Augustów, pole 090-138 | ⚠ brak statusu | — | [0722-podlaskie-090-138.md](0722-podlaskie-090-138.md) |
+| 0723 | Augustów, DK8, podlaskie-089-138 | ⚠ brak statusu | — | [0723-podlaskie-089-138.md](0723-podlaskie-089-138.md) |
+| 0724 | 0724 — Mazurki, DK8 na polu podlaskie-089-139 | ⚠ brak statusu | — | [0724-podlaskie-089-139.md](0724-podlaskie-089-139.md) |
+| 0725 | podlaskie-088-139, połączenie 14 | ⚠ brak statusu | — | [0725-podlaskie-088-139.md](0725-podlaskie-088-139.md) |
+| 0726 | Janówka, podlaskie-088-140, karta 340 | ⚠ brak statusu | — | [0726-podlaskie-088-140.md](0726-podlaskie-088-140.md) |
+| 0728 | Jabłońskie, DK8, podlaskie-087-141 | ⚠ brak statusu | — | [0728-podlaskie-087-141.md](0728-podlaskie-087-141.md) |
+| 0729 | Podlaskie 087-142, DK8 przez zachodni szew | ⚠ brak statusu | — | [0729-podlaskie-087-142.md](0729-podlaskie-087-142.md) |
+| 0730 | Wronowo, DK8, karta 344 | ⚠ brak statusu | — | [0730-podlaskie-086-142.md](0730-podlaskie-086-142.md) |
+| 0731 | podlaskie-086-143, karta 345 | ⚠ brak statusu | — | [0731-podlaskie-086-143.md](0731-podlaskie-086-143.md) |
+| 0732 | Dowspuda, podlaskie-086-144 | ⚠ brak statusu | — | [0732-podlaskie-086-144.md](0732-podlaskie-086-144.md) |
+| 0733 | 0733 • Rudniki, podlaskie-086-145 | ⚠ brak statusu | — | [0733-podlaskie-086-145.md](0733-podlaskie-086-145.md) |
+| 0734 | Koniecbór, pole 348, połączenie 14 | ⚠ brak statusu | — | [0734-podlaskie-087-145.md](0734-podlaskie-087-145.md) |
+| 0735 | podlaskie-088-145, połączenie 14 | ⚠ brak statusu | — | [0735-podlaskie-088-145.md](0735-podlaskie-088-145.md) |
+| 0736 | podlaskie-088-146, połączenie 14 | ⚠ brak statusu | — | [0736-podlaskie-088-146.md](0736-podlaskie-088-146.md) |
+| 0737 | podlaskie-088-147, karta 351, połączenie 14 | ⚠ brak statusu | — | [0737-podlaskie-088-147.md](0737-podlaskie-088-147.md) |
+| 0738 | Podlaskie 089-147, połączenie 14 | ⚠ brak statusu | — | [0738-podlaskie-089-147.md](0738-podlaskie-089-147.md) |
+| 0739 | Podlasie 089-148, karta 353 | ⚠ brak statusu | — | [0739-podlaskie-089-148.md](0739-podlaskie-089-148.md) |
+| 0740 | Papiernia, pole 354, połączenie 14 | ⚠ brak statusu | — | [0740-podlaskie-089-149.md](0740-podlaskie-089-149.md) |
+| 0741 | podlaskie-094-138, Augustów | ⚠ brak statusu | — | [0741-podlaskie-094-138.md](0741-podlaskie-094-138.md) |
+| 0742 | Podlaskie 095-138, karta 356, połączenie 15 | ⚠ brak statusu | — | [0742-podlaskie-095-138.md](0742-podlaskie-095-138.md) |
+| 0743 | 0743 — Przewięź, podlaskie-096-138 | ⚠ brak statusu | — | [0743-podlaskie-096-138.md](0743-podlaskie-096-138.md) |
+| 0744 | 0744 — Serwy, pole 358, połączenie 15 | ⚠ brak statusu | — | [0744-podlaskie-096-139.md](0744-podlaskie-096-139.md) |
+| 0745 | Serwy, DK16, karta 359 | ⚠ brak statusu | — | [0745-podlaskie-096-140.md](0745-podlaskie-096-140.md) |
+| 0746 | 0746 — Serwy, pole podlaskie-097-140 | ⚠ brak statusu | — | [0746-podlaskie-097-140.md](0746-podlaskie-097-140.md) |
+| 0747 | Serwy, DK16, pole 361 | ⚠ brak statusu | — | [0747-podlaskie-097-141.md](0747-podlaskie-097-141.md) |
+| 0748 | podlaskie-097-142, DK16 w Serwach | ⚠ brak statusu | — | [0748-podlaskie-097-142.md](0748-podlaskie-097-142.md) |
+| 0749 | 0749 — Serwy, pole podlaskie-098-142 | ⚠ brak statusu | — | [0749-region-podlaskie-098-142.md](0749-region-podlaskie-098-142.md) |
+| 0750 | Serski Las, karta 364, połączenie 15 | ⚠ brak statusu | — | [0750-podlaskie-098-143.md](0750-podlaskie-098-143.md) |
+| 0751 | Podlaskie 099-143, DK16 | ⚠ brak statusu | — | [0751-podlaskie-099-143.md](0751-podlaskie-099-143.md) |
+| 0752 | DK16 na południowo-wschodnim narożniku pola 099-144 | ⚠ brak statusu | — | [0752-podlaskie-099-144.md](0752-podlaskie-099-144.md) |
+| 0753 | 0753. Frącki i Macharce, pole podlaskie-100-144 | ⚠ brak statusu | — | [0753-podlaskie-100-144.md](0753-podlaskie-100-144.md) |
+| 0754 | Frącki, DK16, pole 101-144 | ⚠ brak statusu | — | [0754-podlaskie-101-144.md](0754-podlaskie-101-144.md) |
+| 0755 | Frącki, połączenie 15, karta 369 | ⚠ brak statusu | — | [0755-fracki-dk16.md](0755-fracki-dk16.md) |
+| 0756 | DK16 przez pole podlaskie-102-145 | ⚠ brak statusu | — | [0756-podlaskie-102-145.md](0756-podlaskie-102-145.md) |
+| 0757 | 0757 — DK16 w Głębokim Brodzie, podlaskie-102-146 | ⚠ brak statusu | — | [0757-podlaskie-102-146.md](0757-podlaskie-102-146.md) |
+| 0758 | podlaskie-103-146, DK16 przez las | ⚠ brak statusu | — | [0758-podlaskie-103-146.md](0758-podlaskie-103-146.md) |
+| 0759 | DK16 w polu podlaskie-103-147 | ⚠ brak statusu | — | [0759-podlaskie-103-147.md](0759-podlaskie-103-147.md) |
+| 0760 | Giby, karta 374, połączenie 15 | ⚠ brak statusu | — | [0760-giby-dk16.md](0760-giby-dk16.md) |
+| 0761 | DK16 na południe od północnego szwu pola 103-149 | ⚠ brak statusu | — | [0761-podlaskie-103-149.md](0761-podlaskie-103-149.md) |
+| 0762 | Podlaskie 103-150, karta 376 | ⚠ brak statusu | — | [0762-podlaskie-103-150.md](0762-podlaskie-103-150.md) |
+| 0763 | DK66 przy Brańsku, podlaskie-089-077 | ⚠ brak statusu | — | [0763-podlaskie-089-077.md](0763-podlaskie-089-077.md) |
+| 0764 | Patoki, DK66, pole 378 | ⚠ brak statusu | — | [0764-podlaskie-089-078.md](0764-podlaskie-089-078.md) |
+| 0765 | Domanowo, podlaskie-088-078 | ⚠ brak statusu | — | [0765-podlaskie-088-078.md](0765-podlaskie-088-078.md) |
+| 0766 | Domanowo i Mień, DK66 na karcie 380 | ⚠ brak statusu | — | [0766-podlaskie-087-078.md](0766-podlaskie-087-078.md) |
+| 0767 | Podlaskie 087-079, karta 381 | ⚠ brak statusu | — | [0767-podlaskie-087-079.md](0767-podlaskie-087-079.md) |
+| 0768 | 0768 — Podlaskie 086-079, DK66 przez most | ⚠ brak statusu | — | [0768-podlaskie-086-079.md](0768-podlaskie-086-079.md) |
+| 0769 | podlaskie-086-080, karta 383 | ⚠ brak statusu | — | [0769-podlaskie-086-080.md](0769-podlaskie-086-080.md) |
+| 0770 | podlaskie-085-080, DK66 | ⚠ brak statusu | — | [0770-podlaskie-085-080.md](0770-podlaskie-085-080.md) |
+| 0771 | Wyliny-Ruś i Nowe Warele, karta 385 | ⚠ brak statusu | — | [0771-podlaskie-084-080.md](0771-podlaskie-084-080.md) |
+| 0772 | Podlaskie 084-081, DK66 | ⚠ brak statusu | — | [0772-podlaskie-084-081.md](0772-podlaskie-084-081.md) |
+| 0773 | DK66 w polu podlaskie-083-081 | ⚠ brak statusu | — | [0773-podlaskie-083-081.md](0773-podlaskie-083-081.md) |
+| 0774 | Kuźnica, podlaskie-115-121 | ⚠ brak statusu | — | [0774-kuznica-podlaskie-115-121.md](0774-kuznica-podlaskie-115-121.md) |
+| 0775 | Wizna, podlaskie-074-101 | ⚠ brak statusu | — | [0775-podlaskie-074-101.md](0775-podlaskie-074-101.md) |
+| 0776 | Wizna, podlaskie-074-100 | ⚠ brak statusu | — | [0776-podlaskie-074-100.md](0776-podlaskie-074-100.md) |
+| 0777 | 0777 — Podlaskie 082-081, karta 391 | ⚠ brak statusu | — | [0777-podlaskie-082-081.md](0777-podlaskie-082-081.md) |
+| 0778 | Dąbrówka Kościelna, karta 392 | ⚠ brak statusu | — | [0778-podlaskie-082-082.md](0778-podlaskie-082-082.md) |
+| 0779 | 0779 — Podlaskie 082-083, karta 393 | ⚠ brak statusu | — | [0779-podlaskie-082-083.md](0779-podlaskie-082-083.md) |
+| 0780 | Szepietowo, karta 394 | ⚠ brak statusu | — | [0780-podlaskie-081-083.md](0780-podlaskie-081-083.md) |
+| 0781 | Szepietowo, podlaskie-080-083 | ⚠ brak statusu | — | [0781-podlaskie-080-083.md](0781-podlaskie-080-083.md) |
+| 0782 | podlaskie-080-084, DK66 we Włostach-Olszance | ⚠ brak statusu | — | [0782-podlaskie-080-084.md](0782-podlaskie-080-084.md) |
+| 0783 | podlaskie-079-085, Wysokie Mazowieckie | ⚠ brak statusu | — | [0783-podlaskie-079-085.md](0783-podlaskie-079-085.md) |
+| 0784 | Kramkowska i DK64, karta 398 | ⚠ brak statusu | — | [0784-podlaskie-073-100.md](0784-podlaskie-073-100.md) |
+| 0785 | podlaskie-073-101, karta 399 | ⚠ brak statusu | — | [0785-podlaskie-073-101.md](0785-podlaskie-073-101.md) |
+| 0786 | Boćki, podlaskie-098-073 | ⚠ brak statusu | — | [0786-podlaskie-098-073.md](0786-podlaskie-098-073.md) |
+| 0787 | podlaskie-072-100, karta 401 | ⚠ brak statusu | — | [0787-podlaskie-072-100.md](0787-podlaskie-072-100.md) |
+| 0788 | podlaskie-072-101, karta 402 | ⚠ brak statusu | — | [0788-podlaskie-072-101.md](0788-podlaskie-072-101.md) |
+| 0789 | 0789 — Boćki, podlaskie-097-072 | ⚠ brak statusu | — | [0789-podlaskie-097-072.md](0789-podlaskie-097-072.md) |
+| 0790 | DK64 przez pole podlaskie-071-100 | ⚠ brak statusu | — | [0790-podlaskie-071-100.md](0790-podlaskie-071-100.md) |
+| 0791 | Podlaskie 097-071, karta 405 | ⚠ brak statusu | — | [0791-podlaskie-097-071.md](0791-podlaskie-097-071.md) |
+| 0792 | Krasnoborki, karta 406 | ⚠ brak statusu | — | [0792-podlaskie-097-129.md](0792-podlaskie-097-129.md) |
+| 0793 | Podlaskie 096-071, karta 407 | ⚠ brak statusu | — | [0793-podlaskie-096-071.md](0793-podlaskie-096-071.md) |
+| 0794 | 0794 — Podlaskie 073-088, DK66 | ⚠ brak statusu | — | [0794-podlaskie-073-088.md](0794-podlaskie-073-088.md) |
+| 0795 | Żelechy, DK64, karta 409 | ⚠ brak statusu | — | [0795-podlaskie-070-100.md](0795-podlaskie-070-100.md) |
+| 0796 | Andryjanki, DK19, karta 410 | ⚠ brak statusu | — | [0796-podlaskie-096-070.md](0796-podlaskie-096-070.md) |
+| 0797 | DK66, podlaskie-072-088 | ⚠ brak statusu | — | [0797-podlaskie-072-088.md](0797-podlaskie-072-088.md) |
+| 0798 | 0798 — Podlaskie 069-100, karta 412 | ⚠ brak statusu | — | [0798-podlaskie-069-100.md](0798-podlaskie-069-100.md) |
+| 0799 | podlaskie-096-069, karta 413 | ⚠ brak statusu | — | [0799-podlaskie-096-069.md](0799-podlaskie-096-069.md) |
+| 0800 | Jasionowo i okolice, pole 414 | ⚠ brak statusu | — | [0800-podlaskie-097-131.md](0800-podlaskie-097-131.md) |
+| 0801 | 0801 — Piotrowo, podlaskie-095-069 | ⚠ brak statusu | — | [0801-podlaskie-095-069.md](0801-podlaskie-095-069.md) |
+| 0802 | podlaskie-094-069, karta 416 | ⚠ brak statusu | — | [0802-podlaskie-094-069.md](0802-podlaskie-094-069.md) |
+| 0803 | podlaskie-068-100, karta 417 | ⚠ brak statusu | — | [0803-podlaskie-068-100.md](0803-podlaskie-068-100.md) |
+| 0804 | DK63 Osowiec, karta 418 | ⚠ brak statusu | — | [0804-podlaskie-071-086.md](0804-podlaskie-071-086.md) |
+| 0805 | podlaskie-094-068, karta 419 | ⚠ brak statusu | — | [0805-podlaskie-094-068.md](0805-podlaskie-094-068.md) |
+| 0806 | Poryte-Jabłoń, karta 420 | ⚠ brak statusu | — | [0806-podlaskie-069-090.md](0806-podlaskie-069-090.md) |
+| 0808 | Kleszczele, pole 422 | ⚠ brak statusu | — | [0808-kleszczele-podlaskie-107-068.md](0808-kleszczele-podlaskie-107-068.md) |
+| 0809 | DK64 przez Elżbiecin, karta 423 | ⚠ brak statusu | — | [0809-podlaskie-067-100.md](0809-podlaskie-067-100.md) |
+| 0810 | DK63, podlaskie-071-084 | ⚠ brak statusu | — | [0810-podlaskie-071-084.md](0810-podlaskie-071-084.md) |
+| 0811 | podlaskie-094-067, karta 425 | ⚠ brak statusu | — | [0811-podlaskie-094-067.md](0811-podlaskie-094-067.md) |
+| 0812 | podlaskie-071-083, karta 426 | ⚠ brak statusu | — | [0812-podlaskie-071-083.md](0812-podlaskie-071-083.md) |
+| 0813 | Podlaskie 107-067, DK66 | ⚠ brak statusu | — | [0813-podlaskie-107-067.md](0813-podlaskie-107-067.md) |
+| 0815 | Podlaskie 066-101, karta 429 | ⚠ brak statusu | — | [0815-region-podlaskie-066-101.md](0815-region-podlaskie-066-101.md) |
+| 0816 | Czeremcha-Wieś, karta 430 | ⚠ brak statusu | — | [0816-podlaskie-107-066.md](0816-podlaskie-107-066.md) |
+| 0817 | Stawiski, podlaskie-067-111 | ⚠ brak statusu | — | [0817-podlaskie-067-111.md](0817-podlaskie-067-111.md) |
+| 0818 | podlaskie-067-112, karta 432 | ⚠ brak statusu | — | [0818-podlaskie-067-112.md](0818-podlaskie-067-112.md) |
+| 0819 | DW648 nad S61 na zachód od Stawisk | ⚠ brak statusu | — | [0819-podlaskie-066-110.md](0819-podlaskie-066-110.md) |
+| 0820 | podlaskie-067-113, karta 434 | ⚠ brak statusu | — | [0820-podlaskie-067-113.md](0820-podlaskie-067-113.md) |
+| 0821 | węzeł DK66 i 1774B, podlaskie-107-065 | ⚠ brak statusu | — | [0821-podlaskie-107-065.md](0821-podlaskie-107-065.md) |
+| 0822 | podlaskie-066-111, węzeł S61 i DW647 | ⚠ brak statusu | — | [0822-podlaskie-066-111.md](0822-podlaskie-066-111.md) |
+| 0823 | podlaskie-067-114 | ⚠ brak statusu | — | [0823-podlaskie-067-114.md](0823-podlaskie-067-114.md) |
+| 0824 | podlaskie-068-114, karta 438 | ⚠ brak statusu | — | [0824-podlaskie-068-114.md](0824-podlaskie-068-114.md) |
+| 0825 | podlaskie-068-115, karta 439 | ⚠ brak statusu | — | [0825-podlaskie-068-115.md](0825-podlaskie-068-115.md) |
+| 0827 | podlaskie-069-116, karta 441 | ⚠ brak statusu | — | [0827-podlaskie-069-116.md](0827-podlaskie-069-116.md) |
+| 0828 | podlaskie-069-117, karta 442 | ⚠ brak statusu | — | [0828-podlaskie-069-117.md](0828-podlaskie-069-117.md) |
+| 0829 | Wojsławy, podlaskie-069-118 | ⚠ brak statusu | — | [0829-podlaskie-069-118.md](0829-podlaskie-069-118.md) |
+| 0830 | podlaskie-070-118, karta 444 | ⚠ brak statusu | — | [0830-podlaskie-070-118.md](0830-podlaskie-070-118.md) |
+| 0831 | 0831 — S61 i dojazdy lokalne na polu podlaskie-070-119 | ⚠ brak statusu | — | [0831-podlaskie-070-119.md](0831-podlaskie-070-119.md) |
+| 0832 | Czeremcha, podlaskie-108-065 | ⚠ brak statusu | — | [0832-podlaskie-108-065.md](0832-podlaskie-108-065.md) |
+| 0833 | podlaskie-064-102, S61 / DK63 i łącznice DK64 | ⚠ brak statusu | — | [0833-podlaskie-064-102.md](0833-podlaskie-064-102.md) |
+| 0834 | 0834 — Stawiszcze, podlaskie-108-064 | ⚠ brak statusu | — | [0834-podlaskie-108-064.md](0834-podlaskie-108-064.md) |
+| 0835 | Jednaczewo, pole 449, podlaskie-063-102 | ⚠ brak statusu | — | [0835-podlaskie-063-102.md](0835-podlaskie-063-102.md) |
+| 0836 | Podlaskie 063-101, karta 450 | ⚠ brak statusu | — | [0836-podlaskie-063-101.md](0836-podlaskie-063-101.md) |
+| 0837 | Augustów, podlaskie-091-136 | ⚠ brak statusu | — | [0837-podlaskie-091-136.md](0837-podlaskie-091-136.md) |
+| 0838 | podlaskie-063-095, karta 452 | ⚠ brak statusu | — | [0838-podlaskie-063-095.md](0838-podlaskie-063-095.md) |
+| 0839 | Żarnowo Pierwsze, karta 453 | ⚠ brak statusu | — | [0839-podlaskie-090-136.md](0839-podlaskie-090-136.md) |
+| 0840 | Podlaskie 063-094, kontrola DW677 i S61 | ⚠ brak statusu | — | [0840-podlaskie-063-094.md](0840-podlaskie-063-094.md) |
+| 0841 | Żarnowo Drugie, DK16, pole 089-136 | ⚠ brak statusu | — | [0841-podlaskie-089-136.md](0841-podlaskie-089-136.md) |
+| 0842 | Augustów, Szosa do Sejn (podlaskie-094-137) | ⚠ brak statusu | — | [0842-podlaskie-094-137.md](0842-podlaskie-094-137.md) |
+| 0843 | 0843 — Podlaskie 108-063, karta 457 | ⚠ brak statusu | — | [0843-podlaskie-108-063.md](0843-podlaskie-108-063.md) |
+| 0844 | DK16, podlaskie-088-136 | ⚠ brak statusu | — | [0844-podlaskie-088-136.md](0844-podlaskie-088-136.md) |
+| 0845 | 0845 — Nowe Kupiski, podlaskie-062-101 | ⚠ brak statusu | — | [0845-podlaskie-062-101.md](0845-podlaskie-062-101.md) |
+| 0846 | 0846 — Stare i Nowe Kupiski, podlaskie-062-100 | ⚠ brak statusu | — | [0846-podlaskie-062-100.md](0846-podlaskie-062-100.md) |
+| 0847 | 0847 — Stare Kupiski, podlaskie-062-099 | ⚠ brak statusu | — | [0847-podlaskie-062-099.md](0847-podlaskie-062-099.md) |
+| 0848 | Jarnuty, podlaskie-062-098 | ⚠ brak statusu | — | [0848-jarnuty-s61.md](0848-jarnuty-s61.md) |
+| 0849 | Połowce, podlaskie-109-063 (karta 463) | ⚠ brak statusu | — | [0849-podlaskie-109-063.md](0849-podlaskie-109-063.md) |
+| 0850 | 0850 · Podlaskie 062-097 · karta 464 | ⚠ brak statusu | — | [0850-podlaskie-062-097.md](0850-podlaskie-062-097.md) |
+| 0851 | Jeziorki, podlaskie-087-136 | ⚠ brak statusu | — | [0851-podlaskie-087-136.md](0851-podlaskie-087-136.md) |
+| 0852 | Augustów, pole podlaskie-090-137 | ⚠ brak statusu | — | [0852-podlaskie-090-137.md](0852-podlaskie-090-137.md) |
+| 0853 | Podlaskie 062-094, karta 467 | ⚠ brak statusu | — | [0853-podlaskie-062-094.md](0853-podlaskie-062-094.md) |
+| 0854 | 0854 — Podlaskie 086-136, DK16 | ⚠ brak statusu | — | [0854-podlaskie-086-136.md](0854-podlaskie-086-136.md) |
+| 0855 | Ratowo-Piotrowo i MOP Chomentowo | ⚠ brak statusu | — | [0855-podlaskie-062-093.md](0855-podlaskie-062-093.md) |
+| 0856 | Nowe Kupiski, podlaskie-061-100 | ⚠ brak statusu | — | [0856-podlaskie-061-100.md](0856-podlaskie-061-100.md) |
+| 0857 | podlaskie-061-099, węzeł na granicy pola | ⚠ brak statusu | — | [0857-podlaskie-061-099.md](0857-podlaskie-061-099.md) |
+| 0858 | Grzymały Szczepankowskie, pole (-39, -2) | ⚠ brak statusu | — | [0858-podlaskie-061-098.md](0858-podlaskie-061-098.md) |
+| 0859 | Rutki, podlaskie-086-137 | ⚠ brak statusu | — | [0859-podlaskie-086-137.md](0859-podlaskie-086-137.md) |
+| 0860 | podlaskie-061-093, S61 przy Chomentowie | ⚠ brak statusu | — | [0860-podlaskie-061-093.md](0860-podlaskie-061-093.md) |
+| 0861 | Podlaskie 061-092, S61 i przejazd 1951B | ⚠ brak statusu | — | [0861-podlaskie-061-092.md](0861-podlaskie-061-092.md) |
+| 0862 | Rutki Nowe, DK16, karta 476 | ⚠ brak statusu | — | [0862-podlaskie-085-137.md](0862-podlaskie-085-137.md) |
+| 0863 | Podlaskie 061-091, karta 477 | ⚠ brak statusu | — | [0863-podlaskie-061-091.md](0863-podlaskie-061-091.md) |
+| 0864 | Podlaskie 060-091, karta 478 | ⚠ brak statusu | — | [0864-podlaskie-060-091.md](0864-podlaskie-060-091.md) |
+| 0865 | 0865 — Stara Jakać, kontrola S61 i DW677 | ⚠ brak statusu | — | [0865-podlaskie-060-090.md](0865-podlaskie-060-090.md) |
+| 0866 | podlaskie-060-089, karta 480 | ⚠ brak statusu | — | [0866-podlaskie-060-089.md](0866-podlaskie-060-089.md) |
+| 0868 | 0868. Słochy Annopolskie i Siemiatycze, pole 092-058 | ⚠ brak statusu | — | [0868-podlaskie-092-058.md](0868-podlaskie-092-058.md) |
+| 0869 | Czerwone i Kolno, DK63 (058-112) | ⚠ brak statusu | — | [0869-podlaskie-058-112.md](0869-podlaskie-058-112.md) |
+| 0870 | Czerwone, DK63, karta 484 | ⚠ brak statusu | — | [0870-podlaskie-058-113.md](0870-podlaskie-058-113.md) |
+| 0871 | 0871 — Wincenta, DK63 na kaflu podlaskie-058-114 | ⚠ brak statusu | — | [0871-wincenta-dk63.md](0871-wincenta-dk63.md) |
+| 0872 | Drohiczyn, podlaskie-085-058 | ⚠ brak statusu | — | [0872-drohiczyn-dk62.md](0872-drohiczyn-dk62.md) |
+| 0873 | S61, Jankielówka i Ziółkowo, karta 487 | ⚠ brak statusu | — | [0873-podlaskie-085-142.md](0873-podlaskie-085-142.md) |
+| 0874 | Korytki, S61 na polu podlaskie-085-141 | ⚠ brak statusu | — | [0874-podlaskie-085-141.md](0874-podlaskie-085-141.md) |
+| 0875 | Wólka Zamkowa, podlaskie-084-058 | ⚠ brak statusu | — | [0875-podlaskie-084-058.md](0875-podlaskie-084-058.md) |
+| 0876 | 0876 — Podlaskie 084-059, DK62 i dojazdy | ⚠ brak statusu | — | [0876-podlaskie-084-059.md](0876-podlaskie-084-059.md) |
+| 0877 | Podlaskie 083-059, DK62 | ⚠ brak statusu | — | [0877-podlaskie-083-059.md](0877-podlaskie-083-059.md) |
+| 0878 | Podlaskie 082-059, most DK62 | ⚠ brak statusu | — | [0878-podlaskie-082-059.md](0878-podlaskie-082-059.md) |
+| 0879 | Wincenta, DK63, karta 493 | ⚠ brak statusu | — | [0879-podlaskie-057-114.md](0879-podlaskie-057-114.md) |
+| 0880 | Planta, węzeł S61 i DK8, podlaskie-085-143 | ⚠ brak statusu | — | [0880-podlaskie-085-143.md](0880-podlaskie-085-143.md) |
+| 0881 | DK62, podlaskie-082-058 | ⚠ brak statusu | — | [0881-podlaskie-082-058.md](0881-podlaskie-082-058.md) |
+| 0882 | Raczki, karta 496, pole podlaskie-085-144 | ⚠ brak statusu | — | [0882-podlaskie-085-144.md](0882-podlaskie-085-144.md) |
+| 0883 | Giby, DK16 na zachodnim szwie, karta 497 | ⚠ brak statusu | — | [0883-podlaskie-104-148.md](0883-podlaskie-104-148.md) |
+| 0884 | Poddubówek, karta 498 | ⚠ brak statusu | — | [0884-podlaskie-088-148.md](0884-podlaskie-088-148.md) |
+| 0885 | Podlaskie 104-150, karta 499 | ⚠ brak statusu | — | [0885-podlaskie-104-150.md](0885-podlaskie-104-150.md) |
+| 0886 | Zielone Kamedulskie, S61 (podlaskie-088-149) | ⚠ brak statusu | — | [0886-podlaskie-088-149.md](0886-podlaskie-088-149.md) |
+| 0887 | 0887 — Podlaskie 104-151, DK16 pod Sejnami | ⚠ brak statusu | — | [0887-podlaskie-104-151.md](0887-podlaskie-104-151.md) |
+| 0888 | Podlasie 105-151, karta 502 | ⚠ brak statusu | — | [0888-podlaskie-105-151.md](0888-podlaskie-105-151.md) |
+| 0889 | Suwałki, węzeł S61 i DW653, karta 503 | ⚠ brak statusu | — | [0889-podlaskie-088-150.md](0889-podlaskie-088-150.md) |
+| 0890 | Poćkuny, karta 504, plan 422 | ⚠ brak statusu | — | [0890-podlaskie-105-152.md](0890-podlaskie-105-152.md) |
+| 0891 | Suwałki, podlaskie-088-151 | ⚠ brak statusu | — | [0891-podlaskie-088-151.md](0891-podlaskie-088-151.md) |
+| 0892 | podlaskie-105-153, karta 506 | ⚠ brak statusu | — | [0892-podlaskie-105-153.md](0892-podlaskie-105-153.md) |
+| 0893 | Podlaskie 106-153, Ogrodniki | ⚠ brak statusu | — | [0893-podlaskie-106-153.md](0893-podlaskie-106-153.md) |
+| 0894 | 0894 — Bród Nowy i zachodnie obrzeże Suwałk | ⚠ brak statusu | — | [0894-podlaskie-088-152.md](0894-podlaskie-088-152.md) |
+| 0895 | Hołny Wolmera, karta 509 | ⚠ brak statusu | — | [0895-podlaskie-107-153.md](0895-podlaskie-107-153.md) |
+| 0896 | Biała Woda i Suwałki, podlaskie-089-153 | ⚠ brak statusu | — | [0896-podlaskie-089-153.md](0896-podlaskie-089-153.md) |
+| 0897 | Suwałki, podlaskie-090-153 | ⚠ brak statusu | — | [0897-podlaskie-090-153.md](0897-podlaskie-090-153.md) |
+| 0898 | Osinki i Suwałki, karta 512 | ⚠ brak statusu | — | [0898-podlaskie-091-153.md](0898-podlaskie-091-153.md) |
+| 0899 | Podlaskie 107-154, karta 513 | ⚠ brak statusu | — | [0899-podlaskie-107-154.md](0899-podlaskie-107-154.md) |
+| 0900 | podlaskie-091-154, karta 514 | ⚠ brak statusu | — | [0900-podlaskie-091-154.md](0900-podlaskie-091-154.md) |
+| 0901 | Bilwinowo i Węgielnia, karta 515 | ⚠ brak statusu | — | [0901-podlaskie-092-154.md](0901-podlaskie-092-154.md) |
+| 0903 | Jasionowo, podlaskie-092-155 | ⚠ brak statusu | — | [0903-podlaskie-092-155.md](0903-podlaskie-092-155.md) |
+| 0904 | Podlaskie 092-156, karta 518 | ⚠ brak statusu | — | [0904-podlaskie-092-156.md](0904-podlaskie-092-156.md) |
+| 0905 | Podlaskie 093-156, karta 519 | ⚠ brak statusu | — | [0905-podlaskie-093-156.md](0905-podlaskie-093-156.md) |
+| 0906 | podlaskie-093-157, karta 520 | ⚠ brak statusu | — | [0906-podlaskie-093-157.md](0906-podlaskie-093-157.md) |
+| 0907 | podlaskie-093-158, karta 521 | ⚠ brak statusu | — | [0907-podlaskie-093-158.md](0907-podlaskie-093-158.md) |
+| 0908 | 0908 — podlaskie-094-158, karta 522 | ⚠ brak statusu | — | [0908-podlaskie-094-158.md](0908-podlaskie-094-158.md) |
+| 0909 | Szypliszki, karta 523 | ⚠ brak statusu | — | [0909-podlaskie-094-159.md](0909-podlaskie-094-159.md) |
+| 0910 | Szypliszki, podlaskie-094-160 | ⚠ brak statusu | — | [0910-podlaskie-094-160.md](0910-podlaskie-094-160.md) |
+| 0911 | podlaskie-095-160, S61 i DW662 | ⚠ brak statusu | — | [0911-podlaskie-095-160.md](0911-podlaskie-095-160.md) |
+| 0912 | Sadzawki, karta 526 | ⚠ brak statusu | — | [0912-podlaskie-095-161.md](0912-podlaskie-095-161.md) |
+| 0913 | Budzisko, pole 527, granica S61/A5 | ⚠ brak statusu | — | [0913-podlaskie-095-162.md](0913-podlaskie-095-162.md) |
+| 0914 | Szczuczyn, podlaskie-070-121 | ⚠ brak statusu | — | [0914-podlaskie-070-121.md](0914-podlaskie-070-121.md) |
+| 0915 | Szczuczyn, podlaskie-071-121 | ⚠ brak statusu | — | [0915-podlaskie-071-121.md](0915-podlaskie-071-121.md) |
+| 0916 | podlaskie-072-121, karta 530 | ⚠ brak statusu | — | [0916-podlaskie-072-121.md](0916-podlaskie-072-121.md) |
+| 0917 | podlaskie-072-122, węzeł S61 i DW665 | ⚠ brak statusu | — | [0917-podlaskie-072-122.md](0917-podlaskie-072-122.md) |
+| 0918 | podlaskie-072-123, karta 532 | ⚠ brak statusu | — | [0918-podlaskie-072-123.md](0918-podlaskie-072-123.md) |
+| 0919 | Bęćkowo, S61 i dojazdy lokalne | ⚠ brak statusu | — | [0919-podlaskie-071-123.md](0919-podlaskie-071-123.md) |
+| 0920 | Chojnowo, DK58, pole 069-121 | ⚠ brak statusu | — | [0920-podlaskie-069-121.md](0920-podlaskie-069-121.md) |
+| 0921 | Tarachy, podlaskie-071-124 | ⚠ brak statusu | — | [0921-podlaskie-071-124.md](0921-podlaskie-071-124.md) |
+| 0922 | Czarnówek, DK58, podlaskie-068-121 | ⚠ brak statusu | — | [0922-podlaskie-068-121.md](0922-podlaskie-068-121.md) |
+| 0923 | podlaskie-070-124, karta 537 | ⚠ brak statusu | — | [0923-podlaskie-070-124.md](0923-podlaskie-070-124.md) |
+| 0924 | DK58, podlaskie-067-121, karta 538 | ⚠ brak statusu | — | [0924-podlaskie-067-121.md](0924-podlaskie-067-121.md) |
+| 0925 | DK63 w podlaskie-072-082 | ⚠ brak statusu | — | [0925-podlaskie-072-082.md](0925-podlaskie-072-082.md) |
+| 0926 | Dmochy, DK63 na polu podlaskie-072-081 | ⚠ brak statusu | — | [0926-podlaskie-072-081.md](0926-podlaskie-072-081.md) |
+| 0927 | podlaskie-072-080, karta 541 | ⚠ brak statusu | — | [0927-podlaskie-072-080.md](0927-podlaskie-072-080.md) |
+| 0928 | 0928 — Czyżew-Sutki, karta 542 | ⚠ brak statusu | — | [0928-podlaskie-073-080.md](0928-podlaskie-073-080.md) |
+| 0929 | 0929 — Czyżew, podlaskie-073-079, karta 543 | ⚠ brak statusu | — | [0929-podlaskie-073-079.md](0929-podlaskie-073-079.md) |
+| 0930 | Czyżew, podlaskie-074-079 | ⚠ brak statusu | — | [0930-podlaskie-074-079.md](0930-podlaskie-074-079.md) |
+| 0931 | podlaskie-074-078, karta 545 | ⚠ brak statusu | — | [0931-podlaskie-074-078.md](0931-podlaskie-074-078.md) |
+| 0932 | DK63 i dojazdy w podlaskie-074-077 | ⚠ brak statusu | — | [0932-podlaskie-074-077.md](0932-podlaskie-074-077.md) |
+| 0933 | Szulborze-Kozy, karta 547, podlaskie-074-076 | ⚠ brak statusu | — | [0933-podlaskie-074-076.md](0933-podlaskie-074-076.md) |
+| 0934 | Podlaskie 073-076, kontrola DK63 | ⚠ brak statusu | — | [0934-region-podlaskie-073-076.md](0934-region-podlaskie-073-076.md) |
+| 0935 | Łomża, podlaskie-065-098 | ⚠ brak statusu | — | [0935-podlaskie-065-098.md](0935-podlaskie-065-098.md) |
+| 0936 | 0936. Kolno – dojazd do placu od zachodu | ⚠ brak statusu | — | [0936-podlaskie-061-111.md](0936-podlaskie-061-111.md) |
+| 0937 | Stary Gromadzyn, karta 551 | ⚠ brak statusu | — | [0937-podlaskie-060-113.md](0937-podlaskie-060-113.md) |
+| 0938 | północny dojazd do Kolna, podlaskie-059-113 | ⚠ brak statusu | — | [0938-podlaskie-059-113.md](0938-podlaskie-059-113.md) |
+| 0939 | DW647, zachodni dojazd do Kolna | ⚠ brak statusu | — | [0939-podlaskie-058-111.md](0939-podlaskie-058-111.md) |
+| 0940 | Zabiele i Przymiarki, pole 554 | ⚠ brak statusu | — | [0940-podlaskie-057-111.md](0940-podlaskie-057-111.md) |
+| 0941 | Suwałki, Papiernia i dojazd do strefy | ⚠ brak statusu | — | [0941-podlaskie-090-148.md](0941-podlaskie-090-148.md) |
+| 0942 | Suwałki, podlaskie-090-149 | ⚠ brak statusu | — | [0942-podlaskie-090-149.md](0942-podlaskie-090-149.md) |
+| 0943 | Marynowo, podlaskie-102-151 | ⚠ brak statusu | — | [0943-podlaskie-102-151.md](0943-podlaskie-102-151.md) |
+| 0944 | Podlaskie 104-152, wschodni dojazd do Sejn | ⚠ brak statusu | — | [0944-podlaskie-104-152.md](0944-podlaskie-104-152.md) |
+| 0945 | DW651 na północ od Sejn | ⚠ brak statusu | — | [0945-region-podlaskie-102-153.md](0945-region-podlaskie-102-153.md) |
+| 0946 | podejście do Sejn od północy | ⚠ brak statusu | — | [0946-podlaskie-103-153.md](0946-podlaskie-103-153.md) |
+| 0947 | Gawiniańce, podlaskie-104-153 | ⚠ brak statusu | — | [0947-podlaskie-104-153.md](0947-podlaskie-104-153.md) |
+| 0948 | Dubiny, DW685 (karta 562) | ⚠ brak statusu | — | [0948-podlaskie-115-080.md](0948-podlaskie-115-080.md) |
+| 0949 | 0949 — Podlaskie 116-080, dojazd do zabudowy | ⚠ brak statusu | — | [0949-podlaskie-116-080.md](0949-podlaskie-116-080.md) |
+| 0950 | podlaskie-114-079, zachodni dojazd do Hajnówki | ⚠ brak statusu | — | [0950-podlaskie-114-079.md](0950-podlaskie-114-079.md) |
+| 0951 | Hajnówka, podlaskie-114-078 | ⚠ brak statusu | — | [0951-podlaskie-114-078.md](0951-podlaskie-114-078.md) |
+| 0952 | Hajnówka, podlaskie-116-078 | ⚠ brak statusu | — | [0952-hajnowka-116-078.md](0952-hajnowka-116-078.md) |
+| 0953 | Hajnówka, pole podlaskie-116-077 | ⚠ brak statusu | — | [0953-podlaskie-116-077.md](0953-podlaskie-116-077.md) |
+| 0954 | Suwałki i Krzywe, podlaskie-091-150 | ⚠ brak statusu | — | [0954-podlaskie-091-150.md](0954-podlaskie-091-150.md) |
+| 0955 | 0955 — Suwałki, podlaskie-091-151 | ⚠ brak statusu | — | [0955-podlaskie-091-151.md](0955-podlaskie-091-151.md) |
+| 0956 | Mała Huta i Okuniowiec, karta 570 | ⚠ brak statusu | — | [0956-podlaskie-092-151.md](0956-podlaskie-092-151.md) |
+| 0957 | Lipiny, podlaskie-117-079, karta 571 | ⚠ brak statusu | — | [0957-podlaskie-117-079.md](0957-podlaskie-117-079.md) |
+| 0958 | 0958 — Lipiny, DW689 na wschód od Hajnówki | ⚠ brak statusu | — | [0958-podlaskie-118-077.md](0958-podlaskie-118-077.md) |
+| 0959 | Podlaskie 061-114, kandydat na przejazd S–E | ⚠ brak statusu | — | [0959-podlaskie-061-114.md](0959-podlaskie-061-114.md) |
+| 0960 | 0960 — Podlasie, luki NMT i granica kraju | ⚠ brak statusu | — | [0960-podlasie-luki-nmt-prg.md](0960-podlasie-luki-nmt-prg.md) |
+| 0961 | Tekstury prototypów laboratorium KTL | ⚠ brak statusu | — | [0961-ktl-tekstury-prototypow.md](0961-ktl-tekstury-prototypow.md) |
+| 0962 | Cienie i osadzenie drzew w laboratorium KTL | ⚠ brak statusu | — | [0962-ktl-cienie-i-osadzenie-drzew.md](0962-ktl-cienie-i-osadzenie-drzew.md) |
+| 0963 | Ciągły obrys skarpy i ażurowe pylony far-field | przyjęte w generatorze; kontrola playera po regeneracji pozostaje otwarta. | 2026-11-20 | [0963-ciagly-obrys-skarpy-i-kratownice-far-field.md](0963-ciagly-obrys-skarpy-i-kratownice-far-field.md) |
+| 0964 | przekrój mostu poza obiema jezdniami | Accepted — naprawa zlecona przez właściciela, 2026-11-20, `bridge-kerb-cli`. | 2026-11-20 | [0964-mosty-przekroj-poza-jezdniami.md](0964-mosty-przekroj-poza-jezdniami.md) |
+| 0965 | Budżet Low tła po wprowadzeniu kratownic | Proposed, 2026-11-21, c-regress-cli. | 2026-11-21 | [0965-far-field-low-budget-po-kratownicach.md](0965-far-field-low-budget-po-kratownicach.md) |
+| 0966 | · Skórki PC (D105) | ⚠ brak statusu | — | [0966-ui-skorki.md](0966-ui-skorki.md) |
+| 0967 | Przęsła linii napowietrznych w laboratorium KTL | ⚠ brak statusu | — | [0967-ktl-przewody-linii.md](0967-ktl-przewody-linii.md) |
+| 0968 | Szew KTL etapu 3 ze sceną etapu 1–2 | ⚠ brak statusu | — | [0968-ktl-szew-scena.md](0968-ktl-szew-scena.md) |
 | DRAFT | DRAFT B-018 — Świerk ogrodowy z konarami | propozycja, 2026-12-02. Numer po odbiorze lidera. Powiązane ADR 0124, 0132, 0163, 0170, 0187, 0308. | 2026-12-02 | [DRAFT-b018-swierk-ogrodowy.md](DRAFT-b018-swierk-ogrodowy.md) |
 | DRAFT | B-037 — Równoległe parkowanie z osi drogi i sylwetki LOD2 | ⚠ brak statusu | — | [DRAFT-b037-parkowanie-przykraweznikowe.md](DRAFT-b037-parkowanie-przykraweznikowe.md) |
 | DRAFT | ADR draft — Oznakowanie zamknięć krawędzi świata (B-038) | propozycja po odbiorze offline, do sprawdzenia w Win64 High po przebudowie #12. Powiązane ADR 0082, 0141, 0169 i 0353. | — | [DRAFT-b038-oznakowanie-zamkniec.md](DRAFT-b038-oznakowanie-zamkniec.md) |

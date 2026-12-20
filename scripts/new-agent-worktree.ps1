@@ -82,7 +82,7 @@ if ($Drive) {
     if (Get-Item -LiteralPath $wt -Force -ErrorAction SilentlyContinue) { throw "worktree path exists: $wt" }
 }
 
-git -C $root worktree add -q $wt -b $Name $Base
+git -c windows.appendAtomically=false -C $root worktree add -q $wt -b $Name $Base
 if ($LASTEXITCODE) { throw "git worktree add failed" }
 if ($Drive) {
     New-Item -ItemType Directory -Path $aliases -Force | Out-Null
