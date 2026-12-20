@@ -8961,3 +8961,6 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 ### codex-g127-b11113-s25 — B-11113
 Model Replay i meta gotowe. Pierwsza niezgodność nadawcy zatrzymuje dziennik.
 Następny krok po dodaniu testów i próby offline — dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g127-b11113-s25/proba
+
+B-11113 — dodano 6 przypadków NUnit EditMode i meta.
+Następny krok — pwsh C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g127-b11113-s25/offline.ps1
