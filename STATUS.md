@@ -2,7 +2,8 @@
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, ADR 0203/0166/0209/0960 oraz plan Data/Plans/d67-etap3/PLAN.md. Izolacja: Data/raw/{gugik,osm,derived} to junctiony do main; main derived/generated dk65-grajewo-16 nie istnieje. Region definition_only, 4 pliki zlecone, brak sources.authored.json. Cache F:\kamion-archiwum\cache-prep\dk65-grajewo-16 zawiera OSM+NMT+orto+paczki 2004. Sąsiedzi 15 i 17: NMT/orto 2025 — brak szwu roczników. Junctionów nie ruszano.
 - Krok 2. CheckOnly 12/12 SHA+size zgodne z manifestami. Odpięto junctiony gugik/osm/derived (rmdir, main nietknięty). Skopiowano 12 plików z cache F: do prywatnego Data/raw + kesz OSM pkl z main (101898964 B). Pozostałe junctiony nadal wskazują main, nie F:. Brak sources.authored.json — bez pinu NMT.
-- NASTĘPNY KROK: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region dk65-grajewo-16
+- Krok 3. ingest exit 1 (accepted offline index). build_region --offline-index exit 0: graf 28 węzłów / 23 krawędzie, 72 budynki. Kotwica z=115.09 m. NMT 2049² missing_samples=0 (113.11–121.15 m); orto 8192² missing_pixels=0. DK65 way 23356619: 1112,349 m, primary, 2 pasy, maxspeed 90, maxaxleload 10; brak hgv/maxweight/maxheight/bridge/construction. Szwy: S 15→16 (734349.758, 638207.000) i W 16→17 (733963.000, 639249.929) — węzły brzegowe dokładnie w przecięciach planu; trasa w obie strony 3 węzły / 1112,349 m. --check-route OK (3 węzły). OSM bbox wewnątrz pipeline. Rail Baltica w +50 m (rejestr bez flagi rail). sources.authored.json nadal brak.
+- NASTĘPNY KROK: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-dk65-grajewo-16-s25 ; potem build_world --context --refresh-restrictions
 
 ## codex-g121-b9706-s25 · B-9706 Nacisk na skrzynie
 
