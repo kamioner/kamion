@@ -219,3 +219,7 @@ Otwórz `artifacts/produkty-podlasie/podlaskie-XXX-YYY/revisions/<commit>/manife
 | 067-106 | 7a63e06c843a5eb5d9656a7f1902a203475ae55f | 9932ebef438880abfa06d2491da19458abd3136dfa2699c68dcef980da5f9a0c |
 
 Przed importem porównaj SHA-256 manifestu z tabelą. Ścieżki z `files` licz od katalogu rewizji. Porównaj rozmiar i SHA-256 z dwoma pierwszymi elementami wpisu. Trzeci element wskazuje dawny plik źródłowy. Do odbioru użyj katalogu zawierającego GLB z `worlds`, metadanych z `manifests` i trasy KRTG z `routes`. Dla 067-106 trasa pochodzi z dowodów. Sprawdź 130 fragmentów świata i wykonaj procedurę z początku dokumentu.
+
+## Odbiór po rundzie 46 (20.12.2026)
+
+Runda 46 nie dodała paczek. Dla kafla z kilkoma dostawami przejdź przez junction `artifacts/produkty-podlasie/<kafel>` na F i sprawdź pole `commit` w wybranym manifeście. Jeśli odbierasz konkretną rewizję, a manifest w katalogu głównym wskazuje inną, sprawdź `revisions`. Przy braku zgodnej paczki wstrzymaj import. Status `exit=0` zadania nie potwierdza scalenia ani dostępności produktów.
