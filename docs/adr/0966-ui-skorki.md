@@ -1,4 +1,4 @@
-# ADR 0546 · Skórki PC (D105)
+# ADR 0966 · Skórki PC (D105)
 
 Propozycja 14.12.2026, do ADR 0283. Model prezentacji dostarcza dane i akcje. Widok wiąże kontrolki po nazwie i typie. Katalog Resources/Skins/<id> dostarcza manifest, tokeny, USS, opcjonalne UXML oraz ikony. Unity importuje USS przed buildem. Rejestr odkrywa manifesty bez listy w kodzie. Brakujący szablon dziedziczy po Dyspozytorni. Wybór należy do lokalnych preferencji użytkownika.
 

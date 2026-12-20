@@ -1,4 +1,4 @@
-# ADR 0317 — przekrój mostu poza obiema jezdniami
+# ADR 0964 — przekrój mostu poza obiema jezdniami
 
 Status: Accepted — naprawa zlecona przez właściciela, 2026-11-20, `bridge-kerb-cli`.
 Powiązane: ADR 0076, 0117, 0306 (D94).

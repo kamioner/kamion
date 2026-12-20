@@ -1,4 +1,4 @@
-# ADR 0311 — Ciągły obrys skarpy i ażurowe pylony far-field
+# ADR 0963 — Ciągły obrys skarpy i ażurowe pylony far-field
 
 Status: przyjęte w generatorze; kontrola playera po regeneracji pozostaje otwarta.
 Data: 2026-11-20. Zakres: drive-review-s24, P3 #13 i #15.
