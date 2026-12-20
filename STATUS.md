@@ -9034,3 +9034,7 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 ### codex-ktl-eksport-021-s25 — raport
 77/77 testów, 0 eksportów. Lider musi zintegrować Q4-08 oraz aktualny plan przed eksportem.
 Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport-021-s25\WYNIKI.md
+
+### tile-dk65-grajewo-13-s25 — staging prywatny
+- Odpięto junctiony `Data/raw/{gugik,osm,derived}` (`rmdir`, main nietknięty), skopiowano i zweryfikowano SHA-256+size 17/17 plików z `F:\kamion-archiwum\cache-prep\dk65-grajewo-13` (5 NMT 2025, 5 orto 2025 RGB 0,25 m, BDOT10k/LoD1-2024/LoD2-2017 dla 2004 i 2008, PBF podlaskie-261108) + kesz OSM pickle z main (101 898 964 B). Cross-check availability vs manifesty falowe OK. Brak `sources.authored.json` (bez pinu NMT; wspólne godła z 12 i 14 wszystkie 2025).
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region dk65-grajewo-13` i `build_region.py --region dk65-grajewo-13 --offline-index`.
