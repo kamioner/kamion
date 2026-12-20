@@ -8950,3 +8950,5 @@ Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-a
 
 ### codex-g130-b10609-s25 · B-10609
 Model wyboru rampy z walidacją i CargoFit. Następny krok po dodaniu prób — `dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g130-b10609-s25\proba`.
+
+B-10609 · Dodano 8 przypadków NUnit. Następny krok — `dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g130-b10609-s25\proba`.
