@@ -9000,3 +9000,4 @@ tile-dk19-sokolka-16-s25 — Uzupełniono prywatne zasoby art-source po błędzi
 tile-dk19-sokolka-16-s25 — Korekta poprzedniego wpisu po błędzie CRLF, teraz potwierdzony lod_policy.json. Dalej: & $wg tools/worldgen/roads/build_world.py --region dk19-sokolka-16 --check-route
 tile-dk19-sokolka-16-s25 — Trasa OK, świat 577 s, eksport 755 punktów, slot zwolniony. Dalej: & $wg -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 tile-dk19-sokolka-16-s25 — Audyt PBF i sześć kamer w obu kierunkach. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-dk19-sokolka-16-s25
+tile-dk19-sokolka-16-s25 — Świat z kamerami 403.2 s, lane_blind_end na trasie poza bbox, definition_only zachowane. Dalej: & $wg -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
