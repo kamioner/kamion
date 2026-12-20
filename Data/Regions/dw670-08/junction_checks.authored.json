@@ -1,0 +1,123 @@
+{
+ "schema": "truck-sim-pl/junction-checks/1",
+ "provenance": "wygenerowane przez artifacts/tile-dw670-08-s25/gen_junction_checks.py z roads.graph.json + route_endpoints.json (szwy planu d67-etap6); centres EPSG:2180. Porownanie z ortofoto GUGiK przez tools/worldgen/qa/junction_topview.py.",
+ "junctions": [
+  {
+   "id": "junc_w1743299267",
+   "center_2180": [
+    754665.939,
+    634495.19
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n1743299267 (degree 3)"
+  },
+  {
+   "id": "junc_w1743299280",
+   "center_2180": [
+    755328.256,
+    635873.194
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n1743299280 (degree 3)"
+  },
+  {
+   "id": "junc_w2319712257",
+   "center_2180": [
+    756147.221,
+    634275.031
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n2319712257 (degree 3)"
+  },
+  {
+   "id": "junc_w2319712259",
+   "center_2180": [
+    755545.347,
+    634257.575
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n2319712259 (degree 3)"
+  },
+  {
+   "id": "junc_w2319712313",
+   "center_2180": [
+    755644.567,
+    635286.242
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n2319712313 (degree 4)"
+  },
+  {
+   "id": "junc_w4869395655",
+   "center_2180": [
+    754491.295,
+    636024.822
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n4869395655 (degree 3)"
+  },
+  {
+   "id": "junc_w7185615899",
+   "center_2180": [
+    755710.738,
+    635146.133
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n7185615899 (degree 3)"
+  },
+  {
+   "id": "junc_w9201961521",
+   "center_2180": [
+    756212.976,
+    635616.5
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n9201961521 (degree 3)"
+  },
+  {
+   "id": "junc_w9201961532",
+   "center_2180": [
+    755438.943,
+    634289.543
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n9201961532 (degree 3)"
+  },
+  {
+   "id": "junc_w9201961534",
+   "center_2180": [
+    755250.24,
+    634263.142
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n9201961534 (degree 3)"
+  },
+  {
+   "id": "seam_w_dw670_325485661",
+   "center_2180": [
+    754443.0,
+    634300.2647166362
+   ],
+   "size_m": 300,
+   "note": "szew z dw670-07, way 325485661 (most nad Bieblą), przecięcie planu (754443.000000, 634300.264717)"
+  },
+  {
+   "id": "seam_e_dw670_23355424",
+   "center_2180": [
+    756491.0,
+    635778.1624877645
+   ],
+   "size_m": 300,
+   "note": "szew z dw670-09, way 23355424, przecięcie planu (756491.000000, 635778.162488)"
+  },
+  {
+   "id": "bridge_325485661",
+   "center_2180": [
+    754443.0,
+    634300.266
+   ],
+   "size_m": 200,
+   "note": "most w325485661 bridge=yes layer=1, len 6.3 m w kaflu"
+  }
+ ]
+}
