@@ -1,5 +1,12 @@
 ## tile-dk8-korycin-11-s25 · DK8 Katrynka → Korycin, odcinek 11
 
+- Krok 3. ingest rc 1 (offline index), build_region --offline-index EXIT 0 (8 węzłów/5 krawędzi/74 budynki, NMT missing 0, orto missing 0, kotwica z=137,14), pin NMT 2025, check-route OK (4 węzły), qa_probe (szwy Δ0,034/Δ0,003 m, tylko maxaxleload=11.5 w pasie, 0 mostów/budów/relacji).
+- Krok 4. Slot heavy 3/5: build_world --context --refresh-restrictions EXIT 0 (~415 s log): 64 GLB 337 MiB High / 86 MiB Low, clearance 117 209 checked violations_after 0, walls 0, consistency 0/0, far_field 67 002/6 627 tris, KRTG 8/5 (Nav bytes NIE commitowane, ADR 0166). export-route 525 pkt / 1048,9 m. Testy: 75 passed, 2 skipped (70,51 s). Slot zwolniony.
+- Krok 5. QA wizualne GIS: junction_checks.authored.json (1 skrzyżowanie + 2 szwy), topview 3 widoki + qa_report 4 PNG — wszystkie obejrzane: DK8 ciągła 2-pasowa z oznakowaniem do obu szwów, T-junction zgodny z orto, oś OSM na asfalcie (mediana −0,88 m, jezdnia ~11 m vs BDOT 8,0 m — WORKING_VALUE).
+- Następny krok: ADR 1012 + WYNIKI.md + końcowy STATUS, commit, kopia artifacts do main.
+
+## tile-dk8-korycin-11-s25 · DK8 Katrynka → Korycin, odcinek 11
+
 - Krok 1. Docs/ADR/plan przeczytane; inspekcja regionu i cache F:.
 - Krok 2. Staging prywatny: CheckOnly 18/18 SHA OK + kesz OSM; junctiony gugik/osm/derived odpięte, 18 plików + pkl skopiowane do prywatnego Data/raw (stage.log).
 - Krok 3. sources.authored.json pin nmt_year=2025 (ADR 0209, wszystkie godła 2025). ingest rc 1 "accepted offline index"; build_region --offline-index EXIT 0: 8 węzłów / 5 krawędzi, 74 budynki, NMT missing_samples=0 (131,37–160,79 m, kotwica z=137,14), orto missing_pixels=0 (8192²). check-route OK (4 węzły). qa_probe: DK8 = way 269734470, 1 krawędź 349,1 m, lanes 2, maxspeed 90, oneway=no; szwy S (772785.1 617727.0) Δ0,034 m i E (772875.0 618064.3) Δ0,003 m = plan; route_endpoints Δ0,0; pas 300 m: tylko maxaxleload=11.5; 0 mostów na DK8, 0 construction/proposed, 0 relacji zakazu; rejestr bez flag rail/water.
