@@ -9034,3 +9034,6 @@ Następnie `git diff --stat fe54befa7f~1 HEAD`
 
 ### tile-dk65-grajewo-04-s25 — Pomiary styku roczników i przegląd szwy.png
 Następnie `git diff --name-only fe54befa7f~1 HEAD`
+
+### tile-dk65-grajewo-04-s25 — ADR 0984 i raport, odbiór Win64 oczekuje na lidera
+Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-dk65-grajewo-04-s25`
