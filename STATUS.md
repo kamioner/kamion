@@ -8993,3 +8993,6 @@ Następnie przygotuj kopie do próby poleceniem `Copy-Item game/Assets/_Project/
 B-10707 — 6 przypadków NUnit. Korekta komendy PowerShell do kopii modelu i zależności
 `Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/BirdingRingCaseSlots.cs artifacts/codex-g131-b10707-s25/proba`.
 Następnie `dotnet run --project artifacts/codex-g131-b10707-s25/proba`.
+
+B-10707 — offline 26/26 asercji, GIS 77/77. Raport i dowody skopiowane. Unity UNVERIFIED do odbioru fali.
+Lider po zbiorczym EditMode w katalogu XML sprawdzi klasę poleceniem `rg "Game.Tests.EditMode.B10707Tests" -g "*.xml"`.
