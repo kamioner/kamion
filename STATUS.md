@@ -8962,3 +8962,5 @@ B-11103 | Model cięcia z walidacją i bramką CargoFit. Rzaz tylko między pasa
 Dalej: Copy-Item game/Assets/_Project/Gameplay/DartsOcheMatCuts.cs,game/Assets/_Project/Gameplay/CargoFit.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g127-b11103-s25/proba
 B-11103 | Przygotowano 8 przypadków NUnit EditMode.
 Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g127-b11103-s25/proba -c Release
+B-11103 | Offline 50/50 asercji, GIS 77/77. Raport C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g127-b11103-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
