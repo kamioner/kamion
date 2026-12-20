@@ -8987,3 +8987,5 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 ## B-10910 · codex-g133-b10910-s25
 - Model gotowy. Przed zmianą brak modelu i testów. Odbiory sumowane w kolejności dziennika.
 - Następnie przygotować testy i próbę przez `dotnet new console -o artifacts/codex-g133-b10910-s25/proba --no-restore`.
+- Dodano 5 przypadków NUnit, w tym wspólne domknięcie dwóch kategorii.
+- Następnie próba offline: `dotnet run --project artifacts/codex-g133-b10910-s25/proba`.
