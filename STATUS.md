@@ -8928,3 +8928,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 - Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML dla Game.Tests.EditMode.B9806Tests, 6 przypadków).
 B-11004 — Model wydawania z jednej serii, 3 werdykty CargoFit.
 Następny krok: dotnet new console -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g134-b11004-s25/proba --no-restore
+B-11004 — Game.Tests.EditMode.B11004Tests, 6/6 offline, 23 asercje. Unity UNVERIFIED.
+Następny krok lidera po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
