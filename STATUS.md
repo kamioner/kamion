@@ -9039,3 +9039,9 @@ Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-k
 - Skopiowano 11/11 plików z `F:\kamion-archiwum\cache-prep\dk65-grajewo-10` do prywatnych `Data/raw/{gugik,osm,derived}` (junctiony odpięte przez `rmdir`, main nietknięty); SHA-256 i rozmiary zgodne przed/po kopii; cross-check availability vs wave-offline OK.
 - Skopiowano kesz OSM `bialystok_layers_0ff26cd42f175a57_22af2a80_08db630d_v1.pkl` (101 898 964 B).
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region dk65-grajewo-10` oraz `build_region.py --region dk65-grajewo-10 --offline-index`.
+
+### tile-dk65-grajewo-10-s25 — krok 3: build_region + audyt NMT/OSM/szwów (ADR 0989)
+- `ingest.py`: rc 1 „accepted offline index". `build_region.py --offline-index`: exit 0 (22 s), 9 węzłów, 8 krawędzi, 0 budynków; NMT 2049² `missing_samples=0` (106,67–118,30 m, kotwica z=113,28 m); orto 8192² 0,25 m `missing_pixels=0`.
+- Styk NMT 2025 (`C-a-2-1`, 535 970) vs 2024 (`C-a-2-2`, 3 662 431): mediana `2025−2024 = +0,120 m`, p95 `|step|=0,280 m`, max `+0,750 m`; na DW668 skok `+0,280 m/1 m` (`738321.4, 631011.7`), na DK65 `+0,240 m/1 m` (`738273.1, 631969.5`).
+- Odkrycia vs rejestr (bez zmian `regions.py`): `Rail Baltica` nr 38 (`way 174136717`) idzie ~19 m od DK65 i przecina DW668 (`node 1778367998`, `739588.36, 631211.92`) 26 m od skrzyżowania DK65×DW668; `kanał Rudzki` (`way 491329197` + `98454276`) w NE rdzenia. Szwy planu 09→10 i 10→11 delta `0,0000 m`, trasa w obie strony `2266,441 m`.
+- Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-dk65-grajewo-10-s25`, następnie `wgpy.cmd tools/worldgen/roads/build_world.py --region dk65-grajewo-10 --context --refresh-restrictions`, `--check-route`, `scripts/export-route.py --region dk65-grajewo-10`, i `-Release`.
