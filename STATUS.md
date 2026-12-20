@@ -9059,3 +9059,4 @@ Dalej: dotnet test tools/loop-runner/Tests/LoopTests.csproj -c Release -p:NuGetA
 codex-odbior-petla-unity-s25 — import Win64 exit 0, lokalnie 29319fced3. Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 codex-odbior-petla-unity-s25 — EditMode 2974 pass, 1 fail, 189 pominiętych, dodano eksport D105. Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
 codex-odbior-petla-unity-s25 — PlayMode 655 pass, 41 fail, 3 nierozstrzygnięte, 43 pominięte, Petla 11/11. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-odbior-petla-unity-s25
+codex-odbior-petla-unity-s25 — odbudowano lokalne pojazdy, odizolowano profile testowe i poprawiono ID GPS. Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter NavStreamFollowTests

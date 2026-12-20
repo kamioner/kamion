@@ -304,6 +304,7 @@ namespace Game.Tests
 
             PlayerPrefs.SetString(NavigationService.TripPref, "-");
             var follower = NavStreamFollower.Install(host, nav, null, truck.transform);
+            using var company = new DispatchTestCompany(follower);
             follower.Step(streamer);
             var job = new NavTripData
             {

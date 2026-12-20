@@ -77,10 +77,11 @@ namespace Game.Tests
                 nav.StartTrip(cargo, 0, 0, remember: false);
                 nav.StepTripForTest();
                 Assert.IsTrue(nav.Path.HasRoute);
+                var ordinaryId = NavTripsData.LoadDefault().trips[0].id;
                 string request = "none";
                 nav.RequestTrip = id => request = id;
                 nav.RefreshTripChoices = () => nav.TripIds = nav.Position.x <= 75
-                    ? new[] { "cargo" } : ordinary ? new[] { "ordinary" } : System.Array.Empty<string>();
+                    ? new[] { "cargo" } : ordinary ? new[] { ordinaryId } : System.Array.Empty<string>();
                 if (!string.IsNullOrEmpty(dir))
                 {
                     camera = host.AddComponent<Camera>();
@@ -125,7 +126,7 @@ namespace Game.Tests
                 {
                     Assert.IsTrue(trip.interactable);
                     trip.onClick.Invoke();
-                    Assert.AreEqual("ordinary", request);
+                    Assert.AreEqual(ordinaryId, request);
                 }
             }
             finally
