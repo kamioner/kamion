@@ -39,6 +39,7 @@ Status: propozycja do odbioru (gałąź `tile-s8-zambrow-08-s25`, 2026-12-20). P
 - `road_consistency_qa.json`: **1 przypadek** (`lane_blind_end` na `c:w362620663`, off-route), **0 na trasie kontrolnej**.
 - `road_clearance`: 47 432 sprawdzonych, 8 przesuniętych, 0 usuniętych, 0 naruszeń po korekcie.
 - `mesh_budget.frame_estimate` (szacunek offline, nie pomiar GPU): maksimum na `route_s0154` — **High 1 133 390 tris** (59 materiałów), **Low 385 578 tris** (59 materiałów).
+- Testy budżetowe (`wgpy.cmd -m pytest -q`): `test_budget_0221.py` 7 passed (1,07 s), `test_typology_0238.py` 34 passed (80,64 s), `test_world_v31.py` 20 passed / 1 skipped (1,19 s), `test_hero_bridge.py` 14 passed / 1 skipped (3,39 s) — razem **75 passed, 2 skipped, 0 failed**.
 - Wygenerowano także `game/Assets/_Project/UI/Resources/CabDisplay/Nav/s8-zambrow-08_route.bytes` (5 514 B, nie commitowane — zgodnie z zakresem oddania i ADR 0166, do regeneracji/dodania przy imporcie).
 
 ## Otwarte / do odbioru
