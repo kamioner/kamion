@@ -8960,3 +8960,6 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 B-10413 — Replay, 2 rodzaje sprzętu, walidacja i stan poprawnego prefiksu. D107 offline.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/PetanqueTimerCustody.cs
+
+B-10413 — 5 przypadków NUnit EditMode, WORKING_VALUE.
+Następny krok: dotnet new console -o "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g128-b10413-s25\proba" --no-restore
