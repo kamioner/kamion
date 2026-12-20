@@ -8365,7 +8365,6 @@ Następnie: dotnet run --project artifacts/codex-g55-b3105-s25/proba
 B-3105 · 77/77 GIS, raport i logi gotowe. Lider: odbiór EditMode wg D107.
 Następnie: Get-Content artifacts/codex-g55-b3105-s25/WYNIKI.md
 
-<<<<<<< HEAD
 B-3108 — Model scala otwarcia po CargoFit. Następnie `dotnet new console -o artifacts/codex-g55-b3108-s25/proba --no-restore`.
 B-3108 — 20/20 asercji .NET, trzy testy EditMode do odbioru. Następnie `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 B-3108 — GIS 77/77, raport i logi w artifacts/codex-g55-b3108-s25. Unity UNVERIFIED (D107). Lider przed odbiorem EditMode B3108Tests: `dotnet run --project artifacts/codex-g55-b3108-s25/proba`.
@@ -8442,7 +8441,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 B-3711: 77/77 GIS, oba GUID unikalne. Raport w C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g61-b3711-s25/WYNIKI.md.
 Dalej dla lidera po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
-=======
 B-3112 Model gotowy. NoSolution podaje postoj i powod przerwania ciaglosci.
 Nastepny krok: dotnet new console -o artifacts/codex-g55-b3112-s25/proba --no-restore
 
@@ -9051,3 +9049,11 @@ Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-k
 - Następny krok dla lidera: kolejka ma 2 karty (041, 042) do uruchomienia przez osobne zlecenia; nowa partia dopiero gdy `later-ktl.txt` nie będzie puste (`dispatch.py 5`).
 
 ## codex-odbior-petla-unity-s25 — 1. Baza 46adf197f4, GIS 77/77. Dalej: git log main --grep codex-petla-07-scal
+Petla07 — powiązanie zapisu i kontrola otwartego wpisu, offline 41/41. Dalej po adapterze uruchomić `dotnet test tools/loop-runner/Tests/LoopTests.csproj -c Release`.
+Petla07 — wznowienie GPS i manifestu, kompilacja offline z atrapami usług sceny bez błędów. Dalej `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+Petla07 — ochrona przed starszą sesją, synchronizacja licznika rampy, 42/42 .NET, GIS 77/77. Dalej `git diff --check` oraz test dla odbioru Unity.
+Petla07 — dodano dwa przypadki PlayMode manifestu, kompilacja offline bez błędów. Odbiór po integracji 02–07 na wspólnym SHA. Przed Unity lider zajmuje slot przez `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-petla-07-s25`.
+
+codex-petla-07-scal-s25 — połączono skan firmy i wznowienie kursu, zachowano obie historie STATUS.
+Dalej: dotnet test tools/loop-runner/Tests/LoopTests.csproj -c Release -p:NuGetAudit=false
+codex-odbior-petla-unity-s25 — import Win64 exit 0, lokalnie 29319fced3. Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
