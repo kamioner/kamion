@@ -6,6 +6,13 @@
 
 ## tile-dk65-grajewo-15-s25 · DK65 Mońki – Grajewo, odcinek 15
 
+## tile-dk8-korycin-14-s25 · DK8 Katrynka → Korycin, odcinek 13 (plan d67-etap5, ADR 1015) — ZAKOŃCZONE
+
+- Krok 6. ADR 1015 (`docs/adr/1015-region-dk8-korycin-14.md`) — Proposed, do scalenia przez lidera. Dowody skopiowane do `C:\Users\matma\Documents\Claude\kamion\artifacts\tile-dk8-korycin-14-s25\` (WYNIKI.md + logi + topview 10 JPG). Ostatni sha `d43d28ff3c`.
+- ZAKRES ODDANIA: tylko `Data/Regions/dk8-korycin-14/`, `Data/SourceManifests/dk8-korycin-14-far-field.manifest.json`, ADR 1015, `docs/reports/map/dk8-korycin-14_*`, STATUS.md. Brak zmian ProjectSettings/Packages/asmdef/.meta; Nav bytes nie commitowane (ADR 0166). Brak push/merge.
+- Wynik: build zielony (testy 75 passed / 2 skipped), szwy Δ0,017/0,021 m oba kierunki, check-route OK, most 1 (way 1134603972), maxweight=8 na bocznym way 151082758, budowa 0. Odbiór playera (import Win64 + visual-qa High clear/overcast) OCZEKUJĄCY — czeka na uzgodnienie z liderem.
+- Następny krok dla lidera: `git merge --no-ff tile-dk8-korycin-14-s25`; potem import Win64: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-dk8-korycin-14-s25` → `pwsh scripts/import-region.ps1 -Region dk8-korycin-14` → `pwsh scripts/visual-qa.ps1 -Scene World_dk8-korycin-14 -Tier High -Lighting clear` i `overcast` → obejrzeć PNG → `-Release`.
+
 ## tile-dk8-korycin-14-s25 · DK8 Katrynka → Korycin, odcinek 13 (plan d67-etap5, ADR 1015)
 
 - Krok 5. Slot heavy 3/5 zajęty/zwolniony. build_world --context --refresh-restrictions exit 0 w ~491 s: 64 chunki GLB 406 MiB High / 142 MiB Low, road clearance 45097 sprawdzone violations_after 0, road consistency 0 przypadków (0 na trasie), terrain walls >0,15 m: 0, woda 12 ciał (carve bed_nodes 10031, max 3,01 m), turn_restrictions odświeżone (0 relacji), KRTG przebudowany, far_field High 54870 / Low 4899 tris. export-route: 1029 pkt / 2056 m → route_start.json. Testy budżetowe: 75 passed, 2 skipped w 84,55 s (rc 0). mesh_budget: 11 kamer, max 1 297 484 tris High (route_s0147) / 351 348 Low. Topview 10 widoków (7 skrzyżowań + oba szwy + most) obejrzane: DK8 ciągła do obu krawędzi, most way 1134603972 z barierami na pomoście, zjazdy zgodne z orto.
