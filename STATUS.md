@@ -8986,3 +8986,4 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 ## B-10705 · Przydział lornetek
 - Model z kontrolą palet i domkniętymi zakresami. Dalej `git diff --check` po dodaniu B10705Tests.
+- Dodano 6 przypadków NUnit. Następnie `dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g131-b10705-s25/proba` po przygotowaniu kopii.
