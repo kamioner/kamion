@@ -8989,3 +8989,6 @@ Następny krok — Copy-Item game/Assets/_Project/Gameplay/BrassCaseMassMatch.cs
 
 B-10901 · NUnit EditMode, 7 przypadków. Kopie modelu i CargoFit w proba.
 Następny krok — dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g133-b10901-s25\proba
+
+B-10901 · 38/38 asercji offline, 77 testów GIS OK. Unity UNVERIFIED do odbioru fali z XML.
+Następny krok dla lidera — Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g133-b10901-s25/WYNIKI.md'
