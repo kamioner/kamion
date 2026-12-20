@@ -8998,3 +8998,9 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 - Ustalone: 398 plikow audio w `game/Assets` (119 698 852 B): voice-gps 100, elevenlabs-clips 89, generated-engine 122, generated-sfx 87. Wszystkie `*.wav` to LFS, w worktree smudged (RIFF), SHA-256 liczone z tresci; krzyzowanie `gps_manifest.json` 100/100 OK, `el_manifest.json` grid engine/ebrake 32/32 OK (57 klipow SFX poza manifestem — prompty w docs/owner/ELEVENLABS-*.md).
 - Zrobione: `tools/licenses/sfx_register.py` (commit 3433622da6) — JSON + markdown + `--check`; log `artifacts/codex-audyt-fix-sfx-s25/sfx-register-run1.log`.
 - Nastepny krok: `cmd //c "C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd" -m pytest -q tools/licenses/tests/test_sfx_register.py` (nowy test, potem wklejenie wygenerowanej sekcji do docs/LICENSES.md)
+
+### codex-audyt-fix-sfx-s25 — krok 2 (2026-12-20)
+- `docs/LICENSES.md`: sekcja "Zamknięcie rejestru SFX i pozycji R-P0-2 / R-P1-1" + generowany spis per plik (markery sfx-register) — 398 wierszy, kazdy z SHA-256. Pozycje R-P0-2 (TTS, ODbL x2) i R-P1-1 (GUGiK) dopisane stanem na 2026-12-20. Blokery dystrybucji: R-P1-4 (SST SFX), R-P0-2 audio (SST TTS/Voice Design), R-P1-1 (mieszane dane), R-P0-2 odbiór per build ODbL.
+- Testy: `test_sfx_register.py` 7/7 PASSED; `sfx_register.py --check` OK (398/398 zgodne z dyskiem); `audit.py` exit 0, audio 253/253 covered 0 suspicious (2 porazki test_audit/test_stage_sources sa pre-existing na bazie — 1203 zdjecia research/podlasie).
+- Dowody: artifacts/codex-audyt-fix-sfx-s25/{sfx-register.json,sfx-register-run1.log,pytest-licenses.log,pytest-sfx-register.log,sfx-register-check.log,licenses-audit.json,licenses-audit.log}
+- Nastepny krok: testy budzetowe `cmd //c "C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd" -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
