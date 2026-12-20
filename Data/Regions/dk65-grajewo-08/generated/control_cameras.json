@@ -1,0 +1,133 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0079",
+   "look_at": [
+    921.901,
+    732.765,
+    111.779
+   ],
+   "note": "driver eye 2.5 m, control route s = 79 m of 475 m (unnamed)",
+   "pos": [
+    967.165,
+    693.338,
+    113.137
+   ],
+   "route_s_m": 79.15,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0237",
+   "look_at": [
+    815.839,
+    848.489,
+    111.546
+   ],
+   "note": "driver eye 2.5 m, control route s = 237 m of 475 m (unnamed)",
+   "pos": [
+    851.192,
+    801.047,
+    112.869
+   ],
+   "route_s_m": 237.449,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0396",
+   "look_at": [
+    799.834,
+    1005.049,
+    111.958
+   ],
+   "note": "driver eye 2.5 m, control route s = 396 m of 475 m (unnamed)",
+   "pos": [
+    804.56,
+    945.2,
+    113.011
+   ],
+   "route_s_m": 395.748,
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 260.406,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    0.0,
+    109.36
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -986.0,
+    0.0,
+    109.25
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    638.222,
+    113.013
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    996.118,
+    664.041,
+    112.923
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    84.953,
+    -1023.0,
+    113.888
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    110.494,
+    -995.923,
+    113.84
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    797.116,
+    1023.0,
+    112.938
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    801.68,
+    986.29,
+    112.935
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "dk65-grajewo-08",
+ "schema": "truck-sim-pl/control-cameras/1"
+}
