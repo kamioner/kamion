@@ -15,3 +15,10 @@ Pomiar od 23:38 czasu lokalnego. W trakcie zmienia się liczba worktree. Wznowie
 - C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g120-b9614-s25 — 6123462996 B
 - E:\kamion-wt\codex-g114-b9001-s25 — 6123082183 B
 Przerwano dalsze usuwanie na E po kolizji z innym procesem rmwt dla codex-g114-b9002-s25. Próba DryRun zgłosiła błąd Data/raw/refs. Tego katalogu nie zaliczam do wyniku.
+
+## Druga kontrola po scaleniu kolejnych gałęzi
+- D:\kamion-wt\codex-g122-b9806-s25 — 6137793206 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g122-b9809-s25 — 6137793206 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g122-b9812-s25 — 6137793206 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g123-b9906-s25 — 6137793206 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g126-b10302-s25 — 6129862901 B
