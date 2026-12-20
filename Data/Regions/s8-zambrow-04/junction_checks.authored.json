@@ -1,0 +1,60 @@
+{
+  "schema": "truck-sim-pl/junction-checks/1",
+  "provenance": "wygenerowane przez artifacts/tile-s8-zambrow-04-s25/gen_junction_checks.py z roads.graph.json + szwy.csv (d67-etap8)",
+  "junctions": [
+    {
+      "id": "seam_e_s8-zambrow-03",
+      "center_2180": [
+        744203.0,
+        590150.7
+      ],
+      "size_m": 240,
+      "note": "Szew E s8-zambrow-03 -> 04 (obie jezdnie S8, ways 519307022/743442345)"
+    },
+    {
+      "id": "seam_w_s8-zambrow-05",
+      "center_2180": [
+        742155.0,
+        589591.8
+      ],
+      "size_m": 240,
+      "note": "Szew W s8-zambrow-04 -> 05 (obie jezdnie S8, ways 1295381781/561329712)"
+    },
+    {
+      "id": "viaducts_s8_519307032_034",
+      "center_2180": [
+        742612.0,
+        589643.0
+      ],
+      "size_m": 260,
+      "note": "Wiadukty S8 (519307032 tam 20,46 m / 519307034 powrót 21,39 m) i łącznica 519307030 (17,25 m)"
+    },
+    {
+      "id": "interchange_e_merge",
+      "center_2180": [
+        742923.8,
+        589719.5
+      ],
+      "size_m": 240,
+      "note": "Włączenia po stronie E węzła (3 pasy na way 1295381783)"
+    },
+    {
+      "id": "interchange_w_merge",
+      "center_2180": [
+        742352.3,
+        589618.9
+      ],
+      "size_m": 240,
+      "note": "Włączenia po stronie W węzła (3 pasy na way 1295381781 i 561329716)"
+    },
+    {
+      "id": "interchange_south_ramp",
+      "center_2180": [
+        742630.0,
+        589520.0
+      ],
+      "size_m": 240,
+      "note": "Połączenie łącznic z drogą lokalną po stronie S (węzeł z restrykcjami)"
+    }
+  ]
+}
