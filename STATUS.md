@@ -9038,3 +9038,7 @@ Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-k
 ## codex-odbior-petla-unity-s25 · kontrola bazy
 973161b16f zawiera K-02 i 01. Brak 02–08, slot heavy zwolniony. Dowód w artifacts/codex-odbior-petla-unity-s25/ancestry.txt.
 Następnie `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+### codex-odbior-petla-unity-s25 · wynik częściowy
+GIS 77 PASS, 0 FAIL. Oferty odebrane 0/13. Unity i D105 UNVERIFIED. Raport artifacts/codex-odbior-petla-unity-s25/WYNIKI.md. Po integracji przez lidera kolejna komenda
+    pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-odbior-petla-unity-s25
