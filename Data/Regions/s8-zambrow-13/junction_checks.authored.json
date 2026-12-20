@@ -1,0 +1,50 @@
+{
+  "region": "s8-zambrow-13",
+  "junctions": [
+    {
+      "id": "seam_12_13",
+      "center_2180": [
+        730652.0,
+        584900.0
+      ],
+      "size_m": 260,
+      "note": "Szew północny s8-zambrow-12 / 13 (S8 obie jezdnie)"
+    },
+    {
+      "id": "seam_13_14",
+      "center_2180": [
+        729930.0,
+        584345.0
+      ],
+      "size_m": 260,
+      "note": "Szew zachodni s8-zambrow-13 / 14 (S8 obie jezdnie)"
+    },
+    {
+      "id": "j_north_crossing",
+      "center_2180": [
+        730820.0,
+        584770.0
+      ],
+      "size_m": 240,
+      "note": "Skrzyżowanie dróg lokalnych i przejście OSM 11498337555"
+    },
+    {
+      "id": "j_service_blind_end",
+      "center_2180": [
+        730263.9,
+        584693.5
+      ],
+      "size_m": 220,
+      "note": "Droga serwisowa przy S8 (przypadek lane_blind_end)"
+    },
+    {
+      "id": "j_s8_mid",
+      "center_2180": [
+        730260.0,
+        584630.0
+      ],
+      "size_m": 320,
+      "note": "Środkowy odcinek S8 (obie jezdnie)"
+    }
+  ]
+}
