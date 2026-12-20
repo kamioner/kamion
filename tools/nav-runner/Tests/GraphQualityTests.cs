@@ -18,7 +18,14 @@ namespace NavRunner.Tests
             var r = GraphReport.Scan(g);
             Assert.Equal(646, g.EdgeCount);
             Assert.Equal(412, r.UnnamedEdges);                 // 412 of 646 edges have no street name (service roads, arms)
-            Assert.Equal(22, r.NoTruckEdges);                  // access=no / hgv=no / emergency_access
+            Assert.Equal(17, r.NoTruckEdges);
+            Assert.Equal(5, r.HgvDestinationEdges);
+            // KRTG d29f7d2bec -> 56669ba9a8: these five edges now allow deliveries.
+            for (int edge = 152; edge <= 156; edge++)
+            {
+                Assert.True((g.EdgeFlags[edge] & RouteGraph.FlagHgvDestination) != 0);
+                Assert.True((g.EdgeFlags[edge] & RouteGraph.FlagNoTruck) == 0);
+            }
             Assert.Equal(72, r.RestrictedEdges);               // private/destination/driveway (600 s penalty)
             Assert.Equal(277, r.OnewayEdges);
             Assert.Equal(12, r.RoundaboutEdges);               // 2 rings: Putry (4) + Pamięci Bieżeństwa (8)

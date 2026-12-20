@@ -107,3 +107,8 @@ def test_index_reports_missing_families_separately(
     monkeypatch.setattr(sys, "argv", ["adr_index.py", "--check"])
     assert adr_index.main() == 0
     assert "Indeks ADR jest aktualny." in capsys.readouterr().out
+
+
+def test_repository_adr_numbers_are_unique():
+    duplicates, *_ = adr_index.numbering(adr_index.collect_adrs())
+    assert not duplicates, f"Duplicate ADR numbers: {duplicates}"

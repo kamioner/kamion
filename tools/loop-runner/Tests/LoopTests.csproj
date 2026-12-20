@@ -20,6 +20,22 @@
 
   <ItemGroup>
     <Compile Include="../../../game/Assets/_Project/Telemetry/FrameCsvFormat.cs" LinkBase="Telemetry" />
+    <Compile Include="../../../game/Assets/_Project/Core/DriveCheckpoint.cs" />
+    <Compile Include="../../../game/Assets/_Project/Core/RouteBookmark.cs" />
+    <Compile Include="../../../game/Assets/_Project/Core/SaveCohort.cs" />
+    <Compile Include="../../../game/Assets/_Project/Core/SaveVersionGate.cs" />
+    <Compile Include="../../../game/Assets/_Project/Core/Settings/UserJson.cs" />
+    <Compile Include="../../../game/Assets/_Project/Core/Settings/PcSettingsData.cs" />
+    <Compile Include="../../../game/Assets/_Project/Core/Settings/PcSettingsStore.cs" />
+    <Compile Include="../../../game/Assets/_Project/Gameplay/DeliveryFlow.cs;../../../game/Assets/_Project/Gameplay/TrailerMatch.cs" />
+    <Compile Include="../../../game/Assets/_Project/Gameplay/DeliveryLedger.cs" />
+    <Compile Include="../../../game/Assets/_Project/Gameplay/DeliveryRecovery.cs" />
+    <Compile Include="../../../game/Assets/_Project/Gameplay/DeliveryReceipt.cs" />
+    <Compile Include="../../../game/Assets/_Project/Gameplay/CompanyDirectory.cs" />
+    <Compile Include="../../../game/Assets/_Project/Gameplay/DockModes.cs" />
+    <Compile Include="../../../game/Assets/_Project/Gameplay/BackhaulIndex.cs" />
+    <Compile Include="../../../game/Assets/_Project/Gameplay/FuelQuote.cs" />
+    <Compile Include="../../../game/Assets/_Project/Gameplay/RefuelVolume.cs" />
     <Compile Include="*.cs" />
   </ItemGroup>
 

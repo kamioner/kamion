@@ -1,0 +1,96 @@
+{
+ "schema": "truck-sim-pl/junction-checks/1",
+ "provenance": "wygenerowane przez artifacts/tile-dk65-grajewo-16-s25/gen_junction_checks.py z roads.graph.json + route_endpoints.json (szwy planu d67-etap3); centres EPSG:2180. Porównanie z ortofoto GUGiK 2025 przez tools/worldgen/qa/junction_topview.py.",
+ "junctions": [
+  {
+   "id": "junc_n13501141470",
+   "center_2180": [
+    734476.566,
+    638653.757
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n13501141470 (degree 3)"
+  },
+  {
+   "id": "junc_n13501141474",
+   "center_2180": [
+    735085.67,
+    638410.479
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n13501141474 (degree 3)"
+  },
+  {
+   "id": "junc_n13501141478",
+   "center_2180": [
+    735106.877,
+    638527.528
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n13501141478 (degree 3)"
+  },
+  {
+   "id": "junc_n1929417692",
+   "center_2180": [
+    735197.201,
+    639004.191
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n1929417692 (degree 4)"
+  },
+  {
+   "id": "junc_n3172004872",
+   "center_2180": [
+    734524.846,
+    638682.515
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n3172004872 (degree 4)"
+  },
+  {
+   "id": "junc_n3172004887",
+   "center_2180": [
+    735151.677,
+    639108.069
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n3172004887 (degree 3)"
+  },
+  {
+   "id": "junc_n7081358894",
+   "center_2180": [
+    734243.227,
+    638488.692
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n7081358894 (degree 3)"
+  },
+  {
+   "id": "junc_n9073173236",
+   "center_2180": [
+    735187.727,
+    638933.27
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n9073173236 (degree 3)"
+  },
+  {
+   "id": "seam_s_dk65_23356619",
+   "center_2180": [
+    734349.7582438887,
+    638207.0
+   ],
+   "size_m": 300,
+   "note": "szew z dk65-grajewo-15, way 23356619, przecięcie planu (734349.758, 638207.000)"
+  },
+  {
+   "id": "seam_w_dk65_23356619",
+   "center_2180": [
+    733963.0,
+    639249.9291791817
+   ],
+   "size_m": 300,
+   "note": "szew z dk65-grajewo-17, way 23356619, przecięcie planu (733963.000, 639249.929)"
+  }
+ ]
+}

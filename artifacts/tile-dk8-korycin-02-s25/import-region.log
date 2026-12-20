@@ -1,0 +1,51 @@
+16 assets, 80 files, 0 problems
+PBR Medium: 245 produced files, 0 missing, 0 older than _src, 0 sets not built; 2 files skipped (not produced by build_all with current inputs: asphalt_detail_photo)
+[cab-lod0] OK C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dk8-korycin-02-s25\art-source\truck\interior\export\SM_CabInterior_LOD0.fbx
+unity: C:\Program Files\Unity\Hub\Editor\6000.3.28f1\Editor\Unity.exe -batchmode -projectPath C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dk8-korycin-02-s25\game -logFile C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dk8-korycin-02-s25\artifacts\logs\import-region-dk8-korycin-02-20261220-023630.log -buildTarget Android -quit -executeMethod Game.World.Import.RegionImporter.ImportBatch -region dk8-korycin-02 -tiers Low,High -materialTier Medium -cityBudget B
+VBCSCompilerServerWatchdog: watching VBCSCompiler (PID 29412)
+
+Aborting batchmode due to failure:
+Scripts have compiler errors.
+
+import FAILED (exit 1), log: C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dk8-korycin-02-s25\artifacts\logs\import-region-dk8-korycin-02-20261220-023630.log
+  [Licensing::Module] LicensingClient has failed validation; ignoring
+  [Licensing::Module] Error: Access token is unavailable; failed to update
+  Assets\_Project\Tests\EditMode\B3110Tests.cs(40,39): error CS1503: Argument 1: cannot convert from 'object' to 'System.Collections.IEnumerable'
+  Assets\_Project\Tests\EditMode\B3110Tests.cs(41,39): error CS1503: Argument 1: cannot convert from 'object' to 'System.Collections.IEnumerable'
+  Assets\_Project\Tests\EditMode\B3209Tests.cs(25,39): error CS1503: Argument 1: cannot convert from 'object' to 'System.Collections.IEnumerable'
+  Assets\_Project\Tests\EditMode\B7303Tests.cs(18,21): error CS0118: 'Platform' is a namespace but is used like a type
+  Assets\_Project\Tests\EditMode\B7303Tests.cs(19,21): error CS0118: 'Platform' is a namespace but is used like a type
+  Assets\_Project\Tests\EditMode\B7303Tests.cs(20,21): error CS0118: 'Platform' is a namespace but is used like a type
+  Assets\_Project\Tests\EditMode\B7303Tests.cs(21,21): error CS0118: 'Platform' is a namespace but is used like a type
+  Assets\_Project\Tests\EditMode\B7303Tests.cs(23,84): error CS1503: Argument 5: cannot convert from 'Game.Platform[]' to 'System.Collections.Generic.IReadOnlyList<Game.Gameplay.BalloonMeetBaskets.Platform>'
+  Assets\_Project\Tests\EditMode\B7303Tests.cs(33,37): error CS0118: 'Platform' is a namespace but is used like a type
+  Assets\_Project\Tests\EditMode\B7303Tests.cs(34,76): error CS1503: Argument 5: cannot convert from 'Game.Platform[]' to 'System.Collections.Generic.IReadOnlyList<Game.Gameplay.BalloonMeetBaskets.Platform>'
+  Assets\_Project\Tests\EditMode\B7303Tests.cs(35,75): error CS1503: Argument 5: cannot convert from 'Game.Platform[]' to 'System.Collections.Generic.IReadOnlyList<Game.Gameplay.BalloonMeetBaskets.Platform>'
+  Assets\_Project\Tests\EditMode\B7303Tests.cs(36,75): error CS1503: Argument 5: cannot convert from 'Game.Platform[]' to 'System.Collections.Generic.IReadOnlyList<Game.Gameplay.BalloonMeetBaskets.Platform>'
+  Assets\_Project\Tests\EditMode\B7303Tests.cs(37,76): error CS1503: Argument 5: cannot convert from 'Game.Platform[]' to 'System.Collections.Generic.IReadOnlyList<Game.Gameplay.BalloonMeetBaskets.Platform>'
+  Assets\_Project\Tests\EditMode\B7303Tests.cs(38,75): error CS1503: Argument 5: cannot convert from 'Game.Platform[]' to 'System.Collections.Generic.IReadOnlyList<Game.Gameplay.BalloonMeetBaskets.Platform>'
+  Assets\_Project\Tests\EditMode\B7303Tests.cs(44,25): error CS0118: 'Platform' is a namespace but is used like a type
+  Assets\_Project\Tests\EditMode\B7303Tests.cs(45,25): error CS0118: 'Platform' is a namespace but is used like a type
+  Assets\_Project\Tests\EditMode\B7303Tests.cs(47,54): error CS1503: Argument 5: cannot convert from 'Game.Platform[]' to 'System.Collections.Generic.IReadOnlyList<Game.Gameplay.BalloonMeetBaskets.Platform>'
+  Assets\_Project\Tests\EditMode\B7303Tests.cs(50,65): error CS1503: Argument 5: cannot convert from 'Game.Platform[]' to 'System.Collections.Generic.IReadOnlyList<Game.Gameplay.BalloonMeetBaskets.Platform>'
+  Assets\_Project\Tests\EditMode\B7303Tests.cs(51,65): error CS1503: Argument 5: cannot convert from 'Game.Platform[]' to 'System.Collections.Generic.IReadOnlyList<Game.Gameplay.BalloonMeetBaskets.Platform>'
+  Assets\_Project\Tests\EditMode\B7303Tests.cs(59,83): error CS0118: 'Platform' is a namespace but is used like a type
+  Assets\_Project\Tests\EditMode\B7303Tests.cs(59,71): error CS1503: Argument 5: cannot convert from 'Game.Platform[]' to 'System.Collections.Generic.IReadOnlyList<Game.Gameplay.BalloonMeetBaskets.Platform>'
+  Assets\_Project\Tests\EditMode\B7303Tests.cs(60,36): error CS0118: 'Platform' is a namespace but is used like a type
+  Assets\_Project\Tests\EditMode\B7303Tests.cs(61,51): error CS1503: Argument 5: cannot convert from 'Game.Platform[]' to 'System.Collections.Generic.IReadOnlyList<Game.Gameplay.BalloonMeetBaskets.Platform>'
+  Assets\_Project\Tests\EditMode\B7303Tests.cs(69,37): error CS0118: 'Platform' is a namespace but is used like a type
+  Assets\_Project\Tests\EditMode\B7303Tests.cs(71,75): error CS1503: Argument 5: cannot convert from 'Game.Platform[]' to 'System.Collections.Generic.IReadOnlyList<Game.Gameplay.BalloonMeetBaskets.Platform>'
+  Assets\_Project\Tests\EditMode\B7303Tests.cs(72,76): error CS1503: Argument 5: cannot convert from 'Game.Platform[]' to 'System.Collections.Generic.IReadOnlyList<Game.Gameplay.BalloonMeetBaskets.Platform>'
+  Assets\_Project\Tests\EditMode\B7303Tests.cs(73,76): error CS1503: Argument 5: cannot convert from 'Game.Platform[]' to 'System.Collections.Generic.IReadOnlyList<Game.Gameplay.BalloonMeetBaskets.Platform>'
+  Assets\_Project\Tests\EditMode\B7303Tests.cs(79,28): error CS0118: 'Platform' is a namespace but is used like a type
+  Assets\_Project\Tests\EditMode\B7303Tests.cs(82,25): error CS0118: 'Platform' is a namespace but is used like a type
+  Assets\_Project\Tests\EditMode\B7303Tests.cs(82,40): error CS0118: 'Platform' is a namespace but is used like a type
+  Assets\_Project\Tests\EditMode\B7303Tests.cs(82,72): error CS0118: 'Platform' is a namespace but is used like a type
+  Assets\_Project\Tests\EditMode\B7303Tests.cs(83,21): error CS0118: 'Platform' is a namespace but is used like a type
+  Assets\_Project\Tests\EditMode\B7303Tests.cs(83,52): error CS0118: 'Platform' is a namespace but is used like a type
+  Assets\_Project\Tests\EditMode\B7303Tests.cs(84,21): error CS0118: 'Platform' is a namespace but is used like a type
+  Assets\_Project\Tests\EditMode\B7303Tests.cs(87,55): error CS1503: Argument 5: cannot convert from 'Game.Platform[]' to 'System.Collections.Generic.IReadOnlyList<Game.Gameplay.BalloonMeetBaskets.Platform>'
+  Assets\_Project\Tests\EditMode\B7303Tests.cs(95,37): error CS0118: 'Platform' is a namespace but is used like a type
+  Assets\_Project\Tests\EditMode\B7303Tests.cs(96,49): error CS1503: Argument 5: cannot convert from 'Game.Platform[]' to 'System.Collections.Generic.IReadOnlyList<Game.Gameplay.BalloonMeetBaskets.Platform>'
+  Assets\_Project\Tests\EditMode\B7303Tests.cs(97,62): error CS1503: Argument 5: cannot convert from 'Game.Platform[]' to 'System.Collections.Generic.IReadOnlyList<Game.Gameplay.BalloonMeetBaskets.Platform>'
+EXIT_IMPORT=1

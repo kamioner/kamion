@@ -1929,7 +1929,7 @@ def _add_building(sectors: dict[str, SectorBuilder], b: dict, elev: BorderElevat
 
     ce, cn, _, _ = foreshorten_point(cx_raw, cy_raw, half)
     s_xy, s_h = foreshorten_scales(d_raw)
-    # ADR 0318: keep nearby buildings and the skyline; omit small distant
+    # ADR 0965: keep nearby buildings and the skyline; omit small distant
     # envelopes on Low according to their rendered size, rather than source IDs.
     # WORKING_VALUE: below 20 x 10 m after compression these repeated envelopes
     # contribute little to the silhouette, while roofs/fascias remain closed.

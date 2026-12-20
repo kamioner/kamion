@@ -111,6 +111,7 @@ namespace Game.Core.Settings
                 {
                     string key = ReadString();
                     Require(':');
+                    if (result.ContainsKey(key)) throw new FormatException("Duplicate JSON key");
                     result[key] = ReadValue(depth + 1);
                 } while (Take(','));
                 Require('}');

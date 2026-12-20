@@ -1,0 +1,78 @@
+{
+ "schema": "truck-sim-pl/junction-checks/1",
+ "provenance": "wygenerowane przez artifacts/tile-dk19-sokolka-01-s25/gen_junction_checks.py z roads.graph.json + szwy planu d67-etap9; centres EPSG:2180. Porownanie z ortofoto GUGiK 2024 przez tools/worldgen/qa/junction_topview.py.",
+ "junctions": [
+  {
+   "id": "seam_w_dk19_703484277",
+   "center_2180": [
+    779019.0,
+    603139.875
+   ],
+   "size_m": 300,
+   "note": "szew z dk8-wasilkow-03, DK19 way 703484277, plan 779019.000 603139.875"
+  },
+  {
+   "id": "seam_w_way_305194000",
+   "center_2180": [
+    779019.0,
+    602838.883
+   ],
+   "size_m": 240,
+   "note": "drugie przeciecie zachodniej granicy, way 305194000 (PLAN.md odbioru)"
+  },
+  {
+   "id": "seam_e_dk19_dual",
+   "center_2180": [
+    781067.0,
+    603235.649
+   ],
+   "size_m": 300,
+   "note": "szew z dk19-sokolka-02, jezdnie 781067.000 603228.854 / 603242.445, rozstaw 13.591 m"
+  },
+  {
+   "id": "bridge_dk19_1022405627",
+   "center_2180": [
+    779296.216,
+    603108.019
+   ],
+   "size_m": 180,
+   "note": "most DK19 way 1022405627 nad drain 266121468, 17.182 m"
+  },
+  {
+   "id": "junc_n1838303657",
+   "center_2180": [
+    779414.694,
+    603094.067
+   ],
+   "size_m": 180,
+   "note": "wezel DK19 n1838303657 (koniec mostu / poczatek w211148000)"
+  },
+  {
+   "id": "junc_n1166095500",
+   "center_2180": [
+    780746.427,
+    603103.537
+   ],
+   "size_m": 220,
+   "note": "wezel DK19 n1166095500, only_straight_on 9256198, start jezdni jednokierunkowych"
+  },
+  {
+   "id": "bridge_unclassified_207884167",
+   "center_2180": [
+    779455.091,
+    603083.301
+   ],
+   "size_m": 200,
+   "note": "wiadukt unclassified way 207884167"
+  },
+  {
+   "id": "bridge_residential_255046610",
+   "center_2180": [
+    779551.191,
+    601371.476
+   ],
+   "size_m": 160,
+   "note": "most residential way 255046610"
+  }
+ ]
+}

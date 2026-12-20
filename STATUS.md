@@ -3,6 +3,38 @@
 - Krok 1. Audyt: 15 worktree tile-podlaskie-*-s25, scalone i exit=0 są 3: tile-podlaskie-062-099-r3-s25 (E:), tile-podlaskie-063-107-r3-s25 (D:), tile-podlaskie-067-106-r3-s25 (C:). Wolne przed: C 143595552768 B, D 52860956672 B, E 6955937792 B, F 3637635444736 B. Dowody: artifacts/codex-podlasie-produkty44-s25/audit-merge.txt, before.csv.
 - Krok 2. Ponownie zweryfikowano trzy paczki na F: SHA-256, glTF 2 i KRTG. Usunięto pozostałość E:\kamion-wt\tile-podlaskie-062-099-r3-s25 oraz alias po skanie bez junctionów. Gałąź 062-099-r3 była już usunięta. Globalnego prune nie wykonano, bo wskazywał cudzy wpis. Trwa czyszczenie Library w zakończonych scalonych worktree na E:.
 - Następny krok: dokończyć `pwsh -NoProfile -Command "Set-Location -LiteralPath 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-produkty44-s25'; & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -X utf8 -B 'artifacts\codex-podlasie-produkty44-s25\clean_remaining.py'"`, potem WYNIKI.md i commit.
+- Wznowienie rundy 44. Scalono main i uzgodniono wspólny opis rund 44 i 45. Zostało 12 niescalonych kafli. Dalej `uv run --no-project python artifacts/codex-podlasie-produkty44-s25/verify_pkg.py`.
+
+## tile-dk65-grajewo-15-s25 · DK65 Mońki – Grajewo, odcinek 15
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06, ADR 0203/0166/0209/0960 i plan Data/Plans/d67-etap3/PLAN.md. Gałąź tile-dk65-grajewo-15-s25. Region definition_only, bbox [733963 636159 736011 638207], kotwica 734987 637183, powiat 2004. Brak sources.authored.json (brak pinu NMT). Junctiony Data/raw/{gugik,osm,derived} wskazują main — przed zapisem odpiąć rmdir, nie pisać do wspólnych. Cache F:\kamion-archiwum\cache-prep\dk65-grajewo-15 tylko do odczytu. ADR 0994 jeszcze nie istnieje.
+- Następny krok: pwsh -File artifacts/tile-dk65-grajewo-15-s25/stage.ps1
+- Krok 2. Staging prywatny: CheckOnly 12/12 SHA256+size zgodne z manifestami. Odpięte junctiony gugik/osm/derived (rmdir, main nietknięty). Skopiowane 12 plików z cache F: + kesz OSM pkl 101898964 B. Kafel WGS84 22.532–22.564 E, 53.537–53.557 N — wewnątrz BBOX OSM (22.19, 52.96, 23.65, 53.66). Pozostałe junctiony Data/raw nietknięte.
+- Następny krok: cmd //c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region dk65-grajewo-15
+- Krok 3. ingest rc 1 (accepted offline index). build_region --offline-index exit 0: 19 węzłów / 16 krawędzi, 13 budynków, NMT missing_samples=0 (111.48–122.18 m), orto missing_pixels=0, kotwica z=115.64 m. DK65 way 23356619: 2255.235 m, primary, maxaxleload=10, maxspeed=90, brak mostu/budowy/hgv=no. Szwy: S 735281.062 636159.000 i N 734349.758 638207.000 zgodne z planem; S→N i N→S po 3 węzły. --check-route OK. Rail Baltica w kaflu (równolegle, min 27.73 m od DK65), 2 przejazdy; rejestr bez flagi rail.
+- Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-dk65-grajewo-15-s25
+- Krok 4. build_world --context --refresh-restrictions exit 0, 426,7 s, slot heavy 4/5 zwolniony. 64 GLB 318 MiB High / 65 MiB Low. export-route 1128 pkt / 2255 m. check-route OK. Testy budżetowe 75 passed, 2 skipped, 83,50 s. route_obstacles: 0/0/1 no-surface. Topview 8 widoków obejrzane. ADR 0994. Odbiór playera oczekuje.
+- Następny krok dla lidera: uzgodnić import Win64; `pwsh scripts/import-region.ps1 -Region dk65-grajewo-15` potem visual-qa High clear/overcast.
+
+## codex-g121-b9706-s25 · B-9706 Nacisk na skrzynie
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S116.md (B-9706) oraz CargoFit.cs. Brak TableTennisCrateMass i B9706Tests.
+- Krok 2 (commit `dbff7de26d`). Zapisano `game/Assets/_Project/Gameplay/TableTennisCrateMass.cs` + `.meta` (GUID `4781bfbcad034602b720390c60b5e86f`, unikalny) oraz `game/Assets/_Project/Tests/EditMode/B9706Tests.cs` + `.meta` (GUID `829b7335dae14fdc85178db84081d09a`, unikalny), 8 przypadków NUnit. Nacisk z góry bez masy własnej skrzyni, zapas ze znakiem, raport wszystkich przeciążeń od dołu do góry, bramka `CargoFit.Check(CargoFit.Feature.Pallets, declared)` przed walidacją, `InvalidData` vs `Overloaded`, ochrona `checked` przed przepełnieniem, brak mutacji wejścia.
+- Krok 3 (weryfikacja offline, D107 — bez Unity): `dotnet build C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g121-b9706-s25\proba\Probe.csproj -c Release --nologo` → 0 błędów / 0 ostrzeżeń (`build.log`, `LangVersion=9.0`, `TreatWarningsAsErrors=true`); `dotnet ...\Probe.dll` → `TOTAL 8/8 PASS, 0 FAIL, 201 assertions` (`offline.log`, exit 0). Kopie `CargoFit.cs`, `TableTennisCrateMass.cs` i `B9706Tests.cs` zgodne SHA-256 (`sha256.txt`), GUID-y bez kolizji (`guid.log`). Testy GIS nie uruchamiano (brak zmian GIS/świata). Raport: `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g121-b9706-s25\WYNIKI.md`. Unity `UNVERIFIED` do zbiorczego odbioru fali.
+- Następny krok dla lidera: `git merge --no-ff codex-g121-b9706-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 8 przypadków `Game.Tests.EditMode.B9706Tests`).
+
+## codex-g125-b10106-s25 · B-10106 Narzutki bramkarskie według partii
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S120.md (B-10106) oraz CargoFit.cs. Wzorzec: HandballBallSize.cs + B10102Tests.cs.
+- Krok 2 (commit `88b7074816`, poprawka testu `1f3cf1e070`). Zapisano `game/Assets/_Project/Gameplay/HandballBibLots.cs` + `.meta` (GUID `948fd001026d4bfd9bee907ab40606e7`, unikalny) oraz `game/Assets/_Project/Tests/EditMode/B10106Tests.cs` + `.meta` (GUID `688d2c1919f940dca37629ed696d8325`, unikalny), 8 przypadków NUnit. Przydział w kolejności zgłoszeń z jednej najmniejszej wystarczającej partii tego samego koloru (remis po ID partii ordinal); nieudana rezerwacja zostawia pełny stan kolejnej drużynie; bramka `CargoFit.Check(CargoFit.Feature.Pallets, declared)` przed walidacją; ochrona przed przepełnieniem `checked`.
+- Krok 3 (weryfikacja offline, D107 — bez Unity): próba 1 wykryła błąd w założeniu danych testowych (`7/8 PASS, 1 FAIL`); po poprawce testu `dotnet build artifacts/codex-g125-b10106-s25/proba/Probe.csproj -c Release --no-restore` → 0 błędów / 0 ostrzeżeń (`build.log`, `LangVersion=9.0`, `TreatWarningsAsErrors=true`); `dotnet .../Probe.dll` → `TOTAL 8/8 PASS, 0 FAIL, 151 assertions` (`offline.log`, exit 0). Kopie `CargoFit.cs`, `HandballBibLots.cs` i `B10106Tests.cs` zgodne SHA-256 (`sha256.txt`), GUID-y bez kolizji (`guid.log`). GIS nie uruchamiano (brak zmian GIS/świata oraz zakaz zadań w tle w środowisku agy). Raport: `artifacts/codex-g125-b10106-s25/WYNIKI.md` (worktree + kopia w repo głównym).
+- Następny krok dla lidera: `git merge --no-ff codex-g125-b10106-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 8 przypadków `Game.Tests.EditMode.B10106Tests`; Unity UNVERIFIED do odbioru fali).
+## codex-g126-b10214-s25 · B-10214 Kaucje za łuki klubowe
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S121.md (B-10214) oraz CargoFit.cs. Wzorzec: FloorballStickBond.cs + B10210Tests.cs.
+- Krok 2 (commit `98694973b2`). Zapisano `game/Assets/_Project/Gameplay/ArcheryBowBond.cs` + `.meta` (GUID `9580ade4a8ce4731abaf24a9b2b42dfb`, unikalny) oraz `game/Assets/_Project/Tests/EditMode/B10214Tests.cs` + `.meta` (GUID `9a78e3a287104c4abb046de493cc1e0e`, unikalny), 7 przypadków NUnit. Rozliczenie kaucji do `SettleMinute` (włącznie), odrzucanie ponownego zwrotu w oknie rozliczenia, potrącenie ograniczone do kaucji łuku + `UncoveredRepairGrosze`, zachowanie sumy, bramka CargoFit przed walidacją, stabilna kolejność zdarzeń i sortowanie ordinal po `BowId`, ochrona `TryAdd` przed przepełnieniem.
+- Krok 3 (weryfikacja offline, D107 — bez Unity): `dotnet build artifacts/codex-g126-b10214-s25/proba/Probe.csproj -c Release` → 0 błędów / 0 ostrzeżeń (`build.log`, `LangVersion=9.0`, `TreatWarningsAsErrors=true`); `dotnet .../Probe.dll` → `TOTAL 7/7 PASS, 0 FAIL, 163 assertions` (`offline.log`, exit 0). Kopie `CargoFit.cs`, `ArcheryBowBond.cs` i `B10214Tests.cs` zgodne SHA-256 (`sha256.txt`), GUID-y bez kolizji (`guid.log`). GIS nie uruchamiano (brak zmian GIS/świata oraz zakaz zadań w tle w środowisku agy). Raport: `artifacts/codex-g126-b10214-s25/WYNIKI.md` (worktree + kopia w repo głównym).
+- Następny krok dla lidera: `git merge --no-ff codex-g126-b10214-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 7 przypadków `Game.Tests.EditMode.B10214Tests`; Unity UNVERIFIED do odbioru fali).
 ## codex-g123-b9905-s25 · B-9905 Kaski na rozgrzewkę
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S118.md (B-9905) oraz CargoFit.cs. Wzorzec: FloorballRinkRelease.cs + B9910Tests.cs.
@@ -8915,3 +8947,46 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 - Następny krok: `dotnet build` + `dotnet run` próby offline w `artifacts/codex-g126-b10205-s25/proba` (kopie modelu i CargoFit), logi, SHA-256, commit WIP.
 - Krok 4. Próba offline `.NET SDK 10.0.404` (`net10.0`, `LangVersion=9.0`, `TreatWarningsAsErrors=true`) w `artifacts/codex-g126-b10205-s25/proba`: `build.log` exit 0, 0 ostrzeżeń / 0 błędów (3,07 s); `offline.log` exit 0, **8/8 PASS, 124 asercje**. Kopie SHA-256 zgodne z repo (`sha256.log`), GUID-y po razie w `*.meta` (`guid.log`). WYNIKI.md: `artifacts/codex-g126-b10205-s25/WYNIKI.md` + kopia do `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g126-b10205-s25\`. Unity nie uruchamiano (D107) — UNVERIFIED do zbiorczego odbioru. Testy GIS nie uruchamiane (brak zmian GIS/świata).
 - Następny krok dla lidera: `git merge --no-ff codex-g126-b10205-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 8 przypadków `Game.Tests.EditMode.B10205Tests`).
+
+## B-9806 codex-g122-b9806-s25
+- Po fast-forward d1c55e2c34 dodano model i metadane. Hale według minimum i ID ordinal.
+- Dalej: New-Item -ItemType File game/Assets/_Project/Tests/EditMode/B9806Tests.cs
+- Dodano 6 przypadków NUnit B9806Tests i metadane.
+- Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g122-b9806-s25/proba
+- Próba .NET 6/6, 37 asercji, 0 błędów i ostrzeżeń. GUID unikalne.
+- Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+- B-9806 zakończone. GIS 77/77. Raport artifacts/codex-g122-b9806-s25/WYNIKI.md. Unity UNVERIFIED.
+- Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML dla Game.Tests.EditMode.B9806Tests, 6 przypadków).
+B-10207 | Po git merge main (f14785d2ca) dodano ArcheryGuardSlots i 6 przypadków NUnit. Próba wstępna 30/30.
+Następnie: dotnet run --project artifacts/codex-g126-b10207-s25/proba -c Release
+B-10207 | Kod ae68853ef4, offline 6/6 i 30/30 asercji, GIS 77/77. Dowody artifacts/codex-g126-b10207-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B10207Tests, 6 przypadków).
+B-10207 | Wznowienie, scalono cdbcee4660. Ponowna próba .NET 6/6, 30 asercji.
+Dalej: git diff --stat cdbcee4660 HEAD
+B-10207 | WYNIKI.md uzupełnione. Po scaleniu zgodne 3/3 kopie SHA-256, 5 plików różnicy. GIS 77/77 z pierwszego przebiegu. Unity UNVERIFIED.
+Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B10207Tests, 6 przypadków).
+
+### codex-audyt-fix-gra-s25 — Księga v2 CRC32, migracja v1, kopia, limity, blokada ustawień i odrzucanie duplikatów. Testy w toku.
+Następny krok: `Get-Content game/Assets/_Project/Vehicle/Physics/CombinationModel.cs`
+
+### codex-audyt-fix-gra-s25 — Fizyka, ograniczenie pamięci, mokry asfalt i rozpinanie. 6 z 6 prób offline zielonych.
+Następny krok: `dotnet test tools/loop-runner/Tests -c Release`
+
+### codex-audyt-fix-gra-s25 — Kurs z dwoma restartami, kopia potwierdzonej wypłaty i testy zapisu. 37 z 37 zielonych.
+Następny krok: `dotnet test tools/physics-runner/Tests -c Release`
+
+### codex-audyt-fix-gra-s25 — Odczyt przy blokadzie, retry księgi, licznik nagłówka B941 i kontrola checkpointu. 38 z 38, fizyka 456 z 456, GIS 77 z 77.
+Następny krok: `git diff HEAD~4 --check`
+
+### codex-audyt-fix-gra-s25 — Raport WYNIKI.md i trzy logi przekazane liderowi. Odbiór Unity zbiorczo D107.
+Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-audyt-fix-gra-s25`
+
+### codex-g122-b9815-s25 — Wznowienie: gałąź już scalona do main (7d6cc54cfa); potwierdzono 53 asercje offline (.NET), unikalne GUID .meta i zgodność LF z proba/. Bez zmian kodu; Unity UNVERIFIED (D107).
+Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (zbiorczy odbiór fali)
+
+## codex-g126-b10207-s25 · Wznowienie 20.12.2026 (2)
+- Scalono `main` (`11dae920404c3414595ef7aff97b07372c967397`); jedyny konflikt w `STATUS.md` rozwiązano z zachowaniem obu stron. SHA kodu bez zmian (`ae68853ef4849f900856ea33245eecb2188a055c`).
+- Zweryfikowano SHA-256 kopii w `proba/` (3/3 MATCH=True) i unikalność obu GUID-ów (`112340b6bbcc4c44bbae40d5336c636b`, `3f04366c850a41f4a4bfdc12360e6d74`) w `game/Assets/_Project/**/*.meta`.
+- Ponowna próba offline (.NET SDK `10.0.404`, `dotnet run --project artifacts/codex-g126-b10207-s25/proba -c Release --no-restore`): exit 0, `Cases 6, assertions 30` (`wznowienie-2.log`). GIS 77/77 z pierwszego przebiegu (bez powtórki). Unity `UNVERIFIED` (D107).
+- Zaktualizowano `artifacts/codex-g126-b10207-s25/WYNIKI.md` (worktree + kopia w repo głównym).
+- Następny krok dla lidera: `git merge --no-ff codex-g126-b10207-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (XML dla `Game.Tests.EditMode.B10207Tests`, 6 przypadków).

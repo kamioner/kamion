@@ -24,11 +24,13 @@ namespace TileLab
         // Validate tile sections and embedded library hash before scheduling. Inputs are
         // read-only. On failure the factory owns cleanup of any partially scheduled jobs.
         public delegate IBuild Schedule(string id, ReadOnlyMemory<byte> tile,
-            ReadOnlyMemory<byte> library, string librarySha256);
+            ReadAsset library, string librarySha256);
 
         sealed class Library
         {
-            public Task<byte[]> Data;
+            public readonly CancellationTokenSource Stop = new CancellationTokenSource();
+            public Task<FileStream> Data;
+            public int Users;
             public int References;
         }
 
@@ -48,7 +50,8 @@ namespace TileLab
         readonly Dictionary<string, Request> current = new Dictionary<string, Request>();
         readonly List<Request> pending = new List<Request>();
         readonly Schedule schedule;
-        readonly int tileLimit, libraryLimit;
+        readonly int tileLimit;
+        readonly long libraryLimit;
         bool disposed, pumping;
 
         public int LibraryCount => libraries.Count;
@@ -56,7 +59,7 @@ namespace TileLab
         public int References(string sha256) =>
             libraries.TryGetValue(sha256.ToLowerInvariant(), out var lib) ? lib.References : 0;
 
-        public KtlProvider(Schedule schedule, int maxTileBytes, int maxLibraryBytes)
+        public KtlProvider(Schedule schedule, int maxTileBytes, long maxLibraryBytes)
         {
             this.schedule = schedule ?? throw new ArgumentNullException(nameof(schedule));
             if (maxTileBytes <= 0 || maxLibraryBytes <= 0)
@@ -65,33 +68,53 @@ namespace TileLab
             libraryLimit = maxLibraryBytes;
         }
 
-        static Task<byte[]> Read(string path, int limit, CancellationToken token, string hash = null)
+        // Borrowed until the build fence completes. Call from worker threads.
+        public delegate void ReadAsset(long offset, Memory<byte> destination, CancellationToken token);
+
+        static void ReadAt(FileStream file, long offset, Memory<byte> destination, CancellationToken token)
         {
-            // Keep open, allocation and hashing off the Unity thread too.
-            return Task.Run(async () =>
+            lock (file)
             {
-                using var file = new FileStream(path, FileMode.Open, FileAccess.Read,
-                    FileShare.Read, 4096, FileOptions.Asynchronous | FileOptions.SequentialScan);
-                long size = file.Length;
-                if (size <= 0 || size > limit) throw new InvalidDataException(path);
-                var bytes = new byte[(int)size];
-                for (int offset = 0; offset < bytes.Length;)
+                if (offset < 0 || offset > file.Length - destination.Length)
+                    throw new ArgumentOutOfRangeException(nameof(offset));
+                file.Position = offset;
+                while (!destination.IsEmpty)
                 {
                     token.ThrowIfCancellationRequested();
-                    int count = await file.ReadAsync(bytes, offset, bytes.Length - offset, token)
-                        .ConfigureAwait(false);
-                    if (count == 0) throw new EndOfStreamException(path);
-                    offset += count;
+                    int n = file.Read(destination.Span.Slice(0, Math.Min(destination.Length, 65536)));
+                    if (n == 0) throw new EndOfStreamException();
+                    destination = destination.Slice(n);
                 }
-                if (hash != null)
+            }
+        }
+
+        static FileStream OpenLibrary(string path, long limit, string hash, CancellationToken token)
+        {
+            var file = File.OpenRead(path);
+            try
+            {
+                long length = file.Length;
+                if (length <= 0 || length > limit) throw new InvalidDataException(path);
+                using var sha = SHA256.Create();
+                var buffer = new byte[65536];
+                while (file.Position < length)
                 {
-                    using var sha = SHA256.Create();
-                    string actual = BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-", "");
-                    if (!String.Equals(actual, hash, StringComparison.OrdinalIgnoreCase))
-                        throw new InvalidDataException("Library SHA256 mismatch: " + path);
+                    token.ThrowIfCancellationRequested();
+                    int n = file.Read(buffer, 0, (int)Math.Min(buffer.Length, length - file.Position));
+                    if (n == 0) throw new EndOfStreamException(path);
+                    sha.TransformBlock(buffer, 0, n, null, 0);
                 }
-                return bytes;
-            }, token);
+                sha.TransformFinalBlock(Array.Empty<byte>(), 0, 0);
+                string actual = BitConverter.ToString(sha.Hash).Replace("-", "");
+                if (file.Length != length || !String.Equals(actual, hash, StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidDataException("Library SHA256 mismatch: " + path);
+                return file;
+            }
+            catch
+            {
+                file.Dispose();
+                throw;
+            }
         }
 
         void CheckThread()
@@ -101,20 +124,31 @@ namespace TileLab
             if (disposed) throw new ObjectDisposedException(nameof(KtlProvider));
         }
 
-        public void Load(string id, string tilePath, string libraryPath, string librarySha256)
+        public void Load(string id, string tilePath, string libraryPath, string librarySha256,
+            string tileLibraryId)
         {
             CheckThread();
             if (string.IsNullOrEmpty(id)) throw new ArgumentException(nameof(id));
             if (librarySha256 == null || librarySha256.Length != 64)
                 throw new ArgumentException(nameof(librarySha256));
+            // export_batch.library_digest identifies the version, not the archive contents.
+            if (tileLibraryId == null || tileLibraryId.Length != 64)
+                throw new ArgumentException(nameof(tileLibraryId));
+            var expected = new byte[32];
+            for (int i = 0; i < expected.Length; i++)
+                expected[i] = Convert.ToByte(tileLibraryId.Substring(2 * i, 2), 16);
             string hash = librarySha256.ToLowerInvariant();
-            if (!libraries.TryGetValue(hash, out var lib) || lib.Data.IsFaulted)
+            if (!libraries.TryGetValue(hash, out var lib) || lib.Data.IsFaulted || lib.Users == 0)
             {
-                lib = new Library { Data = Read(libraryPath, libraryLimit, CancellationToken.None, hash) };
+                lib = new Library();
+                var stop = lib.Stop.Token;
+                lib.Data = Task.Run(() => OpenLibrary(libraryPath, libraryLimit, hash, stop), stop);
                 libraries[hash] = lib;
             }
             var next = new Request { Id = id, Library = lib, Hash = hash };
-            next.Tile = Read(tilePath, tileLimit, next.Cancellation.Token);
+            var token = next.Cancellation.Token;
+            next.Tile = Task.Run(() => KtlReader.ReadTile(tilePath, expected, token, tileLimit), token);
+            lib.Users++;
             lib.References++;
             current.TryGetValue(id, out var old);
             current[id] = next;
@@ -134,6 +168,7 @@ namespace TileLab
         {
             r.Retired = true;
             r.Cancellation.Cancel();
+            if (--r.Library.Users == 0) r.Library.Stop.Cancel();
             if (r.Root != null) r.Root.SetActive(false);
         }
 
@@ -148,9 +183,12 @@ namespace TileLab
             if (r.Root != null) return;
             if (r.Build == null)
             {
+                if (r.Tile.IsFaulted || r.Tile.IsCanceled) r.Tile.GetAwaiter().GetResult();
+                if (r.Library.Data.IsFaulted || r.Library.Data.IsCanceled) r.Library.Data.GetAwaiter().GetResult();
                 if (!r.Tile.IsCompleted || !r.Library.Data.IsCompleted) return;
-                r.Build = factory(r.Id, r.Tile.GetAwaiter().GetResult(),
-                    r.Library.Data.GetAwaiter().GetResult(), r.Hash)
+                var file = r.Library.Data.Result;
+                r.Build = factory(r.Id, r.Tile.Result,
+                    (at, dst, token) => ReadAt(file, at, dst, token), r.Hash)
                     ?? throw new InvalidOperationException("Missing KTL build");
                 r.Tile = null;
             }
@@ -184,9 +222,14 @@ namespace TileLab
             finally
             {
                 r.Cancellation.Dispose();
-                if (--r.Library.References == 0 && libraries.TryGetValue(r.Hash, out var cached)
-                    && cached == r.Library)
-                    libraries.Remove(r.Hash);
+                if (--r.Library.References == 0)
+                {
+                    if (libraries.TryGetValue(r.Hash, out var cached) && cached == r.Library)
+                        libraries.Remove(r.Hash);
+                    r.Library.Stop.Dispose();
+                    if (r.Library.Data.Status == TaskStatus.RanToCompletion)
+                        r.Library.Data.Result.Dispose();
+                }
             }
         }
 

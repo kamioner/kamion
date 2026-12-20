@@ -68,6 +68,7 @@ namespace Game.World
         [Serializable]
         public struct Closure
         {
+            public string seamKey;
             public UnityEngine.Vector3 localPos;
             public float headingDeg;
             public Game.World.Streaming.TileSide exitSide;

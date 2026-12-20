@@ -1,0 +1,69 @@
+{
+ "schema": "truck-sim-pl/junction-checks/1",
+ "provenance": "wygenerowane przez artifacts/tile-dk19-sokolka-04-s25/gen_junction_checks.py z roads.graph.json + szwow planu d67-etap9 + OSM S19/wiadukt; centres EPSG:2180. Porownanie z ortofoto GUGiK 2024 przez tools/worldgen/qa/junction_topview.py.",
+ "junctions": [
+  {
+   "id": "junc_n2514964614",
+   "center_2180": [
+    783030.073,
+    606956.426
+   ],
+   "size_m": 160,
+   "note": "wezel DK19 n2514964614 (degree 2, zmiana maxspeed 90/70)"
+  },
+  {
+   "id": "junc_n14076460738",
+   "center_2180": [
+    782740.851,
+    607180.294
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n14076460738 (degree 3, drogi lokalne NE)"
+  },
+  {
+   "id": "junc_n14076460739",
+   "center_2180": [
+    782757.198,
+    607179.247
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n14076460739 (degree 3, drogi lokalne NE)"
+  },
+  {
+   "id": "junc_n9308728062",
+   "center_2180": [
+    782944.704,
+    607293.234
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n9308728062 (degree 3, drogi lokalne NE)"
+  },
+  {
+   "id": "seam_03_04",
+   "center_2180": [
+    782389.538,
+    605439.0
+   ],
+   "size_m": 180,
+   "note": "szew planu 03->04, wezel Bw815064940:2097643584-2514964614:0s"
+  },
+  {
+   "id": "seam_04_05",
+   "center_2180": [
+    783115.0,
+    607095.243
+   ],
+   "size_m": 200,
+   "note": "szew planu 04->05 + przeciecie S19 construction way 781124031 (783114.32, 607094.16)"
+  },
+  {
+   "id": "s19_viaduct",
+   "center_2180": [
+    782787.827,
+    606403.166
+   ],
+   "size_m": 220,
+   "note": "OSM 1547623018 bridge=viaduct landuse=construction; przeciecia z DK19 782780.832,606386.182 i 782794.822,606420.149"
+  }
+ ]
+}

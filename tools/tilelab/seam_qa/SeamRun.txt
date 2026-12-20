@@ -1,0 +1,247 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using UnityEngine;
+
+public class SeamRun : MonoBehaviour
+{
+    [Serializable] class Cam { public string id; public float[] pos; public float yaw; public float pitch; public float fov; }
+    [Serializable] class Road { public int id; public string highway; public float width_m; public float[] coords_e; public float[] coords_n; }
+    [Serializable] class Roads { public Road[] ktl; public Road[] scene; }
+    [Serializable] class Meta { public string pair; public float[] origin_en; public int n; public float step_m; public float hmin; public float hmax; }
+
+    string lab, output;
+    public Material roadMat, dirtMat, groundMat;
+    public Texture2D grassTex, asphaltTex;
+    Light sun;
+    Camera cam;
+
+    void Awake()
+    {
+        var args = Environment.GetCommandLineArgs();
+        int i = Array.IndexOf(args, "-seamLab");
+        lab = args[i + 1];
+        output = args[i + 2];
+        Directory.CreateDirectory(output);
+    }
+
+    IEnumerator Start()
+    {
+        int high = Array.IndexOf(QualitySettings.names, "High");
+        if (high >= 0) QualitySettings.SetQualityLevel(high, true);
+        QualitySettings.vSyncCount = 0;
+        Application.targetFrameRate = -1;
+        if (!roadMat || !dirtMat || !groundMat || !grassTex || !asphaltTex)
+            throw new Exception("missing lab materials");
+        roadMat.mainTexture = asphaltTex;
+        roadMat.color = new Color(0.55f, 0.55f, 0.56f);
+        dirtMat.color = new Color(0.42f, 0.38f, 0.30f);
+        groundMat.mainTexture = grassTex;
+        groundMat.mainTextureScale = new Vector2(160f, 160f);
+        cam = new GameObject("Camera").AddComponent<Camera>();
+        cam.nearClipPlane = 0.3f;
+        cam.farClipPlane = 4500f;
+        sun = new GameObject("Sun").AddComponent<Light>();
+        sun.type = LightType.Directional;
+        sun.shadows = LightShadows.Soft;
+        sun.transform.rotation = Quaternion.Euler(42f, 135f, 0f);
+        foreach (string pair in new[] { "knyszyn", "zabiele" })
+        {
+            foreach (string mode in new[] { "before", "after" })
+            {
+                yield return CapturePair(pair, mode);
+            }
+        }
+        Application.Quit();
+    }
+
+    void Update()
+    {
+        if (Time.realtimeSinceStartup > 600f) Application.Quit(2);
+    }
+
+    float[,] LoadHeights(string path, int n)
+    {
+        var raw = File.ReadAllBytes(path);
+        var z = new float[n, n];
+        for (int row = 0; row < n; row++)
+        {
+            int src = row * n * 4;
+            int unityZ = n - 1 - row;
+            for (int col = 0; col < n; col++)
+                z[unityZ, col] = BitConverter.ToSingle(raw, src + col * 4);
+        }
+        return z;
+    }
+
+    void MakeTerrain(string name, float[,] h, float x0, float hmin, float hmax, int n)
+    {
+        var verts = new Vector3[n * n];
+        var uvs = new Vector2[n * n];
+        for (int z = 0; z < n; z++)
+        {
+            for (int x = 0; x < n; x++)
+            {
+                int i = z * n + x;
+                verts[i] = new Vector3(x0 + x * 2f, h[z, x], z * 2f);
+                uvs[i] = new Vector2(x / (float)(n - 1), z / (float)(n - 1));
+            }
+        }
+        var idx = new int[(n - 1) * (n - 1) * 6];
+        int t = 0;
+        for (int z = 0; z < n - 1; z++)
+        {
+            for (int x = 0; x < n - 1; x++)
+            {
+                int i = z * n + x;
+                idx[t++] = i; idx[t++] = i + n; idx[t++] = i + 1;
+                idx[t++] = i + 1; idx[t++] = i + n; idx[t++] = i + n + 1;
+            }
+        }
+        var mesh = new Mesh { indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };
+        mesh.vertices = verts;
+        mesh.uv = uvs;
+        mesh.triangles = idx;
+        mesh.RecalculateNormals();
+        mesh.RecalculateBounds();
+        var go = new GameObject(name);
+        go.AddComponent<MeshFilter>().sharedMesh = mesh;
+        go.AddComponent<MeshRenderer>().sharedMaterial = groundMat;
+    }
+
+    float Sample(float[,] h, int n, float x, float zSouth)
+    {
+        float fx = Mathf.Clamp(x / 2f, 0, n - 1.001f);
+        float fz = Mathf.Clamp(zSouth / 2f, 0, n - 1.001f);
+        int x0 = (int)fx, z0 = (int)fz;
+        float tx = fx - x0, tz = fz - z0;
+        float a = h[z0, x0], b = h[z0, x0 + 1], c = h[z0 + 1, x0], d = h[z0 + 1, x0 + 1];
+        return (1 - tz) * ((1 - tx) * a + tx * b) + tz * ((1 - tx) * c + tx * d);
+    }
+
+    void AddRoads(Roads roads, float[,] ktl, float[,] scene, Meta meta, Transform parent)
+    {
+        if (roads.ktl != null) foreach (var road in roads.ktl) Ribbon(road, ktl, scene, meta, parent, true);
+        if (roads.scene != null) foreach (var road in roads.scene) Ribbon(road, ktl, scene, meta, parent, false);
+    }
+
+    void Ribbon(Road road, float[,] ktl, float[,] scene, Meta meta, Transform parent, bool fromKtl)
+    {
+        if (road.coords_e == null || road.coords_e.Length < 2) return;
+        int n = meta.n;
+        float originE = meta.origin_en[0], originN = meta.origin_en[1];
+        var verts = new List<Vector3>();
+        var uvs = new List<Vector2>();
+        var idx = new List<int>();
+        float dist = 0f;
+        float half = Mathf.Max(1.6f, road.width_m * 0.5f);
+        int count = road.coords_e.Length;
+        for (int i = 0; i < count; i++)
+        {
+            float e = road.coords_e[i], north = road.coords_n[i];
+            float x = e - originE, z = north - originN;
+            Vector3 dir;
+            if (i == 0) dir = new Vector3(road.coords_e[1] - e, 0, road.coords_n[1] - north);
+            else if (i == count - 1) dir = new Vector3(e - road.coords_e[i - 1], 0, north - road.coords_n[i - 1]);
+            else dir = new Vector3(road.coords_e[i + 1] - road.coords_e[i - 1], 0, road.coords_n[i + 1] - road.coords_n[i - 1]);
+            if (dir.sqrMagnitude < 1e-6f) dir = Vector3.forward;
+            dir.Normalize();
+            var side = new Vector3(-dir.z, 0, dir.x) * half;
+            float y;
+            if (fromKtl || e < originE + 2048f)
+                y = Sample(ktl, n, Mathf.Clamp(x, 0, 2048f), z) + 0.35f;
+            else
+                y = Sample(scene, n, Mathf.Clamp(x - 2048f, 0, 2048f), z) + 0.35f;
+            if (i > 0)
+                dist += Vector2.Distance(new Vector2(road.coords_e[i - 1], road.coords_n[i - 1]), new Vector2(e, north));
+            verts.Add(new Vector3(x, y, z) - side);
+            verts.Add(new Vector3(x, y, z) + side);
+            uvs.Add(new Vector2(0, dist / 8f));
+            uvs.Add(new Vector2(1, dist / 8f));
+            if (i > 0)
+            {
+                int b = (i - 1) * 2;
+                idx.Add(b); idx.Add(b + 2); idx.Add(b + 1);
+                idx.Add(b + 1); idx.Add(b + 2); idx.Add(b + 3);
+            }
+        }
+        var mesh = new Mesh { indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };
+        mesh.SetVertices(verts);
+        mesh.SetUVs(0, uvs);
+        mesh.SetTriangles(idx, 0);
+        mesh.RecalculateNormals();
+        var go = new GameObject("road-" + road.id);
+        go.transform.SetParent(parent, false);
+        go.AddComponent<MeshFilter>().sharedMesh = mesh;
+        var rend = go.AddComponent<MeshRenderer>();
+        bool paved = road.highway != "track" && road.highway != "path" && road.highway != "footway";
+        rend.sharedMaterial = paved ? roadMat : dirtMat;
+    }
+
+    IEnumerator CapturePair(string pair, string mode)
+    {
+        foreach (var name in new[] { "KTL", "SCENE", "Roads" })
+        {
+            var old = GameObject.Find(name);
+            if (old) Destroy(old);
+        }
+        var holder = GameObject.Find("Roads");
+        if (holder) Destroy(holder);
+        yield return null;
+        string dir = Path.Combine(lab, "lab", pair);
+        var meta = JsonUtility.FromJson<Meta>(File.ReadAllText(Path.Combine(dir, "meta.json")));
+        var ktl = LoadHeights(Path.Combine(dir, mode == "before" ? "ktl_before.f32" : "ktl_after.f32"), meta.n);
+        var scene = LoadHeights(Path.Combine(dir, "scene.f32"), meta.n);
+        MakeTerrain("KTL", ktl, 0f, meta.hmin, meta.hmax, meta.n);
+        MakeTerrain("SCENE", scene, 2048f, meta.hmin, meta.hmax, meta.n);
+        holder = new GameObject("Roads");
+        var roads = JsonUtility.FromJson<Roads>(File.ReadAllText(Path.Combine(dir, mode == "before" ? "roads_before.json" : "roads_after.json")));
+        int nk = roads.ktl == null ? -1 : roads.ktl.Length;
+        int ns = roads.scene == null ? -1 : roads.scene.Length;
+        Debug.Log($"roads {pair} {mode} ktl={nk} scene={ns}");
+        if (nk <= 0 || ns <= 0) throw new Exception("roads json");
+        AddRoads(roads, ktl, scene, meta, holder.transform);
+        var cams = JsonHelper.FromJsonArray<Cam>(File.ReadAllText(Path.Combine(dir, mode == "before" ? "cameras_before.json" : "cameras_after.json")));
+        foreach (string weather in new[] { "clear", "overcast" })
+        {
+            bool clear = weather == "clear";
+            sun.intensity = clear ? 1.15f : 0.32f;
+            sun.color = clear ? new Color(1f, 0.96f, 0.90f) : new Color(0.82f, 0.84f, 0.86f);
+            cam.clearFlags = CameraClearFlags.SolidColor;
+            cam.backgroundColor = clear ? new Color(0.55f, 0.70f, 0.84f) : new Color(0.66f, 0.68f, 0.70f);
+            RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
+            RenderSettings.ambientLight = Color.white * (clear ? 0.38f : 0.62f);
+            RenderSettings.fog = true;
+            RenderSettings.fogColor = cam.backgroundColor;
+            RenderSettings.fogMode = FogMode.Linear;
+            RenderSettings.fogStartDistance = 400f;
+            RenderSettings.fogEndDistance = 2800f;
+            foreach (var c in cams)
+            {
+                cam.transform.position = new Vector3(c.pos[0], c.pos[1], c.pos[2]);
+                cam.transform.rotation = Quaternion.Euler(c.pitch, c.yaw, 0f);
+                cam.fieldOfView = c.fov;
+                for (int i = 0; i < 8; i++) yield return null;
+                string name = $"{mode}-{pair}-{weather}-{c.id}.png";
+                ScreenCapture.CaptureScreenshot(Path.Combine(output, name));
+                for (int i = 0; i < 12; i++) yield return null;
+            }
+        }
+        File.WriteAllText(Path.Combine(output, $"{mode}-{pair}.txt"),
+            string.Format(CultureInfo.InvariantCulture, "tier={0} screen={1}x{2} gpu={3} cams={4}",
+                QualitySettings.names[QualitySettings.GetQualityLevel()], Screen.width, Screen.height,
+                SystemInfo.graphicsDeviceName, cams.Length));
+    }
+}
+
+public static class JsonHelper
+{
+    public static T[] FromJsonArray<T>(string json)
+    {
+        string wrap = "{\"items\":" + json + "}";
+        return JsonUtility.FromJson<Wrapper<T>>(wrap).items;
+    }
+    [Serializable] class Wrapper<T> { public T[] items; }
+}

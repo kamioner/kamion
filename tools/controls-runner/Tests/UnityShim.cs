@@ -42,8 +42,15 @@ namespace UnityEngine
         public static bool Approximately(float a, float b) => Math.Abs(b - a) < Math.Max(1E-06f * Math.Max(Math.Abs(a), Math.Abs(b)), Epsilon * 8f);
     }
 
+    public struct Color
+    {
+        public float r, g, b, a;
+        public Color(float r, float g, float b, float a) => (this.r, this.g, this.b, this.a) = (r, g, b, a);
+    }
+
     public struct Vector2
     {
+        public static Vector2 LerpUnclamped(Vector2 a, Vector2 b, float t) => new Vector2(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t);
         public float x, y;
         public Vector2(float x, float y) { this.x = x; this.y = y; }
         public float magnitude => (float)Math.Sqrt(x * x + y * y);

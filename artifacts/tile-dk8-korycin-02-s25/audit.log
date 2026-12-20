@@ -1,0 +1,399 @@
+[fetch_osm] cached: C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dk8-korycin-02-s25\Data\raw\osm\podlaskie-261108.osm.pbf
+{
+ "region": "dk8-korycin-02",
+ "bbox": [
+  774923,
+  603391,
+  776971,
+  605439
+ ],
+ "seams": {
+  "E_do_dk8-korycin-01": {
+   "plan_point": [
+    776971.0,
+    604291.6
+   ],
+   "ways_dk8-korycin-02": [
+    208063104,
+    266117819,
+    808947563
+   ],
+   "ways_dk8-korycin-01": [
+    208063104,
+    266117819,
+    808947563
+   ],
+   "same_ways_both_sides": true,
+   "attrs_match_per_way": {
+    "208063104": true,
+    "808947563": true,
+    "266117819": true
+   },
+   "seam_nodes_02": [
+    [
+     776971.0,
+     604103.7
+    ],
+    [
+     776971.0,
+     604291.6
+    ],
+    [
+     776971.0,
+     604735.0
+    ]
+   ],
+   "seam_nodes_01": [
+    [
+     776971.0,
+     604103.7
+    ],
+    [
+     776971.0,
+     604291.6
+    ],
+    [
+     776971.0,
+     604735.0
+    ]
+   ],
+   "matching_seam_nodes": [
+    [
+     776971.0,
+     604103.7
+    ],
+    [
+     776971.0,
+     604291.6
+    ],
+    [
+     776971.0,
+     604735.0
+    ]
+   ],
+   "edges_02": [
+    {
+     "highway": "residential",
+     "lanes": 2,
+     "oneway": "no",
+     "osm_way": 208063104,
+     "bridge": null,
+     "maxweight": null,
+     "maxaxleload": null,
+     "hgv": null,
+     "maxheight": null
+    },
+    {
+     "highway": "unclassified",
+     "lanes": 2,
+     "oneway": "no",
+     "osm_way": 266117819,
+     "bridge": null,
+     "maxweight": null,
+     "maxaxleload": null,
+     "hgv": null,
+     "maxheight": null
+    },
+    {
+     "highway": "trunk",
+     "lanes": 2,
+     "oneway": "no",
+     "ref": "8",
+     "osm_way": 808947563,
+     "bridge": null,
+     "maxweight": null,
+     "maxaxleload": "11.5",
+     "hgv": null,
+     "maxheight": null
+    }
+   ],
+   "edges_01": [
+    {
+     "highway": "residential",
+     "lanes": 2,
+     "oneway": "no",
+     "osm_way": 208063104,
+     "bridge": null,
+     "maxweight": null,
+     "maxaxleload": null,
+     "hgv": null,
+     "maxheight": null
+    },
+    {
+     "highway": "unclassified",
+     "lanes": 2,
+     "oneway": "no",
+     "osm_way": 266117819,
+     "bridge": null,
+     "maxweight": null,
+     "maxaxleload": null,
+     "hgv": null,
+     "maxheight": null
+    },
+    {
+     "highway": "trunk",
+     "lanes": 2,
+     "oneway": "no",
+     "ref": "8",
+     "osm_way": 808947563,
+     "bridge": null,
+     "maxweight": null,
+     "maxaxleload": "11.5",
+     "hgv": null,
+     "maxheight": null
+    }
+   ],
+   "note": "oba kierunki: graf kierunkowy (oneway) — przejazd do i z s¹siada po tych samych way (check-route 7 wêz³ów)"
+  },
+  "N_do_dk8-korycin-03": {
+   "plan_point": [
+    776608.1,
+    605439.0
+   ],
+   "ways_dk8-korycin-02": [
+    337082099
+   ],
+   "seam_nodes_02": [
+    [
+     776608.1,
+     605439.0
+    ]
+   ],
+   "edges_02": [
+    {
+     "highway": "trunk",
+     "lanes": 2,
+     "oneway": "no",
+     "ref": "8",
+     "osm_way": 337082099,
+     "bridge": null,
+     "maxweight": null,
+     "maxaxleload": "11.5",
+     "hgv": null,
+     "maxheight": null
+    }
+   ],
+   "neighbour_built": false,
+   "note": "dk8-korycin-03 definition_only — porównanie po obu stronach po jego buildzie (kolejnoœæ kolejki)"
+  }
+ },
+ "hgv": {
+  "limit_edges_in_graph": [
+   {
+    "osm_way": 337082099,
+    "highway": "trunk",
+    "ref": "8",
+    "maxaxleload": "11.5"
+   },
+   {
+    "osm_way": 337082108,
+    "highway": "trunk",
+    "ref": "8",
+    "maxaxleload": "11.5"
+   },
+   {
+    "osm_way": 808947563,
+    "highway": "trunk",
+    "ref": "8",
+    "maxaxleload": "11.5"
+   },
+   {
+    "osm_way": 808947564,
+    "highway": "trunk",
+    "ref": "8",
+    "maxaxleload": "11.5"
+   }
+  ],
+  "turn_restriction_relations": 0,
+  "note": "brak relacji restriction w OSM dla kafla; zakazy drogowe tylko tagami na way (hgv.csv planu)",
+  "tagged_ways_in_tile_bbox": [
+   {
+    "osm_id": 337082099,
+    "highway": "trunk",
+    "ref": "8",
+    "maxaxleload": "11.5"
+   },
+   {
+    "osm_id": 337082108,
+    "highway": "trunk",
+    "ref": "8",
+    "maxaxleload": "11.5"
+   },
+   {
+    "osm_id": 808947563,
+    "highway": "trunk",
+    "ref": "8",
+    "maxaxleload": "11.5"
+   },
+   {
+    "osm_id": 808947564,
+    "highway": "trunk",
+    "ref": "8",
+    "maxaxleload": "11.5"
+   }
+  ]
+ },
+ "bridges": [],
+ "construction": [],
+ "route": {
+  "endpoints_snapped": [
+   {
+    "plan": [
+     776971.0,
+     604291.6
+    ],
+    "node": [
+     776971.0,
+     604291.6
+    ],
+    "dist_m": 0.01
+   },
+   {
+    "plan": [
+     776855.4,
+     604575.4
+    ],
+    "node": [
+     776786.5,
+     604744.4
+    ],
+    "dist_m": 182.49
+   },
+   {
+    "plan": [
+     776733.7,
+     604856.3
+    ],
+    "node": [
+     776760.2,
+     604807.1
+    ],
+    "dist_m": 55.96
+   },
+   {
+    "plan": [
+     776607.8,
+     605132.8
+    ],
+    "node": [
+     776702.4,
+     604909.5
+    ],
+    "dist_m": 242.48
+   },
+   {
+    "plan": [
+     776608.1,
+     605439.0
+    ],
+    "node": [
+     776608.1,
+     605439.0
+    ],
+    "dist_m": 0.04
+   }
+  ],
+  "route_start_points": 1103,
+  "route_start_length_m": 2204.37,
+  "check_route": "OK (7 wêz³ów) — build_world --check-route"
+ },
+ "osm_coverage": {
+  "pbf_header_bbox_wgs84_wsen": [
+   21.58465,
+   52.27112,
+   24.31467,
+   55.08646
+  ],
+  "tile_corners_wgs84": [
+   [
+    23.12021,
+    53.22443
+   ],
+   [
+    23.15081,
+    53.22337
+   ],
+   [
+    23.15259,
+    53.24174
+   ],
+   [
+    23.12197,
+    53.2428
+   ]
+  ],
+  "tile_inside_pbf_header": true,
+  "pbf_sha256": "0ff26cd42f175a5711c69b6d3087a9dcd3bb93367eda16809c75a11ce6c3869d"
+ },
+ "osm_seam_crossings": {
+  "E_x=776971": [
+   {
+    "osm_id": 208063120,
+    "highway": "track",
+    "ref": null,
+    "x": 776971.0,
+    "y": 603772.1
+   },
+   {
+    "osm_id": 208063104,
+    "highway": "residential",
+    "ref": null,
+    "x": 776971.0,
+    "y": 604103.7
+   },
+   {
+    "osm_id": 808947563,
+    "highway": "trunk",
+    "ref": "8",
+    "x": 776971.0,
+    "y": 604291.6
+   },
+   {
+    "osm_id": 785218506,
+    "highway": "track",
+    "ref": null,
+    "x": 776971.0,
+    "y": 604340.0
+   },
+   {
+    "osm_id": 266117819,
+    "highway": "unclassified",
+    "ref": null,
+    "x": 776971.0,
+    "y": 604735.0
+   }
+  ],
+  "N_y=605439": [
+   {
+    "osm_id": 1568619587,
+    "highway": "path",
+    "ref": null,
+    "x": 774940.4,
+    "y": 605439.0
+   },
+   {
+    "osm_id": 561071899,
+    "highway": "track",
+    "ref": null,
+    "x": 775344.1,
+    "y": 605439.0
+   },
+   {
+    "osm_id": 208063124,
+    "highway": "track",
+    "ref": null,
+    "x": 775479.0,
+    "y": 605439.0
+   },
+   {
+    "osm_id": 337082099,
+    "highway": "trunk",
+    "ref": "8",
+    "x": 776608.1,
+    "y": 605439.0
+   }
+  ]
+ },
+ "bridges_graph": []
+}
+EXIT_AUDIT=0

@@ -1,0 +1,157 @@
+{
+ "bodies": [
+  {
+   "area_m2": 13983,
+   "kind": "woda płynąca",
+   "name": "Kumiałka",
+   "src": "bdot10k:OT_PTWP_A:2ED380AA-5B62-5AC4-E053-CA2BA8C0AB34:0"
+  },
+  {
+   "area_m2": 768,
+   "kind": "woda stojąca",
+   "name": null,
+   "src": "bdot10k:OT_PTWP_A:2ED380AA-5F32-5AC4-E053-CA2BA8C0AB34:0"
+  },
+  {
+   "area_m2": 632,
+   "kind": "woda stojąca",
+   "name": null,
+   "src": "bdot10k:OT_PTWP_A:2ED380AA-5F34-5AC4-E053-CA2BA8C0AB34:0"
+  },
+  {
+   "area_m2": 628,
+   "kind": "woda stojąca",
+   "name": null,
+   "src": "bdot10k:OT_PTWP_A:2ED380AA-5F84-5AC4-E053-CA2BA8C0AB34:0"
+  },
+  {
+   "area_m2": 243,
+   "kind": "woda stojąca",
+   "name": null,
+   "src": "bdot10k:OT_PTWP_A:2ED380AA-5F85-5AC4-E053-CA2BA8C0AB34:0"
+  },
+  {
+   "area_m2": 548,
+   "kind": "water",
+   "name": null,
+   "src": "osm:way/942343379:0"
+  }
+ ],
+ "carve": {
+  "bank_nodes_lowered": 15939,
+  "bed_lowered_m_max": 2.2,
+  "bed_nodes": 16264,
+  "lip_nodes_raised": 583,
+  "water_nodes_kept_by_road": 0
+ },
+ "profiles": [
+  {
+   "kind": "river",
+   "len_m": 2292,
+   "level_first_m": 124.37,
+   "level_last_m": 121.84,
+   "name": "Kumiałka",
+   "raw_min_max_m": [
+    121.84,
+    124.37
+   ],
+   "reversed": false,
+   "src": "osm:way/250614687:0",
+   "stations": 459
+  },
+  {
+   "kind": "river",
+   "len_m": 151,
+   "level_first_m": 122.14,
+   "level_last_m": 121.85,
+   "name": "Kumiałka",
+   "raw_min_max_m": [
+    121.84,
+    122.14
+   ],
+   "reversed": false,
+   "src": "bdot10k:OT_SWRS_L:2ED380AB-9922-5AC4-E053-CA2BA8C0AB34:0",
+   "stations": 31
+  },
+  {
+   "kind": "river",
+   "len_m": 2141,
+   "level_first_m": 124.29,
+   "level_last_m": 122.17,
+   "name": "Kumiałka",
+   "raw_min_max_m": [
+    122.17,
+    124.35
+   ],
+   "reversed": false,
+   "src": "bdot10k:OT_SWRS_L:2ED380AB-9A51-5AC4-E053-CA2BA8C0AB34:0",
+   "stations": 429
+  }
+ ],
+ "region": "dk8-korycin-18",
+ "schema": "truck-sim-pl/water-qa/1",
+ "seams": [
+  {
+   "edge": "W",
+   "level_m": 121.827,
+   "nodes": 10,
+   "own_m": [
+    121.842,
+    121.851
+   ]
+  },
+  {
+   "edge": "S",
+   "level_m": 124.342,
+   "nodes": 9,
+   "own_m": [
+    124.3,
+    124.329
+   ]
+  }
+ ],
+ "sheet": {
+  "area_m2": 24769,
+  "triangles": 9955
+ },
+ "shore": {
+  "bar_nodes": 895,
+  "bay_nodes": 3435
+ },
+ "skipped": [],
+ "still_levels": [
+  {
+   "at_local_en": [
+    -702.8,
+    962.0
+   ],
+   "level_m": 124.93,
+   "nodes": 832
+  },
+  {
+   "at_local_en": [
+    93.2,
+    902.4
+   ],
+   "level_m": 133.31,
+   "nodes": 291
+  },
+  {
+   "at_local_en": [
+    -671.8,
+    -5.0
+   ],
+   "level_m": 123.61,
+   "nodes": 695
+  },
+  {
+   "at_local_en": [
+    86.6,
+    -723.6
+   ],
+   "level_m": 124.43,
+   "nodes": 708
+  }
+ ],
+ "water_nodes": 19283
+}

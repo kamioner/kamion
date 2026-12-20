@@ -20,7 +20,7 @@ param(
     # Private copy of Data/raw/derived instead of the junction (parallel world builds of the same region in two
     # worktrees would otherwise overwrite each other in main).
     [switch]$CopyDerived,
-    [string]$Drive = $(if ($env:KAMION_WT_DRIVE) { $env:KAMION_WT_DRIVE } else { $m = @("C","D","E") | Sort-Object { (Get-PSDrive $_).Free } -Descending | Select-Object -First 1; if ($m -eq "C") { "" } else { $m } })
+    [string]$Drive = $(if ($env:KAMION_WT_DRIVE) { $env:KAMION_WT_DRIVE } else { $m = @("C","D") | Sort-Object { (Get-PSDrive $_).Free } -Descending | Select-Object -First 1; if ($m -eq "C") { "" } else { $m } })
 )
 function Copy-WorktreeDirectory([string]$root, [string]$wt, [string]$c) {
     $src = Join-Path $root $c
@@ -82,7 +82,7 @@ if ($Drive) {
     if (Get-Item -LiteralPath $wt -Force -ErrorAction SilentlyContinue) { throw "worktree path exists: $wt" }
 }
 
-git -C $root worktree add -q $wt -b $Name $Base
+git -c windows.appendAtomically=false -C $root worktree add -q $wt -b $Name $Base
 if ($LASTEXITCODE) { throw "git worktree add failed" }
 if ($Drive) {
     New-Item -ItemType Directory -Path $aliases -Force | Out-Null

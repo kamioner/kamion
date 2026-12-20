@@ -1,0 +1,52 @@
+{
+ "by_source": {
+  "skirt:j:road_gravel": 2
+ },
+ "count": 2,
+ "cycle_retaining": {
+  "faces": 123,
+  "max_face_dz_m": 0.714
+ },
+ "max_m": 0.466,
+ "p99_m": 0.463,
+ "skirt_area": [
+  {
+   "e": 0.4,
+   "exposed_m2": 2.346,
+   "mat": "road_gravel",
+   "max_h": 0.466,
+   "n": -756.5,
+   "points": 2,
+   "run_m": 15.875,
+   "src": "j:n10217166407",
+   "visible": true
+  }
+ ],
+ "sliver_m2": 0.02,
+ "thin_steep_faces_skipped": 7,
+ "thresh_m": 0.15,
+ "verge_strips": {
+  "max_m": 0.0,
+  "skirt": 0,
+  "steep_grass": 0,
+  "worst": []
+ },
+ "worst": [
+  {
+   "e": 0.6,
+   "h": 0.466,
+   "kind": "skirt",
+   "mat": "road_gravel",
+   "n": -756.1,
+   "src": "j:n10217166407"
+  },
+  {
+   "e": 0.4,
+   "h": 0.221,
+   "kind": "skirt",
+   "mat": "road_gravel",
+   "n": -756.5,
+   "src": "j:n10217166407"
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "schema": "truck-sim-pl/junction-checks/1",
+ "provenance": "wygenerowane przez artifacts/tile-dk8-korycin-08-s25/gen_junction_checks.py z roads.graph.json + route_endpoints.json (szwy planu d67-etap5); centres EPSG:2180. Porownanie z ortofoto GUGiK 2024 przez tools/worldgen/qa/junction_topview.py.",
+ "junctions": [
+  {
+   "id": "junc_n1639233749",
+   "center_2180": [
+    774438.66,
+    614593.013
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n1639233749 (degree 3)"
+  },
+  {
+   "id": "junc_n2104266232",
+   "center_2180": [
+    774761.924,
+    614283.177
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n2104266232 (degree 3)"
+  },
+  {
+   "id": "junc_n2377747641",
+   "center_2180": [
+    774847.62,
+    613953.782
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n2377747641 (degree 3)"
+  },
+  {
+   "id": "junc_n2377747810",
+   "center_2180": [
+    774850.529,
+    614036.407
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n2377747810 (degree 3)"
+  },
+  {
+   "id": "seam_s_dk8-korycin-07_w99899994",
+   "center_2180": [
+    774834.9,
+    613631.0
+   ],
+   "size_m": 300,
+   "note": "szew z dk8-korycin-07, way 99899994, przecięcie planu (774834.9, 613631.0)"
+  },
+  {
+   "id": "seam_n_dk8-korycin-09_w337082082",
+   "center_2180": [
+    773361.3,
+    615679.0
+   ],
+   "size_m": 300,
+   "note": "szew z dk8-korycin-09, way 337082082, przecięcie planu (773361.3, 615679.0)"
+  }
+ ]
+}

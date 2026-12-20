@@ -734,7 +734,7 @@ namespace Game.World.Import
             // the full tier size. -fullPbrMasks restores the old behaviour (comparison builds).
             bool lowFreq = (file.EndsWith("_MaskMap.png") || var) && !EditorTools.HasArg("-fullPbrMasks");
             int apkMax = Mathf.Max(lowFreq ? maxRes / 2 : maxRes, 32);
-            // bank-smear-s24 (ADR 0311 dopisek): the Var map of a grass set carries the bare-soil COVERAGE in B, which the
+            // bank-smear-s24 (ADR 0963 dopisek): the Var map of a grass set carries the bare-soil COVERAGE in B, which the
             // _GRASS_DETILE refill reads through the trilinear BaseColor sampler. A Var without mips (and point-filtered,
             // right for the paving id / joint channels read at LOD 0) handed that refill the full-resolution 0/1 soil
             // texels where BaseColor was already a coarse mip: at grazing views (ditch banks) the refill turned on in

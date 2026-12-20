@@ -1,0 +1,102 @@
+{
+ "schema": "truck-sim-pl/place-cameras/1",
+ "provenance": "authored_override (ADR 1033): QA control cameras along DW670 in tile dw670-14 (seams 13/15 and both junctions). Position region-local E/N (origin 763659, 639231), height = terrain (NMT) + eye_m.",
+ "cameras": [
+  {
+   "id": "dw670_seam13_fwd",
+   "pos_en": [
+    -954.9,
+    162.6
+   ],
+   "heading_deg": 59.8,
+   "eye_m": 2.5,
+   "fov_deg": 60,
+   "pitch_deg": -2,
+   "note": "DW670 ~80 m inside west seam with dw670-13, looking NE towards dw670-15"
+  },
+  {
+   "id": "dw670_seam13_back",
+   "pos_en": [
+    -993.8,
+    140.0
+   ],
+   "heading_deg": 239.8,
+   "eye_m": 3.0,
+   "fov_deg": 60,
+   "pitch_deg": -6,
+   "note": "DW670 ~35 m inside west seam, looking back SW at the dw670-13 | dw670-14 seam (762635, 639353.336)"
+  },
+  {
+   "id": "dw670_jct_1848_fwd",
+   "pos_en": [
+    -280.4,
+    557.7
+   ],
+   "heading_deg": 59.7,
+   "eye_m": 2.5,
+   "fov_deg": 60,
+   "pitch_deg": -2,
+   "note": "DW670 approaching junction n1641551848 (way 151331236 unpaved unclassified from north)"
+  },
+  {
+   "id": "dw670_jct_1854_fwd",
+   "pos_en": [
+    288.7,
+    890.9
+   ],
+   "heading_deg": 59.6,
+   "eye_m": 2.5,
+   "fov_deg": 60,
+   "pitch_deg": -2,
+   "note": "DW670 approaching junction n1641551854 (way 422519188 asphalt unclassified)"
+  },
+  {
+   "id": "dw670_seam15_back",
+   "pos_en": [
+    485.3,
+    1006.3
+   ],
+   "heading_deg": 59.6,
+   "eye_m": 3.0,
+   "fov_deg": 60,
+   "pitch_deg": -6,
+   "note": "DW670 ~35 m inside north seam, looking back NE at the dw670-14 | dw670-15 seam (764174.498, 640255)"
+  },
+  {
+   "id": "dw670_seam15_rev",
+   "pos_en": [
+    446.5,
+    983.5
+   ],
+   "heading_deg": 239.6,
+   "eye_m": 2.5,
+   "fov_deg": 60,
+   "pitch_deg": -2,
+   "note": "DW670 ~80 m inside north seam with dw670-15, looking SW towards dw670-13"
+  },
+  {
+   "id": "dw670_jct_1848_above",
+   "pos_en": [
+    -219.9,
+    553.0
+   ],
+   "heading_deg": 0.0,
+   "eye_m": 55.0,
+   "fov_deg": 60,
+   "pitch_deg": -45,
+   "note": "Overhead view of DW670 x way 151331236 junction (n1641551848)"
+  },
+  {
+   "id": "dw670_jct_1854_above",
+   "pos_en": [
+    349.1,
+    886.2
+   ],
+   "heading_deg": 0.0,
+   "eye_m": 55.0,
+   "fov_deg": 60,
+   "pitch_deg": -45,
+   "note": "Overhead view of DW670 x way 422519188 junction (n1641551854)"
+  }
+ ]
+}

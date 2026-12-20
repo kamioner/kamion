@@ -1,0 +1,78 @@
+{
+ "schema": "truck-sim-pl/junction-checks/1",
+ "provenance": "wygenerowane przez artifacts/tile-dk65-grajewo-15-s25/gen_junction_checks.py z roads.graph.json + route_endpoints.json (szwy planu d67-etap3); centres EPSG:2180. Porównanie z ortofoto GUGiK 2025 przez tools/worldgen/qa/junction_topview.py.",
+ "junctions": [
+  {
+   "id": "junc_n3732175599",
+   "center_2180": [
+    735961.556,
+    637963.078
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n3732175599 (degree 3)"
+  },
+  {
+   "id": "junc_n3732175601",
+   "center_2180": [
+    735855.136,
+    638011.237
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n3732175601 (degree 3)"
+  },
+  {
+   "id": "junc_n3732175603",
+   "center_2180": [
+    735713.282,
+    638094.453
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n3732175603 (degree 3)"
+  },
+  {
+   "id": "junc_n674716721",
+   "center_2180": [
+    734656.107,
+    637419.408
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n674716721 (degree 3)"
+  },
+  {
+   "id": "junc_n7101476658",
+   "center_2180": [
+    736002.203,
+    637955.475
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n7101476658 (degree 3)"
+  },
+  {
+   "id": "junc_n7163279211",
+   "center_2180": [
+    735962.111,
+    636225.981
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n7163279211 (degree 3)"
+  },
+  {
+   "id": "seam_s_dk65_23356619",
+   "center_2180": [
+    735281.0617928923,
+    636159.0
+   ],
+   "size_m": 300,
+   "note": "szew z dk65-grajewo-14, way 23356619, przecięcie planu (735281.062, 636159.000)"
+  },
+  {
+   "id": "seam_n_dk65_23356619",
+   "center_2180": [
+    734349.7582438887,
+    638207.0
+   ],
+   "size_m": 300,
+   "note": "szew z dk65-grajewo-16, way 23356619, przecięcie planu (734349.758, 638207.000)"
+  }
+ ]
+}

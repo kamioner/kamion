@@ -20,7 +20,7 @@ namespace Game.Vehicle.Runtime
         Dictionary<Collider, RainTransition> m_LocalRain;
 
         /// <summary>
-        /// Override weather on one tagged dry asphalt collider for this query. The caller advances
+        /// Override weather on one dry asphalt collider for this query. The caller advances
         /// the transition once per simulation step, independently of wheel count. Pass null to detach.
         /// </summary>
         public void SetLocalRain(Collider collider, RainTransition rain)
@@ -30,7 +30,8 @@ namespace Game.Vehicle.Runtime
             else
                 (m_LocalRain ??= new Dictionary<Collider, RainTransition>())[collider] = rain;
         }
-        readonly Dictionary<Collider, (SurfaceProps Props, bool TaggedDryAsphalt)> m_Cache = new(64);
+        const int CacheCapacity = 64; // WORKING_VALUE: reuse the original preallocation.
+        readonly Dictionary<Collider, (SurfaceProps Props, bool DryAsphalt)> m_Cache = new(CacheCapacity);
 
         /// <summary>Number of raycasts issued since construction (telemetry / profiling).</summary>
         public long RaycastCount { get; private set; }
@@ -58,13 +59,13 @@ namespace Game.Vehicle.Runtime
                 return false;
             }
             var collider = rh.collider;
-            var (s, taggedDryAsphalt) = Lookup(collider);
+            var (s, dryAsphalt) = Lookup(collider);
             hit.Point = rh.point.ToCore();
             hit.Normal = rh.normal.ToCore();
             hit.Distance = rh.distance;
             // Weather can change between hits on the same cached collider.
             hit.FrictionScale = s.Friction;
-            if (taggedDryAsphalt)
+            if (dryAsphalt)
             {
                 float wetness = m_LocalRain != null && m_LocalRain.TryGetValue(collider, out var rain)
                     ? rain.Wetness : RoadWetness.Value;
@@ -75,12 +76,14 @@ namespace Game.Vehicle.Runtime
             return true;
         }
 
-        (SurfaceProps Props, bool TaggedDryAsphalt) Lookup(Collider c)
+        (SurfaceProps Props, bool DryAsphalt) Lookup(Collider c)
         {
             if (m_Cache.TryGetValue(c, out var s)) return s;
             bool tagged = c.TryGetComponent(out GroundSurface gs);
             var kind = tagged ? gs.kind : SurfaceKind.DryAsphalt;
-            s = (SurfaceTable.Get(kind), tagged && kind == SurfaceKind.DryAsphalt);
+            s = (SurfaceTable.Get(kind), kind == SurfaceKind.DryAsphalt);
+            // Streamed tiles can disappear without a callback to this query.
+            if (m_Cache.Count >= CacheCapacity) m_Cache.Clear();
             m_Cache[c] = s;
             return s;
         }

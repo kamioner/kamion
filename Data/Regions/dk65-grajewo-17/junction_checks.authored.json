@@ -1,0 +1,42 @@
+{
+ "schema": "truck-sim-pl/junction-checks/1",
+ "provenance": "wygenerowane przez artifacts/tile-dk65-grajewo-17-s25/gen_junction_checks.py z roads.graph.json + route_endpoints.json (szwy planu d67-etap3); centres EPSG:2180. Porównanie z ortofoto GUGiK 2025 przez tools/worldgen/qa/junction_topview.py.",
+ "junctions": [
+  {
+   "id": "junc_n1874780827",
+   "center_2180": [
+    733846.966,
+    639567.151
+   ],
+   "size_m": 160,
+   "note": "skrzyzowanie n1874780827 (degree 3)"
+  },
+  {
+   "id": "seam_e_dk65_23356619",
+   "center_2180": [
+    733963.0,
+    639249.9291791817
+   ],
+   "size_m": 300,
+   "note": "szew z dk65-grajewo-16, way 23356619, przecięcie planu (733963.000, 639249.929)"
+  },
+  {
+   "id": "seam_n_dk65_23356619",
+   "center_2180": [
+    733600.7264988633,
+    640255.0
+   ],
+   "size_m": 300,
+   "note": "szew z dk65-grajewo-18, way 23356619, przecięcie planu (733600.726, 640255.000)"
+  },
+  {
+   "id": "seam_s_tertiary_205092644",
+   "center_2180": [
+    733528.475,
+    638207.0
+   ],
+   "size_m": 240,
+   "note": "węzeł brzegowy tertiary way 205092644 na południowej krawędzi kafla"
+  }
+ ]
+}

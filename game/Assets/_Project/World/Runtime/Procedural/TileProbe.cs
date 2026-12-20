@@ -68,7 +68,7 @@ namespace TileLab
             return new Geometry();
         }
 
-        IEnumerator Generate(BinaryReader input, bool profiles, bool detailed=false)
+        IEnumerator Generate(BinaryReader input, bool profiles, bool detailed=false, bool inlets=false)
         {
             slice.Start();
             stage = "road";
@@ -85,7 +85,7 @@ namespace TileLab
                 int flags = profiles ? input.ReadByte() : 0;
                 int kind = flags & 3;
                 var surface = kind==3 ? dirt : g;
-                surface.Road(input,kind==1 || kind==2 ? gravel : null,
+                surface.Road(input,kind==1 || kind==2 || (inlets && kind==3) ? gravel : null,
                     kind==1 || (flags & 16)!=0 ? paint : null,detailed ? flags : 0);
                 if (Due) { yield return Pause(); slice.Start(); }
                 if (g.points.Count >= 2048) g = Submit(queue,g,road,true);
@@ -105,20 +105,30 @@ namespace TileLab
                     if (Due) { yield return Pause(); slice.Start(); }
                 }
                 int islands = input.ReadUInt16();
-                if (islands>0)
+                int inletCurbs = 0;
+                if (islands>0 || inlets)
                 {
-                    curb = Detail(new Color(.56f,.54f,.50f)); // WORKING_VALUE
+                    curb = Detail(inlets ? new Color(.68f,.66f,.62f) : new Color(.56f,.54f,.50f)); // WORKING_VALUE
                     var rim = new Geometry();
                     for (int i=0; i<islands; i++)
                     {
                         rim.Junction(input,true);
                         if (Due) { yield return Pause(); slice.Start(); }
                     }
-                    Submit(queue,rim,curb,false);
+                    if (inlets)
+                    {
+                        inletCurbs = input.ReadUInt16();
+                        for (int i=0; i<inletCurbs; i++)
+                        {
+                            rim.Junction(input,true);
+                            if (Due) { yield return Pause(); slice.Start(); }
+                        }
+                    }
+                    if (rim.points.Count>0) Submit(queue,rim,curb,false);
                 }
                 int dashes = input.ReadUInt16();
                 for (int i=0; i<dashes; i++) paint.Junction(input);
-                Debug.Log($"KTL junctions={junctions} islands={islands} dashParts={dashes}");
+                Debug.Log($"KTL junctions={junctions} islands={islands} inletCurbs={inletCurbs} dashParts={dashes}");
                 Submit(queue,dirt,shoulder,true);
                 yield return Pause();
                 slice.Start();
@@ -273,6 +283,7 @@ namespace TileLab
                     var rot = Quaternion.Euler(0,-input.ReadUInt16()*0.005729578f,0);
                     var h = input.ReadUInt16()*0.01f;
                     var scale = h > 0 && unit > 0 ? h/unit : 1f;
+                    if (unit > 0) pos.y = GroundY(grid, pos.x, pos.z) - .12f; // WORKING_VALUE, sink trunk into visual KTL ground
                     matrices.Add(Matrix4x4.TRS(pos,rot,Vector3.one*scale));
                 }
                 if (Due) { yield return Pause(); slice.Start(); }
@@ -295,6 +306,18 @@ namespace TileLab
 
         [System.Runtime.InteropServices.DllImport("psapi.dll")]
         static extern bool GetProcessMemoryInfo(IntPtr process, [System.Runtime.InteropServices.Out] ulong[] counters, int size);
+
+        // Visual NMT of this tile, including the laboratory ditch. Wheels keep ContactStrip.
+        static float GroundY(TerrainJobs.Grid grid, float east, float north)
+        {
+            float fx = Mathf.Clamp(east + 1024f, 0f, 2047f);
+            float fz = Mathf.Clamp(1024f - north, 0f, 2047f);
+            int x0 = Mathf.FloorToInt(fx), z0 = Mathf.FloorToInt(fz);
+            float u = fx - x0, v = fz - z0;
+            float h00 = grid.Height(x0, z0), h10 = grid.Height(x0 + 1, z0);
+            float h01 = grid.Height(x0, z0 + 1), h11 = grid.Height(x0 + 1, z0 + 1);
+            return (h00 * (1f - u) + h10 * u) * (1f - v) + (h01 * (1f - u) + h11 * u) * v;
+        }
 
         static ulong Peak()
         {
@@ -330,7 +353,7 @@ namespace TileLab
             total.Start();
             using var input = new BinaryReader(new MemoryStream(File.ReadAllBytes(Path.Combine(output,"knyszyn-w.ktl"))));
             uint magic=input.ReadUInt32();
-            if (magic!=0x314c544b && magic!=0x514c544b && magic!=0x524c544b) throw new InvalidDataException();
+            if (magic!=0x314c544b && magic!=0x514c544b && magic!=0x524c544b && magic!=0x534c544b) throw new InvalidDataException();
             if (before)
             {
                 yield return SceneManager.LoadSceneAsync(1,LoadSceneMode.Additive);
@@ -340,7 +363,7 @@ namespace TileLab
                 root.GetComponent<WorldInstances>().enabled = true;
                 input.BaseStream.Seek(-72,SeekOrigin.End);
             }
-            else yield return Generate(input,magic!=0x314c544b,magic==0x524c544b);
+            else yield return Generate(input,magic!=0x314c544b,magic==0x524c544b || magic==0x534c544b,magic==0x534c544b);
             total.Stop();
 
             var stats = new List<string> { FormattableString.Invariant($"load_ms={total.Elapsed.TotalMilliseconds:F3} max_slice_ms={worst:F3} stage={worstStage} yields={frames} load_peak_bytes={Peak()}") };
