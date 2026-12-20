@@ -1,3 +1,8 @@
+## tile-dk19-sokolka-01-s25 · DK19 Wasilków – Sokółka, odcinek 1
+
+- Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, ADR 0203/0166/0209/0960 i plan d67-etap9. Region `definition_only`. Junctiony `Data/raw/{derived,gugik,osm}` odpięte (rmdir); cache F: skopiowany do prywatnego `Data/raw` (15/15 SHA zgodne z manifestami). `sources.authored.json` zachowany (pin NMT 2025). ADR 0962 zajęty (KTL) — w tym zadaniu użyję wolnego numeru po sprawdzeniu.
+- Następny krok: `cmd.exe //c "C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools\worldgen\ingest.py --region dk19-sokolka-01"` potem `build_region.py --region dk19-sokolka-01 --offline-index`.
+
 ## codex-g125-b10106-s25 · B-10106 Narzutki bramkarskie według partii
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S120.md (B-10106) oraz CargoFit.cs. Wzorzec: HandballBallSize.cs + B10102Tests.cs.
