@@ -1,19 +1,18 @@
-# KTL etap 3, partia 041
+# KTL 041 — kontrola danych po wznowieniu
 
-Eksport wstrzymany przed kontrolą danych. Wersja wejściowa 8f6f2291e2. Lista tiles.txt zawiera 100 unikalnych ID.
+Scalono main 973161b16f w 4568e4b841. Nadal brakuje zmian codex-etap3-plan-s25 (8aa98dc579, 733f04305c) i codex-ktl-q4-08-s25 (m.in. 56ab4daa5b). Brak check_offline.py. Zainstalowano lz4 4.4.5 w lokalnym katalogu planu.
 
-## Kontrola integracji
+## Wynik kontroli wstępnej
 
-Historia zawiera scalenie 0a53c81d20, ale polecenie `git log --oneline HEAD..codex-etap3-plan-s25` pokazuje cztery późniejsze commity poza HEAD, w tym 8aa98dc579 i 733f04305c. Istnieją export_batch.py i schema.decode z poprawkami Q4, ale brakuje tools/worldgen/ktl/check_offline.py. Eksporter szuka zależności w katalogu Q4-05.
-`git log --oneline HEAD..codex-ktl-q4-08-s25` pokazuje również cztery niescalone commity, od 15ceb47419 do 887849e9c2. Pozostałe karty Q4 01–07 i 09 potwierdzone w historii.
-
-## Pomiary
-
-- Oceniono 0/100. OK i BLOCKED nieustalone. Brak podstaw do oceny NMT i BDOT.
-- Nowe pliki KTL w tej próbie 0 → 0. Min/max bajtów, SHA-256 kafli i czas eksportu nie dotyczą tej próby. Bez zmian manifest.json i last-run.json przez to zadanie.
-- Bez odczytu offline podlaskie-122-106, podlaskie-123-083 i podlaskie-123-098.
-- Cztery zestawy budżetowe pytest przez wgpy.cmd, 77 zaliczonych w 117,11 s (budget.log). Bez Unity, visual-qa i build_world zgodnie z zakresem.
+- Sprawdzono 0 → 100 unikalnych ID w 23,58 s przez export_batch.availability() z bieżącej gałęzi. OK 0, BLOCKED 100. Szczegóły w preflight.log.
+- Dla 100 kafli brakuje co najmniej jednego arkusza NMT, dla 55 także BDOT OT_BUBD_A dla powiatu 2005. Wynik dotyczy ścieżek widocznych dla tej wersji biblioteki.
+- Próbki podlaskie-122-106 i podlaskie-123-098 BLOCKED z powodu NMT. Podlaskie-123-083 BLOCKED z powodu NMT i BDOT. Brak zamienników do schema.decode.
+- SHA-256 lokalnego tiles.txt wynosi 0CAE64CADA5BDA742B461BFF59A740FEA2EA999C40339CEDACDCD01535204B65.
+- Nie uruchomiono eksportu przed integracją. Nowe KTL 0 → 0, zapisano 0 B. Min/max bajtów, SHA-256 KTL, czas i kod wyjścia eksportu nie dotyczą tej próby. Bez zmian manifest.json i last-run.json na F:.
+- Cztery zestawy budżetowe przez wgpy.cmd, 77/77 w 67,71 s (poprzednio 77/77 w 117,11 s). Bez Unity, visual-qa i build_world zgodnie z D107 i zakresem.
 
 ## Następny krok lidera
 
-Zintegrować Q4-08 i brakujące zmiany planu, zachowując obsługę szwu i limity schema.decode z Q4. Udostępnić zaktualizowaną bazę i ponowić partię 041 z tiles.txt oraz kontrolą offline.
+Zintegrować plan i Q4-08, udostępnić NMT i BDOT z listy braków, następnie w odświeżonym worktree uruchomić poniższą komendę i zweryfikować last-run.json oraz próbki offline.
+
+    cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ktl/export_batch.py --list-file artifacts/codex-ktl-eksport-041-s25/tiles.txt --out F:\kamion-archiwum\ktl-podlasie

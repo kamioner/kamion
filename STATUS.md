@@ -9048,3 +9048,5 @@ Merge 4568e4b841 z main 973161b16f zmienił tylko HANDOVER.md. Nadal poza HEAD s
 Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_hero_bridge.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py
 Kontrola availability() w 23,58 s — 100 BLOCKED z brakami NMT, 55 także BDOT. Bez eksportu.
 Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_hero_bridge.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py
+041 — 77/77 w 67,71 s. Raport i logi w artifacts/codex-ktl-eksport-041-s25. Eksport czeka na integrację planu, Q4-08 i dane.
+Po integracji i uzupełnieniu danych — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ktl/export_batch.py --list-file artifacts/codex-ktl-eksport-041-s25/tiles.txt --out F:\kamion-archiwum\ktl-podlasie
