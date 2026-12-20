@@ -1,3 +1,9 @@
+## tile-dw670-19-s25 · DW670 — Goniądz → okolice Suchowoli, odcinek 19
+
+- Krok 1. Przeczytano `CLAUDE.md`, `docs/owner/AGENT-RULES.md`, `docs/06_GRAFIKA_ANTI_AI_SLOP.md`, ADR 0203, 0166, 0209, 0960 i `Data/Plans/d67-etap6/PLAN.md`. Gałąź `tile-dw670-19-s25` (HEAD `b7cd48ae8f`). Region `dw670-19` (`definition_only: true`), bbox [768779, 642303, 770827, 644351], kotwica (769803, 643327), powiat 2011 (100%). Brak `sources.authored.json` (brak pinu NMT). ADR 1038 jeszcze nie istnieje.
+- Krok 2. Staging prywatny (`artifacts/tile-dw670-19-s25/stage.ps1`): zweryfikowano 14/14 plików w `F:\kamion-archiwum\cache-prep\dw670-19` (SHA-256 + rozmiar zgodne z manifestami). Bezpiecznie odpięto junctiony `Data\raw\{gugik,osm,derived}` (`cmd /c rmdir`, main nietknięty; pozostałe junctiony bez zmian). Skopiowano 14 plików do prywatnego `Data\raw` + zweryfikowano SHA-256. Skopiowano kesz OSM `bialystok_layers_0ff26cd42f175a57_22af2a80_08db630d_v1.pkl` (101898964 B). Kafel WGS84: 23.06154–23.09417 E, 53.57553–53.59495 N (wewnątrz `BBOX_WGS84` = 22.19, 52.96, 23.65, 53.66).
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region dw670-19` oraz `build_region.py --region dw670-19 --offline-index`.
+
 ## codex-g126-b10203-s25 · B-10203 Cięcie mat słomianych (wznowienie — dokończone)
 
 - Krok 1 (wznowienie). `git merge main` → "Already up to date." (HEAD = main = `eb70e63e0d`). Model `ArcheryTargetButtCut.cs` (GUID `5c50e29c23524d179a2978662e1d6fd7`) i testy `B10203Tests.cs` (GUID `8025f5e4411047df949c43e7471b22bc`, 7 przypadków `Game.Tests.EditMode.B10203Tests`) już w commitach `8c167c2cd0`/`a4c32d79a9`; GUID-y po 1× w śledzonych `.meta` (`guid.log`).
