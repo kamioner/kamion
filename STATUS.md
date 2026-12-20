@@ -9040,3 +9040,12 @@ NastÄ™pnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-k
 - Odpieto junctiony Data/raw/{derived,gugik,osm} w worktree (cmd /c rmdir) i utworzono prywatne katalogi; art-source ma pelne skany (568 megascans, 82 cc0).
 - Skopiowano 15/15 plikow (710 081 067 B) z F:\kamion-archiwum\cache-prep\dk19-sokolka-15 do prywatnego Data/raw/, SHA-256 i size zgodne z Data/SourceManifests (artifacts/tile-dk19-sokolka-15-s25/stage_sha_check.json) + kesz OSM bialystok_layers_0ff26cd42f175a57_22af2a80_08db630d_v1.pkl (101 898 964 B).
 - Nastepny krok: `set KAMION_OFFLINE=1 && cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region dk19-sokolka-15`
+
+### tile-dk19-sokolka-15-s25 — krok 2 (ingest + build_region offline + audyt szwow/HGV/mostow)
+- ingest.py (KAMION_OFFLINE=1): accepted offline index; zachowano sources.authored.json (pin nmt_year=2025, zgodny z 14 i 16 — 2025-05-21, brak szwu rocznikow).
+- build_region.py --region dk19-sokolka-15 --offline-index: EXIT=0 (36 s), 37 wezlow, 37 krawedzi (7050.319 m), 198 budynkow (187 BDOT10k, 11 OSM; wys. 174 LoD1-2024, 13 BDOT storeys, 11 default; p50=5.02 m, max=9.12 m).
+- Teren: NMT 2025 2049x2049, missing_samples=0, 139.52-176.51 m EVRF2007, origin.z=158.34 m. Orto 2024 8192x8192, missing_pixels=0. Woda ADR 0210: BDOT OT_PTWP_A=11, OT_SWRS_L=2; OSM areas=2, lines=2 (Kamionka, Sokolka).
+- Szwy: S 14->15 offset=0.000175 m (kat 23.287 deg vs plan 23.29), E 15->16 offset=0.000213 m (kat 66.111 deg vs plan 66.11), via_dist=0.000041 m. Lancuch DK19: tam/powrot 5 krawedzi, 721.191 m. --check-route OK (6 wezlow).
+- Most: w407794629 (DK19, bridge=yes, layer=1, 25.622 m, width=6.5 m BDOT, maxaxleload=11.5, maxspeed:hgv=70) nad rzeka Kamionka. HGV: brak hgv=no/maxweight/maxheight. Budowa: 0 w grafie, 2 budynki construction=house i 4 proposed ref=S19 w PBF.
+- Przywrocono definition_only: true i rebuild offline w region.yaml (SHA w build_manifest.json zaktualizowane).
+- Nastepny krok: pod slotem heavy uruchomic build_world.py --region dk19-sokolka-15 --context --refresh-restrictions oraz export-route.py --region dk19-sokolka-15
