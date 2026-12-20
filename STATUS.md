@@ -8960,3 +8960,5 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 ### codex-g129-b10512-s25 B-10512
 Model objazdu i 4 stany po kontroli palet. Następny krok: dotnet new console -o artifacts/codex-g129-b10512-s25/proba --no-restore
+
+B-10512: 7 przypadków NUnit EditMode, projekt próby offline. Następny krok: Copy-Item game/Assets/_Project/Gameplay/JudoSpareBelts.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g129-b10512-s25/proba
