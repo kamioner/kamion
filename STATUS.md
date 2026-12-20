@@ -8963,3 +8963,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/JudoBibPeak.cs (przygotowa
 
 B-10506 • Dodano 5 przypadków NUnit EditMode, w tym północ i sumę ponad Int32.
 Następnie: dotnet run --project artifacts/codex-g129-b10506-s25/proba (po przygotowaniu kopii offline).
+
+B-10506 • .NET 30/30, budżety 77/77, raport artifacts/codex-g129-b10506-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po zbiorczym odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B10506Tests' (5 przypadków).
