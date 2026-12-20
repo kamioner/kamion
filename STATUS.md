@@ -8952,3 +8952,5 @@ Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-a
 Następny krok: `Get-Content game/Assets/_Project/Gameplay/PetanqueBorderTapeCut.cs` (przygotowanie prób NUnit).
 B-10403 — Dodano 7 przypadków NUnit i metadane.
 Następny krok: `dotnet run --project artifacts/codex-g128-b10403-s25/proba` po przygotowaniu kopii.
+B-10403 — .NET 25/25 asercji, budżety 77/77, raport WYNIKI.md. Unity UNVERIFIED (D107).
+Lider po odbiorze fali: `rg "Game.Tests.EditMode.B10403Tests" artifacts -g "*.xml"`
