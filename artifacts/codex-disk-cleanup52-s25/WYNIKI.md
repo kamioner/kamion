@@ -71,3 +71,5 @@ Pomiar etapowy w bajtach logicznych bez junctionów, chronionych drzew i aktywny
 - 1490526739 B C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-game-triage126-s25\game\Library
 - 1451405803 B E:\kamion-wt\codex-g121-b9710-s25\game\Library
 - 1441150824 B C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-produkty44-s25\game\Library
+## Usunięcia przez rmwt.ps1 po DryRun
+- 6124210209 B E:\kamion-wt\codex-g119-b9504-s25
