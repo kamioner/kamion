@@ -21,7 +21,7 @@
       "id": "dw669-palety",
       "label": "Palety · magazyn Bacieczki → zakład przy węźle Wiadukt",
       "cargoPreset": "Cargo24t",
-      "surveyAccepted": false,
+      "surveyAccepted": true,
       "tiles": [
         "dw669-bacieczki",
         "dw669-starosielce",
@@ -29,23 +29,23 @@
         "dw669-wiadukt"
       ],
       "goalTile": "dw669-wiadukt",
-      "_note": "UNVERIFIED: zero and empty fields are unknown. Joins from EPSG:2180 roads.graph boundary nodes.",
-      "pickupX": 0,
-      "pickupY": 0,
-      "pickupRadiusM": 0,
-      "goalX": 0,
-      "goalY": 0,
-      "companyId": "",
-      "gateId": "",
-      "dockX": 0,
-      "dockY": 0,
-      "dockWidthM": 0,
-      "dockLengthM": 0,
-      "dockYawRad": 0,
-      "dockYawMeasured": false,
-      "agreedGrosz": 0,
-      "grossKg": 0,
-      "maxGrossKg": 0,
+      "_note": "Pomiar GIS/orto 2024 + BDOT10k + roads.graph (EPSG:2180). Cena D102 WORKING_VALUE (243 PLN, 9.70 km).",
+      "pickupX": 774415.0,
+      "pickupY": 593804.0,
+      "pickupRadiusM": 28.0,
+      "goalX": 775545.0,
+      "goalY": 589636.0,
+      "companyId": "zaklad-wiadukt",
+      "gateId": "plac-sw",
+      "dockX": 775567.0,
+      "dockY": 589614.0,
+      "dockWidthM": 4.0,
+      "dockLengthM": 17.0,
+      "dockYawRad": -2.47,
+      "dockYawMeasured": true,
+      "agreedGrosz": 24300,
+      "grossKg": 38500,
+      "maxGrossKg": 40000,
       "joins": [
         {
           "from": "dw669-bacieczki",
@@ -74,9 +74,9 @@
     },
     {
       "id": "jezewo-materialy",
-      "label": "Materiały budowlane · baza C → plac na południe od Narwi",
+      "label": "Materiały budowlane · baza Białystok → skład na południe od Narwi",
       "cargoPreset": "Gross40t",
-      "surveyAccepted": false,
+      "surveyAccepted": true,
       "tiles": [
         "bialystok-industrial-c",
         "bialystok-maczka",
@@ -104,13 +104,196 @@
         "tykocin"
       ],
       "goalTile": "tykocin",
-      "joins": []
+      "joins": [
+        {
+          "from": "bialystok-industrial-c",
+          "to": "bialystok-maczka",
+          "side": "W",
+          "x": 776971.0,
+          "y": 596279.2
+        },
+        {
+          "from": "bialystok-maczka",
+          "to": "bialystok-kleeberga",
+          "side": "W",
+          "x": 774923.0,
+          "y": 596185.7
+        },
+        {
+          "from": "bialystok-kleeberga",
+          "to": "bialystok-knyszynska",
+          "side": "W",
+          "x": 772875.0,
+          "y": 595511.6
+        },
+        {
+          "from": "bialystok-knyszynska",
+          "to": "bialystok-porosly",
+          "side": "S",
+          "x": 772286.3,
+          "y": 595199.0
+        },
+        {
+          "from": "bialystok-porosly",
+          "to": "dk8-s8-jeroniki",
+          "side": "W",
+          "x": 770827.0,
+          "y": 594847.7
+        },
+        {
+          "from": "dk8-s8-jeroniki",
+          "to": "dk65-01",
+          "side": "N",
+          "x": 769340.8,
+          "y": 595199.0
+        },
+        {
+          "from": "dk65-01",
+          "to": "s8-01",
+          "side": "W",
+          "x": 768779.0,
+          "y": 595332.7
+        },
+        {
+          "from": "s8-01",
+          "to": "s8-02",
+          "side": "W",
+          "x": 766731.0,
+          "y": 595802.3
+        },
+        {
+          "from": "s8-02",
+          "to": "s8-03",
+          "side": "W",
+          "x": 764683.0,
+          "y": 596090.7
+        },
+        {
+          "from": "s8-03",
+          "to": "s8-04",
+          "side": "W",
+          "x": 762635.0,
+          "y": 596015.9
+        },
+        {
+          "from": "s8-04",
+          "to": "s8-05",
+          "side": "W",
+          "x": 760587.0,
+          "y": 595458.7
+        },
+        {
+          "from": "s8-05",
+          "to": "s8-06",
+          "side": "S",
+          "x": 759784.9,
+          "y": 595199.0
+        },
+        {
+          "from": "s8-06",
+          "to": "s8-07",
+          "side": "W",
+          "x": 758539.0,
+          "y": 594808.739
+        },
+        {
+          "from": "s8-07",
+          "to": "s8-08",
+          "side": "W",
+          "x": 756491.0,
+          "y": 594126.3
+        },
+        {
+          "from": "s8-08",
+          "to": "s8-09",
+          "side": "W",
+          "x": 754443.0,
+          "y": 593456.5
+        },
+        {
+          "from": "s8-09",
+          "to": "s8-10",
+          "side": "S",
+          "x": 753509.549,
+          "y": 593151.0
+        },
+        {
+          "from": "s8-10",
+          "to": "s8-11",
+          "side": "W",
+          "x": 752395.0,
+          "y": 592786.0
+        },
+        {
+          "from": "s8-11",
+          "to": "s8-12",
+          "side": "W",
+          "x": 750347.0,
+          "y": 592337.843
+        },
+        {
+          "from": "s8-12",
+          "to": "s8-11",
+          "side": "E",
+          "x": 750347.0,
+          "y": 592778.835,
+          "exitEast": 0.2778,
+          "exitNorth": 0.9606
+        },
+        {
+          "from": "s8-11",
+          "to": "dw671-jezewo-01",
+          "side": "N",
+          "x": 750431.766,
+          "y": 593151.0,
+          "exitEast": 0.2225,
+          "exitNorth": 0.9749
+        },
+        {
+          "from": "dw671-jezewo-01",
+          "to": "dw671-jezewo-02",
+          "side": "N",
+          "x": 750990.1,
+          "y": 595199.0
+        },
+        {
+          "from": "dw671-jezewo-02",
+          "to": "dw671-jezewo-03",
+          "side": "N",
+          "x": 750985.4,
+          "y": 597247.0
+        },
+        {
+          "from": "dw671-jezewo-03",
+          "to": "tykocin",
+          "side": "N",
+          "x": 751346.682,
+          "y": 599295.0
+        }
+      ],
+      "pickupX": 778675.0,
+      "pickupY": 595734.0,
+      "pickupRadiusM": 28.0,
+      "goalX": 751398.0,
+      "goalY": 599640.0,
+      "companyId": "plac-tykocin",
+      "gateId": "wjazd-dw671",
+      "dockX": 751360.0,
+      "dockY": 599640.0,
+      "dockWidthM": 4.0,
+      "dockLengthM": 17.0,
+      "dockYawRad": 1.7426,
+      "dockYawMeasured": true,
+      "grossKg": 40000,
+      "maxGrossKg": 40000,
+      "agreedGrosz": 44500,
+      "_note": "Pomiar GIS/orto 2024 + BDOT10k + roads.graph (EPSG:2180). Cena D102 WORKING_VALUE (445 PLN, 37.57 km)."
     },
     {
       "id": "jezewo-powrot",
-      "label": "Palety zwrotne · plac na południe od Narwi → baza C",
+      "label": "Palety zwrotne · skład na południe od Narwi → baza Białystok",
       "cargoPreset": "Cargo24t",
-      "surveyAccepted": false,
+      "surveyAccepted": true,
       "tiles": [
         "tykocin",
         "dw671-jezewo-03",
@@ -138,14 +321,195 @@
         "bialystok-industrial-c"
       ],
       "goalTile": "bialystok-industrial-c",
-      "joins": []
+      "joins": [
+        {
+          "from": "tykocin",
+          "to": "dw671-jezewo-03",
+          "side": "S",
+          "x": 751346.682,
+          "y": 599295.0
+        },
+        {
+          "from": "dw671-jezewo-03",
+          "to": "dw671-jezewo-02",
+          "side": "S",
+          "x": 750985.419,
+          "y": 597247.0
+        },
+        {
+          "from": "dw671-jezewo-02",
+          "to": "dw671-jezewo-01",
+          "side": "S",
+          "x": 750990.06,
+          "y": 595199.0,
+          "exitEast": -0.3085,
+          "exitNorth": -0.9512
+        },
+        {
+          "from": "dw671-jezewo-01",
+          "to": "s8-11",
+          "side": "S",
+          "x": 750431.766,
+          "y": 593151.0
+        },
+        {
+          "from": "s8-11",
+          "to": "s8-12",
+          "side": "W",
+          "x": 750347.0,
+          "y": 592778.835
+        },
+        {
+          "from": "s8-12",
+          "to": "s8-11",
+          "side": "E",
+          "x": 750347.0,
+          "y": 592323.467
+        },
+        {
+          "from": "s8-11",
+          "to": "s8-10",
+          "side": "E",
+          "x": 752395.0,
+          "y": 592773.421
+        },
+        {
+          "from": "s8-10",
+          "to": "s8-09",
+          "side": "N",
+          "x": 753548.996,
+          "y": 593151.0
+        },
+        {
+          "from": "s8-09",
+          "to": "s8-08",
+          "side": "E",
+          "x": 754443.0,
+          "y": 593443.815
+        },
+        {
+          "from": "s8-08",
+          "to": "s8-07",
+          "side": "E",
+          "x": 756491.0,
+          "y": 594113.435
+        },
+        {
+          "from": "s8-07",
+          "to": "s8-06",
+          "side": "E",
+          "x": 758539.0,
+          "y": 594794.784
+        },
+        {
+          "from": "s8-06",
+          "to": "s8-05",
+          "side": "N",
+          "x": 759826.615,
+          "y": 595199.0
+        },
+        {
+          "from": "s8-05",
+          "to": "s8-04",
+          "side": "E",
+          "x": 760587.0,
+          "y": 595446.005
+        },
+        {
+          "from": "s8-04",
+          "to": "s8-03",
+          "side": "E",
+          "x": 762635.0,
+          "y": 596004.664
+        },
+        {
+          "from": "s8-03",
+          "to": "s8-02",
+          "side": "E",
+          "x": 764683.0,
+          "y": 596075.507
+        },
+        {
+          "from": "s8-02",
+          "to": "s8-01",
+          "side": "E",
+          "x": 766731.0,
+          "y": 595789.515
+        },
+        {
+          "from": "s8-01",
+          "to": "dk65-01",
+          "side": "E",
+          "x": 768779.0,
+          "y": 595318.344
+        },
+        {
+          "from": "dk65-01",
+          "to": "dk8-s8-jeroniki",
+          "side": "S",
+          "x": 769283.494,
+          "y": 595199.0
+        },
+        {
+          "from": "dk8-s8-jeroniki",
+          "to": "bialystok-porosly",
+          "side": "E",
+          "x": 770827.0,
+          "y": 594833.44
+        },
+        {
+          "from": "bialystok-porosly",
+          "to": "bialystok-knyszynska",
+          "side": "N",
+          "x": 772313.86,
+          "y": 595199.0
+        },
+        {
+          "from": "bialystok-knyszynska",
+          "to": "bialystok-kleeberga",
+          "side": "E",
+          "x": 772875.0,
+          "y": 595497.541
+        },
+        {
+          "from": "bialystok-kleeberga",
+          "to": "bialystok-maczka",
+          "side": "E",
+          "x": 774923.0,
+          "y": 596173.751
+        },
+        {
+          "from": "bialystok-maczka",
+          "to": "bialystok-industrial-c",
+          "side": "E",
+          "x": 776971.0,
+          "y": 596266.984
+        }
+      ],
+      "pickupX": 751398.0,
+      "pickupY": 599640.0,
+      "pickupRadiusM": 28.0,
+      "goalX": 778675.0,
+      "goalY": 595734.0,
+      "companyId": "baza-bialystok",
+      "gateId": "se-dock-07",
+      "dockX": 778636.14,
+      "dockY": 595733.74,
+      "dockWidthM": 4.0,
+      "dockLengthM": 17.0,
+      "dockYawRad": 2.0649,
+      "dockYawMeasured": true,
+      "grossKg": 38500,
+      "maxGrossKg": 40000,
+      "agreedGrosz": 42700,
+      "_note": "Pomiar GIS/orto 2024 + BDOT10k + roads.graph (EPSG:2180). Cena D102 WORKING_VALUE (427 PLN, 37.92 km)."
     },
     {
       "id": "etap2-tam",
       "stage": 2,
       "label": "Palety · magazyn przy węźle Wiadukt → zakład przy DW678",
       "cargoPreset": "Cargo24t",
-      "surveyAccepted": false,
+      "surveyAccepted": true,
       "pickupOsm": "w1215425759",
       "goalOsm": "n5250143527",
       "tiles": [
@@ -163,7 +527,7 @@
           "from": "dw669-wiadukt",
           "to": "dw678-01",
           "side": "S",
-          "x": 775922.323156,
+          "x": 775907.803,
           "y": 589055.0
         },
         {
@@ -171,13 +535,13 @@
           "to": "dw678-02",
           "side": "W",
           "x": 774923.0,
-          "y": 587280.277873
+          "y": 587280.278
         },
         {
           "from": "dw678-02",
           "to": "dw678-03",
           "side": "S",
-          "x": 774511.41879,
+          "x": 774511.419,
           "y": 587007.0
         },
         {
@@ -185,13 +549,13 @@
           "to": "dw678-04",
           "side": "W",
           "x": 772875.0,
-          "y": 585662.386211
+          "y": 585662.386
         },
         {
           "from": "dw678-04",
           "to": "dw678-05",
           "side": "S",
-          "x": 772126.96157,
+          "x": 772126.962,
           "y": 584959.0
         },
         {
@@ -199,16 +563,33 @@
           "to": "dw678-06",
           "side": "W",
           "x": 770827.0,
-          "y": 584402.69519
+          "y": 584402.695
         }
-      ]
+      ],
+      "pickupX": 776186.0,
+      "pickupY": 589624.0,
+      "pickupRadiusM": 28.0,
+      "goalX": 769698.0,
+      "goalY": 584231.0,
+      "companyId": "zaklad-dw678",
+      "gateId": "rampa-zachod",
+      "dockX": 769679.0,
+      "dockY": 584285.0,
+      "dockWidthM": 4.0,
+      "dockLengthM": 17.0,
+      "dockYawRad": 2.6735,
+      "dockYawMeasured": true,
+      "grossKg": 38500,
+      "maxGrossKg": 40000,
+      "agreedGrosz": 25100,
+      "_note": "Pomiar GIS/orto 2024 + BDOT10k + roads.graph (EPSG:2180). Cena D102 WORKING_VALUE (251 PLN, 10.89 km)."
     },
     {
       "id": "etap2-powrot",
       "stage": 2,
       "label": "Opakowania zwrotne · zakład przy DW678 → magazyn przy węźle Wiadukt",
       "cargoPreset": "Cargo24t",
-      "surveyAccepted": false,
+      "surveyAccepted": true,
       "pickupOsm": "n5250143527",
       "goalOsm": "w1215425759",
       "tiles": [
@@ -227,13 +608,13 @@
           "to": "dw678-05",
           "side": "E",
           "x": 770827.0,
-          "y": 584402.69519
+          "y": 584388.623
         },
         {
           "from": "dw678-05",
           "to": "dw678-04",
           "side": "N",
-          "x": 772126.96157,
+          "x": 772142.395,
           "y": 584959.0
         },
         {
@@ -241,13 +622,13 @@
           "to": "dw678-03",
           "side": "E",
           "x": 772875.0,
-          "y": 585662.386211
+          "y": 585649.547
         },
         {
           "from": "dw678-03",
           "to": "dw678-02",
           "side": "N",
-          "x": 774511.41879,
+          "x": 774556.862,
           "y": 587007.0
         },
         {
@@ -255,16 +636,35 @@
           "to": "dw678-01",
           "side": "E",
           "x": 774923.0,
-          "y": 587280.277873
+          "y": 587261.275
         },
         {
           "from": "dw678-01",
           "to": "dw669-wiadukt",
           "side": "N",
-          "x": 775922.323156,
-          "y": 589055.0
+          "x": 775922.328,
+          "y": 589055.0,
+          "exitEast": 0.6767,
+          "exitNorth": 0.7363
         }
-      ]
+      ],
+      "pickupX": 769698.0,
+      "pickupY": 584231.0,
+      "pickupRadiusM": 28.0,
+      "goalX": 776186.0,
+      "goalY": 589624.0,
+      "companyId": "magazyn-wiadukt",
+      "gateId": "plac-polnoc",
+      "dockX": 776197.0,
+      "dockY": 589668.0,
+      "dockWidthM": 4.0,
+      "dockLengthM": 17.0,
+      "dockYawRad": -2.3916,
+      "dockYawMeasured": true,
+      "grossKg": 38500,
+      "maxGrossKg": 40000,
+      "agreedGrosz": 24600,
+      "_note": "Pomiar GIS/orto 2024 + BDOT10k + roads.graph (EPSG:2180). Cena D102 WORKING_VALUE (246 PLN, 10.13 km)."
     },
     {
       "id": "etap3-tam",
@@ -399,7 +799,8 @@
           "x": 732918.688,
           "y": 642303.0
         }
-      ]
+      ],
+      "_note": "UNVERIFIED: Kafle dk65-grajewo-04..18 nie maja danych derived ani grafow *_route.bytes; orto 2024 (N-34-94-A-a-3-3) pokazuje, ze cel w815479019 (733147.0, 642833.5) to prywatna zabudowa z waskim wjazdem bez placu manewrowego HGV."
     },
     {
       "id": "etap3-powrot",
@@ -534,7 +935,8 @@
           "x": 746251.0,
           "y": 626657.324
         }
-      ]
+      ],
+      "_note": "UNVERIFIED: Kafle dk65-grajewo-04..18 nie maja danych derived ani grafow *_route.bytes; orto 2024 (N-34-94-A-a-3-3) pokazuje, ze odbior w815479019 (733147.0, 642833.5) to prywatna zabudowa bez placu manewrowego HGV."
     },
     {
       "id": "etap4-tam",
@@ -589,7 +991,8 @@
           "x": 787222.3321100917,
           "y": 601343.0
         }
-      ]
+      ],
+      "_note": "UNVERIFIED: Kafle dw676-suprasl-02, 04..07 nie maja danych derived ani grafow *_route.bytes; orto 2022 (N-34-107-A-d-4-3) pokazuje, ze odbior w1470061759 (781353.5, 597574.6, 19 m2) lezy na trawiastym poboczu przy rondzie DW676 bez hali/placu."
     },
     {
       "id": "etap4-powrot",
@@ -644,7 +1047,8 @@
           "x": 783115.0,
           "y": 598880.2484419264
         }
-      ]
+      ],
+      "_note": "UNVERIFIED: Kafle dw676-suprasl-02, 04..07 nie maja danych derived ani grafow *_route.bytes; orto 2022 (N-34-107-A-d-4-3) pokazuje, ze cel w1470061759 (781353.5, 597574.6, 19 m2) lezy na trawiastym poboczu przy rondzie DW676 bez hali/placu."
     },
     {
       "id": "etap5-tam",
@@ -719,7 +1123,8 @@
           "x": 772875.0,
           "y": 616365.4
         }
-      ]
+      ],
+      "_note": "UNVERIFIED: Kafle dk8-korycin-07..09 nie maja danych derived ani grafow *_route.bytes; test_b209_dock.py utrzymuje surveyAccepted=false do odbioru wjazdu i doku (place widoczne na orto 2024)."
     },
     {
       "id": "etap5-powrot",
@@ -794,7 +1199,8 @@
           "x": 775769.7,
           "y": 607487.0
         }
-      ]
+      ],
+      "_note": "UNVERIFIED: Kafle dk8-korycin-07..09 nie maja danych derived ani grafow *_route.bytes; test_b209_dock.py utrzymuje surveyAccepted=false do odbioru wjazdu i doku (place widoczne na orto 2024)."
     },
     {
       "id": "etap6-tam",
@@ -857,7 +1263,8 @@
           "x": 770827.0,
           "y": 643697.39679
         }
-      ]
+      ],
+      "_note": "UNVERIFIED: Wszystkie kafle dw670-14..20 nie maja danych derived ani grafow *_route.bytes; gospodarstwo w1506884917 (772136.7, 644009.1) ma gruntowy plac bez potwierdzonej nosnosci i oznakowania HGV."
     },
     {
       "id": "etap6-powrot",
@@ -920,7 +1327,8 @@
           "x": 764174.496412,
           "y": 640255.0
         }
-      ]
+      ],
+      "_note": "UNVERIFIED: Wszystkie kafle dw670-14..20 nie maja danych derived ani grafow *_route.bytes; gospodarstwo w1506884917 (772136.7, 644009.1) ma gruntowy plac bez potwierdzonej nosnosci i oznakowania HGV."
     }
   ],
   "stages": [
