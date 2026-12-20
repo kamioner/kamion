@@ -8950,3 +8950,6 @@ Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-a
 
 B-10610 WIP — model odbiorów i braków, kontrola CargoFit i chronologii.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/SquashCourtRelease.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g130-b10610-s25/proba
+
+B-10610 WIP — 5 przypadków NUnit i próba offline w artifacts/codex-g130-b10610-s25/proba.
+Następnie: dotnet run --project artifacts/codex-g130-b10610-s25/proba -c Release
