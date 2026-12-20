@@ -1,3 +1,9 @@
+## tile-dk8-korycin-18-s25 · DK8 Katrynka → Korycin, odcinek 17 (ADR 1019)
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06, ADR 0203/0166/0209/0210/0960, plan Data/Plans/d67-etap5/PLAN.md + queue/szwy/arkusze. Region zdefiniowany w regions.py (bbox 770827 627967 772875 630015, kotwica 771851 628991, powiat 2011, water=True), Data/Regions/dk8-korycin-18 = definition_only.
+- Krok 2 (staging). CheckOnly 15/15 plikow z F:\kamion-archiwum\cache-prep\dk8-korycin-18 SHA256+size zgodne z Data/SourceManifests (4 NMT 2025, 4 orto 2025/2024, 6 paczek 2008/2011, OSM pbf) + kesz OSM pkl (edaf7652...). Odpieto junctiony Data/raw/{gugik,osm,derived}, skopiowano do prywatnego Data/raw, SHA ponownie zweryfikowane (artifacts/tile-dk8-korycin-18-s25/stage.ps1 + stage.log). Wspolne junctiony nietkniete; nic nie zapisano do main.
+- Nastepny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region dk8-korycin-18` (log artifacts/tile-dk8-korycin-18-s25/ingest.log), potem `... build_region.py --region dk8-korycin-18 --offline-index`.
+
 ## codex-g121-b9706-s25 · B-9706 Nacisk na skrzynie
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S116.md (B-9706) oraz CargoFit.cs. Brak TableTennisCrateMass i B9706Tests.
