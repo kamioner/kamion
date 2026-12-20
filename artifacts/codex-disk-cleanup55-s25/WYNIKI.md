@@ -88,3 +88,10 @@ Na D nie znaleziono kamion-archive ani kamion-backup.
 ## Zakończone worktree
 
 Sprawdzono 66 zarejestrowanych worktree z końcowym exit=. Dla każdego git merge-base --is-ancestor względem main zwróciło 1. Usunięto 0 worktree i 0 gałęzi. Nie uruchamiano rmwt. Kontrola git worktree prune -n -v nie wykazała wpisów do usunięcia. Sprawdzono queue.txt i research-pending.txt. Plików /tmp/p i /tmp/p2 nie znaleziono.
+
+## Katalogi bez rejestracji
+
+Zachowano oba katalogi w .claude/worktrees na C. Nie ma osieroconych katalogów na D i E.
+
+- codex-game-triage126-s25 — 483346342 B, exit=0, gałąź niescalona. Przed usunięciem lider powinien porównać zawartość z wynikiem gałęzi.
+- tile-bialystok-dojlidy-gorne-s25 — 6226487325 B, staging wyłączony z porządków.
