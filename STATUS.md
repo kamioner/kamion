@@ -8986,3 +8986,5 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 
 B-10715 · Model grupuje płatności po dobie i punkcie, sprawdza CargoFit oraz przepełnienia.
 Następnie: Get-Content game/Assets/_Project/Gameplay/BirdingMidnightLedger.cs
+B-10715 · 6 przypadków NUnit EditMode, oba GUID sprawdzone.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/BirdingMidnightLedger.cs,game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Tests/EditMode/B10715Tests.cs artifacts/codex-g131-b10715-s25/proba
