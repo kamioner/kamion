@@ -8961,3 +8961,5 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 ### codex-g129-b10511-s25
 Model rozładunku i kontrola CargoFit. Następny krok — Get-Content game/Assets/_Project/Gameplay/JudoRearUnload.cs
 5 przypadków NUnit B10511Tests. Następny krok — dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g129-b10511-s25\proba
+Offline 52/52 asercje, budżety 77/77, GUID unikalne. C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g129-b10511-s25\WYNIKI.md
+Unity UNVERIFIED. Lider po scaleniu fali — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
