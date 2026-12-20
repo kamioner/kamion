@@ -1,0 +1,413 @@
+{
+ "bodies": [
+  {
+   "area_m2": 887,
+   "kind": "woda stojąca",
+   "name": null,
+   "src": "bdot10k:OT_PTWP_A:186ce1e8-2ba5-4155-af47-eb78ab85c70f:0"
+  },
+  {
+   "area_m2": 709,
+   "kind": "woda stojąca",
+   "name": null,
+   "src": "bdot10k:OT_PTWP_A:20029180-BF15-5C99-E053-CC2BA8C01CFC:0"
+  },
+  {
+   "area_m2": 1142,
+   "kind": "woda stojąca",
+   "name": null,
+   "src": "bdot10k:OT_PTWP_A:20029180-BF19-5C99-E053-CC2BA8C01CFC:0"
+  },
+  {
+   "area_m2": 746,
+   "kind": "woda stojąca",
+   "name": null,
+   "src": "bdot10k:OT_PTWP_A:20029180-BF1B-5C99-E053-CC2BA8C01CFC:0"
+  },
+  {
+   "area_m2": 639,
+   "kind": "woda stojąca",
+   "name": null,
+   "src": "bdot10k:OT_PTWP_A:20029180-BF3C-5C99-E053-CC2BA8C01CFC:0"
+  },
+  {
+   "area_m2": 645,
+   "kind": "woda stojąca",
+   "name": null,
+   "src": "bdot10k:OT_PTWP_A:20029180-BF40-5C99-E053-CC2BA8C01CFC:0"
+  },
+  {
+   "area_m2": 551,
+   "kind": "woda stojąca",
+   "name": null,
+   "src": "bdot10k:OT_PTWP_A:20029180-BF41-5C99-E053-CC2BA8C01CFC:0"
+  },
+  {
+   "area_m2": 1833,
+   "kind": "woda stojąca",
+   "name": null,
+   "src": "bdot10k:OT_PTWP_A:20029180-BF6D-5C99-E053-CC2BA8C01CFC:0"
+  },
+  {
+   "area_m2": 735,
+   "kind": "woda stojąca",
+   "name": null,
+   "src": "bdot10k:OT_PTWP_A:20029180-C0CD-5C99-E053-CC2BA8C01CFC:0"
+  },
+  {
+   "area_m2": 445,
+   "kind": "woda stojąca",
+   "name": null,
+   "src": "bdot10k:OT_PTWP_A:abc9fd02-950a-436e-aa5a-9721229ce80b:0"
+  },
+  {
+   "area_m2": 683,
+   "kind": "water",
+   "name": null,
+   "src": "osm:way/871514991:0"
+  },
+  {
+   "area_m2": 872,
+   "kind": "water",
+   "name": null,
+   "src": "osm:way/871515037:0"
+  },
+  {
+   "area_m2": 235,
+   "kind": "water",
+   "name": null,
+   "src": "osm:way/871515063:0"
+  },
+  {
+   "area_m2": 588,
+   "kind": "water",
+   "name": null,
+   "src": "osm:way/1038023922:0"
+  },
+  {
+   "area_m2": 741,
+   "kind": "water",
+   "name": null,
+   "src": "osm:way/1038023923:0"
+  }
+ ],
+ "carve": {
+  "bank_nodes_lowered": 18855,
+  "bed_lowered_m_max": 3.15,
+  "bed_nodes": 32550,
+  "lip_nodes_raised": 618,
+  "water_nodes_kept_by_road": 0
+ },
+ "profiles": [
+  {
+   "kind": "river",
+   "len_m": 3142,
+   "level_first_m": 135.07,
+   "level_last_m": 131.93,
+   "name": "Brzozówka",
+   "raw_min_max_m": [
+    131.93,
+    135.2
+   ],
+   "reversed": false,
+   "src": "osm:way/703150324:0",
+   "stations": 629
+  },
+  {
+   "kind": "river",
+   "len_m": 2594,
+   "level_first_m": 133.95,
+   "level_last_m": 131.96,
+   "name": "Brzozówka",
+   "raw_min_max_m": [
+    131.94,
+    134.33
+   ],
+   "reversed": false,
+   "src": "bdot10k:OT_SWRS_L:20029181-8094-5C99-E053-CC2BA8C01CFC:0",
+   "stations": 519
+  },
+  {
+   "kind": "river",
+   "len_m": 37,
+   "level_first_m": 134.08,
+   "level_last_m": 134.08,
+   "name": "Brzozówka",
+   "raw_min_max_m": [
+    134.08,
+    134.15
+   ],
+   "reversed": false,
+   "src": "bdot10k:OT_SWRS_L:20029181-80AB-5C99-E053-CC2BA8C01CFC:0",
+   "stations": 8
+  },
+  {
+   "kind": "river",
+   "len_m": 15,
+   "level_first_m": 134.13,
+   "level_last_m": 134.11,
+   "name": "Brzozówka",
+   "raw_min_max_m": [
+    134.11,
+    134.13
+   ],
+   "reversed": false,
+   "src": "bdot10k:OT_SWRS_L:20029181-80AC-5C99-E053-CC2BA8C01CFC:0",
+   "stations": 3
+  },
+  {
+   "kind": "river",
+   "len_m": 23,
+   "level_first_m": 135.03,
+   "level_last_m": 134.92,
+   "name": "Brzozówka",
+   "raw_min_max_m": [
+    134.79,
+    135.03
+   ],
+   "reversed": true,
+   "src": "bdot10k:OT_SWRS_L:20029181-80AD-5C99-E053-CC2BA8C01CFC:0",
+   "stations": 5
+  },
+  {
+   "kind": "river",
+   "len_m": 60,
+   "level_first_m": 134.97,
+   "level_last_m": 134.86,
+   "name": "Brzozówka",
+   "raw_min_max_m": [
+    134.8,
+    134.99
+   ],
+   "reversed": false,
+   "src": "bdot10k:OT_SWRS_L:20029181-80AE-5C99-E053-CC2BA8C01CFC:0",
+   "stations": 13
+  },
+  {
+   "kind": "river",
+   "len_m": 75,
+   "level_first_m": 135.06,
+   "level_last_m": 134.94,
+   "name": "Brzozówka",
+   "raw_min_max_m": [
+    134.9,
+    135.07
+   ],
+   "reversed": false,
+   "src": "bdot10k:OT_SWRS_L:20029181-80AF-5C99-E053-CC2BA8C01CFC:0",
+   "stations": 15
+  },
+  {
+   "kind": "river",
+   "len_m": 41,
+   "level_first_m": 134.08,
+   "level_last_m": 133.95,
+   "name": "Brzozówka",
+   "raw_min_max_m": [
+    133.95,
+    134.09
+   ],
+   "reversed": false,
+   "src": "bdot10k:OT_SWRS_L:2ED380AB-99A2-5AC4-E053-CA2BA8C0AB34:0",
+   "stations": 9
+  },
+  {
+   "kind": "river",
+   "len_m": 27,
+   "level_first_m": 134.15,
+   "level_last_m": 134.08,
+   "name": "Brzozówka",
+   "raw_min_max_m": [
+    134.08,
+    134.2
+   ],
+   "reversed": false,
+   "src": "bdot10k:OT_SWRS_L:2ED380AB-99A3-5AC4-E053-CA2BA8C0AB34:0",
+   "stations": 6
+  },
+  {
+   "kind": "river",
+   "len_m": 175,
+   "level_first_m": 135.16,
+   "level_last_m": 134.13,
+   "name": "Brzozówka",
+   "raw_min_max_m": [
+    134.13,
+    135.16
+   ],
+   "reversed": false,
+   "src": "bdot10k:OT_SWRS_L:2ED380AB-99A5-5AC4-E053-CA2BA8C0AB34:0",
+   "stations": 36
+  },
+  {
+   "kind": "river",
+   "len_m": 16,
+   "level_first_m": 134.93,
+   "level_last_m": 134.92,
+   "name": "Brzozówka",
+   "raw_min_max_m": [
+    134.92,
+    134.96
+   ],
+   "reversed": true,
+   "src": "bdot10k:OT_SWRS_L:2ED380AB-99A6-5AC4-E053-CA2BA8C0AB34:0",
+   "stations": 4
+  },
+  {
+   "kind": "river",
+   "len_m": 49,
+   "level_first_m": 134.96,
+   "level_last_m": 134.88,
+   "name": "Brzozówka",
+   "raw_min_max_m": [
+    134.87,
+    134.96
+   ],
+   "reversed": true,
+   "src": "bdot10k:OT_SWRS_L:2ED380AB-99A7-5AC4-E053-CA2BA8C0AB34:0",
+   "stations": 10
+  },
+  {
+   "kind": "river",
+   "len_m": 9,
+   "level_first_m": 135.24,
+   "level_last_m": 135.19,
+   "name": "Brzozówka",
+   "raw_min_max_m": [
+    135.19,
+    135.24
+   ],
+   "reversed": false,
+   "src": "bdot10k:OT_SWRS_L:979CAF32-E3E4-48AD-B4A6-3FFFE0F1293B:0",
+   "stations": 2
+  },
+  {
+   "kind": "river",
+   "len_m": 24,
+   "level_first_m": 135.14,
+   "level_last_m": 134.89,
+   "name": "Brzozówka",
+   "raw_min_max_m": [
+    134.87,
+    135.17
+   ],
+   "reversed": false,
+   "src": "bdot10k:OT_SWRS_L:E02F20C9-0D45-410B-9B15-7BAA0D4D515B:0",
+   "stations": 5
+  }
+ ],
+ "region": "dk8-korycin-10",
+ "schema": "truck-sim-pl/water-qa/1",
+ "seams": [
+  {
+   "edge": "E",
+   "level_m": 135.091,
+   "nodes": 10,
+   "own_m": [
+    135.066,
+    135.07
+   ]
+  },
+  {
+   "edge": "N",
+   "level_m": 132.035,
+   "nodes": 10,
+   "own_m": [
+    131.96,
+    131.965
+   ]
+  }
+ ],
+ "sheet": {
+  "area_m2": 45192,
+  "triangles": 15523
+ },
+ "shore": {
+  "bar_nodes": 1766,
+  "bay_nodes": 4753
+ },
+ "skipped": [],
+ "still_levels": [
+  {
+   "at_local_en": [
+    -437.1,
+    472.7
+   ],
+   "level_m": 135.13,
+   "nodes": 841
+  },
+  {
+   "at_local_en": [
+    -353.5,
+    422.1
+   ],
+   "level_m": 135.21,
+   "nodes": 717
+  },
+  {
+   "at_local_en": [
+    -270.0,
+    282.8
+   ],
+   "level_m": 134.74,
+   "nodes": 714
+  },
+  {
+   "at_local_en": [
+    -243.5,
+    273.2
+   ],
+   "level_m": 134.93,
+   "nodes": 597
+  },
+  {
+   "at_local_en": [
+    899.6,
+    158.3
+   ],
+   "level_m": 134.98,
+   "nodes": 1988
+  },
+  {
+   "at_local_en": [
+    -6.9,
+    -126.1
+   ],
+   "level_m": 133.45,
+   "nodes": 817
+  },
+  {
+   "at_local_en": [
+    -994.2,
+    -173.6
+   ],
+   "level_m": 135.23,
+   "nodes": 495
+  },
+  {
+   "at_local_en": [
+    -701.4,
+    -508.1
+   ],
+   "level_m": 136.21,
+   "nodes": 1016
+  },
+  {
+   "at_local_en": [
+    -695.8,
+    -580.6
+   ],
+   "level_m": 136.26,
+   "nodes": 784
+  },
+  {
+   "at_local_en": [
+    -551.0,
+    -864.9
+   ],
+   "level_m": 138.11,
+   "nodes": 1230
+  }
+ ],
+ "water_nodes": 37153
+}
