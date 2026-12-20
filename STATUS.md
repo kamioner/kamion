@@ -8953,3 +8953,6 @@ Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-a
 - Odpięto junctiony `Data/raw/{derived,gugik,osm}` (`cmd /c rmdir`) i utworzono prywatne katalogi (dane main nienaruszone).
 - Skopiowano 18/18 plików z `F:\kamion-archiwum\cache-prep\dw670-17`; SHA-256 i rozmiary 18/18 zgodne z `Data/SourceManifests` (`artifacts/tile-dw670-17-s25/staging_sha256.json`).
 - Dalej: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region dw670-17 --offline-index`
+- `build_region.py --region dw670-17 --offline-index` OK (1m12s): 24 węzłów, 22 krawędzie, 79 budynków, `origin.z=119,42 m`, `missing_samples=0`, `missing_pixels=0`.
+- Audyt PBF/szwów OK (`artifacts/tile-dw670-17-s25/osm_audit.json`): oba szwy Δ≤0,002 m, przejazd dwukierunkowy 16↔18 OK (1024,99 m), 0 mostów/kolei/budów/restrykcji/HGV, **uwaga: 7 odcinków waterway=river (Brzozówka) bez flagi water w rejestrze**.
+- Dalej: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-dw670-17-s25` i `build_world.py --region dw670-17 --context --refresh-restrictions`.
