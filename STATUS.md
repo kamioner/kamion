@@ -2,7 +2,8 @@
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S120.md (B-10107) oraz CargoFit.cs. Wzorzec: FloorballPadSlots.cs + B9907Tests.cs (gniazda, wymiary, tara). Brak HandballBoardSlots i B10107Tests w worktree (baza `0e30d9e679`).
 - Krok 2. Zapisano `game/Assets/_Project/Gameplay/HandballBoardSlots.cs` + `.meta` (GUID `1fefdfccb85e4abf9ff677e3a3ab8f53`) oraz `game/Assets/_Project/Tests/EditMode/B10107Tests.cs` + `.meta` (GUID `ecd04cd1148945a598a30e7828e1e2c7`), 7 przypadków NUnit. Sprawdzenie przydziału tablic do gniazd skrzyni paletowej: szerokość/wysokość (mm), wyłączność gniazda, masa brutto z tarą (g); wszystkie naruszenia z ID (ordinal); bramka `CargoFit.Check(Pallets, declared)` przed walidacją; InvalidData vs Infeasible; limity domknięte.
-- Następny krok: próba offline .NET w `artifacts/codex-g125-b10107-s25/proba` — `dotnet build` + `dotnet Probe.dll`, potem WYNIKI.md.
+- Krok 3 (weryfikacja offline, D107 — bez Unity): `dotnet build artifacts/codex-g125-b10107-s25/proba/Probe.csproj -c Release --disable-build-servers` → 0 błędów / 0 ostrzeżeń (`build.log`, `LangVersion=9.0`, `TreatWarningsAsErrors=true`, SDK `10.0.404`); `dotnet .../Probe.dll` → `TOTAL 7/7 PASS, 0 FAIL, 199 assertions` (`offline.log`, exit 0). Kopie `CargoFit.cs`, `HandballBoardSlots.cs` i `B10107Tests.cs` zgodne SHA-256 (`sha256.txt`), GUID-y bez kolizji (`guid.log`). GIS nie uruchamiano (brak zmian GIS/świata oraz zakaz zadań w tle w środowisku agy). Raport: `artifacts/codex-g125-b10107-s25/WYNIKI.md` (worktree + kopia w repo głównym).
+- Następny krok dla lidera: `git merge --no-ff codex-g125-b10107-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 7 przypadków `Game.Tests.EditMode.B10107Tests`; Unity UNVERIFIED do odbioru fali).
 
 ## codex-g125-b10106-s25 · B-10106 Narzutki bramkarskie według partii
 
