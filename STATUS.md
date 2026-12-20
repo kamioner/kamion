@@ -8985,3 +8985,4 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 - Następny krok dla lidera: `git merge --no-ff codex-g126-b10207-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (XML dla `Game.Tests.EditMode.B10207Tests`, 6 przypadków).
 
 B-10902 — Model par według kalibru i klasy, ID ordinal. Dalej dopisać testy i sprawdzić `git diff --check`.
+B-10902 — 4 przypadki NUnit. Dalej próba offline w artifacts/codex-g133-b10902-s25/proba przez `dotnet run`.
