@@ -1,3 +1,9 @@
+# tile-dw670-10-s25 — DW670 — Goniądz → okolice Suchowoli, odcinek 10
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06 (anti-slop), ADR 0203/0166/0209/0960 i plan Data/Plans/d67-etap6/PLAN.md. Gałąź tile-dw670-10-s25, worktree własny. Region definition_only, bbox [756491 636159 758539 638207], kotwica 757515 637183, powiat TERYT 2008. Brak sources.authored.json (wszystkie 4 arkusze NMT rok 2025, akt_data 2025-05-27 — pin roku niepotrzebny). Junctiony Data/raw/{derived,gugik,osm} odpięte tylko w worktree (rmdir), main nietknięty (sprawdzone). Cache F:\kamion-archiwum\cache-prep\dw670-10 tylko do odczytu.
+- Krok 2. Staging prywatny: skopiowano 15 plików (589 MB) z cache F: do prywatnego Data/raw (4 NMT asc, 4 orto tif, 6 paczek powiatowych 2001/2008, podlaskie-261108.osm.pbf). SHA-256 + size vs Data/SourceManifests: 15/15 OK, 0 FAIL (artifacts/tile-dw670-10-s25/staging_sha256.txt, verify_staging.log). Pozostałe junctiony Data/raw nietknięte.
+- Następny krok: pwsh -NoProfile -Command "cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region dw670-10" (cwd = worktree; wgpy wyłącznie przez pwsh — przez Git Bash cmd Python milknie)
+
 ## tile-dk65-grajewo-15-s25 · DK65 Mońki – Grajewo, odcinek 15
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06, ADR 0203/0166/0209/0960 i plan Data/Plans/d67-etap3/PLAN.md. Gałąź tile-dk65-grajewo-15-s25. Region definition_only, bbox [733963 636159 736011 638207], kotwica 734987 637183, powiat 2004. Brak sources.authored.json (brak pinu NMT). Junctiony Data/raw/{gugik,osm,derived} wskazują main — przed zapisem odpiąć rmdir, nie pisać do wspólnych. Cache F:\kamion-archiwum\cache-prep\dk65-grajewo-15 tylko do odczytu. ADR 0994 jeszcze nie istnieje.
