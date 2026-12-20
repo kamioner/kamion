@@ -1,7 +1,8 @@
 ## codex-g126-b10201-s25 · B-10201 Strzały według sztywności
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S121.md (B-10201) oraz CargoFit.cs. Wzorzec: HandballBallSize.cs + B10102Tests.cs (domknięty przedział, pokrycie sprawnymi sztukami, próba na górnej granicy). Brak ArcheryArrowSpine / B10201Tests.
-- Następny krok: zapisać `game/Assets/_Project/Gameplay/ArcheryArrowSpine.cs` oraz `.meta`.
+- Krok 2. Zapisano `game/Assets/_Project/Gameplay/ArcheryArrowSpine.cs` + `.meta` (GUID `0c6afb7c42cc4daf9ef376c024ca33d8`, unikalny). Domknięty przedział spine, pokrycie sprawnymi sztukami, ID poza zakresem, CargoFit przed walidacją, InvalidData vs Shortage, sumy `checked`.
+- Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B10201Tests.cs` oraz `.meta`.
 
 ## codex-g126-b10214-s25 · B-10214 Kaucje za łuki klubowe
 
