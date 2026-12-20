@@ -9049,3 +9049,5 @@ Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-k
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06. Stan przed: `queue.txt` pusty, `later-ktl.txt` = 2 karty (codex-ktl-eksport-041-s25, -042-s25), brak markera batch-04.
 - Krok 2. `uv run --no-project python "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-plan-s25\dispatch.py" 4` (cwd = worktree, pierwszy plan) → exit 0, stdout `4 2 0`. Po: queue.txt = 2 karty, later-ktl.txt puste (0 B), zapisany marker `batch-04.txt`, NIE utworzono `codex-ktl-auto-05-s25` (lista pusta). Karty eksportu nieuruchamiane. Raport: `artifacts/codex-ktl-auto-04-s25/WYNIKI.md` (+ kopia w głównym artifacts).
 - Następny krok dla lidera: kolejka ma 2 karty (041, 042) do uruchomienia przez osobne zlecenia; nowa partia dopiero gdy `later-ktl.txt` nie będzie puste (`dispatch.py 5`).
+
+## codex-odbior-petla-unity-s25 — 1. Baza 46adf197f4, GIS 77/77. Dalej: git log main --grep codex-petla-07-scal
