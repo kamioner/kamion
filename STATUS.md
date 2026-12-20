@@ -8949,3 +8949,7 @@ Następny krok po dodaniu testów — dotnet build artifacts/codex-g130-b10603-s
 ### B-10603 — testy
 Game.Tests.EditMode.B10603Tests zawiera 6 przypadków i 23 asercje.
 Następny krok — dotnet run --project artifacts/codex-g130-b10603-s25/proba
+
+### B-10603 — odbiór offline
+PASS 23 asercje, 22 220 porównań, 77 testów GIS. Raport artifacts/codex-g130-b10603-s25/WYNIKI.md. Unity UNVERIFIED.
+Następny krok dla lidera przy odbiorze fali — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
