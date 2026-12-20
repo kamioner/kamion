@@ -9044,3 +9044,9 @@ Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-k
 - `ingest.py --region dk65-grajewo-03`: rc 1 (`accepted offline index`, zgodnie z oczekiwaniami).
 - `build_region.py --region dk65-grajewo-03 --offline-index`: exit 0 (30 s). 113 węzłów, 110 krawędzi, 219 budynków; NMT `missing_samples=0` (116,88–154,50 m, śr. 135,035, kotwica z=128,37 m); orto 2025 8192² @ 0,25 m `missing_pixels=0 / 67 108 864`. Wspólne manifesty niezmienione.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts\tile-dk65-grajewo-03-s25\inspect_tile.py`
+
+## tile-dk65-grajewo-03-s25 — Audyt NMT, szwów 02/04 i OSM
+- NMT 2024/2025: nodata rdzeń=0, margines 32 m=0, overlap=0, błąd R16 max=0,313 mm. Na styku NMT 2024 (`C-b-4-1`, 217 932) / 2025 (`C-b-4-2/3/4`, 3 980 469): 1030 par, |dz| med=0,200 m, p95=0,666 m, max=0,970 m przy (746904, 625751), systematyczny bias (2025−2024) med=+0,200 m (śr. +0,240 m) vs baseline 0,030 m; min odl. od osi DK65=734,09 m.
+- Szwy: 02↔03 (x=748299) 5/5 węzłów dxy=0,0000 m dz=0,0 m (`w98072434` zgodny; `w98071895` unclassified ma szer. 5,0 m w 03 vs 7,0 m w 02); 03↔04 (y=625919) 5/5 węzłów dxy=0,0000 m dz=0,0 m, wszystkie `meta_eq=True` (`w407798960` zgodny). `route_endpoints` różnica 0,000000 m na obu szwach.
+- Trasa DK65: 813,964 m (6 krawędzi, 7 węzłów) w obie strony po `w98072434`, `w272699573` (`bridge=yes`, 18,0 m nad rowem `w272699556`), `w407798960`. `maxaxleload=10`, brak hgv/maxweight/maxheight/tuneli/budów/relacji `restriction` (0). Kolej: 0. Woda: 4 cieki (`w272699556` przecina DK65 pod mostem).
+- Następny krok: `pwsh -NoProfile -File artifacts\tile-dk65-grajewo-03-s25\run_world.ps1`
