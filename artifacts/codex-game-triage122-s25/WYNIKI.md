@@ -9,3 +9,9 @@ Zmiany na gałęzi: STATUS.md, docs/owner/BACKLOG-S117.md oraz artifacts/codex-g
 Tylko dokumenty i zlecenia. Bez zmian wizualnych, PNG, Unity i build_world. Zgodnie z instrukcją równoległą nie zlecałem odbioru g51–53 ani kolejnego planisty. Realizacja i EditMode UNVERIFIED. Lider po scaleniu S116 i S117 powinien sprawdzić cztery pliki każdej karty na badanym SHA i zlecić zbiorczy odbiór D107. Potwierdzać tylko klasy z kompletem przypadków Passed w XML zgodnym z raportami i cli.status.
 
 Następny wolny numer po tej fali: B-9901, o ile kolejny planista nie zarezerwuje go wcześniej. Propozycja kolejnego backlogu: S118.
+
+## Wznowienie 20.12.2026
+
+Na fb5a21600b oba commity planisty (8138c2cbc0, 43ee7fe4f8) są już w historii. Stan po realizacji zastępuje wcześniejszą prognozę wolnych numerów. S118 jest już zajęty. Rezerwacje 15/15, cli.status exit=0 dla 15/15, raporty wykonawców 15/15. Kolejka nie zawiera już tych nazw. Bez powtórnego zlecania. Odtworzyłem brakujący task.md B-9811 z nagłówka tej fali i zachowanej karty (14 → 15 plików).
+
+Na gałęzi obecne 60/60 śledzonych plików ze sciezki.txt (przed realizacją 0). Statycznie 104 atrybuty Test i 3 TestCase. Liczby dla kolejnych klas B9801Tests–B9815Tests wynoszą 8, 7, 8, 8, 6, 6, 6, 8, 8, 9, 7, 6, 8, 6, 6. Lider przy odbiorze D107 powinien zestawić te 107 przypadków z XML na badanym SHA. Wynik Unity UNVERIFIED. GIS według zachowanego gis.log, bez ponownego uruchomienia przy aktualizacji dokumentacji.\n
