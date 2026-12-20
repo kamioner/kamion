@@ -8983,3 +8983,7 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (z
 - Ponowna próba offline (.NET SDK `10.0.404`, `dotnet run --project artifacts/codex-g126-b10207-s25/proba -c Release --no-restore`): exit 0, `Cases 6, assertions 30` (`wznowienie-2.log`). GIS 77/77 z pierwszego przebiegu (bez powtórki). Unity `UNVERIFIED` (D107).
 - Zaktualizowano `artifacts/codex-g126-b10207-s25/WYNIKI.md` (worktree + kopia w repo głównym).
 - Następny krok dla lidera: `git merge --no-ff codex-g126-b10207-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (XML dla `Game.Tests.EditMode.B10207Tests`, 6 przypadków).
+
+## B-10515 codex-g129-b10515-s25
+- Model rozlicza kursy paletowe według doby i hali. Cena z danych, koszt paliwa zaokrąglany na kurs.
+- Następny krok po dodaniu prób — `dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g129-b10515-s25/proba -c Release`.
