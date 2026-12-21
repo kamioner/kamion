@@ -110,6 +110,7 @@ namespace TileLab
                     if (i==0) { a=b; continue; }
                     if (a==b) continue;
                     Note(a); Note(b);
+                    forest.Road(a.x,a.y,b.x,b.y,half+side.gravel);
                     void Note(Vector2 v)
                     {
                         nodes.TryGetValue(v,out var entry);

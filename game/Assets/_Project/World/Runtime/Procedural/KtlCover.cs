@@ -225,9 +225,12 @@ namespace TileLab
         }
 
 
+        KtlForest forest=new();
+        int forestEast,forestNorth;
         IEnumerable<Material> CoverMaterial(BinaryReader r, int count, long eastCm, long northCm,List<object> roads)
         {
             Require(count > 0 && r.ReadUInt32() == count);
+            forestEast=checked((int)(eastCm/200)); forestNorth=checked((int)(northCm/200));
             var map = Own(new Texture2D(Side,Side,TextureFormat.RGBA32,true) {
                 name="KTL cover", wrapMode=TextureWrapMode.Clamp, filterMode=FilterMode.Trilinear
             });
@@ -238,7 +241,7 @@ namespace TileLab
             var pixels = System.Buffers.ArrayPool<Color32>.Shared.Rent(Side*Side);
             try
             {
-                foreach (var step in Rasterize(r,count,eastCm,northCm,pixels,faces,north,water,true,roads)) yield return step;
+                foreach (var step in Rasterize(r,count,eastCm,northCm,pixels,faces,north,water,true,roads,forest)) yield return step;
                 yield return null;
                 if(faces!=null) SetWeights(pixels,faces,north);
                 map.SetPixelData(pixels,0);
@@ -262,7 +265,7 @@ namespace TileLab
             return pixels;
         }
 
-        static IEnumerable<Material> Rasterize(BinaryReader r,int count,long eastCm,long northCm,Color32[] pixels,int[] faces,bool northEdge,KtlWater water,bool banks,List<object> roads)
+        static IEnumerable<Material> Rasterize(BinaryReader r,int count,long eastCm,long northCm,Color32[] pixels,int[] faces,bool northEdge,KtlWater water,bool banks,List<object> roads,KtlForest forest=null)
         {
             // Absolute phase across all tile and strip boundaries.
             int east=checked((int)(eastCm/200)), north=checked((int)(northCm/200));
@@ -326,6 +329,7 @@ namespace TileLab
                             for(int x=northEdge ? start : Math.Max(start,Side-Band); x<end; x++)
                                 faces[(northEdge ? x : j)*Band+Side-1-(northEdge ? j : x)]=face;
                         if (kinds!=null) Array.Fill(kinds,kind,j*Side+start,end-start);
+                        forest?.Span(j,start,end,kind);
                         filled+=end-start;
                         if (kind==1)
                         {

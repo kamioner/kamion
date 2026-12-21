@@ -31,6 +31,44 @@ namespace TileLab
         ContactStrip contact;
         int baseCm;
         Prepared heights;
+        // TerrainJobs.Writer.Patch uses triangles, including fans along 8/2 m seams.
+        // Query at forest texel centres only (odd metres, never at the apex).
+        float TrunkHeight(int east,int north)
+        {
+            int x=east+1024,z=1024-north;
+            int p=z/64*32+x/64,d=heights.steps[p];
+            int i=x/d*d,j=z/d*d;
+            float u=(x-i)/(float)d,v=(z-j)/(float)d;
+            float H(int a,int b)=>heights.Node(a/2,b/2)*.01f;
+            if (d==2) return (H(i+d,j)+H(i,j+d))*.5f;
+            bool top=j>0 && j%64==0 && heights.steps[p-32]<d;
+            bool left=i>0 && i%64==0 && heights.steps[p-1]<d;
+            bool bottom=j+d<2048 && (j+d)%64==0 && heights.steps[p+32]<d;
+            bool right=i+d<2048 && (i+d)%64==0 && heights.steps[p+1]<d;
+            // Project the point from the opposite vertex onto the split edge.
+            float Fan(int ax,int az,int bx,int bz,float along,float depth,bool split,bool vertical=false)
+            {
+                float t=along/(1-depth);
+                int step=split ? 2 : d;
+                int k=Math.Min(d/step-1,(int)(t*d/step));
+                int dx=vertical ? 0 : step;
+                int dz=step-dx;
+                float edge=Mathf.Lerp(H(bx+k*dx,bz+k*dz),H(bx+(k+1)*dx,bz+(k+1)*dz),t*d/step-k);
+                return Mathf.Lerp(edge,H(ax,az),depth);
+            }
+            if ((top && left) || (bottom && right))
+            {
+                if (u>=v) return top ? Fan(i+d,j+d,i,j,u-v,v,true)
+                    : Fan(i,j,i+d,j,v,1-u,true,true);
+                return left ? Fan(i+d,j+d,i,j,v-u,u,true,true)
+                    : Fan(i,j,i,j+d,u,1-v,true);
+            }
+            if (u+v<=1) return left ? Fan(i+d,j,i,j,v,u,true,true)
+                : Fan(i,j+d,i,j,u,v,top);
+            return right ? Fan(i,j+d,i+d,j,u+v-1,1-u,true,true)
+                : Fan(i+d,j,i,j+d,u+v-1,1-v,bottom);
+        }
+
         float Height(Vector2 en) => heights.Height(en);
 
         static void Release(UnityEngine.Object item)
@@ -176,7 +214,7 @@ namespace TileLab
                     samples[next++]=(ushort)(Node(p%32*32+i,p/32*32+j)-low);
             }
 
-            int Node(int x,int z)
+            public int Node(int x,int z)
             {
                 int k=z*1025+x;
                 if (present[k]) return cm[k];
@@ -243,6 +281,7 @@ namespace TileLab
                 foreach (var step in owner.Buildings(input.buildings,input.houses)) yield return step;
                 yield return null;
                 foreach (var step in owner.Points(input.points,input.instances)) yield return step;
+                owner.forest=null;
                 owner.water=null;
                 owner.heights=null;
                 if (!staged) go.SetActive(true);

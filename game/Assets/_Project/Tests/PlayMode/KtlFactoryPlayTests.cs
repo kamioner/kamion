@@ -81,6 +81,63 @@ namespace Game.Tests
         }
 
         [UnityTest]
+        public IEnumerator ForestSceneLodsKeepOnePlacementPerTrunk()
+        {
+            string dir=System.Environment.GetEnvironmentVariable("KTL_INPUT") ?? @"F:\kamion-archiwum\ktl-podlasie";
+            if (!File.Exists(Path.Combine(dir,"manifest.json"))) Assert.Ignore("Set KTL_INPUT to stage 3");
+            var catalog=new KtlCatalog(dir);
+            var library=Resources.Load<WorldInstanceSet>("KtlTrees");
+            Assert.NotNull(library,"Run TileLab.LabBuild.BakeTrees after importing both High scenes");
+            foreach (var (suffix,count) in new[]{("095-140",207179),("096-142",207120),("101-139",206238)})
+            {
+                string id="podlaskie-"+suffix;
+                var go=WorldStreamer.KtlRootFactory(id,catalog.Read(id,KtlCatalog.Hash(KtlCatalog.Library),default));
+                try
+                {
+                    var set=go.GetComponent<WorldInstances>().set;
+                    Assert.AreEqual(count,set.matrices.Length);
+                    var positions=new System.Collections.Generic.HashSet<(float,float)>();
+                    foreach (var m in set.matrices)
+                        if (!positions.Add((m.m03,m.m23))) Assert.Fail("Duplicate trunk");
+                    Physics.SyncTransforms();
+                    // WORKING_VALUE sampling stride and 1 cm tolerance for collider floats.
+                    for (int i=0;i<count;i+=1021)
+                    {
+                        var m=set.matrices[i];
+                        int strip=(1024-(int)m.m23)/512;
+                        var terrain=go.transform.Find(strip==0 ? "NMT" : "NMT_"+(strip*256));
+                        var collider=terrain.GetComponent<MeshCollider>();
+                        var ray=new Ray(new Vector3(m.m03,collider.bounds.max.y+1,m.m23),Vector3.down);
+                        Assert.IsTrue(collider.Raycast(ray,out var hit,collider.bounds.size.y+2));
+                        Assert.AreEqual(hit.point.y,m.m13+.15f,.01f);
+                    }
+                    foreach (var p in set.prototypes)
+                    {
+                        var scene=System.Array.Find(library.prototypes,t=>t.name==p.name);
+                        Assert.NotNull(scene);
+                        Assert.AreEqual(3,p.lods.Length);
+                        for (int l=0;l<3;l++)
+                        {
+                            Assert.AreSame(scene.lods[l],p.lods[l]);
+                            float start=l==0 ? 0 : p.lodEndM[l-1];
+                            Assert.AreEqual(l,WorldInstances.LodAt(p.lodEndM,start,1,1));
+                        }
+                        Assert.Greater(WorldInstances.FadeEndOf(p.name,p.lodEndM,3,
+                            set.materials[p.materialStart[2]].name),0);
+                    }
+                    int covered=0;
+                    foreach (var run in set.runs) { Assert.AreEqual(covered,run.start); covered+=run.count; }
+                    Assert.AreEqual(count,covered);
+                    yield return null;
+                    Assert.AreSame(set,go.GetComponent<WorldInstances>().set);
+                    Assert.AreEqual(count,set.matrices.Length);
+                }
+                finally { Object.Destroy(go); }
+                yield return null;
+            }
+        }
+
+        [UnityTest]
         public IEnumerator MissingFactoryLeavesStreamedSeamClosed()
         {
             const string id="podlaskie-055-095";
@@ -252,7 +309,7 @@ namespace Game.Tests
                 Assert.AreEqual("KTL contact",contact.name);
                 Assert.Greater(contact.vertexCount,0);
                 set=root.GetComponent<WorldInstances>().set;
-                Assert.AreEqual(1713,set.matrices.Length);
+                Assert.AreEqual(21682,set.matrices.Length); // PTS1 1713, section 3 resampled minus 144 road hits
             }
             finally { Object.Destroy(root); }
             yield return null;
