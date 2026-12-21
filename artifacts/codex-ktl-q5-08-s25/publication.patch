@@ -1,0 +1,478 @@
+diff --git a/game/Assets/_Project/World/Runtime/Procedural/KtlPoints.cs b/game/Assets/_Project/World/Runtime/Procedural/KtlPoints.cs
+index 31af5acec2..363e90beca 100644
+--- a/game/Assets/_Project/World/Runtime/Procedural/KtlPoints.cs
++++ b/game/Assets/_Project/World/Runtime/Procedural/KtlPoints.cs
+@@ -104,7 +104,7 @@ namespace TileLab
+             return mesh;
+         }
+ 
+-        void Points(BinaryReader r,int count)
++        IEnumerable<GameObject> Points(BinaryReader r,int count)
+         {
+             Require(Text(r,4)=="PTS1");
+             int n=r.ReadUInt16(), groups=r.ReadInt32();
+@@ -129,6 +129,7 @@ namespace TileLab
+                 bool high=false;
+                 for (int j=0;j<size;j++)
+                 {
++                    if (matrices.Count%1024==1023) yield return null; // WORKING_VALUE
+                     r.ReadUInt64();
+                     int flags=r.ReadByte();
+                     bool wide=(flags&1)!=0, tree=(flags&4)!=0;
+@@ -156,7 +157,8 @@ namespace TileLab
+             }
+             Require(matrices.Count==count);
+             End(r);
+-            if (count==0) return;
++            if (count==0) yield break;
++            yield return null;
+             var set=Own(PointRenderer.Build(lib,runs,matrices.ToArray()));
+             gameObject.AddComponent<WorldInstances>().set=set;
+         }
+diff --git a/game/Assets/_Project/World/Runtime/Procedural/KtlReview.cs b/game/Assets/_Project/World/Runtime/Procedural/KtlReview.cs
+index 92c788d2de..e8d1aa108e 100644
+--- a/game/Assets/_Project/World/Runtime/Procedural/KtlReview.cs
++++ b/game/Assets/_Project/World/Runtime/Procedural/KtlReview.cs
+@@ -205,10 +205,15 @@ namespace TileLab
+             var stream=gameObject.AddComponent<WorldStreamer>();
+             stream.contentTier="High";
+             stream.vehicle=cam.transform;
++            var publication=new List<(int frame,double ms,bool stopped,double wait)>(13000);
++            var latency=new List<(string id,double ms)>();
++            stream.KtlReadyTime+=(id,ms)=>latency.Add((id,ms));
++            void Sample(bool stopped=false,double wait=0) =>
++                publication.Add((Time.frameCount,stream.Publication.Ms,stopped,wait));
+             stream.Init(new TileGraph(new TileGraphData{tiles=tiles}),0,neighbour);
+             cam.transform.rotation=Quaternion.Euler(25,180,0);
+             cam.transform.position=new Vector3(0,130,0);
+-            for(int i=0;i<90;i++) yield return null;
++            for(int i=0;i<90;i++) { yield return null; Sample(); }
+             using var gc=Unity.Profiling.ProfilerRecorder.StartNew(Unity.Profiling.ProfilerCategory.Memory,"GC Allocated In Frame");
+             int step=0;
+             var checkedTiles=new HashSet<int>();
+@@ -246,10 +251,34 @@ namespace TileLab
+                 frames.Add(((now-start)*1000,bytes,gc.Valid && gc.Count>0 ? gc.LastValue : -1,stream.Policy.Current,next,state));
+                 step++;
+                 start=now;
+-                if(distance<next*2048-1104 || state==TileState.Ready) distance+=8;
++                bool stopped=distance>=next*2048-1104 && state!=TileState.Ready;
++                Sample(stopped,stopped ? frames[frames.Count-1].ms : 0);
++                if(!stopped) distance+=8;
+                 if(step>=12000 || stream.Policy.IsUnavailable(next)) break;
+             }
+-            for(int i=0;i<600 && stream.Policy.Current!=6;i++) yield return null;
++            for(int i=0;i<600 && stream.Policy.Current!=6;i++) { yield return null; Sample(); }
++            if (!inspect)
++            {
++                double peak=0,wait=0;
++                int hitches=0,holds=0;
++                using var output=File.CreateText(Path.Combine(folder,"publication.csv"));
++                output.WriteLine("frame,publication_ms,stopped,wait_ms");
++                foreach(var f in publication)
++                {
++                    output.WriteLine(FormattableString.Invariant($"{f.frame},{f.ms:F6},{f.stopped},{f.wait:F4}"));
++                    peak=Math.Max(peak,f.ms);
++                    if(f.ms>100) hitches++;
++                    if(f.stopped) holds++;
++                    wait+=f.wait;
++                }
++                using var times=File.CreateText(Path.Combine(folder,"ready.csv"));
++                times.WriteLine("tile,load_to_ready_ms");
++                foreach(var t in latency) times.WriteLine(FormattableString.Invariant($"{t.id},{t.ms:F4}"));
++                bool pass=peak>0 && peak<=KtlFrame.LimitMs && hitches==0 && ready.Count==6 &&
++                    latency.Count==6 && stream.UnloadCount==5 && stream.Policy.Current==6;
++                File.WriteAllText(Path.Combine(folder,"gate.txt"),FormattableString.Invariant(
++                    $"pass={pass} max_ms={peak:F6} over100={hitches} stopped_frames={holds} wait_ms={wait:F4}"));
++            }
+             if(inspect) File.WriteAllLines(Path.Combine(folder,"unload.csv"),contacts);
+             if(inspect) File.WriteAllLines(Path.Combine(folder,"cameras.txt"),shots);
+             else using(var csv=File.CreateText(Path.Combine(folder,"frames.csv")))
+diff --git a/game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs b/game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs
+index 88560fcd70..af5a5000f9 100644
+--- a/game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs
++++ b/game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs
+@@ -15,7 +15,7 @@ using static Game.World.Import.MiniJson;
+ 
+ namespace TileLab
+ {
+-    public sealed partial class KtlRoot : MonoBehaviour
++    public sealed partial class KtlRoot : MonoBehaviour, IKtlRelease
+     {
+ #if UNITY_EDITOR
+         [UnityEditor.InitializeOnLoadMethod]
+@@ -39,6 +39,8 @@ namespace TileLab
+             else DestroyImmediate(item);
+         }
+ 
++        void IKtlRelease.ReleaseOwned() => OnDestroy();
++
+         void OnDestroy()
+         {
+             contact?.Dispose();
+@@ -226,11 +228,11 @@ namespace TileLab
+                 root.anchorZ=input.baseCm/100d;
+                 owner.heights=input;
+                 foreach (var step in owner.Terrain(input,staged)) yield return step;
+-                owner.Roads(input.roads,input.edges);
++                foreach (var step in owner.Roads(input.roads,input.edges)) yield return step;
+                 yield return null;
+-                owner.Buildings(input.buildings,input.houses);
++                foreach (var step in owner.Buildings(input.buildings,input.houses)) yield return step;
+                 yield return null;
+-                owner.Points(input.points,input.instances);
++                foreach (var step in owner.Points(input.points,input.instances)) yield return step;
+                 owner.heights=null;
+                 if (!staged) go.SetActive(true);
+                 transferred=true;
+@@ -265,7 +267,8 @@ namespace TileLab
+             var grid=new TerrainJobs.Grid { steps=sizes, offsets=starts, samples=samples,
+                 columns=32, rows=32, unitsPerMetre=1, northWest=new Vector3(-1024,input.low*.01f,1024) };
+             var material=Surface("NMT",new Color(.38f,.43f,.27f));
+-            for (int first=0;first<1024;first+=256)
++            int stride=staged ? 64 : 256; // WORKING_VALUE
++            for (int first=0;first<1024;first+=stride)
+             {
+                 var mesh=Own(new Mesh { name=first==0 ? "NMT" : "NMT_"+first });
+                 var data=Mesh.AllocateWritableMeshData(1);
+@@ -273,7 +276,7 @@ namespace TileLab
+                 bool applied=false;
+                 try
+                 {
+-                    job=TerrainJobs.Schedule(grid,first,256,data[0]);
++                    job=TerrainJobs.Schedule(grid,first,stride,data[0]);
+                     JobHandle.ScheduleBatchedJobs();
+                     while (staged && !job.IsCompleted) yield return null;
+                     job.Complete();
+@@ -281,6 +284,7 @@ namespace TileLab
+                     TerrainJobs.Publish(data,mesh,ref ms);
+                     applied=true;
+                     Require(mesh.vertexCount>0);
++                    if (staged) yield return null;
+                     job=new Bake { meshId=mesh.GetEntityId() }.Schedule();
+                     JobHandle.ScheduleBatchedJobs();
+                     if (staged) yield return null;
+@@ -303,6 +307,22 @@ namespace TileLab
+             }
+         }
+ 
++        IEnumerable<GameObject> Solid(Geometry part, Material material)
++        {
++            if (part.points.Count==0) yield break;
++            Publish(part,material);
++            var child=transform.GetChild(transform.childCount-1);
++            var mesh=child.GetComponent<MeshFilter>().sharedMesh;
++            var bake=new Bake { meshId=mesh.GetEntityId() }.Schedule();
++            try
++            {
++                JobHandle.ScheduleBatchedJobs();
++                while (!bake.IsCompleted) yield return null;
++            }
++            finally { bake.Complete(); }
++            child.gameObject.AddComponent<MeshCollider>().sharedMesh=mesh;
++        }
++
+         void Publish(Geometry part, Material material, bool solid=false)
+         {
+             if (part.points.Count==0) return;
+diff --git a/game/Assets/_Project/World/Runtime/Procedural/KtlSurfaces.cs b/game/Assets/_Project/World/Runtime/Procedural/KtlSurfaces.cs
+index 197ec9b4d7..9a98d826d2 100644
+--- a/game/Assets/_Project/World/Runtime/Procedural/KtlSurfaces.cs
++++ b/game/Assets/_Project/World/Runtime/Procedural/KtlSurfaces.cs
+@@ -10,7 +10,7 @@ namespace TileLab
+ {
+     public sealed partial class KtlRoot
+     {
+-        void Buildings(BinaryReader r,int count)
++        IEnumerable<GameObject> Buildings(BinaryReader r,int count)
+         {
+             Require(r.ReadInt32()==count);
+             var houses=new List<BuildingJobs.House>();
+@@ -18,6 +18,7 @@ namespace TileLab
+             var points=new List<Vector2>();
+             for (int i=0; i<count; i++)
+             {
++                if (i%128==127) yield return null; // WORKING_VALUE
+                 int flags=r.ReadByte();
+                 Require(flags<=3);
+                 bool wide=(flags&1)!=0;
+@@ -45,8 +46,8 @@ namespace TileLab
+                     Eave=y+h,Ridge=y+h,Wall=0,Roof=1 });
+             }
+             End(r);
+-            if (houses.Count==0) return;
+-            const Allocator alloc=Allocator.TempJob;
++            if (houses.Count==0) yield break;
++            const Allocator alloc=Allocator.Persistent;
+             using var buildings=new NativeArray<BuildingJobs.House>(houses.ToArray(),alloc);
+             using var contours=new NativeArray<BuildingJobs.Ring>(rings.ToArray(),alloc);
+             using var nodes=new NativeArray<Vector2>(points.ToArray(),alloc);
+@@ -57,32 +58,42 @@ namespace TileLab
+             using var hits=new NativeList<BuildingJobs.Crossing>(alloc);
+             using var verts=new NativeList<BuildingJobs.Vertex>(alloc);
+             using var tris=new NativeList<BuildingJobs.Triangle>(alloc);
+-            new BuildingJobs { Houses=buildings,Rings=contours,Points=nodes,FirstRow=firstRows,
+-                Rows=rows,Openings=openings,Cuts=cuts,Hits=hits,Vertices=verts,Triangles=tris }.Run();
++            var job=new BuildingJobs { Houses=buildings,Rings=contours,Points=nodes,FirstRow=firstRows,
++                Rows=rows,Openings=openings,Cuts=cuts,Hits=hits,Vertices=verts,Triangles=tris }.Schedule();
++            try
++            {
++                JobHandle.ScheduleBatchedJobs();
++                while (!job.IsCompleted) yield return null;
++            }
++            finally { job.Complete(); }
+             var walls=new Geometry();
+             var roofs=new Geometry();
+-            foreach (var t in tris)
++            for (int index=0;index<tris.Length;index++)
+             {
++                if ((index & 2047)==2047) yield return null; // WORKING_VALUE
++                var t=tris[index];
+                 var g=t.Material==0 ? walls : roofs;
+                 Add(t.A); Add(t.B); Add(t.C);
+                 void Add(int k) { g.indices.Add(g.points.Count); g.points.Add(verts[k].Position); }
+             }
+             Require(walls.points.Count>0 && roofs.points.Count>0);
+-            Publish(walls,Surface("Walls",new Color(.72f,.67f,.57f)),true);
++            foreach (var step in Solid(walls,Surface("Walls",new Color(.72f,.67f,.57f)))) yield return step;
++            yield return null;
+             Publish(roofs,Surface("Roofs",new Color(.39f,.29f,.25f)));
+         }
+ 
+         // GRF1 provides axes only. WORKING_VALUE widths, gravel, NMT clearance and spacing.
+-        void Roads(BinaryReader r,int count)
++        IEnumerable<GameObject> Roads(BinaryReader r,int count)
+         {
+             var graph=Json(r,"GRF1");
+             var edges=Arr(graph["edges"]);
+             Require(edges.Count==count);
+-            if (count==0) return;
++            if (count==0) yield break;
+             var pavement=new Geometry();
+             var gravel=new Geometry();
+             var parts=new List<ContactStrip.Part>();
+             var nodes=new Dictionary<Vector2,(int degree,float radius)>();
++            int stations=0;
+             foreach (var item in edges)
+             {
+                 var edge=Obj(item);
+@@ -115,6 +126,7 @@ namespace TileLab
+                     var current=new Vector3[5];
+                     for (int j=0;j<=steps;j++)
+                     {
++                        if (++stations%512==0) yield return null; // WORKING_VALUE
+                         var v=Vector2.Lerp(a,b,j/(float)steps);
+                         var station=new RoadJobs.Station { axis=new Vector3(v.x,Height(v)+.08f,v.y),
+                             right=new Vector2(dir.y,-dir.x), left=side,rightSide=side };
+@@ -135,9 +147,12 @@ namespace TileLab
+             }
+             Require(parts.Count>0);
+             contact=new ContactStrip(parts.ToArray());
++            yield return null;
+             contact.Attach(gameObject,Array.Empty<BoxCollider>(),Vector3.zero,0);
+             var asphalt=Surface("Asphalt",new Color(.26f,.26f,.25f));
++            yield return null;
+             Publish(pavement,asphalt);
++            yield return null;
+             Publish(gravel,Surface("Gravel",new Color(.50f,.46f,.40f)));
+             var junctions=new Geometry();
+             foreach (var pair in nodes)
+@@ -155,7 +170,7 @@ namespace TileLab
+                 for (int k=0;k<16;k++) contour.Add(new JunctionJobs.Edge { A=At(k), B=At((k+1)%16) });
+                 junctions.Junction(contour);
+             }
+-            Publish(junctions,asphalt,true);
++            foreach (var step in Solid(junctions,asphalt)) yield return step;
+         }
+     }
+ }
+diff --git a/game/Assets/_Project/World/Runtime/Streaming/WorldStreamer.cs b/game/Assets/_Project/World/Runtime/Streaming/WorldStreamer.cs
+index d3a442be01..20d36c384c 100644
+--- a/game/Assets/_Project/World/Runtime/Streaming/WorldStreamer.cs
++++ b/game/Assets/_Project/World/Runtime/Streaming/WorldStreamer.cs
+@@ -583,6 +583,7 @@ namespace Game.World.Streaming
+             if (Policy == null || vehicle == null) return;
+             LogUpdateGap();
+             ProgressLoads();
++            Publication.Begin(Time.frameCount);
+             ProgressKtlLoads();
+             ProgressActivation();
+             ProgressUnloads();
+@@ -717,7 +718,8 @@ namespace Game.World.Streaming
+                 if (m_Cmd[k].op == StreamOp.Load) BeginLoad(m_Tiles[i]);
+                 else if (m_Axles?.IsProtected(i) == true || (i == m_Ahead && Policy.ResidentCount() < settings.maxTiles &&
+                          Policy.ResidentMemoryMB() < settings.memoryBudgetMB))
+-                    Policy.SetState(i, TileState.Ready); // Decide already marked the tile Unloading.
++                    Policy.SetState(i, TileState.Ready);
++                if (t.ktl) KtlReadyTime?.Invoke(Graph.Tiles[i].id, (Time.realtimeSinceStartupAsDouble-t.loadStart)*1000); // Decide already marked the tile Unloading.
+                 else
+                 {
+                     // A budget eviction ends speculative demand until the next visit.
+@@ -1060,6 +1062,8 @@ namespace Game.World.Streaming
+             {
+                 if (Policy.StateOf(i) != TileState.Activating) continue;
+                 var t = m_Tiles[i];
++                if (t.ktl && !Publication.Available) return;
++                using var charge = t.ktl ? Publication.Measure() : default;
+                 m_Clock.Restart();
+                 // At least one chunk per frame, then while the budget lasts.
+                 while (t.nextChunk < t.chunks.Length)
+@@ -1067,13 +1071,22 @@ namespace Game.World.Streaming
+                     if (allowChunk != null && !allowChunk(Graph.Tiles[i].id, t.nextChunk)) return;
+                     var c = t.chunks[t.nextChunk++];
+                     if (c != null) c.SetActive(true);
+-                    if (m_Clock.Elapsed.TotalMilliseconds >= activationBudgetMs) break;
++                    if (t.ktl || m_Clock.Elapsed.TotalMilliseconds >= activationBudgetMs) break;
+                 }
++                if (t.ktl && !Publication.Available) return;
+                 bool cooked = t.cooker == null || t.cooker.PollCook(collidersPerFrame);
+                 if (t.nextChunk < t.chunks.Length || !cooked) return;   // one activating tile at a time
++                if (t.ktl && !CompleteKtl(t.root.gameObject, true))
++                {
++                    ReleaseKtl(t.root.gameObject);
++                    Clear(t);
++                    FailKtl(t, new InvalidDataException("Inactive KTL collision"));
++                    return;
++                }
+                 if (t.instances != null) t.instances.enabled = true;
+                 Physics.SyncTransforms();
+                 Policy.SetState(i, TileState.Ready);
++                if (t.ktl) KtlReadyTime?.Invoke(Graph.Tiles[i].id, (Time.realtimeSinceStartupAsDouble-t.loadStart)*1000);
+                 t.owner?.Finish(t.read, TileRetryGate.Outcome.Success);
+                 CompleteDemand(i, true);
+                 LastActivationMs = (Time.realtimeSinceStartup - t.activateStart) * 1000f;
+@@ -1254,7 +1267,11 @@ namespace Game.World.Streaming
+             Transform edge = null;
+             foreach (Transform c in root.transform)
+             {
+-                if (c.name.StartsWith("Chunk_", System.StringComparison.Ordinal)) chunks.Add(c.gameObject);
++                if (t.ktl || c.name.StartsWith("Chunk_", System.StringComparison.Ordinal))
++                {
++                    if (t.ktl) c.gameObject.SetActive(false);
++                    chunks.Add(c.gameObject);
++                }
+                 else if (c.name == "WorldEdge") edge = c;
+             }
+             t.chunks = chunks.ToArray();
+@@ -1675,15 +1692,21 @@ namespace Game.World.Streaming
+         internal static void ReleaseKtl(GameObject go)
+         {
+             go.SetActive(false);
++            // Unity skips OnDestroy for a root never activated.
++            go.GetComponent<IKtlRelease>()?.ReleaseOwned();
+             if (Application.isPlaying) Destroy(go);
+             else DestroyImmediate(go);
+         }
+ 
+-        static bool CompleteKtl(GameObject go)
++        static bool CompleteKtl(GameObject go, bool active = false)
+         {
+             if (go == null) return false;
+             static bool Usable(Mesh m) => m != null && m.vertexCount >= 3 && m.subMeshCount > 0 &&
+                 m.GetTopology(0) == MeshTopology.Triangles && m.GetIndexCount(0) >= 3;
++            if (active)
++                foreach (var part in go.GetComponentsInChildren<MeshCollider>(true))
++                    if (!part.enabled || !part.gameObject.activeInHierarchy || part.isTrigger || !Usable(part.sharedMesh))
++                        return false;
+             var renderer = go.GetComponentInChildren<MeshRenderer>(true);
+             var collider = go.GetComponentInChildren<MeshCollider>(true);
+             return renderer != null && renderer.enabled && renderer.sharedMaterial != null &&
+@@ -1736,11 +1759,18 @@ namespace Game.World.Streaming
+             Debug.Log($"[STREAM] ktl load {region} (resident {Policy.ResidentCount()} tiles)");
+         }
+ 
++        public event System.Action<string,double> KtlReadyTime;
++        public KtlFrame Publication { get; set; } = new KtlFrame(
++            () => System.Diagnostics.Stopwatch.GetTimestamp()*1000d/System.Diagnostics.Stopwatch.Frequency);
++        int cursor;
++
+         void ProgressKtlLoads()
+         {
+             if (m_Tiles == null) return;
+-            for (int i = 0; i < m_Tiles.Length; i++)
++            for (int n = 0; n < m_Tiles.Length; n++)
+             {
++                int i = cursor++ % m_Tiles.Length;
++                cursor %= m_Tiles.Length;
+                 var t = m_Tiles[i];
+                 if (!t.ktl || (t.ktlRead == null && t.ktlStages == null)) continue;
+                 if (Policy.StateOf(i) != TileState.Loading)
+@@ -1749,6 +1779,8 @@ namespace Game.World.Streaming
+                     continue;
+                 }
+                 if (t.ktlRead != null && !t.ktlRead.IsCompleted) continue;
++                if (!Publication.Available) { cursor=i; return; }
++                using var charge = Publication.Measure();
+                 var region = Graph.Tiles[i].id;
+                 GameObject go = null;
+                 try
+@@ -1770,7 +1802,7 @@ namespace Game.World.Streaming
+                         var stages = t.ktlStages;
+                         if (!stages.MoveNext()) throw new InvalidDataException("Missing KTL root");
+                         go = stages.Current;
+-                        if (go == null) return;
++                        if (go == null) continue;
+                         t.ktlStages = null;
+                         stages.Dispose();
+                     }
+@@ -1787,7 +1819,6 @@ namespace Game.World.Streaming
+                 }
+                 LastLoadMs = (Time.realtimeSinceStartup - t.loadStart) * 1000f;
+                 OnKtlReady(t, go);
+-                return;
+             }
+         }
+ 
+@@ -1814,7 +1845,7 @@ namespace Game.World.Streaming
+             }
+             catch (System.Exception ex)
+             {
+-                if (go != null) { go.SetActive(false); Destroy(go); }
++                if (go != null) ReleaseKtl(go);
+                 FailKtl(t, ex);
+                 return;
+             }
+@@ -1882,3 +1913,44 @@ namespace Game.World.Streaming
+         }
+     }
+ }
++
++namespace Game.World.Streaming
++{
++    // One ledger per streamer. Atomic Unity calls can overrun, never clamp measurements.
++    public interface IKtlRelease { void ReleaseOwned(); }
++
++    public sealed class KtlFrame
++    {
++        public const double LimitMs = 4; // WORKING_VALUE
++        readonly System.Func<double> now;
++        int frame = -1;
++        double total, start;
++        bool measuring;
++        public KtlFrame(System.Func<double> clock) => now = clock;
++        public double Ms => total + (measuring ? now()-start : 0);
++        public bool Available => Ms < LimitMs;
++        public void Begin(int number)
++        {
++            if (frame == number) return;
++            frame = number;
++            total = 0;
++        }
++        public Charge Measure()
++        {
++            start = now();
++            measuring = true;
++            return new Charge(this);
++        }
++        public readonly struct Charge : System.IDisposable
++        {
++            readonly KtlFrame owner;
++            internal Charge(KtlFrame ledger) => owner = ledger;
++            public void Dispose()
++            {
++                if (owner == null) return;
++                owner.total = owner.Ms;
++                owner.measuring = false;
++            }
++        }
++    }
++}
