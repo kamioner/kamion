@@ -9086,3 +9086,7 @@ Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\cod
 ## codex-ktl-eksport2-042-s25 — weryfikacja offline
 Oba OK zgodne z manifestem i schema.decode. 34 BLOCKED bez plików. Test brakujących kondygnacji OK.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+## codex-ktl-eksport2-042-s25 — raport końcowy i budżety
+77 testów budżetowych zaliczonych. Raport i dowody w katalogu zadania. Lider weryfikuje pokrycie NMT.
+Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-042-s25\WYNIKI.md
