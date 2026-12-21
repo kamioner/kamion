@@ -9070,3 +9070,6 @@ Dalej dla lidera przed zbiorczym odbiorem D107: pwsh scripts/unity-slot.ps1 -Acq
 ## codex-ktl-eksport2-001-s25 — kontrola wejścia
 100 unikalnych, 0 KTL. Import retry i decode OK. Plan i Q4-08 poza historią HEAD, lokalny eksporter Q4-05 zgodnie z instrukcją lidera.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-dane-s25\retry.py --list-file C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-001-s25\tiles.txt --out F:\kamion-archiwum\ktl-podlasie > C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-001-s25\export.log
+
+Próba 1 zakończona kodem 1 przed manifestem. 7 OK, 3 BLOCKED, ValueError NaN w wysokości BDOT.
+Dalej: Select-String LICZBAKONDYGNACJI tools/worldgen/ktl/export_batch.py
