@@ -9125,3 +9125,6 @@ Dalej: git show codex-ktl-q5-11-s25:artifacts/codex-ktl-q5-11-s25/water.patch
 
 Q5-12. Pomiar .NET na 121-090 przed zmianą 442143 trójkąty, prześwit 0,079975–0,080024 m.
 Dalej: git -C artifacts/codex-ktl-q5-12-s25/check diff
+
+Q5-12. Profil kontaktu, barwa podłoża i filtr drzew sekcji 5 w shore.patch. Pas 2 m WORKING_VALUE.
+Dalej: Get-Content artifacts/codex-ktl-q5-12-s25/check/game/Assets/_Project/Tests/EditMode/KtlWaterTests.cs
