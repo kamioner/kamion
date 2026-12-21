@@ -1,0 +1,15 @@
+manifest schema=2 generator=2 library=1 library_sha256=ea0a11b59bc3365d4f0e3f9c2ea37a21c688fbbcb824d66904b29c50d9e686d4
+library_digest(ktl-library-1)=ea0a11b59bc3365d4f0e3f9c2ea37a21c688fbbcb824d66904b29c50d9e686d4 match=True
+podlaskie-100-125: 962372 B sha256=aecc4d22281f3a7a49db3cfae2d19be0502929b36a522b8c0218e2f65a39110e
+  header: generator=2 library=1 grid_id=100125 base_evrf_cm=16564
+  sections: {1: {'version': 1, 'records': 27, 'raw_bytes': 4429}, 2: {'version': 1, 'records': 81, 'raw_bytes': 12020}, 3: {'version': 1, 'records': 38, 'raw_bytes': 9008}, 4: {'version': 1, 'records': 1, 'raw_bytes': 936946}, 5: {'version': 1, 'records': 2873, 'raw_bytes': 73156}, 7: {'version': 1, 'records': 1, 'raw_bytes': 203}}
+  sections=={1,2,3,4,5,7}: True  sha256==manifest: True  bytes==manifest: True
+podlaskie-101-089: 776709 B sha256=9c0a8ba65fc34fd121c85f6d384b28932627a5d7120970cb296c5b6e16cd8221
+  header: generator=2 library=1 grid_id=101089 base_evrf_cm=12777
+  sections: {1: {'version': 1, 'records': 24, 'raw_bytes': 3559}, 2: {'version': 1, 'records': 199, 'raw_bytes': 28931}, 3: {'version': 1, 'records': 110, 'raw_bytes': 14752}, 4: {'version': 1, 'records': 1, 'raw_bytes': 730258}, 5: {'version': 1, 'records': 2949, 'raw_bytes': 75266}, 7: {'version': 1, 'records': 1, 'raw_bytes': 205}}
+  sections=={1,2,3,4,5,7}: True  sha256==manifest: True  bytes==manifest: True
+podlaskie-101-067: 562645 B sha256=6513d6f019626cc1620de79c2a2062730b0c9a32004c91f8b9a93a47e21917b5
+  header: generator=2 library=1 grid_id=101067 base_evrf_cm=16544
+  sections: {1: {'version': 1, 'records': 1, 'raw_bytes': 187}, 2: {'version': 1, 'records': 25, 'raw_bytes': 3534}, 3: {'version': 1, 'records': 39, 'raw_bytes': 4196}, 4: {'version': 1, 'records': 1, 'raw_bytes': 426898}, 5: {'version': 1, 'records': 6783, 'raw_bytes': 169538}, 7: {'version': 1, 'records': 1, 'raw_bytes': 202}}
+  sections=={1,2,3,4,5,7}: True  sha256==manifest: True  bytes==manifest: True
+VERIFY: OK

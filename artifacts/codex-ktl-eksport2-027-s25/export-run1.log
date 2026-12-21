@@ -1,0 +1,24 @@
+BLOCKED podlaskie-100-156 ['nodata:649276']
+OK podlaskie-100-124 1107541 B 4fb50a6ea5a4cb6ffd815c0f33459cbab71c1c5f60c0fcea0682b7959e9a32fe 17.31 s
+OK podlaskie-100-125 962372 B aecc4d22281f3a7a49db3cfae2d19be0502929b36a522b8c0218e2f65a39110e 11.312 s
+OK podlaskie-100-126 676331 B c2f36d5b6b9df89f15f204f5771302a203dbce97ac65ce6a70f266fa7d6a001b 6.718 s
+Traceback (most recent call last):
+  File "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-dane-s25\retry.py", line 48, in <module>
+    raise SystemExit(batch.main())
+                     ^^^^^^^^^^^^
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-ktl-eksport2-027-s25\tools\worldgen\ktl\export_batch.py", line 548, in main
+    blob, report = export_tile(tile)
+                   ^^^^^^^^^^^^^^^^^
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-ktl-eksport2-027-s25\tools\worldgen\ktl\export_batch.py", line 407, in export_tile
+    house_raw, house_audit = footprints.export(building_features(buildings, bbox), bbox, base_cm)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-ktl-eksport2-027-s25\tools\worldgen\ktl\footprints.py", line 97, in export
+    record, wide = _encode(key, props, rings, not owner, base_cm)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-ktl-eksport2-027-s25\tools\worldgen\ktl\footprints.py", line 42, in _encode
+    heights = {i: _units(props[name], 100) - (base_cm if i == 0 else 0)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-ktl-eksport2-027-s25\tools\worldgen\ktl\footprints.py", line 25, in _units
+    return int((Decimal(str(meters)) * scale).to_integral_value(rounding=ROUND_HALF_EVEN))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: cannot convert NaN to integer
