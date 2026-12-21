@@ -9104,3 +9104,4 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C
 SHA-256 i rozmiary 97/97 zgodne, decode 3/3 OK. Trzy NoData bez plików i wpisów. Raport gotowy.
 Dalej dla lidera: Get-Content -Encoding utf8 C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-001-s25\WYNIKI.md
 Q5-01 ADR 0546. Potwierdzono hook i odczyt KTL2, brak lokalnego pliku. Następnie uv run --project tools/worldgen python -m ktl.export_batch --list
+Wyeksportowano podlaskie-055-095, 524022 B. Następnie Get-Content artifacts/codex-ktl-odbior-unity-s25/manifest.json
