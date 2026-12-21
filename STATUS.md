@@ -9194,3 +9194,6 @@ Następny krok: dotnet run --project tests/ktl/seams
 
 Q9-10 · W GLB DW678 LOD0/1 na 302 m od zachodu 115,56 m, profil kolizji Q8 116,08 m. Parametry istniejącego authored_overrides wspólne z widoczną sceną w forward, depth i shadow. Kompilacja C# OK.
 Następny krok: scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+Q9-10 · 52/52 wpisy CSV, 86 068 porównań z powtórkami kamer i odczytu. Wspólne RGB 174 → 0 różnic. Roslyn 10/10, GIS 77 + 13. Testy PlayMode skompilowane, wykonanie i obraz UNVERIFIED.
+Następny krok: pwsh tests/ktl/seams/run.ps1

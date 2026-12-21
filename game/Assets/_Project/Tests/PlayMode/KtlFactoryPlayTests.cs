@@ -43,14 +43,14 @@ namespace Game.Tests
                 }
                 var group=host.AddComponent<LODGroup>();
                 var alternate=new Material(source);
-                var levels=new LOD[2];
-                for(int l=0;l<2;l++)
+                var levels=new LOD[4];
+                for(int l=0;l<levels.Length;l++)
                 {
                     var child=new GameObject("terrain_lod"+l);
                     child.transform.SetParent(host.transform,false);
                     var renderer=child.AddComponent<MeshRenderer>();
                     renderer.sharedMaterial=l==0 ? source : alternate;
-                    levels[l]=new LOD(l==0 ? .5f : .01f,new Renderer[]{renderer});
+                    levels[l]=new LOD(.5f/(1<<l),new Renderer[]{renderer});
                 }
                 group.SetLODs(levels);
                 try
@@ -85,7 +85,7 @@ namespace Game.Tests
                                 Assert.AreEqual(255,pixels[north ? 1023*1024+j : j*1024+1023].a);
                             var edge=mat.GetVector("_KtlEdge");
                             Assert.AreEqual(north ? new Vector4(1,0,0,-2048) : new Vector4(0,1,-2048,0),edge);
-                            for(int l=0;l<2;l++)
+                            for(int l=0;l<levels.Length;l++)
                             {
                                 group.ForceLOD(l);
                                 yield return null;
@@ -114,6 +114,51 @@ namespace Game.Tests
                     }
                 }
                 finally { Object.Destroy(host); Object.Destroy(source); Object.Destroy(alternate); }
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator DrivePublishesMatchingCoverRows()
+        {
+            string dir=System.Environment.GetEnvironmentVariable("KTL_INPUT");
+            if(string.IsNullOrEmpty(dir)) Assert.Ignore("Set KTL_INPUT to the six drive tiles");
+            var catalog=new KtlCatalog(dir);
+            Color32[] previous=null;
+            for(int y=92;y>=87;y--)
+            {
+                string id=$"podlaskie-092-{y:000}";
+                var bytes=catalog.Read(id,KtlCatalog.Hash(KtlCatalog.Library),default);
+                using var stages=WorldStreamer.KtlStages(id,bytes);
+                GameObject tile=null;
+                while(stages.MoveNext())
+                {
+                    if(stages.Current) { tile=stages.Current; break; }
+                    yield return null;
+                }
+                Assert.IsNotNull(tile,id);
+                try
+                {
+                    tile.SetActive(true);
+                    var mat=tile.transform.Find("NMT").GetComponent<MeshRenderer>().sharedMaterial;
+                    var map=(Texture2D)(mat.HasProperty("_KtlCover") ? mat.GetTexture("_KtlCover") : mat.mainTexture);
+                    Assert.AreEqual("KTL cover",map.name);
+                    var read=UnityEngine.Rendering.AsyncGPUReadback.Request(map,0);
+                    while(!read.done) yield return null;
+                    Assert.IsFalse(read.hasError,id);
+                    var pixels=read.GetData<Color32>().ToArray();
+                    Assert.AreEqual(1024*1024,pixels.Length);
+                    if(previous!=null)
+                        for(int j=0;j<1024;j++)
+                        {
+                            var top=pixels[1023*1024+j];
+                            var bottom=previous[j];
+                            if(top.r!=bottom.r || top.g!=bottom.g || top.b!=bottom.b)
+                                Assert.Fail($"{id} published different RGB at {2*j+1} m");
+                        }
+                    previous=pixels;
+                }
+                finally { Object.Destroy(tile); }
+                yield return null;
             }
         }
 

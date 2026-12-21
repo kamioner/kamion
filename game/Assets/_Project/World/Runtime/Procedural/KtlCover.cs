@@ -358,12 +358,9 @@ namespace TileLab
             {
                 var crowns=Canopy();
                 foreach (var _ in Prepare(()=>{
-                    masks=SceneMasks(id);
-                    var faces=masks==null ? null : new int[Side*Band];
                     pixels=System.Buffers.ArrayPool<Color32>.Shared.Rent(Side*Side);
                     forest=new KtlForest();
-                    foreach (var step in Rasterize(r,count,eastCm,northCm,pixels,faces,north,water,true,roads,forest,crowns)) {}
-                    if(faces!=null) SetWeights(pixels,faces,north);
+                    masks=PrepareCover(id,r,count,eastCm,northCm,pixels,water,roads,forest,crowns);
                 })) yield return null;
                 Phase="CoverCopy";
                 map.SetPixelData(pixels,0);
@@ -386,6 +383,18 @@ namespace TileLab
                 foreach (var step in PrepareSeam(material,map,masks,north)) yield return step;
             }
             yield return material;
+        }
+
+        // Last managed stage before SetPixelData, shared by immediate and driving publication.
+        static byte[] PrepareCover(string id,BinaryReader reader,int count,long eastCm,long northCm,
+            Color32[] pixels,KtlWater water,List<object> roads,KtlForest forest,Color32[] crowns)
+        {
+            var masks=SceneMasks(id);
+            var faces=masks==null ? null : new int[Side*Band];
+            bool north=id=="podlaskie-092-092";
+            foreach(var _ in Rasterize(reader,count,eastCm,northCm,pixels,faces,north,water,true,roads,forest,crowns)) {}
+            if(faces!=null) SetWeights(pixels,faces,north);
+            return masks;
         }
 
         public static Color32[] CoverPixels(BinaryReader r,int count,long eastCm,long northCm,bool banks,List<object> roads)
