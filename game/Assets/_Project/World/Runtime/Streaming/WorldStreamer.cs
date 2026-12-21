@@ -61,11 +61,11 @@ namespace Game.World.Streaming
         public static bool? EnabledOverride;
 
         /// <summary>
-        /// Editor only, ADR 0546: launch <c>-ktl 1</c> (or this override) lets a neighbour load from a KTL file instead of a tile scene.
+        /// ADR 0546: launch <c>-ktl 1</c> (or this override) lets a neighbour load from a KTL file instead of a tile scene.
         /// Null / unset keeps the #12 scene path. Reset after tests.
         /// </summary>
         public static bool? KtlOverride;
-        public static byte[] KtlExpectedLibrarySha256;
+        public static byte[] KtlExpectedLibrarySha256 = TileLab.KtlCatalog.Hash(TileLab.KtlCatalog.Library);
         /// <summary>Directory of <c>&lt;region&gt;.ktl</c> files. Launch <c>-ktlDir</c>; default StreamingAssets/KTL.</summary>
         public static string KtlRootOverride;
         /// <summary>Leader hook: build a region root from validated KTL bytes. Missing factory closes the seam.</summary>
@@ -1619,19 +1619,13 @@ namespace Game.World.Streaming
 
         // ------------------------------------------------------------------ KTL (ADR 0546)
 
-        // Editor launch settings
-#if UNITY_EDITOR
         static bool? s_KtlLaunch;
         static string s_KtlDirLaunch;
-#endif
 
         public static bool KtlEnabled
         {
             get
             {
-#if !UNITY_EDITOR
-                return false;
-#else
                 if (KtlOverride.HasValue) return KtlOverride.Value;
                 if (s_KtlLaunch.HasValue) return s_KtlLaunch.Value;
                 s_KtlLaunch = false;
@@ -1644,29 +1638,38 @@ namespace Game.World.Streaming
                         s_KtlDirLaunch = args[i + 1];
                 }
                 return s_KtlLaunch.Value;
-#endif
             }
         }
 
         static string KtlDirectory()
         {
             if (!string.IsNullOrEmpty(KtlRootOverride)) return KtlRootOverride;
-#if UNITY_EDITOR
             if (s_KtlDirLaunch == null && !s_KtlLaunch.HasValue) { var _ = KtlEnabled; }
             if (!string.IsNullOrEmpty(s_KtlDirLaunch)) return s_KtlDirLaunch;
-#endif
             return Path.Combine(Application.streamingAssetsPath, "KTL");
         }
 
-        static string KtlPath(string region) => Path.Combine(KtlDirectory(), region + ".ktl");
 
-        /// <summary>KTL file of this region is the chosen provider. False when the flag is off.</summary>
-        public static bool KtlTileAvailable(string region)
+        static TileLab.KtlCatalog catalog;
+        static string catalogDirectory;
+        public static TileLab.KtlCatalog Catalog
         {
-            if (!KtlEnabled || string.IsNullOrEmpty(region)) return false;
-            try { return File.Exists(KtlPath(region)); }
-            catch (System.Exception ex) { Debug.LogException(ex); return false; }
+            get
+            {
+                string dir = KtlDirectory();
+                if (dir != catalogDirectory)
+                {
+                    catalogDirectory = dir;
+                    catalog = null;
+                    try { catalog = new TileLab.KtlCatalog(dir); }
+                    catch (System.Exception ex) { Debug.LogWarning($"[STREAM] KTL manifest: {ex.Message}"); }
+                }
+                return catalog;
+            }
         }
+
+        public static bool KtlTileAvailable(string region) =>
+            KtlEnabled && !string.IsNullOrEmpty(region) && Catalog?.Contains(region) == true;
 
         void FailKtl(Tile t, System.Exception error)
         {
@@ -1699,15 +1702,15 @@ namespace Game.World.Streaming
                 MarkMissing(t.index);
                 return;
             }
-            string path = KtlPath(region);
+            var snapshot = Catalog;
             t.ktl = true;
             t.loadStart = Time.realtimeSinceStartup;
             var hash = (byte[])KtlExpectedLibrarySha256?.Clone();
             t.ktlCancel = new System.Threading.CancellationTokenSource();
             var token = t.ktlCancel.Token;
-            t.ktlRead = Task.Run(() => TileLab.KtlReader.ReadTile(path, hash, token), token);
+            t.ktlRead = Task.Run(() => snapshot.Read(region, hash, token), token);
             LoadCount++;
-            Debug.Log($"[STREAM] ktl load {region} from {path} (resident {Policy.ResidentCount()} tiles)");
+            Debug.Log($"[STREAM] ktl load {region} (resident {Policy.ResidentCount()} tiles)");
         }
 
         void ProgressKtlLoads()

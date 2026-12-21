@@ -9119,3 +9119,7 @@ Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-o
 ## codex-ktl-odbior-unity-s25 — NIE
 Raport i trzy karty q5 przekazane do kolejki. Brak aktywacji i pomiarów jazdy.
 Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-odbior-unity-s25\WYNIKI.md'
+
+KTL S25 — Wybór kafli w playerze przez -ktl 1 i manifest, weryfikacja SHA256.
+Następny krok: Get-Content game/Assets/_Project/World/Runtime/Procedural/TerrainJobs.cs
+
