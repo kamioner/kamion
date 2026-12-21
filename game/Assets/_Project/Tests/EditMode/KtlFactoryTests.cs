@@ -9,6 +9,31 @@ namespace Game.Tests
     public sealed class KtlFactoryTests
     {
         [Test]
+        public void CurvedShouldersShareOneRowAndRejectFoldedRims()
+        {
+            // WORKING_VALUE synthetic bend. Both halves own only their intervals.
+            var rows=new ContactStrip.Point[15];
+            for(int j=0;j<3;j++)
+            for(int k=0;k<5;k++)
+            {
+                int x=new[]{-375,-300,0,300,375}[k];
+                rows[j*5+k]=new ContactStrip.Point(x+(j==2?100:0),
+                    k==0?96:k==4?93:100,500*j-x*j/10);
+            }
+            ContactStrip Build() => new ContactStrip(new[]{
+                new ContactStrip.Part(1,0,new ArraySegment<ContactStrip.Point>(rows,0,10).ToArray()),
+                new ContactStrip.Part(1,1,new ArraySegment<ContactStrip.Point>(rows,5,10).ToArray())});
+            using var strip=Build();
+            Assert.AreEqual(16,strip.TriangleCount);
+            foreach(int k in new[]{0,4})
+            {
+                var saved=rows[5+k];
+                rows[5+k]=rows[7];
+                Assert.Throws<ArgumentException>(()=>Build());
+                rows[5+k]=saved;
+            }
+        }
+        [Test]
         public void RegisteredFactoryRejectsTruncatedTile()
         {
             Assert.NotNull(WorldStreamer.KtlRootFactory);

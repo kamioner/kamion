@@ -12,6 +12,45 @@ namespace Game.Tests
     public sealed class KtlFactoryPlayTests
     {
         [UnityTest]
+        public IEnumerator ProfiledSeamSupportsBothShoulders()
+        {
+            string dir=System.Environment.GetEnvironmentVariable("KTL_PROFILE_INPUT");
+            if(string.IsNullOrEmpty(dir)) Assert.Ignore("Set KTL_PROFILE_INPUT to Q5-18 generated tiles");
+            var roots=new GameObject[2];
+            try
+            {
+                for(int i=0;i<2;i++)
+                {
+                    string id=i==0?"podlaskie-092-091":"podlaskie-092-090";
+                    roots[i]=KtlRoot.Build(id,File.ReadAllBytes(Path.Combine(dir,id+".ktl")));
+                    roots[i].transform.position=new Vector3(1008.8f,0,i==0?1024:-1024);
+                }
+                yield return null;
+                Physics.SyncTransforms();
+                // EPSG:2180 760602.20 / 576767. WORKING_VALUE spacing and tolerance.
+                foreach(int sign in new[]{-1,1})
+                foreach(float along in new[]{-.05f,.05f})
+                for(int k=0;k<=16;k++)
+                {
+                    float t=k/16f;
+                    var point=sign*Vector3.Lerp(new Vector3(2.59f,0,1.30f),
+                        new Vector3(3.32f,0,1.66f),t)+along*new Vector3(.45f,0,-.89f);
+                    var ray=new Ray(point+Vector3.up*130,Vector3.down);
+                    int hits=0;
+                    foreach(var root in roots)
+                        if(root.GetComponent<MeshCollider>().Raycast(ray,out var hit,20))
+                        {
+                            hits++;
+                            Assert.Greater(hit.normal.y,0);
+                            float expected=122.47f-(sign<0 ? .17f : 0)*Mathf.Clamp01((t-.12f)/.92f);
+                            Assert.AreEqual(expected,hit.point.y,.03f);
+                        }
+                    Assert.AreEqual(1,hits,"Gap or overlapping contact at "+point);
+                }
+            }
+            finally { foreach(var root in roots) if(root) Object.Destroy(root); }
+        }
+        [UnityTest]
         public IEnumerator MissingFactoryLeavesStreamedSeamClosed()
         {
             const string id="podlaskie-055-095";

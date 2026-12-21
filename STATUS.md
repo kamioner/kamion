@@ -9126,3 +9126,4 @@ Q5-04. 77 testów GIS OK. Roslyn na gałęzi i na a5c8a64a03 z trzema łatkami O
 Q5-04. Raport i dowody w artifacts/codex-ktl-q5-04-s25. Lider po integracji a5c8a64a03: git apply --check artifacts/codex-ktl-q5-04-s25/streamer.patch artifacts/codex-ktl-q5-04-s25/factory.patch artifacts/codex-ktl-q5-04-s25/review.patch
 Q5-18 WIP | Q5-04–07 obecne, adapter Q5-06 zastosowany, brak Q5-17. Dalej git diff HEAD~1 -- game
 Q5-18 WIP | Próbka 6 KTL, wspólne 5/5 XYZ, interpolacja NE–SW. Dalej dotnet run --project artifacts/codex-ktl-q5-18-s25/probe
+Q5-18 WIP | Roslyn 288488 trójkątów, metody EditMode i PlayMode, pytest 77. Dalej pwsh -File artifacts/codex-ktl-q5-18-s25/run.ps1
