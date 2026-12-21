@@ -34,6 +34,3 @@ foreach($run in 'cold','drive','repeat2','repeat3','photos','seams'){
  "$run $($process.ExitCode)"
 }
 }finally{pwsh scripts/unity-slot.ps1 -Release -Pool heavy -Owner $id}
-
-
-

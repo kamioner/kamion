@@ -9163,3 +9163,6 @@ Następnie pwsh artifacts/codex-ktl-q8-08-s25/lab.ps1 -from 3
 
 Q8-08 Win64 4/4 PASS, maks. 3,8886 ms, Ktl 28+15 PASS
 Następnie uv run --with pillow python artifacts/codex-ktl-q8-08-s25/report.py
+
+Q8-08 Raport Q8, porównanie 60 par i GIS 77/77. Lider po integracji powtarza serię
+Następnie pwsh artifacts/codex-ktl-q8-08-s25/lab.ps1
