@@ -1,10 +1,13 @@
-## codex-ktl-eksport2-040-s25 · Eksport KTL2 partia 040 (wznowienie po uzupełnieniu danych)
+## codex-ktl-eksport2-040-s25 · Eksport KTL2 partia 040 (wznowienie po uzupełnieniu danych) — ZAKOŃCZONE
 
-- Krok 1 (preflight). Przeczytano `CLAUDE.md`, `docs/owner/AGENT-RULES.md`, `docs/06_GRAFIKA_ANTI_AI_SLOP.md`. Gałąź `codex-ktl-eksport2-040-s25`, bez scalania/pushowania. Biblioteka KTL w HEAD = ta sama co w scalonej partii 024; `GENERATOR_VERSION=2`, `LIBRARY_VERSION=1`, `schema=2` z `decode`; brak `check_offline.py` → weryfikacja przez `schema.decode`. `lz4 4.4.5` OK przez `wgpy.cmd` + `deps` q4-05. Lista `tiles.txt` = 100 kafli (wszystkie w `extended.csv`), 19 z `nodata>0`, 6 z extra arkuszami, 0/100 z `.ktl` na F: przed startem.
-- Krok 2 (próba 1, exit 1). 29 OK, potem `ValueError: invalid quantized footprint` w `footprints.py:96` na `podlaskie-120-083`; 19 BLOCKED; manifest nie zapisany. Logi `export-attempt1.log/.err.log`.
-- Krok 2b (poprawki lokalne `5a7682de54`, wzorce `e042553cf4` + `b517d1b296`): naprawa mikro-kolców kwantyzacji 4 cm w `footprints.py` + izolacja `ValueError/RuntimeError` kafla jako BLOCKED w `export_batch.py`.
-- Krok 3 (próba 2, exit 0, `export.log`/`export.err.log` pusty). **81 OK / 19 BLOCKED**, `seconds=453.508`, `bytes=70002502`, `over_target=[]`, 0 ostrzeżeń `[terrain] WARNING`. Kafel `podlaskie-120-083` wyeksportowany OK (959479 B) — naprawa zadziałała; kafle z próby 1 mają identyczne SHA (determinizm).
-- NASTĘPNY KROK: weryfikacja offline `verify_offline.py` (schema.decode sekcje 1,2,3,4,5,7 + SHA-256 vs manifest dla 3 kafli: 120-089, 122-073, 120-093; 122-073 to BLOCKED → zamiana na inny OK z ziarna 20261219+40), log `offline.log`.
+- Krok 1 (preflight). `CLAUDE.md`, `docs/owner/AGENT-RULES.md`, `docs/06` przeczytane. Gałąź `codex-ktl-eksport2-040-s25` (baza `b952d163ab` = main), bez scalania/push. Biblioteka KTL = jak w partii 024 (`gen=2`, `lib=1`, `schema=2` + `decode`); `lz4 4.4.5` OK; lista 100 kafli gotowa (0/100 na F:).
+- Krok 2 (próba 1, exit 1): crash `ValueError: invalid quantized footprint` na `podlaskie-120-083` po 29 OK → logi `export-attempt1.*`.
+- Krok 2b (commit `5a7682de54`, wzorce `e042553cf4`+`b517d1b296`): naprawa mikro-kolców kwantyzacji 4 cm (`footprints.py`) + izolacja `ValueError/RuntimeError` kafla jako BLOCKED (`export_batch.py`).
+- Krok 3 (próba 2, exit 0): **81 OK / 19 BLOCKED**, 70 002 502 B (min 545 687 B, max 1 279 250 B, 0 > 2 MB), 453,508 s, 0 warningów, `export.err.log` pusty. Manifest współdzielony: schema=2 gen=2 lib=1, library_sha256 `ea0a11b5…`, 3716 wpisów (naszych 81).
+- Krok 4 (weryfikacja, `offline.log`, exit 0, `OVERALL_OK=True`): 81/81 plików zgodne SHA-256+bajty z logiem i manifestem; 19 BLOCKED bez pustych `.ktl`; 3 kafle ziarna 20261219+40: `podlaskie-120-089` PASS, `podlaskie-120-093` PASS, `podlaskie-122-073` BLOCKED (nodata:34801) → zamiennik `podlaskie-120-096` PASS (sekcje [1,2,3,4,5,7], IDX1, gen=2 lib=1).
+- Krok 5 (budżety, `budget.log`, exit 0): `77 passed in 73.12s` (test_budget_0221, test_typology_0238, test_world_v31, test_hero_bridge).
+- Krok 6: `WYNIKI.md` w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-040-s25\` (+ kopia w worktree `artifacts\codex-ktl-eksport2-040-s25\`).
+- NASTĘPNY KROK dla lidera: cherry-pick/scalenie `5a7682de54` na main; uzupełnić NMT dla 19 kafli BLOCKED (arkusze: N-34-132-A-b-4-3, N-34-132-A-b-4-4, N-34-108-B-a-1-2, N-34-132-B-a-3-3, N-34-108-B-a-4-1, N-34-132-B-a-3-2) i ponowić eksport partii 040.
 
 ## codex-ktl-eksport2-020-s25 · Eksport KTL2 partia 020 (wznowienie po uzupełnieniu danych)
 
