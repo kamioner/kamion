@@ -111,6 +111,7 @@ namespace TileLab
                 owner.Buildings(buildings,houses);
                 using var points = Section(tile,5,out int instances);
                 owner.Points(points,instances);
+                owner.forest=null;
                 owner.cm=null;
                 owner.present=null;
                 return go;

@@ -94,10 +94,13 @@ namespace TileLab
             return material;
         }
 
-        static void Rasterize(BinaryReader r,int count,long eastCm,long northCm,Color32[] pixels)
+        KtlForest forest=new();
+        int forestEast,forestNorth;
+        void Rasterize(BinaryReader r,int count,long eastCm,long northCm,Color32[] pixels)
         {
             // Absolute phase across all tile and strip boundaries.
             int east=checked((int)(eastCm/200)), north=checked((int)(northCm/200));
+            forestEast=east; forestNorth=north;
             var rows = new List<double>[Side];
             Array.Clear(pixels,0,Side*Side);
             int filled = 0;
@@ -146,6 +149,7 @@ namespace TileLab
                     {
                         int start=StartPixel(cuts[k]), end=StartPixel(cuts[k+1]);
                         filled+=end-start;
+                        forest.Span(j,start,end,kind);
                         if (crowns==null) Array.Fill(pixels,color,j*Side+start,end-start);
                         else
                         {
