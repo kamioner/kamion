@@ -1,4 +1,4 @@
-"""Build the Q6 shoulder review overlay from Q5-17 and the original village tile."""
+"""Build the Q7 lab overlay from a staged Q5-20 snapshot."""
 import argparse
 import json
 import math
@@ -73,32 +73,39 @@ def clearance(tiles, divisions, repair=False, verify=False):
             raise ValueError("Missing or obstructed review corridor")
 
 
-def build(profiles, archive, output):
-    paths = [profiles/f"podlaskie-092-{i:03}.ktl" for i in range(87, 93)]
-    paths.append(archive/"podlaskie-080-080.ktl")
+def restore_profiles(graph):
+    """Retain Q5 heights at every station outside the clearance correction."""
+    for edge in graph["edges"]:
+        segments = edge.pop("profiles_delta_cm")
+        for rows in segments:
+            for prev, row in zip(rows, rows[1:]):
+                for point, base in zip(row, prev, strict=True):
+                    point[:] = [x+y for x, y in zip(point, base, strict=True)]
+        edge["profiles_cm"] = segments
+
+
+def build(snapshot, output):
+    paths = [snapshot/f"podlaskie-{tile}.ktl" for tile in
+             ("092-090", "092-091", "080-080", "109-078")]
     tiles = [load(p) for p in paths]
-    for _, _, graph in tiles:
+    for _, _, graph in tiles[:2]:
+        restore_profiles(graph)
+    # Legacy roads need one common bisector at each bend (including 26973304).
+    generate(tiles[2:])
+    for _, _, graph in tiles[2:]:
         for edge in graph["edges"]:
-            edge.pop("profiles_delta_cm", None)
-    generate(tiles)
-    # Keep the legacy village crossfall (5% over 75 cm, rounded to cm).
-    # Meeting downhill NMT directly can consume the whole gravel strip.
-    for edge in tiles[-1][2]["edges"]:
-        for rows in edge["profiles_cm"]:
-            for row in rows:
-                for outer, inner in ((0, 1), (4, 3)):
-                    row[outer][1] = max(row[outer][1], row[inner][1]-4)
+            for rows in edge["profiles_cm"]:
+                for row in rows:
+                    for outer, inner in ((0, 1), (4, 3)):
+                        # WORKING_VALUE 5% over 75 cm, rounded to cm.
+                        row[outer][1] = max(row[outer][1], row[inner][1]-4)
     print("Shared joins, before clearance (samples, nonpositive, min cm)")
-    clearance(tiles, 10)
-    clearance(tiles, 4, True)
+    clearance(tiles[:3], 10)
+    clearance(tiles[:3], 4, True)
     print("After clearance")
-    clearance(tiles, 10, verify=True)
-    manifest = json.loads((profiles/"manifest.json").read_text())
-    # Remaining four tiles are join context only.
-    wanted = {"podlaskie-092-090", "podlaskie-092-091", "podlaskie-080-080"}
-    paths, tiles = zip(*[(p, t) for p, t in zip(paths, tiles, strict=True) if p.stem in wanted])
-    manifest["tiles"] = {p.stem: manifest["tiles"][p.stem] for p in paths[:-1]}
-    manifest["tiles"][paths[-1].stem] = json.loads((archive/"manifest.json").read_text())["tiles"][paths[-1].stem]
+    clearance(tiles[:3], 10, verify=True)
+    manifest = json.loads((snapshot/"manifest.json").read_text())
+    manifest["tiles"] = {p.stem: manifest["tiles"][p.stem] for p in paths}
     output.mkdir(parents=True, exist_ok=False)
     for path, (h, sections, graph) in zip(paths, tiles, strict=True):
         digest = sha256(h.overrides_sha256 + json.dumps(graph, sort_keys=True).encode()).digest()
@@ -113,6 +120,7 @@ def build(profiles, archive, output):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("profiles", "archive", "output"):
+    for name in ("snapshot", "output"):
         parser.add_argument(name, type=Path)
     build(**vars(parser.parse_args()))
+

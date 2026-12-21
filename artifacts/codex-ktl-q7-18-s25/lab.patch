@@ -150,7 +150,7 @@ index b80ffa0459..57e6e3f4dc 100644
                      else reverse=e;
                      if (forward.Id==reverse.Id || forward.Id==0 || reverse.Id==0) continue;
 diff --git a/game/Assets/_Project/World/Runtime/Procedural/KtlReview.cs b/game/Assets/_Project/World/Runtime/Procedural/KtlReview.cs
-index 1a0a2bbf39..6950f2774e 100644
+index 1a0a2bbf39..27596bfbb6 100644
 --- a/game/Assets/_Project/World/Runtime/Procedural/KtlReview.cs
 +++ b/game/Assets/_Project/World/Runtime/Procedural/KtlReview.cs
 @@ -133,6 +133,15 @@ namespace TileLab
@@ -169,30 +169,30 @@ index 1a0a2bbf39..6950f2774e 100644
                              int first=shots.Count;
                              yield return Photos(suffix+"-road",target,eye-target);
                              File.AppendAllLines(Path.Combine(folder,"road.txt"),shots.GetRange(first,shots.Count-first));
-@@ -141,6 +150,22 @@ namespace TileLab
+@@ -141,6 +150,13 @@ namespace TileLab
                      }
                  }
              }
 +            if (suffix=="109-078")
 +            {
-+                // Nearest GRF1 axis and shared FIELD boundary from audit_margins.py.
-+                // WORKING_VALUE camera height above the road.
-+                Physics.SyncTransforms();
-+                Vector3 Ground(float x,float z)
-+                {
-+                    var origin=go.transform.position+new Vector3(x,centre.y+500,z);
-+                    if (!Physics.Raycast(origin,Vector3.down,out var hit,1000,~0,QueryTriggerInteraction.Ignore))
-+                        throw new InvalidDataException("Missing margin probe surface "+origin);
-+                    return hit.point;
-+                }
-+                var eye=Ground(-498.378f,675.717f)+Vector3.up*2.5f;
-+                var target=Ground(-497.96f,666.52f);
++                // Fixed Q6 camera, independent of regenerated road elevation.
++                var eye=new Vector3(-498.38f,189.61f,675.72f);
++                var target=new Vector3(-497.96f,187.06f,666.52f);
 +                yield return Photos(suffix+"-margin",target,eye-target);
 +            }
              Destroy(go);
              yield return null;
              if(scene!=0) yield return SceneManager.UnloadSceneAsync(scene);
-@@ -271,9 +296,14 @@ namespace TileLab
+@@ -233,7 +249,7 @@ namespace TileLab
+             double[] east={0,760888,761616.12,760602.2,761316.28,761475.48,761062.68};
+             var point=centre+Vector3.right*(float)(east[next]-761611);
+             if (Physics.Raycast(point+Vector3.up*500,Vector3.down,out var hit,1000,~0,QueryTriggerInteraction.Ignore))
+-                yield return Photos("detail-"+next,hit.point,next==1 ? new Vector3(3,1,-1) : new Vector3(6,12,-9));
++                yield return Photos("detail-"+next,next==3 ? new Vector3(-1008.80f,7.31f,-1024f) : hit.point,next==1 ? new Vector3(3,1,-1) : new Vector3(6,12,-9));
+             sky.SetPreset("clear");
+             sky.Apply();
+         }
+@@ -271,9 +287,14 @@ namespace TileLab
              cam.transform.position=new Vector3(0,130,0);
              for(int i=0;i<90;i++) { yield return null; Sample(); }
              using var gc=Unity.Profiling.ProfilerRecorder.StartNew(Unity.Profiling.ProfilerCategory.Memory,"GC Allocated In Frame");
@@ -207,7 +207,7 @@ index 1a0a2bbf39..6950f2774e 100644
              // WORKING_VALUE accelerated camera path. Wait 80 m before an unready boundary.
              for(int distance=0;distance<=12288;)
              {
-@@ -304,23 +334,28 @@ namespace TileLab
+@@ -304,23 +325,28 @@ namespace TileLab
                  double now=Time.realtimeSinceStartupAsDouble;
                  long bytes=UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong();
                  frames.Add(((now-start)*1000,bytes,gc.Valid && gc.Count>0 ? gc.LastValue : -1,stream.Policy.Current,next,state));
@@ -238,7 +238,7 @@ index 1a0a2bbf39..6950f2774e 100644
                      if(f.ms>100) hitches++;
                      if(f.stopped) holds++;
                      wait+=f.wait;
-@@ -328,10 +363,10 @@ namespace TileLab
+@@ -328,10 +354,10 @@ namespace TileLab
                  using var times=File.CreateText(Path.Combine(folder,"ready.csv"));
                  times.WriteLine("tile,load_to_ready_ms");
                  foreach(var t in latency) times.WriteLine(FormattableString.Invariant($"{t.id},{t.ms:F4}"));

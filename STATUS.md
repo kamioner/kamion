@@ -9139,3 +9139,6 @@ Q5-20 końcowy NIE. Raport ../../../artifacts/codex-ktl-q5-20-s25/WYNIKI.md. Hig
 
 Q7-18 lab. Odtworzenie odbioru 6d894950cb przez lab.patch. Q6 zapisał dwa z sześciu profili trasy.
 Następnie scripts/cli-jobs/wgpy.cmd artifacts/codex-ktl-q7-18-s25/stage.py (PYTHONPATH z lz4).
+
+Q7-18. Zachowano profile Q5 poza korektą, dodano profil 109-078. Próbki pobocza ≤0 cm 1361 → 0.
+Następnie scripts/cli-jobs/wgpy.cmd artifacts/codex-ktl-q7-18-s25/stage.py --final
