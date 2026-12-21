@@ -9122,3 +9122,6 @@ Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-o
 
 Q5-06. Brak KtlSurfaces na faf45cbf6a. W 36d11241af normalna liczona osobno dla każdego segmentu. Przy 761620 KTL/NMT 118.175/118.043 m.
 Dalej: scripts\cli-jobs\wgpy.cmd artifacts\codex-ktl-q5-06-s25\audit.py
+
+Q5-06. Generator profiles_cm przetworzył 6 kafli. Dwa wywinięcia na krótkich odcinkach usunięte, kontrola orientacji przeszła.
+Dalej: scripts\cli-jobs\wgpy.cmd artifacts/codex-ktl-q5-06-s25/audit.py
