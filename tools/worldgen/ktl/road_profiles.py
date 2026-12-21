@@ -109,7 +109,7 @@ def generate(tiles):
     for h, _, graph in tiles:
         origin = complex(h.east_cm, h.north_cm)
         for edge in graph["edges"]:
-            w = width(edge["highway"])
+            w = edge.get("half_width_cm", width(edge["highway"]))
             points = [origin + 4*complex(*p) for p in edge["coords_cm4"]]
             edge["profiles_cm"] = []
             for a, b in zip(points, points[1:]):
@@ -141,9 +141,14 @@ def generate(tiles):
             t = j/steps
             points = [complex(*xy(a+(b-a)*t + x*(1-t)+y*t)) for x, y in zip(start, end)]
             ground = [sample(p, origin) for p in points]
-            crown = max(ground[2]+8, ground[1]+2, ground[3]+2)
+            drop = edge.get("edge_drop_cm", 0)
+            crown = max(ground[2]+8, ground[1]+2+drop, ground[3]+2+drop)
+            if drop:
+                # WORKING_VALUE 8 cm reserve across the pavement, not just at the axis.
+                crown = max(crown, max(ground[1:4])+8+drop)
+            ground[1:4] = [crown-drop, crown, crown-drop]
             center = origin + complex(SIZE//2, SIZE//2)
-            rows.append([[round((p-center).real), ground[k] if k in (0, 4) else crown,
+            rows.append([[round((p-center).real), ground[k],
                           round((p-center).imag)] for k, p in enumerate(points)])
         if not valid(rows):
             raise ValueError(f"fold near {a} -> {b}")

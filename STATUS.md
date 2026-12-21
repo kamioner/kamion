@@ -9125,3 +9125,4 @@ Q5-04. Fabryka na bazie a5c8a64a03 w factory.patch, odpowiednik streamera po int
 Q5-04. 77 testów GIS OK. Roslyn na gałęzi i na a5c8a64a03 z trzema łatkami OK. Dodano A/B, GC i raycast po unload. Dalej scripts/cli-jobs/wgpy.cmd artifacts/codex-ktl-q5-04-s25/metrics.py ../../../artifacts/codex-ktl-odbior-unity-s25/retest/final/drive
 Q5-04. Raport i dowody w artifacts/codex-ktl-q5-04-s25. Lider po integracji a5c8a64a03: git apply --check artifacts/codex-ktl-q5-04-s25/streamer.patch artifacts/codex-ktl-q5-04-s25/factory.patch artifacts/codex-ktl-q5-04-s25/review.patch
 Q5-17 WIP. Baza 04–07 obecna, adapter 06 tylko w artefaktach. Dalej git apply ../../../artifacts/codex-ktl-q5-06-s25/profiles.patch
+Q5-17 WIP. Adapter 06 w Roads, BDOT10k 106582B potwierdzone, sześć kafli offline. Dalej dotnet run --project artifacts/codex-ktl-q5-17-s25/probe
