@@ -56,6 +56,41 @@ namespace NavRunner.Tests
             return File.Exists(Path.Combine(Root, "game", "Assets", "_Project", "UI", "Resources", "CabDisplay", "Nav", tileId + "_route.bytes"));
         }
 
+        [Theory]
+        [InlineData("etap5-tam")]
+        [InlineData("etap5-powrot")]
+        public void KorycinRoadRouteDoesNotQualifyTheWarehouseYard(string id)
+        {
+            var job = LoadCatalog().trips.Single(t => t.id == id);
+            var anchors = LoadAnchors();
+            var trip = new NavTrip(job, tile => (true, anchors[tile].ax, anchors[tile].ay), strict: true);
+            Assert.False(trip.Failed, trip.FailReason);
+            var limits = TruckLimits.Default;
+            limits.WeightCt = 3850; // Cargo24t: tractor + trailer + load
+            trip.Truck = limits;
+            trip.SetCurrent(job.tiles[0]);
+            var a = anchors[job.tiles[0]];
+            var start = new Vector2((float)(job.pickupX - a.ax), (float)(job.pickupY - a.ay));
+            bool done = false;
+            for (int i = 0; i < job.tiles.Length + 2 && !done; i++)
+                done = trip.StepPlan(start, float.NaN);
+            Assert.True(done);
+            if (id == "etap5-powrot")
+            {
+                // B-209: warehouse pickup lies beyond SnapStartM on dk8-korycin-10.
+                Assert.True(trip.Failed);
+                Assert.Equal(PlanStatus.StartOffRoad, trip.Legs[0].Status);
+            }
+            else
+            {
+                Assert.False(trip.Failed, trip.FailReason);
+                Assert.Equal(job.tiles.Length, trip.Compose(a.ax, a.ay));
+                Assert.Equal(0, trip.RelaxedCount);
+                _out.WriteLine($"{id}: {trip.Combined.Length:F3} m");
+            }
+            Assert.False(job.surveyAccepted);
+        }
+
         [Fact]
         public void AtLeastFiveOffersPassDeliveryQualificationAndStrictNavTrip()
         {
@@ -65,7 +100,7 @@ namespace NavRunner.Tests
             var accepted = catalog.trips.Where(t => t.surveyAccepted).ToList();
             Assert.True(accepted.Count >= 5, $"Expected >= 5 accepted offers, got {accepted.Count}");
 
-            // Stages 3-6 must stay unaccepted until derived/route_graph tiles exist and yards are verified
+            // Stages 3-6 must stay unaccepted until both access and yards are verified
             foreach (var t in catalog.trips.Where(x => x.stage >= 3))
                 Assert.False(t.surveyAccepted, $"{t.id} (stage {t.stage}) must stay surveyAccepted=false");
 
@@ -154,6 +189,7 @@ namespace NavRunner.Tests
             Assert.Equal(8, unaccepted.Count);
             foreach (var job in unaccepted)
             {
+                Assert.All(job.tiles, tile => Assert.True(HasRouteGraph(tile), tile));
                 Assert.False(catalog.DeliveryAvailable(job, job.tiles[0], _ => true), $"{job.id}: unaccepted offer must not be available");
             }
         }

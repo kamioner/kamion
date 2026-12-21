@@ -9194,3 +9194,7 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 ## codex-petla-oferty2-s25 · grafy
 Wygenerowano 30 KRTG v2 z metadanymi. Pokrycie 37/37.
 Następny krok: dotnet test tools/nav-runner/Tests/Tests.csproj -c Release -p:NuGetAudit=false
+
+## codex-petla-oferty2-s25 · próby zestawu
+201/201 testów nav. Etap5-tam 11669,986 m, powrót StartOffRoad. Uaktualniono 8 powodów blokady, 5/13 aktywne.
+Następny krok: dotnet test tools/loop-runner/Tests/LoopTests.csproj -c Release -p:NuGetAudit=false
