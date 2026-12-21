@@ -9123,3 +9123,4 @@ Q5-08. Kopia a5c8a64a03 z trzema łatkami Q5-04. Q5-05 osobna fabryka, Q5-06 pro
 Q5-08. Porcje NMT, Jobs, aktywacja, licznik i bramka przejazdu w publication.patch. Dalej Set-Location artifacts/check08; pwsh ./compile.ps1
 Q5-08. Testy EditMode i PlayMode oraz telemetria skompilowane offline. Dalej git apply --check -p2 --directory=artifacts/check08/base artifacts/codex-ktl-q5-08-s25/publication.patch
 Q5-08. Cooking pasa kontaktu w Job, 6 prób rzeczywistych, 6 anulowań i 6 uszkodzeń OK. GIS 77/77. Dalej Get-Content artifacts/codex-ktl-q5-08-s25/offline.log
+Q5-08. Wariant Q5-05 + Q5-06 z porcjami pokrycia kompiluje się, próbka 6/6. Dalej git apply --check --directory=artifacts/check08/pre artifacts/codex-ktl-q5-08-s25/cover-profiles.patch
