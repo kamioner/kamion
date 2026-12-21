@@ -165,6 +165,9 @@ namespace Game.World.Streaming
             public LoadCommitments.Read read;
             public bool ktl;
             public bool ktlFailed;
+            public int ktlRegisteredFrame;
+            public bool ktlActivateRoot;
+            public bool ktlValidated;
             public Task<byte[]> ktlRead;
             public System.Collections.Generic.IEnumerator<GameObject> ktlStages;
             public System.Threading.CancellationTokenSource ktlCancel;
@@ -1062,7 +1065,16 @@ namespace Game.World.Streaming
                 if (Policy.StateOf(i) != TileState.Activating) continue;
                 var t = m_Tiles[i];
                 if (t.ktl && !Publication.Available) return;
+                if (t.ktl && t.ktlRegisteredFrame == Time.frameCount) continue;
                 using var charge = t.ktl ? Publication.Measure() : default;
+                if (t.ktl && t.ktlActivateRoot)
+                {
+                    t.ktlActivateRoot = false;
+                    t.root.gameObject.SetActive(true);
+                    if (t.cooker != null) t.cooker.BeginCook();
+                    PushFarRects();
+                    return;
+                }
                 m_Clock.Restart();
                 // At least one chunk per frame, then while the budget lasts.
                 while (t.nextChunk < t.chunks.Length)
@@ -1075,11 +1087,17 @@ namespace Game.World.Streaming
                 if (t.ktl && !Publication.Available) return;
                 bool cooked = t.cooker == null || t.cooker.PollCook(collidersPerFrame);
                 if (t.nextChunk < t.chunks.Length || !cooked) return;   // one activating tile at a time
-                if (t.ktl && !CompleteKtl(t.root.gameObject, true))
+                if (t.ktl && !t.ktlValidated && !CompleteKtl(t.root.gameObject, true))
                 {
                     ReleaseKtl(t.root.gameObject);
                     Clear(t);
                     FailKtl(t, new InvalidDataException("Inactive KTL collision"));
+                    return;
+                }
+                if (t.ktl && !t.ktlValidated)
+                {
+                    Physics.SyncTransforms();
+                    t.ktlValidated = true;
                     return;
                 }
                 if (t.instances != null) t.instances.enabled = true;
@@ -1903,11 +1921,12 @@ namespace Game.World.Streaming
             Register(t, root, null);
             if (t.edgeRoot != null) t.edgeRoot.SetActive(false);
             Place(t);
-            go.SetActive(true);
+            // Register, activate the root and activate children in separate frames.
+            t.ktlRegisteredFrame = Time.frameCount;
+            t.ktlActivateRoot = true;
+            t.ktlValidated = false;
             t.activateStart = Time.realtimeSinceStartup;
-            if (t.cooker != null) t.cooker.BeginCook();
             Policy.SetState(t.index, TileState.Activating);
-            PushFarRects();
             Debug.Log(string.Format(CultureInfo.InvariantCulture, "[STREAM] ktl {0} validated in {1:F0} ms, activating", region, LastLoadMs));
         }
 

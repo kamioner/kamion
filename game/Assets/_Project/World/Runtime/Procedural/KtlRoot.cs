@@ -82,6 +82,7 @@ namespace TileLab
         void OnDestroy()
         {
             if(neighbourId!=null) UnityEngine.SceneManagement.SceneManager.sceneLoaded-=OnRegionLoaded;
+            RestoreCollision();
             RestoreLayers();
             contact?.Dispose();
             contact = null;
@@ -260,6 +261,22 @@ namespace TileLab
             }
         }
 
+        internal static string Phase;
+        bool streaming;
+
+        // Readers and pooled buffers belong to the enclosing iterator. Join on
+        // early disposal before returning them, including cancellation during load.
+        IEnumerable<int> Prepare(Action work)
+        {
+            if (!streaming) { work(); yield break; }
+            var pending=Task.Run(work);
+            try
+            {
+                while (!pending.IsCompleted) yield return 0;
+            }
+            finally { pending.GetAwaiter().GetResult(); }
+        }
+
         static IEnumerator<GameObject> PublishTile(string id,Prepared input,bool staged)
         {
             var go=new GameObject("KTL "+id);
@@ -274,17 +291,29 @@ namespace TileLab
                 root.anchorY=input.north;
                 owner.baseCm=input.baseCm;
                 root.anchorZ=input.baseCm/100d;
+                owner.streaming=staged;
                 owner.heights=input;
+                if (staged) yield return null;
+                Phase="Terrain";
                 foreach (var step in owner.Terrain(input,staged)) yield return step;
+                yield return null;
+                Phase="Roads";
                 foreach (var step in owner.Roads(input.axes)) yield return step;
                 yield return null;
+                Phase="Buildings";
                 foreach (var step in owner.Buildings(input.buildings,input.houses)) yield return step;
                 yield return null;
+                Phase="Points";
                 foreach (var step in owner.Points(input.points,input.instances)) yield return step;
                 owner.forest=null;
                 owner.water=null;
                 owner.heights=null;
                 if (!staged) go.SetActive(true);
+                else
+                {
+                    yield return null;
+                    Phase="Handoff";
+                }
                 transferred=true;
                 yield return go;
             }
@@ -317,6 +346,8 @@ namespace TileLab
             var grid=new TerrainJobs.Grid { steps=sizes, offsets=starts, samples=samples,
                 columns=32, rows=32, unitsPerMetre=1, northWest=new Vector3(-1024,input.low*.01f,1024) };
             Material material=null;
+            if (staged) yield return null;
+            Phase="Cover";
             foreach (var item in CoverMaterial(input.cover,input.faces,input.eastCm,input.northCm,input.axes))
             {
                 if (item) material=item;
@@ -326,6 +357,7 @@ namespace TileLab
             int stride=staged ? 16 : 256; // WORKING_VALUE
             for (int first=0;first<1024;first+=stride)
             {
+                Phase="Terrain";
                 var mesh=Own(new Mesh { name=first==0 ? "NMT" : "NMT_"+first });
                 var data=Mesh.AllocateWritableMeshData(1);
                 JobHandle job=default;
@@ -340,9 +372,11 @@ namespace TileLab
                     TerrainJobs.Publish(data,mesh,ref ms);
                     applied=true;
                     Require(mesh.vertexCount>0);
+                    if(northEdge && first==0) Grade(mesh,Matrix4x4.identity,1024);
                     if (staged) yield return null;
-                    PublishWater(mesh);
-                    if (staged) yield return null;
+                    Phase="Water";
+                    foreach (var step in PublishWater(mesh)) yield return step;
+                    Phase="Bake";
                     job=new Bake { meshId=mesh.GetEntityId() }.Schedule();
                     JobHandle.ScheduleBatchedJobs();
                     if (staged) yield return null;
@@ -353,6 +387,7 @@ namespace TileLab
                     try { job.Complete(); }
                     finally { if (!applied) data.Dispose(); }
                 }
+                Phase="Collider";
                 var bounds=first==0 ? mesh.bounds : TerrainBounds;
                 bounds.Encapsulate(mesh.bounds);
                 TerrainBounds=bounds;
@@ -398,3 +433,134 @@ namespace TileLab
         }
     }
 }
+
+// Lab-only authored_overrides for the two High neighbours. Never edit imported assets.
+namespace TileLab
+{
+    public sealed partial class KtlRoot
+    {
+        readonly List<(MeshCollider collider, Mesh original, Mesh copy)> seamCopies=new();
+
+        void RestoreCollision()
+        {
+            foreach(var entry in seamCopies)
+            {
+                if(entry.collider && entry.collider.sharedMesh==entry.copy)
+                    entry.collider.sharedMesh=entry.original;
+                if(entry.copy) Release(entry.copy);
+            }
+            seamCopies.Clear();
+        }
+
+        // DW678 off-road crossing. Shared datum from Q6 High at station 301
+        // (116.08625 / 116.074745 EVRF). Blend distances are WORKING_VALUE.
+        static void Grade(Mesh mesh,Matrix4x4 toRegion,float edge)
+        {
+            var points=mesh.vertices;
+            var inverse=toRegion.inverse;
+            for(int i=0;i<points.Length;i++)
+            {
+                var p=toRegion.MultiplyPoint3x4(points[i]);
+                float distance=Mathf.Max(Mathf.Abs(p.x+723),Mathf.Abs(p.z-edge));
+                if(distance>=24) continue;
+                p.y=Mathf.Lerp(116.08f,p.y,Mathf.SmoothStep(0,1,(distance-10)/14));
+                points[i]=inverse.MultiplyPoint3x4(p);
+            }
+            mesh.vertices=points;
+            mesh.RecalculateBounds();
+        }
+
+        void BindCollision(WorldRegionRoot scene)
+        {
+            RestoreCollision();
+            foreach(var c in scene.GetComponentsInChildren<MeshCollider>(true))
+            {
+                if(!c.sharedMesh) continue;
+                if(northEdge ? c.name!="col_terrain" :
+                    c.name!="col_concrete" && c.name!="col_concrete_kerb") continue;
+                var matrix=scene.transform.worldToLocalMatrix*c.transform.localToWorldMatrix;
+                var bounds=c.sharedMesh.bounds;
+                var centre=matrix.MultiplyPoint3x4(bounds.center);
+                float radius=bounds.extents.magnitude;
+                if(northEdge ? Mathf.Max(Mathf.Abs(centre.x+723),Mathf.Abs(centre.z+1024))>radius+24 :
+                    Mathf.Abs(centre.x+1024)>radius+1) continue;
+                var copy=Instantiate(c.sharedMesh);
+                if(northEdge) Grade(copy,matrix,-1024);
+                else if(!JoinConcrete(copy,matrix,c.name=="col_concrete_kerb"))
+                {
+                    Release(copy);
+                    continue;
+                }
+                seamCopies.Add((c,c.sharedMesh,copy));
+                c.sharedMesh=copy;
+            }
+        }
+
+        // Carry the actual section across a short constant-width collar.
+        // Preserve the roof on both sides. A clipped kerb ends on the KTL side.
+        static bool JoinConcrete(Mesh mesh,Matrix4x4 matrix,bool kerb)
+        {
+            const float edge=-1024, half=.15f; // WORKING_VALUE metres
+            float cut=kerb ? edge+.1f : edge;
+            var inverse=matrix.inverse;
+            var vertices=new List<Vector3>(mesh.vertices);
+            var triangles=mesh.triangles;
+            var output=new List<int>(triangles.Length);
+            var polygon=new List<int>(4);
+            var corners=new Vector3[3];
+            bool changed=false;
+            int Add(Vector3 p,float x)
+            {
+                p.x=x;
+                vertices.Add(inverse.MultiplyPoint3x4(p));
+                return vertices.Count-1;
+            }
+            for(int i=0;i<triangles.Length;i+=3)
+            {
+                int positive=0;
+                for(int j=0;j<3;j++)
+                {
+                    var p=matrix.MultiplyPoint3x4(vertices[triangles[i+j]]);
+                    corners[j]=p;
+                    if(p.x>=cut) positive++;
+                }
+                if(positive==0 || positive==3)
+                {
+                    for(int j=0;j<3;j++) output.Add(triangles[i+j]);
+                    continue;
+                }
+                changed=true;
+                for(int side=1;side>=-1;side-=2)
+                {
+                    if(kerb && side<0) break;
+                    polygon.Clear();
+                    int enter=-1,exit=-1;
+                    for(int j=0;j<3;j++)
+                    {
+                        var a=corners[j];
+                        var b=corners[(j+1)%3];
+                        bool inside=(a.x>=cut)==(side>0);
+                        if(inside) polygon.Add(triangles[i+j]);
+                        if((a.x>=cut)==(b.x>=cut)) continue;
+                        var p=Vector3.Lerp(a,b,(cut-a.x)/(b.x-a.x));
+                        int index=Add(p,edge+side*half);
+                        polygon.Add(index);
+                        if(inside) exit=index; else enter=index;
+                    }
+                    for(int j=2;j<polygon.Count;j++)
+                        output.AddRange(new[]{polygon[0],polygon[j-1],polygon[j]});
+                    if(side<0) continue;
+                    int farEnter=Add(matrix.MultiplyPoint3x4(vertices[enter]),edge-half);
+                    int farExit=Add(matrix.MultiplyPoint3x4(vertices[exit]),edge-half);
+                    output.AddRange(new[]{enter,exit,farExit,enter,farExit,farEnter});
+                }
+            }
+            if(!changed) return false;
+            if(vertices.Count>65535) mesh.indexFormat=UnityEngine.Rendering.IndexFormat.UInt32;
+            mesh.SetVertices(vertices);
+            mesh.SetTriangles(output,0);
+            return true;
+        }
+    }
+}
+

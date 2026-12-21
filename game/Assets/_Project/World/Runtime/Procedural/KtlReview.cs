@@ -171,20 +171,25 @@ namespace TileLab
             if(scene!=0) yield return SceneManager.UnloadSceneAsync(scene);
         }
 
+        readonly List<(int frame,string id,string phase,double ms)> steps=new(32768);
         IEnumerator<GameObject> Measure(string id,IEnumerator<GameObject> stages)
         {
             using (stages)
             {
                 var elapsed=Clock.StartNew();
                 double total=0, peak=0;
+                string phase="Decode";
                 var step=new Clock();
                 while (true)
                 {
+                    KtlRoot.Phase=phase;
                     step.Restart();
                     bool more=stages.MoveNext();
                     step.Stop();
                     if (!more) throw new InvalidDataException(id);
                     double ms=step.Elapsed.TotalMilliseconds;
+                    phase=KtlRoot.Phase;
+                    steps.Add((Time.frameCount,id,phase,ms));
                     peak=Math.Max(peak,ms);
                     total+=ms;
                     var root=stages.Current;
@@ -231,7 +236,44 @@ namespace TileLab
                 }
                 File.WriteAllLines(Path.Combine(folder,"cameras.txt"),shots);
             }
-            else yield return Traverse(Array.IndexOf(args,"-seams")>=0);
+            else
+            {
+                var warm=Clock.StartNew();
+                ResourceRequest trees=null;
+                if (Array.IndexOf(args,"-warmKtl")>=0)
+                {
+#if ENABLE_MONO
+                    // Compile the hand-off before the first tile, without invoking it.
+                    foreach (var method in typeof(WorldStreamer).GetMethods(
+                        System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance |
+                        System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.DeclaredOnly))
+                        if ((method.Name.Contains("Ktl") || method.Name=="RefreshEdgesAround" ||
+                            method.Name=="FinishTrace" || method.Name=="CompleteDemand") && !method.ContainsGenericParameters)
+                            method.MethodHandle.GetFunctionPointer();
+#endif
+                    // Independent fixture, never one of the six requested tiles.
+                    const string fixture="podlaskie-080-080";
+                    var bytes=WorldStreamer.Catalog.Read(fixture,WorldStreamer.KtlExpectedLibrarySha256,default);
+                    var sample=KtlRoot.Build(fixture,bytes);
+                    Destroy(sample);
+                    yield return null;
+
+                    trees=Resources.LoadAsync<WorldInstanceSet>("KtlTrees");
+                    yield return trees;
+                }
+                File.WriteAllText(Path.Combine(folder,"warmup.txt"),FormattableString.Invariant($"assets_ms={warm.Elapsed.TotalMilliseconds:F3}"));
+                var slice=UnityEngine.Scripting.GarbageCollector.incrementalTimeSliceNanoseconds;
+                try
+                {
+                    // WORKING_VALUE: leave headroom for mesh uploads in the 4 ms lab budget.
+                    UnityEngine.Scripting.GarbageCollector.incrementalTimeSliceNanoseconds=1000000;
+                    File.AppendAllText(Path.Combine(folder,"warmup.txt"),
+                        $" gc_slice_ns={slice}->{UnityEngine.Scripting.GarbageCollector.incrementalTimeSliceNanoseconds}");
+                    yield return Traverse(Array.IndexOf(args,"-seams")>=0);
+                }
+                finally { UnityEngine.Scripting.GarbageCollector.incrementalTimeSliceNanoseconds=slice; }
+                GC.KeepAlive(trees);
+            }
             File.WriteAllLines(Path.Combine(folder,"builds.csv"),builds);
             for(int i=0;i<15;i++) yield return null;
             Application.Quit(failedContact ? 2 : 0);
@@ -342,11 +384,23 @@ namespace TileLab
                 finished=distance>12288;
                 if(now>=deadline || stream.Policy.IsUnavailable(next)) break;
             }
-            for(int i=0;i<600 && stream.Policy.Current!=6;i++) { yield return null; Sample(); }
+            for(int i=0;i<600 && (stream.Policy.Current!=6 || stream.UnloadCount<5);i++)
+            {
+                yield return null;
+                double now=Time.realtimeSinceStartupAsDouble;
+                if (now-start>.1) slowFrames++;
+                frames.Add(((now-start)*1000,UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong(),
+                    gc.Valid && gc.Count>0 ? gc.LastValue : -1,stream.Policy.Current,6,stream.Policy.StateOf(6)));
+                start=now;
+                Sample();
+            }
             if (!inspect)
             {
                 mainBytes=GC.GetAllocatedBytesForCurrentThread()-mainBytes;
                 collections=GC.CollectionCount(0)-collections;
+                using var trace=File.CreateText(Path.Combine(folder,"steps.csv"));
+                trace.WriteLine("frame,tile,phase,ms");
+                foreach(var t in steps) trace.WriteLine(FormattableString.Invariant($"{t.frame},{t.id},{t.phase},{t.ms:F6}"));
                 double peak=0,wait=0;
                 int hitches=0,holds=0,overBudget=0;
                 using var output=File.CreateText(Path.Combine(folder,"publication.csv"));
@@ -381,4 +435,3 @@ namespace TileLab
         }
     }
 }
-

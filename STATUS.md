@@ -9148,3 +9148,6 @@ Następnie scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py 
 
 Q7-18. GIS 77/77, kamery 6/6, raport i final/manifest.json w dowodach. Otwarte Dw678 i Knyszyn.
 Lider po przygotowaniu final i lab.patch zgodnie z WYNIKI.md — pwsh artifacts/codex-ktl-q7-18-s25/lab.ps1
+
+Q8-08 Kod b8a081c6e9 i zweryfikowana migawka 4036/4036
+Następnie rg PrepareSeam game/Assets
