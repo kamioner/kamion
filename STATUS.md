@@ -9186,3 +9186,9 @@ Q9 plan — trzy karty 10/14/16 i odbiór. Detale pól w 14, bez ponownego otwie
 Następny krok: Get-ChildItem artifacts/codex-ktl-q9-plan-s25/*/task.md | Get-FileHash
 Q9 plan — sprawdzono 4 kopie i wpisy kolejki, odbiór ostatni. Raport WYNIKI.md.
 Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-q9-odbior-s25\WYNIKI.md
+
+## mistral-instrukcja-build13-s25 · docs/TEST-BUILD-13.md (dokończone)
+
+- Krok 1 (commit `da53ed3b41`). Przeczytano CLAUDE.md, AGENT-RULES, docs/06, docs/12, docs/03, docs/plan/STAGE-3.md, HANDOVER (21.12 23:25/23:50), JAK-GRAC-PC.md, PETLA-S25.md. Z kodu zweryfikowano: sterowanie (`DrivingActionCatalog.cs` tabela `All`, Esc w `DrivingLabBootstrap.cs:918`), menu regionów (`GameBootstrap.cs:229-248`), 5 płatnych ofert = `surveyAccepted:true` w `cargo_trips.authored.json` (warunek `NavTrip.cs:71-103`), etapy kursu (`DeliveryFlow.cs:8-9`), rozładunek (`DeliveryReceiptView.cs`), punkty odbioru etapu 3 (`Data/Plans/d67-etap3/PLAN.md`). Bez Unity i build_world, bez zmian w kodzie.
+- Krok 2. Zapisano `docs/TEST-BUILD-13.md` (120 linii, ≤ 2 strony): uruchomienie, sterowanie, 5 zleceń krok po kroku, etap 3 (DK65 Grajewo), znane braki, zgłaszanie błędów — wszystko z cytatami ścieżka:linia. WYNIKI.md w `artifacts/mistral-instrukcja-build13-s25/` (worktree + kopia do repo głównego).
+- NASTĘPNY KROK dla lidera: `git merge --no-ff mistral-instrukcja-build13-s25` — sama dokumentacja, bez wpływu na build; dokument wręczyć właścicielowi razem z paczką #13.
