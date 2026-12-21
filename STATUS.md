@@ -9076,3 +9076,5 @@ Próba 2: 47 OK, 15 BLOCKED, niepoprawny obrys po kwantyzacji. Izolacja ValueErr
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-dane-s25\retry.py --list-file C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-036-s25\tiles.txt --out F:\kamion-archiwum\ktl-podlasie > C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-036-s25\export.log
 Próba 3: 82 OK, 15 BLOCKED, 3 ERROR. 63768589 B.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+SHA-256 82/82, schema.decode 3/3, budżety 77/77. Raport WYNIKI.md. Lider: przegląd poprawek i 18 odrzuconych.
+Kontrola: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-036-s25\verify.py C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-036-s25 F:\kamion-archiwum\ktl-podlasie
