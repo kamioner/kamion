@@ -98,3 +98,7 @@ Rozmiary logiczne w bajtach. Pominięto junctiony, aktywne i chronione katalogi.
 - 151472025  codex-cab-critic2-s25
 - 142016620  codex-backlog-r211-s25
 - 139647460  codex-b078-amt-s25
+## Usunięte worktree po próbie DryRun i sprawdzeniu is-ancestor main
+- D:\kamion-wt\codex-ktl-q6-09-s25 — 6751482623 B
+- C:\kamion-wt\codex-ktl-q6-08-s25 — 6741657552 B
+- E:\kamion-wt\codex-ktl-q6-14-s25 — 6751663863 B
