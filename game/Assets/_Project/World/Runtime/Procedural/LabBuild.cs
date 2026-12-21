@@ -60,6 +60,7 @@ namespace TileLab
             review.foliage=Variant("KtlFoliage",true);
             AssetDatabase.SaveAssets();
             if(!EditorSceneManager.SaveScene(scene,path,true)) throw new IOException(path);
+            BakeTrees();
             BuildScenes(output,new[]{path,Folder+"dw678-11/World_dw678-11_High_Tile.unity",
                 Folder+"knyszyn-w/World_knyszyn-w_High_Tile.unity"});
         }
@@ -116,7 +117,6 @@ namespace TileLab
 
         static void BuildScenes(string output,string[] scenes)
         {
-            BakeTrees();
             var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions {
                 scenes=scenes, locationPathName=output+"Probe.exe", target=BuildTarget.StandaloneWindows64,
                 options=BuildOptions.CompressWithLz4 });
