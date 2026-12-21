@@ -9134,3 +9134,6 @@ Dalej: pwsh -File artifacts/codex-ktl-q5-12-s25/offline.ps1
 
 Q5-12. Roslyn na pełnych plikach z zastępnikami 0 błędów, GIS 77/77. Dalej kontrola wnętrza szwu.
 Dalej: pwsh -File artifacts/codex-ktl-q5-12-s25/compile.ps1
+
+Q5-12. Szew 32 przekroje na każdej stronie PASS. PlayMode sprawdza też 13 odrzuconych drzew.
+Dalej: Get-Content artifacts/codex-ktl-q5-12-s25/after.log

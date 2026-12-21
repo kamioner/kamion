@@ -62,6 +62,8 @@
         static void Main()
         {
             TestSection();
+            new Game.Tests.KtlWaterTests().DenseCutHasOneHeightEvenWithExtraIslandRows();
+            Console.WriteLine("Dense cut 32 samples per side PASS");
             new Game.Tests.KtlWaterTests().ConcaveShoreHasOneContinuousSection();
             new Game.Tests.KtlWaterTests().IslandAndSharedTileEdgeFollowSlopingTerrain();
             Console.WriteLine("Island, sloping NMT and shared edge PASS");
@@ -74,6 +76,7 @@
             owner.Terrain(terrain,null);
             using var points=Section(tile,5,out int instances);
             owner.Points(points,instances);
+            Require(owner.ShoreTreesRemoved==13);
             Console.WriteLine($"rings={owner.water.Area:R} mesh={owner.area:R} perimeter={owner.water.Perimeter:R} triangles={owner.count}");
             Console.WriteLine($"gap m min={owner.water.Minimum:R} max={owner.water.Maximum:R}");
             Require(Math.Abs(owner.water.Minimum)<.0001 && owner.water.Maximum<.0801 && owner.area>0 && Math.Abs(owner.area-owner.water.Area)<=owner.water.Perimeter*.02*Math.Sqrt(2));

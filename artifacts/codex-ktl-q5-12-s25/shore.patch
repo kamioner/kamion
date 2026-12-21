@@ -1,8 +1,8 @@
 diff --git a/game/Assets/_Project/Tests/EditMode/KtlWaterTests.cs b/game/Assets/_Project/Tests/EditMode/KtlWaterTests.cs
-index c84e11c..03682cd 100644
+index c84e11c..9200f6c 100644
 --- a/game/Assets/_Project/Tests/EditMode/KtlWaterTests.cs
 +++ b/game/Assets/_Project/Tests/EditMode/KtlWaterTests.cs
-@@ -8,6 +8,61 @@ namespace Game.Tests
+@@ -8,6 +8,102 @@ namespace Game.Tests
  {
      public sealed class KtlWaterTests
      {
@@ -61,10 +61,51 @@ index c84e11c..03682cd 100644
 +            }
 +            Assert.AreEqual(hits.Count,k);
 +        }
++        [Test]
++        public void DenseCutHasOneHeightEvenWithExtraIslandRows()
++        {
++            for (int tile=0;tile<2;tile++)
++            {
++                var water=new KtlWater();
++                water.BeginFace();
++                Ring(water,tile==0 ? 51000 : 0,25,200,false);
++                if (tile==0) Ring(water,51050,75,100,true);
++                water.EndFace();
++                float edge=tile==0 ? 1024 : -1024;
++                float west=tile==0 ? edge-2 : edge;
++                var v=new List<Vector3>();
++                var t=new List<int>();
++                for (int j=0;j<10;j+=2)
++                {
++                    float z=j-1024;
++                    water.Build(new Vector3[]{new(west,0,z),new(west,0,z+2),
++                        new(west+2,0,z),new(west+2,0,z+2)},new[]{0,1,2,2,1,3},v,t);
++                }
++                for (int i=0;i<32;i++)
++                {
++                    float z=1+(i+.5f)*.25f;
++                    int hits=0;
++                    for (int k=0;k<t.Count;k+=3)
++                    for (int j=0;j<3;j++)
++                    {
++                        var a=v[t[k+j]];
++                        var b=v[t[k+(j+1)%3]];
++                        if (a.x!=edge || b.x!=edge || (a.z+1024>z)==(b.z+1024>z)) continue;
++                        hits++;
++                        float h=a.y+(b.y-a.y)*((z-(a.z+1024))/(b.z-a.z));
++                        // Ring ends at 1 and 9 m. Shared NMT knots at 2,4,6,8 m.
++                        float d=Math.Min(z,10-z);
++                        float weight=d<2 ? (d-1)*.5f : Math.Min(1,d*.25f);
++                        Assert.AreEqual(KtlWater.Clearance*weight,h,.00001);
++                    }
++                    Assert.AreEqual(1,hits);
++                }
++            }
++        }
          static void Ring(KtlWater water,int x,int z,int size,bool hole)
          {
              int u=x+size,v=z+size;
-@@ -42,7 +97,8 @@ namespace Game.Tests
+@@ -42,7 +138,8 @@ namespace Game.Tests
                  seams[tile]=new List<float>();
                  foreach (var p in vertices)
                  {
@@ -74,7 +115,7 @@ index c84e11c..03682cd 100644
                      if (p.x==(tile==0 ? 1024 : -1024)) seams[tile].Add(p.y);
                  }
                  for (int i=0;i<indices.Count;i+=3)
-@@ -61,6 +117,8 @@ namespace Game.Tests
+@@ -61,6 +158,8 @@ namespace Game.Tests
                  }
                  Assert.AreEqual(tile==0 ? 48 : 64,area);
                  Assert.AreEqual(water.Area,area,water.Perimeter*.02*Math.Sqrt(2));
@@ -84,10 +125,18 @@ index c84e11c..03682cd 100644
              }
              Assert.AreEqual(2,seams[1].Count);
 diff --git a/game/Assets/_Project/Tests/PlayMode/KtlWaterPlayTests.cs b/game/Assets/_Project/Tests/PlayMode/KtlWaterPlayTests.cs
-index 3d2de6b..51bba45 100644
+index 3d2de6b..4fec4b5 100644
 --- a/game/Assets/_Project/Tests/PlayMode/KtlWaterPlayTests.cs
 +++ b/game/Assets/_Project/Tests/PlayMode/KtlWaterPlayTests.cs
-@@ -35,6 +35,7 @@ namespace Game.Tests
+@@ -19,6 +19,7 @@ namespace Game.Tests
+             try
+             {
+                 var root=go.GetComponent<KtlRoot>();
++                Assert.AreEqual(13,root.ShoreTreesRemoved);
+                 double area=0;
+                 foreach (var filter in go.GetComponentsInChildren<MeshFilter>(true))
+                 {
+@@ -35,6 +36,7 @@ namespace Game.Tests
                          var a=v[t[i]];
                          var b=v[t[i+1]]-a;
                          var c=v[t[i+2]]-a;
