@@ -13,15 +13,18 @@ namespace TileLab
         public double WaterPerimeter => waterPerimeter;
         double waterArea, waterPerimeter;
 
-        void PublishWater(Mesh terrain)
+        IEnumerable<GameObject> PublishWater(Mesh terrain)
         {
-            if (water.Empty) return;
+            if (water.Empty) yield break;
             waterArea=water.Area;
             waterPerimeter=water.Perimeter;
             var points=new List<Vector3>();
             var indices=new List<int>();
-            water.Build(terrain.vertices,terrain.triangles,points,indices);
-            if (indices.Count==0) return;
+            var vertices=terrain.vertices;
+            var triangles=terrain.triangles;
+            foreach (var _ in Prepare(()=>water.Build(vertices,triangles,points,indices)))
+                yield return null;
+            if (indices.Count==0) yield break;
             if (!waterMaterial)
             {
                 waterMaterial=Surface("KTL water",Albedo(5));

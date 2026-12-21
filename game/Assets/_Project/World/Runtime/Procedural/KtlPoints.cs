@@ -141,6 +141,7 @@ namespace TileLab
                 lib.prototypes[i]=new WorldInstanceSet.Prototype { name=name,lods=new[]{mesh},
                     lodEndM=new[]{1000f},materialStart=new[]{offset+i},shadowLodMask=1 }; // WORKING_VALUE
             }
+            yield return null;
             var runs=new List<PointRenderer.PointRun>();
             var matrices=new List<Matrix4x4>();
             int decoded=0;
@@ -191,30 +192,40 @@ namespace TileLab
             var batches=new SortedDictionary<int,List<Matrix4x4>>();
             int accepted=0;
             yield return null;
-            forest.Visit(forestEast,forestNorth,(x,z,seed,yaw)=>{
-                if (water.ExcludesTree(x,z)) return;
-                accepted++;
-                int cell=(z+1024)/64*32+(x+1024)/64;
-                int key=(cell*n+seed.Prototype)*2+(seed.High ? 1 : 0);
-                if (!batches.TryGetValue(key,out var batch)) batches[key]=batch=new List<Matrix4x4>();
-                float y=TrunkHeight(x,z)-.15f; // InstanceImporter trunk embed
-                batch.Add(Matrix4x4.TRS(new Vector3(x,y,z),Quaternion.Euler(0,yaw,seed.Lean),
-                    Vector3.one*(seed.Height/href[seed.Prototype])));
-            });
-            var output=new Matrix4x4[matrices.Count+accepted];
-            matrices.CopyTo(output);
-            int next=matrices.Count;
-            foreach (var pair in batches)
+            Matrix4x4[] output=null;
+            Phase="Forest";
+            foreach (var _ in Prepare(Collect)) yield return null;
+            void Collect()
             {
-                int k=pair.Key/2;
-                // Separate namespace from the signed PTS1 furniture cells.
-                runs.Add(new PointRenderer.PointRun(65536+k/n,k%n,pair.Value.Count,null,(pair.Key&1)!=0));
-                pair.Value.CopyTo(output,next);
-                next+=pair.Value.Count;
+                forest.Visit(forestEast,forestNorth,(x,z,seed,yaw)=>{
+                    if (water.ExcludesTree(x,z)) return;
+                    accepted++;
+                    int cell=(z+1024)/64*32+(x+1024)/64;
+                    int key=(cell*n+seed.Prototype)*2+(seed.High ? 1 : 0);
+                    if (!batches.TryGetValue(key,out var batch)) batches[key]=batch=new List<Matrix4x4>();
+                    float y=TrunkHeight(x,z)-.15f; // InstanceImporter trunk embed
+                    batch.Add(Matrix4x4.TRS(new Vector3(x,y,z),Quaternion.Euler(0,yaw,seed.Lean),
+                        Vector3.one*(seed.Height/href[seed.Prototype])));
+                });
+                output=new Matrix4x4[matrices.Count+accepted];
+                matrices.CopyTo(output);
+                int next=matrices.Count;
+                foreach (var pair in batches)
+                {
+                    int k=pair.Key/2;
+                    // Separate namespace from the signed PTS1 furniture cells.
+                    runs.Add(new PointRenderer.PointRun(65536+k/n,k%n,pair.Value.Count,null,(pair.Key&1)!=0));
+                    pair.Value.CopyTo(output,next);
+                    next+=pair.Value.Count;
+                }
             }
             if (output.Length==0) yield break;
             yield return null;
-            var set=Own(PointRenderer.Build(lib,runs,output));
+            Phase="Instances";
+            WorldInstanceSet set=null;
+            int slice=0;
+            foreach (var _ in PointRenderer.BuildSlices(lib,runs,output,value=>set=Own(value)))
+                if (++slice%4==0) yield return null; // WORKING_VALUE
             gameObject.AddComponent<WorldInstances>().set=set;
         }
     }

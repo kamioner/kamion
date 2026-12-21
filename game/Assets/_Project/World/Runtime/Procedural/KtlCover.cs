@@ -197,7 +197,7 @@ namespace TileLab
         string neighbourId;
         bool northEdge;
 
-        void PrepareSeam(Material material,Texture2D cover,byte[] masks,bool north)
+        IEnumerable<Material> PrepareSeam(Material material,Texture2D cover,byte[] masks,bool north)
         {
             seamMaterial=material;
             seamCover=cover;
@@ -207,8 +207,10 @@ namespace TileLab
                 wrapMode=TextureWrapMode.Clamp, filterMode=FilterMode.Bilinear });
             seamMasks.LoadRawTextureData(masks);
             seamMasks.Apply(false,false);
+            yield return null;
             var roots=UnityEngine.Object.FindObjectsByType<Game.World.WorldRegionRoot>(
                 FindObjectsInactive.Include,FindObjectsSortMode.None);
+            yield return null;
             foreach(var root in roots) if(BindTerrain(root)) break;
             UnityEngine.SceneManagement.SceneManager.sceneLoaded+=OnRegionLoaded;
         }
@@ -266,7 +268,7 @@ namespace TileLab
         }
 
 
-        KtlForest forest=new();
+        KtlForest forest;
         int forestEast,forestNorth;
         IEnumerable<Material> CoverMaterial(BinaryReader r, int count, long eastCm, long northCm,List<object> roads)
         {
@@ -275,27 +277,41 @@ namespace TileLab
             var map = Own(new Texture2D(Side,Side,TextureFormat.RGBA32,true) {
                 name="KTL cover", wrapMode=TextureWrapMode.Clamp, filterMode=FilterMode.Trilinear
             });
+            yield return null;
+            Phase="Raster";
             string id=GetComponent<Game.World.WorldRegionRoot>().regionId;
-            var masks=SceneMasks(id);
+            byte[] masks=null;
             bool north=id=="podlaskie-092-092";
-            var faces=masks==null ? null : new int[Side*Band];
-            var pixels = System.Buffers.ArrayPool<Color32>.Shared.Rent(Side*Side);
+            Color32[] pixels=null;
             try
             {
-                foreach (var step in Rasterize(r,count,eastCm,northCm,pixels,faces,north,water,true,roads,forest)) yield return step;
-                yield return null;
-                if(faces!=null) SetWeights(pixels,faces,north);
+                var crowns=Canopy();
+                foreach (var _ in Prepare(()=>{
+                    masks=SceneMasks(id);
+                    var faces=masks==null ? null : new int[Side*Band];
+                    pixels=System.Buffers.ArrayPool<Color32>.Shared.Rent(Side*Side);
+                    forest=new KtlForest();
+                    foreach (var step in Rasterize(r,count,eastCm,northCm,pixels,faces,north,water,true,roads,forest,crowns)) {}
+                    if(faces!=null) SetWeights(pixels,faces,north);
+                })) yield return null;
+                Phase="CoverCopy";
                 map.SetPixelData(pixels,0);
             }
-            finally { System.Buffers.ArrayPool<Color32>.Shared.Return(pixels); }
+            finally { if (pixels!=null) System.Buffers.ArrayPool<Color32>.Shared.Return(pixels); }
             yield return null;
+            Phase="CoverApply";
             map.Apply(true,true);
             var material=Surface("NMT",Color.white);
             material.mainTexture=map;
             // TerrainJobs emits centred local XZ * 0.2 for unmasked NMT.
             material.mainTextureScale=Vector2.one/(2048f*.2f);
             material.mainTextureOffset=Vector2.one*.5f;
-            if(masks!=null) PrepareSeam(material,map,masks,north);
+            if(masks!=null)
+            {
+                yield return null;
+                Phase="Seam";
+                foreach (var step in PrepareSeam(material,map,masks,north)) yield return step;
+            }
             yield return material;
         }
 
@@ -306,7 +322,7 @@ namespace TileLab
             return pixels;
         }
 
-        static IEnumerable<Material> Rasterize(BinaryReader r,int count,long eastCm,long northCm,Color32[] pixels,int[] faces,bool northEdge,KtlWater water,bool banks,List<object> roads,KtlForest forest=null)
+        static IEnumerable<Material> Rasterize(BinaryReader r,int count,long eastCm,long northCm,Color32[] pixels,int[] faces,bool northEdge,KtlWater water,bool banks,List<object> roads,KtlForest forest=null,Color32[] sample=null)
         {
             // Absolute phase across all tile and strip boundaries.
             int east=checked((int)(eastCm/200)), north=checked((int)(northCm/200));
@@ -324,7 +340,7 @@ namespace TileLab
                 var field = kind==1 ? new FieldFallback(source,variant) : default;
                 var color = Albedo(kind);
                 if (banks && kind==5) color=new Color32(61,65,48,255);
-                var crowns=kind==2 ? Canopy() : null;
+                var crowns=kind==2 ? (forest==null ? Canopy() : sample) : null;
                 int rings = r.ReadInt32();
                 Require(rings > 0);
                 if (kind==5) water.BeginFace();
