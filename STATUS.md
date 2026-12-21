@@ -9131,3 +9131,6 @@ Q5-14 WIP: pytest 77/77, 25 próbek KTL, 27 odcinków, 135 zmienionych tekseli. 
 
 Q6-08 | Baza Q5-20 ma krok 100,946 ms na 092-091. Brak integracji Q5-20 (SceneContact.cs, procedura q520 i zmiany sondy). Lider potrzebny do integracji przed porównaniem.
 Następny krok: Get-Content game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs
+
+Q6-08 | NMT 64 → 16 płatów na partię w streamingu, budynki do 1024 trójkątów na siatkę (WORKING_VALUE). Osobne kroki publikacji i kolizji.
+Następny krok: uv run --project tools/worldgen pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
