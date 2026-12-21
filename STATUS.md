@@ -9078,3 +9078,5 @@ Eksport 010 zakończony kodem 0. 95 OK, 4 BLOCKED, 67548387 B, 1118.326 s.
 Następny krok — Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-010-s25\export.log -First 5
 SHA i rozmiar 95/95, schema.decode 3/3, brak 4 BLOCKED na F: i w manifeście.
 Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+Testy GIS 77/77. Raport i dowody zapisano w C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-010-s25.
+Następny krok lidera — Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-010-s25\WYNIKI.md
