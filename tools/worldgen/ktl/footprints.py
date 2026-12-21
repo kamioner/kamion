@@ -25,6 +25,11 @@ def _units(meters, scale):
     return int((Decimal(str(meters)) * scale).to_integral_value(rounding=ROUND_HALF_EVEN))
 
 
+def _missing(props, name):
+    value = props.get(name)
+    return value is None or (name in HEIGHTS and Decimal(str(value)).is_nan())
+
+
 def _ring(ring, sw):
     points = []
     for e, n, *_ in ring.coords:
@@ -40,7 +45,8 @@ def _encode(key, props, rings, context, base_cm):
     fields = [key[0], props.get("footprint_source"), props.get("function"),
               props.get("height_source"), props.get("roof_type_lod2")]
     heights = {i: _units(props[name], 100) - (base_cm if i == 0 else 0)
-               for i, name in enumerate(HEIGHTS) if props.get(name) is not None}
+               for i, name in enumerate(HEIGHTS)
+               if not _missing(props, name)}
     wide = any(not 0 <= v <= 65535 for v in heights.values()) or any(
         not 0 <= v <= 65535 for ring in rings for point in ring for v in point)
     fmt = "i" if wide else "H"
@@ -103,5 +109,5 @@ def export(features, bbox, base_cm):
                               height_source=props.get("height_source"),
                               fallback_height=props.get("height_source") not in LOD_SOURCES,
                               missing=[k for k in (*HEIGHTS, "roof_type_lod2")
-                                       if props.get(k) is None]))
+                                       if _missing(props, k)]))
     return pack("<I", len(audit)) + data, audit
