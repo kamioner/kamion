@@ -529,6 +529,7 @@ aw\derived\<kafel> /MIR` dla każdego przebudowanego kafla; przed reimportem spr
 - 22.11 01:2x (s24) :17 — 4 agentów wznowionych po limicie pracuje.
 - 22.11 :xx (s24) **Scalony monuments-s24 (ADR 0325)**: figura Zygmunta Augusta (2380 tris, kryza/korona/łańcuchy/płaszcz bez rąk — jak rzeźba; twarz toporna, w cieniu ciemna), bruk Placu Czarnieckiego: granit w romby z czerwonymi pasami (krata 2,255 m / 53,75° z ortofoto), tekstury +16,6 MB High; EditMode 1412/0. Kafle NIE synchronizowane (fala 6 przebudowuje bez tego kodu → knyszyn/tykocin do przebudowy po fali). Do usunięcia ręcznie: C:\artifacts\monuments-s24 (rendery Blendera poza repo, blokada zabezpieczeń). Pozostali: regen-wave-6, road-surface, banks-verges.
 - 22.11 :17 (s24) — 3 agentów w toku (fala 6/build #4, road-surface, banks-verges).
+- **21.12 20:16 (auto-merge)** scalono 0, pominięto 0 (konflikty).
 - **21.12 19:50 (lider s25): odbiór KTL q7: NIE, blisko WARUNKOWO.** TAK: szew Knyszyn (09: 47,7 do 1,36 cm, 0 przekroczeń), pola (13), pobocza (18). WARUNKOWO: materiały (10), miedze (14), wsie (16). NIE tylko publikacja (08): 0 klatek >100 ms, ale kilka >4 ms. Karta codex-ktl-q8-08-s25 w toku. Zrzuty: artifacts/lead-s25/ktl-q7-przed-po.png.
 - **21.12 19:48 (auto-merge)** scalono 1, pominięto 2 (konflikty).
 - **21.12 19:21 (auto-merge)** scalono 0, pominięto 2 (konflikty).
