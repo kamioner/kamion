@@ -18,7 +18,7 @@ namespace TileLab
         static Color32 Albedo(byte kind, ulong source, ushort variant)
         {
             // Stable across fragments, neighbouring tiles and load order.
-            uint key = (uint)(source ^ (source >> 32)) + variant;
+            uint key = unchecked((uint)(source ^ (source >> 32)) + variant);
             return kind switch {
                 0 => new Color32(97,110,69,255),
                 1 => Fields[key % Fields.Length],
@@ -61,16 +61,45 @@ namespace TileLab
             }
             finally { Release(tex); }
         }
+        // Sample 12 m patches from the project's canopy bake. Absolute texel
+        // coordinates give the same patch on either side of a tile boundary.
+        static Color32 Crown(Color32[] sample, int x, int y)
+        {
+            const int patch=6;
+            uint h=unchecked((uint)(x/patch)*73856093u ^ (uint)(y/patch)*19349663u);
+            h ^= h >> 16;
+            int u=(int)(h%Repeat)+x%patch;
+            int v=(int)((h>>8)%Repeat)+y%patch;
+            return sample[(v%Repeat)*Repeat+u%Repeat];
+        }
         Material CoverMaterial(BinaryReader r, int count, long eastCm, long northCm)
         {
             Require(count > 0 && r.ReadUInt32() == count);
             var map = Own(new Texture2D(Side,Side,TextureFormat.RGBA32,true) {
                 name="KTL cover", wrapMode=TextureWrapMode.Clamp, filterMode=FilterMode.Trilinear
             });
-            var pixels = new Color32[Side*Side];
+            var pixels = System.Buffers.ArrayPool<Color32>.Shared.Rent(Side*Side);
+            try
+            {
+                Rasterize(r,count,eastCm,northCm,pixels);
+                map.SetPixelData(pixels,0);
+            }
+            finally { System.Buffers.ArrayPool<Color32>.Shared.Return(pixels); }
+            map.Apply(true,true);
+            var material=Surface("NMT",Color.white);
+            material.mainTexture=map;
+            // TerrainJobs emits centred local XZ * 0.2 for unmasked NMT.
+            material.mainTextureScale=Vector2.one/(2048f*.2f);
+            material.mainTextureOffset=Vector2.one*.5f;
+            return material;
+        }
+
+        static void Rasterize(BinaryReader r,int count,long eastCm,long northCm,Color32[] pixels)
+        {
             // Absolute phase across all tile and strip boundaries.
-            int east=(int)(eastCm/200 % Repeat), north=(int)(northCm/200 % Repeat);
+            int east=checked((int)(eastCm/200)), north=checked((int)(northCm/200));
             var rows = new List<double>[Side];
+            Array.Clear(pixels,0,Side*Side);
             int filled = 0;
             for (int face=0; face<count; face++)
             {
@@ -120,9 +149,9 @@ namespace TileLab
                         if (crowns==null) Array.Fill(pixels,color,j*Side+start,end-start);
                         else
                         {
-                            int row=((north+j)%Repeat)*Repeat;
+
                             for (int i=start; i<end; i++)
-                                pixels[j*Side+i]=crowns[row+(east+i)%Repeat];
+                                pixels[j*Side+i]=Crown(crowns,east+i,north+j);
                         }
                     }
                     cuts.Clear();
@@ -130,14 +159,6 @@ namespace TileLab
             }
             End(r);
             Require(filled==Side*Side);
-            map.SetPixelData(pixels,0);
-            map.Apply(true,true);
-            var material=Surface("NMT",Color.white);
-            material.mainTexture=map;
-            // TerrainJobs emits centred local XZ * 0.2 for unmasked NMT.
-            material.mainTextureScale=Vector2.one/(2048f*.2f);
-            material.mainTextureOffset=Vector2.one*.5f;
-            return material;
         }
     }
 }

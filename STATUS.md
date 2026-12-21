@@ -9134,3 +9134,5 @@ Q5-05. Pierwszy player kod 3 przed odczytem. Uzupełniono inicjalizację hash bi
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ktl-q5-05-s25
 Q5-05. Próba 1 player 0, 24 zgodne kamery. Widoczna woda, za jasne pola, gładki las poza zasięgiem. Dołożono wypiek koron 48 m projektu i stonowano pola.
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ktl-q5-05-s25
+Q5-05. Próba 2 player 0, hash kamer identyczny, 77/77 GIS. Widoczny wzór co 48 m. Zmiana próbkowania koron wg EPSG:2180, bufor mapy z puli.
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ktl-q5-05-s25
