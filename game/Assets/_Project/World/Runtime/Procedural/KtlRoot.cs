@@ -43,6 +43,8 @@ namespace TileLab
 
         void OnDestroy()
         {
+            if(neighbourId!=null) UnityEngine.SceneManagement.SceneManager.sceneLoaded-=OnRegionLoaded;
+            RestoreLayers();
             contact?.Dispose();
             contact = null;
             foreach (var item in owned) if (item) Release(item);

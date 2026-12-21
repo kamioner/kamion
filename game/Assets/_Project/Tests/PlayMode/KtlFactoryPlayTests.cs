@@ -9,8 +9,77 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests
 {
+    // TileLab is not referenced by the test assemblies.
+    public static class KtlProbeMethods
+    {
+        public static T Call<T>(string name, params object[] args) =>
+            (T)System.Type.GetType("TileLab.KtlRoot, TileLab", true).GetMethod(name).Invoke(null,args);
+    }
+
     public sealed class KtlFactoryPlayTests
     {
+        [UnityTest]
+        public IEnumerator GroundProfilesSurviveLodAndReload()
+        {
+            string dir=System.Environment.GetEnvironmentVariable("KTL_INPUT");
+            if(string.IsNullOrEmpty(dir)) Assert.Ignore("KTL_INPUT requires both Q5-07 tiles");
+            foreach(bool north in new[]{true,false})
+            {
+                string id=north ? "podlaskie-092-092" : "podlaskie-090-108";
+                var host=new GameObject("scene fixture");
+                var region=host.AddComponent<WorldRegionRoot>();
+                region.regionId=north ? "dw678-11" : "knyszyn-w";
+                var source=new Material(Shader.Find("Kamion/World PBR"));
+                source.EnableKeyword("_GROUNDMASKS");
+                source.SetVector("_Tile",new Vector4(5,7,0,0));
+                var group=host.AddComponent<LODGroup>();
+                var levels=new LOD[2];
+                for(int l=0;l<2;l++)
+                {
+                    var child=new GameObject("terrain_lod"+l);
+                    child.transform.SetParent(host.transform,false);
+                    var renderer=child.AddComponent<MeshRenderer>();
+                    renderer.sharedMaterial=source;
+                    levels[l]=new LOD(l==0 ? .5f : .01f,new Renderer[]{renderer});
+                }
+                group.SetLODs(levels);
+                try
+                {
+                    for(int pass=0;pass<2;pass++)
+                    {
+                        var bytes=new KtlCatalog(dir).Read(id,KtlCatalog.Hash(KtlCatalog.Library),default);
+                        var tile=WorldStreamer.KtlRootFactory(id,bytes);
+                        try
+                        {
+                            var mat=tile.transform.Find("NMT").GetComponent<MeshRenderer>().sharedMaterial;
+                            var edge=mat.GetVector("_KtlEdge");
+                            Assert.AreEqual(north ? new Vector4(1,0,0,-2048) : new Vector4(0,1,-2048,0),edge);
+                            for(int l=0;l<2;l++)
+                            {
+                                group.ForceLOD(l);
+                                yield return null;
+                                var scene=levels[l].renderers[0].sharedMaterial;
+                                Assert.AreEqual(scene.GetVector("_Tile"),mat.GetVector("_Tile"));
+                                var row=(Texture2D)mat.GetTexture("_KtlMasks");
+                                Assert.AreSame(row,scene.GetTexture("_KtlMasks"));
+                                CollectionAssert.AreEqual(KtlProbeMethods.Call<byte[]>("SceneMasks",id),row.GetRawTextureData());
+                                for(int j=-1024;j<=1024;j+=4)
+                                {
+                                    var local=north ? new Vector2(j,1024) : new Vector2(1024,j);
+                                    var expected=north ? new Vector2(j,-1024) : new Vector2(-1024,j);
+                                    Assert.AreEqual(expected,local+new Vector2(edge.z,edge.w));
+                                }
+                            }
+                        }
+                        finally { Object.Destroy(tile); }
+                        yield return null;
+                        Assert.AreSame(source,levels[0].renderers[0].sharedMaterial);
+                    }
+                }
+                finally { Object.Destroy(host); Object.Destroy(source); }
+            }
+        }
+
         [UnityTest]
         public IEnumerator MissingFactoryLeavesStreamedSeamClosed()
         {

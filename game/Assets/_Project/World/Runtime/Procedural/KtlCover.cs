@@ -72,17 +72,121 @@ namespace TileLab
             int v=(int)((h>>8)%Repeat)+y%patch;
             return sample[(v%Repeat)*Repeat+u%Repeat];
         }
+        // Q5-10. Profile order is increasing E (north) or N (east).
+        const int Band = 16; // WORKING_VALUE, 32 m at the cover resolution
+        public static float SceneWeight(float metres)
+        {
+            float t=Math.Clamp(metres/(2*Band),0f,1f);
+            return (1-t)*(1-t)*(1+2*t);
+        }
+
+        public static byte[] SceneMasks(string id) => id switch {
+            "podlaskie-092-092" => Convert.FromBase64String("/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AQ4A/3GUAP/3yAD//8wA///MAP//ywD//8MA///JAP//ygD//6IA//9bAP//TAD//04A//9EAP//QAD//0QA//9iAP//fAD//50A//+8AP//uwD//8gA///LAP//sQD//3QA//+tAP//xwD//74A//+oAP//sAD//64A//+GAP//ZAD//0oA//9bAP//dgD//10A//+vAP//zAD//8wA///JAP//xwD//7UA//+NAP//SwD//0AA//9DAP//mAD//8oA//+uAP//UwD//58A///LAP//mwD//1AA//98AP//pAD//3MA//9FAP//eQD//8MA//+gAP//ewD//7AA///MAP//ywD//70A///KAP//zAD//8sA///LAP//wAD//7cA//+9AP//xwD//6oA//+OAP//kQD//5wA//+/AP//ywD//7oA//+OAP//dwD//1oA//+4AP//ywD//5YA//9PAP//jgD//8oA///KAP//xgD//5sA//+SAP//tQD//8wA//+1AP//kwD//7gA///MAP//rwD//2AA//9qAP//iQD//74A//+/AP//nAD//38A//9IAP//QAD//0UA//9KAP//YgD//18A//9mAP//ewD//64A///MAP//xAD//5gA///AAP//ygD//8sA///LAP//uQD//3sA//90AP//mgD//64A//+9AP//ywD//8kA//96AP//QQD//0EA//9FAP//QQD//0UA//5CAP+OQAD/CCUA/wACAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA"),
+            "podlaskie-090-108" => Convert.FromBase64String("/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAEA/wA7AP8AcgD/AJ8A/wD+AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/APkA/wCJAP8AaAD/AAIA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8ABgD/AJAA/wCiAP8A+gD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/APYA/wDLAP8AmAD/AGcA9gA1AMgACgCjAAAAUgAWAFsARwBUAHoADwCvALMA5QD3AP4A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A+AD/AM8A/wB1AP8ACgD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8ABQD/AHQA/wDRAP8A+wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/AD/AKkA/ylDAP/odwD//8YA//+xAP//gAD//7kA///MAP//zAD//8wA///EAP//pAD//1AA//9BAP//gwD//8sA//+sAP//bwD//7QA///MAP//ygD//7cA//+vAP//wgD//8kA///DAP//rgD//5EA//9kAP//QAD/+UAA/1JzAP8B+QD/AP8A/wD/AP8A/gD/BccA/41FAP/+QAD//0UA//+ZAP//ywD//8sA///KAP//zAD//8sA/8SdAP8ROAD/AAsA/wAAAP8AAAD/AAAA/wAUAP8AWgD/AKwA/wD9AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wDwAP8AvQD/AIIA/gBPAK4AHwBKAAAAZgAAAK4ABgDFACIAywBDAJYAZQCYAIYA+ACpAP8AygD/AOwA/wD+AP8A/wD/AP8A/wD/AP8A"),
+            _ => null
+        };
+
+        // One contiguous run per ray. Never resume the scene after crossing a
+        // face boundary, even when two BDOT parcels have identical albedos.
+        static void SetWeights(Color32[] pixels,int[] faces,bool north)
+        {
+            for(int i=0;i<Side*Side;i++) pixels[i].a=0;
+            for(int j=0;j<Side;j++)
+            for(int k=0;k<Band;k++)
+            {
+                if(faces[j*Band+k]!=faces[j*Band]) break;
+                int index=north ? (Side-1-k)*Side+j : j*Side+Side-1-k;
+                pixels[index].a=(byte)Math.Round(255*SceneWeight(k==0 ? 0 : 2*k+1));
+            }
+        }
+
+        Material seamMaterial;
+        Texture2D seamCover, seamMasks;
+        string neighbourId;
+        bool northEdge;
+
+        void PrepareSeam(Material material,Texture2D cover,byte[] masks,bool north)
+        {
+            seamMaterial=material;
+            seamCover=cover;
+            northEdge=north;
+            neighbourId=north ? "dw678-11" : "knyszyn-w";
+            seamMasks=Own(new Texture2D(513,1,TextureFormat.RGBA32,false,true) {
+                wrapMode=TextureWrapMode.Clamp, filterMode=FilterMode.Bilinear });
+            seamMasks.LoadRawTextureData(masks);
+            seamMasks.Apply(false,false);
+            var roots=UnityEngine.Object.FindObjectsByType<Game.World.WorldRegionRoot>(
+                FindObjectsInactive.Include,FindObjectsSortMode.None);
+            foreach(var root in roots) if(BindTerrain(root)) break;
+            UnityEngine.SceneManagement.SceneManager.sceneLoaded+=OnRegionLoaded;
+        }
+
+        void OnRegionLoaded(UnityEngine.SceneManagement.Scene scene,UnityEngine.SceneManagement.LoadSceneMode mode)
+        {
+            foreach(var go in scene.GetRootGameObjects())
+                if(go.TryGetComponent<Game.World.WorldRegionRoot>(out var root) && BindTerrain(root)) break;
+        }
+
+        readonly List<MeshRenderer> sceneLayers=new();
+        Material original, sceneCopy;
+
+        void RestoreLayers()
+        {
+            foreach(var layer in sceneLayers)
+                if(layer && layer.sharedMaterial==sceneCopy) layer.sharedMaterial=original;
+            sceneLayers.Clear();
+            if(sceneCopy) Release(sceneCopy);
+            original=sceneCopy=null;
+        }
+
+        bool BindTerrain(Game.World.WorldRegionRoot root)
+        {
+            if(root.regionId!=neighbourId) return false;
+            RestoreLayers();
+            var layers=root.GetComponentsInChildren<MeshRenderer>(true);
+            foreach(var renderer in layers)
+            {
+                if(!renderer.name.StartsWith("terrain_",StringComparison.Ordinal)) continue;
+                var source=renderer.sharedMaterial;
+                if(!source || !source.IsKeywordEnabled("_GROUNDMASKS") || !source.HasProperty("_KtlEdge")) continue;
+                seamMaterial.shader=source.shader;
+                seamMaterial.CopyPropertiesFromMaterial(source);
+                seamMaterial.SetTexture("_KtlCover",seamCover);
+                seamMaterial.SetTexture("_KtlMasks",seamMasks);
+                seamMaterial.SetVector("_KtlEdge",northEdge ? new Vector4(1,0,0,-2048) : new Vector4(0,1,-2048,0));
+                // Share the authoritative LOD2 row with all scene LODs. Never edit the asset.
+                original=source;
+                sceneCopy=new Material(source);
+                sceneCopy.SetTexture("_KtlMasks",seamMasks);
+                sceneCopy.SetVector("_KtlEdge",northEdge ? new Vector4(-1,0,0,0) : new Vector4(0,-1,0,0));
+                foreach(var layer in layers)
+                    if(layer.sharedMaterial==source && layer.name.StartsWith("terrain_",StringComparison.Ordinal))
+                    {
+                        sceneLayers.Add(layer);
+                        layer.sharedMaterial=sceneCopy;
+                    }
+                return true;
+            }
+            return false;
+        }
+
+
         IEnumerable<Material> CoverMaterial(BinaryReader r, int count, long eastCm, long northCm)
         {
             Require(count > 0 && r.ReadUInt32() == count);
             var map = Own(new Texture2D(Side,Side,TextureFormat.RGBA32,true) {
                 name="KTL cover", wrapMode=TextureWrapMode.Clamp, filterMode=FilterMode.Trilinear
             });
+            string id=GetComponent<Game.World.WorldRegionRoot>().regionId;
+            var masks=SceneMasks(id);
+            bool north=id=="podlaskie-092-092";
+            var faces=masks==null ? null : new int[Side*Band];
             var pixels = System.Buffers.ArrayPool<Color32>.Shared.Rent(Side*Side);
             try
             {
-                foreach (var step in Rasterize(r,count,eastCm,northCm,pixels)) yield return step;
+                foreach (var step in Rasterize(r,count,eastCm,northCm,pixels,faces,north)) yield return step;
                 yield return null;
+                if(faces!=null) SetWeights(pixels,faces,north);
                 map.SetPixelData(pixels,0);
             }
             finally { System.Buffers.ArrayPool<Color32>.Shared.Return(pixels); }
@@ -93,10 +197,11 @@ namespace TileLab
             // TerrainJobs emits centred local XZ * 0.2 for unmasked NMT.
             material.mainTextureScale=Vector2.one/(2048f*.2f);
             material.mainTextureOffset=Vector2.one*.5f;
+            if(masks!=null) PrepareSeam(material,map,masks,north);
             yield return material;
         }
 
-        static IEnumerable<Material> Rasterize(BinaryReader r,int count,long eastCm,long northCm,Color32[] pixels)
+        static IEnumerable<Material> Rasterize(BinaryReader r,int count,long eastCm,long northCm,Color32[] pixels,int[] faces,bool northEdge)
         {
             // Absolute phase across all tile and strip boundaries.
             int east=checked((int)(eastCm/200)), north=checked((int)(northCm/200));
@@ -148,6 +253,9 @@ namespace TileLab
                     for (int k=0; k<cuts.Count; k+=2)
                     {
                         int start=StartPixel(cuts[k]), end=StartPixel(cuts[k+1]);
+                        if(faces!=null && (northEdge ? j>=Side-Band : end>Side-Band))
+                            for(int x=northEdge ? start : Math.Max(start,Side-Band); x<end; x++)
+                                faces[(northEdge ? x : j)*Band+Side-1-(northEdge ? j : x)]=face;
                         filled+=end-start;
                         if (crowns==null) Array.Fill(pixels,color,j*Side+start,end-start);
                         else

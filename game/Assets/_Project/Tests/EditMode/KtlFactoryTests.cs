@@ -9,6 +9,17 @@ namespace Game.Tests
     public sealed class KtlFactoryTests
     {
         [Test]
+        public void GroundWeightsAreBoundedAndMonotone()
+        {
+            Assert.AreEqual(1f,KtlProbeMethods.Call<float>("SceneWeight",-1));
+            Assert.AreEqual(.5f,KtlProbeMethods.Call<float>("SceneWeight",16));
+            Assert.AreEqual(0f,KtlProbeMethods.Call<float>("SceneWeight",32));
+            for(int i=1;i<=33;i++)
+                Assert.LessOrEqual(KtlProbeMethods.Call<float>("SceneWeight",i),KtlProbeMethods.Call<float>("SceneWeight",i-1));
+            Assert.IsNull(KtlProbeMethods.Call<byte[]>("SceneMasks","other"));
+        }
+
+        [Test]
         public void AllTilesAndActivationShareOneClock()
         {
             double now=0;
