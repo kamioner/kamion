@@ -9083,3 +9083,5 @@ Dalej dla lidera przed zbiorczym odbiorem D107: pwsh scripts/unity-slot.ps1 -Acq
 
 - Krok 5 (testy budżetowe GIS): **77 passed in 120.67 s, rc=0** (`pytest.log`) — test_budget_0221, test_typology_0238, test_world_v31, test_hero_bridge zielone na HEAD z poprawioną biblioteką.
 - NASTĘPNY KROK: WYNIKI.md (OK/BLOCKED, bajty min/max, SHA, czas) do `artifacts/codex-ktl-eksport2-025-s25/WYNIKI.md` w main + kopia do worktree, finalny commit.
+
+- Krok 6 (finalny): WYNIKI.md zapisane do `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-025-s25\WYNIKI.md` + kopia w worktree `artifacts/codex-ktl-eksport2-025-s25/` (wraz z export.log, verify.log, pytest.log). Wynik: 95 OK / 4 BLOCKED / 0 błędów, 1152.281 s, 79 681 097 B, min 445 442 B / max 1 515 871 B, over_target=[], kontrola 3 kafli schema.decode ALL PASS, GIS 77/77. Zadanie zakończone — brak dalszych kroków; lider może scalać gałąź (HEAD `ca2c011826` + ten commit).
