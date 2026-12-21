@@ -474,6 +474,7 @@ namespace TileLab
 
         // DW678 off-road crossing. Shared datum from Q6 High at station 301
         // (116.08625 / 116.074745 EVRF). Blend distances are WORKING_VALUE.
+        static readonly Vector4 CrossingGrade=new(-723,116.08f,10,24);
         static void Grade(Mesh mesh,Matrix4x4 toRegion,float edge)
         {
             var points=mesh.vertices;
@@ -481,9 +482,10 @@ namespace TileLab
             for(int i=0;i<points.Length;i++)
             {
                 var p=toRegion.MultiplyPoint3x4(points[i]);
-                float distance=Mathf.Max(Mathf.Abs(p.x+723),Mathf.Abs(p.z-edge));
-                if(distance>=24) continue;
-                p.y=Mathf.Lerp(116.08f,p.y,Mathf.SmoothStep(0,1,(distance-10)/14));
+                float distance=Mathf.Max(Mathf.Abs(p.x-CrossingGrade.x),Mathf.Abs(p.z-edge));
+                if(distance>=CrossingGrade.w) continue;
+                float t=(distance-CrossingGrade.z)/(CrossingGrade.w-CrossingGrade.z);
+                p.y=Mathf.Lerp(CrossingGrade.y,p.y,Mathf.SmoothStep(0,1,t));
                 points[i]=inverse.MultiplyPoint3x4(p);
             }
             mesh.vertices=points;
@@ -502,7 +504,7 @@ namespace TileLab
                 var bounds=c.sharedMesh.bounds;
                 var centre=matrix.MultiplyPoint3x4(bounds.center);
                 float radius=bounds.extents.magnitude;
-                if(northEdge ? Mathf.Max(Mathf.Abs(centre.x+723),Mathf.Abs(centre.z+1024))>radius+24 :
+                if(northEdge ? Mathf.Max(Mathf.Abs(centre.x-CrossingGrade.x),Mathf.Abs(centre.z+1024))>radius+CrossingGrade.w :
                     Mathf.Abs(centre.x+1024)>radius+1) continue;
                 Phase="SeamCopy";
                 var source=c.sharedMesh;

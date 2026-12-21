@@ -98,6 +98,7 @@ Shader "Kamion/World PBR"
         _RunoffMap ("Parapet run-off (R soot, G rust; _RUNOFF)", 2D) = "black" {}
         _RunoffFacadeAtlas ("Protect smooth joinery in the far facade atlas", Float) = 0
         _RunoffStrength ("Parapet run-off strength", Range(0, 1)) = 0.5
+        [HideInInspector] _KtlGrade ("Lab crossing x, height and radii", Vector) = (0,0,0,0)
         [HideInInspector] _KtlEdge ("KTL along axis and offset to scene", Vector) = (0,0,0,0)
         [HideInInspector] _KtlCover ("KTL parcel RGB and scene weight", 2D) = "white" {}
         [HideInInspector] _KtlMasks ("KTL scene ground masks", 2D) = "white" {}
@@ -165,10 +166,22 @@ Shader "Kamion/World PBR"
             float _OffsetFactor, _OffsetUnits, _SrcBlend, _DstBlend, _ZWrite, _Cull, _ReceiveShadows;
             float _ShadowNormalBiasScale;
             float _NightWindows;
-            float4 _KtlEdge;
+            float4 _KtlEdge, _KtlGrade;
             float4 _RegionOriginEN;   // ADR 0298 field mosaic
             float4 _SplashBand, _RoofTile, _RoofWeather;   // weathering-s24
         CBUFFER_END
+
+        // The lab collider already uses this authored profile (KtlRoot.Grade).
+        // Scene render meshes are GPU-only. Apply it in all three passes.
+        float3 KtlScenePosition(float3 p)
+        {
+            if (_KtlGrade.w > 0)
+            {
+                float d = max(abs(p.x - _KtlGrade.x), abs(p.z + 1024.0));
+                p.y = lerp(_KtlGrade.y, p.y, smoothstep(_KtlGrade.z, _KtlGrade.w, d));
+            }
+            return p;
+        }
         ENDHLSL
 
         Pass
@@ -294,7 +307,7 @@ Shader "Kamion/World PBR"
                 UNITY_SETUP_INSTANCE_ID(v);
                 UNITY_TRANSFER_INSTANCE_ID(v, o);
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
-                VertexPositionInputs p = GetVertexPositionInputs(v.positionOS.xyz);
+                VertexPositionInputs p = GetVertexPositionInputs(KtlScenePosition(v.positionOS.xyz));
                 o.positionCS = p.positionCS;
                 o.positionWS = p.positionWS;
                 o.normalWS = TransformObjectToWorldNormal(v.normalOS);
@@ -374,6 +387,13 @@ Shader "Kamion/World PBR"
                 n *= IS_FRONT_VFACE(isFront, 1.0, -1.0);
                 float3 pw = i.positionWS;
             #if defined(_GROUNDMASKS)
+                // Independently triangulated LODs have one-sided normal stencils.
+                // Match lighting and the projection plane over one profile interval.
+                if (any(_KtlEdge.xy != 0))
+                {
+                    float d = 1024.0 - dot(i.posEN, _KtlEdge.yx);
+                    n = normalize(lerp(half3(0,1,0), n, smoothstep(0,4,d)));
+                }
                 half4 ktl = half4(0,0,0,1);
                 if (any(_KtlEdge.xy < 0))
                 {
@@ -2023,7 +2043,7 @@ Shader "Kamion/World PBR"
             {
                 UNITY_SETUP_INSTANCE_ID(v);
                 V o;
-                float3 pw = TransformObjectToWorld(v.positionOS.xyz);
+                float3 pw = TransformObjectToWorld(KtlScenePosition(v.positionOS.xyz));
                 float3 nw = TransformObjectToWorldNormal(v.normalOS);
             #if _CASTING_PUNCTUAL_LIGHT_SHADOW
                 float3 ld = normalize(_LightPosition - pw);
@@ -2070,7 +2090,7 @@ Shader "Kamion/World PBR"
             #pragma multi_compile_instancing
             struct A { float4 positionOS : POSITION; UNITY_VERTEX_INPUT_INSTANCE_ID };
             struct V { float4 positionCS : SV_POSITION; };
-            V DepthVert(A v) { UNITY_SETUP_INSTANCE_ID(v); V o; o.positionCS = TransformObjectToHClip(v.positionOS.xyz); return o; }
+            V DepthVert(A v) { UNITY_SETUP_INSTANCE_ID(v); V o; o.positionCS = TransformObjectToHClip(KtlScenePosition(v.positionOS.xyz)); return o; }
             half4 DepthFrag(V i) : SV_Target { return 0; }
             ENDHLSL
         }
