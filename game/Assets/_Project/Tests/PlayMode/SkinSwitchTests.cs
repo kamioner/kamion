@@ -56,6 +56,41 @@ namespace Game.Tests
         }
 
         [Test]
+        public void DefaultIsDeferredUntilApply()
+        {
+            var choice = new SkinChoice();
+            string original = SkinCatalog.Current.Info.id;
+            int changedCount = 0;
+            System.Action onChanged = () => changedCount++;
+            try
+            {
+                SkinCatalog.Select("list", false);
+                SkinCatalog.Changed += onChanged;
+                choice.Begin();
+                choice.Default();
+                Assert.AreEqual("list", SkinCatalog.Current.Info.id);
+                Assert.AreEqual("dysp", choice.SelectedId);
+                Assert.IsTrue(choice.Dirty);
+                Assert.AreEqual(0, changedCount);
+                choice.Cancel();
+                Assert.AreEqual("list", SkinCatalog.Current.Info.id);
+                Assert.AreEqual(0, changedCount);
+
+                choice.Begin();
+                choice.Default();
+                choice.Apply();
+                Assert.AreEqual("dysp", SkinCatalog.Current.Info.id);
+                Assert.IsFalse(choice.Dirty);
+                Assert.AreEqual(1, changedCount);
+            }
+            finally
+            {
+                SkinCatalog.Changed -= onChanged;
+                SkinCatalog.Select(original, false);
+            }
+        }
+
+        [Test]
         public void RejectMissingOrDuplicateBindings()
         {
             var root = new VisualElement();
