@@ -9127,3 +9127,4 @@ Q5-04. Raport i dowody w artifacts/codex-ktl-q5-04-s25. Lider po integracji a5c8
 Q5-14 WIP: sprawdzone ADR 0546/0968/1070 i gałęzie Q5-04–07. Q5-13 na bcf9719c7c bez implementacji. Dalej: git diff -- game/Assets/_Project/World/Runtime/Procedural
 Q5-14 WIP: wspólne odcinki FIELD w albedo NMT, maski GRF1 i pokrycia. Dalej: pwsh artifacts/codex-ktl-q5-14-s25/offline/build.ps1
 Q5-14 WIP: testy EditMode i PlayMode, kompilacja Roslyn kopii runtime i testów. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+Q5-14 WIP: pytest 77/77, 25 próbek KTL, 27 odcinków, 135 zmienionych tekseli. Odbiór otwarty do Q5-13 i Q5-19. Dalej: git log -1 --oneline codex-ktl-q5-13-s25
