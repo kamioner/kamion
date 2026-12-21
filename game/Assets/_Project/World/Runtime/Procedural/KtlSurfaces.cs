@@ -122,7 +122,7 @@ namespace TileLab
                 foreach (var step in Solid(item.part,item.material)) yield return step;
         }
 
-        // GRF1 provides axes only. WORKING_VALUE widths, gravel, NMT clearance and spacing.
+        // Legacy GRF1 without profiles. WORKING_VALUE widths, gravel, NMT clearance and spacing.
         IEnumerable<GameObject> Roads(List<object> edges)
         {
             if (edges.Count==0) yield break;
@@ -137,6 +137,11 @@ namespace TileLab
                 var coords=Arr(edge["coords_cm4"]);
                 Require(coords.Count>=2);
                 float half=KtlMargins.HalfWidth(Str(edge["highway"]));
+                if (edge.TryGetValue("half_width_cm",out var width))
+                {
+                    Require(edge.ContainsKey("profiles_delta_cm") && width is double && Num(width)>0 && Num(width)<=350);
+                    half=(float)Num(width)*.01f;
+                }
                 var side=new RoadJobs.Side { halfWidth=half,laneWidth=half,gravel=.75f,gravelGrade=-.05f };
                 var profiles=edge.TryGetValue("profiles_delta_cm",out var value) ? Arr(value) : null;
                 int segment=0;
@@ -188,7 +193,7 @@ namespace TileLab
                                 int Code(int index)
                                 {
                                     double n=Num(xyz[index]);
-                                    Require(n==Math.Truncate(n));
+                                    Require(xyz[index] is double && n==Math.Truncate(n));
                                     return checked((int)n);
                                 }
                                 var last=j==0 ? default(ContactStrip.Point) : profile[(j-1)*5+k];
