@@ -9131,3 +9131,6 @@ Dalej: Get-Content artifacts/codex-ktl-q5-12-s25/check/game/Assets/_Project/Test
 
 Q5-12. Przekroje .NET i sekcje 3/4/5 PASS, 475893 trójkąty, usunięto 13 drzew z 2864 instancji.
 Dalej: pwsh -File artifacts/codex-ktl-q5-12-s25/offline.ps1
+
+Q5-12. Roslyn na pełnych plikach z zastępnikami 0 błędów, GIS 77/77. Dalej kontrola wnętrza szwu.
+Dalej: pwsh -File artifacts/codex-ktl-q5-12-s25/compile.ps1
