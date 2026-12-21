@@ -9181,3 +9181,7 @@ Q8 · High Win64 EditMode 28/28, PlayMode 15/15, publikacja 4/4 PASS. Slot zwoln
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-q8-odbior-s25/report.py
 Q8 WARUNKOWO · 08/09/13/18 TAK, 10/14/16 WARUNKOWO. 60 par PNG. Bez kart NIE.
 Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-q8-odbior-s25/WYNIKI.md
+
+### codex-ktl-q9-10-s25 · rozpoznanie
+Q8 d54f9a66a8, 14 kadrów i 7 styków. Raster 2 m, profil sceny co 4 m. Waga urywa się na końcu działki, normalne są jednostronne.
+Następny krok: pwsh artifacts/codex-ktl-q8-odbior-s25/compile.ps1
