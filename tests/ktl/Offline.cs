@@ -8,6 +8,11 @@ namespace Unity.Jobs
 }
 namespace UnityEngine
 {
+    public enum RuntimeInitializeLoadType { BeforeSceneLoad }
+    public class RuntimeInitializeOnLoadMethodAttribute : Attribute
+    {
+        public RuntimeInitializeOnLoadMethodAttribute(RuntimeInitializeLoadType type) {}
+    }
     public class Object { public static void Destroy(object o) {} }
     public class Renderer {}
     public class Collider {}
@@ -115,6 +120,17 @@ partial class Probe : UnityEngine.Object
 
     static void Main(string[] args)
     {
+        if (args[0] == "off") { Check(!KtlEnabled && !KtlTileAvailable("test")); return; }
+        if (args[0] == "on" || args[0] == "bad")
+        {
+            Check(KtlEnabled && KtlTileAvailable("test") && !KtlTileAvailable("unknown"));
+            var stream = new Probe();
+            var bytes = File.ReadAllBytes("package/test.ktl");
+            if (args[0] == "on") stream.Load(bytes, false); // missing adapter
+            KtlRootFactory = (_, _) => new GameObject { Ready = true };
+            stream.Load(bytes, args[0] == "on");
+            return;
+        }
         if (args[0] == "player") { Check(!KtlEnabled); return; }
         var hash = KtlExpectedLibrarySha256 = Convert.FromHexString(args[1]);
         var data = File.ReadAllBytes("tile");

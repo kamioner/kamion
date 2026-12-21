@@ -1,5 +1,6 @@
 """Offline KTL2 interop. Set KTL_ARCHIVE for the three historical generator-1 files."""
 import hashlib
+import json
 import os
 from pathlib import Path
 import shutil
@@ -17,7 +18,7 @@ LIB = hashlib.sha256(b"ktl-library-1").digest()
 @pytest.fixture(scope="module")
 def runner(tmp_path_factory):
     work = tmp_path_factory.mktemp("ktl")
-    for src in (WORLD / "Streaming/KtlReader.cs", WORLD / "Procedural/KtlProvider.cs",
+    for src in (WORLD / "Streaming/KtlReader.cs", WORLD / "Streaming/KtlPackage.cs", WORLD / "Procedural/KtlProvider.cs",
                 Path(__file__).with_name("Offline.cs")):
         shutil.copy(src, work)
     stream = (WORLD / "Streaming/WorldStreamer.cs").read_text(encoding="utf-8")
@@ -34,8 +35,12 @@ def runner(tmp_path_factory):
     <UseSharedCompilation>false</UseSharedCompilation>
   </PropertyGroup>
 </Project>""")
-    for config in ("Player", "Editor"):
+    for config in ("Player", "Editor", "Experiment"):
         args = ["-p:DefineConstants=UNITY_EDITOR"] if config == "Editor" else []
+        if config == "Experiment":
+            args = ["-p:DefineConstants=UNITY_STANDALONE_WIN%3BKAMION_EXPERIMENTAL_KTL"]
+        elif config == "Player":
+            args = ["-p:DefineConstants=UNITY_STANDALONE_WIN"]
         subprocess.run(["dotnet", "build", "-c", config, *args], cwd=work, check=True)
     return work
 
@@ -83,3 +88,31 @@ def test_archive(runner):
         blob = path.read_bytes()
         compare(runner, blob, 1)
         print(path.name, len(blob), "bytes", len(schema.decode(blob)[1]), "sections OK")
+
+def test_win64_launch(runner):
+    header = schema.Header(2, 1, -3, 4, 5, -6, 7, bytes(32), bytes(32), LIB)
+    blob = schema.encode(header, [schema.Section(1, 1, 1, b"road" * 1000)])
+    row = dict(tile="test", generator=2, bytes=len(blob), sha256=hashlib.sha256(blob).hexdigest())
+    manifest = dict(schema=2, generator=2, library=1, library_sha256=LIB.hex(), tiles={"test": row})
+    package = runner / "package"
+    package.mkdir()
+    (package / "test.ktl").write_bytes(blob)
+    path = package / "manifest.json"
+
+    def launch(expected, *args):
+        run(runner, expected, "-ktlDir", "package", *args, config="Experiment")
+
+    launch("off", "-ktl", "1")
+    path.write_text("{")
+    launch("off", "-ktl", "1")
+    for bad in [dict(generator=1), dict(schema=1), dict(library=2), dict(library_sha256="0" * 64),
+                dict(tiles={}), dict(tiles={"other": row})]:
+        path.write_text(json.dumps(manifest | bad))
+        launch("off", "-ktl", "1")
+    path.write_text(json.dumps(manifest | dict(tiles={"test": row | dict(sha256="0" * 64)})))
+    launch("bad", "-ktl", "1")
+    path.write_text(json.dumps(manifest))
+    launch("off")
+    launch("off", "-ktl", "0")
+    run(runner, "player", "-ktlDir", "package", "-ktl", "1", config="Player")
+    launch("on", "-ktl", "1")
