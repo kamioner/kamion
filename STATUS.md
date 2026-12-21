@@ -9131,3 +9131,7 @@ Następny krok: Get-Content game/Assets/_Project/World/Runtime/Procedural/LabBui
 KTL S25 — LabBuild generuje własną scenę i kopiuje atlasy do playera.
 Następny krok: pwsh artifacts/codex-ktl-fabryka-s25/compile.ps1
 
+
+KTL S25 — Testy fabryki EditMode i PlayMode, kompilacja offline i 77 zielonych testów GIS.
+Następny krok: git diff --check 2a19d3faef~
+
