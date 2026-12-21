@@ -9073,3 +9073,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C
 
 Próba 1 przerwana przed manifestem, ValueError przy NaN kondygnacji. Zachowano export-1.log i stderr-1.log.
 Dalej: rg -n storeys tools/worldgen/ktl/export_batch.py
+
+Obsługa niefinitywnej liczby kondygnacji jak braku danych. Test NaN, None, inf i 2 przeszedł.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-dane-s25\retry.py --list-file C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-009-s25\tiles.txt --out F:\kamion-archiwum\ktl-podlasie > C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-009-s25\export.log
