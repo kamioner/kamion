@@ -9070,3 +9070,5 @@ Dalej dla lidera przed zbiorczym odbiorem D107: pwsh scripts/unity-slot.ps1 -Acq
 ## codex-ktl-eksport2-036-s25
 100 unikalnych, 0 KTL przed. Lokalny retry działa, plan i Q4-08 nie są w pełni scalone.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-dane-s25\retry.py --list-file C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-036-s25\tiles.txt --out F:\kamion-archiwum\ktl-podlasie > C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-036-s25\export.log
+Próba 1: 21 OK, 15 BLOCKED, wyjątek NaN przed manifestem. Obsługa brakującej liczby kondygnacji w lokalnym eksporterze.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-dane-s25\retry.py --list-file C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-036-s25\tiles.txt --out F:\kamion-archiwum\ktl-podlasie > C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-036-s25\export.log
