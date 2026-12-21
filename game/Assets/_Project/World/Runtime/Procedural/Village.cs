@@ -85,6 +85,7 @@ namespace TileLab
             float rise=Mathf.Min(width*(kind==Kind.Utility ? .16f : .28f),peak*.38f);
             float wall=eave>0 && eave<=peak ? eave : peak-rise;
             if (!pitched || wall<2.5f) wall=peak;
+            else if (eave<=0 && kind!=Kind.House) wall=Mathf.Min(peak,Mathf.Max(3.1f,wall));
             house.Ground=low-.25f;
             house.Eave=floor+wall;
             house.Ridge=floor+peak;
@@ -116,3 +117,4 @@ namespace TileLab
         }
     }
 }
+

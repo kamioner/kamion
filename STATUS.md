@@ -9130,3 +9130,6 @@ Dalej: Get-Content tools/worldgen/ktl/footprints.py
 
 Q5-16 | Blender 4.2.16 wygenerował 12 modułów village-1. Próbki mają 41 mieszkalnych i 92 rolnicze, bez danych o dachu.
 Dalej: Get-Content game/Assets/_Project/World/Runtime/Procedural/KtlSurfaces.cs
+
+Q5-16 | KtlRoot podaje obrysy, profil i moduły do BuildingJobs. Dodane próby skali, okapu, osadzenia i przeładowania.
+Dalej: dotnet run --project artifacts/codex-ktl-q5-16-s25/check
