@@ -9122,3 +9122,6 @@ Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-o
 
 Q5-13 D107. Brak KtlRoot na bcf9719c7c. Kopia Q5-05 764a752299 do łatki sekcji 3. Sprawdzono Q5-04–07.
 Następny krok: Get-Content artifacts/codex-ktl-q5-13-s25/off/KtlCover.cs
+
+Q5-13. fields.patch dla Q5-05. FieldFallback i raster sekcji 3, kompilacja .NET bez błędów.
+Następny krok: dotnet run --project artifacts/codex-ktl-q5-13-s25/off
