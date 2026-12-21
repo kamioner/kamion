@@ -9116,3 +9116,6 @@ Dalej po zajęciu heavy: pwsh scripts/build-windows.ps1 -ExperimentalKtl
 
 Win64 4540e31a05, content 5bd18bdef514. OFF=False, ON=True, zły hash=False. Offline 2 passed, 1 skipped.
 Dalej po zajęciu heavy: scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+Budżety 77/77. DrivingLab High clear + overcast 118 par, wyniki i ograniczenia w WYNIKI.md.
+Dalej: Get-Content WYNIKI.md, artifacts/codex-ktl-odbior-unity-s25/activation.txt
