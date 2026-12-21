@@ -9071,3 +9071,9 @@ Dalej dla lidera przed zbiorczym odbiorem D107: pwsh scripts/unity-slot.ps1 -Acq
 - Pierwszy przebieg `retry.py` zatrzymał się na `podlaskie-090-069` z `ValueError: cannot convert NaN to integer` (`2ED201C4-7A8C-E5FA-E053-CC2BA8C0A96E` w BDOT10k `2010` ma `LICZBAKONDYGNACJI=nan`); wcześniej `OK` dla `066`..`068` i `BLOCKED` dla `107` (`nodata:5`), `155` (`nodata:2655410`). Log zachowany w `artifacts/codex-ktl-eksport2-018-s25/export-run1-nan.log`.
 - Poprawiono lokalny `tools/worldgen/ktl/export_batch.py` (`building_features`): `not math.isfinite(storeys) or storeys <= 0` -> `None` (`height_source='default'`, `height_m=6.0`). Smoke test OK.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-dane-s25\retry.py" --list-file "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-018-s25\tiles.txt" --out F:\kamion-archiwum\ktl-podlasie`
+
+### codex-ktl-eksport2-018-s25 — zakończone
+- Przebieg 2 (`retry.py`, `export.log`, exit `0`): **98 OK**, **2 BLOCKED** (`podlaskie-090-107` `nodata:5`, `podlaskie-090-155` `nodata:2655410`), **78 837 834 B** (min `272 699 B`, max `1 519 795 B`, avg `804 468 B`, `over_target=0`), czas `1286.833 s`, `30` ostrzeżeń `[terrain] WARNING` (max `1.720 m` w `090-158`).
+- Weryfikacja offline: **98/98** SHA-256 zgodne z `manifest.json` i `export.log`; **0/2** plików dla `BLOCKED`; `schema.decode` sekcje `[1,2,3,4,5,7]` OK dla `podlaskie-090-161`, `podlaskie-091-072`, `podlaskie-090-135` oraz `podlaskie-090-069`. Testy budżetowe GIS: **77 passed in 138.49s**.
+- Raport: `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-018-s25\WYNIKI.md`.
+- Następny krok dla lidera: scalić poprawkę `0bf7fe7d72` (`tools/worldgen/ktl/export_batch.py`) do main dla pozostałych partii i uzupełnić NMT dla `podlaskie-090-107` oraz `podlaskie-090-155`.
