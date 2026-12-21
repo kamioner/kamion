@@ -127,15 +127,20 @@ namespace Game.World.Import
                 Check(ws.StateOf(Id) == TileState.Unloaded && !frame, "unload");
                 Check(!mesh && !material, "free native objects");
                 GameObject bad = null;
+                var empty = new Mesh();
+                bool emptyAssigned = false;
                 WorldStreamer.KtlRootFactory = (id, bytes) =>
                 {
                     bad = factory(id, bytes);
-                    bad.GetComponent<MeshCollider>().sharedMesh = null;
+                    var broken = bad.GetComponent<MeshCollider>();
+                    broken.sharedMesh = empty;
+                    emptyAssigned = broken.sharedMesh == empty;
                     return bad;
                 };
                 Load().GetAwaiter().GetResult();
                 Call("ProgressKtlLoads");
-                Check(!ReferenceEquals(bad, null) && !bad && ws.StateOf(Id) == TileState.Unloaded &&
+                Object.DestroyImmediate(empty);
+                Check(emptyAssigned && !ReferenceEquals(bad, null) && !bad && ws.StateOf(Id) == TileState.Unloaded &&
                     !ws.FrameOf(1), "reject empty collider and destroy incomplete root");
                 Call("OnDisable");
                 Object.DestroyImmediate(ws.gameObject);

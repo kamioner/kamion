@@ -9109,3 +9109,4 @@ Adapter NMT i kontrola mesh/collider gotowe do próby. Następnie pwsh scripts/u
 Dodano próbę EditMode. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ktl-q5-01-s25
 Pierwszy przebieg potwierdził Ready i raycast, FAIL sprzątania EditMode. Dodano ExecuteAlways. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ktl-q5-01-s25
 Unity 0, 9 kontroli i 78 testów pytest PASS. Dodano anulowanie wewnątrz fabryki i osobny pomiar publikacji. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ktl-q5-01-s25
+Anulowanie w fabryce PASS. Na nieaktywnym obiekcie null nie odtworzył usterki, próba używa teraz jawnie pustej siatki. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ktl-q5-01-s25
