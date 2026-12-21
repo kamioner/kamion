@@ -9074,3 +9074,7 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 ### codex-ktl-eksport2-003-s25 — próba 1
 16 OK, 1 BLOCKED, wyjątek NaN przed zapisem manifestu. Logi attempt1.*.
 Następny krok: Select-String tools/worldgen/ktl/export_batch.py -Pattern storeys
+
+### codex-ktl-eksport2-003-s25 — poprawka
+Nieskończone i NaN traktowane jak brak kondygnacji. 5/5 prób test_storeys.py OK.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-dane-s25\retry.py --list-file C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-003-s25\tiles.txt --out F:\kamion-archiwum\ktl-podlasie > C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-003-s25\export.log
