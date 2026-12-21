@@ -9186,3 +9186,4 @@ Q9 plan — trzy karty 10/14/16 i odbiór. Detale pól w 14, bez ponownego otwie
 Następny krok: Get-ChildItem artifacts/codex-ktl-q9-plan-s25/*/task.md | Get-FileHash
 Q9 plan — sprawdzono 4 kopie i wpisy kolejki, odbiór ostatni. Raport WYNIKI.md.
 Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-q9-odbior-s25\WYNIKI.md
+GIS S25 — 4 procesy, kontrola nodeid, lokalny lz4 po błędzie kolekcji. Dalej uruchom pwsh scripts/pytest-gis-parallel.ps1
