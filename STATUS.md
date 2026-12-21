@@ -9141,3 +9141,5 @@ Q6-13 | GIS 77/77. 3 688 597 FIELD, 0 błędów. Mediana CPU .NET przy pełnym p
 Dalej: pwsh artifacts/codex-ktl-q6-13-s25/masks.ps1
 Q6-13 | Interpolacja wzdłuż wiersza obniżyła mediany .NET do 13–18 ms, 0 błędów maski.
 Dalej: pwsh artifacts/codex-ktl-q6-13-s25/lab.ps1
+Q6-13 | Finalny High 8/8 bez kraty, probe=0, slot zwolniony. Koszt fabryki wzrósł, integracja UV Q5-20 potrzebna. Raport artifacts/codex-ktl-q6-13-s25/WYNIKI.md.
+Lider po integracji UV: pwsh artifacts/codex-ktl-q6-13-s25/lab.ps1
