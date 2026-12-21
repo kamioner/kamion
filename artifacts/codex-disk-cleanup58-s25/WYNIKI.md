@@ -272,3 +272,14 @@ Usunięto 0. Na D i E brak. Na C zachowano chroniony tile-bialystok-dojlidy-gorn
 
 ## Cache i logi
 W 54 zakończonych worktree poza wyłączeniami nie znaleziono __pycache__ ani .pytest_cache. Library, Temp i obj w game bez danych do usunięcia. uv cache prune zwrócił No unused entries found. Brak cli-try*.log > 50 MiB, bez kompresji.
+
+## Stan po
+Odzyskano po 0 GB na każdym dysku. Zmiany wolnego miejsca obejmują całą maszynę.
+
+- C 314,901582 GB wolne, zmiana -0,016753 GB
+- D 169,127252 GB wolne, zmiana -0,000086 GB
+- E 252,798239 GB wolne, zmiana -0,000209 GB
+
+## Decyzja lidera
+Sprawdzić 182 wyniki exit=0 oraz błąd tile-dk65-grajewo-23-s25 (exit=3). Po integracji ponowić kontrolę statusów i kolejek. Łączny rozmiar logiczny 54 worktree poza wyłączeniami wynosi ok. 271,75 GB na C, 39,92 GB na D i 17,17 GB na E. Twarde dowiązania mogą zmniejszyć faktyczny odzysk. Przed usunięciem pozostałości triage126 potwierdzić odbiór plików.
+Bez zmian gry, uruchamiania Unity, visual-qa i testów GIS.
