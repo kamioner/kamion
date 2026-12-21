@@ -9135,3 +9135,7 @@ Następny krok: pwsh artifacts/codex-ktl-fabryka-s25/compile.ps1
 KTL S25 — Testy fabryki EditMode i PlayMode, kompilacja offline i 77 zielonych testów GIS.
 Następny krok: git diff --check 2a19d3faef~
 
+
+KTL S25 — Obsługa zakończenia odczytu w playerze, kontrola kotwicy i test MarkMissing.
+Następny krok: git diff --stat 2a19d3faef~
+

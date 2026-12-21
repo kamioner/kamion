@@ -8,10 +8,18 @@ namespace TileLab
 {
     public sealed partial class KtlRoot
     {
-        public static string Vegetation => Application.isEditor
-            ? Path.GetFullPath(Path.Combine(Application.dataPath,"../../art-source/world/vegetation"))
-            : Path.Combine(Application.streamingAssetsPath,"KTLVegetation");
-
+        public static string Vegetation
+        {
+            get
+            {
+                if (Application.isEditor)
+                    return Path.GetFullPath(Path.Combine(Application.dataPath,"../../art-source/world/vegetation"));
+                var args=Environment.GetCommandLineArgs();
+                int index=Array.IndexOf(args,"-ktlVegetation");
+                return index>=0 && index+1<args.Length ? args[index+1] :
+                    Path.Combine(Application.streamingAssetsPath,"KTLVegetation");
+            }
+        }
         // Stage 3 exports nine tree variants and two street furniture prototypes.
         static readonly Dictionary<string,(Texture2D texture,int users)> textures=new();
         readonly List<string> borrowed=new();

@@ -7,6 +7,8 @@ using Unity.Collections;
 using UnityEngine;
 using static Game.World.Import.MiniJson;
 
+[assembly: UnityEngine.Scripting.AlwaysLinkAssembly]
+
 namespace TileLab
 {
     public sealed partial class KtlRoot : MonoBehaviour
@@ -204,4 +206,3 @@ namespace TileLab
         }
     }
 }
-

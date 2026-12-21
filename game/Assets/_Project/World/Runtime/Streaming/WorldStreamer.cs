@@ -580,9 +580,7 @@ namespace Game.World.Streaming
             if (Policy == null || vehicle == null) return;
             LogUpdateGap();
             ProgressLoads();
-#if UNITY_EDITOR
             ProgressKtlLoads();
-#endif
             ProgressActivation();
             ProgressUnloads();
             // UnloadUnusedAssets is an async operation too. Do not enqueue a new scene load/unload behind it.
@@ -1761,6 +1759,13 @@ namespace Game.World.Streaming
                 if (go == null || go.GetComponentInChildren<Renderer>(true) == null ||
                     go.GetComponentInChildren<Collider>(true) == null)
                     throw new System.InvalidOperationException("Incomplete KTL geometry or collision");
+                // Placement uses the graph anchor. Never silently translate a centred KTL grid.
+                var built = go.GetComponent<WorldRegionRoot>();
+                var target = Graph.Tiles[t.index];
+                if (built != null && (built.regionId != region ||
+                    System.Math.Abs(built.anchorX-target.anchorX) > .005 ||
+                    System.Math.Abs(built.anchorY-target.anchorY) > .005))
+                    throw new InvalidDataException("KTL region or centre differs from tile graph");
             }
             catch (System.Exception ex)
             {
