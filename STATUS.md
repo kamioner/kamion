@@ -9103,3 +9103,19 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C
 
 SHA-256 i rozmiary 97/97 zgodne, decode 3/3 OK. Trzy NoData bez plików i wpisów. Raport gotowy.
 Dalej dla lidera: Get-Content -Encoding utf8 C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-001-s25\WYNIKI.md
+
+## codex-ktl-odbior-unity-s25 — inwentaryzacja
+4034 wpisy manifestu, 4036 plików rekurencyjnie. Weryfikuję zakres eksportu.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ktl-odbior-unity-s25
+
+## codex-ktl-odbior-unity-s25 — Unity
+4027/4034 OK, 7 generator v1. Brak fabryki, gracz wyłącza KTL. Slot zwolniony.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+## codex-ktl-odbior-unity-s25 — dane i budżety
+77 testów OK. 5125 par NMT zgodnych na pięciu granicach. Próba i współrzędne w audit.txt.
+Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-odbior-unity-s25\audit.txt'
+
+## codex-ktl-odbior-unity-s25 — NIE
+Raport i trzy karty q5 przekazane do kolejki. Brak aktywacji i pomiarów jazdy.
+Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-odbior-unity-s25\WYNIKI.md'
