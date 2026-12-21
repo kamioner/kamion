@@ -1,0 +1,13 @@
+diff --git a/game/Assets/_Project/World/Runtime/Procedural/KtlReview.cs b/game/Assets/_Project/World/Runtime/Procedural/KtlReview.cs
+index d0d7d14813..33ab7f515d 100644
+--- a/game/Assets/_Project/World/Runtime/Procedural/KtlReview.cs
++++ b/game/Assets/_Project/World/Runtime/Procedural/KtlReview.cs
+@@ -78,6 +78,8 @@ namespace TileLab
+             {
+                 go.transform.position=new Vector3((float)(root.anchorX-neighbour.anchorX),
+                     -(float)neighbour.anchorZ,(float)(root.anchorY-neighbour.anchorY));
++                using (var csv=File.CreateText(Path.Combine(folder,suffix+"-wheel.csv")))
++                    KtlWheelSeam.Check(neighbour,root,csv);
+                 centre+=go.transform.position;
+                 var seam=centre-go.transform.position;
+                 seam.y-=(float)neighbour.anchorZ;
