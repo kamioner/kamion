@@ -9072,3 +9072,13 @@ Dalej dla lidera przed zbiorczym odbiorem D107: pwsh scripts/unity-slot.ps1 -Acq
 - Gotowa lista 100 kafli: C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-015-s25\tiles.txt, SHA-256 ab3a6346f1e91359071b4028c153dc429003a47ca213bb4acaf0b35340c3c66e; 0 z nich ma już .ktl na F:. Próbki 087-088/087-111/087-126 mają nodata_nodes=0 w extended.csv.
 - Smoke test: retry.py --tiles podlaskie-087-088 --check → rc=0 {"checked":1,"ready":1} (lz4 4.4.5 z artifacts/codex-ktl-q4-05-s25/deps). Uwaga: w Git Bash `cmd /c` jest ułamane (MSYS), użyto `cmd //c` + forward slashes.
 - Następny krok: cmd //c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd "C:/Users/matma/Documents/Claude/kamion/artifacts/codex-etap3-dane-s25/retry.py" --list-file "C:/Users/matma/Documents/Claude/kamion/artifacts/codex-ktl-eksport2-015-s25/tiles.txt" --out F:/kamion-archiwum/ktl-podlasie > artifacts/codex-ktl-eksport2-015-s25/export.log 2>&1
+
+### codex-ktl-eksport2-015-s25 — eksport run 1: crash NaN, fix w gałęzi
+- Run 1 (retry.py, 100 kafli): 13 OK zapisanych na F: (086-130…086-148), 5 BLOCKED (086-155, 086-161, 086-162, 087-057, 087-105 — nodata i/lub brak NMT), potem crash na podlaskie-086-149: ValueError cannot convert NaN to integer. Przyczyna: BDOT OT_BUBD_A budynek 2ECF1CFA-19C7-2AE4-E053-CC2BA8C087C2 ma LICZBAKONDYGNACJI='nan' (sprawdzone skryptem, 1/125 rekordów kafla); float('nan') przechodzi jako truthy → height_m=NaN. Manifest/last-run NIE zapisane (crash przed write_manifest) — 13 plików na F: bez wpisu w manifest, nadpisywane przy rerun.
+- Fix (tylko ta gałąź): building_features w export_batch.py — non-finite storeys → None, budynek dostaje istniejący default height=6.0 (height_source=default), jak inne bez kondygnacji. Brak zmiany danych źródłowych.
+- Następny krok: rerun tego samego wariantu eksportu (komenda w preflight), stdout dopisywany do export.log.
+
+### codex-ktl-eksport2-015-s25 — eksport run 2: 95 OK / 5 BLOCKED, exit 0
+- retry.py --list-file tiles.txt --out F:\kamion-archiwum\ktl-podlasie → EXIT_CODE=0, 1334,905 s, 83 192 153 B, over_target=[] (log: artifacts/codex-ktl-eksport2-015-s25/export.log w głównym repo; run 1 z crashem w export-run1-crash.log).
+- OK 95, BLOCKED 5 (bez pustych .ktl): 086-155 nodata:2501317; 086-161 i 086-162 brak NMT N-34-70-B-a-2-3/-2-4 + nodata; 087-057 brak NMT N-34-130-C-d-3-2 + nodata:146100; 087-105 nodata:1. last-run.json na F: = exported 95 / blocked 5.
+- Następny krok: kontrola offline 087-088, 087-111, 087-126 przez schema.decode (sekcje 1,2,3,4,5,7) + SHA-256 vs manifest.json, potem testy GIS i WYNIKI.md.
