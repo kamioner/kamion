@@ -1,3 +1,10 @@
+# codex-ktl-eksport2-029-s25 — eksport KTL etapu 3, partia 029 (run 2, dane uzupełnione 20.12)
+
+- Krok 1 (preflight, 2026-12-21): HEAD `f6f4923b6a` zawiera scalenia kart q4-01..q4-09 i `codex-etap3-dane-s25` (97908d6f14); biblioteka `tools/worldgen/ktl/` = poprawiona wersja (`schema.py` 5ba2b4a09fc5, `export_batch.py` d347f71df680, GENERATOR_VERSION=2, LIBRARY_VERSION=1) — `git diff HEAD codex-etap3-plan-s25` pokazuje tylko przewagę HEAD, scalanie niepotrzebne. `tiles.txt` (main artifacts, 100 kafli, 0 duplikatów) — żaden kafel nie ma jeszcze `.ktl` na `F:\kamion-archiwum\ktl-podlasie`. Deps lz4 4.4.5 są w `artifacts/codex-etap3-plan-s25/deps` i `artifacts/codex-ktl-q4-05-s25/deps`. `retry.py` + `extended.csv` + `extra.json` w `artifacts/codex-etap3-dane-s25`. `check_offline.py` brak w `tools/worldgen/ktl/` → kontrola bezpośrednio przez `schema.decode`.
+- NASTĘPNY KROK: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-dane-s25\retry.py" --list-file "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-029-s25\tiles.txt" --out F:\kamion-archiwum\ktl-podlasie` (cwd=worktree, stdout -> export.log, pierwszy plan)
+
+---
+
 ## tile-dk19-sokolka-12-s25 · DK19 Wasilków – Sokółka, odcinek 12
 
 - Krok 1. Przeczytano `CLAUDE.md`, `docs/owner/AGENT-RULES.md`, `docs/06_GRAFIKA_ANTI_AI_SLOP.md`, ADR 0203/0166/0209/0960, `Data/Plans/d67-etap9/PLAN.md` (+ `szwy.csv`, `pokrycie.csv`, `paczki-powiatowe.csv`, `mosty.csv`, `hgv.csv`, `kolej.csv`, `arkusze.csv`), ADR sąsiadów 0970 (`dk19-sokolka-11`) i 0972 (`dk19-sokolka-13`). Gałąź `tile-dk19-sokolka-12-s25` (HEAD `8f6f2291e2`). Region `dk19-sokolka-12` (`definition_only: true`), siatka ADR 0203 bbox [789259, 613631, 791307, 615679], kotwica (790283, 614655), TERYT 2002 + 2011. `sources.authored.json` pinuje `nmt_year: "2025"`. Brak flag rail/water. ADR 0971 jeszcze nie istnieje.
