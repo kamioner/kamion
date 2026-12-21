@@ -70,8 +70,18 @@ def terrain(tiles):
             return round(interpolate(a // 4 * 4, b // 4 * 4, a, b, 4,
                                      lambda u, v: int(z.data[v, u])))
 
+        # TerrainJobs splits fine cells on NE-SW, not a bilinear surface.
+        if all(not z.mask[b, a] for b in (j, j+1) for a in (i, i+1)):
+            return round(triangle_height(x-i, y-j, node(i, j), node(i+1, j),
+                                         node(i, j+1), node(i+1, j+1)))
         return round(interpolate(i, j, x, y, 1, node))
     return sample
+
+
+def triangle_height(u, v, nw, ne, sw, se):
+    if u + v <= 1:
+        return nw + u*(ne-nw) + v*(sw-nw)
+    return se + (1-u)*(sw-se) + (1-v)*(ne-se)
 
 
 def interpolate(i, j, x, y, step, node):

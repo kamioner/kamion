@@ -72,7 +72,7 @@ namespace TileLab
             Publish(roofs,Surface("Roofs",new Color(.39f,.29f,.25f)));
         }
 
-        // GRF1 provides axes only. WORKING_VALUE widths, gravel, NMT clearance and spacing.
+        // Legacy GRF1 provides axes only. WORKING_VALUE widths, gravel, NMT clearance and spacing.
         void Roads(BinaryReader r,int count)
         {
             var graph=Json(r,"GRF1");
@@ -139,6 +139,7 @@ namespace TileLab
                                 Require(xyz.Count==3);
                                 int Code(int index)
                                 {
+                                    Require(xyz[index] is double);
                                     double n=Num(xyz[index]);
                                     Require(n==Math.Truncate(n));
                                     return checked((int)n);
@@ -194,3 +195,4 @@ namespace TileLab
         }
     }
 }
+
