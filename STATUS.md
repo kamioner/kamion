@@ -9070,3 +9070,7 @@ Dalej dla lidera przed zbiorczym odbiorem D107: pwsh scripts/unity-slot.ps1 -Acq
 ## codex-ktl-eksport2-042-s25 — kontrola wejścia
 36 unikalnych ID, 0 plików KTL przed eksportem. Plan i biblioteka dostępne. Q4-08 poza HEAD, poza ścieżką eksportu.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-dane-s25\retry.py --list-file C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-042-s25\tiles.txt --out F:\kamion-archiwum\ktl-podlasie
+
+## codex-ktl-eksport2-042-s25 — diagnoza przerwanego eksportu
+34 BLOCKED, 1 OK, błąd NaN dla 125-093 przed zapisem manifestu. Zachowano export-first.log.
+Następny krok: rg -A18 "def building_features" tools/worldgen/ktl/export_batch.py
