@@ -113,3 +113,8 @@ Rozmiary logiczne w bajtach bez odsyłaczy. C obejmuje również C:\kamion-wt. P
 - E codex-ktl-q5-07-s25 — 1014276566
 - C codex-ktl-q4-08-s25 — 4806233286
 q4-08 pozostał po błędzie długości ścieżki w rmwt. Przed próbą miał 8705436456 B. Pozostałe wartości dotyczą osieroconych katalogów w chwili usunięcia.
+## Cache i logi
+uv cache prune usunął 1148 plików (15,4 MiB). W skanie artifacts brak cli-try*.log powyżej 50 MiB. Cache w zakończonych katalogach poniżej (liczba, bajty).
+- codex-ktl-odbior-unity-s25 — 2, 3615195342
+- codex-ktl-q5-02-s25 — 2, 2657121329
+- codex-ktl-q5-19-s25 — 1, 7158
