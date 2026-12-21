@@ -1,0 +1,45 @@
+diff --git a/game/Assets/_Project/World/Runtime/Procedural/KtlReview.cs b/game/Assets/_Project/World/Runtime/Procedural/KtlReview.cs
+index 5777cf0963..031c76f2a4 100644
+--- a/game/Assets/_Project/World/Runtime/Procedural/KtlReview.cs
++++ b/game/Assets/_Project/World/Runtime/Procedural/KtlReview.cs
+@@ -129,6 +129,27 @@ namespace TileLab
+             Application.targetFrameRate=-1;
+             Application.runInBackground=true;
+             cam.farClipPlane=3500;
++            int focus=Array.IndexOf(args,"-shoulders");
++            if(focus>=0)
++            {
++                GameObject Tile(string id) => WorldStreamer.KtlRootFactory("podlaskie-"+id,
++                    File.ReadAllBytes(Path.Combine(args[focus+1],"podlaskie-"+id+".ktl")));
++                var north=Tile("092-091");
++                var south=Tile("092-090");
++                north.transform.position=new Vector3(1008.8f,0,1024);
++                south.transform.position=new Vector3(1008.8f,0,-1024);
++                yield return Photos("detail-3",new Vector3(0,122.47f,0),new Vector3(6,12,-9));
++                Destroy(north);
++                Destroy(south);
++                yield return null;
++                var village=Tile("080-080");
++                var target=new Vector3(150.04f,151.20f,575.16f);
++                yield return Photos("080-080-road",target,new Vector3(148.06f,154.48f,565.17f)-target);
++                File.WriteAllLines(Path.Combine(folder,"cameras.txt"),shots);
++                for(int i=0;i<15;i++) yield return null;
++                Application.Quit(0);
++                yield break;
++            }
+             builds.Add("id,factory_ms,peak_step_ms,elapsed_ms");
+             var stages=WorldStreamer.KtlStages;
+             if (Array.IndexOf(args,"-syncKtl")>=0) WorldStreamer.KtlStages=null;
+diff --git a/game/Assets/_Project/World/Runtime/Procedural/PointRenderer.cs b/game/Assets/_Project/World/Runtime/Procedural/PointRenderer.cs
+index 4c8985f93a..e95eef8a43 100644
+--- a/game/Assets/_Project/World/Runtime/Procedural/PointRenderer.cs
++++ b/game/Assets/_Project/World/Runtime/Procedural/PointRenderer.cs
+@@ -191,7 +191,7 @@ namespace TileLab
+                     var mat = library.materials[start + s];
+                     if (mat == null || mat.mainTexture == null && mat.GetTexture("_MainTex") == null)
+                         throw new InvalidDataException($"Prototype {proto.name} submesh {s} has no albedo");
+-                    if (mesh.uv != null && mesh.uv.Length == 0)
++                    if (!mesh.HasVertexAttribute(UnityEngine.Rendering.VertexAttribute.TexCoord0))
+                         throw new InvalidDataException($"Prototype {proto.name} has no UVs");
+                 }
+             }
