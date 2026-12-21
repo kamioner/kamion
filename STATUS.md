@@ -9127,3 +9127,4 @@ Q5-04. Raport i dowody w artifacts/codex-ktl-q5-04-s25. Lider po integracji a5c8
 Q5-17 WIP. Baza 04–07 obecna, adapter 06 tylko w artefaktach. Dalej git apply ../../../artifacts/codex-ktl-q5-06-s25/profiles.patch
 Q5-17 WIP. Adapter 06 w Roads, BDOT10k 106582B potwierdzone, sześć kafli offline. Dalej dotnet run --project artifacts/codex-ktl-q5-17-s25/probe
 Q5-17 WIP. Testy EditMode i PlayMode, Roslyn OK. 288488 trójkątów zgodnych, 6560 próbek kół. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+Q5-17 WIP. 77/77 GIS, Roslyn OK, raport i combined/tiles w artifacts/codex-ktl-q5-17-s25. Pozostaje pobocze 4,48 mm Q5-18, integracja Q5-08 i odbiór Q5-19. Dalej Get-Content artifacts/codex-ktl-q5-17-s25/WYNIKI.md
