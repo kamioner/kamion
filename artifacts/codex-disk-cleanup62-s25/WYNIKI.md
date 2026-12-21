@@ -76,3 +76,5 @@ Rozmiary logiczne w bajtach. Pominięto junctiony, zadania aktywne, kolejki i ka
 - 7158|C:\kamion-wt\codex-ktl-q6-08-s25\.pytest_cache
 - 7158|C:\kamion-wt\codex-ktl-q6-10-s25\.pytest_cache
 - 3620154290|C:\kamion-wt\codex-ktl-q6-10-s25\game\Library
+## Usunięte worktree
+- C:\kamion-wt\codex-ktl-q5-02-s25 — 7 370 186 414 B przed przeniesieniem 26 nieśledzonych .meta do preserved/codex-ktl-q5-02-s25 w dowodach. SHA-256 zgodne. exit=0, is-ancestor main, rmwt po DryRun, gałąź zachowana.
