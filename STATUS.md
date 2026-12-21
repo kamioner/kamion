@@ -9074,3 +9074,5 @@ Próba 1 — 4 BLOCKED, 1 OK przed zapisem manifestu, błąd NaN przy 081-064. Z
 Następny krok — rg -A20 'def building_features' tools/worldgen/ktl/export_batch.py
 Obsługa niefinitywnej liczby kondygnacji jak braku wartości. Test None, NaN, inf i 2 przeszedł.
 Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-dane-s25\retry.py --list-file C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-010-s25\tiles.txt --out F:\kamion-archiwum\ktl-podlasie > C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-010-s25\export.log
+Eksport 010 zakończony kodem 0. 95 OK, 4 BLOCKED, 67548387 B, 1118.326 s.
+Następny krok — Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-010-s25\export.log -First 5
