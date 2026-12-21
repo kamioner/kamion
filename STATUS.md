@@ -9134,3 +9134,6 @@ Dalej: git grep -n profiles_delta_cm -- tools/worldgen
 
 Q6-18 — generator nakładki lab. Po wspólnych przekrojach i korekcie NMT w próbkach pobocza 1548/11880 → 0 i 342/4884 → 0 nie dodatnich prześwitów. Przekrój szwu +1 cm WORKING_VALUE.
 Dalej: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
+
+Q6-18 — osobny PlayMode LoadedWheelCrossesBothShoulders, 2 strony × 2 kierunki, bez collidera NMT. Test statyczny bez zmian.
+Dalej: pwsh artifacts/codex-ktl-q6-18-s25/lab.ps1
