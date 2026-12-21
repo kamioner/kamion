@@ -9145,3 +9145,6 @@ Następnie scripts/cli-jobs/wgpy.cmd artifacts/codex-ktl-q7-18-s25/stage.py --fi
 
 Q7-18. Win64 Probe, 28/28 EditMode, 13/15 PlayMode (Dw678, Knyszyn), 802 kroki. PNG obejrzane, szczelina znikła. Slot oddany.
 Następnie scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+Q7-18. GIS 77/77, kamery 6/6, raport i final/manifest.json w dowodach. Otwarte Dw678 i Knyszyn.
+Lider po przygotowaniu final i lab.patch zgodnie z WYNIKI.md — pwsh artifacts/codex-ktl-q7-18-s25/lab.ps1
