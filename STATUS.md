@@ -9074,3 +9074,5 @@ Próba 1 zakończona przed manifestem. 11 OK, 16 BLOCKED, NaN przy 117-089. Zach
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-dane-s25\retry.py" --list-file "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-039-s25\tiles.txt" --out F:\kamion-archiwum\ktl-podlasie > "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-039-s25\export.log"
 Próba 2 dała 83 OK, 16 BLOCKED, błąd kwantyzacji 119-086 przed manifestem. Izolacja błędu kafla, kod 2 po zapisie manifestu.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-dane-s25\retry.py" --list-file "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-039-s25\tiles.txt" --out F:\kamion-archiwum\ktl-podlasie > "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-039-s25\export.log"
+Eksport 475,362 s, 83 OK, 16 BLOCKED, 1 ERROR. Kod 2.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd "$a\verify.py"
