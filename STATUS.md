@@ -1,8 +1,9 @@
 ## codex-ktl-eksport2-011-s25 · Eksport KTL etapu 3, partia 011 (eksport2)
 
-- Krok 1. Kontekst + biblioteka OK (q4 scalone w gałęzi, GENERATOR_VERSION=2, sekcje 1,2,3,4,5,7). Pre-check retry.py --check: **100 sprawdzonych, 97 ready, 3 BLOCKED nodata** (082-115, 082-154, 082-155).
-- Krok 2. Pierwszy przebieg eksportu (rc=1, exported=0): wyjątek `ValueError: cannot convert NaN to integer` w footprints._units — NaN w LICZBAKONDYGNACJI BDOT daje height_m=NaN. Poprawka identyczna jak w partiach 012/014/016/018/020: guard `not math.isfinite(storeys) or storeys <= 0` w `building_features` (tools/worldgen/ktl/export_batch.py, +2 linie). Dane źródłowe nietknięte.
-- NASTĘPNY KROK: ponowny eksport: `cmd //c "C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-dane-s25\retry.py --list-file C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-011-s25\tiles.txt --out F:\kamion-archiwum\ktl-podlasie"` (cwd = worktree, log do artifacts/codex-ktl-eksport2-011-s25/export.log)
+- Krok 3. Eksport retry.py (pierwszy plan, cwd=worktree): **rc=0, OK=97, BLOCKED=3** (082-115/082-154/082-155 nodata, bez pustych .ktl), 1314,5 s, suma 70 603 319 B, min 289 097 / max 1 500 893 B, over_target=0. Log: `artifacts/codex-ktl-eksport2-011-s25/export.log` (w main i w worktree).
+- Krok 4. Kontrola offline schema.decode (check_offline.py nie istnieje → `verify_offline.py`): 3 kafle z ziarna (083-094, 082-114, 083-072) OK — sekcje {1,2,3,4,5,7}, gen=2 lib=1, SHA-256 = manifest. Pełna kontrola 97/97 OK (`verify.log`). Manifest: schema=2 generator=2 library=1, nasze 97/97 obecne.
+- Krok 5. WYNIKI.md napisane (`artifacts/codex-ktl-eksport2-011-s25/WYNIKI.md`). Zmiana kodu: tylko +2 linie NaN-guard w export_batch.py (commit 705e83930f, jak partie 012/018). Nie pushowano, nie scalano.
+- NASTĘPNY KROK dla lidera: scalić gałąź `codex-ktl-eksport2-011-s25`; 3 kafle BLOCKED (nodata) do re-eksportu po uzupełnieniu danych NMT.
 
 ---
 ## tile-dk19-sokolka-12-s25 · DK19 Wasilków – Sokółka, odcinek 12
