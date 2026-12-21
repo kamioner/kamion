@@ -1,3 +1,13 @@
+## mistral-adr-dokumenty-s25 · Audyt D-01/D-03: kolizje numerów ADR + nieaktualne odwołania w docs/04
+
+- Krok 1 (D-01, stan main): kolizje 0311/0317/0318/0546 już zamknięte na main (commit 80ac30ab34; 0546-kafel-runtime zachowany). Nowe kolizje: 1035 (dk19-sokolka-01 03:18 vs dw670-16 03:35) i 1070 (gameplay-k02 09:02 vs dk19-sokolka-07 09:20 vs audyt-2012 09:30).
+- Krok 2: `git mv` młodszych plików: 1035-region-dw670-16 -> 1073-region-dw670-16, 1070-dk19-sokolka-07 -> 1074-dk19-sokolka-07, 1070-audyt-2012-... -> 1075-audyt-2012-...; nagłówki `# ADR NNNN` poprawione. Commit 6d7257433d.
+- Krok 3: odwołania — docs/adr/1030, 1031, 1037 (ADR 1035 -> 1073), Data/Regions/dw670-16/route_endpoints.json, Data/Regions/dw670-18/route_endpoints.json (ADR 1035/1037 -> 1073/1037), Data/Regions/dk19-sokolka-07/overrides.yaml (ADR 1070 -> 1074). AGENT-RULES.md -> 1070-gameplay-k02 bez zmian (plik zachował numer).
+- Krok 4: `uv run --no-project python tools/docs/adr_index.py` — `Duplikaty numerów: brak`, `--check` rc=0 ("Indeks ADR jest aktualny."). Test unikalności istnieje (tests/scripts/test_adr_index.py::test_repository_adr_numbers_are_unique, dodany w 80ac30ab34, w CI .github/workflows/ci.yml:18): `wgpy.cmd -m pytest -q tests/scripts/test_adr_index.py` -> **20 passed in 0.79s**.
+- Krok 5 (D-03): docs/04_FIZYKA.md §6a — gałąź `trailer-763-d79` scalona do main (`git merge-base --is-ancestor origin/trailer-763-d79 main` = tak); wiersz §6.9 jackknife — PR #113/ADR 0228 scalone (bf75392cd6 na main), dopisany aktualny próg w kodzie (tests/physics/scenarios/jackknife_wet_curve_noabs.json, golden tests/golden/jackknife_wet_curve_noabs_empty.csv). Commit 9e13ab96a8.
+- Krok 6 (bramka): `wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` -> **77 passed in 92.71s** (rc=0).
+- NASTĘPNY KROK dla lidera: `git merge --no-ff mistral-adr-dokumenty-s25` (2 commity: 6d7257433d, 9e13ab96a8); raport w `artifacts/mistral-adr-dokumenty-s25/WYNIKI.md`.
+
 ## codex-ktl-eksport2-031-s25 · Eksport KTL2 partia 031 (eksport2, wznowienie BLOCKED)
 
 - Krok 2 (eksport — sukces). `retry.py --list-file …\tiles.txt --out F:\kamion-archiwum\ktl-podlasie` (wgpy.cmd, cwd=worktree): **EXIT 0**, `608,57 s`, **91 OK / 8 BLOCKED**, 0 błędów, stderr pusty. Bajty OK: min 376 449 (`podlaskie-105-084`), max 1 473 607 (`podlaskie-105-127`), suma 70 560 547 B, śr. 775 390,6 B, **0 > 2 MB**. BLOCKED bez pustych .ktl: `105-156`, `105-157`, `106-057…062` (nodata + brak NMT dla 105-157/106-057/106-058). Manifest: schema=2, generator=2, library=1, 3452 kafle, wszystkie 91 nasze z zgodnym SHA-256 (sprawdzone też bitowo vs dysk).
