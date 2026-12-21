@@ -9127,3 +9127,5 @@ Q5-09: lokalny profil i cztery kliny pobocza. Roslyn KtlReader potwierdzil sekcj
 Dalej: git apply --check --directory=.qa artifacts/codex-ktl-q5-09-s25/contact.patch (czysta kopia fabryki)
 Q5-09: Roslyn oba zestawy symboli OK, pytest 77 PASS. PlayMode z VehicleBody.Tick i PhysX w obu kierunkach. Offline 4/4 Knyszyn bez strat, DW678 poza jezdnia traci kontakt w obu kierunkach.
 Dalej: git diff --check HEAD~1 HEAD
+Q5-09 NIE ODEBRANO. Raport i odtwarzanie w artifacts/codex-ktl-q5-09-s25. Obie latki sprawdzone na 6f987661d5. DW678 nadal 378/274 probek bez kontaktu.
+Dalej: pwsh -File artifacts/codex-ktl-q5-09-s25/offline.ps1
