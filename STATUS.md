@@ -9058,3 +9058,6 @@ Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd t
 
 3613 pełnych, 408 z NoData, 115 z brakami, 77 testów OK. Dla 225 znaleziono dodatkowe godła na krawędzi.
 Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ktl/coverage_s25.py C:/Users/matma/Documents/Claude/kamion/artifacts/codex-etap3-dane-s25 edges
+
+Po uwzględnieniu UTF-16 i preflight 3418 BLOCKED z logów. 3818 pełnych, 4025 SHA zgodnych, 42 karty gotowe, test łańcucha OK.
+Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-etap3-dane-s25/first.txt
