@@ -9119,3 +9119,4 @@ Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-o
 ## codex-ktl-odbior-unity-s25 — NIE
 Raport i trzy karty q5 przekazane do kolejki. Brak aktywacji i pomiarów jazdy.
 Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-odbior-unity-s25\WYNIKI.md'
+⁃ codex-ktl-q5-07-s25 | CSV 0,271 m, brak fabryki 36d11241af w HEAD. Dalej: rg -n lod2 tools/worldgen/terrain_mesh.py
