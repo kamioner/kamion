@@ -9128,3 +9128,6 @@ Dalej: dotnet run --project artifacts/codex-ktl-q5-11-s25/check
 
 Q5-11. Dodane testy EditMode i PlayMode w łatce, 226558 wierzchołków po deduplikacji, 77 passed. Test wyspy i szwu wykonany offline.
 Dalej: pwsh -File artifacts/codex-ktl-q5-11-s25/offline.ps1
+
+Q5-11. Czysta kopia 764a752299, git apply i próba .NET PASS. Pole 2363393,033138 m², odstęp 0,079975–0,080024 m. Raport w artifacts/codex-ktl-q5-11-s25/WYNIKI.md. Odbiór Q5-19 otwarty.
+Lider po Q5-05: git apply --check artifacts/codex-ktl-q5-11-s25/water.patch
