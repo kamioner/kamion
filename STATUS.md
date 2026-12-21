@@ -9075,3 +9075,10 @@ Dalej dla lidera przed zbiorczym odbiorem D107: pwsh scripts/unity-slot.ps1 -Acq
 - Przebieg 1 (`export.log` w artifacts, exit 1): `OK` podlaskie-095-150/151/152/153/154, potem `ValueError: cannot convert NaN to integer` (footprints.py:25) — BDOT `LICZBAKONDYGNACJI=nan` na kaflu 095-155. last-run.json NIE zapisany (crash przed końcem), manifest NIE zaktualizowany; 5 plików .ktl na F: czeka na manifest.
 - Poprawka: wzięte 2 pliki z commita e042553cf4 (ktl2-034, ta sama poprawka co w partiach eksport2-015/016/025): `export_batch.py` (+2 linie: non-finite/<=0 storeys → None) i `footprints.py` (+36: `_repair_snapped` mikro-kolce po kwantyzacji 4 cm). Bloby HEAD == parent e042553cf4, więc checkout był czysty.
 - Następny krok: ponowny przebieg `MSYS_NO_PATHCONV=1 cmd /c C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-ktl-eksport2-023-s25/artifacts/codex-ktl-eksport2-023-s25/run-export.cmd 2>&1 | tee export2.log` (z katalogu artifacts/codex-ktl-eksport2-023-s25).
+
+### codex-ktl-eksport2-023-s25 — GOTOWE: 93 OK / 7 BLOCKED, exit 0
+- Przebieg 2 (`export2.log`, 11:05): `{"exported": 93, "blocked": 7, "seconds": 1147.061, "bytes": 74155159, "over_target": []}`, exit 0. Bajty min/max 299354/1394492 (cel 2 MB OK). 7 BLOCKED tylko w logu, bez pustych .ktl (sprawdzone na F:).
+- Weryfikacja schema.decode (sekcje 1,2,3,4,5,7 + SHA-256 vs manifest): podlaskie-096-151 / 096-059 / 096-113 — wszystkie match, żaden nie BLOCKED (`verify.log`). Manifest: schema=2 gen=2 lib=1, library_sha256=ea0a11b5…, 2770 kafli, z partii 93.
+- Przebieg 1 zcraszował się na NaN (LICZBAKONDYGNACJI) — poprawione 2 plikami z e042553cf4; SHA kafli 095-150..154 identyczne między przebiegami.
+- Dowody: `artifacts/codex-ktl-eksport2-023-s25/` (worktree + kopia w repo głównym): WYNIKI.md, export.log, export2.log, verify.log, verify.py, run-export.cmd, last-run-snapshot.json.
+- Następny krok dla lidera: `git merge --no-ff codex-ktl-eksport2-023-s25` (łatka e042553cf4 rozwiązuje też duplikaty w innych gałęziach eksport2); dane dla 7 BLOCKED (NMT N-34-71-A-a-2-2 / A-b-1-2 + nodata) czekają na lidera danych.
