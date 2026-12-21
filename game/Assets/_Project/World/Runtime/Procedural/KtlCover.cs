@@ -10,18 +10,72 @@ namespace TileLab
         // Section 3 v1 (parcels.py) already resolves priority and partitions the tile.
         // WORKING_VALUE: 2 m per texel, muted sRGB albedos for the review player.
         const int Side = 1024, Step = 51200 / Side;
-        static readonly Color32[] Fields = {
-            new(118,110,85,255), new(114,113,80,255), new(129,117,91,255),
-            new(97,105,74,255), new(122,104,82,255), new(108,110,77,255)
-        };
-
-        static Color32 Albedo(byte kind, ulong source, ushort variant)
+        // PTTR in coverage v1 encodes neither crop nor row bearing. These are
+        // illustrative fallbacks, not cadastral boundaries or survey data.
+        public readonly struct FieldFallback
         {
-            // Stable across fragments, neighbouring tiles and load order.
-            uint key = unchecked((uint)(source ^ (source >> 32)) + variant);
+            public enum Crop { Cultivation, Stubble, Meadow }
+            public readonly Crop Style;
+            readonly Color32 tint;
+            readonly int dx, dy, phase, amplitude;
+
+            // WORKING_VALUE: muted sRGB, broad implement passes at 2 m/texel.
+            // Two independent scales modulate contrast along and across rows.
+            static readonly sbyte[] Wave = MakeWave();
+            static sbyte[] MakeWave()
+            {
+                var wave = new sbyte[256];
+                for (int i=0; i<wave.Length; i++)
+                    wave[i]=(sbyte)Math.Round(16*Math.Sin(i*Math.PI/128));
+                return wave;
+            }
+
+            public FieldFallback(ulong source, ushort variant)
+            {
+                ulong h;
+                unchecked
+                {
+                    h=source+0x9e3779b97f4a7c15UL*(1UL+variant);
+                    h=(h^(h>>30))*0xbf58476d1ce4e5b9UL;
+                    h=(h^(h>>27))*0x94d049bb133111ebUL;
+                    h^=h>>31;
+                }
+                Style=(Crop)(h%3);
+                tint=Style switch {
+                    Crop.Cultivation => new Color32(102,106,65,255),
+                    Crop.Stubble => new Color32(148,130,91,255),
+                    _ => new Color32(87,105,73,255)
+                };
+                amplitude=Style==Crop.Meadow ? 2 : 6;
+                double angle=((h>>16)&65535)*Math.PI/65536;
+                double frequency=8192+((h>>32)&8191);
+                dx=(int)Math.Round(frequency*Math.Cos(angle));
+                dy=(int)Math.Round(frequency*Math.Sin(angle));
+                phase=unchecked((int)(h>>32));
+                int tone=(int)(h&15)-7;
+                tint=new Color32((byte)(tint.r+tone),(byte)(tint.g+tone),(byte)(tint.b+tone),255);
+            }
+
+            public Color32 Sample(int east, int north)
+            {
+                unchecked
+                {
+                    // Absolute 2 m lattice. Phase wrap is intentional.
+                    int u=east*dx+north*dy+phase;
+                    int v=north*dx-east*dy-phase;
+                    int broad=Wave[(u>>12)&255]+Wave[(v>>13)&255];
+                    int rows=Wave[((u>>8)+(broad>>1))&255];
+                    int d=(rows*amplitude*(32+broad)>>9)+(broad>>2);
+                    return new Color32((byte)(tint.r+d),(byte)(tint.g+d),(byte)(tint.b+d),255);
+                }
+            }
+        }
+
+        static Color32 Albedo(byte kind)
+        {
             return kind switch {
                 0 => new Color32(97,110,69,255),
-                1 => Fields[key % Fields.Length],
+                1 => default,
                 2 => new Color32(49,69,46,255),
                 3 => new Color32(118,109,89,255),
                 4 => new Color32(137,129,111,255),
@@ -184,7 +238,7 @@ namespace TileLab
             var pixels = System.Buffers.ArrayPool<Color32>.Shared.Rent(Side*Side);
             try
             {
-                foreach (var step in Rasterize(r,count,eastCm,northCm,pixels,faces,north)) yield return step;
+                foreach (var step in Rasterize(r,count,eastCm,northCm,pixels,faces,north,water,true)) yield return step;
                 yield return null;
                 if(faces!=null) SetWeights(pixels,faces,north);
                 map.SetPixelData(pixels,0);
@@ -201,7 +255,14 @@ namespace TileLab
             yield return material;
         }
 
-        IEnumerable<Material> Rasterize(BinaryReader r,int count,long eastCm,long northCm,Color32[] pixels,int[] faces,bool northEdge)
+        public static Color32[] CoverPixels(BinaryReader r,int count,long eastCm,long northCm,bool banks)
+        {
+            var pixels=new Color32[Side*Side];
+            foreach (var _ in Rasterize(r,count,eastCm,northCm,pixels,null,false,new KtlWater(),banks)) {}
+            return pixels;
+        }
+
+        static IEnumerable<Material> Rasterize(BinaryReader r,int count,long eastCm,long northCm,Color32[] pixels,int[] faces,bool northEdge,KtlWater water,bool banks)
         {
             // Absolute phase across all tile and strip boundaries.
             int east=checked((int)(eastCm/200)), north=checked((int)(northCm/200));
@@ -213,8 +274,10 @@ namespace TileLab
                 ulong source = r.ReadUInt64();
                 byte kind = r.ReadByte();
                 r.ReadByte(); // priority resolved offline
-                var color = Albedo(kind,source,r.ReadUInt16());
-                if (kind==5) color=new Color32(61,65,48,255);
+                ushort variant = r.ReadUInt16();
+                var field = kind==1 ? new FieldFallback(source,variant) : default;
+                var color = Albedo(kind);
+                if (banks && kind==5) color=new Color32(61,65,48,255);
                 var crowns=kind==2 ? Canopy() : null;
                 int rings = r.ReadInt32();
                 Require(rings > 0);
@@ -260,7 +323,12 @@ namespace TileLab
                             for(int x=northEdge ? start : Math.Max(start,Side-Band); x<end; x++)
                                 faces[(northEdge ? x : j)*Band+Side-1-(northEdge ? j : x)]=face;
                         filled+=end-start;
-                        if (crowns==null) Array.Fill(pixels,color,j*Side+start,end-start);
+                        if (kind==1)
+                        {
+                            for (int i=start; i<end; i++)
+                                pixels[j*Side+i]=field.Sample(east+i,north+j);
+                        }
+                        else if (crowns==null) Array.Fill(pixels,color,j*Side+start,end-start);
                         else
                         {
 
@@ -276,7 +344,7 @@ namespace TileLab
             Require(filled==Side*Side);
             // WORKING_VALUE damp soil beneath the opaque surface and across the bank.
             // Avoid a second blue outline from the lower resolution cover mip chain.
-            if (!water.Empty)
+            if (banks && !water.Empty)
             for (int j=0;j<Side;j++)
             for (int i=0;i<Side;i++)
             {

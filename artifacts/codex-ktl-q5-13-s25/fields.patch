@@ -1,0 +1,269 @@
+diff --git a/game/Assets/_Project/World/Runtime/Procedural/KtlCover.cs b/game/Assets/_Project/World/Runtime/Procedural/KtlCover.cs
+index 205f1763b5..27d50fd1b3 100644
+--- a/game/Assets/_Project/World/Runtime/Procedural/KtlCover.cs
++++ b/game/Assets/_Project/World/Runtime/Procedural/KtlCover.cs
+@@ -10,18 +10,72 @@ namespace TileLab
+         // Section 3 v1 (parcels.py) already resolves priority and partitions the tile.
+         // WORKING_VALUE: 2 m per texel, muted sRGB albedos for the review player.
+         const int Side = 1024, Step = 51200 / Side;
+-        static readonly Color32[] Fields = {
+-            new(118,110,85,255), new(114,113,80,255), new(129,117,91,255),
+-            new(97,105,74,255), new(122,104,82,255), new(108,110,77,255)
+-        };
++        // PTTR in coverage v1 encodes neither crop nor row bearing. These are
++        // illustrative fallbacks, not cadastral boundaries or survey data.
++        public readonly struct FieldFallback
++        {
++            public enum Crop { Cultivation, Stubble, Meadow }
++            public readonly Crop Style;
++            readonly Color32 tint;
++            readonly int dx, dy, phase, amplitude;
++
++            // WORKING_VALUE: muted sRGB, broad implement passes at 2 m/texel.
++            // Two independent scales modulate contrast along and across rows.
++            static readonly sbyte[] Wave = MakeWave();
++            static sbyte[] MakeWave()
++            {
++                var wave = new sbyte[256];
++                for (int i=0; i<wave.Length; i++)
++                    wave[i]=(sbyte)Math.Round(16*Math.Sin(i*Math.PI/128));
++                return wave;
++            }
++
++            public FieldFallback(ulong source, ushort variant)
++            {
++                ulong h;
++                unchecked
++                {
++                    h=source+0x9e3779b97f4a7c15UL*(1UL+variant);
++                    h=(h^(h>>30))*0xbf58476d1ce4e5b9UL;
++                    h=(h^(h>>27))*0x94d049bb133111ebUL;
++                    h^=h>>31;
++                }
++                Style=(Crop)(h%3);
++                tint=Style switch {
++                    Crop.Cultivation => new Color32(102,106,65,255),
++                    Crop.Stubble => new Color32(148,130,91,255),
++                    _ => new Color32(87,105,73,255)
++                };
++                amplitude=Style==Crop.Meadow ? 2 : 6;
++                double angle=((h>>16)&65535)*Math.PI/65536;
++                double frequency=8192+((h>>32)&8191);
++                dx=(int)Math.Round(frequency*Math.Cos(angle));
++                dy=(int)Math.Round(frequency*Math.Sin(angle));
++                phase=unchecked((int)(h>>32));
++                int tone=(int)(h&15)-7;
++                tint=new Color32((byte)(tint.r+tone),(byte)(tint.g+tone),(byte)(tint.b+tone),255);
++            }
+ 
+-        static Color32 Albedo(byte kind, ulong source, ushort variant)
++            public Color32 Sample(int east, int north)
++            {
++                unchecked
++                {
++                    // Absolute 2 m lattice. Phase wrap is intentional.
++                    int u=east*dx+north*dy+phase;
++                    int v=north*dx-east*dy-phase;
++                    int broad=Wave[(u>>12)&255]+Wave[(v>>13)&255];
++                    int rows=Wave[((u>>8)+(broad>>1))&255];
++                    int d=(rows*amplitude*(32+broad)>>9)+(broad>>2);
++                    return new Color32((byte)(tint.r+d),(byte)(tint.g+d),(byte)(tint.b+d),255);
++                }
++            }
++        }
++
++        static Color32 Albedo(byte kind)
+         {
+-            // Stable across fragments, neighbouring tiles and load order.
+-            uint key = unchecked((uint)(source ^ (source >> 32)) + variant);
+             return kind switch {
+                 0 => new Color32(97,110,69,255),
+-                1 => Fields[key % Fields.Length],
++                1 => default,
+                 2 => new Color32(49,69,46,255),
+                 3 => new Color32(118,109,89,255),
+                 4 => new Color32(137,129,111,255),
+@@ -94,7 +148,7 @@ namespace TileLab
+             return material;
+         }
+ 
+-        static void Rasterize(BinaryReader r,int count,long eastCm,long northCm,Color32[] pixels)
++        public static void Rasterize(BinaryReader r,int count,long eastCm,long northCm,Color32[] pixels)
+         {
+             // Absolute phase across all tile and strip boundaries.
+             int east=checked((int)(eastCm/200)), north=checked((int)(northCm/200));
+@@ -106,7 +160,9 @@ namespace TileLab
+                 ulong source = r.ReadUInt64();
+                 byte kind = r.ReadByte();
+                 r.ReadByte(); // priority resolved offline
+-                var color = Albedo(kind,source,r.ReadUInt16());
++                ushort variant = r.ReadUInt16();
++                var field = kind==1 ? new FieldFallback(source,variant) : default;
++                var color = Albedo(kind);
+                 var crowns=kind==2 ? Canopy() : null;
+                 int rings = r.ReadInt32();
+                 Require(rings > 0);
+@@ -146,7 +202,12 @@ namespace TileLab
+                     {
+                         int start=StartPixel(cuts[k]), end=StartPixel(cuts[k+1]);
+                         filled+=end-start;
+-                        if (crowns==null) Array.Fill(pixels,color,j*Side+start,end-start);
++                        if (kind==1)
++                        {
++                            for (int i=start; i<end; i++)
++                                pixels[j*Side+i]=field.Sample(east+i,north+j);
++                        }
++                        else if (crowns==null) Array.Fill(pixels,color,j*Side+start,end-start);
+                         else
+                         {
+ 
+diff --git a/game/Assets/_Project/Tests/EditMode/KtlFieldTests.cs b/game/Assets/_Project/Tests/EditMode/KtlFieldTests.cs
+new file mode 100644
+index 0000000000..7c8ac325c4
+--- /dev/null
++++ b/game/Assets/_Project/Tests/EditMode/KtlFieldTests.cs
+@@ -0,0 +1,53 @@
++using System.IO;
++using NUnit.Framework;
++using TileLab;
++using UnityEngine;
++
++namespace Game.Tests
++{
++    public class KtlFieldTests
++    {
++        static Color32[] Draw(bool split)
++        {
++            using var stream=new MemoryStream();
++            using var w=new BinaryWriter(stream);
++            void Ring(int left,int bottom,int right,int top)
++            {
++                w.Write(4);
++                void Point(int x,int y) { w.Write((ushort)x); w.Write((ushort)y); }
++                Point(left,bottom); Point(left,top); Point(right,top); Point(right,bottom);
++            }
++            void Face(byte kind,int rings)
++            {
++                w.Write(0x1234567800000042UL); w.Write(kind); w.Write(kind);
++                w.Write((ushort)9); w.Write(rings);
++            }
++            Face(1,2);
++            Ring(0,0,split ? 25600 : 51200,51200);
++            Ring(125,575,975,175);
++            Face(5,1);
++            Ring(125,175,975,575);
++            if(split) { Face(1,1); Ring(25600,0,51200,51200); }
++            stream.Position=0;
++            var map=new Color32[1024*1024];
++            KtlRoot.Rasterize(new BinaryReader(stream),split ? 3 : 2,60000000,50000000,map);
++            return map;
++        }
++
++        [Test]
++        public void HalfOpenHoleAndSplitKeepSourcePhase()
++        {
++            var a=Draw(false);
++            var b=Draw(true);
++            var field=new KtlRoot.FieldFallback(0x1234567800000042UL,9);
++            for(int i=0;i<a.Length;i++)
++            {
++                int x=i%1024,y=i/1024;
++                var expected=x>=2 && x<19 && y>=3 && y<11
++                    ? new Color32(49,80,88,255) : field.Sample(300000+x,250000+y);
++                if(!a[i].Equals(expected) || !b[i].Equals(expected))
++                    Assert.Fail($"Mask mismatch at {x},{y}");
++            }
++        }
++    }
++}
+diff --git a/game/Assets/_Project/Tests/EditMode/KtlFieldTests.cs.meta b/game/Assets/_Project/Tests/EditMode/KtlFieldTests.cs.meta
+new file mode 100644
+index 0000000000..1e3148626b
+--- /dev/null
++++ b/game/Assets/_Project/Tests/EditMode/KtlFieldTests.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: 7b7983a6dadf49be8bb31d8402e557fd
+diff --git a/game/Assets/_Project/Tests/PlayMode/KtlFieldPlayTests.cs b/game/Assets/_Project/Tests/PlayMode/KtlFieldPlayTests.cs
+new file mode 100644
+index 0000000000..d7d82975c7
+--- /dev/null
++++ b/game/Assets/_Project/Tests/PlayMode/KtlFieldPlayTests.cs
+@@ -0,0 +1,69 @@
++using System.Collections;
++using System.IO;
++using NUnit.Framework;
++using TileLab;
++using UnityEngine;
++using UnityEngine.Rendering;
++using UnityEngine.TestTools;
++
++namespace Game.Tests
++{
++    public class KtlFieldPlayTests
++    {
++        static Color32[] Expected(byte[] bytes)
++        {
++            using var sha=System.Security.Cryptography.SHA256.Create();
++            var hash=sha.ComputeHash(System.Text.Encoding.ASCII.GetBytes("ktl-library-1"));
++            var tile=new KtlReader.Tile(bytes,2,1,hash);
++            for(int i=0;i<tile.Info.SectionCount;i++)
++            {
++                if(tile[i].Type!=3) continue;
++                var raw=new byte[tile[i].RawBytes];
++                tile.Read(i,raw);
++                using var input=new BinaryReader(new MemoryStream(raw));
++                Assert.AreEqual(tile[i].Count,input.ReadInt32());
++                var map=new Color32[1024*1024];
++                KtlRoot.Rasterize(input,tile[i].Count,tile.Info.EastCm,tile.Info.NorthCm,map);
++                return map;
++            }
++            throw new InvalidDataException("Missing section 3");
++        }
++
++        [UnityTest]
++        public IEnumerator TerrainPublishesSameMaskAfterReload()
++        {
++            string dir=System.Environment.GetEnvironmentVariable("KTL_INPUT") ?? @"F:\kamion-archiwum\ktl-podlasie";
++            foreach(string suffix in new[]{"109-078","082-085","087-063","080-080"})
++            {
++                string id="podlaskie-"+suffix;
++                var bytes=File.ReadAllBytes(Path.Combine(dir,id+".ktl"));
++                var expected=Expected(bytes);
++                for(int pass=0;pass<2;pass++)
++                {
++                    var root=KtlRoot.Build(id,bytes);
++                    try
++                    {
++                        Texture2D map=null;
++                        foreach(var renderer in root.GetComponentsInChildren<MeshRenderer>(true))
++                        {
++                            var m=renderer.sharedMaterial;
++                            if(m && m.name=="NMT") { map=m.mainTexture as Texture2D; break; }
++                        }
++                        Assert.IsNotNull(map,id);
++                        Assert.AreEqual("KTL cover",map.name);
++                        var read=AsyncGPUReadback.Request(map,0);
++                        while(!read.done) yield return null;
++                        Assert.IsFalse(read.hasError,id);
++                        var pixels=read.GetData<Color32>().ToArray();
++                        Assert.AreEqual(1024*1024,pixels.Length);
++                        for(int i=0;i<pixels.Length;i++)
++                            if(!pixels[i].Equals(expected[i])) Assert.Fail($"{id} changed at {i}");
++
++                    }
++                    finally { Object.Destroy(root); }
++                    yield return null;
++                }
++            }
++        }
++    }
++}
+diff --git a/game/Assets/_Project/Tests/PlayMode/KtlFieldPlayTests.cs.meta b/game/Assets/_Project/Tests/PlayMode/KtlFieldPlayTests.cs.meta
+new file mode 100644
+index 0000000000..b0cbb1f868
+--- /dev/null
++++ b/game/Assets/_Project/Tests/PlayMode/KtlFieldPlayTests.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: 271c61ebefeb46c8ad735c553d8b4d3a

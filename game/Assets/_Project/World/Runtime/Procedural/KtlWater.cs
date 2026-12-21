@@ -24,7 +24,7 @@ namespace TileLab
             if (indices.Count==0) return;
             if (!waterMaterial)
             {
-                waterMaterial=Surface("KTL water",Albedo(5,0,0));
+                waterMaterial=Surface("KTL water",Albedo(5));
                 waterMaterial.SetFloat("_Smoothness",.72f); // WORKING_VALUE
             }
             var mesh=Own(new Mesh { name="Water_"+terrain.name,
