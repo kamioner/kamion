@@ -9098,3 +9098,6 @@ Dalej dla lidera: Get-Content -Encoding utf8 C:\Users\matma\Documents\Claude\kam
 
 KTL luki S25. 318 unikalnych celów poza manifestem (3635 wpisów w migawce). Pobrano PRG A00 EPSG 2180 z URL ADR 0960.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_ktl_gaps.py
+
+KTL --fill-gaps, maski i testy 4/4 OK. Kod 4 = interpolacja regionalna S25.
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/ktl/export_batch.py --fill-gaps --prg 'artifacts\codex-ktl-luki-s25/A00.gml' --list-file 'artifacts\codex-ktl-luki-s25/tiles.txt' --out 'F:\kamion-archiwum\ktl-podlasie'
