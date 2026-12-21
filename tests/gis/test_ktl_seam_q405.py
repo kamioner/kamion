@@ -84,3 +84,19 @@ def test_closed_clip_keeps_axis_on_shared_edge():
     xs = [c[0] for c in clipped.coords]
     assert min(xs) >= bbox[0]
     assert max(xs) == bbox[2]
+
+def test_scene_collision_profiles(monkeypatch):
+    from ktl.grid import bbox_of
+
+    profile = np.arange(513, dtype=float) / 100 + 115
+    monkeypatch.setattr(seam, "collision_rows", lambda world, side: [profile])
+    raw = _grid(115.)
+    for tile, side in (("podlaskie-092-092", "north"), ("podlaskie-090-108", "east")):
+        locked, info = seam.lock_tile(tile, raw, bbox_of(tile))
+        assert info["side"] == side and info["max_abs_m"] == 0
+        rows = locked if side == "north" else locked.T[::-1]
+        np.testing.assert_array_equal(rows[0, ::4], profile)
+        np.testing.assert_allclose(rows[0, 2::4], (profile[:-1] + profile[1:]) / 2)
+        np.testing.assert_allclose(rows[8], (rows[0] + 115) / 2)
+        assert np.all(rows[16:] == 115)
+    assert np.all(raw == 115)
