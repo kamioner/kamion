@@ -9119,3 +9119,6 @@ Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-o
 ## codex-ktl-odbior-unity-s25 — NIE
 Raport i trzy karty q5 przekazane do kolejki. Brak aktywacji i pomiarów jazdy.
 Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-odbior-unity-s25\WYNIKI.md'
+
+Q5-10. Brak KtlRoot w HEAD. Baza łatki 764a752299 Q5-05, sprawdzono Q5-04–07.
+Dalej git show 764a752299:game/Assets/_Project/World/Runtime/Procedural/KtlCover.cs
