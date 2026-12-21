@@ -9,6 +9,24 @@ namespace Game.Tests
     public sealed class KtlFactoryTests
     {
         [Test]
+        public void AllTilesAndActivationShareOneClock()
+        {
+            double now=0;
+            var frame=new KtlFrame(()=>now);
+            frame.Begin(11);
+            using(frame.Measure()) now+=2.5;
+            frame.Begin(11);
+            now+=40; // worker gap
+            using(frame.Measure()) { now+=1.5; Assert.IsFalse(frame.Available); }
+            Assert.AreEqual(4,frame.Ms);
+            Assert.IsFalse(frame.Available);
+            frame.Begin(12);
+            Assert.IsTrue(frame.Available);
+            using(frame.Measure()) now+=101;
+            Assert.AreEqual(101,frame.Ms);
+        }
+
+        [Test]
         public void RegisteredFactoryRejectsTruncatedTile()
         {
             Assert.NotNull(WorldStreamer.KtlRootFactory);

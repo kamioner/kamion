@@ -21,7 +21,7 @@ namespace TileLab
         EnvironmentLighting sky;
         string folder;
         WorldRegionRoot neighbour;
-        readonly List<(double ms,long bytes,int current,int next,TileState state)> frames = new(12000);
+        readonly List<(double ms,long bytes,long gc,int current,int next,TileState state)> frames = new(12000);
         readonly List<string> builds = new();
         readonly List<string> shots = new();
         readonly HashSet<int> ready = new();
@@ -90,6 +90,30 @@ namespace TileLab
             if(scene!=0) yield return SceneManager.UnloadSceneAsync(scene);
         }
 
+        IEnumerator<GameObject> Measure(string id,IEnumerator<GameObject> stages)
+        {
+            using (stages)
+            {
+                var elapsed=Clock.StartNew();
+                double total=0, peak=0;
+                var step=new Clock();
+                while (true)
+                {
+                    step.Restart();
+                    bool more=stages.MoveNext();
+                    step.Stop();
+                    if (!more) throw new InvalidDataException(id);
+                    double ms=step.Elapsed.TotalMilliseconds;
+                    peak=Math.Max(peak,ms);
+                    total+=ms;
+                    var root=stages.Current;
+                    if (root) builds.Add(FormattableString.Invariant($"{id},{total:F3},{peak:F3},{elapsed.Elapsed.TotalMilliseconds:F3}"));
+                    yield return root;
+                    if (root) yield break;
+                }
+            }
+        }
+
         IEnumerator Start()
         {
             timeout=Time.realtimeSinceStartupAsDouble+210;
@@ -105,13 +129,16 @@ namespace TileLab
             Application.targetFrameRate=-1;
             Application.runInBackground=true;
             cam.farClipPlane=3500;
-            builds.Add("id,factory_ms");
+            builds.Add("id,factory_ms,peak_step_ms,elapsed_ms");
+            var stages=WorldStreamer.KtlStages;
+            if (Array.IndexOf(args,"-syncKtl")>=0) WorldStreamer.KtlStages=null;
+            else WorldStreamer.KtlStages=(id,data)=>Measure(id,stages(id,data));
             var factory=WorldStreamer.KtlRootFactory;
             WorldStreamer.KtlRootFactory=(id,data)=>{
                 var watch=Clock.StartNew();
                 var tile=factory(id,data);
                 watch.Stop();
-                builds.Add(FormattableString.Invariant($"{id},{watch.Elapsed.TotalMilliseconds:F3}"));
+                builds.Add(FormattableString.Invariant($"{id},{watch.Elapsed.TotalMilliseconds:F3},{watch.Elapsed.TotalMilliseconds:F3},{watch.Elapsed.TotalMilliseconds:F3}"));
                 return tile;
             };
             if(Array.IndexOf(args,"-drive")<0)
@@ -178,11 +205,19 @@ namespace TileLab
             var stream=gameObject.AddComponent<WorldStreamer>();
             stream.contentTier="High";
             stream.vehicle=cam.transform;
+            var publication=new List<(int frame,double ms,bool stopped,double wait)>(13000);
+            var latency=new List<(string id,double ms)>();
+            stream.KtlReadyTime+=(id,ms)=>latency.Add((id,ms));
+            void Sample(bool stopped=false,double wait=0) =>
+                publication.Add((Time.frameCount,stream.Publication.Ms,stopped,wait));
             stream.Init(new TileGraph(new TileGraphData{tiles=tiles}),0,neighbour);
             cam.transform.rotation=Quaternion.Euler(25,180,0);
             cam.transform.position=new Vector3(0,130,0);
-            for(int i=0;i<90;i++) yield return null;
+            for(int i=0;i<90;i++) { yield return null; Sample(); }
+            using var gc=Unity.Profiling.ProfilerRecorder.StartNew(Unity.Profiling.ProfilerCategory.Memory,"GC Allocated In Frame");
             int step=0;
+            var checkedTiles=new HashSet<int>();
+            var contacts=new List<string>{"retired,current,old_hit,live_hit"};
             double start=Time.realtimeSinceStartupAsDouble;
             // WORKING_VALUE accelerated camera path. Wait 80 m before an unready boundary.
             for(int distance=0;distance<=12288;)
@@ -191,25 +226,67 @@ namespace TileLab
                 var state=stream.Policy.StateOf(next);
                 if(state==TileState.Ready && ready.Add(next) && inspect)
                     yield return ProbeEdge(stream,next);
+                if (inspect && stream.Policy.Current>0)
+                {
+                    int live=stream.Policy.Current;
+                    for (int old=1;old<live;old++)
+                    {
+                        if (stream.Policy.StateOf(old)!=TileState.Unloaded || !checkedTiles.Add(old)) continue;
+                        Physics.SyncTransforms();
+                        string Hit(int i)
+                        {
+                            var origin=new Vector3((float)(tiles[i].anchorX-stream.AnchorX),500,(float)(tiles[i].anchorY-stream.AnchorY));
+                            if (!Physics.Raycast(origin,Vector3.down,out var h,1000,~0,QueryTriggerInteraction.Ignore)) return "MISS";
+                            var region=h.collider.GetComponentInParent<WorldRegionRoot>();
+                            return region ? region.regionId : h.collider.name;
+                        }
+                        contacts.Add($"{tiles[old].id},{tiles[live].id},{Hit(old)},{Hit(live)}");
+                    }
+                }
                 cam.transform.position=new Vector3((float)(761611-stream.AnchorX),
                     (float)(245-stream.AnchorZ),(float)(581887-distance-stream.AnchorY));
                 yield return null;
                 double now=Time.realtimeSinceStartupAsDouble;
                 long bytes=UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong();
-                frames.Add(((now-start)*1000,bytes,stream.Policy.Current,next,state));
+                frames.Add(((now-start)*1000,bytes,gc.Valid && gc.Count>0 ? gc.LastValue : -1,stream.Policy.Current,next,state));
                 step++;
                 start=now;
-                if(distance<next*2048-1104 || state==TileState.Ready) distance+=8;
+                bool stopped=distance>=next*2048-1104 && state!=TileState.Ready;
+                Sample(stopped,stopped ? frames[frames.Count-1].ms : 0);
+                if(!stopped) distance+=8;
                 if(step>=12000 || stream.Policy.IsUnavailable(next)) break;
             }
-            for(int i=0;i<600 && stream.Policy.Current!=6;i++) yield return null;
+            for(int i=0;i<600 && stream.Policy.Current!=6;i++) { yield return null; Sample(); }
+            if (!inspect)
+            {
+                double peak=0,wait=0;
+                int hitches=0,holds=0;
+                using var output=File.CreateText(Path.Combine(folder,"publication.csv"));
+                output.WriteLine("frame,publication_ms,stopped,wait_ms");
+                foreach(var f in publication)
+                {
+                    output.WriteLine(FormattableString.Invariant($"{f.frame},{f.ms:F6},{f.stopped},{f.wait:F4}"));
+                    peak=Math.Max(peak,f.ms);
+                    if(f.ms>100) hitches++;
+                    if(f.stopped) holds++;
+                    wait+=f.wait;
+                }
+                using var times=File.CreateText(Path.Combine(folder,"ready.csv"));
+                times.WriteLine("tile,load_to_ready_ms");
+                foreach(var t in latency) times.WriteLine(FormattableString.Invariant($"{t.id},{t.ms:F4}"));
+                bool pass=peak>0 && peak<=KtlFrame.LimitMs && hitches==0 && ready.Count==6 &&
+                    latency.Count==6 && stream.UnloadCount==5 && stream.Policy.Current==6;
+                File.WriteAllText(Path.Combine(folder,"gate.txt"),FormattableString.Invariant(
+                    $"pass={pass} max_ms={peak:F6} over100={hitches} stopped_frames={holds} wait_ms={wait:F4}"));
+            }
+            if(inspect) File.WriteAllLines(Path.Combine(folder,"unload.csv"),contacts);
             if(inspect) File.WriteAllLines(Path.Combine(folder,"cameras.txt"),shots);
             else using(var csv=File.CreateText(Path.Combine(folder,"frames.csv")))
             {
-                csv.WriteLine("step,ms,allocated_bytes,current,next,state");
+                csv.WriteLine("step,ms,allocated_bytes,gc_bytes,current,next,state");
                 int index=0;
                 foreach(var f in frames)
-                    csv.WriteLine(FormattableString.Invariant($"{index++},{f.ms:F4},{f.bytes},{f.current},{f.next},{f.state}"));
+                    csv.WriteLine(FormattableString.Invariant($"{index++},{f.ms:F4},{f.bytes},{f.gc},{f.current},{f.next},{f.state}"));
             }
             File.WriteAllText(Path.Combine(folder,"stream.txt"),$"ready={ready.Count} loads={stream.LoadCount} unloads={stream.UnloadCount} rebases={stream.RebaseCount} current={stream.Policy.Current}");
         }

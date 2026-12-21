@@ -583,6 +583,7 @@ namespace Game.World.Streaming
             if (Policy == null || vehicle == null) return;
             LogUpdateGap();
             ProgressLoads();
+            Publication.Begin(Time.frameCount);
             ProgressKtlLoads();
             ProgressActivation();
             ProgressUnloads();
@@ -1060,6 +1061,8 @@ namespace Game.World.Streaming
             {
                 if (Policy.StateOf(i) != TileState.Activating) continue;
                 var t = m_Tiles[i];
+                if (t.ktl && !Publication.Available) return;
+                using var charge = t.ktl ? Publication.Measure() : default;
                 m_Clock.Restart();
                 // At least one chunk per frame, then while the budget lasts.
                 while (t.nextChunk < t.chunks.Length)
@@ -1067,13 +1070,22 @@ namespace Game.World.Streaming
                     if (allowChunk != null && !allowChunk(Graph.Tiles[i].id, t.nextChunk)) return;
                     var c = t.chunks[t.nextChunk++];
                     if (c != null) c.SetActive(true);
-                    if (m_Clock.Elapsed.TotalMilliseconds >= activationBudgetMs) break;
+                    if (t.ktl || m_Clock.Elapsed.TotalMilliseconds >= activationBudgetMs) break;
                 }
+                if (t.ktl && !Publication.Available) return;
                 bool cooked = t.cooker == null || t.cooker.PollCook(collidersPerFrame);
                 if (t.nextChunk < t.chunks.Length || !cooked) return;   // one activating tile at a time
+                if (t.ktl && !CompleteKtl(t.root.gameObject, true))
+                {
+                    ReleaseKtl(t.root.gameObject);
+                    Clear(t);
+                    FailKtl(t, new InvalidDataException("Inactive KTL collision"));
+                    return;
+                }
                 if (t.instances != null) t.instances.enabled = true;
                 Physics.SyncTransforms();
                 Policy.SetState(i, TileState.Ready);
+                if (t.ktl) KtlReadyTime?.Invoke(Graph.Tiles[i].id, (Time.realtimeSinceStartupAsDouble-t.loadStart)*1000);
                 t.owner?.Finish(t.read, TileRetryGate.Outcome.Success);
                 CompleteDemand(i, true);
                 LastActivationMs = (Time.realtimeSinceStartup - t.activateStart) * 1000f;
@@ -1110,6 +1122,7 @@ namespace Game.World.Streaming
             }
             if (t.ktl)
             {
+                using var retirement = Publication.Measure();
                 if (t.root != null) ReleaseKtl(t.root.gameObject);
                 ObserveKtlRead(t);
                 t.ktl = false;
@@ -1254,7 +1267,11 @@ namespace Game.World.Streaming
             Transform edge = null;
             foreach (Transform c in root.transform)
             {
-                if (c.name.StartsWith("Chunk_", System.StringComparison.Ordinal)) chunks.Add(c.gameObject);
+                if (t.ktl || c.name.StartsWith("Chunk_", System.StringComparison.Ordinal))
+                {
+                    if (t.ktl) c.gameObject.SetActive(false);
+                    chunks.Add(c.gameObject);
+                }
                 else if (c.name == "WorldEdge") edge = c;
             }
             t.chunks = chunks.ToArray();
@@ -1702,15 +1719,21 @@ namespace Game.World.Streaming
         internal static void ReleaseKtl(GameObject go)
         {
             go.SetActive(false);
+            // Unity skips OnDestroy for a root never activated.
+            go.GetComponent<IKtlRelease>()?.ReleaseOwned();
             if (Application.isPlaying) Destroy(go);
             else DestroyImmediate(go);
         }
 
-        static bool CompleteKtl(GameObject go)
+        static bool CompleteKtl(GameObject go, bool active = false)
         {
             if (go == null) return false;
             static bool Usable(Mesh m) => m != null && m.vertexCount >= 3 && m.subMeshCount > 0 &&
                 m.GetTopology(0) == MeshTopology.Triangles && m.GetIndexCount(0) >= 3;
+            if (active)
+                foreach (var part in go.GetComponentsInChildren<MeshCollider>(true))
+                    if (!part.enabled || !part.gameObject.activeInHierarchy || part.isTrigger || !Usable(part.sharedMesh))
+                        return false;
             var renderer = go.GetComponentInChildren<MeshRenderer>(true);
             var collider = go.GetComponentInChildren<MeshCollider>(true);
             return renderer != null && renderer.enabled && renderer.sharedMaterial != null &&
@@ -1772,19 +1795,28 @@ namespace Game.World.Streaming
             Debug.Log($"[STREAM] ktl load {region} (resident {Policy.ResidentCount()} tiles)");
         }
 
+        public event System.Action<string,double> KtlReadyTime;
+        public KtlFrame Publication { get; set; } = new KtlFrame(
+            () => System.Diagnostics.Stopwatch.GetTimestamp()*1000d/System.Diagnostics.Stopwatch.Frequency);
+        int cursor;
+
         void ProgressKtlLoads()
         {
             if (m_Tiles == null) return;
-            for (int i = 0; i < m_Tiles.Length; i++)
+            for (int n = 0; n < m_Tiles.Length; n++)
             {
+                int i = cursor++ % m_Tiles.Length;
+                cursor %= m_Tiles.Length;
                 var t = m_Tiles[i];
                 if (!t.ktl || (t.ktlRead == null && t.ktlStages == null)) continue;
                 if (Policy.StateOf(i) != TileState.Loading)
                 {
-                    ObserveKtlRead(t);
+                    using (Publication.Measure()) ObserveKtlRead(t);
                     continue;
                 }
                 if (t.ktlRead != null && !t.ktlRead.IsCompleted) continue;
+                if (!Publication.Available) { cursor=i; return; }
+                using var charge = Publication.Measure();
                 var region = Graph.Tiles[i].id;
                 GameObject go = null;
                 try
@@ -1806,7 +1838,7 @@ namespace Game.World.Streaming
                         var stages = t.ktlStages;
                         if (!stages.MoveNext()) throw new InvalidDataException("Missing KTL root");
                         go = stages.Current;
-                        if (go == null) return;
+                        if (go == null) continue;
                         t.ktlStages = null;
                         stages.Dispose();
                     }
@@ -1823,7 +1855,6 @@ namespace Game.World.Streaming
                 }
                 LastLoadMs = (Time.realtimeSinceStartup - t.loadStart) * 1000f;
                 OnKtlReady(t, go);
-                return;
             }
         }
 
@@ -1913,6 +1944,45 @@ namespace Game.World.Streaming
                 }
                 else if (!tile.fromStartScene) ReleaseAfterUnload(tile.scene, tile.op, release);
                 else release?.Invoke();
+            }
+        }
+    }
+}
+
+namespace Game.World.Streaming
+{
+    // One ledger per streamer. Atomic Unity calls can overrun, never clamp measurements.
+    public interface IKtlRelease { void ReleaseOwned(); }
+
+    public sealed class KtlFrame
+    {
+        public const double LimitMs = 4; // WORKING_VALUE
+        readonly System.Func<double> now;
+        int frame = -1;
+        double total, start;
+        int depth;
+        public KtlFrame(System.Func<double> clock) => now = clock;
+        public double Ms => total + (depth>0 ? now()-start : 0);
+        public bool Available => Ms < LimitMs;
+        public void Begin(int number)
+        {
+            if (frame == number) return;
+            frame = number;
+            total = 0;
+        }
+        public Charge Measure()
+        {
+            if (depth++ == 0) start = now();
+            return new Charge(this);
+        }
+        public readonly struct Charge : System.IDisposable
+        {
+            readonly KtlFrame owner;
+            internal Charge(KtlFrame ledger) => owner = ledger;
+            public void Dispose()
+            {
+                if (owner == null) return;
+                if (--owner.depth == 0) owner.total += owner.now()-owner.start;
             }
         }
     }

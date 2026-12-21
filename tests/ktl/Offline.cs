@@ -22,12 +22,13 @@ namespace UnityEngine
         public object sharedMaterial = new();
         public bool TryGetComponent(out MeshFilter filter) { filter = new(); return true; }
     }
-    public class MeshCollider : MeshFilter { public bool enabled = true, isTrigger; }
+    public class MeshCollider : MeshFilter { public GameObject gameObject = new(); public bool enabled = true, isTrigger; }
     public class WorldRegionRoot { public string regionId = "test"; public double anchorX, anchorY; }
     public class Collider {}
     public class GameObject
     {
-        public bool Ready;
+        public bool Ready, activeInHierarchy = true;
+        public T[] GetComponentsInChildren<T>(bool inactive) where T : new() => new[] { new T() };
         public WorldRegionRoot Root = new();
         public T GetComponent<T>() where T : class => Root as T;
         public void SetActive(bool active) {}
@@ -86,6 +87,7 @@ partial class Probe : UnityEngine.Object
     {
         var t = m_Tiles[0] = new Tile();
         File.WriteAllBytes("test.ktl", data);
+        Publication = new Game.World.Streaming.KtlFrame(() => 0);
         StartKtlLoad(t, "test");
         Check(SpinWait.SpinUntil(() => t.ktlRead.IsCompleted, 5000));
         ProgressKtlLoads();

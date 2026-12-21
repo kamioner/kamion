@@ -24,11 +24,12 @@ def runner(tmp_path_factory):
         shutil.copy(src, work)
     stream = (WORLD / "Streaming/WorldStreamer.cs").read_text(encoding="utf-8")
     assert "BuildKtlPlacementRoot" not in stream
+    (work / "Frame.cs").write_text(stream[stream.rindex("namespace Game.World.Streaming"):], encoding="utf-8")
     # Compile the actual launch gate and failure paths with minimal Unity doubles.
     body = stream[stream.index("        static bool? s_KtlLaunch"):stream.index("        void OnDestroy()")]
     body = body[:body.index("            var root = go.GetComponent<WorldRegionRoot>")]
     (work / "Stream.cs").write_text(
-        "using UnityEngine; partial class Probe {\n" + body + "Activated++; } }", encoding="utf-8")
+        "using UnityEngine; using Game.World.Streaming; partial class Probe {\n" + body + "Activated++; } }", encoding="utf-8")
     (work / "Probe.csproj").write_text("""<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework><OutputType>Exe</OutputType>

@@ -112,6 +112,18 @@ namespace TileLab
 
         // Dedicated static root in the shared frame. Boxes are borrowed, initially disabled,
         // from physics-flagged instances only. No terrain collider or renderer is created.
+        internal Mesh PrepareMesh()
+        {
+            if (disposed) throw new InvalidOperationException();
+            if (!mesh && vertices.Length!=0)
+            {
+                mesh = new Mesh { name = "KTL contact", indexFormat = IndexFormat.UInt32 };
+                mesh.vertices = vertices;
+                mesh.triangles = triangles;
+            }
+            return mesh;
+        }
+
         public void Attach(GameObject root, BoxCollider[] proxies, Vector3 focus, float radius)
         {
             if (disposed || attached) throw new InvalidOperationException();
@@ -125,9 +137,7 @@ namespace TileLab
             {
                 if (vertices.Length != 0)
                 {
-                    mesh = new Mesh { name = "KTL contact", indexFormat = IndexFormat.UInt32 };
-                    mesh.vertices = vertices;
-                    mesh.triangles = triangles;
+                    PrepareMesh();
                     surface = root.AddComponent<MeshCollider>();
                     surface.sharedMesh = mesh;
                 }

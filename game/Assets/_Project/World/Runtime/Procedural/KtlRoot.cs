@@ -1,4 +1,8 @@
 using System;
+using System.Threading;
+using System.Threading.Tasks;
+using Unity.Jobs;
+using Game.World.Streaming;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
@@ -11,25 +15,31 @@ using static Game.World.Import.MiniJson;
 
 namespace TileLab
 {
-    public sealed partial class KtlRoot : MonoBehaviour
+    public sealed partial class KtlRoot : MonoBehaviour, IKtlRelease
     {
 #if UNITY_EDITOR
         [UnityEditor.InitializeOnLoadMethod]
 #endif
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void Register() => Game.World.Streaming.WorldStreamer.KtlRootFactory = Build;
+        static void Register()
+        {
+            WorldStreamer.KtlRootFactory = Build;
+            WorldStreamer.KtlStages = Stages;
+        }
 
         readonly List<UnityEngine.Object> owned = new();
         ContactStrip contact;
         int baseCm;
-        int[] cm = new int[1025*1025];
-        bool[] present = new bool[1025*1025];
+        Prepared heights;
+        float Height(Vector2 en) => heights.Height(en);
 
         static void Release(UnityEngine.Object item)
         {
             if (Application.isPlaying) Destroy(item);
             else DestroyImmediate(item);
         }
+
+        void IKtlRelease.ReleaseOwned() => OnDestroy();
 
         void OnDestroy()
         {
@@ -86,131 +96,248 @@ namespace TileLab
             return Obj(Parse(Text(r,(int)r.BaseStream.Length-4)));
         }
 
-        public static GameObject Build(string id, byte[] bytes)
+        // Only managed input survives the worker. No Unity objects or NativeArrays
+        // are owned by an abandoned decode.
+        sealed class Prepared
         {
-            var tile = new KtlReader.Tile(bytes,2,1,KtlCatalog.Hash(KtlCatalog.Library));
-            using var index = Section(tile,7,out int indexes);
-            Require(indexes==1 && Str(Json(index,"IDX1")["tile"])==id);
-            var go = new GameObject("KTL "+id);
-            var owner = go.AddComponent<KtlRoot>();
-            try
+            readonly int[] cm = new int[1025*1025];
+            readonly bool[] present = new bool[1025*1025];
+            public int[] steps, offsets;
+            public ushort[] samples;
+            public int low, baseCm, edges, houses, instances;
+            public double east, north;
+            public BinaryReader roads, buildings, points, cover;
+            public int faces;
+            public long eastCm,northCm;
+
+            public Prepared(string id, byte[] bytes, CancellationToken stop)
             {
-                var root = go.AddComponent<WorldRegionRoot>();
-                root.regionId=id;
-                root.anchorX=tile.Info.EastCm/100d+1024;
-                root.anchorY=tile.Info.NorthCm/100d+1024;
-                owner.baseCm=tile.Info.BaseCm;
-                root.anchorZ=owner.baseCm/100d;
+                var tile = new KtlReader.Tile(bytes,2,1,KtlCatalog.Hash(KtlCatalog.Library));
+                using var index = Section(tile,7,out int indexes);
+                Require(indexes==1 && Str(Json(index,"IDX1")["tile"])==id);
+                east=tile.Info.EastCm/100d+1024;
+                north=tile.Info.NorthCm/100d+1024;
+                baseCm=tile.Info.BaseCm;
                 using var terrain = Section(tile,4,out int grids);
                 Require(grids==1);
-                using var cover = Section(tile,3,out int faces);
-                owner.Terrain(terrain,owner.CoverMaterial(cover,faces,tile.Info.EastCm,tile.Info.NorthCm));
-                using var roads = Section(tile,1,out int edges);
-                owner.Roads(roads,edges);
-                using var buildings = Section(tile,2,out int houses);
-                owner.Buildings(buildings,houses);
-                using var points = Section(tile,5,out int instances);
-                owner.Points(points,instances);
-                owner.cm=null;
-                owner.present=null;
-                return go;
+                Terrain(terrain,stop);
+                stop.ThrowIfCancellationRequested();
+                cover=Section(tile,3,out faces);
+                eastCm=tile.Info.EastCm;
+                northCm=tile.Info.NorthCm;
+                roads=Section(tile,1,out edges);
+                buildings=Section(tile,2,out houses);
+                points=Section(tile,5,out instances);
             }
-            catch
+
+            // Unique north-to-south nodes, including both faces of each shared border (heights.py).
+            void Terrain(BinaryReader r, CancellationToken stop)
             {
-                go.SetActive(false);
-                owner.OnDestroy();
-                Release(go);
-                throw;
+                var flags = r.ReadBytes(128);
+                Require(flags.Length==128);
+                steps = new int[1024];
+                offsets = new int[1024];
+                int total=0;
+                for (int p=0; p<1024; p++)
+                {
+                    int x=p%32*32, z=p/32*32;
+                    int stride=(flags[p/8] & (1<<(p%8)))!=0 ? 1 : 4;
+                    for (int j=0; j<=32; j+=stride)
+                    for (int i=0; i<=32; i+=stride) present[(z+j)*1025+x+i]=true;
+                    if (x==0 || x==992 || z==0 || z==992) stride=1;
+                    steps[p]=stride*2;
+                    offsets[p]=total;
+                    int width=32/stride+1;
+                    total+=width*width;
+                }
+                low=int.MaxValue; int high=int.MinValue;
+                for (int k=0; k<cm.Length; k++)
+                {
+                    if ((k & 16383)==0) stop.ThrowIfCancellationRequested();
+                    if (!present[k] && k%1025!=0 && k%1025!=1024 && k/1025!=0 && k/1025!=1024) continue;
+                    present[k]=true;
+                    int delta=r.ReadUInt16();
+                    cm[k]=delta==65535 ? r.ReadInt32() : checked(baseCm+delta);
+                    low=Math.Min(low,cm[k]);
+                    high=Math.Max(high,cm[k]);
+                }
+                End(r);
+                Require((long)high-low<=65535);
+                samples=new ushort[total];
+                int next=0;
+                for (int p=0; p<1024; p++)
+                for (int j=0; j<=32; j+=steps[p]/2)
+                for (int i=0; i<=32; i+=steps[p]/2)
+                    samples[next++]=(ushort)(Node(p%32*32+i,p/32*32+j)-low);
+            }
+
+            int Node(int x,int z)
+            {
+                int k=z*1025+x;
+                if (present[k]) return cm[k];
+                int a=k-x%4-z%4*1025;
+                float u=x%4*.25f, v=z%4*.25f;
+                return Mathf.RoundToInt(Mathf.Lerp(Mathf.Lerp(cm[a],cm[a+4],u),
+                    Mathf.Lerp(cm[a+4100],cm[a+4104],u),v));
+            }
+
+            public float Height(Vector2 en)
+            {
+                float x=Mathf.Clamp((en.x+1024)*.5f,0,1024), z=Mathf.Clamp((1024-en.y)*.5f,0,1024);
+                int i=Math.Min(1023,(int)x), j=Math.Min(1023,(int)z);
+                return .01f*Mathf.Lerp(Mathf.Lerp(Node(i,j),Node(i+1,j),x-i),
+                    Mathf.Lerp(Node(i,j+1),Node(i+1,j+1),x-i),z-j);
+            }
+
+        }
+
+        public static GameObject Build(string id, byte[] bytes)
+        {
+            using var stages=PublishTile(id,new Prepared(id,bytes,default),false);
+            while (stages.MoveNext()) if (stages.Current) return stages.Current;
+            throw new InvalidDataException();
+        }
+
+        static IEnumerator<GameObject> Stages(string id, byte[] bytes)
+        {
+            using var stop=new CancellationTokenSource();
+            var token=stop.Token;
+            var decode=Task.Run(()=>new Prepared(id,bytes,token),token);
+            try
+            {
+                while (!decode.IsCompleted) yield return null;
+                using var stages=PublishTile(id,decode.GetAwaiter().GetResult(),true);
+                while (stages.MoveNext()) yield return stages.Current;
+            }
+            finally
+            {
+                stop.Cancel();
+                if (!decode.IsCompletedSuccessfully)
+                    _=decode.ContinueWith(t=>{ _=t.Exception; }, TaskScheduler.Default);
             }
         }
 
-        // Unique north-to-south nodes, including both faces of each shared border (heights.py).
-        void Terrain(BinaryReader r, Material material)
+        static IEnumerator<GameObject> PublishTile(string id,Prepared input,bool staged)
         {
-            var flags = r.ReadBytes(128);
-            Require(flags.Length==128);
-            var steps = new int[1024];
-            var offsets = new int[1024];
-            int total=0;
-            for (int p=0; p<1024; p++)
+            var go=new GameObject("KTL "+id);
+            var owner=go.AddComponent<KtlRoot>();
+            go.SetActive(false);
+            bool transferred=false;
+            try
             {
-                int x=p%32*32, z=p/32*32;
-                int stride=(flags[p/8] & (1<<(p%8)))!=0 ? 1 : 4;
-                for (int j=0; j<=32; j+=stride)
-                for (int i=0; i<=32; i+=stride) present[(z+j)*1025+x+i]=true;
-                if (x==0 || x==992 || z==0 || z==992) stride=1;
-                steps[p]=stride*2;
-                offsets[p]=total;
-                int width=32/stride+1;
-                total+=width*width;
+                var root=go.AddComponent<WorldRegionRoot>();
+                root.regionId=id;
+                root.anchorX=input.east;
+                root.anchorY=input.north;
+                owner.baseCm=input.baseCm;
+                root.anchorZ=input.baseCm/100d;
+                owner.heights=input;
+                foreach (var step in owner.Terrain(input,staged)) yield return step;
+                foreach (var step in owner.Roads(input.roads,input.edges)) yield return step;
+                yield return null;
+                foreach (var step in owner.Buildings(input.buildings,input.houses)) yield return step;
+                yield return null;
+                foreach (var step in owner.Points(input.points,input.instances)) yield return step;
+                owner.heights=null;
+                if (!staged) go.SetActive(true);
+                transferred=true;
+                yield return go;
             }
-            int low=int.MaxValue, high=int.MinValue;
-            for (int k=0; k<cm.Length; k++)
+            finally
             {
-                if (!present[k] && k%1025!=0 && k%1025!=1024 && k/1025!=0 && k/1025!=1024) continue;
-                present[k]=true;
-                int delta=r.ReadUInt16();
-                cm[k]=delta==65535 ? r.ReadInt32() : checked(baseCm+delta);
-                low=Math.Min(low,cm[k]);
-                high=Math.Max(high,cm[k]);
+                input.cover.Dispose();
+                input.roads.Dispose();
+                input.buildings.Dispose();
+                input.points.Dispose();
+                if (!transferred)
+                {
+                    owner.OnDestroy();
+                    Release(go);
+                }
             }
-            End(r);
-            Require((long)high-low<=65535);
-            using var storage = new NativeArray<ushort>(total,Allocator.TempJob);
-            var samples=storage;
-            int next=0;
-            for (int p=0; p<1024; p++)
-            for (int j=0; j<=32; j+=steps[p]/2)
-            for (int i=0; i<=32; i+=steps[p]/2)
-                samples[next++]=(ushort)(Node(p%32*32+i,p/32*32+j)-low);
-            using var sizes = new NativeArray<int>(steps,Allocator.TempJob);
-            using var starts = new NativeArray<int>(offsets,Allocator.TempJob);
-            var grid = new TerrainJobs.Grid { steps=sizes, offsets=starts, samples=samples,
-                columns=32, rows=32, unitsPerMetre=1, northWest=new Vector3(-1024,low*.01f,1024) };
-            // Eight rows per strip bound even an entirely fine grid to 524288 triangles.
-            // Each job sees the full grid for edge samples and the normal stencil.
+        }
 
-            for (int first=0;first<1024;first+=256)
-                PublishStrip(grid,first,material);
+        struct Bake : IJob
+        {
+            public EntityId meshId;
+            public void Execute() => Physics.BakeMesh(meshId,false);
         }
 
         public Bounds TerrainBounds { get; private set; }
 
-        void PublishStrip(TerrainJobs.Grid grid,int first,Material material)
+        IEnumerable<GameObject> Terrain(Prepared input,bool staged)
         {
-            var mesh=Own(new Mesh { name=first==0 ? "NMT" : "NMT_"+first });
-            var data=Mesh.AllocateWritableMeshData(1);
-            try { TerrainJobs.Schedule(grid,first,256,data[0]).Complete(); }
-            catch { data.Dispose(); throw; }
-            double ms=0;
-            TerrainJobs.Publish(data,mesh,ref ms);
-            Require(mesh.vertexCount>0);
-            var bounds=first==0 ? mesh.bounds : TerrainBounds;
-            bounds.Encapsulate(mesh.bounds);
-            TerrainBounds=bounds;
-            var ground=new GameObject(mesh.name);
-            ground.transform.SetParent(transform,false);
-            ground.AddComponent<MeshCollider>().sharedMesh=mesh;
-            ground.AddComponent<MeshFilter>().sharedMesh=mesh;
-            ground.AddComponent<MeshRenderer>().sharedMaterial=material;
+            using var samples=new NativeArray<ushort>(input.samples,Allocator.Persistent);
+            using var sizes=new NativeArray<int>(input.steps,Allocator.Persistent);
+            using var starts=new NativeArray<int>(input.offsets,Allocator.Persistent);
+            var grid=new TerrainJobs.Grid { steps=sizes, offsets=starts, samples=samples,
+                columns=32, rows=32, unitsPerMetre=1, northWest=new Vector3(-1024,input.low*.01f,1024) };
+            Material material=null;
+            foreach (var item in CoverMaterial(input.cover,input.faces,input.eastCm,input.northCm))
+            {
+                if (item) material=item;
+                yield return null;
+            }
+            Require(material);
+            int stride=staged ? 64 : 256; // WORKING_VALUE
+            for (int first=0;first<1024;first+=stride)
+            {
+                var mesh=Own(new Mesh { name=first==0 ? "NMT" : "NMT_"+first });
+                var data=Mesh.AllocateWritableMeshData(1);
+                JobHandle job=default;
+                bool applied=false;
+                try
+                {
+                    job=TerrainJobs.Schedule(grid,first,stride,data[0]);
+                    JobHandle.ScheduleBatchedJobs();
+                    while (staged && !job.IsCompleted) yield return null;
+                    job.Complete();
+                    double ms=0;
+                    TerrainJobs.Publish(data,mesh,ref ms);
+                    applied=true;
+                    Require(mesh.vertexCount>0);
+                    if (staged) yield return null;
+                    job=new Bake { meshId=mesh.GetEntityId() }.Schedule();
+                    JobHandle.ScheduleBatchedJobs();
+                    if (staged) yield return null;
+                    while (staged && !job.IsCompleted) yield return null;
+                }
+                finally
+                {
+                    try { job.Complete(); }
+                    finally { if (!applied) data.Dispose(); }
+                }
+                var bounds=first==0 ? mesh.bounds : TerrainBounds;
+                bounds.Encapsulate(mesh.bounds);
+                TerrainBounds=bounds;
+                var ground=new GameObject(mesh.name);
+                ground.transform.SetParent(transform,false);
+                ground.AddComponent<MeshCollider>().sharedMesh=mesh;
+                ground.AddComponent<MeshFilter>().sharedMesh=mesh;
+                ground.AddComponent<MeshRenderer>().sharedMaterial=material;
+                yield return null;
+            }
         }
 
-        int Node(int x,int z)
+        IEnumerable<GameObject> Solid(Geometry part, Material material)
         {
-            int k=z*1025+x;
-            if (present[k]) return cm[k];
-            int a=k-x%4-z%4*1025;
-            float u=x%4*.25f, v=z%4*.25f;
-            return Mathf.RoundToInt(Mathf.Lerp(Mathf.Lerp(cm[a],cm[a+4],u),
-                Mathf.Lerp(cm[a+4100],cm[a+4104],u),v));
+            if (part.points.Count==0) yield break;
+            Publish(part,material);
+            var child=transform.GetChild(transform.childCount-1);
+            var mesh=child.GetComponent<MeshFilter>().sharedMesh;
+            foreach (var step in Cook(mesh)) yield return step;
+            child.gameObject.AddComponent<MeshCollider>().sharedMesh=mesh;
         }
 
-        float Height(Vector2 en)
+        static IEnumerable<GameObject> Cook(Mesh mesh)
         {
-            float x=Mathf.Clamp((en.x+1024)*.5f,0,1024), z=Mathf.Clamp((1024-en.y)*.5f,0,1024);
-            int i=Math.Min(1023,(int)x), j=Math.Min(1023,(int)z);
-            return .01f*Mathf.Lerp(Mathf.Lerp(Node(i,j),Node(i+1,j),x-i),
-                Mathf.Lerp(Node(i,j+1),Node(i+1,j+1),x-i),z-j);
+            var bake=new Bake { meshId=mesh.GetEntityId() }.Schedule();
+            try
+            {
+                JobHandle.ScheduleBatchedJobs();
+                while (!bake.IsCompleted) yield return null;
+            }
+            finally { bake.Complete(); }
         }
 
         void Publish(Geometry part, Material material, bool solid=false)

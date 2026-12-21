@@ -72,7 +72,7 @@ namespace TileLab
             int v=(int)((h>>8)%Repeat)+y%patch;
             return sample[(v%Repeat)*Repeat+u%Repeat];
         }
-        Material CoverMaterial(BinaryReader r, int count, long eastCm, long northCm)
+        IEnumerable<Material> CoverMaterial(BinaryReader r, int count, long eastCm, long northCm)
         {
             Require(count > 0 && r.ReadUInt32() == count);
             var map = Own(new Texture2D(Side,Side,TextureFormat.RGBA32,true) {
@@ -81,26 +81,28 @@ namespace TileLab
             var pixels = System.Buffers.ArrayPool<Color32>.Shared.Rent(Side*Side);
             try
             {
-                Rasterize(r,count,eastCm,northCm,pixels);
+                foreach (var step in Rasterize(r,count,eastCm,northCm,pixels)) yield return step;
+                yield return null;
                 map.SetPixelData(pixels,0);
             }
             finally { System.Buffers.ArrayPool<Color32>.Shared.Return(pixels); }
+            yield return null;
             map.Apply(true,true);
             var material=Surface("NMT",Color.white);
             material.mainTexture=map;
             // TerrainJobs emits centred local XZ * 0.2 for unmasked NMT.
             material.mainTextureScale=Vector2.one/(2048f*.2f);
             material.mainTextureOffset=Vector2.one*.5f;
-            return material;
+            yield return material;
         }
 
-        static void Rasterize(BinaryReader r,int count,long eastCm,long northCm,Color32[] pixels)
+        static IEnumerable<Material> Rasterize(BinaryReader r,int count,long eastCm,long northCm,Color32[] pixels)
         {
             // Absolute phase across all tile and strip boundaries.
             int east=checked((int)(eastCm/200)), north=checked((int)(northCm/200));
             var rows = new List<double>[Side];
             Array.Clear(pixels,0,Side*Side);
-            int filled = 0;
+            int filled = 0, batch=0;
             for (int face=0; face<count; face++)
             {
                 ulong source = r.ReadUInt64();
@@ -138,6 +140,7 @@ namespace TileLab
                 }
                 for (int j=low; j<high; j++)
                 {
+                    if (++batch%1024==0) yield return null; // WORKING_VALUE
                     var cuts=rows[j];
                     if (cuts==null) continue;
                     Require((cuts.Count & 1)==0);

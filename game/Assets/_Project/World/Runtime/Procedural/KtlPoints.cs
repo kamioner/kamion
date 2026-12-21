@@ -104,7 +104,7 @@ namespace TileLab
             return mesh;
         }
 
-        void Points(BinaryReader r,int count)
+        IEnumerable<GameObject> Points(BinaryReader r,int count)
         {
             Require(Text(r,4)=="PTS1");
             int n=r.ReadUInt16(), groups=r.ReadInt32();
@@ -129,6 +129,7 @@ namespace TileLab
                 bool high=false;
                 for (int j=0;j<size;j++)
                 {
+                    if (matrices.Count%1024==1023) yield return null; // WORKING_VALUE
                     r.ReadUInt64();
                     int flags=r.ReadByte();
                     bool wide=(flags&1)!=0, tree=(flags&4)!=0;
@@ -156,7 +157,8 @@ namespace TileLab
             }
             Require(matrices.Count==count);
             End(r);
-            if (count==0) return;
+            if (count==0) yield break;
+            yield return null;
             var set=Own(PointRenderer.Build(lib,runs,matrices.ToArray()));
             gameObject.AddComponent<WorldInstances>().set=set;
         }
