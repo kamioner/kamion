@@ -9140,3 +9140,5 @@ Q6-09 A/B offline Q5-07 + SceneContact z artefaktów, GLB z krawężnikami i dac
 Następny krok: Get-Content artifacts/codex-ktl-q6-09-s25/drive-after.log
 Q6-09: CSV zawiera właściciela, warstwę i trójkąt najwyższego trafienia oraz ślad mocowań kół. DW678 straty tylnego lewego już przy starcie z obu stron. Dach i krawężnik nadal liczą się do przekroczeń.
 Następny krok: Get-Content artifacts/codex-ktl-q6-09-s25/loss.txt
+Q6-09 NIE. Eksperyment czterech punktów DW678 328/246 strat, odrzucony. High Q5-20 przeliczone 2068 par, MISS 0, 10 przekroczeń. WYNIKI.md i dowody skopiowane i zweryfikowane. Potrzebna integracja Q5-20 przez lidera przed Win64.
+Następny krok: Get-Content artifacts/codex-ktl-q6-09-s25/WYNIKI.md
