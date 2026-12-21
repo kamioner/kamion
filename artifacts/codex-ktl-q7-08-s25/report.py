@@ -3,7 +3,7 @@ from pathlib import Path
 from PIL import Image,ImageChops,ImageStat
 here=Path(__file__).resolve().parent
 base=Path("../../../artifacts/codex-ktl-q6-odbior-s25")
-for p in [base/"drive",here/"before/drive",here/"cold",here/"drive"]:
+for p in [base/"drive",here/"before/drive",here/"cold",here/"drive",here/"repeat1",here/"repeat2"]:
  def rows(name):return list(csv.DictReader((p/(name+".csv")).open()))
  frames=rows("frames")
  ms=sorted(float(f["ms"]) for f in frames)
