@@ -23,15 +23,24 @@ namespace Game.Tests
         {
             string dir=System.Environment.GetEnvironmentVariable("KTL_INPUT");
             if(string.IsNullOrEmpty(dir)) Assert.Ignore("KTL_INPUT requires both Q5-07 tiles");
+            foreach(bool pbr in new[]{true,false})
             foreach(bool north in new[]{true,false})
             {
                 string id=north ? "podlaskie-092-092" : "podlaskie-090-108";
                 var host=new GameObject("scene fixture");
                 var region=host.AddComponent<WorldRegionRoot>();
                 region.regionId=north ? "dw678-11" : "knyszyn-w";
-                var source=new Material(Shader.Find("Kamion/World PBR"));
-                source.EnableKeyword("_GROUNDMASKS");
-                source.SetVector("_Tile",new Vector4(5,7,0,0));
+                var source=new Material(Shader.Find(pbr ? "Kamion/World PBR" : "Kamion/World Surface"));
+                if(pbr)
+                {
+                    source.EnableKeyword("_GROUNDMASKS");
+                    source.SetVector("_Tile",new Vector4(5,7,0,0));
+                }
+                else
+                {
+                    source.SetFloat("_GroundMasks",1);
+                    source.SetFloat("_TileSize",7);
+                }
                 var group=host.AddComponent<LODGroup>();
                 var levels=new LOD[2];
                 for(int l=0;l<2;l++)
@@ -59,7 +68,9 @@ namespace Game.Tests
                                 group.ForceLOD(l);
                                 yield return null;
                                 var scene=levels[l].renderers[0].sharedMaterial;
-                                Assert.AreEqual(scene.GetVector("_Tile"),mat.GetVector("_Tile"));
+                                Assert.AreSame(source.shader,mat.shader);
+                                if(pbr) Assert.AreEqual(scene.GetVector("_Tile"),mat.GetVector("_Tile"));
+                                else Assert.AreEqual(7f,mat.GetFloat("_TileSize"));
                                 var row=(Texture2D)mat.GetTexture("_KtlMasks");
                                 Assert.AreSame(row,scene.GetTexture("_KtlMasks"));
                                 CollectionAssert.AreEqual(KtlProbeMethods.Call<byte[]>("SceneMasks",id),row.GetRawTextureData());
