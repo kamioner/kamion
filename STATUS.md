@@ -9107,3 +9107,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m p
 
 Po korekcie 93 kafli różnice szwów 99 → 0 na 655 parach, 0 zmian pomiarów. Offline 318/318. Razem 196297468 B.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_ktl_gaps.py tests/gis/test_ktl_seam_q405.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+KTL S25. Testy 87/87, raport i dowody skopiowane. Lider sprawdza kod 4 i dwa obce pliki bez wpisów.
+Dalej: Get-Content -Encoding utf8 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-luki-s25\WYNIKI.md'
