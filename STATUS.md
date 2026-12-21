@@ -9125,3 +9125,6 @@ Dalej git show 764a752299:game/Assets/_Project/World/Runtime/Procedural/KtlCover
 
 Q5-10. Generator odczytał 2 × 513 masek RGBA z 16 High GLB.
 Dalej git -C artifacts/codex-ktl-q5-10-s25/copy diff --check
+
+Q5-10. WorldPBR High i KtlCover na kopii, wagi ograniczone do pierwszej działki.
+Dalej git -C artifacts/codex-ktl-q5-10-s25/copy apply --reverse --check ../seam.patch
