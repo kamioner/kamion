@@ -215,10 +215,14 @@ namespace TileLab
             cam.transform.position=new Vector3(0,130,0);
             for(int i=0;i<90;i++) { yield return null; Sample(); }
             using var gc=Unity.Profiling.ProfilerRecorder.StartNew(Unity.Profiling.ProfilerCategory.Memory,"GC Allocated In Frame");
-            int step=0;
+            int collections=GC.CollectionCount(0);
+            long mainBytes=GC.GetAllocatedBytesForCurrentThread();
+            int slowFrames=0;
+            bool finished=false;
             var checkedTiles=new HashSet<int>();
             var contacts=new List<string>{"retired,current,old_hit,live_hit"};
             double start=Time.realtimeSinceStartupAsDouble;
+            double deadline=start+120; // WORKING_VALUE seconds
             // WORKING_VALUE accelerated camera path. Wait 80 m before an unready boundary.
             for(int distance=0;distance<=12288;)
             {
@@ -249,24 +253,28 @@ namespace TileLab
                 double now=Time.realtimeSinceStartupAsDouble;
                 long bytes=UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong();
                 frames.Add(((now-start)*1000,bytes,gc.Valid && gc.Count>0 ? gc.LastValue : -1,stream.Policy.Current,next,state));
-                step++;
+                if (now-start>.1) slowFrames++;
                 start=now;
                 bool stopped=distance>=next*2048-1104 && state!=TileState.Ready;
                 Sample(stopped,stopped ? frames[frames.Count-1].ms : 0);
                 if(!stopped) distance+=8;
-                if(step>=12000 || stream.Policy.IsUnavailable(next)) break;
+                finished=distance>12288;
+                if(now>=deadline || stream.Policy.IsUnavailable(next)) break;
             }
             for(int i=0;i<600 && stream.Policy.Current!=6;i++) { yield return null; Sample(); }
             if (!inspect)
             {
+                mainBytes=GC.GetAllocatedBytesForCurrentThread()-mainBytes;
+                collections=GC.CollectionCount(0)-collections;
                 double peak=0,wait=0;
-                int hitches=0,holds=0;
+                int hitches=0,holds=0,overBudget=0;
                 using var output=File.CreateText(Path.Combine(folder,"publication.csv"));
                 output.WriteLine("frame,publication_ms,stopped,wait_ms");
                 foreach(var f in publication)
                 {
                     output.WriteLine(FormattableString.Invariant($"{f.frame},{f.ms:F6},{f.stopped},{f.wait:F4}"));
                     peak=Math.Max(peak,f.ms);
+                    if(f.ms>KtlFrame.LimitMs) overBudget++;
                     if(f.ms>100) hitches++;
                     if(f.stopped) holds++;
                     wait+=f.wait;
@@ -274,10 +282,10 @@ namespace TileLab
                 using var times=File.CreateText(Path.Combine(folder,"ready.csv"));
                 times.WriteLine("tile,load_to_ready_ms");
                 foreach(var t in latency) times.WriteLine(FormattableString.Invariant($"{t.id},{t.ms:F4}"));
-                bool pass=peak>0 && peak<=KtlFrame.LimitMs && hitches==0 && ready.Count==6 &&
+                bool pass=finished && slowFrames==0 && peak>0 && peak<=KtlFrame.LimitMs && hitches==0 && ready.Count==6 &&
                     latency.Count==6 && stream.UnloadCount==5 && stream.Policy.Current==6;
                 File.WriteAllText(Path.Combine(folder,"gate.txt"),FormattableString.Invariant(
-                    $"pass={pass} max_ms={peak:F6} over100={hitches} stopped_frames={holds} wait_ms={wait:F4}"));
+                    $"pass={pass} max_ms={peak:F6} over100={hitches} stopped_frames={holds} wait_ms={wait:F4} over_budget={overBudget} drive_over100={slowFrames} finished={finished} gc0={collections} main_alloc_bytes={mainBytes}"));
             }
             if(inspect) File.WriteAllLines(Path.Combine(folder,"unload.csv"),contacts);
             if(inspect) File.WriteAllLines(Path.Combine(folder,"cameras.txt"),shots);

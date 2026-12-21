@@ -9134,3 +9134,6 @@ Następny krok: Get-Content game/Assets/_Project/World/Runtime/Procedural/KtlRoo
 
 Q6-08 | NMT 64 → 16 płatów na partię w streamingu, budynki do 1024 trójkątów na siatkę (WORKING_VALUE). Osobne kroki publikacji i kolizji.
 Następny krok: uv run --project tools/worldgen pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+Q6-08 | GIS 77/77, Roslyn player/editor i oba zestawy KtlFactory skompilowane. Sonda liczy GC0, alokacje wątku głównego, pełne klatki >100 ms i przekroczenia budżetu publikacji.
+Następny krok: git log -1 --oneline -- artifacts/q520/lab.ps1 game/Assets/_Project/World/Runtime/Procedural/SceneContact.cs
