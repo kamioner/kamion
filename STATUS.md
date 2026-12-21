@@ -9122,3 +9122,6 @@ Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-o
 
 Q5-10. Brak KtlRoot w HEAD. Baza łatki 764a752299 Q5-05, sprawdzono Q5-04–07.
 Dalej git show 764a752299:game/Assets/_Project/World/Runtime/Procedural/KtlCover.cs
+
+Q5-10. Generator odczytał 2 × 513 masek RGBA z 16 High GLB.
+Dalej git -C artifacts/codex-ktl-q5-10-s25/copy diff --check
