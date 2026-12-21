@@ -9137,3 +9137,6 @@ Dalej: pwsh artifacts/codex-ktl-q6-16-s25/lab.ps1
 
 Q6-16: import i build Win64 OK, po powtórzeniu z widocznym oknem obejrzano road i near. Zamrożono near, 109-078 ok. 334 m, dodano zoom diagnostyczny.
 Dalej: pwsh artifacts/codex-ktl-q6-16-s25/lab.ps1 before 3
+
+Q6-16: warianty gospodarcze, wnęki i cokół, piętra z BDOT, test spadku i pochodzenia wysokości. Baza zoom potwierdza dom na 109-078.
+Dalej: pwsh artifacts/codex-ktl-q6-16-s25/lab.ps1 after 2

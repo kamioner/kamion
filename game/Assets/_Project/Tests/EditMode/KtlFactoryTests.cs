@@ -78,6 +78,19 @@ namespace Game.Tests
         }
 
         [Test]
+        public void VillagePreservesSlopeAndOnlyInfersStoreysFromTaggedHeight()
+        {
+            var probe=Type.GetType("TileLab.Village, TileLab",true).GetMethod("ProbeStoreys");
+            var result=(int[])probe.Invoke(null,new object[]{true});
+            Assert.AreEqual(2,result[0]);
+            Assert.AreEqual(8,result[1]);
+            Assert.AreEqual(1,result[2]);
+            Assert.GreaterOrEqual(result[3],4);
+            Assert.AreEqual(1,result[4]);
+            CollectionAssert.AreEqual(new[]{1,4,1,0,1},(int[])probe.Invoke(null,new object[]{false}));
+        }
+
+        [Test]
         public void VillageFitsMeasuredEnvelopeAndSlope()
         {
             var village=Type.GetType("TileLab.Village, TileLab",true);
