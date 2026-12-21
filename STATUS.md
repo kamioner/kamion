@@ -9199,3 +9199,6 @@ Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typolo
 
 Szwy 19–23 zgodne dla 21 przecięć, 4 par tras oraz 4 × 2049 próbek NMT. Dowód w seams.log.
 Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+79 PASS w czterech zestawach budżetowych i test_podlasie_seams_s25, 4 PASS w nowym teście szwów. GIS 3/3, bez Unity i zapisów generated w repo.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_grajewo_corridor.py
