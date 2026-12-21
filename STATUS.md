@@ -9061,3 +9061,6 @@ Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd t
 
 Po uwzględnieniu UTF-16 i preflight 3418 BLOCKED z logów. 3818 pełnych, 4025 SHA zgodnych, 42 karty gotowe, test łańcucha OK.
 Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-etap3-dane-s25/first.txt
+
+Etap 3 — 3818/4136 pełne, 318 BLOCKED. 10/10 eksportów, 77 testów, 4025 SHA OK. Kolejka 10+auto2 i 32 później. Raport artifacts/codex-etap3-dane-s25/WYNIKI.md.
+Dalej: (Get-ChildItem F:/kamion-archiwum/ktl-podlasie/*.ktl).Count
