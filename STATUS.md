@@ -9068,3 +9068,4 @@ Dalej dla lidera przed zbiorczym odbiorem D107: pwsh scripts/unity-slot.ps1 -Acq
 - Następny krok dla lidera: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-petla-oferty-s25` i przy odbiorze D107 uruchomić `NavTripTests` + `Petla*` w Unity oraz sprawdzić pełny przejazd i rozładunek jednej z 5 ofert.
 
 KTL eksport2-002 | 100 unikalnych, 0 plików przed. Lokalny retry działa, brak pełnego scalenia planu i Q4-08. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-dane-s25\retry.py" --list-file "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-002-s25\tiles.txt" --out F:\kamion-archiwum\ktl-podlasie
+KTL eksport2-002 | Przerwano po 22 OK i 3 BLOCKED, NaN w footprints, przed manifestem. Dalej Get-Content tools/worldgen/ktl/export_batch.py
