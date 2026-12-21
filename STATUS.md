@@ -1,7 +1,8 @@
 # codex-ktl-eksport2-029-s25 — eksport KTL etapu 3, partia 029 (run 2, dane uzupełnione 20.12)
 
 - Krok 1 (preflight, 2026-12-21): HEAD `f6f4923b6a` zawiera scalenia kart q4-01..q4-09 i `codex-etap3-dane-s25` (97908d6f14); biblioteka `tools/worldgen/ktl/` = poprawiona wersja (`schema.py` 5ba2b4a09fc5, `export_batch.py` d347f71df680, GENERATOR_VERSION=2, LIBRARY_VERSION=1) — `git diff HEAD codex-etap3-plan-s25` pokazuje tylko przewagę HEAD, scalanie niepotrzebne. `tiles.txt` (main artifacts, 100 kafli, 0 duplikatów) — żaden kafel nie ma jeszcze `.ktl` na `F:\kamion-archiwum\ktl-podlasie`. Deps lz4 4.4.5 są w `artifacts/codex-etap3-plan-s25/deps` i `artifacts/codex-ktl-q4-05-s25/deps`. `retry.py` + `extended.csv` + `extra.json` w `artifacts/codex-etap3-dane-s25`. `check_offline.py` brak w `tools/worldgen/ktl/` → kontrola bezpośrednio przez `schema.decode`.
-- NASTĘPNY KROK: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-dane-s25\retry.py" --list-file "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-029-s25\tiles.txt" --out F:\kamion-archiwum\ktl-podlasie` (cwd=worktree, stdout -> export.log, pierwszy plan)
+- Krok 2 (2026-12-21 ~10:53): eksport retry.py uruchomiony na pierwszym planie (process 1e598c75, run-export.sh -> export.log w main artifacts). Widoczne BLOCKED z powodem nodata (m.in. podlaskie-104-055 — wylosowany do kontroli, bedzie trzeba podmienic na inny OK z partii). Czekam na OK/BLOCKED i podsumowanie last-run.json.
+- NASTĘPNY KROK: po zakonczeniu eksportu kontrola 3 kafli przez schema.decode (sekcje 1,2,3,4,5,7) + SHA-256 vs manifest (verify3.py), potem pytest budzetowy, WYNIKI.md.
 
 ---
 
