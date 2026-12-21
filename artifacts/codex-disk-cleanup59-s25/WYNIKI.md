@@ -1,0 +1,255 @@
+# Przegląd C, D i E z 21.12.2026
+Porównanie z main 5deeef151d. Spośród 55 zakończonych katalogów 54 są zarejestrowane i niescalone, jeden jest osierocony. Brak kandydatów do rmwt. Pominięto aktywne zlecenia, kolejki i wyłączenia właściciela.
+## Wolne miejsce przed pracą
+- C 314.659 GB
+- D 162.763 GB
+- E 259.163 GB
+## Największe katalogi przed pracą
+Rozmiary logiczne w GB bez junctionów. Uwzględniono fizyczne cele aliasów C, D i E. Brak game/Library, game/Temp i game/obj w badanych 55 katalogach. Na D nie znaleziono kamion-archive ani kamion-backup.
+### wt
+- 8.7054 GB · REPO\.claude\worktrees\codex-ktl-q4-08-s25
+- 7.3853 GB · REPO\.claude\worktrees\tile-dk65-grajewo-22-s25
+- 6.8945 GB · REPO\.claude\worktrees\tile-dk65-grajewo-23-s25
+- 6.7366 GB · C:\kamion-wt\codex-petla-fix-01-s25
+- 6.2693 GB · D:\kamion-wt\codex-audyt-k02-sprzatanie-s25
+- 6.2438 GB · REPO\.claude\worktrees\codex-ktl-eksport-036-s25
+- 6.2438 GB · REPO\.claude\worktrees\codex-ktl-eksport-040-s25
+- 6.2437 GB · REPO\.claude\worktrees\codex-ktl-eksport-039-s25
+- 6.2437 GB · REPO\.claude\worktrees\codex-ktl-eksport-038-s25
+- 6.2437 GB · REPO\.claude\worktrees\codex-ktl-eksport-035-s25
+- 6.2437 GB · REPO\.claude\worktrees\codex-ktl-eksport-031-s25
+- 6.2437 GB · REPO\.claude\worktrees\codex-ktl-eksport-037-s25
+- 6.2437 GB · REPO\.claude\worktrees\codex-ktl-eksport-033-s25
+- 6.2437 GB · REPO\.claude\worktrees\codex-ktl-eksport-032-s25
+- 6.2437 GB · REPO\.claude\worktrees\codex-ktl-eksport-034-s25
+- 6.2437 GB · REPO\.claude\worktrees\codex-ktl-eksport-042-s25
+- 6.2257 GB · REPO\.claude\worktrees\codex-ktl-eksport-030-s25
+- 6.2254 GB · E:\kamion-wt\codex-ktl-eksport-027-s25
+- 6.1999 GB · REPO\.claude\worktrees\codex-ktl-eksport-016-s25
+- 6.1998 GB · REPO\.claude\worktrees\codex-ktl-eksport-020-s25
+- 6.1998 GB · REPO\.claude\worktrees\codex-ktl-eksport-009-s25
+- 6.1998 GB · REPO\.claude\worktrees\codex-ktl-eksport-003-s25
+- 6.1996 GB · REPO\.claude\worktrees\codex-ktl-eksport-012-s25
+- 6.1996 GB · REPO\.claude\worktrees\codex-ktl-eksport-014-s25
+- 6.1996 GB · REPO\.claude\worktrees\codex-ktl-eksport-018-s25
+- 6.1996 GB · C:\kamion-wt\codex-ktl-eksport-006-s25
+- 6.1345 GB · REPO\.claude\worktrees\codex-g121-b9712-s25
+- 6.1314 GB · C:\kamion-wt\codex-etap3-plan-s25
+- 6.1299 GB · D:\kamion-wt\codex-game-triage122-s25
+- 6.1297 GB · REPO\.claude\worktrees\codex-ktl-eksport-002-s25
+### artifacts
+- 0.3666 GB · REPO\artifacts\codex-ktl-q4-05-s25
+- 0.2087 GB · REPO\artifacts\codex-truck-merge-s25
+- 0.203 GB · REPO\artifacts\codex-odbior-g39-g41-s25
+- 0.1985 GB · REPO\artifacts\neon-farfield-s24
+- 0.1978 GB · REPO\artifacts\codex-b268-s25
+- 0.1957 GB · REPO\artifacts\codex-odbior-g45-g47-s25
+- 0.1925 GB · REPO\artifacts\codex-b975-s25
+- 0.1888 GB · REPO\artifacts\codex-odbior-g42-g44-s25
+- 0.1876 GB · REPO\artifacts\codex-odbior-g48-g50-s25
+- 0.1862 GB · REPO\artifacts\codex-pc-low-ab-s25
+- 0.1855 GB · REPO\artifacts\codex-odbior-g51-g53-s25
+- 0.1809 GB · REPO\artifacts\codex-odbior-g36-g38-s25
+- 0.1788 GB · REPO\artifacts\codex-b978-s25
+- 0.1751 GB · REPO\artifacts\codex-odbior-g21-s25
+- 0.1746 GB · REPO\artifacts\codex-backlog-r305-s25
+- 0.1738 GB · REPO\artifacts\codex-dash-items-s24
+- 0.1716 GB · REPO\artifacts\codex-g5-opor-s25
+- 0.1716 GB · REPO\artifacts\neon-tykocin-facades-s24
+- 0.1705 GB · REPO\artifacts\neon-bales-s24
+- 0.1701 GB · REPO\artifacts\odbior-bialystok-dojlidy-izabelin-s25
+- 0.1683 GB · REPO\artifacts\codex-b073-tyre-s25
+- 0.1663 GB · REPO\artifacts\codex-low-trees-s25
+- 0.1582 GB · REPO\artifacts\agy-garden-var-s24
+- 0.1551 GB · REPO\artifacts\codex-petla-launcher-s25
+- 0.1542 GB · REPO\artifacts\mistral-review-w20-vqa-s25
+- 0.1536 GB · REPO\artifacts\codex-ktl-jakosc3-s25
+- 0.1515 GB · REPO\artifacts\codex-cab-critic2-s25
+- 0.142 GB · REPO\artifacts\codex-backlog-r211-s25
+- 0.1396 GB · REPO\artifacts\codex-b078-amt-s25
+- 0.138 GB · REPO\artifacts\agy-clouds-s24
+## Niescalone gałęzie z katalogami i statusem końcowym
+- codex-g121-b9712-s25 (exit=0)
+- codex-g50-b2609-s25 (exit=0)
+- codex-g51-b2701-s25 (exit=0)
+- codex-g51-b2702-s25 (exit=0)
+- codex-g51-b2715-s25 (exit=0)
+- codex-g54-b3001-s25 (exit=0)
+- codex-g56-b3207-s25 (exit=0)
+- codex-g56-b3210-s25 (exit=0)
+- codex-g56-b3214-s25 (exit=0)
+- codex-game-triage126-s25 (exit=0)
+- codex-ktl-20-ktl_gate-s25 (exit=0)
+- codex-ktl-eksport-002-s25 (exit=0)
+- codex-ktl-eksport-003-s25 (exit=0)
+- codex-ktl-eksport-004-s25 (exit=0)
+- codex-ktl-eksport-007-s25 (exit=0)
+- codex-ktl-eksport-008-s25 (exit=0)
+- codex-ktl-eksport-009-s25 (exit=0)
+- codex-ktl-eksport-010-s25 (exit=0)
+- codex-ktl-eksport-012-s25 (exit=0)
+- codex-ktl-eksport-014-s25 (exit=0)
+- codex-ktl-eksport-016-s25 (exit=0)
+- codex-ktl-eksport-018-s25 (exit=0)
+- codex-ktl-eksport-020-s25 (exit=0)
+- codex-ktl-eksport-030-s25 (exit=0)
+- codex-ktl-eksport-031-s25 (exit=0)
+- codex-ktl-eksport-032-s25 (exit=0)
+- codex-ktl-eksport-033-s25 (exit=0)
+- codex-ktl-eksport-034-s25 (exit=0)
+- codex-ktl-eksport-035-s25 (exit=0)
+- codex-ktl-eksport-036-s25 (exit=0)
+- codex-ktl-eksport-037-s25 (exit=0)
+- codex-ktl-eksport-038-s25 (exit=0)
+- codex-ktl-eksport-039-s25 (exit=0)
+- codex-ktl-eksport-040-s25 (exit=0)
+- codex-ktl-eksport-042-s25 (exit=0)
+- codex-ktl-q4-08-s25 (exit=0)
+- tile-dk65-grajewo-22-s25 (exit=0)
+- tile-dk65-grajewo-23-s25 (exit=3)
+- codex-audyt-k02-sprzatanie-s25 (exit=0)
+- codex-g56-b3201-s25 (exit=0)
+- codex-g91-b6703-s25 (exit=0)
+- codex-game-triage122-s25 (exit=0)
+- codex-ktl-eksport-001-s25 (exit=0)
+- codex-post12-integ3-s25 (exit=0)
+- codex-post12-integ4-s25 (exit=0)
+- codex-g11-polskie-nazwy-s25 (exit=0)
+- codex-g71-b4703-s25 (exit=0)
+- codex-ktl-eksport-027-s25 (exit=0)
+- codex-etap3-plan-s25 (exit=0)
+- codex-g63-b3903-s25 (exit=0)
+- codex-g63-b3907-s25 (exit=0)
+- codex-g70-b4614-s25 (exit=0)
+- codex-g80-b5601-s25 (exit=0)
+- codex-ktl-eksport-006-s25 (exit=0)
+- codex-petla-fix-01-s25 (exit=0)
+## Pozostałe niescalone gałęzie ze statusem exit poza powyższą listą
+Łącznie 171 poza wyłączeniami. Kod zakończenia nie przesądza o odbiorze wyniku.
+- codex-b092-s25 exit=0
+- codex-b092fix-s25 exit=0
+- codex-b103-s25 exit=0
+- codex-b106-s25 exit=0
+- codex-b113-s25 exit=0
+- codex-b113fix-s25 exit=0
+- codex-b116-s25 exit=0
+- codex-b116fix-s25 exit=0
+- codex-b131-s25 exit=0
+- codex-b134-s25 exit=0
+- codex-b135-s25 exit=0
+- codex-b135fix-s25 exit=0
+- codex-b136-s25 exit=0
+- codex-b136fix-s25 exit=0
+- codex-b137-s25 exit=0
+- codex-b137fix-s25 exit=0
+- codex-b138-s25 exit=0
+- codex-b139-s25 exit=0
+- codex-b141-s25 exit=0
+- codex-b142-s25 exit=0
+- codex-b144-s25 exit=0
+- codex-b146-s25 exit=0
+- codex-b147-s25 exit=0
+- codex-b152-s25 exit=0
+- codex-b153-s25 exit=0
+- codex-b154-s25 exit=0
+- codex-b155-s25 exit=0
+- codex-b155fix-s25 exit=0
+- codex-b156-s25 exit=0
+- codex-b156fix-s25 exit=0
+- codex-b157-s25 exit=0
+- codex-b157fix-s25 exit=0
+- codex-b158-s25 exit=0
+- codex-b158fix-s25 exit=0
+- codex-b162-s25 exit=0
+- codex-b163-s25 exit=0
+- codex-b165-s25 exit=0
+- codex-b165fix-s25 exit=0
+- codex-b167-s25 exit=0
+- codex-b168-s25 exit=0
+- codex-b169-s25 exit=0
+- codex-b169fix-s25 exit=0
+- codex-b170-s25 exit=0
+- codex-b171-s25 exit=0
+- codex-b171fix-s25 exit=0
+- codex-b172-s25 exit=0
+- codex-b173-s25 exit=0
+- codex-b174-s25 exit=0
+- codex-b175-s25 exit=0
+- codex-b176-s25 exit=0
+- codex-b177-s25 exit=0
+- codex-b181-s25 exit=0
+- codex-b186-s25 exit=0
+- codex-b188-s25 exit=0
+- codex-b189-s25 exit=0
+- codex-b189fix-s25 exit=0
+- codex-b190-s25 exit=0
+- codex-b191-s25 exit=0
+- codex-b192-s25 exit=0
+- codex-b193-s25 exit=0
+- codex-b194-s25 exit=0
+- codex-b195-s25 exit=0
+- codex-b195fix-s25 exit=0
+- codex-b196-s25 exit=0
+- codex-b197-s25 exit=0
+- codex-b198-s25 exit=0
+- codex-b199-s25 exit=0
+- codex-b199fix-s25 exit=0
+- codex-b200-s25 exit=0
+- codex-b201-s25 exit=0
+- codex-b206-s25 exit=0
+- codex-b207-s25 exit=0
+- codex-b208-s25 exit=0
+- codex-b209-s25 exit=0
+- codex-b210-s25 exit=0
+- codex-b211-s25 exit=0
+- codex-b212-s25 exit=0
+- codex-b213-s25 exit=0
+- codex-b229-s25 exit=0
+- codex-b231-s25 exit=0
+- codex-b234-s25 exit=0
+- codex-b239-s25 exit=0
+- codex-b240-s25 exit=0
+- codex-b241-s25 exit=0
+- codex-b243-s25 exit=0
+- codex-b246-s25 exit=0
+- codex-b247-s25 exit=0
+- codex-b249-s25 exit=0
+- codex-b250-s25 exit=0
+- codex-b252-s25 exit=0
+- codex-b254-s25 exit=0
+- codex-b255-s25 exit=0
+- codex-b256-s25 exit=0
+- codex-b257-s25 exit=0
+- codex-b258-s25 exit=0
+- codex-b259-s25 exit=0
+- codex-b260-s25 exit=0
+- codex-b261-s25 exit=0
+- codex-b262-s25 exit=0
+- codex-b263-s25 exit=0
+- codex-b264-s25 exit=0
+- codex-b266-s25 exit=0
+- codex-b267-s25 exit=0
+- codex-b268-s25 exit=0
+- codex-b269-s25 exit=0
+- codex-b270-s25 exit=0
+- codex-b271-s25 exit=0
+- codex-b272-s25 exit=0
+- codex-b455-s25 exit=0
+- codex-b549-s25 exit=0
+- codex-b551-s25 exit=0
+- codex-b556-s25 exit=0
+- codex-post12-integ-s25 exit=0
+- codex-post12-integ2-s25 exit=0
+- mistral-review-integration2-s25 exit=0
+- mistral-review-w20-vqa-s25 exit=0
+## Wynik i ograniczenia
+Usunięte worktree, gałęzie i katalogi: 0. Odzysk potwierdzony na każdym dysku 0 GB. git worktree prune -n nie wskazał wpisów. Nie uruchamiano rmwt ani właściwego prune.
+Jedyny osierocony katalog C pod .claude/worktrees/codex-game-triage126-s25 (483 346 342 B, exit=0) pozostał. Automatyczna kontrola odrzuciła polecenie usunięcia z komunikatem blocked by policy. Gałąź 50264e17dd niescalona. Trzy różnice względem niej skopiowano i sprawdzono SHA-256 w artifacts/codex-disk-cleanup59-s25/rescue/codex-game-triage126-s25 (HANDOVER.md, STATUS.md, scripts/cli-jobs/start-job.ps1).
+uv cache prune nie znalazł zbędnych wpisów. W 54 zakończonych zarejestrowanych worktree brak __pycache__ i .pytest_cache. W 4191 zbadanych katalogach artefaktów brak cli-try*.log powyżej 50 MB. Bez zmian gry, Unity, testów GIS i wizualnych.
+## Pomiar po pracy
+Zmiana wolnego miejsca obejmuje inne procesy. Jednostka GB to miliard bajtów.
+- C 314.66 GB, zmiana 0.001 GB
+- D 162.756 GB, zmiana -0.007 GB
+- E 259.163 GB, zmiana 0 GB
+## Decyzja lidera
+Sprawdzić trzy różnice w rescue i rozstrzygnąć usunięcie osieroconego katalogu. Zacząć odbiór od codex-ktl-q4-08-s25 i tile-dk65-grajewo-22-s25. Po integracji ponowić kontrolę statusów i przodków. tile-dk65-grajewo-23-s25 wymaga wyjaśnienia exit=3.
