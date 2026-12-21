@@ -86,3 +86,5 @@ Trzy scalone worktree mają łącznie 78 nieśledzonych plików .meta. Przed usu
 Rozmiary logiczne bez punktów ponownej analizy. Aliasy policzono według lokalizacji fizycznej. D:\kamion-archive i D:\kamion-backup nie istnieją. Kopie 78 plików .meta w meta/ przy raporcie centralnym zweryfikowano przez SHA-256.
 
 Usunięto D:\kamion-wt\codex-ktl-q7-08-s25 — 12821875676 B. Gałąź zachowana.
+
+Usunięto E:\kamion-wt\codex-ktl-q8-08-s25 — 15387606330 B. Gałąź zachowana.
