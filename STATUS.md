@@ -9131,3 +9131,6 @@ Q5-14 WIP: pytest 77/77, 25 próbek KTL, 27 odcinków, 135 zmienionych tekseli. 
 
 Q6-10 | Q5-20: obejrzano sześć kadrów High, widoczny styk. Brak zmian Q5-20 na bazie 3e33bf7237, zgłoszono liderowi.
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ktl-q6-10-s25
+
+Q6-10 | Win64 High oba kafle 0/2 powiązań. Scena Kamion/World Surface bez _GROUNDMASKS, KTL URP/Lit. Slot zwolniony.
+Następny krok: rg -n _GroundMasks game/Assets -g '*.shader'
