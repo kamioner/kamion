@@ -21,7 +21,7 @@ namespace TileLab
             var cells=new List<BuildingJobs.Opening>();
             for (int i=0; i<count; i++)
             {
-                if (i%128==127) yield return null; // WORKING_VALUE
+                if (i%32==31) yield return null; // WORKING_VALUE
                 int flags=r.ReadByte();
                 Require(flags<=3);
                 bool wide=(flags&1)!=0;
@@ -58,6 +58,7 @@ namespace TileLab
                 houses.Add(house);
             }
             End(r);
+            yield return null;
             if (houses.Count==0) yield break;
             const Allocator alloc=Allocator.Persistent;
             using var buildings=new NativeArray<BuildingJobs.House>(houses.ToArray(),alloc);
@@ -81,7 +82,7 @@ namespace TileLab
             var batches=new List<Geometry>[8];
             for (int index=0;index<tris.Length;index++)
             {
-                if ((index & 2047)==2047) yield return null; // WORKING_VALUE
+                if ((index & 511)==511) yield return null; // WORKING_VALUE
                 var t=tris[index];
                 // At a ridge cut, distinct elevations can round to the same EN point.
                 if (t.Material==1 || t.Material==7)
@@ -141,6 +142,8 @@ namespace TileLab
         {
             var regionId=GetComponent<Game.World.WorldRegionRoot>().regionId;
             if (edges.Count==0) yield break;
+            var roadMaterial=Surface("Asphalt",new Color(.26f,.26f,.25f));
+            var gravelMaterial=Surface("Gravel",new Color(.50f,.46f,.40f));
             var pavement=new Geometry();
             var gravel=new Geometry();
             var parts=new List<ContactStrip.Part>();
@@ -238,13 +241,21 @@ namespace TileLab
                         }
                         (previous,current)=(current,previous);
                     }
+                    if (pavement.points.Count>=4096) // WORKING_VALUE, complete segments only
+                    {
+                        yield return null;
+                        Publish(pavement,roadMaterial);
+                        yield return null;
+                        Publish(gravel,gravelMaterial);
+                        yield return null;
+                    }
                     parts.Add(new ContactStrip.Part((ulong)parts.Count,0,profile));
                     a=b;
                 }
                 Require(profiles==null || segment==profiles.Count);
             }
             Require(parts.Count>0);
-            contact=new ContactStrip(parts.ToArray());
+            foreach (var _ in Prepare(()=>contact=new ContactStrip(parts.ToArray()))) yield return null;
             yield return null;
             var contactMesh=contact.PrepareMesh();
             Require(contactMesh);
@@ -252,11 +263,10 @@ namespace TileLab
             foreach (var step in Cook(contactMesh)) yield return step;
             yield return null;
             contact.Attach(gameObject,Array.Empty<BoxCollider>(),Vector3.zero,0);
-            var asphalt=Surface("Asphalt",new Color(.26f,.26f,.25f));
             yield return null;
-            Publish(pavement,asphalt);
+            Publish(pavement,roadMaterial);
             yield return null;
-            Publish(gravel,Surface("Gravel",new Color(.50f,.46f,.40f)));
+            Publish(gravel,gravelMaterial);
             if (regionId=="podlaskie-090-108")
             {
                 var lips=new Geometry();
@@ -289,9 +299,11 @@ namespace TileLab
                 }
                 for (int k=0;k<16;k++) contour.Add(new JunctionJobs.Edge { A=At(k), B=At((k+1)%16) });
                 junctions.Junction(contour);
-                if (++aprons%16==0) yield return null; // WORKING_VALUE
+                if (junctions.points.Count>=3072) // WORKING_VALUE
+                    foreach (var step in Solid(junctions,roadMaterial)) yield return step;
+                if (++aprons%4==0) yield return null; // WORKING_VALUE
             }
-            foreach (var step in Solid(junctions,asphalt)) yield return step;
+            foreach (var step in Solid(junctions,roadMaterial)) yield return step;
         }
     }
 }
