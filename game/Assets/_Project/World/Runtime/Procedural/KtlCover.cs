@@ -214,6 +214,7 @@ namespace TileLab
                 byte kind = r.ReadByte();
                 r.ReadByte(); // priority resolved offline
                 var color = Albedo(kind,source,r.ReadUInt16());
+                if (kind==5) color=new Color32(61,65,48,255);
                 var crowns=kind==2 ? Canopy() : null;
                 int rings = r.ReadInt32();
                 Require(rings > 0);
@@ -273,6 +274,19 @@ namespace TileLab
             }
             End(r);
             Require(filled==Side*Side);
+            // WORKING_VALUE damp soil beneath the opaque surface and across the bank.
+            // Avoid a second blue outline from the lower resolution cover mip chain.
+            if (!water.Empty)
+            for (int j=0;j<Side;j++)
+            for (int i=0;i<Side;i++)
+            {
+                double dry=water.BankFraction((i+.5)*Step,(j+.5)*Step);
+                if (dry>=1) continue;
+                int index=j*Side+i;
+                var c=pixels[index];
+                byte Mix(int wet,int land)=>(byte)(wet+(land-wet)*dry);
+                pixels[index]=new Color32(Mix(61,c.r),Mix(65,c.g),Mix(48,c.b),255);
+            }
         }
     }
 }

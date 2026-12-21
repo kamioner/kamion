@@ -40,6 +40,86 @@ namespace TileLab
         public bool Empty { get; private set; } = true;
         public double Area { get; private set; }
         public double Perimeter { get; private set; }
+        // Index original shores only. Clipping a lake to a tile does not create land.
+        // Coordinates in section units. WORKING_VALUE wet margin 2 m.
+        const int Margin=50;
+        readonly Dictionary<int,List<(int x,int y,int u,int v)>> shores=new();
+
+        // Dense NMT border nodes are 50 units apart. Interpolate between
+        // identical knots even when the two tiles have different scan rows.
+        readonly List<(int side,int low,int high)> cuts=new();
+        double Profile(double x,double y)
+        {
+            int side=x==0 ? 0 : x==51200 ? 1 : y==0 ? 2 : y==51200 ? 3 : -1;
+            if (side<0) return BankFraction(x,y);
+            double p=side<2 ? y : x;
+            foreach (var cut in cuts)
+            {
+                if (cut.side!=side || p<cut.low || p>cut.high) continue;
+                double a=Math.Max(cut.low,Math.Floor(p/50)*50);
+                double b=Math.Min(cut.high,Math.Ceiling(p/50)*50);
+                double Weight(double q) => Math.Min(1,Math.Min(
+                    cut.low==0 ? 1 : (q-cut.low)/Margin,
+                    cut.high==51200 ? 1 : (cut.high-q)/Margin));
+                return a==b ? Weight(p) : Weight(a)+(Weight(b)-Weight(a))*(p-a)/(b-a);
+            }
+            return BankFraction(x,y);
+        }
+        void IndexShore(int x,int y,int u,int v)
+        {
+            if (x==u && y==v) return;
+            if (x==u && (x==0 || x==51200))
+            {
+                cuts.Add((x==0 ? 0 : 1,Math.Min(y,v),Math.Max(y,v)));
+                return;
+            }
+            if (y==v && (y==0 || y==51200))
+            {
+                cuts.Add((y==0 ? 2 : 3,Math.Min(x,u),Math.Max(x,u)));
+                return;
+            }
+            for (int j=Math.Max(0,Math.Min(y,v)-Margin)/200;j<=Math.Min(51199,Math.Max(y,v)+Margin)/200;j++)
+            for (int i=Math.Max(0,Math.Min(x,u)-Margin)/200;i<=Math.Min(51199,Math.Max(x,u)+Margin)/200;i++)
+            {
+                int key=j*256+i;
+                if (!shores.TryGetValue(key,out var list)) shores.Add(key,list=new());
+                list.Add((x,y,u,v));
+            }
+        }
+
+        public double BankFraction(double x,double y)
+        {
+            int key=Math.Min(255,(int)y/200)*256+Math.Min(255,(int)x/200);
+            if (!shores.TryGetValue(key,out var list)) return 1;
+            double best=Margin*Margin;
+            foreach (var e in list)
+            {
+                double dx=e.u-e.x,dy=e.v-e.y,a=x-e.x,b=y-e.y;
+                double t=Math.Max(0,Math.Min(1,(a*dx+b*dy)/Math.Max(1,dx*dx+dy*dy)));
+                a-=t*dx; b-=t*dy;
+                best=Math.Min(best,a*a+b*b);
+            }
+            return Math.Sqrt(best)/Margin;
+        }
+
+        public bool ExcludesTree(float localX,float localZ)
+        {
+            double x=Math.Round((localX+1024d)*25), y=Math.Round((localZ+1024d)*25);
+            if (x<0 || x>51200 || y<0 || y>51200) return false;
+            if (BankFraction(x,y)<1) return true;
+            var row=rows[Math.Min(255,(int)y/200)];
+            if (row!=null)
+                foreach (var strip in row)
+                    if (y>=strip.Bottom && y<=strip.Top && x>=strip.Left.At(y) && x<=strip.Right.At(y)) return true;
+            return false;
+        }
+
+        Vector3 SurfacePoint(Point p)
+        {
+            // Keep the NMT plane, close the offset continuously at the actual ring.
+            return new Vector3((float)(p.x*.04-1024),(float)(p.h+Clearance*Profile(p.x,p.y)),
+                (float)(p.y*.04-1024));
+        }
         long twiceArea;
 
         public void BeginFace()
@@ -51,6 +131,7 @@ namespace TileLab
 
         public void Edge(int x,int y,int u,int v)
         {
+            IndexShore(x,y,u,v);
             twiceArea+=(long)x*v-(long)y*u;
             Perimeter+=.04*Math.Sqrt((double)(x-u)*(x-u)+(double)(y-v)*(y-v));
             if (y==v) return;
@@ -86,12 +167,12 @@ namespace TileLab
         }
 
         // Clip the actual rendered triangles, including fans along mixed LODs.
-        // Linear interpolation preserves clearance everywhere inside a triangle.
+        // A convex fan with an interior sample keeps narrow inlets above the bed.
         struct Point
         {
             public double x,y,h;
             public Point(Vector3 p) { x=(p.x+1024d)*25; y=(p.z+1024d)*25; h=p.y; }
-            public Vector3 Position => new((float)(x*.04-1024),(float)h+Clearance,(float)(y*.04-1024));
+
             public double Distance(Strip s,int plane) => plane switch {
                 0 => y-s.Bottom, 1 => s.Top-y, 2 => x-s.Left.At(y), _ => s.Right.At(y)-x
             };
@@ -153,15 +234,27 @@ namespace TileLab
                             (p,q)=(q,p);
                         }
 
-                        for (int i=1;i+1<n;i++)
+                        if (n<3) continue;
+                        var center=new Point();
+                        bool bank=false;
+                        for (int i=0;i<n;i++)
                         {
-                            var origin=p[0].Position;
-                            var u=p[i].Position-origin;
-                            var v=p[i+1].Position-origin;
+                            center.x+=p[i].x/n;
+                            center.y+=p[i].y/n;
+                            center.h+=p[i].h/n;
+                            bank |= BankFraction(p[i].x,p[i].y)<1;
+                        }
+                        var origin=SurfacePoint(bank ? center : p[0]);
+                        for (int i=bank ? 0 : 1;i<(bank ? n : n-1);i++)
+                        {
+                            var left=SurfacePoint(p[i]);
+                            var right=SurfacePoint(p[(i+1)%n]);
+                            var u=left-origin;
+                            var v=right-origin;
                             if (u.z*v.x<=u.x*v.z) continue;
                             triangles.Add(Index(origin));
-                            triangles.Add(Index(p[i].Position));
-                            triangles.Add(Index(p[i+1].Position));
+                            triangles.Add(Index(left));
+                            triangles.Add(Index(right));
                         }
                     }
                 }

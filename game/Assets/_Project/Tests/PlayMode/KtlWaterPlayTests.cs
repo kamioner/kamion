@@ -19,6 +19,7 @@ namespace Game.Tests
             try
             {
                 var root=go.GetComponent(Type.GetType("TileLab.KtlRoot, TileLab", true));
+                Assert.AreEqual(13,root.GetType().GetProperty("ShoreTreesRemoved").GetValue(root));
                 double area=0;
                 foreach (var filter in go.GetComponentsInChildren<MeshFilter>(true))
                 {
@@ -35,6 +36,7 @@ namespace Game.Tests
                         var a=v[t[i]];
                         var b=v[t[i+1]]-a;
                         var c=v[t[i+2]]-a;
+                        Assert.Greater(Vector3.Cross(b,c).y,0);
                         area+=((double)b.z*c.x-(double)b.x*c.z)*.5;
                     }
                 }

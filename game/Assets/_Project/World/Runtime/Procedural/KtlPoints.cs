@@ -104,6 +104,8 @@ namespace TileLab
             return mesh;
         }
 
+        public int ShoreTreesRemoved { get; private set; }
+
         IEnumerable<GameObject> Points(BinaryReader r,int count)
         {
             Require(Text(r,4)=="PTS1");
@@ -124,8 +126,8 @@ namespace TileLab
             for (int i=0;i<groups;i++)
             {
                 int cell=r.ReadSByte()*256+r.ReadSByte(), id=r.ReadUInt16(), size=r.ReadUInt16();
-                Require(id<n && size>0 && size<=count-matrices.Count);
-                int start=0;
+                Require(id<n && size>0 && size<=count-matrices.Count-ShoreTreesRemoved);
+                int start=matrices.Count;
                 bool high=false;
                 for (int j=0;j<size;j++)
                 {
@@ -136,8 +138,8 @@ namespace TileLab
                     Require(flags<16 && tree==lib.prototypes[id].name.StartsWith("tree_",StringComparison.Ordinal));
                     if (high!=((flags&2)!=0))
                     {
-                        if (j>start) runs.Add(new PointRenderer.PointRun(cell,id,j-start,null,high));
-                        start=j;
+                        if (matrices.Count>start) runs.Add(new PointRenderer.PointRun(cell,id,matrices.Count-start,null,high));
+                        start=matrices.Count;
                         high=!high;
                     }
                     float x=Value(r,wide)*.04f-1024,z=Value(r,wide)*.04f-1024;
@@ -151,13 +153,14 @@ namespace TileLab
                         Require(scale>0);
                     }
                     if ((flags&8)!=0) Text(r,r.ReadUInt16());
+                    if (tree && water.ExcludesTree(x,z)) { ShoreTreesRemoved++; continue; }
                     matrices.Add(Matrix4x4.TRS(new Vector3(x,y,z),Quaternion.Euler(0,yaw,lean),Vector3.one*scale));
                 }
-                runs.Add(new PointRenderer.PointRun(cell,id,size-start,null,high));
+                if (matrices.Count>start) runs.Add(new PointRenderer.PointRun(cell,id,matrices.Count-start,null,high));
             }
-            Require(matrices.Count==count);
+            Require(matrices.Count+ShoreTreesRemoved==count);
             End(r);
-            if (count==0) yield break;
+            if (matrices.Count==0) yield break;
             yield return null;
             var set=Own(PointRenderer.Build(lib,runs,matrices.ToArray()));
             gameObject.AddComponent<WorldInstances>().set=set;
