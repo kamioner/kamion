@@ -529,6 +529,7 @@ aw\derived\<kafel> /MIR` dla każdego przebudowanego kafla; przed reimportem spr
 - 22.11 01:2x (s24) :17 — 4 agentów wznowionych po limicie pracuje.
 - 22.11 :xx (s24) **Scalony monuments-s24 (ADR 0325)**: figura Zygmunta Augusta (2380 tris, kryza/korona/łańcuchy/płaszcz bez rąk — jak rzeźba; twarz toporna, w cieniu ciemna), bruk Placu Czarnieckiego: granit w romby z czerwonymi pasami (krata 2,255 m / 53,75° z ortofoto), tekstury +16,6 MB High; EditMode 1412/0. Kafle NIE synchronizowane (fala 6 przebudowuje bez tego kodu → knyszyn/tykocin do przebudowy po fali). Do usunięcia ręcznie: C:\artifacts\monuments-s24 (rendery Blendera poza repo, blokada zabezpieczeń). Pozostali: regen-wave-6, road-surface, banks-verges.
 - 22.11 :17 (s24) — 3 agentów w toku (fala 6/build #4, road-surface, banks-verges).
+- **21.12 21:08 (auto-merge)** scalono 2, pominięto 0 (konflikty).
 - **21.12 20:42 (auto-merge)** scalono 0, pominięto 0 (konflikty).
 - **21.12 20:25 (lider s25):** q8-08 PASS w labie: 0 klatek publikacji >4 ms i 0 >100 ms na trasie 12 288 m. Gałąź wyszła sprzed scalenia q7-09/18 i ma konflikt z main w KtlCover/Points/Root/Surfaces. Dodano ją do merge-skip i zlecono codex-ktl-q8-odbior-s25 (scalenie z rozwiązaniem konfliktów i odbiór potwierdzający). Po q7 łącznie: 09/13/18 TAK, 10/14/16 WARUNKOWO, 08 teraz PASS, więc oczekiwany werdykt ogólny to WARUNKOWO.
 - **21.12 20:16 (auto-merge)** scalono 0, pominięto 0 (konflikty).
