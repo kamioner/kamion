@@ -9072,3 +9072,6 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 ## codex-ktl-eksport2-004-s25 — Próba 1 przerwana na 068-089, NaN w wysokości, bez zapisu manifestu
 Następny krok: Get-Content tools/worldgen/ktl/footprints.py
+
+## codex-ktl-eksport2-004-s25 — BDOT NaN jak brak liczby kondygnacji, test 5 przypadków OK
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-dane-s25\retry.py --list-file C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-004-s25\tiles.txt --out F:\kamion-archiwum\ktl-podlasie
