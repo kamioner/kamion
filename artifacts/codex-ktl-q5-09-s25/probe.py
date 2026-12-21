@@ -35,7 +35,8 @@ def scene(region, north):
         for name, mat, v, faces in read_glb(path, {"terrain_lod2", "road_collision"}):
             e, n, z = v.T
             x, d = (e, n) if north else (-n, e)
-            tri = section(np.column_stack((x+1024, d+1024, z))[faces], .05)
+            tri = np.column_stack((x+1024, d+1024, z))[faces]
+            tri = tri[tri[:, :, 1].min(1) < 14]
             if name == "terrain_lod2":
                 ground.extend(tri)
             elif mat in SURFACE_MATS:
@@ -47,13 +48,16 @@ def scene(region, north):
 
 def tile(z, graph, north, output, replay):
     # TerrainJobs diagonal NE-SW in the north-to-south array.
-    rows = (z if north else z.T[::-1])[:2]
-    assert not rows.mask.any()
-    a, b = [np.column_stack((np.arange(1025)*2, np.full(1025, -2*i), row.data/100))
-            for i, row in enumerate(rows)]
-    cells = np.stack((a[:-1], a[1:], b[:-1], b[1:]), axis=1)
     diag = [[0, 1, 2], [1, 3, 2]] if north else [[0, 1, 3], [0, 3, 2]]
-    ground = cells[:, diag].reshape(-1, 3, 3)
+    bands = []
+    for j in range(7):
+        grid = (z if north else z.T[::-1])[j:j+2]
+        assert not grid.mask.any()
+        a, b = [np.column_stack((np.arange(1025)*2, np.full(1025, -2*(i+j)), row.data/100))
+                for i, row in enumerate(grid)]
+        cells = np.stack((a[:-1], a[1:], b[:-1], b[1:]), axis=1)
+        bands.extend(cells[:, diag].reshape(-1, 3, 3))
+    ground = np.array(bands)
     road, axes, asphalt = [], [], []
     for edge in graph["edges"]:
         kind = edge["highway"]
@@ -132,6 +136,12 @@ def run(folder, region, suffix, output, replay):
             for v in t[[0, 2]]:
                 assert np.linalg.norm(sr.reshape(-1, 3)-v, axis=1).min() < .001
         kr = np.concatenate((kr, lips))
+    # Feed the exact same triangle buffers to the .NET vehicle solver.
+    all_tri = np.concatenate((sg, sr, kg, kr))
+    for centre in ([301] if north else [49, 1624]):
+        local = all_tri[(all_tri[:, :, 0].min(1)<centre+16) & (all_tri[:, :, 0].max(1)>centre-16)]
+        local.astype("<f8").tofile(folder/f"{centre}.bin")
+    sg, sr, kg = section(sg, .05), section(sr, .05), section(kg, -.05)
     extra = sorted(set(axes + list(cuts(sa, .05)) + list(cuts(ka, -.05))))
     if replay is not None:
         old = np.loadtxt(Path(__file__).with_name(region+".csv"), skiprows=1, delimiter=",")
@@ -150,6 +160,8 @@ def run(folder, region, suffix, output, replay):
     for group in (data[:1024], data[1024:]):
         if group:
             assert np.isfinite(group).all()
+            if replay is not None:
+                assert max(max(r[-2:]) for r in group) <= .02
             print(len(group), "terrain", max(r[-2] for r in group), "worst", max(group, key=lambda r:r[-1]),
                   "fail", sum(r[-1] > .02 for r in group))
 
@@ -162,4 +174,3 @@ if __name__ == "__main__":
         run(folder, *pair, output, replay)
     output.close()
     assert replay is None or next(replay, None) is None
-

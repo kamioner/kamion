@@ -9125,3 +9125,5 @@ Q5-09: GLB low + GRF1 Q5-07. Knyszyn 7/1024 ponad 2 cm, dodatkowo 12/14. DW678 0
 Dalej: git show 36d11241af:game/Assets/_Project/World/Runtime/Procedural/KtlSurfaces.cs
 Q5-09: lokalny profil i cztery kliny pobocza. Roslyn KtlReader potwierdzil sekcje 1/4 oraz odrzucil uciete KTL. Model po: Knyszyn 0/1024 + 0/20 przekroczen.
 Dalej: git apply --check --directory=.qa artifacts/codex-ktl-q5-09-s25/contact.patch (czysta kopia fabryki)
+Q5-09: Roslyn oba zestawy symboli OK, pytest 77 PASS. PlayMode z VehicleBody.Tick i PhysX w obu kierunkach. Offline 4/4 Knyszyn bez strat, DW678 poza jezdnia traci kontakt w obu kierunkach.
+Dalej: git diff --check HEAD~1 HEAD
