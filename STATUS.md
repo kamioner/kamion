@@ -9079,3 +9079,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C
 
 Eksport zakończony, 100 OK, 0 BLOCKED, 74412186 B, 1151,09 s.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+Kontrola 100/100 SHA-256 i schema.decode zgodna. Budżety 77/77. Raport i logi w C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-006-s25.
+Lider — przegląd poprawki: git show 2ec071357b -- tools/worldgen/ktl/export_batch.py
