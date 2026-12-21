@@ -9142,3 +9142,6 @@ Dalej: .\wgpy.cmd artifacts/codex-ktl-q7-09-s25/stage.py
 
 Q7-09. Migawka Q6 4036/4036 zgodna. W labie przekrój betonu i niwelacja terenu DW678.
 Dalej: pwsh artifacts/codex-ktl-q7-09-s25/lab.ps1 -FixedPhotos
+
+Q7-09 PASS. Win64 Probe 2068 par bez przekroczeń, jazdy 6/6 bez strat, GIS 77/77. Raport artifacts/codex-ktl-q7-09-s25/WYNIKI.md.
+Dalej: pwsh artifacts/codex-ktl-q7-09-s25/lab.ps1 -from 3 -FixedPhotos
