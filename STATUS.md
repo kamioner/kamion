@@ -9082,3 +9082,9 @@ Dalej dla lidera przed zbiorczym odbiorem D107: pwsh scripts/unity-slot.ps1 -Acq
 - retry.py --list-file tiles.txt --out F:\kamion-archiwum\ktl-podlasie → EXIT_CODE=0, 1334,905 s, 83 192 153 B, over_target=[] (log: artifacts/codex-ktl-eksport2-015-s25/export.log w głównym repo; run 1 z crashem w export-run1-crash.log).
 - OK 95, BLOCKED 5 (bez pustych .ktl): 086-155 nodata:2501317; 086-161 i 086-162 brak NMT N-34-70-B-a-2-3/-2-4 + nodata; 087-057 brak NMT N-34-130-C-d-3-2 + nodata:146100; 087-105 nodata:1. last-run.json na F: = exported 95 / blocked 5.
 - Następny krok: kontrola offline 087-088, 087-111, 087-126 przez schema.decode (sekcje 1,2,3,4,5,7) + SHA-256 vs manifest.json, potem testy GIS i WYNIKI.md.
+
+### codex-ktl-eksport2-015-s25 — zakończone (WYNIKI.md)
+- Kontrola offline 087-088 / 087-111 / 087-126 przez schema.decode: sekcje {1,2,3,4,5,7} OK, SHA-256 i rozmiar = manifest (decode-check.log). 95/95 plików partii zgodne SHA-256/rozmiar z manifest.json (schema 2, generator 2, library 1). BLOCKED 5 bez pustych .ktl na F:.
+- Testy GIS: 77 passed in 107,63 s (tests.log).
+- Raport: C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-015-s25\WYNIKI.md (+ kopia w worktree artifacts). Dowody: export.log, export-run1-crash.log, decode-check.log, tests.log.
+- Zmienione w gałęzi: tools/worldgen/ktl/export_batch.py (fix NaN, commit 854ec5e74f) + STATUS.md. Lider: rozważyć cherry-pick fixu NaN do innych worktree eksportowych; 5 kafli BLOCKED czeka na dane NMT/nodata.
