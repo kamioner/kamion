@@ -9144,3 +9144,4 @@ Q6 odbior 14 po 7/7 exit=0. Rozwiązano konflikty. Dalej git diff --check HEAD^ 
 Q6 odbior po 7/7 exit=0. Scalono codex-ktl-q6-16-s25. Dalej git status -sb i kontrola integracji.
 Q6 odbior po 7/7 exit=0. Scalono codex-ktl-q6-18-s25. Dalej git status -sb i kontrola integracji.
 Q6 Roslyn player/editor i KtlFactory OK z CS0649. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-ktl-q6-odbior-s25/stage.py
+Q6 migawka 4036/4036, GIS 77/77. Dalej pwsh artifacts/codex-ktl-q6-odbior-s25/lab.ps1
