@@ -71,7 +71,12 @@ namespace TileLab
             {
                 float wide=Patch(2*east+north,2*north-east,7);
                 float fine=Patch(east-north,east+north,5);
-                return (int)((wide+0.5f*fine)*(Scale/24f));
+                // WORKING_VALUE: irregular elongated patches of lush and dry vegetation.
+                // Vary the long axis per parcel and bend it with the broad tone.
+                int slope=(int)(seed%7)-3;
+                int bend=(int)(wide*.24f);
+                float growth=Patch(4*east+slope*north,8*north-2*slope*east+bend,6);
+                return (int)((wide+0.5f*fine+3f*growth)*(Scale/24f));
             }
 
             Color32 Shade(int value)

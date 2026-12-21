@@ -34,6 +34,8 @@ namespace TileLab
             list.Add(new Edge { X=x,Y=y,U=u,V=v,Id=id });
         }
 
+        internal Action<int,int,int,int> OnSegment;
+
         public void Trace()
         {
             foreach (var pair in lines)
@@ -60,18 +62,21 @@ namespace TileLab
                     if (Math.Max(Start(forward),End(reverse))>=Math.Min(End(forward),Start(reverse))) continue;
                     SharedSegments++;
                     bool f=End(forward)<Start(reverse);
-                    Stroke(up?e.X:e.U,up?e.Y:e.V,f?forward.U:reverse.X,f?forward.V:reverse.Y,0);
+                    int x=up?e.X:e.U, y=up?e.Y:e.V;
+                    int u=f?forward.U:reverse.X, v=f?forward.V:reverse.Y;
+                    OnSegment?.Invoke(x,y,u,v);
+                    Stroke(x,y,u,v,0);
                 }
             }
             lines.Clear();
         }
 
-        // Coordinates in 4 cm units. WORKING_VALUE: feather across one NMT
+        // Coordinates in 4 cm units. WORKING_VALUE: dense grass core with soft shoulders over 1.25 NMT
         // albedo texel. Keep maximum coverage at joints, never accumulate.
         void Stroke(double x,double y,double u,double v,double exclusion)
         {
             double dx=u-x, dy=v-y, length2=dx*dx+dy*dy;
-            double radius=exclusion>0 ? exclusion : Step;
+            double radius=exclusion>0 ? exclusion : Step*1.25;
             int First(double q)=>Math.Max(0,(int)Math.Floor((q-radius)/Step));
             int Last(double q)=>Math.Min(Side-1,(int)Math.Floor((q+radius)/Step));
             for (int j=First(Math.Min(y,v));j<=Last(Math.Max(y,v));j++)
@@ -91,7 +96,7 @@ namespace TileLab
                     else
                     {
                         ink.TryGetValue(index,out float old);
-                        ink[index]=Math.Max(old,(float)(1-d/radius));
+                        ink[index]=Math.Max(old,(float)(1-d*d/(radius*radius)));
                     }
                 }
             }
@@ -120,7 +125,7 @@ namespace TileLab
             }
             foreach (var p in ink)
                 if (kinds[p.Key]==1)
-                    pixels[p.Key]=Color32.Lerp(pixels[p.Key],new Color32(68,88,45,255),p.Value);
+                    pixels[p.Key]=Color32.Lerp(pixels[p.Key],new Color32(49,76,39,255),p.Value);
         }
     }
 }
