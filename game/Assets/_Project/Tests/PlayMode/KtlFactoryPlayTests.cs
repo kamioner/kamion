@@ -76,14 +76,14 @@ namespace Game.Tests
             try
             {
                 Assert.AreEqual(id,root.GetComponent<WorldRegionRoot>().regionId);
-                var bounds=root.GetComponent<KtlRoot>().TerrainBounds;
-                Assert.AreEqual(2048f,bounds.size.x);
-                Assert.AreEqual(2048f,bounds.size.z);
                 Physics.SyncTransforms();
                 for(int i=0;i<4;i++)
                 {
                     var part=root.transform.Find(i==0 ? "NMT" : "NMT_"+(i*256));
                     var collider=part.GetComponent<MeshCollider>();
+                    var bounds=collider.bounds;
+                    Assert.AreEqual(2048f,bounds.size.x,.01f);
+                    Assert.AreEqual(512f,bounds.size.z,.01f);
                     Assert.AreSame(part.GetComponent<MeshFilter>().sharedMesh,collider.sharedMesh);
                     Assert.Less(collider.sharedMesh.GetIndexCount(0),1u<<21);
                     foreach(float side in new[]{-255.95f,255.95f})

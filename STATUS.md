@@ -9124,3 +9124,5 @@ Q5-05. Obejrzano 8 kadrów final/photos, brak wody i podziału pól. HEAD bez fa
 Następny krok: git show 55f5539d7c:game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs
 Q5-05. Osobny commit zależności do lokalnego playera z 55f5539d7c, zachowane kontrole ReleaseKtl i CompleteKtl tej gałęzi. Lider pomija ten commit przy integracji po odbiorze.
 Następny krok: scripts/cli-jobs/wgpy.cmd -m pytest tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+Q5-05. Import zatrzymał CS0246 w teście z 55f5539d7c. Dołączono późniejszą poprawkę odbioru d354090d71 bez zmian asmdef.
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ktl-q5-05-s25
