@@ -9121,3 +9121,4 @@ Raport i trzy karty q5 przekazane do kolejki. Brak aktywacji i pomiarów jazdy.
 Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-odbior-unity-s25\WYNIKI.md'
 ⁃ codex-ktl-q5-07-s25 | CSV 0,271 m, brak fabryki 36d11241af w HEAD. Dalej: rg -n lod2 tools/worldgen/terrain_mesh.py
 ⁃ codex-ktl-q5-07-s25 | Profile terrain_lod2 DW678 + Knyszyn, raport osi N. Dalej: scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+⁃ codex-ktl-q5-07-s25 | 83 PASS, offline 0/2048 ponad 5 cm. Lider po integracji i kontroli PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ktl-q5-07-s25
