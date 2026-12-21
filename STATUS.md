@@ -9127,3 +9127,4 @@ Q5-04. Raport i dowody w artifacts/codex-ktl-q5-04-s25. Lider po integracji a5c8
 Q5-18 WIP | Q5-04–07 obecne, adapter Q5-06 zastosowany, brak Q5-17. Dalej git diff HEAD~1 -- game
 Q5-18 WIP | Próbka 6 KTL, wspólne 5/5 XYZ, interpolacja NE–SW. Dalej dotnet run --project artifacts/codex-ktl-q5-18-s25/probe
 Q5-18 WIP | Roslyn 288488 trójkątów, metody EditMode i PlayMode, pytest 77. Dalej pwsh -File artifacts/codex-ktl-q5-18-s25/run.ps1
+Q5-18 WIP | 68/68 sond, raport i łatka. Po Q5-17 powtórzyć pwsh -File artifacts/codex-ktl-q5-18-s25/run.ps1 na odświeżonej próbce.
