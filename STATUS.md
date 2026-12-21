@@ -2,6 +2,7 @@
 
 - Krok 0 (21.12): kontekst przeczytany (CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06, ADR 0546, D104 w docs/11). Worktree `codex-ktl-eksport2-017-s25`, gałąź ta sama, czysty. Gotowa lista 100 kafli: `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-017-s25\tiles.txt` (100 unikalnych, wszystkie w extended.csv; 3 z nodata>0). retry.py + extended.csv + extra.json w `artifacts/codex-etap3-dane-s25` (main); lz4 deps w `artifacts/codex-ktl-q4-05-s25/deps`. `F:\kamion-archiwum\ktl-podlasie` pusty. check_offline.py NIE ma w worktree tools/ — kontrola przez schema.decode bezpośrednio.
 - NASTĘPNY KROK: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-dane-s25\retry.py" --list-file "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-017-s25\tiles.txt" --out F:\kamion-archiwum\ktl-podlasie` (cwd = worktree, stdout do export.log), potem schema.decode 3 kafli + SHA-256 vs manifest, WYNIKI.md.
+- Krok 1 (21.12): `--check` przez retry.py: checked=100, ready=97. BLOCKED: podlaskie-088-160 (nmt:N-34-70-B-b-3-3 + nodata:1424466), podlaskie-089-103 (nodata:1), podlaskie-089-155 (nodata:2599917). Uwaga: `cmd /c` w Git Bash wymaga `cmd //c` i quotowania ścieżek. Szacowany czas eksportu 97 kafli ~15-30 min (10-18 s/kafel w partii 016).
 
 ---
 ## tile-dk19-sokolka-12-s25 · DK19 Wasilków – Sokółka, odcinek 12
