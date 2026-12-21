@@ -9086,3 +9086,7 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 ### codex-ktl-eksport2-003-s25 — testy GIS
 77/77 OK, pytest.log.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-003-s25\verify.py
+
+### codex-ktl-eksport2-003-s25 — odbiór offline
+99/99 SHA-256 i rozmiarów zgodnych, 3/3 schema.decode OK, 419141–1428143 B. podlaskie-065-081 BLOCKED (55197 NoData), bez pliku i wpisu. Lider: przegląd poprawki i uzupełnienie NMT.
+Następny krok: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-003-s25\WYNIKI.md'
