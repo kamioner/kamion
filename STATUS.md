@@ -9127,3 +9127,4 @@ Q5-04. Raport i dowody w artifacts/codex-ktl-q5-04-s25. Lider po integracji a5c8
 Q5-15 audyt. Q5-04–07 obecne, PTS1 co 16 m WORKING_VALUE, jedna siatka krzyżowa. Nawigacja dalej przez git grep WorldInstanceSet
 Q5-15 maska sekcji 3, jezdnie, próbkowanie PTS1, NMT i generator biblioteki scen w LabBuild. Dalej kompilacja offline przez dotnet --info i testy na kopiach.
 Q5-15 Roslyn PASS runtime i testy Edit/Play. 77 pytest PASS. Kopie 095/096/101 dały 207179/207120/206238 instancji. Dalej pwsh -File artifacts/codex-ktl-q5-15-s25/probe.ps1
+Q5-15 osadzenie względem trójkątów TerrainJobs, test raycast i mniej kopii macierzy. Błąd offline max 0,000015 m. Dalej git diff --check 34560b196c HEAD

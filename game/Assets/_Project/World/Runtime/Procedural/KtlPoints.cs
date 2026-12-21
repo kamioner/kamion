@@ -190,19 +190,23 @@ namespace TileLab
                 int cell=(z+1024)/64*32+(x+1024)/64;
                 int key=(cell*n+seed.Prototype)*2+(seed.High ? 1 : 0);
                 if (!batches.TryGetValue(key,out var batch)) batches[key]=batch=new List<Matrix4x4>();
-                float y=Height(new Vector2(x,z))-.15f; // InstanceImporter trunk embed
+                float y=TrunkHeight(x,z)-.15f; // InstanceImporter trunk embed
                 batch.Add(Matrix4x4.TRS(new Vector3(x,y,z),Quaternion.Euler(0,yaw,seed.Lean),
                     Vector3.one*(seed.Height/href[seed.Prototype])));
             });
+            var output=new Matrix4x4[matrices.Count+forest.Accepted];
+            matrices.CopyTo(output);
+            int next=matrices.Count;
             foreach (var pair in batches)
             {
                 int k=pair.Key/2;
                 // Separate namespace from the signed PTS1 furniture cells.
                 runs.Add(new PointRenderer.PointRun(65536+k/n,k%n,pair.Value.Count,null,(pair.Key&1)!=0));
-                matrices.AddRange(pair.Value);
+                pair.Value.CopyTo(output,next);
+                next+=pair.Value.Count;
             }
-            if (matrices.Count==0) return;
-            var set=Own(PointRenderer.Build(lib,runs,matrices.ToArray()));
+            if (output.Length==0) return;
+            var set=Own(PointRenderer.Build(lib,runs,output));
             gameObject.AddComponent<WorldInstances>().set=set;
         }
     }

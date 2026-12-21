@@ -30,6 +30,18 @@ namespace Game.Tests
                     var positions=new System.Collections.Generic.HashSet<(float,float)>();
                     foreach (var m in set.matrices)
                         if (!positions.Add((m.m03,m.m23))) Assert.Fail("Duplicate trunk");
+                    Physics.SyncTransforms();
+                    // WORKING_VALUE sampling stride and 1 cm tolerance for collider floats.
+                    for (int i=0;i<count;i+=1021)
+                    {
+                        var m=set.matrices[i];
+                        int strip=(1024-(int)m.m23)/512;
+                        var terrain=go.transform.Find(strip==0 ? "NMT" : "NMT_"+(strip*256));
+                        var collider=terrain.GetComponent<MeshCollider>();
+                        var ray=new Ray(new Vector3(m.m03,collider.bounds.max.y+1,m.m23),Vector3.down);
+                        Assert.IsTrue(collider.Raycast(ray,out var hit,collider.bounds.size.y+2));
+                        Assert.AreEqual(hit.point.y,m.m13+.15f,.01f);
+                    }
                     foreach (var p in set.prototypes)
                     {
                         var scene=System.Array.Find(library.prototypes,t=>t.name==p.name);

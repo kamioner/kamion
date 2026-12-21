@@ -112,6 +112,7 @@ namespace TileLab
                 using var points = Section(tile,5,out int instances);
                 owner.Points(points,instances);
                 owner.forest=null;
+                owner.treeSteps=null;
                 owner.cm=null;
                 owner.present=null;
                 return go;
@@ -130,7 +131,7 @@ namespace TileLab
         {
             var flags = r.ReadBytes(128);
             Require(flags.Length==128);
-            var steps = new int[1024];
+            var steps = treeSteps = new int[1024];
             var offsets = new int[1024];
             int total=0;
             for (int p=0; p<1024; p++)
@@ -204,6 +205,46 @@ namespace TileLab
             float u=x%4*.25f, v=z%4*.25f;
             return Mathf.RoundToInt(Mathf.Lerp(Mathf.Lerp(cm[a],cm[a+4],u),
                 Mathf.Lerp(cm[a+4100],cm[a+4104],u),v));
+        }
+
+        int[] treeSteps;
+
+        // TerrainJobs.Writer.Patch uses triangles, including fans along 8/2 m seams.
+        // Query at forest texel centres only (odd metres, never at the apex).
+        float TrunkHeight(int east,int north)
+        {
+            int x=east+1024,z=1024-north;
+            int p=z/64*32+x/64,d=treeSteps[p];
+            int i=x/d*d,j=z/d*d;
+            float u=(x-i)/(float)d,v=(z-j)/(float)d;
+            float H(int a,int b)=>Node(a/2,b/2)*.01f;
+            if (d==2) return (H(i+d,j)+H(i,j+d))*.5f;
+            bool top=j%64==0 && treeSteps[p-32]<d;
+            bool left=i%64==0 && treeSteps[p-1]<d;
+            bool bottom=(j+d)%64==0 && treeSteps[p+32]<d;
+            bool right=(i+d)%64==0 && treeSteps[p+1]<d;
+            // Project the point from the opposite vertex onto the split edge.
+            float Fan(int ax,int az,int bx,int bz,float along,float depth,bool split,bool vertical=false)
+            {
+                float t=along/(1-depth);
+                int step=split ? 2 : d;
+                int k=Math.Min(d/step-1,(int)(t*d/step));
+                int dx=vertical ? 0 : step;
+                int dz=step-dx;
+                float edge=Mathf.Lerp(H(bx+k*dx,bz+k*dz),H(bx+(k+1)*dx,bz+(k+1)*dz),t*d/step-k);
+                return Mathf.Lerp(edge,H(ax,az),depth);
+            }
+            if ((top && left) || (bottom && right))
+            {
+                if (u>=v) return top ? Fan(i+d,j+d,i,j,u-v,v,true)
+                    : Fan(i,j,i+d,j,v,1-u,true,true);
+                return left ? Fan(i+d,j+d,i,j,v-u,u,true,true)
+                    : Fan(i,j,i,j+d,u,1-v,true);
+            }
+            if (u+v<=1) return left ? Fan(i+d,j,i,j,v,u,true,true)
+                : Fan(i,j+d,i,j,u,v,top);
+            return right ? Fan(i,j+d,i+d,j,u+v-1,1-u,true,true)
+                : Fan(i+d,j,i,j+d,u+v-1,1-v,bottom);
         }
 
         float Height(Vector2 en)
