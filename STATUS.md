@@ -9125,3 +9125,6 @@ Następny krok: Get-Content artifacts/codex-ktl-q5-13-s25/off/KtlCover.cs
 
 Q5-13. fields.patch dla Q5-05. FieldFallback i raster sekcji 3, kompilacja .NET bez błędów.
 Następny krok: dotnet run --project artifacts/codex-ktl-q5-13-s25/off
+
+Q5-13. Łatka zaaplikowana na kopii. Roslyn 0 błędów, 4 kafle i cięcie z otworem bez rozbieżności, brak PARCEL. Testy Unity do Q5-19.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
