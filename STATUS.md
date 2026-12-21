@@ -1,7 +1,8 @@
 ## codex-ktl-eksport2-035-s25 · Eksport KTL etapu 3, partia 035 (retry)
 
 - Krok 1. Przeczytano `CLAUDE.md`, `docs/owner/AGENT-RULES.md`, `docs/06_GRAFIKA_ANTI_AI_SLOP.md`, `tools/worldgen/ktl/{schema,export_batch}.py` oraz `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-dane-s25\retry.py`. Zweryfikowano: gałąź `codex-ktl-eksport2-035-s25` (HEAD `f6f4923b6a`), lista `tiles.txt` = 100 kafli (bez BOM, `podlaskie-110-064`..`podlaskie-111-095`), zależności `extended.csv`, `extra.json`, `codex-ktl-q4-05-s25/deps/lz4` i `F:\kamion-archiwum\ktl-podlasie\manifest.json` istnieją. Bez scalania, bez Unity.
-- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-dane-s25\retry.py" --list-file "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-035-s25\tiles.txt" --out F:\kamion-archiwum\ktl-podlasie`
+- Krok 2 (próba 1 — błąd). `retry.py` zakończył się kodem 1 po 149,3 s: 14 BLOCKED (NoData), 4 OK (`podlaskie-110-069..072`, nie zapisane do manifestu z powodu przerwania), awaria na 5. gotowym kaflu (`podlaskie-110-073`) w `footprints.py:25` (`ValueError: cannot convert NaN to integer`). Przyczyna: budynek `1F73EA48-12ED-3476-E053-CA2BA8C0689E` (powiat 2005) ma `LICZBAKONDYGNACJI=nan`, a `export_batch.py:building_features` nie sprawdzało `math.isfinite(storeys)` (w przeciwieństwie do `buildings.py:171`). Poprawiono lokalny `tools/worldgen/ktl/export_batch.py` (+2 linie: `if storeys is not None and not math.isfinite(storeys): storeys = None`).
+- Następny krok: ponowne uruchomienie `retry.py` na `tiles.txt` z zapisem do `export.log` (kopia poprzedniego do `export-attempt1.log`).
 
 ## tile-dk19-sokolka-12-s25 · DK19 Wasilków – Sokółka, odcinek 12
 
