@@ -191,6 +191,11 @@ namespace TileLab
             var batches=new SortedDictionary<int,List<Matrix4x4>>();
             int accepted=0;
             yield return null;
+            Matrix4x4[] output=null;
+            Phase="Forest";
+            foreach (var _ in Prepare(Collect)) yield return null;
+            void Collect()
+            {
             forest.Visit(forestEast,forestNorth,(x,z,seed,yaw)=>{
                 if (water.ExcludesTree(x,z)) return;
                 accepted++;
@@ -201,7 +206,7 @@ namespace TileLab
                 batch.Add(Matrix4x4.TRS(new Vector3(x,y,z),Quaternion.Euler(0,yaw,seed.Lean),
                     Vector3.one*(seed.Height/href[seed.Prototype])));
             });
-            var output=new Matrix4x4[matrices.Count+accepted];
+            output=new Matrix4x4[matrices.Count+accepted];
             matrices.CopyTo(output);
             int next=matrices.Count;
             foreach (var pair in batches)
@@ -212,9 +217,14 @@ namespace TileLab
                 pair.Value.CopyTo(output,next);
                 next+=pair.Value.Count;
             }
+            }
             if (output.Length==0) yield break;
             yield return null;
-            var set=Own(PointRenderer.Build(lib,runs,output));
+            Phase="Instances";
+            WorldInstanceSet set=null;
+            int slice=0;
+            foreach (var _ in PointRenderer.BuildSlices(lib,runs,output,value=>set=Own(value)))
+                if (++slice%8==0) yield return null; // WORKING_VALUE
             gameObject.AddComponent<WorldInstances>().set=set;
         }
     }

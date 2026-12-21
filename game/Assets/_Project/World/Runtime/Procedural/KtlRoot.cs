@@ -261,6 +261,21 @@ namespace TileLab
         }
 
         internal static string Phase;
+        bool streaming;
+
+        // Readers and pooled buffers belong to the enclosing iterator. Join on
+        // early disposal before returning them, including cancellation during load.
+        IEnumerable<int> Prepare(Action work)
+        {
+            if (!streaming) { work(); yield break; }
+            var pending=Task.Run(work);
+            try
+            {
+                while (!pending.IsCompleted) yield return 0;
+            }
+            finally { pending.GetAwaiter().GetResult(); }
+        }
+
         static IEnumerator<GameObject> PublishTile(string id,Prepared input,bool staged)
         {
             var go=new GameObject("KTL "+id);
@@ -275,6 +290,7 @@ namespace TileLab
                 root.anchorY=input.north;
                 owner.baseCm=input.baseCm;
                 root.anchorZ=input.baseCm/100d;
+                owner.streaming=staged;
                 owner.heights=input;
                 Phase="Terrain";
                 foreach (var step in owner.Terrain(input,staged)) yield return step;
@@ -349,7 +365,7 @@ namespace TileLab
                     Require(mesh.vertexCount>0);
                     if (staged) yield return null;
                     Phase="Water";
-                    PublishWater(mesh);
+                    foreach (var step in PublishWater(mesh)) yield return step;
                     if (staged) yield return null;
                     Phase="Bake";
                     job=new Bake { meshId=mesh.GetEntityId() }.Schedule();

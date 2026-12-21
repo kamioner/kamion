@@ -236,7 +236,16 @@ namespace TileLab
                 }
                 File.WriteAllLines(Path.Combine(folder,"cameras.txt"),shots);
             }
-            else yield return Traverse(Array.IndexOf(args,"-seams")>=0);
+            else
+            {
+                var warm=Clock.StartNew();
+                KtlRoot.Canopy();
+                var trees=Resources.LoadAsync<WorldInstanceSet>("KtlTrees");
+                yield return trees;
+                File.WriteAllText(Path.Combine(folder,"warmup.txt"),FormattableString.Invariant($"assets_ms={warm.Elapsed.TotalMilliseconds:F3}"));
+                yield return Traverse(Array.IndexOf(args,"-seams")>=0);
+                GC.KeepAlive(trees.asset);
+            }
             File.WriteAllLines(Path.Combine(folder,"builds.csv"),builds);
             for(int i=0;i<15;i++) yield return null;
             Application.Quit(failedContact ? 2 : 0);

@@ -9140,3 +9140,5 @@ Q7-08 | Migawka Q6 4036/4036, identyczny SHA manifestu. Kod lab z 6d894950cb, na
 Dalej: pwsh artifacts/codex-ktl-q7-08-s25/lab.ps1
 Q7-08 | Pomiar MoveNext z fazą i numerem klatki w steps.csv.
 Dalej: pwsh artifacts/codex-ktl-q7-08-s25/lab.ps1
+Q7-08 | Baza diagnostyczna 129 klatek >4 ms, 84 kroki wody >4. Przygotowanie danych poza głównym wątkiem, porcje dróg i instancji.
+Dalej: pwsh artifacts/codex-ktl-q7-08-s25/lab.ps1 -from 5

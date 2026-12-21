@@ -132,7 +132,7 @@ namespace TileLab
         const string CanopyFile = "forest_canopy_mixed.png";
         const int Repeat = 24;
         static Color32[] canopy;
-        static Color32[] Canopy()
+        internal static Color32[] Canopy()
         {
             if (canopy != null) return canopy;
             string path=Path.Combine(Vegetation,CanopyFile);
@@ -282,13 +282,17 @@ namespace TileLab
             var pixels = System.Buffers.ArrayPool<Color32>.Shared.Rent(Side*Side);
             try
             {
-                foreach (var step in Rasterize(r,count,eastCm,northCm,pixels,faces,north,water,true,roads,forest)) yield return step;
-                yield return null;
-                if(faces!=null) SetWeights(pixels,faces,north);
+                var crowns=Canopy();
+                foreach (var _ in Prepare(()=>{
+                    foreach (var step in Rasterize(r,count,eastCm,northCm,pixels,faces,north,water,true,roads,forest,crowns)) {}
+                    if(faces!=null) SetWeights(pixels,faces,north);
+                })) yield return null;
+                Phase="CoverCopy";
                 map.SetPixelData(pixels,0);
             }
             finally { System.Buffers.ArrayPool<Color32>.Shared.Return(pixels); }
             yield return null;
+            Phase="CoverApply";
             map.Apply(true,true);
             var material=Surface("NMT",Color.white);
             material.mainTexture=map;
@@ -306,7 +310,7 @@ namespace TileLab
             return pixels;
         }
 
-        static IEnumerable<Material> Rasterize(BinaryReader r,int count,long eastCm,long northCm,Color32[] pixels,int[] faces,bool northEdge,KtlWater water,bool banks,List<object> roads,KtlForest forest=null)
+        static IEnumerable<Material> Rasterize(BinaryReader r,int count,long eastCm,long northCm,Color32[] pixels,int[] faces,bool northEdge,KtlWater water,bool banks,List<object> roads,KtlForest forest=null,Color32[] sample=null)
         {
             // Absolute phase across all tile and strip boundaries.
             int east=checked((int)(eastCm/200)), north=checked((int)(northCm/200));
@@ -324,7 +328,7 @@ namespace TileLab
                 var field = kind==1 ? new FieldFallback(source,variant) : default;
                 var color = Albedo(kind);
                 if (banks && kind==5) color=new Color32(61,65,48,255);
-                var crowns=kind==2 ? Canopy() : null;
+                var crowns=kind==2 ? (forest==null ? Canopy() : sample) : null;
                 int rings = r.ReadInt32();
                 Require(rings > 0);
                 if (kind==5) water.BeginFace();
