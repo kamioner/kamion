@@ -9107,3 +9107,7 @@ Dalej dla lidera: Get-Content -Encoding utf8 C:\Users\matma\Documents\Claude\kam
 ## codex-ktl-odbior-unity-s25 — inwentaryzacja
 4034 wpisy manifestu, 4036 plików rekurencyjnie. Weryfikuję zakres eksportu.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ktl-odbior-unity-s25
+
+## codex-ktl-odbior-unity-s25 — Unity
+4027/4034 OK, 7 generator v1. Brak fabryki, gracz wyłącza KTL. Slot zwolniony.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
