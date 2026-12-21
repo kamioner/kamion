@@ -9131,3 +9131,6 @@ Q5-14 WIP: pytest 77/77, 25 próbek KTL, 27 odcinków, 135 zmienionych tekseli. 
 
 Q6-16: obejrzano 8 ujęć High Q5-20. Brak integracji 7860f4eb8d, zgłoszono liderowi.
 Dalej: Get-Content game/Assets/_Project/World/Runtime/Procedural/BuildingJobs.cs
+
+Q6-16: SHA 4/4, domy 8/14/8/10. Lab odtwarza road.txt i dodaje near, poprawka UV tylko na czas próby.
+Dalej: pwsh artifacts/codex-ktl-q6-16-s25/lab.ps1
