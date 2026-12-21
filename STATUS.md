@@ -9128,3 +9128,7 @@ Q5-14 WIP: sprawdzone ADR 0546/0968/1070 i gałęzie Q5-04–07. Q5-13 na bcf971
 Q5-14 WIP: wspólne odcinki FIELD w albedo NMT, maski GRF1 i pokrycia. Dalej: pwsh artifacts/codex-ktl-q5-14-s25/offline/build.ps1
 Q5-14 WIP: testy EditMode i PlayMode, kompilacja Roslyn kopii runtime i testów. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 Q5-14 WIP: pytest 77/77, 25 próbek KTL, 27 odcinków, 135 zmienionych tekseli. Odbiór otwarty do Q5-13 i Q5-19. Dalej: git log -1 --oneline codex-ktl-q5-13-s25
+
+## Q6-09 – 3e33bf7237
+Brak SceneContact i wywołania Check w KtlReview, zgłoszono liderowi. CSV Q5-20 przy 1691–1697 trafia po obu stronach w col_concrete. ResetPose zachowuje ParkingBrake.
+Następny krok: Get-Content game/Assets/_Project/Vehicle/Runtime/VehicleBody.cs
