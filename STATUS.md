@@ -9119,3 +9119,4 @@ Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-o
 ## codex-ktl-odbior-unity-s25 — NIE
 Raport i trzy karty q5 przekazane do kolejki. Brak aktywacji i pomiarów jazdy.
 Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-odbior-unity-s25\WYNIKI.md'
+Q5-08. Kopia a5c8a64a03 z trzema łatkami Q5-04. Q5-05 osobna fabryka, Q5-06 profiles.patch, Q5-07 dane szwów. Dalej Get-Content artifacts/check08/game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs
