@@ -72,7 +72,7 @@ namespace TileLab
             int v=(int)((h>>8)%Repeat)+y%patch;
             return sample[(v%Repeat)*Repeat+u%Repeat];
         }
-        Material CoverMaterial(BinaryReader r, int count, long eastCm, long northCm)
+        Material CoverMaterial(BinaryReader r, int count, long eastCm, long northCm,List<object> roads)
         {
             Require(count > 0 && r.ReadUInt32() == count);
             var map = Own(new Texture2D(Side,Side,TextureFormat.RGBA32,true) {
@@ -81,7 +81,7 @@ namespace TileLab
             var pixels = System.Buffers.ArrayPool<Color32>.Shared.Rent(Side*Side);
             try
             {
-                Rasterize(r,count,eastCm,northCm,pixels);
+                Rasterize(r,count,eastCm,northCm,pixels,roads);
                 map.SetPixelData(pixels,0);
             }
             finally { System.Buffers.ArrayPool<Color32>.Shared.Return(pixels); }
@@ -94,71 +94,81 @@ namespace TileLab
             return material;
         }
 
-        static void Rasterize(BinaryReader r,int count,long eastCm,long northCm,Color32[] pixels)
+        static void Rasterize(BinaryReader r,int count,long eastCm,long northCm,Color32[] pixels,List<object> roads)
         {
             // Absolute phase across all tile and strip boundaries.
             int east=checked((int)(eastCm/200)), north=checked((int)(northCm/200));
             var rows = new List<double>[Side];
             Array.Clear(pixels,0,Side*Side);
             int filled = 0;
-            for (int face=0; face<count; face++)
+            var margins=new KtlMargins();
+            var kinds=System.Buffers.ArrayPool<byte>.Shared.Rent(Side*Side);
+            try
             {
-                ulong source = r.ReadUInt64();
-                byte kind = r.ReadByte();
-                r.ReadByte(); // priority resolved offline
-                var color = Albedo(kind,source,r.ReadUInt16());
-                var crowns=kind==2 ? Canopy() : null;
-                int rings = r.ReadInt32();
-                Require(rings > 0);
-                int low=Side, high=0;
-                for (int ring=0; ring<rings; ring++)
+                for (int face=0; face<count; face++)
                 {
-                    int n = r.ReadInt32();
-                    Require(n>=3 && n<=(r.BaseStream.Length-r.BaseStream.Position)/4);
-                    int firstX=r.ReadUInt16(), firstY=r.ReadUInt16();
-                    int x=firstX, y=firstY;
-                    for (int i=1; i<=n; i++)
+                    ulong source = r.ReadUInt64();
+                    byte kind = r.ReadByte();
+                    r.ReadByte(); // priority resolved offline
+                    var color = Albedo(kind,source,r.ReadUInt16());
+                    var crowns=kind==2 ? Canopy() : null;
+                    int rings = r.ReadInt32();
+                    Require(rings > 0);
+                    int low=Side, high=0;
+                    for (int ring=0; ring<rings; ring++)
                     {
-                        int u=i==n ? firstX : r.ReadUInt16();
-                        int v=i==n ? firstY : r.ReadUInt16();
-                        Require(u<=51200 && v<=51200 && x<=51200 && y<=51200);
-                        int a=x, b=y;
-                        x=u; y=v;
-                        if (b==v) continue;
-                        if (b>v) { (a,u)=(u,a); (b,v)=(v,b); }
-                        int start=StartPixel(b), end=StartPixel(v);
-                        low=Math.Min(low,start);
-                        high=Math.Max(high,end);
-                        for (int j=start; j<end; j++)
+                        int n = r.ReadInt32();
+                        Require(n>=3 && n<=(r.BaseStream.Length-r.BaseStream.Position)/4);
+                        int firstX=r.ReadUInt16(), firstY=r.ReadUInt16();
+                        int x=firstX, y=firstY;
+                        for (int i=1; i<=n; i++)
                         {
-                            double t=((j+.5)*Step-b)/(v-b);
-                            (rows[j] ??= new List<double>()).Add(a+t*(u-a));
+                            int u=i==n ? firstX : r.ReadUInt16();
+                            int v=i==n ? firstY : r.ReadUInt16();
+                            Require(u<=51200 && v<=51200 && x<=51200 && y<=51200);
+                            if (kind==1) margins.Add(source,x,y,u,v);
+                            int a=x, b=y;
+                            x=u; y=v;
+                            if (b==v) continue;
+                            if (b>v) { (a,u)=(u,a); (b,v)=(v,b); }
+                            int start=StartPixel(b), end=StartPixel(v);
+                            low=Math.Min(low,start);
+                            high=Math.Max(high,end);
+                            for (int j=start; j<end; j++)
+                            {
+                                double t=((j+.5)*Step-b)/(v-b);
+                                (rows[j] ??= new List<double>()).Add(a+t*(u-a));
+                            }
                         }
                     }
-                }
-                for (int j=low; j<high; j++)
-                {
-                    var cuts=rows[j];
-                    if (cuts==null) continue;
-                    Require((cuts.Count & 1)==0);
-                    cuts.Sort();
-                    for (int k=0; k<cuts.Count; k+=2)
+                    for (int j=low; j<high; j++)
                     {
-                        int start=StartPixel(cuts[k]), end=StartPixel(cuts[k+1]);
-                        filled+=end-start;
-                        if (crowns==null) Array.Fill(pixels,color,j*Side+start,end-start);
-                        else
+                        var cuts=rows[j];
+                        if (cuts==null) continue;
+                        Require((cuts.Count & 1)==0);
+                        cuts.Sort();
+                        for (int k=0; k<cuts.Count; k+=2)
                         {
+                            int start=StartPixel(cuts[k]), end=StartPixel(cuts[k+1]);
+                            filled+=end-start;
+                            Array.Fill(kinds,kind,j*Side+start,end-start);
+                            if (crowns==null) Array.Fill(pixels,color,j*Side+start,end-start);
+                            else
+                            {
 
-                            for (int i=start; i<end; i++)
-                                pixels[j*Side+i]=Crown(crowns,east+i,north+j);
+                                for (int i=start; i<end; i++)
+                                    pixels[j*Side+i]=Crown(crowns,east+i,north+j);
+                            }
                         }
+                        cuts.Clear();
                     }
-                    cuts.Clear();
                 }
+                End(r);
+                Require(filled==Side*Side);
+                margins.Trace();
+                margins.Paint(pixels,kinds,roads);
             }
-            End(r);
-            Require(filled==Side*Side);
+            finally { System.Buffers.ArrayPool<byte>.Shared.Return(kinds); }
         }
     }
 }
