@@ -310,3 +310,19 @@ Niescalone gałęzie z końcowym exit według nazwy zadania (183). Kod niezerowy
 - `tile-podlaskie-090-138-s25` exit=0
 - `tile-podlaskie-091-136-s25` exit=0
 - `tile-podlaskie-104-151-r2-s25` exit=0
+
+## Wynik
+
+Dysk | Przed (B) | Po (B) | Zmiana wolnego (GB) | Odzyskane przez sprzątanie (GB)
+---|---:|---:|---:|---:
+C | 315160322048 | 314920390656 | -0.239931 | 0
+D | 162763481088 | 162762878976 | -0.000602 | 0
+E | 259162902528 | 259162902528 | 0 | 0
+
+Zmiana wolnego miejsca obejmuje wszystkie procesy. Nie usunięto żadnego worktree, gałęzi ani katalogu. W rejestrze 73 wpisy razem z main. Po commicie WIP tylko main i dwa chronione worktree agentów mają scalone gałęzie. Brak kandydatów do rmwt. git worktree prune -n nie wykazał zbędnych wpisów.
+
+Oba katalogi poza rejestrem pozostawiono. tile-bialystok-dojlidy-gorne-s25 jest chroniony. codex-game-triage126-s25 ma exit=0, ale git merge-base --is-ancestor codex-game-triage126-s25 main zwrócił 1. Katalog zawiera pliki. Lider powinien porównać je z gałęzią przed odbiorem.
+
+Wszystkie wykryte cache w worktree były chronione. uv cache prune zwrócił „No unused entries found”. Brak cli-try*.log powyżej 50 MB w skanowanych katalogach artefaktów. D:/kamion-archive i D:/kamion-backup nie istnieją. Poprzedni WYNIKI.md niedostępny w obu lokalizacjach. Bez zmian gry, Unity, visual-qa i testów GIS.
+
+Największą rezerwą są Library build12-s25 i win-build (łącznie 67,773 GB logicznie). Pozostają chronione do odrębnej decyzji właściciela. Następny krok lidera po przeglądzie wyników i integracji to ponowna kwalifikacja przez git branch --merged main --format='%(worktreepath)'.
