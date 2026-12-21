@@ -9081,3 +9081,6 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 ## codex-ktl-eksport2-004-s25 — Budżety GIS 77 testów OK
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-004-s25\verify.py C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-dane-s25\retry.py F:\kamion-archiwum\ktl-podlasie
+
+## codex-ktl-eksport2-004-s25 — SHA i rozmiary 100/100, decode 3/3, WYNIKI.md gotowe
+Następny krok: git show f21aefebbf -- tools/worldgen/ktl/export_batch.py
