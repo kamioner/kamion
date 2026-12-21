@@ -9076,3 +9076,6 @@ Dalej: rg -A26 'def building_features' tools/worldgen/ktl/export_batch.py
 
 NaN liczby kondygnacji obsługiwane jak brak wartości (istniejący default).
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-dane-s25\retry.py --list-file C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-006-s25\tiles.txt --out F:\kamion-archiwum\ktl-podlasie > C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-006-s25\export.log
+
+Eksport zakończony, 100 OK, 0 BLOCKED, 74412186 B, 1151,09 s.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
