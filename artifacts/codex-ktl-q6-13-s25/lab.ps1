@@ -42,5 +42,3 @@ try {
  if($oldUV){[IO.File]::WriteAllBytes($uv,$oldUV); [IO.File]::WriteAllBytes($review,$oldReview)}
  pwsh scripts/unity-slot.ps1 -Release -Pool heavy -Owner $name
 }
-
-

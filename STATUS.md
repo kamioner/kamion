@@ -9143,3 +9143,5 @@ Q6-13 | Interpolacja wzdłuż wiersza obniżyła mediany .NET do 13–18 ms, 0 b
 Dalej: pwsh artifacts/codex-ktl-q6-13-s25/lab.ps1
 Q6-13 | Finalny High 8/8 bez kraty, probe=0, slot zwolniony. Koszt fabryki wzrósł, integracja UV Q5-20 potrzebna. Raport artifacts/codex-ktl-q6-13-s25/WYNIKI.md.
 Lider po integracji UV: pwsh artifacts/codex-ktl-q6-13-s25/lab.ps1
+Q6-13 | Usunięto puste końce skryptów. 8 oryginałów PNG w centralnych dowodach.
+Lider: git diff 3e33bf7237..codex-ktl-q6-13-s25 -- game

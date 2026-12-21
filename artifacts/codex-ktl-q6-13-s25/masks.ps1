@@ -63,5 +63,3 @@ $probe=$probe.Replace('Draw(after); Draw(again);','
 $probe | Set-Content "$run/Probe.cs"
 dotnet run -c Release --project $run
 if($LASTEXITCODE){throw 'mask check'}
-
-
