@@ -9070,3 +9070,7 @@ Dalej dla lidera przed zbiorczym odbiorem D107: pwsh scripts/unity-slot.ps1 -Acq
 ## codex-ktl-eksport2-003-s25 — kontrola wejścia
 100 różnych ID, 0 plików KTL. Lokalny export_batch i schema.decode obecne. Plan i Q4-08 nie w całości w HEAD, bez scalania zgodnie z 20.12.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-dane-s25\retry.py --list-file C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-003-s25\tiles.txt --out F:\kamion-archiwum\ktl-podlasie > C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-003-s25\export.log
+
+### codex-ktl-eksport2-003-s25 — próba 1
+16 OK, 1 BLOCKED, wyjątek NaN przed zapisem manifestu. Logi attempt1.*.
+Następny krok: Select-String tools/worldgen/ktl/export_batch.py -Pattern storeys
