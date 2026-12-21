@@ -9049,3 +9049,6 @@ Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd t
 
 Po głównym pobraniu 3463 ASC w manifeście, 380 kafli nadal BLOCKED, wyłącznie NMT.
 Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ktl/fetch_s25.py C:/Users/matma/Documents/Claude/kamion/artifacts/codex-etap3-dane-s25
+
+3875 ASC (141835962479 B), po ponowieniach 213 BLOCKED. WFS ma jeszcze 66 XYZ 1 m.
+Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ktl/xyz_s25.py C:/Users/matma/Documents/Claude/kamion/artifacts/codex-etap3-dane-s25
