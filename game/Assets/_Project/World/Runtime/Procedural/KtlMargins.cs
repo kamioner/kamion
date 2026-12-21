@@ -49,6 +49,11 @@ namespace TileLab
                 foreach (var e in list)
                 {
                     bool up=Start(e)<End(e);
+                    // A replayed ring can repeat a side after its opposite was
+                    // matched. The partition forbids other same-side overlaps.
+                    Edge previous=up ? forward : reverse;
+                    if (previous.Id==e.Id && Start(previous)==Start(e) && End(previous)==End(e))
+                        continue;
                     if (up) forward=e;
                     else reverse=e;
                     if (forward.Id==reverse.Id || forward.Id==0 || reverse.Id==0) continue;

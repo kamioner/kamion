@@ -323,7 +323,7 @@ namespace TileLab
                 yield return null;
             }
             Require(material);
-            int stride=staged ? 64 : 256; // WORKING_VALUE
+            int stride=staged ? 16 : 256; // WORKING_VALUE
             for (int first=0;first<1024;first+=stride)
             {
                 var mesh=Own(new Mesh { name=first==0 ? "NMT" : "NMT_"+first });
@@ -340,6 +340,7 @@ namespace TileLab
                     TerrainJobs.Publish(data,mesh,ref ms);
                     applied=true;
                     Require(mesh.vertexCount>0);
+                    if (staged) yield return null;
                     PublishWater(mesh);
                     if (staged) yield return null;
                     job=new Bake { meshId=mesh.GetEntityId() }.Schedule();
@@ -358,6 +359,7 @@ namespace TileLab
                 var ground=new GameObject(mesh.name);
                 ground.transform.SetParent(transform,false);
                 ground.AddComponent<MeshCollider>().sharedMesh=mesh;
+                if (staged) yield return null;
                 ground.AddComponent<MeshFilter>().sharedMesh=mesh;
                 ground.AddComponent<MeshRenderer>().sharedMaterial=material;
                 yield return null;
@@ -368,10 +370,13 @@ namespace TileLab
         {
             if (part.points.Count==0) yield break;
             Publish(part,material);
+            yield return null;
             var child=transform.GetChild(transform.childCount-1);
             var mesh=child.GetComponent<MeshFilter>().sharedMesh;
             foreach (var step in Cook(mesh)) yield return step;
+            yield return null;
             child.gameObject.AddComponent<MeshCollider>().sharedMesh=mesh;
+            yield return null;
         }
 
         static IEnumerable<GameObject> Cook(Mesh mesh)
