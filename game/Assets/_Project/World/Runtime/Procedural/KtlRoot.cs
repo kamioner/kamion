@@ -308,6 +308,11 @@ namespace TileLab
                 owner.water=null;
                 owner.heights=null;
                 if (!staged) go.SetActive(true);
+                else
+                {
+                    yield return null;
+                    Phase="Handoff";
+                }
                 transferred=true;
                 yield return go;
             }

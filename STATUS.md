@@ -9144,3 +9144,5 @@ Q7-08 | Baza diagnostyczna 129 klatek >4 ms, 84 kroki wody >4. Przygotowanie dan
 Dalej: pwsh artifacts/codex-ktl-q7-08-s25/lab.ps1 -from 5
 Q7-08 | Próba v1 12 przekroczeń, maks. 12,779 ms. Oddzielny przebieg z rozgrzewką poza trasą i pomiar zwolnień do 5.
 Dalej: pwsh artifacts/codex-ktl-q7-08-s25/lab.ps1 -from 5
+Q7-08 | v2 z rozgrzewką 1 przekroczenie (4,7072 ms przy przekazaniu), 6 Ready/5 zwolnień. Rozdzielono przekazanie, przygotowanie Mono tylko w wariancie warm.
+Dalej: pwsh artifacts/codex-ktl-q7-08-s25/lab.ps1 -from 5

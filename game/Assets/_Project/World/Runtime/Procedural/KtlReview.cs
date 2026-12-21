@@ -239,21 +239,30 @@ namespace TileLab
             else
             {
                 var warm=Clock.StartNew();
+                ResourceRequest trees=null;
                 if (Array.IndexOf(args,"-warmKtl")>=0)
                 {
+#if ENABLE_MONO
+                    // Compile the hand-off before the first tile, without invoking it.
+                    foreach (var method in typeof(WorldStreamer).GetMethods(
+                        System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance |
+                        System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.DeclaredOnly))
+                        if (method.Name.Contains("Ktl") && !method.ContainsGenericParameters)
+                            method.MethodHandle.GetFunctionPointer();
+#endif
                     // Independent fixture, never one of the six requested tiles.
                     const string fixture="podlaskie-080-080";
                     var bytes=WorldStreamer.Catalog.Read(fixture,WorldStreamer.KtlExpectedLibrarySha256,default);
                     var sample=KtlRoot.Build(fixture,bytes);
                     Destroy(sample);
                     yield return null;
+
+                    trees=Resources.LoadAsync<WorldInstanceSet>("KtlTrees");
+                    yield return trees;
                 }
-                KtlRoot.Canopy();
-                var trees=Resources.LoadAsync<WorldInstanceSet>("KtlTrees");
-                yield return trees;
                 File.WriteAllText(Path.Combine(folder,"warmup.txt"),FormattableString.Invariant($"assets_ms={warm.Elapsed.TotalMilliseconds:F3}"));
                 yield return Traverse(Array.IndexOf(args,"-seams")>=0);
-                GC.KeepAlive(trees.asset);
+                GC.KeepAlive(trees);
             }
             File.WriteAllLines(Path.Combine(folder,"builds.csv"),builds);
             for(int i=0;i<15;i++) yield return null;

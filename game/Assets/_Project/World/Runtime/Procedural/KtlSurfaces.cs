@@ -262,9 +262,8 @@ namespace TileLab
             foreach (var step in Cook(contactMesh)) yield return step;
             yield return null;
             contact.Attach(gameObject,Array.Empty<BoxCollider>(),Vector3.zero,0);
-            var asphalt=roadMaterial;
             yield return null;
-            Publish(pavement,asphalt);
+            Publish(pavement,roadMaterial);
             yield return null;
             Publish(gravel,gravelMaterial);
             if (regionId=="podlaskie-090-108")
@@ -300,10 +299,10 @@ namespace TileLab
                 for (int k=0;k<16;k++) contour.Add(new JunctionJobs.Edge { A=At(k), B=At((k+1)%16) });
                 junctions.Junction(contour);
                 if (junctions.points.Count>=3072) // WORKING_VALUE
-                    foreach (var step in Solid(junctions,asphalt)) yield return step;
+                    foreach (var step in Solid(junctions,roadMaterial)) yield return step;
                 if (++aprons%4==0) yield return null; // WORKING_VALUE
             }
-            foreach (var step in Solid(junctions,asphalt)) yield return step;
+            foreach (var step in Solid(junctions,roadMaterial)) yield return step;
         }
     }
 }

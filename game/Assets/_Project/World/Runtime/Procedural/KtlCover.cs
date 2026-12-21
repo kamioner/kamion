@@ -132,7 +132,7 @@ namespace TileLab
         const string CanopyFile = "forest_canopy_mixed.png";
         const int Repeat = 24;
         static Color32[] canopy;
-        internal static Color32[] Canopy()
+        static Color32[] Canopy()
         {
             if (canopy != null) return canopy;
             string path=Path.Combine(Vegetation,CanopyFile);
@@ -275,6 +275,8 @@ namespace TileLab
             var map = Own(new Texture2D(Side,Side,TextureFormat.RGBA32,true) {
                 name="KTL cover", wrapMode=TextureWrapMode.Clamp, filterMode=FilterMode.Trilinear
             });
+            yield return null;
+            Phase="Raster";
             string id=GetComponent<Game.World.WorldRegionRoot>().regionId;
             var masks=SceneMasks(id);
             bool north=id=="podlaskie-092-092";
