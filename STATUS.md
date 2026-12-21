@@ -9193,3 +9193,6 @@ Dalej: wgpy.cmd tools/worldgen/build_region.py --region dk65-grajewo-20 --offlin
 
 20 po build_region offline w artifacts/g20, 29 węzłów, 28 krawędzi i 104 budynki.
 Dalej: wgpy.cmd scripts/export-route.py --region dk65-grajewo-20
+
+Eksport tras 20 i 23 zakończony, odpowiednio 138 i 1288 punktów.
+Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
