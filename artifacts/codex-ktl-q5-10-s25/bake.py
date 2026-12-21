@@ -6,7 +6,7 @@ import struct
 import numpy as np
 
 
-def edge(scene, north):
+def edge(scene, north, lod=2):
     samples = {}
     for k in range(8):
         i, j = (k, 7) if north else (0, k)
@@ -23,7 +23,7 @@ def edge(scene, north):
                               (view.get("byteStride", columns*dtype.itemsize), dtype.itemsize))
 
         for node in doc["nodes"]:
-            if node.get("name") != "terrain_lod2":
+            if node.get("name") != f"terrain_lod{lod}":
                 continue
             for prim in doc["meshes"][node["mesh"]]["primitives"]:
                 attr = prim["attributes"]
@@ -35,6 +35,7 @@ def edge(scene, north):
                     key = along[n]+1024
                     if key not in samples or samples[key][0] < h[n]:
                         samples[key] = h[n], np.rint(masks[n]*scale).astype("u1")
+    if lod!=2: return samples
     if set(samples) != set(range(0, 2049, 4)):
         raise ValueError(f"Incomplete edge {scene}: {len(samples)}")
     row = np.stack([samples[k][1] for k in sorted(samples)])
@@ -45,3 +46,11 @@ def edge(scene, north):
 if __name__ == "__main__":
     path = Path(__file__).with_name("profiles.txt")
     path.write_text(edge("dw678-11", True)+"\n"+edge("knyszyn-w", False)+"\n", encoding="ascii")
+
+    for scene, north in [("dw678-11", True), ("knyszyn-w", False)]:
+        row = np.frombuffer(base64.b64decode(edge(scene, north)), "u1").reshape(-1,4).astype(float)
+        for lod in (0,1,3):
+            values=edge(scene,north,lod)
+            errors=[abs(v[1]-np.array([np.interp(k,np.arange(513)*4,c) for c in row.T])).max() for k,v in values.items()]
+            print(scene,lod,len(errors),max(errors,default=None))
+

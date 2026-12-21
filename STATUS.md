@@ -9128,3 +9128,6 @@ Dalej git -C artifacts/codex-ktl-q5-10-s25/copy diff --check
 
 Q5-10. WorldPBR High i KtlCover na kopii, wagi ograniczone do pierwszej działki.
 Dalej git -C artifacts/codex-ktl-q5-10-s25/copy apply --reverse --check ../seam.patch
+
+Q5-10. Różnice masek LOD 34 i 41/255, wspólny profil po obu stronach, EditMode i PlayMode.
+Dalej dotnet build artifacts/codex-ktl-q5-10-s25/check.csproj
