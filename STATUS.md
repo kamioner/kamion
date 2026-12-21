@@ -1,3 +1,10 @@
+## mistral-martwy-kod2-s25 · Wykaz martwego kodu po K-02 (tylko raport) — ZAKOŃCZONE
+
+- Krok 1 (stan main). K-02 zamknięte na main przez `020072849f` (2838 plików C# → `archive/gameplay-s25/`); `git diff main HEAD -- game/` pusty; w `_Project` 1285 plików .cs / 2074 typy.
+- Krok 2 (skrypt + wynik). `artifacts/mistral-martwy-kod2-s25/audit_dead_code.py` (uruchomienie: `uv run --no-project python artifacts/mistral-martwy-kod2-s25/audit_dead_code.py`): **DEAD=13 typów / 2055 linii, TEST_ONLY=26 / 1638, AMBIGUOUS=0, LIVE=2035**. Tabele: `dead_code_report.md` + `dead_code_full.csv` w tym katalogu; raport `WYNIKI.md`. Spot-check grep potwierdził 0 odwołań dla próbek DEAD (kod + GUID w zasobach) i test-only dla `RailLift`. 3 pozycje DEAD w `World/Runtime/Procedural` (KTL) — informacyjnie, nie ruszać (fala q9).
+- Krok 3 (testy). `pytest -q test_budget_0221 test_typology_0238 test_world_v31 test_hero_bridge` → **77 passed in 83,47 s, rc=0** (`gis-tests.log`).
+- NASTĘPNY KROK dla lidera: ręczna weryfikacja 13 DEAD + 26 TEST_ONLY, potem cięcie w osobnej gałęzi z odbiorem D107; opcjonalnie podpiąć skrypt do `scripts/repo-health.ps1` (P-03 audytu).
+
 ## codex-ktl-eksport2-031-s25 · Eksport KTL2 partia 031 (eksport2, wznowienie BLOCKED)
 
 - Krok 2 (eksport — sukces). `retry.py --list-file …\tiles.txt --out F:\kamion-archiwum\ktl-podlasie` (wgpy.cmd, cwd=worktree): **EXIT 0**, `608,57 s`, **91 OK / 8 BLOCKED**, 0 błędów, stderr pusty. Bajty OK: min 376 449 (`podlaskie-105-084`), max 1 473 607 (`podlaskie-105-127`), suma 70 560 547 B, śr. 775 390,6 B, **0 > 2 MB**. BLOCKED bez pustych .ktl: `105-156`, `105-157`, `106-057…062` (nodata + brak NMT dla 105-157/106-057/106-058). Manifest: schema=2, generator=2, library=1, 3452 kafle, wszystkie 91 nasze z zgodnym SHA-256 (sprawdzone też bitowo vs dysk).
