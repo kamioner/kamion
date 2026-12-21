@@ -1,3 +1,11 @@
+## codex-ktl-eksport2-031-s25 · Eksport KTL2 partia 031 (eksport2, wznowienie BLOCKED)
+
+- Krok 2 (eksport — sukces). `retry.py --list-file …\tiles.txt --out F:\kamion-archiwum\ktl-podlasie` (wgpy.cmd, cwd=worktree): **EXIT 0**, `608,57 s`, **91 OK / 8 BLOCKED**, 0 błędów, stderr pusty. Bajty OK: min 376 449 (`podlaskie-105-084`), max 1 473 607 (`podlaskie-105-127`), suma 70 560 547 B, śr. 775 390,6 B, **0 > 2 MB**. BLOCKED bez pustych .ktl: `105-156`, `105-157`, `106-057…062` (nodata + brak NMT dla 105-157/106-057/106-058). Manifest: schema=2, generator=2, library=1, 3452 kafle, wszystkie 91 nasze z zgodnym SHA-256 (sprawdzone też bitowo vs dysk).
+- Krok 3 (weryfikacja offline, `verify3.py` przez schema.decode): **VERIFY3_RESULT=PASS** dla `podlaskie-105-127`, `podlaskie-105-092`, `podlaskie-105-088` — sekcje [1,2,3,4,5,7], SHA-256 i bajty zgodne z manifestem (żaden nie był BLOCKED).
+- Krok 4 (testy budżetowe): `pytest -q test_budget_0221 test_typology_0238 test_world_v31 test_hero_bridge` → **77 passed in 86,47 s** (RC=0).
+- Krok 5 (raport): `WYNIKI.md` zapisany w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-031-s25\` (+ kopia w worktree `artifacts/codex-ktl-eksport2-031-s25/` z `export.log`, `export.err.log`, `check-dry.log`, `verify3.log`, `gis-tests.log`). Drzewo git czyste poza `STATUS.md`; brak zmian w źródłach danych.
+- NASTĘPNY KROK dla lidera: uzupełnić dane dla 8 kafli BLOCKED (arkusze NMT `N-34-71-B-d-1-4`, `N-34-71-B-d-4-1`, `N-34-131-D-c-3-3`, `N-34-131-D-c-3-2` + węzły nodata) i ponowić eksport tej listy; scalenie gałęzi `codex-ktl-eksport2-031-s25` (tylko STATUS.md zmieniony).
+
 ## codex-ktl-eksport2-020-s25 · Eksport KTL2 partia 020 (wznowienie po uzupełnieniu danych)
 
 - Krok 1. Przeczytano `CLAUDE.md`, `docs/owner/AGENT-RULES.md`, `docs/06_GRAFIKA_ANTI_AI_SLOP.md`, `retry.py`, `export_batch.py`, `schema.py` i `tiles.txt` (98 kafli). Gałąź `codex-ktl-eksport2-020-s25`, czyste drzewo, bez scalania/pushowania. Sprawdzono zależności: `lz4 4.4.5` działa przez `wgpy.cmd`, `F:\kamion-archiwum\ktl-podlasie` istnieje, `0/98` plików `.ktl` już obecnych. Wstępny przegląd `extended.csv`: `90` kafli z `nodata_nodes == 0`, `8` z `nodata_nodes > 0`, `7` z dodatkowymi arkuszami w `extra.json`.
