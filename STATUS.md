@@ -1,3 +1,9 @@
+## codex-ktl-eksport2-011-s25 · Eksport KTL etapu 3, partia 011 (eksport2)
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06. Gałąź `codex-ktl-eksport2-011-s25` ma scalone karty q4-01..07/09 (merge w historii) — biblioteka `tools/worldgen/ktl` to wersja poprawiona (GENERATOR_VERSION=2, sekcje 1,2,3,4,5,7, schema.decode z MAX_TILE_BYTES). q4-08 dotyczy tylko navgraph/streetscape (nieużywane w eksporcie KTL) — brak scalania zgodnie z zakazem. lz4 4.4.5 w `artifacts/codex-ktl-q4-05-s25/deps` (sprawdzone: import lz4.block OK przez wgpy). Lista 100 kafli: `artifacts/codex-ktl-eksport2-011-s25/tiles.txt` (main), żaden nie ma jeszcze .ktl na F:. Nodata w partii (z extended.csv): 082-115, 082-154, 082-155 → BLOCKED przez retry.py.
+- NASTĘPNY KROK: pre-check dostępności: `cmd //c "C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-dane-s25\retry.py --list-file C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-011-s25\tiles.txt --check"` (cwd = worktree)
+
+---
 ## tile-dk19-sokolka-12-s25 · DK19 Wasilków – Sokółka, odcinek 12
 
 - Krok 1. Przeczytano `CLAUDE.md`, `docs/owner/AGENT-RULES.md`, `docs/06_GRAFIKA_ANTI_AI_SLOP.md`, ADR 0203/0166/0209/0960, `Data/Plans/d67-etap9/PLAN.md` (+ `szwy.csv`, `pokrycie.csv`, `paczki-powiatowe.csv`, `mosty.csv`, `hgv.csv`, `kolej.csv`, `arkusze.csv`), ADR sąsiadów 0970 (`dk19-sokolka-11`) i 0972 (`dk19-sokolka-13`). Gałąź `tile-dk19-sokolka-12-s25` (HEAD `8f6f2291e2`). Region `dk19-sokolka-12` (`definition_only: true`), siatka ADR 0203 bbox [789259, 613631, 791307, 615679], kotwica (790283, 614655), TERYT 2002 + 2011. `sources.authored.json` pinuje `nmt_year: "2025"`. Brak flag rail/water. ADR 0971 jeszcze nie istnieje.
