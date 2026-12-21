@@ -9143,3 +9143,6 @@ Dalej: pwsh artifacts/codex-ktl-q6-16-s25/lab.ps1 after 2
 
 Q6-16: EditMode 2/2. Po pierwszej pętli rozdzielono wykończenie i dach od modułu, sąsiedzi 087-063 mieli wariant 3. Oryginały w after.
 Dalej: pwsh artifacts/codex-ktl-q6-16-s25/lab.ps1 final 2
+
+Q6-16: częściowo. GIS 77/77, EditMode 2/2, 26 par High. 109-078 nadal NIE, koszt 11087 → 31732 trójkątów. WYNIKI.md, heavy zwolniony.
+Dalej: pwsh artifacts/codex-ktl-q6-16-s25/lab.ps1 retest 0

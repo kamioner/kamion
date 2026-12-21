@@ -35,7 +35,7 @@ try {
             foreach(var mf in go.GetComponentsInChildren<MeshFilter>())
                 if(Array.IndexOf(new[]{"Walls","Lime","Timber","Masonry","Glazing","Doors","Roofs","Slate"},mf.name)>=0)
                     Debug.Log($"VILLAGE {suffix} {mf.name} {mf.sharedMesh.vertexCount/3}");
-'@ 
+'@
  $source=$source.Replace('            Destroy(go);',$extra+"`n            Destroy(go);").Replace(',"095-140","096-142","101-139","121-090","090-108","092-092"','')
  Set-Content $review $source
  (Get-Content $points -Raw).Replace('mesh.uv != null && mesh.uv.Length == 0','!mesh.HasVertexAttribute(UnityEngine.Rendering.VertexAttribute.TexCoord0)') | Set-Content $points
