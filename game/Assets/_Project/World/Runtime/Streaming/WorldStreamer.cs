@@ -1621,13 +1621,21 @@ namespace Game.World.Streaming
         // ------------------------------------------------------------------ KTL (ADR 0546)
 
         static bool? s_KtlLaunch;
+#if UNITY_STANDALONE_WIN && KAMION_EXPERIMENTAL_KTL && !UNITY_EDITOR
+        static TileLab.KtlPackage s_KtlPackage;
+#endif
         static string s_KtlDirLaunch;
 
         public static bool KtlEnabled
         {
             get
             {
+#if UNITY_EDITOR
                 if (KtlOverride.HasValue) return KtlOverride.Value;
+#elif !(UNITY_STANDALONE_WIN && KAMION_EXPERIMENTAL_KTL)
+                return false;
+#endif
+#if UNITY_EDITOR || (UNITY_STANDALONE_WIN && KAMION_EXPERIMENTAL_KTL)
                 if (s_KtlLaunch.HasValue) return s_KtlLaunch.Value;
                 s_KtlLaunch = false;
                 var args = System.Environment.GetCommandLineArgs();
@@ -1638,13 +1646,27 @@ namespace Game.World.Streaming
                     else if (string.Equals(args[i], "-ktlDir", System.StringComparison.OrdinalIgnoreCase) && i + 1 < args.Length)
                         s_KtlDirLaunch = args[i + 1];
                 }
+#if !UNITY_EDITOR
+                if (s_KtlLaunch.Value)
+                {
+                    try { s_KtlPackage = TileLab.KtlPackage.Open(KtlDirectory()); }
+                    catch (System.Exception ex)
+                    {
+                        s_KtlLaunch = false;
+                        Debug.LogWarning("[STREAM] KTL manifest rejected: " + ex.Message);
+                    }
+                }
+#endif
                 return s_KtlLaunch.Value;
+#endif
             }
         }
 
         static string KtlDirectory()
         {
+#if UNITY_EDITOR
             if (!string.IsNullOrEmpty(KtlRootOverride)) return KtlRootOverride;
+#endif
             if (s_KtlDirLaunch == null && !s_KtlLaunch.HasValue) { var _ = KtlEnabled; }
             if (!string.IsNullOrEmpty(s_KtlDirLaunch)) return s_KtlDirLaunch;
             return Path.Combine(Application.streamingAssetsPath, "KTL");
@@ -1670,7 +1692,12 @@ namespace Game.World.Streaming
         }
 
         public static bool KtlTileAvailable(string region) =>
-            KtlEnabled && !string.IsNullOrEmpty(region) && Catalog?.Contains(region) == true;
+            KtlEnabled && !string.IsNullOrEmpty(region) &&
+#if UNITY_STANDALONE_WIN && KAMION_EXPERIMENTAL_KTL && !UNITY_EDITOR
+            s_KtlPackage.Contains(region);
+#else
+            Catalog?.Contains(region) == true;
+#endif
 
         internal static void ReleaseKtl(GameObject go)
         {
@@ -1725,13 +1752,22 @@ namespace Game.World.Streaming
                 MarkMissing(t.index);
                 return;
             }
+#if UNITY_STANDALONE_WIN && KAMION_EXPERIMENTAL_KTL && !UNITY_EDITOR
+            var snapshot = s_KtlPackage;
+            var path = Path.Combine(KtlDirectory(), region + ".ktl");
+#else
             var snapshot = Catalog;
+#endif
             t.ktl = true;
             t.loadStart = Time.realtimeSinceStartup;
             var hash = (byte[])KtlExpectedLibrarySha256?.Clone();
             t.ktlCancel = new System.Threading.CancellationTokenSource();
             var token = t.ktlCancel.Token;
+#if UNITY_STANDALONE_WIN && KAMION_EXPERIMENTAL_KTL && !UNITY_EDITOR
+            t.ktlRead = Task.Run(() => snapshot.Read(region, path, token), token);
+#else
             t.ktlRead = Task.Run(() => snapshot.Read(region, hash, token), token);
+#endif
             LoadCount++;
             Debug.Log($"[STREAM] ktl load {region} (resident {Policy.ResidentCount()} tiles)");
         }
