@@ -9190,3 +9190,7 @@ Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\cod
 ## codex-petla-oferty2-s25 · audyt
 37/37 grafów dróg, 7/37 route.bytes. 8 ofert wymaga ponownego sprawdzenia.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/navgraph/build_route_graph.py --region dk8-korycin-07
+
+## codex-petla-oferty2-s25 · grafy
+Wygenerowano 30 KRTG v2 z metadanymi. Pokrycie 37/37.
+Następny krok: dotnet test tools/nav-runner/Tests/Tests.csproj -c Release -p:NuGetAudit=false
