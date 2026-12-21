@@ -1,0 +1,43 @@
+diff --git a/game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs b/game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs
+index 88560fc..c423aff 100644
+--- a/game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs
++++ b/game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs
+@@ -102,9 +102,9 @@ namespace TileLab
+             readonly bool[] present = new bool[1025*1025];
+             public int[] steps, offsets;
+             public ushort[] samples;
+-            public int low, baseCm, edges, houses, instances;
++            public int low, baseCm, edges, houses, instances, faces;
+             public double east, north;
+-            public BinaryReader roads, buildings, points;
++            public BinaryReader roads, buildings, points, cover;
+
+             public Prepared(string id, byte[] bytes, CancellationToken stop)
+             {
+@@ -118,6 +118,7 @@ namespace TileLab
+                 Require(grids==1);
+                 Terrain(terrain,stop);
+                 stop.ThrowIfCancellationRequested();
++                cover=Section(tile,3,out faces);
+                 roads=Section(tile,1,out edges);
+                 buildings=Section(tile,2,out houses);
+                 points=Section(tile,5,out instances);
+@@ -241,6 +242,7 @@ namespace TileLab
+                 input.roads.Dispose();
+                 input.buildings.Dispose();
+                 input.points.Dispose();
++                input.cover.Dispose();
+                 if (!transferred)
+                 {
+                     owner.OnDestroy();
+@@ -264,7 +266,9 @@ namespace TileLab
+             using var starts=new NativeArray<int>(input.offsets,Allocator.Persistent);
+             var grid=new TerrainJobs.Grid { steps=sizes, offsets=starts, samples=samples,
+                 columns=32, rows=32, unitsPerMetre=1, northWest=new Vector3(-1024,input.low*.01f,1024) };
+-            var material=Surface("NMT",new Color(.38f,.43f,.27f));
++            var material=CoverMaterial(input.cover,input.faces,
++                checked((long)Math.Round((input.east-1024)*100)),
++                checked((long)Math.Round((input.north-1024)*100)));
+             for (int first=0;first<1024;first+=256)
+             {
+                 var mesh=Own(new Mesh { name=first==0 ? "NMT" : "NMT_"+first });

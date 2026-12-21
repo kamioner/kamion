@@ -1,0 +1,339 @@
+diff --git a/game/Assets/_Project/Environment/Shaders/WorldPBR.shader b/game/Assets/_Project/Environment/Shaders/WorldPBR.shader
+index ffae9bf..0af61e5 100644
+--- a/game/Assets/_Project/Environment/Shaders/WorldPBR.shader
++++ b/game/Assets/_Project/Environment/Shaders/WorldPBR.shader
+@@ -98,6 +98,9 @@ Shader "Kamion/World PBR"
+         _RunoffMap ("Parapet run-off (R soot, G rust; _RUNOFF)", 2D) = "black" {}
+         _RunoffFacadeAtlas ("Protect smooth joinery in the far facade atlas", Float) = 0
+         _RunoffStrength ("Parapet run-off strength", Range(0, 1)) = 0.5
++        [HideInInspector] _KtlEdge ("KTL along axis and offset to scene", Vector) = (0,0,0,0)
++        [HideInInspector] _KtlCover ("KTL parcel RGB and scene weight", 2D) = "white" {}
++        [HideInInspector] _KtlMasks ("KTL scene ground masks", 2D) = "white" {}
+         _GroundTint ("Terrain grass ground-mask strength", Range(0, 1)) = 1
+         _RegionOriginEN ("Field mosaic (ADR 0298): xy EPSG:2180 of the region origin, z 1 = on", Vector) = (0, 0, 0, 0)
+         _GrassFill ("Grass refill albedo (_GRASS_DETILE, linear; Vector: no sRGB conversion)", Vector) = (0.079, 0.109, 0.037, 1)
+@@ -162,6 +165,7 @@ Shader "Kamion/World PBR"
+             float _OffsetFactor, _OffsetUnits, _SrcBlend, _DstBlend, _ZWrite, _Cull, _ReceiveShadows;
+             float _ShadowNormalBiasScale;
+             float _NightWindows;
++            float4 _KtlEdge;
+             float4 _RegionOriginEN;   // ADR 0298 field mosaic
+             float4 _SplashBand, _RoofTile, _RoofWeather;   // weathering-s24
+         CBUFFER_END
+@@ -211,6 +215,10 @@ Shader "Kamion/World PBR"
+             #include "Assets/_Project/Rendering/Shaders/KamionWorldGI.hlsl"   // ADR 0064 baked sky visibility + far ground shadows
+             #include "Assets/_Project/Environment/Shaders/KamionFieldMosaic.hlsl"   // ADR 0298 farmland mosaic per pixel
+
++            #if defined(_GROUNDMASKS)
++            TEXTURE2D(_KtlCover); SAMPLER(sampler_KtlCover);
++            TEXTURE2D(_KtlMasks); SAMPLER(sampler_KtlMasks);
++            #endif
+             TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
+             TEXTURE2D(_NormalMap); SAMPLER(sampler_NormalMap);
+             TEXTURE2D(_MaskMap); SAMPLER(sampler_MaskMap);
+@@ -365,6 +373,31 @@ Shader "Kamion/World PBR"
+                 half3 n = normalize(i.normalWS);
+                 n *= IS_FRONT_VFACE(isFront, 1.0, -1.0);
+                 float3 pw = i.positionWS;
++            #if defined(_GROUNDMASKS)
++                half4 ktl = half4(0,0,0,1);
++                if (any(_KtlEdge.xy < 0))
++                {
++                    float2 axis = -_KtlEdge.xy;
++                    float distanceM = dot(i.posEN,axis.yx)+1024;
++                    if (distanceM < 4.0)
++                    {
++                        float alongM = dot(i.posEN,axis)+1024;
++                        half4 row = SAMPLE_TEXTURE2D_LOD(_KtlMasks, sampler_KtlMasks, float2((alongM/4+0.5)/513,0.5), 0);
++                        i.masks = lerp(row,i.masks,smoothstep(0,4,distanceM));
++                    }
++                }
++                else if (any(_KtlEdge.xy > 0))
++                {
++                    float2 coverUV = i.posEN / 2048.0 + 0.5;
++                    ktl = SAMPLE_TEXTURE2D(_KtlCover, sampler_KtlCover, coverUV);
++                    // Fix the weight at LOD0. Coarse mips would mix distinct parcels at the border.
++                    ktl.a = SAMPLE_TEXTURE2D_LOD(_KtlCover, sampler_KtlCover, coverUV, 0).a;
++                    float along = dot(coverUV, _KtlEdge.xy);
++                    i.masks = SAMPLE_TEXTURE2D_LOD(_KtlMasks, sampler_KtlMasks, float2((along*512+0.5)/513,0.5), 0);
++                    // Keep the original EPSG origin and the scene's world-space detail projection.
++                    i.posEN += _KtlEdge.zw;
++                }
++            #endif
+                 half paintFresh = 0.0;
+                 half paintRenewed = 0.0;
+             #if defined(_DECAL_PAINT)
+@@ -1702,6 +1735,16 @@ Shader "Kamion/World PBR"
+                 }
+             #endif
+
++            #if defined(_GROUNDMASKS)
++                if (any(_KtlEdge.xy > 0))
++                {
++                    albedo = lerp(ktl.rgb, albedo, ktl.a);
++                    fieldSlope *= ktl.a;
++                    tn = lerp(half3(0,0,1), tn, ktl.a);
++                    smooth = lerp(0.12h, smooth, ktl.a);
++                    ao = lerp(1.0h, ao, ktl.a);
++                }
++            #endif
+                 // ---- ADR 0080: wet surface parameter (global _KamionWet; no effect at 0). Standing water in the macro
+                 // low spots of paved / asphalt sets only (grass, decals with their own film: no puddles).
+             #if defined(_GRASS_DETILE) || defined(_DECAL_ALPHA) || defined(_DECAL_TYRE) || defined(_GROUNDMASKS)
+diff --git a/game/Assets/_Project/Tests/EditMode/KtlFactoryTests.cs b/game/Assets/_Project/Tests/EditMode/KtlFactoryTests.cs
+index 940f8a7..5783172 100644
+--- a/game/Assets/_Project/Tests/EditMode/KtlFactoryTests.cs
++++ b/game/Assets/_Project/Tests/EditMode/KtlFactoryTests.cs
+@@ -8,6 +8,17 @@ namespace Game.Tests
+ {
+     public sealed class KtlFactoryTests
+     {
++        [Test]
++        public void GroundWeightsAreBoundedAndMonotone()
++        {
++            Assert.AreEqual(1f,KtlRoot.SceneWeight(-1));
++            Assert.AreEqual(.5f,KtlRoot.SceneWeight(16));
++            Assert.AreEqual(0f,KtlRoot.SceneWeight(32));
++            for(int i=1;i<=33;i++)
++                Assert.LessOrEqual(KtlRoot.SceneWeight(i),KtlRoot.SceneWeight(i-1));
++            Assert.IsNull(KtlRoot.SceneMasks("other"));
++        }
++
+         [Test]
+         public void RegisteredFactoryRejectsTruncatedTile()
+         {
+diff --git a/game/Assets/_Project/Tests/PlayMode/KtlFactoryPlayTests.cs b/game/Assets/_Project/Tests/PlayMode/KtlFactoryPlayTests.cs
+index 2e921ea..eafe8e3 100644
+--- a/game/Assets/_Project/Tests/PlayMode/KtlFactoryPlayTests.cs
++++ b/game/Assets/_Project/Tests/PlayMode/KtlFactoryPlayTests.cs
+@@ -11,6 +11,68 @@ namespace Game.Tests
+ {
+     public sealed class KtlFactoryPlayTests
+     {
++        [UnityTest]
++        public IEnumerator GroundProfilesSurviveLodAndReload()
++        {
++            string dir=System.Environment.GetEnvironmentVariable("KTL_INPUT");
++            if(string.IsNullOrEmpty(dir)) Assert.Ignore("KTL_INPUT requires both Q5-07 tiles");
++            foreach(bool north in new[]{true,false})
++            {
++                string id=north ? "podlaskie-092-092" : "podlaskie-090-108";
++                var host=new GameObject("scene fixture");
++                var region=host.AddComponent<WorldRegionRoot>();
++                region.regionId=north ? "dw678-11" : "knyszyn-w";
++                var source=new Material(Shader.Find("Kamion/World PBR"));
++                source.EnableKeyword("_GROUNDMASKS");
++                source.SetVector("_Tile",new Vector4(5,7,0,0));
++                var group=host.AddComponent<LODGroup>();
++                var levels=new LOD[2];
++                for(int l=0;l<2;l++)
++                {
++                    var child=new GameObject("terrain_lod"+l);
++                    child.transform.SetParent(host.transform,false);
++                    var renderer=child.AddComponent<MeshRenderer>();
++                    renderer.sharedMaterial=source;
++                    levels[l]=new LOD(l==0 ? .5f : .01f,new Renderer[]{renderer});
++                }
++                group.SetLODs(levels);
++                try
++                {
++                    for(int pass=0;pass<2;pass++)
++                    {
++                        var bytes=new KtlCatalog(dir).Read(id,KtlCatalog.Hash(KtlCatalog.Library),default);
++                        var tile=KtlRoot.Build(id,bytes);
++                        try
++                        {
++                            var mat=tile.transform.Find("NMT").GetComponent<MeshRenderer>().sharedMaterial;
++                            var edge=mat.GetVector("_KtlEdge");
++                            Assert.AreEqual(north ? new Vector4(1,0,0,-2048) : new Vector4(0,1,-2048,0),edge);
++                            for(int l=0;l<2;l++)
++                            {
++                                group.ForceLOD(l);
++                                yield return null;
++                                var scene=levels[l].renderers[0].sharedMaterial;
++                                Assert.AreEqual(scene.GetVector("_Tile"),mat.GetVector("_Tile"));
++                                var row=(Texture2D)mat.GetTexture("_KtlMasks");
++                                Assert.AreSame(row,scene.GetTexture("_KtlMasks"));
++                                CollectionAssert.AreEqual(KtlRoot.SceneMasks(id),row.GetRawTextureData());
++                                for(int j=-1024;j<=1024;j+=4)
++                                {
++                                    var local=north ? new Vector2(j,1024) : new Vector2(1024,j);
++                                    var expected=north ? new Vector2(j,-1024) : new Vector2(-1024,j);
++                                    Assert.AreEqual(expected,local+new Vector2(edge.z,edge.w));
++                                }
++                            }
++                        }
++                        finally { Object.Destroy(tile); }
++                        yield return null;
++                        Assert.AreSame(source,levels[0].renderers[0].sharedMaterial);
++                    }
++                }
++                finally { Object.Destroy(host); Object.Destroy(source); }
++            }
++        }
++
+         [UnityTest]
+         public IEnumerator MissingFactoryLeavesStreamedSeamClosed()
+         {
+diff --git a/game/Assets/_Project/World/Runtime/Procedural/KtlCover.cs b/game/Assets/_Project/World/Runtime/Procedural/KtlCover.cs
+index 205f176..dcaf649 100644
+--- a/game/Assets/_Project/World/Runtime/Procedural/KtlCover.cs
++++ b/game/Assets/_Project/World/Runtime/Procedural/KtlCover.cs
+@@ -72,16 +72,120 @@ namespace TileLab
+             int v=(int)((h>>8)%Repeat)+y%patch;
+             return sample[(v%Repeat)*Repeat+u%Repeat];
+         }
++        // Q5-10. Profile order is increasing E (north) or N (east).
++        const int Band = 16; // WORKING_VALUE, 32 m at the cover resolution
++        public static float SceneWeight(float metres)
++        {
++            float t=Math.Clamp(metres/(2*Band),0f,1f);
++            return (1-t)*(1-t)*(1+2*t);
++        }
++
++        public static byte[] SceneMasks(string id) => id switch {
++            "podlaskie-092-092" => Convert.FromBase64String("/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AQ4A/3GUAP/3yAD//8wA///MAP//ywD//8MA///JAP//ygD//6IA//9bAP//TAD//04A//9EAP//QAD//0QA//9iAP//fAD//50A//+8AP//uwD//8gA///LAP//sQD//3QA//+tAP//xwD//74A//+oAP//sAD//64A//+GAP//ZAD//0oA//9bAP//dgD//10A//+vAP//zAD//8wA///JAP//xwD//7UA//+NAP//SwD//0AA//9DAP//mAD//8oA//+uAP//UwD//58A///LAP//mwD//1AA//98AP//pAD//3MA//9FAP//eQD//8MA//+gAP//ewD//7AA///MAP//ywD//70A///KAP//zAD//8sA///LAP//wAD//7cA//+9AP//xwD//6oA//+OAP//kQD//5wA//+/AP//ywD//7oA//+OAP//dwD//1oA//+4AP//ywD//5YA//9PAP//jgD//8oA///KAP//xgD//5sA//+SAP//tQD//8wA//+1AP//kwD//7gA///MAP//rwD//2AA//9qAP//iQD//74A//+/AP//nAD//38A//9IAP//QAD//0UA//9KAP//YgD//18A//9mAP//ewD//64A///MAP//xAD//5gA///AAP//ygD//8sA///LAP//uQD//3sA//90AP//mgD//64A//+9AP//ywD//8kA//96AP//QQD//0EA//9FAP//QQD//0UA//5CAP+OQAD/CCUA/wACAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA"),
++            "podlaskie-090-108" => Convert.FromBase64String("/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAEA/wA7AP8AcgD/AJ8A/wD+AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/APkA/wCJAP8AaAD/AAIA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8ABgD/AJAA/wCiAP8A+gD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/APYA/wDLAP8AmAD/AGcA9gA1AMgACgCjAAAAUgAWAFsARwBUAHoADwCvALMA5QD3AP4A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A+AD/AM8A/wB1AP8ACgD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8ABQD/AHQA/wDRAP8A+wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/AD/AKkA/ylDAP/odwD//8YA//+xAP//gAD//7kA///MAP//zAD//8wA///EAP//pAD//1AA//9BAP//gwD//8sA//+sAP//bwD//7QA///MAP//ygD//7cA//+vAP//wgD//8kA///DAP//rgD//5EA//9kAP//QAD/+UAA/1JzAP8B+QD/AP8A/wD/AP8A/gD/BccA/41FAP/+QAD//0UA//+ZAP//ywD//8sA///KAP//zAD//8sA/8SdAP8ROAD/AAsA/wAAAP8AAAD/AAAA/wAUAP8AWgD/AKwA/wD9AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wDwAP8AvQD/AIIA/gBPAK4AHwBKAAAAZgAAAK4ABgDFACIAywBDAJYAZQCYAIYA+ACpAP8AygD/AOwA/wD+AP8A/wD/AP8A/wD/AP8A"),
++            _ => null
++        };
++
++        // One contiguous run per ray. Never resume the scene after crossing a
++        // face boundary, even when two BDOT parcels have identical albedos.
++        static void SetWeights(Color32[] pixels,int[] faces,bool north)
++        {
++            for(int i=0;i<Side*Side;i++) pixels[i].a=0;
++            for(int j=0;j<Side;j++)
++            for(int k=0;k<Band;k++)
++            {
++                if(faces[j*Band+k]!=faces[j*Band]) break;
++                int index=north ? (Side-1-k)*Side+j : j*Side+Side-1-k;
++                pixels[index].a=(byte)Math.Round(255*SceneWeight(k==0 ? 0 : 2*k+1));
++            }
++        }
++
++        Material seamMaterial;
++        Texture2D seamCover, seamMasks;
++        string neighbourId;
++        bool northEdge;
++
++        void PrepareSeam(Material material,Texture2D cover,byte[] masks,bool north)
++        {
++            seamMaterial=material;
++            seamCover=cover;
++            northEdge=north;
++            neighbourId=north ? "dw678-11" : "knyszyn-w";
++            seamMasks=Own(new Texture2D(513,1,TextureFormat.RGBA32,false,true) {
++                wrapMode=TextureWrapMode.Clamp, filterMode=FilterMode.Bilinear });
++            seamMasks.LoadRawTextureData(masks);
++            seamMasks.Apply(false,false);
++            var roots=UnityEngine.Object.FindObjectsByType<Game.World.WorldRegionRoot>(
++                FindObjectsInactive.Include,FindObjectsSortMode.None);
++            foreach(var root in roots) if(BindTerrain(root)) break;
++            UnityEngine.SceneManagement.SceneManager.sceneLoaded+=OnRegionLoaded;
++        }
++
++        void OnRegionLoaded(UnityEngine.SceneManagement.Scene scene,UnityEngine.SceneManagement.LoadSceneMode mode)
++        {
++            foreach(var go in scene.GetRootGameObjects())
++                if(go.TryGetComponent<Game.World.WorldRegionRoot>(out var root) && BindTerrain(root)) break;
++        }
++
++        readonly List<MeshRenderer> sceneLayers=new();
++        Material original, sceneCopy;
++
++        void RestoreLayers()
++        {
++            foreach(var layer in sceneLayers)
++                if(layer && layer.sharedMaterial==sceneCopy) layer.sharedMaterial=original;
++            sceneLayers.Clear();
++            if(sceneCopy) Release(sceneCopy);
++            original=sceneCopy=null;
++        }
++
++        bool BindTerrain(Game.World.WorldRegionRoot root)
++        {
++            if(root.regionId!=neighbourId) return false;
++            RestoreLayers();
++            var layers=root.GetComponentsInChildren<MeshRenderer>(true);
++            foreach(var renderer in layers)
++            {
++                if(!renderer.name.StartsWith("terrain_",StringComparison.Ordinal)) continue;
++                var source=renderer.sharedMaterial;
++                if(!source || !source.IsKeywordEnabled("_GROUNDMASKS") || !source.HasProperty("_KtlEdge")) continue;
++                seamMaterial.shader=source.shader;
++                seamMaterial.CopyPropertiesFromMaterial(source);
++                seamMaterial.SetTexture("_KtlCover",seamCover);
++                seamMaterial.SetTexture("_KtlMasks",seamMasks);
++                seamMaterial.SetVector("_KtlEdge",northEdge ? new Vector4(1,0,0,-2048) : new Vector4(0,1,-2048,0));
++                // Share the authoritative LOD2 row with all scene LODs. Never edit the asset.
++                original=source;
++                sceneCopy=new Material(source);
++                sceneCopy.SetTexture("_KtlMasks",seamMasks);
++                sceneCopy.SetVector("_KtlEdge",northEdge ? new Vector4(-1,0,0,0) : new Vector4(0,-1,0,0));
++                foreach(var layer in layers)
++                    if(layer.sharedMaterial==source && layer.name.StartsWith("terrain_",StringComparison.Ordinal))
++                    {
++                        sceneLayers.Add(layer);
++                        layer.sharedMaterial=sceneCopy;
++                    }
++                return true;
++            }
++            return false;
++        }
++
++
+         Material CoverMaterial(BinaryReader r, int count, long eastCm, long northCm)
+         {
+             Require(count > 0 && r.ReadUInt32() == count);
+             var map = Own(new Texture2D(Side,Side,TextureFormat.RGBA32,true) {
+                 name="KTL cover", wrapMode=TextureWrapMode.Clamp, filterMode=FilterMode.Trilinear
+             });
++            string id=GetComponent<Game.World.WorldRegionRoot>().regionId;
++            var masks=SceneMasks(id);
++            bool north=id=="podlaskie-092-092";
++            var faces=masks==null ? null : new int[Side*Band];
+             var pixels = System.Buffers.ArrayPool<Color32>.Shared.Rent(Side*Side);
+             try
+             {
+-                Rasterize(r,count,eastCm,northCm,pixels);
++                Rasterize(r,count,eastCm,northCm,pixels,faces,north);
++                if(faces!=null) SetWeights(pixels,faces,north);
+                 map.SetPixelData(pixels,0);
+             }
+             finally { System.Buffers.ArrayPool<Color32>.Shared.Return(pixels); }
+@@ -91,10 +195,11 @@ namespace TileLab
+             // TerrainJobs emits centred local XZ * 0.2 for unmasked NMT.
+             material.mainTextureScale=Vector2.one/(2048f*.2f);
+             material.mainTextureOffset=Vector2.one*.5f;
++            if(masks!=null) PrepareSeam(material,map,masks,north);
+             return material;
+         }
+
+-        static void Rasterize(BinaryReader r,int count,long eastCm,long northCm,Color32[] pixels)
++        static void Rasterize(BinaryReader r,int count,long eastCm,long northCm,Color32[] pixels,int[] faces,bool northEdge)
+         {
+             // Absolute phase across all tile and strip boundaries.
+             int east=checked((int)(eastCm/200)), north=checked((int)(northCm/200));
+@@ -145,6 +250,9 @@ namespace TileLab
+                     for (int k=0; k<cuts.Count; k+=2)
+                     {
+                         int start=StartPixel(cuts[k]), end=StartPixel(cuts[k+1]);
++                        if(faces!=null && (northEdge ? j>=Side-Band : end>Side-Band))
++                            for(int x=northEdge ? start : Math.Max(start,Side-Band); x<end; x++)
++                                faces[(northEdge ? x : j)*Band+Side-1-(northEdge ? j : x)]=face;
+                         filled+=end-start;
+                         if (crowns==null) Array.Fill(pixels,color,j*Side+start,end-start);
+                         else
+diff --git a/game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs b/game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs
+index 9faad0a..1859b99 100644
+--- a/game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs
++++ b/game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs
+@@ -33,6 +33,8 @@ namespace TileLab
+
+         void OnDestroy()
+         {
++            if(neighbourId!=null) UnityEngine.SceneManagement.SceneManager.sceneLoaded-=OnRegionLoaded;
++            RestoreLayers();
+             contact?.Dispose();
+             contact = null;
+             foreach (var item in owned) if (item) Release(item);
