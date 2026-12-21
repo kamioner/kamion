@@ -9129,3 +9129,4 @@ Q5-15 maska sekcji 3, jezdnie, próbkowanie PTS1, NMT i generator biblioteki sce
 Q5-15 Roslyn PASS runtime i testy Edit/Play. 77 pytest PASS. Kopie 095/096/101 dały 207179/207120/206238 instancji. Dalej pwsh -File artifacts/codex-ktl-q5-15-s25/probe.ps1
 Q5-15 osadzenie względem trójkątów TerrainJobs, test raycast i mniej kopii macierzy. Błąd offline max 0,000015 m. Dalej git diff --check 34560b196c HEAD
 Q5-15 BakeTrees automatycznie w Review, samodzielny LabBuild.Build bez wymagania importu obu scen. Roslyn ponownie PASS. Dalej Get-Content artifacts/codex-ktl-q5-15-s25/counts.txt
+Q5-15 raport i dowody zapisane. Odbiór Unity UNVERIFIED, Q5-19 po imporcie obu scen i TileLab.LabBuild.BakeTrees. Dalej Get-Content artifacts/codex-ktl-q5-15-s25/WYNIKI.md
