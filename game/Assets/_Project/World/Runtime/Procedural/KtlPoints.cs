@@ -235,8 +235,9 @@ namespace TileLab
             yield return null;
             Phase="Instances";
             WorldInstanceSet set=null;
+            int slice=0;
             foreach (var _ in PointRenderer.BuildSlices(lib,runs,output,value=>set=Own(value)))
-                yield return null;
+                if (++slice%4==0) yield return null; // WORKING_VALUE
             gameObject.AddComponent<WorldInstances>().set=set;
         }
     }

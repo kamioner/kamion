@@ -9157,3 +9157,6 @@ Następnie pwsh artifacts/codex-ktl-q8-08-s25/lab.ps1
 
 Q8-08 Ktl 28+15 PASS, próba z ukrytym oknem nieważna, przywrócono okno Probe Q7
 Następnie pwsh artifacts/codex-ktl-q8-08-s25/lab.ps1 -from 6
+
+Q8-08 Ciepłe 3/3, zimne 4 przekroczenia. Przenieś przygotowanie dróg i budynków do Prepare
+Następnie pwsh artifacts/codex-ktl-q8-08-s25/lab.ps1 -from 3

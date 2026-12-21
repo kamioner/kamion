@@ -173,15 +173,18 @@ namespace TileLab
             Junction(edges,ringPoints);
         }
 
-        public void Junction(List<JunctionJobs.Edge> edges, List<List<JunctionJobs.Point>> ringPoints=null)
+        public void Junction(List<JunctionJobs.Edge> edges, List<List<JunctionJobs.Point>> ringPoints=null, bool worker=false)
         {
+            var allocator=worker ? Allocator.Persistent : Allocator.TempJob;
             bool skirt = ringPoints!=null;
-            using var source = new NativeArray<JunctionJobs.Edge>(edges.ToArray(),Allocator.TempJob);
-            using var scratch = new NativeArray<JunctionJobs.Crossing>(edges.Count,Allocator.TempJob);
-            using var rows = new NativeArray<long>(edges.Count,Allocator.TempJob);
-            using var triangles = new NativeList<JunctionJobs.Triangle>(Allocator.TempJob);
-            using var status = new NativeArray<int>(1,Allocator.TempJob);
-            new JunctionJobs { Edges=source, Scratch=scratch, Rows=rows, Output=triangles, Status=status }.Run();
+            using var source = new NativeArray<JunctionJobs.Edge>(edges.ToArray(),allocator);
+            using var scratch = new NativeArray<JunctionJobs.Crossing>(edges.Count,allocator);
+            using var rows = new NativeArray<long>(edges.Count,allocator);
+            using var triangles = new NativeList<JunctionJobs.Triangle>(allocator);
+            using var status = new NativeArray<int>(1,allocator);
+            var job=new JunctionJobs { Edges=source, Scratch=scratch, Rows=rows, Output=triangles, Status=status };
+            if(worker) job.Execute();
+            else job.Run();
             if (status[0]!=0 || triangles.Length==0)
                 throw new InvalidDataException($"Junction contour {status[0]}");
             foreach (var t in triangles)
