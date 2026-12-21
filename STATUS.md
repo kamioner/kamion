@@ -9074,3 +9074,7 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 ## codex-ktl-eksport2-042-s25 — diagnoza przerwanego eksportu
 34 BLOCKED, 1 OK, błąd NaN dla 125-093 przed zapisem manifestu. Zachowano export-first.log.
 Następny krok: rg -A18 "def building_features" tools/worldgen/ktl/export_batch.py
+
+## codex-ktl-eksport2-042-s25 — obsłuż nieliczbową liczbę kondygnacji BDOT
+Brak liczby kondygnacji zapisany jako NaN trafia do istniejącej ścieżki default (WORKING_VALUE). Bez zmian danych.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-dane-s25\retry.py --list-file C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-042-s25\tiles.txt --out F:\kamion-archiwum\ktl-podlasie
