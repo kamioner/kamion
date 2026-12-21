@@ -9132,3 +9132,5 @@ Q5-14 WIP: pytest 77/77, 25 próbek KTL, 27 odcinków, 135 zmienionych tekseli. 
 ## Q6-09 – 3e33bf7237
 Brak SceneContact i wywołania Check w KtlReview, zgłoszono liderowi. CSV Q5-20 przy 1691–1697 trafia po obu stronach w col_concrete. ResetPose zachowuje ParkingBrake.
 Następny krok: Get-Content game/Assets/_Project/Vehicle/Runtime/VehicleBody.cs
+Q6-09: wyłączono komendę postojowego przy starcie tocznym, zapisano ślad każdego koła, błędy statyczne pozostają w wyniku po jazdach. GLB potwierdza dach collision_building.
+Następny krok: uv run --project tools/worldgen pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py

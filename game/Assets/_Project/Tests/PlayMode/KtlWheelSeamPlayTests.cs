@@ -49,12 +49,14 @@ namespace Game.Tests
             tile.SetActive(true);
             yield return new WaitForFixedUpdate();
             using var log=File.CreateText(Path.Combine(Application.temporaryCachePath,id+"-wheel.csv"));
-            KtlWheelSeam.Check(scene,root,log);
+            var failures=new System.Collections.Generic.List<string>();
+            // A failed static gate must not suppress either direction of the drive.
+            try { KtlWheelSeam.Check(scene,root,log); }
+            catch (InvalidDataException e) { failures.Add(e.Message); }
             var prior=Physics.simulationMode;
             try
             {
                 Physics.simulationMode=SimulationMode.Script;
-                var failures=new System.Collections.Generic.List<string>();
                 foreach (int dir in new[]{1,-1})
                 {
                     if (id==KtlWheelSeam.South) Drive(301,0,dir);
@@ -75,25 +77,43 @@ namespace Game.Tests
                     Vector3 forward=(normal+tangent*slope).normalized*dir;
                     Vector3 Ground(Vector3 p)
                     {
-                        Assert.True(Physics.Raycast(p,Vector3.down,out var h,1000,
-                            Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore));
+                        int mask=Physics.DefaultRaycastLayers & ~(1<<UnityGroundQuery.ResolveVehicleLayer());
+                        if (!Physics.Raycast(p,Vector3.down,out var h,1000,mask,QueryTriggerInteraction.Ignore))
+                            throw new InvalidDataException($"{id} along={along} dir={dir} MISS spawn at {p}");
+                        var owner=h.collider.GetComponentInParent<WorldRegionRoot>();
+                        if (owner!=scene && owner!=root)
+                            throw new InvalidDataException($"{id} along={along} dir={dir} invalid spawn at {p}");
+                        Debug.Log($"{id} along={along} dir={dir} spawn={h.point:F4} collider={h.collider.name} layer={h.collider.gameObject.layer}");
                         return h.point;
                     }
-                    var rear=Ground(origin-forward*5.5f);
-                    var front=Ground(origin-forward*1.8f);
+                    Vector3 rear,front;
+                    try
+                    {
+                        rear=Ground(origin-forward*5.5f);
+                        front=Ground(origin-forward*1.8f);
+                    }
+                    catch (InvalidDataException e) { failures.Add(e.Message); return; }
                     var truck=GrayboxTractorBuilder.Build(VehicleDataAsset.LoadDefault(),null,null);
                     try
                     {
                         truck.ResetPose(rear,Quaternion.LookRotation(front-rear));
+                        // SetMoving releases the chambers but Tick reads the driver's command again.
+                        truck.Input.ParkingBrake=false;
                         truck.SetMoving(4,0);
                         Physics.SyncTransforms();
                         int lost=0, unloaded=0, steps=0;
+                        using var trace=File.CreateText(Path.Combine(Application.temporaryCachePath,
+                            FormattableString.Invariant($"{id}-{along:R}-{dir}-drive.csv")));
+                        trace.WriteLine("step,depth,east,north,speed,wheel,contact,Fz");
                         float Depth() => Vector3.Dot(truck.Body.position-origin,normal)*dir;
                         while (Depth()<1.5f && steps<1000)
                         {
                             truck.Tick(.005f);
+                            int index=0;
+                            var pos=scene.transform.InverseTransformPoint(truck.Body.position);
                             foreach (var wheel in truck.Model.Wheels)
                             {
+                                trace.WriteLine(FormattableString.Invariant($"{steps},{Depth():R},{pos.x:R},{pos.z:R},{truck.Body.linearVelocity.magnitude:R},{index++},{wheel.Contact},{wheel.Fz:R}"));
                                 if (!wheel.Contact) lost++;
                                 if (!(wheel.Fz>0)) unloaded++;
                             }
