@@ -74,6 +74,12 @@ namespace TileLab
             var batches=new Geometry[8];
             foreach (var t in tris)
             {
+                // At a ridge cut, distinct elevations can round to the same EN point.
+                if (t.Material==1 || t.Material==7)
+                {
+                    Vector3 a=verts[t.A].Position, b=verts[t.B].Position, c=verts[t.C].Position;
+                    if ((double)(b.x-a.x)*(c.z-a.z)==(double)(b.z-a.z)*(c.x-a.x)) continue;
+                }
                 var g=batches[t.Material] ??= new Geometry();
                 Add(t.A); Add(t.B); Add(t.C);
                 void Add(int k) { g.indices.Add(g.points.Count); g.points.Add(verts[k].Position); }

@@ -9136,3 +9136,6 @@ Dalej: dotnet run --project artifacts/codex-ktl-q5-16-s25/check
 
 Q5-16 | Próba KTL i edge PASS, ograniczono wejścia do jednej grupy. 11111 trójkątów po zmianie.
 Dalej: & artifacts/codex-ktl-q5-16-s25/compile.ps1
+
+Q5-16 | Po filtrze 0 zdegenerowanych rzutów, 11106 trójkątów. Roslyn OK, pytest 77 PASS. Odbiór Q5-19 otwarty, patrz WYNIKI.md.
+Dalej dla lidera Q5-19 po integracji i zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64

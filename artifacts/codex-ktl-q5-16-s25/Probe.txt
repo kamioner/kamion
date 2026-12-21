@@ -1,0 +1,84 @@
+using UnityEngine;
+using TileLab;
+foreach(var file in Directory.GetFiles(args[0],"*.ktl").Order()) {
+    KtlRoot.dump=Path.ChangeExtension(file,".jsonl");
+    string Run() => new KtlRoot().Read(File.ReadAllBytes(file));
+    var result=Run();
+    if(result!=Run()) throw new Exception("reload");
+    Console.WriteLine(Path.GetFileName(file)+" "+result);
+}
+KtlRoot.dump=null;
+if(args[1]=="after") new KtlRoot().Edge();
+namespace Unity.Burst { class BurstCompileAttribute:Attribute{} }
+namespace Unity.Collections {
+    class ReadOnlyAttribute:Attribute{}
+    public enum Allocator { TempJob }
+    public class NativeList<T>:List<T>,IDisposable {
+        public NativeList(Allocator a){}
+        public int Length=>Count;
+        public void Dispose(){}
+    }
+    public class NativeArray<T>:NativeList<T> {
+        public NativeArray(T[] data,Allocator a):base(a)=>AddRange(data);
+        public NativeArray(int n,Allocator a):base(a)=>AddRange(new T[n]);
+    }
+}
+namespace Unity.Jobs {
+    public interface IJob { void Execute(); }
+    static class Runner { public static void Run(this IJob job)=>job.Execute(); }
+}
+namespace TileLab {
+    class Geometry { public List<Vector3> points=new(); public List<int> indices=new(); }
+    record Material(string name);
+    public partial class KtlRoot {
+        public static string dump;
+        List<string> variants=new();
+        int triangles,sloped,panels;
+        ulong hash=1;
+        Material Surface(string name,Color c)=>new(name);
+        void Publish(Geometry g,Material m,bool solid=false){
+            if(!solid && dump!=null) File.AppendAllText(dump,System.Text.Json.JsonSerializer.Serialize(g.points.Select(p=>new[]{p.x,p.z}))+Environment.NewLine);
+            triangles+=g.points.Count/3;
+            if(m.name=="Doors"||m.name=="Glazing") panels+=g.points.Count/6;
+            foreach(var p in g.points){
+                if(!float.IsFinite(p.x+p.y+p.z))throw new Exception("invalid");
+                foreach(var f in new[]{p.x,p.y,p.z}) hash=unchecked(hash*16777619^(uint)BitConverter.SingleToInt32Bits(f));
+            }
+        }
+        void Trace(string id,uint part,string function,BuildingJobs.House h,BuildingJobs.Ring ring,List<Vector2> pts){
+            if(h.Ridge>h.Eave)sloped++;
+            for(int i=0;i<ring.Count;i++)
+                if(h.Ground>Height(pts[ring.First+i])) throw new Exception("floating "+id);
+            if(id=="sample" && (h.Ground!=9.75f || h.Eave!=14 || h.Ridge!=16 || h.RidgeOffset!=-1020.5f)) throw new Exception("height");
+            variants.Add((h.Wall==4?"Barn":h.Wall==5?"Utility":"House")+Village.Variant(id,part));
+        }
+        public void Edge(){
+            Array.Fill(cm,1000); Array.Fill(present,true);
+            using var stream=new MemoryStream();
+            using var w=new BinaryWriter(stream);
+            w.Write(2);
+            foreach(byte flags in new byte[]{3,1}){
+                w.Write(flags); w.Write(0u);
+                foreach(var field in new[]{"sample","","barn","","1030"}){
+                    w.Write((ushort)field.Length); w.Write(System.Text.Encoding.UTF8.GetBytes(field));
+                }
+                w.Write((byte)15);
+                foreach(var value in new[]{1000,600,400,600}) w.Write(value);
+                w.Write((ushort)1); w.Write((ushort)4);
+                foreach(var value in new[]{0,0,400,0,400,175,0,175})w.Write(value);
+            }
+            stream.Position=0;
+            Buildings(new BinaryReader(stream),2);
+            if(variants.Count!=1 || sloped!=1 || panels==0)throw new Exception("edge");
+            Console.WriteLine($"edge wide context+owner OK {variants[0]} panels={panels} tris={triangles}");
+        }
+        public string Read(byte[] data){
+            File.WriteAllText(dump,"");
+            var t=new KtlReader.Tile(data,2,1,Convert.FromHexString("ea0a11b59bc3365d4f0e3f9c2ea37a21c688fbbcb824d66904b29c50d9e686d4"));
+            baseCm=t.Info.BaseCm;
+            Terrain(Section(t,4,out _),null);
+            Buildings(Section(t,2,out int count),count);
+            return $"records={count} sloped={sloped} panels={panels} tris={triangles} hash={hash:X} "+string.Join(" ",variants.GroupBy(x=>x).OrderBy(g=>g.Key).Select(g=>g.Key+"="+g.Count()));
+        }
+    }
+}
