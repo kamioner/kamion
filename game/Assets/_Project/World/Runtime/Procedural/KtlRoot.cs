@@ -374,7 +374,6 @@ namespace TileLab
                     if (staged) yield return null;
                     Phase="Water";
                     foreach (var step in PublishWater(mesh)) yield return step;
-                    if (staged) yield return null;
                     Phase="Bake";
                     job=new Bake { meshId=mesh.GetEntityId() }.Schedule();
                     JobHandle.ScheduleBatchedJobs();
@@ -393,7 +392,6 @@ namespace TileLab
                 var ground=new GameObject(mesh.name);
                 ground.transform.SetParent(transform,false);
                 ground.AddComponent<MeshCollider>().sharedMesh=mesh;
-                if (staged) yield return null;
                 ground.AddComponent<MeshFilter>().sharedMesh=mesh;
                 ground.AddComponent<MeshRenderer>().sharedMaterial=material;
                 yield return null;

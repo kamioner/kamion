@@ -9146,3 +9146,5 @@ Q7-08 | Próba v1 12 przekroczeń, maks. 12,779 ms. Oddzielny przebieg z rozgrze
 Dalej: pwsh artifacts/codex-ktl-q7-08-s25/lab.ps1 -from 5
 Q7-08 | v2 z rozgrzewką 1 przekroczenie (4,7072 ms przy przekazaniu), 6 Ready/5 zwolnień. Rozdzielono przekazanie, przygotowanie Mono tylko w wariancie warm.
 Dalej: pwsh artifacts/codex-ktl-q7-08-s25/lab.ps1 -from 5
+Q7-08 | v3 2 przekroczenia z rozgrzewką, 9 na zimno. Oddzielenie aktywacji korzenia KTL od rejestracji, bufory rastra w zadaniu.
+Dalej: pwsh artifacts/codex-ktl-q7-08-s25/lab.ps1 -from 5

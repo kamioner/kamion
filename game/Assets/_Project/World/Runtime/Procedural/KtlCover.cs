@@ -278,14 +278,16 @@ namespace TileLab
             yield return null;
             Phase="Raster";
             string id=GetComponent<Game.World.WorldRegionRoot>().regionId;
-            var masks=SceneMasks(id);
+            byte[] masks=null;
             bool north=id=="podlaskie-092-092";
-            var faces=masks==null ? null : new int[Side*Band];
-            var pixels = System.Buffers.ArrayPool<Color32>.Shared.Rent(Side*Side);
+            Color32[] pixels=null;
             try
             {
                 var crowns=Canopy();
                 foreach (var _ in Prepare(()=>{
+                    masks=SceneMasks(id);
+                    var faces=masks==null ? null : new int[Side*Band];
+                    pixels=System.Buffers.ArrayPool<Color32>.Shared.Rent(Side*Side);
                     forest=new KtlForest();
                     foreach (var step in Rasterize(r,count,eastCm,northCm,pixels,faces,north,water,true,roads,forest,crowns)) {}
                     if(faces!=null) SetWeights(pixels,faces,north);
@@ -293,7 +295,7 @@ namespace TileLab
                 Phase="CoverCopy";
                 map.SetPixelData(pixels,0);
             }
-            finally { System.Buffers.ArrayPool<Color32>.Shared.Return(pixels); }
+            finally { if (pixels!=null) System.Buffers.ArrayPool<Color32>.Shared.Return(pixels); }
             yield return null;
             Phase="CoverApply";
             map.Apply(true,true);
