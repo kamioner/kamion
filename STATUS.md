@@ -9046,3 +9046,6 @@ Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd t
 
 57 ASC, 10/10 wcześniej BLOCKED po eksporcie, 7356365 B w 125,807 s.
 Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ktl/fetch_s25.py C:/Users/matma/Documents/Claude/kamion/artifacts/codex-etap3-dane-s25
+
+Po głównym pobraniu 3463 ASC w manifeście, 380 kafli nadal BLOCKED, wyłącznie NMT.
+Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ktl/fetch_s25.py C:/Users/matma/Documents/Claude/kamion/artifacts/codex-etap3-dane-s25

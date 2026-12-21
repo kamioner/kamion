@@ -46,7 +46,7 @@ def fetch(pair):
         folder.mkdir(exist_ok=True)
         dst=folder/url.split('/')[-1]
         assert dst.name.endswith(k+'_GPKG.zip' if b else '_'+k+'.asc')
-        p=dst if dst.exists() else dst.with_suffix(dst.suffix+'.part-s25')
+        p=dst if dst.exists() else dst.with_suffix(dst.suffix+'.part-dane-s25')
         if p!=dst and not (b and p.exists() and zipfile.is_zipfile(p)):
             with requests.get(url,stream=True,timeout=90) as r:
                 r.raise_for_status()
