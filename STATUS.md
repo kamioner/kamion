@@ -9186,3 +9186,6 @@ Q9 plan — trzy karty 10/14/16 i odbiór. Detale pól w 14, bez ponownego otwie
 Następny krok: Get-ChildItem artifacts/codex-ktl-q9-plan-s25/*/task.md | Get-FileHash
 Q9 plan — sprawdzono 4 kopie i wpisy kolejki, odbiór ostatni. Raport WYNIKI.md.
 Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-q9-odbior-s25\WYNIKI.md
+
+helium-materialy-q10-s25 (2026-12-21): Potwierdzono na c2dcdb51e0, że KtlSurfaces/KtlWater/KtlCover nadal używają płaskich kolorów bez map normal/roughness. Zinwentaryzowano 17 skanów CC0 w _raw (198,15 MB), 3 w main/Data/raw/cc0 (17,42 MB), 64 zestawy w materials_spec.json (brak PNG na dysku), art-source/world/{textures,vegetation} (12,11 / 94,86 MB) oraz tekstury Unity (T_World_* 1,37 MB, DrivingLab 1,72 MB — szum, nie na Etap 3). Obejrzano 4 plansze kontaktowe + 2 rendery. Zaproponowano 2× Texture2DArray (8+8 warstw, 1024² BC7+BC5+BC7 + pomocnicze = 67,67 MB VRAM baseline na GTX 1070; 259,67 MB przy 2048²). Braki: ściernisko, gleba orna, ściółka leśna, łąka niekoszona, woda (albo WorldWater.shader = 0 MB), podbicie roof_metal_tile do 1024². Raport: C:\Users\matma\Documents\Claude\kamion\artifacts\helium-materialy-q10-s25\WYNIKI.md.
+Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\helium-materialy-q10-s25\WYNIKI.md
