@@ -9073,3 +9073,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C
 
 Próba 1 zakończona kodem 1 przed manifestem. 7 OK, 3 BLOCKED, ValueError NaN w wysokości BDOT.
 Dalej: Select-String LICZBAKONDYGNACJI tools/worldgen/ktl/export_batch.py
+
+NaN i inf traktowane jak brak kondygnacji. Test porównawczy z None i 2 kondygnacjami OK.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-dane-s25\retry.py --list-file C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-001-s25\tiles.txt --out F:\kamion-archiwum\ktl-podlasie > C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-001-s25\export.log
