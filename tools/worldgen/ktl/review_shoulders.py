@@ -13,7 +13,7 @@ from .road_profiles import load, generate, encode, terrain, SIZE
 SEAM = complex(76060220, 57676700)
 
 
-def clearance(tiles, divisions, repair=False):
+def clearance(tiles, divisions, repair=False, verify=False):
     """Sample both TileGeometry.Quad triangles. Share corrections across tile origins."""
     sample = terrain(tiles)
     lift = {}
@@ -69,6 +69,8 @@ def clearance(tiles, divisions, repair=False):
             point[1] += lift.get(p, 0)
     else:
         print(stats, flush=True)
+        if verify and (len(stats) != 4 or any(row[1] for row in stats.values())):
+            raise ValueError("Missing or obstructed review corridor")
 
 
 def build(profiles, archive, output):
@@ -79,12 +81,23 @@ def build(profiles, archive, output):
         for edge in graph["edges"]:
             edge.pop("profiles_delta_cm", None)
     generate(tiles)
+    # Keep the legacy village crossfall (5% over 75 cm, rounded to cm).
+    # Meeting downhill NMT directly can consume the whole gravel strip.
+    for edge in tiles[-1][2]["edges"]:
+        for rows in edge["profiles_cm"]:
+            for row in rows:
+                for outer, inner in ((0, 1), (4, 3)):
+                    row[outer][1] = max(row[outer][1], row[inner][1]-4)
     print("Shared joins, before clearance (samples, nonpositive, min cm)")
     clearance(tiles, 10)
     clearance(tiles, 4, True)
     print("After clearance")
-    clearance(tiles, 10)
+    clearance(tiles, 10, verify=True)
     manifest = json.loads((profiles/"manifest.json").read_text())
+    # Remaining four tiles are join context only.
+    wanted = {"podlaskie-092-090", "podlaskie-092-091", "podlaskie-080-080"}
+    paths, tiles = zip(*[(p, t) for p, t in zip(paths, tiles, strict=True) if p.stem in wanted])
+    manifest["tiles"] = {p.stem: manifest["tiles"][p.stem] for p in paths[:-1]}
     manifest["tiles"][paths[-1].stem] = json.loads((archive/"manifest.json").read_text())["tiles"][paths[-1].stem]
     output.mkdir(parents=True, exist_ok=False)
     for path, (h, sections, graph) in zip(paths, tiles, strict=True):

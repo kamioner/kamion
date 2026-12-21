@@ -9137,3 +9137,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
 
 Q6-18 — osobny PlayMode LoadedWheelCrossesBothShoulders, 2 strony × 2 kierunki, bez collidera NMT. Test statyczny bez zmian.
 Dalej: pwsh artifacts/codex-ktl-q6-18-s25/lab.ps1
+
+Q6-18 — High clear i overcast obejrzane, obie usterki usunięte. PlayMode 2/2, 68 trafień, 802 kroki koła. Slot zwolniony. Skrypt lab wymaga lab.patch na bazie cfa4b22bf0. Nakładka final tylko dla trzech kafli.
+Dalej: uv run --project tools/worldgen --with lz4 --with pytest python -m pytest tests/gis/test_ktl_gaps.py -q
