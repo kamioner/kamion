@@ -98,6 +98,9 @@ Shader "Kamion/World PBR"
         _RunoffMap ("Parapet run-off (R soot, G rust; _RUNOFF)", 2D) = "black" {}
         _RunoffFacadeAtlas ("Protect smooth joinery in the far facade atlas", Float) = 0
         _RunoffStrength ("Parapet run-off strength", Range(0, 1)) = 0.5
+        [HideInInspector] _KtlEdge ("KTL along axis and offset to scene", Vector) = (0,0,0,0)
+        [HideInInspector] _KtlCover ("KTL parcel RGB and scene weight", 2D) = "white" {}
+        [HideInInspector] _KtlMasks ("KTL scene ground masks", 2D) = "white" {}
         _GroundTint ("Terrain grass ground-mask strength", Range(0, 1)) = 1
         _RegionOriginEN ("Field mosaic (ADR 0298): xy EPSG:2180 of the region origin, z 1 = on", Vector) = (0, 0, 0, 0)
         _GrassFill ("Grass refill albedo (_GRASS_DETILE, linear; Vector: no sRGB conversion)", Vector) = (0.079, 0.109, 0.037, 1)
@@ -162,6 +165,7 @@ Shader "Kamion/World PBR"
             float _OffsetFactor, _OffsetUnits, _SrcBlend, _DstBlend, _ZWrite, _Cull, _ReceiveShadows;
             float _ShadowNormalBiasScale;
             float _NightWindows;
+            float4 _KtlEdge;
             float4 _RegionOriginEN;   // ADR 0298 field mosaic
             float4 _SplashBand, _RoofTile, _RoofWeather;   // weathering-s24
         CBUFFER_END
@@ -211,6 +215,10 @@ Shader "Kamion/World PBR"
             #include "Assets/_Project/Rendering/Shaders/KamionWorldGI.hlsl"   // ADR 0064 baked sky visibility + far ground shadows
             #include "Assets/_Project/Environment/Shaders/KamionFieldMosaic.hlsl"   // ADR 0298 farmland mosaic per pixel
 
+            #if defined(_GROUNDMASKS)
+            TEXTURE2D(_KtlCover); SAMPLER(sampler_KtlCover);
+            TEXTURE2D(_KtlMasks); SAMPLER(sampler_KtlMasks);
+            #endif
             TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
             TEXTURE2D(_NormalMap); SAMPLER(sampler_NormalMap);
             TEXTURE2D(_MaskMap); SAMPLER(sampler_MaskMap);
@@ -365,6 +373,31 @@ Shader "Kamion/World PBR"
                 half3 n = normalize(i.normalWS);
                 n *= IS_FRONT_VFACE(isFront, 1.0, -1.0);
                 float3 pw = i.positionWS;
+            #if defined(_GROUNDMASKS)
+                half4 ktl = half4(0,0,0,1);
+                if (any(_KtlEdge.xy < 0))
+                {
+                    float2 axis = -_KtlEdge.xy;
+                    float distanceM = dot(i.posEN,axis.yx)+1024;
+                    if (distanceM < 4.0)
+                    {
+                        float alongM = dot(i.posEN,axis)+1024;
+                        half4 row = SAMPLE_TEXTURE2D_LOD(_KtlMasks, sampler_KtlMasks, float2((alongM/4+0.5)/513,0.5), 0);
+                        i.masks = lerp(row,i.masks,smoothstep(0,4,distanceM));
+                    }
+                }
+                else if (any(_KtlEdge.xy > 0))
+                {
+                    float2 coverUV = i.posEN / 2048.0 + 0.5;
+                    ktl = SAMPLE_TEXTURE2D(_KtlCover, sampler_KtlCover, coverUV);
+                    // Fix the weight at LOD0. Coarse mips would mix distinct parcels at the border.
+                    ktl.a = SAMPLE_TEXTURE2D_LOD(_KtlCover, sampler_KtlCover, coverUV, 0).a;
+                    float along = dot(coverUV, _KtlEdge.xy);
+                    i.masks = SAMPLE_TEXTURE2D_LOD(_KtlMasks, sampler_KtlMasks, float2((along*512+0.5)/513,0.5), 0);
+                    // Keep the original EPSG origin and the scene's world-space detail projection.
+                    i.posEN += _KtlEdge.zw;
+                }
+            #endif
                 half paintFresh = 0.0;
                 half paintRenewed = 0.0;
             #if defined(_DECAL_PAINT)
@@ -1702,6 +1735,16 @@ Shader "Kamion/World PBR"
                 }
             #endif
 
+            #if defined(_GROUNDMASKS)
+                if (any(_KtlEdge.xy > 0))
+                {
+                    albedo = lerp(ktl.rgb, albedo, ktl.a);
+                    fieldSlope *= ktl.a;
+                    tn = lerp(half3(0,0,1), tn, ktl.a);
+                    smooth = lerp(0.12h, smooth, ktl.a);
+                    ao = lerp(1.0h, ao, ktl.a);
+                }
+            #endif
                 // ---- ADR 0080: wet surface parameter (global _KamionWet; no effect at 0). Standing water in the macro
                 // low spots of paved / asphalt sets only (grass, decals with their own film: no puddles).
             #if defined(_GRASS_DETILE) || defined(_DECAL_ALPHA) || defined(_DECAL_TYRE) || defined(_GROUNDMASKS)

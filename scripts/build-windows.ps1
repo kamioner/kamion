@@ -26,6 +26,7 @@
 #>
 param(
     [switch]$Development,
+    [switch]$ExperimentalKtl,
     [switch]$WorldLow,
     [string[]]$ExtraUnityArgs = @(),
     [switch]$SkipBuild,
@@ -93,6 +94,7 @@ function Invoke-RepoPython([string[]]$PyArgs) {
     return @{ Code = 127; Out = $null }
 }
 $name = "kamion-$version-$sha$(if ($WorldLow) { '-low' })$(if ($regionSpec -or $RegionsFile) { '-regions' })$(if ($Development) { '-dev' })"
+if ($ExperimentalKtl) { $name += '-ktl' }
 $outDir = Join-Path $winDir $name
 $exePath = Join-Path $outDir 'Kamion.exe'
 
@@ -101,6 +103,7 @@ if (-not $SkipBuild) {
     $log = Join-Path $LogsDir "build-win-$ts.log"
     $unityArgs = @('-executeMethod', 'Game.Editor.Build.BuildCommands.BuildWindowsPlayer', '-buildOutput', $exePath)
     if ($Development) { $unityArgs += '-development' }
+    if ($ExperimentalKtl) { $unityArgs += '-experimentalKtl' }
     if ($WorldLow) { $unityArgs += '-worldLow' }
     if ($regionSpec) { $unityArgs += @('-regions', $regionSpec) }
     if ($RegionsFile) { $unityArgs += @('-regionsFile', $RegionsFile) }

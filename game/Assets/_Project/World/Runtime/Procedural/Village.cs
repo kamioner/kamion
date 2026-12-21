@@ -7,6 +7,21 @@ namespace TileLab
     // All typology thresholds, dimensions and inferred slopes are WORKING_VALUE.
     public static partial class Village
     {
+#if UNITY_EDITOR
+        public static float[] ProbeEnvelope()
+        {
+            var points=new System.Collections.Generic.List<UnityEngine.Vector2>
+                { new(0,0),new(16,0),new(16,7),new(0,7) };
+            var ring=new BuildingJobs.Ring { Count=4 };
+            var house=new BuildingJobs.House { RingCount=1 };
+            var cells=new System.Collections.Generic.List<BuildingJobs.Opening>();
+            Village.Plan(ref house,"sample",0,"barn","1030",6,4,6,float.NaN,ring,points,
+                p=>10+p.y/7,new(){-1,-1,-1,-1},new(),cells);
+            return new[] {house.Ground,house.Eave,house.Ridge,house.RidgeOffset,
+                cells.Exists(c=>c.Width==3.15f) ? 1f : 0f};
+        }
+#endif
+
         public enum Kind { House, Barn, Utility, Other }
 
         readonly struct Cell

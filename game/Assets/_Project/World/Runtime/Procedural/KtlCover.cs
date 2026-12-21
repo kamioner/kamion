@@ -10,18 +10,72 @@ namespace TileLab
         // Section 3 v1 (parcels.py) already resolves priority and partitions the tile.
         // WORKING_VALUE: 2 m per texel, muted sRGB albedos for the review player.
         const int Side = 1024, Step = 51200 / Side;
-        static readonly Color32[] Fields = {
-            new(118,110,85,255), new(114,113,80,255), new(129,117,91,255),
-            new(97,105,74,255), new(122,104,82,255), new(108,110,77,255)
-        };
-
-        static Color32 Albedo(byte kind, ulong source, ushort variant)
+        // PTTR in coverage v1 encodes neither crop nor row bearing. These are
+        // illustrative fallbacks, not cadastral boundaries or survey data.
+        public readonly struct FieldFallback
         {
-            // Stable across fragments, neighbouring tiles and load order.
-            uint key = unchecked((uint)(source ^ (source >> 32)) + variant);
+            public enum Crop { Cultivation, Stubble, Meadow }
+            public readonly Crop Style;
+            readonly Color32 tint;
+            readonly int dx, dy, phase, amplitude;
+
+            // WORKING_VALUE: muted sRGB, broad implement passes at 2 m/texel.
+            // Two independent scales modulate contrast along and across rows.
+            static readonly sbyte[] Wave = MakeWave();
+            static sbyte[] MakeWave()
+            {
+                var wave = new sbyte[256];
+                for (int i=0; i<wave.Length; i++)
+                    wave[i]=(sbyte)Math.Round(16*Math.Sin(i*Math.PI/128));
+                return wave;
+            }
+
+            public FieldFallback(ulong source, ushort variant)
+            {
+                ulong h;
+                unchecked
+                {
+                    h=source+0x9e3779b97f4a7c15UL*(1UL+variant);
+                    h=(h^(h>>30))*0xbf58476d1ce4e5b9UL;
+                    h=(h^(h>>27))*0x94d049bb133111ebUL;
+                    h^=h>>31;
+                }
+                Style=(Crop)(h%3);
+                tint=Style switch {
+                    Crop.Cultivation => new Color32(102,106,65,255),
+                    Crop.Stubble => new Color32(148,130,91,255),
+                    _ => new Color32(87,105,73,255)
+                };
+                amplitude=Style==Crop.Meadow ? 2 : 6;
+                double angle=((h>>16)&65535)*Math.PI/65536;
+                double frequency=8192+((h>>32)&8191);
+                dx=(int)Math.Round(frequency*Math.Cos(angle));
+                dy=(int)Math.Round(frequency*Math.Sin(angle));
+                phase=unchecked((int)(h>>32));
+                int tone=(int)(h&15)-7;
+                tint=new Color32((byte)(tint.r+tone),(byte)(tint.g+tone),(byte)(tint.b+tone),255);
+            }
+
+            public Color32 Sample(int east, int north)
+            {
+                unchecked
+                {
+                    // Absolute 2 m lattice. Phase wrap is intentional.
+                    int u=east*dx+north*dy+phase;
+                    int v=north*dx-east*dy-phase;
+                    int broad=Wave[(u>>12)&255]+Wave[(v>>13)&255];
+                    int rows=Wave[((u>>8)+(broad>>1))&255];
+                    int d=(rows*amplitude*(32+broad)>>9)+(broad>>2);
+                    return new Color32((byte)(tint.r+d),(byte)(tint.g+d),(byte)(tint.b+d),255);
+                }
+            }
+        }
+
+        static Color32 Albedo(byte kind)
+        {
             return kind switch {
                 0 => new Color32(97,110,69,255),
-                1 => Fields[key % Fields.Length],
+                1 => default,
                 2 => new Color32(49,69,46,255),
                 3 => new Color32(118,109,89,255),
                 4 => new Color32(137,129,111,255),
@@ -72,103 +126,245 @@ namespace TileLab
             int v=(int)((h>>8)%Repeat)+y%patch;
             return sample[(v%Repeat)*Repeat+u%Repeat];
         }
-        Material CoverMaterial(BinaryReader r, int count, long eastCm, long northCm,List<object> roads)
+        // Q5-10. Profile order is increasing E (north) or N (east).
+        const int Band = 16; // WORKING_VALUE, 32 m at the cover resolution
+        public static float SceneWeight(float metres)
+        {
+            float t=Math.Clamp(metres/(2*Band),0f,1f);
+            return (1-t)*(1-t)*(1+2*t);
+        }
+
+        public static byte[] SceneMasks(string id) => id switch {
+            "podlaskie-092-092" => Convert.FromBase64String("/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AQ4A/3GUAP/3yAD//8wA///MAP//ywD//8MA///JAP//ygD//6IA//9bAP//TAD//04A//9EAP//QAD//0QA//9iAP//fAD//50A//+8AP//uwD//8gA///LAP//sQD//3QA//+tAP//xwD//74A//+oAP//sAD//64A//+GAP//ZAD//0oA//9bAP//dgD//10A//+vAP//zAD//8wA///JAP//xwD//7UA//+NAP//SwD//0AA//9DAP//mAD//8oA//+uAP//UwD//58A///LAP//mwD//1AA//98AP//pAD//3MA//9FAP//eQD//8MA//+gAP//ewD//7AA///MAP//ywD//70A///KAP//zAD//8sA///LAP//wAD//7cA//+9AP//xwD//6oA//+OAP//kQD//5wA//+/AP//ywD//7oA//+OAP//dwD//1oA//+4AP//ywD//5YA//9PAP//jgD//8oA///KAP//xgD//5sA//+SAP//tQD//8wA//+1AP//kwD//7gA///MAP//rwD//2AA//9qAP//iQD//74A//+/AP//nAD//38A//9IAP//QAD//0UA//9KAP//YgD//18A//9mAP//ewD//64A///MAP//xAD//5gA///AAP//ygD//8sA///LAP//uQD//3sA//90AP//mgD//64A//+9AP//ywD//8kA//96AP//QQD//0EA//9FAP//QQD//0UA//5CAP+OQAD/CCUA/wACAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA"),
+            "podlaskie-090-108" => Convert.FromBase64String("/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAEA/wA7AP8AcgD/AJ8A/wD+AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/APkA/wCJAP8AaAD/AAIA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8ABgD/AJAA/wCiAP8A+gD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/APYA/wDLAP8AmAD/AGcA9gA1AMgACgCjAAAAUgAWAFsARwBUAHoADwCvALMA5QD3AP4A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A+AD/AM8A/wB1AP8ACgD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8ABQD/AHQA/wDRAP8A+wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/AD/AKkA/ylDAP/odwD//8YA//+xAP//gAD//7kA///MAP//zAD//8wA///EAP//pAD//1AA//9BAP//gwD//8sA//+sAP//bwD//7QA///MAP//ygD//7cA//+vAP//wgD//8kA///DAP//rgD//5EA//9kAP//QAD/+UAA/1JzAP8B+QD/AP8A/wD/AP8A/gD/BccA/41FAP/+QAD//0UA//+ZAP//ywD//8sA///KAP//zAD//8sA/8SdAP8ROAD/AAsA/wAAAP8AAAD/AAAA/wAUAP8AWgD/AKwA/wD9AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wDwAP8AvQD/AIIA/gBPAK4AHwBKAAAAZgAAAK4ABgDFACIAywBDAJYAZQCYAIYA+ACpAP8AygD/AOwA/wD+AP8A/wD/AP8A/wD/AP8A"),
+            _ => null
+        };
+
+        // One contiguous run per ray. Never resume the scene after crossing a
+        // face boundary, even when two BDOT parcels have identical albedos.
+        static void SetWeights(Color32[] pixels,int[] faces,bool north)
+        {
+            for(int i=0;i<Side*Side;i++) pixels[i].a=0;
+            for(int j=0;j<Side;j++)
+            for(int k=0;k<Band;k++)
+            {
+                if(faces[j*Band+k]!=faces[j*Band]) break;
+                int index=north ? (Side-1-k)*Side+j : j*Side+Side-1-k;
+                pixels[index].a=(byte)Math.Round(255*SceneWeight(k==0 ? 0 : 2*k+1));
+            }
+        }
+
+        Material seamMaterial;
+        Texture2D seamCover, seamMasks;
+        string neighbourId;
+        bool northEdge;
+
+        void PrepareSeam(Material material,Texture2D cover,byte[] masks,bool north)
+        {
+            seamMaterial=material;
+            seamCover=cover;
+            northEdge=north;
+            neighbourId=north ? "dw678-11" : "knyszyn-w";
+            seamMasks=Own(new Texture2D(513,1,TextureFormat.RGBA32,false,true) {
+                wrapMode=TextureWrapMode.Clamp, filterMode=FilterMode.Bilinear });
+            seamMasks.LoadRawTextureData(masks);
+            seamMasks.Apply(false,false);
+            var roots=UnityEngine.Object.FindObjectsByType<Game.World.WorldRegionRoot>(
+                FindObjectsInactive.Include,FindObjectsSortMode.None);
+            foreach(var root in roots) if(BindTerrain(root)) break;
+            UnityEngine.SceneManagement.SceneManager.sceneLoaded+=OnRegionLoaded;
+        }
+
+        void OnRegionLoaded(UnityEngine.SceneManagement.Scene scene,UnityEngine.SceneManagement.LoadSceneMode mode)
+        {
+            foreach(var go in scene.GetRootGameObjects())
+                if(go.TryGetComponent<Game.World.WorldRegionRoot>(out var root) && BindTerrain(root)) break;
+        }
+
+        readonly List<MeshRenderer> sceneLayers=new();
+        Material original, sceneCopy;
+
+        void RestoreLayers()
+        {
+            foreach(var layer in sceneLayers)
+                if(layer && layer.sharedMaterial==sceneCopy) layer.sharedMaterial=original;
+            sceneLayers.Clear();
+            if(sceneCopy) Release(sceneCopy);
+            original=sceneCopy=null;
+        }
+
+        bool BindTerrain(Game.World.WorldRegionRoot root)
+        {
+            if(root.regionId!=neighbourId) return false;
+            RestoreLayers();
+            var layers=root.GetComponentsInChildren<MeshRenderer>(true);
+            foreach(var renderer in layers)
+            {
+                if(!renderer.name.StartsWith("terrain_",StringComparison.Ordinal)) continue;
+                var source=renderer.sharedMaterial;
+                if(!source || !source.IsKeywordEnabled("_GROUNDMASKS") || !source.HasProperty("_KtlEdge")) continue;
+                seamMaterial.shader=source.shader;
+                seamMaterial.CopyPropertiesFromMaterial(source);
+                seamMaterial.SetTexture("_KtlCover",seamCover);
+                seamMaterial.SetTexture("_KtlMasks",seamMasks);
+                seamMaterial.SetVector("_KtlEdge",northEdge ? new Vector4(1,0,0,-2048) : new Vector4(0,1,-2048,0));
+                // Share the authoritative LOD2 row with all scene LODs. Never edit the asset.
+                original=source;
+                sceneCopy=new Material(source);
+                sceneCopy.SetTexture("_KtlMasks",seamMasks);
+                sceneCopy.SetVector("_KtlEdge",northEdge ? new Vector4(-1,0,0,0) : new Vector4(0,-1,0,0));
+                foreach(var layer in layers)
+                    if(layer.sharedMaterial==source && layer.name.StartsWith("terrain_",StringComparison.Ordinal))
+                    {
+                        sceneLayers.Add(layer);
+                        layer.sharedMaterial=sceneCopy;
+                    }
+                return true;
+            }
+            return false;
+        }
+
+
+        KtlForest forest=new();
+        int forestEast,forestNorth;
+        IEnumerable<Material> CoverMaterial(BinaryReader r, int count, long eastCm, long northCm,List<object> roads)
         {
             Require(count > 0 && r.ReadUInt32() == count);
+            forestEast=checked((int)(eastCm/200)); forestNorth=checked((int)(northCm/200));
             var map = Own(new Texture2D(Side,Side,TextureFormat.RGBA32,true) {
                 name="KTL cover", wrapMode=TextureWrapMode.Clamp, filterMode=FilterMode.Trilinear
             });
+            string id=GetComponent<Game.World.WorldRegionRoot>().regionId;
+            var masks=SceneMasks(id);
+            bool north=id=="podlaskie-092-092";
+            var faces=masks==null ? null : new int[Side*Band];
             var pixels = System.Buffers.ArrayPool<Color32>.Shared.Rent(Side*Side);
             try
             {
-                Rasterize(r,count,eastCm,northCm,pixels,roads);
+                foreach (var step in Rasterize(r,count,eastCm,northCm,pixels,faces,north,water,true,roads,forest)) yield return step;
+                yield return null;
+                if(faces!=null) SetWeights(pixels,faces,north);
                 map.SetPixelData(pixels,0);
             }
             finally { System.Buffers.ArrayPool<Color32>.Shared.Return(pixels); }
+            yield return null;
             map.Apply(true,true);
             var material=Surface("NMT",Color.white);
             material.mainTexture=map;
             // TerrainJobs emits centred local XZ * 0.2 for unmasked NMT.
             material.mainTextureScale=Vector2.one/(2048f*.2f);
             material.mainTextureOffset=Vector2.one*.5f;
-            return material;
+            if(masks!=null) PrepareSeam(material,map,masks,north);
+            yield return material;
         }
 
-        static void Rasterize(BinaryReader r,int count,long eastCm,long northCm,Color32[] pixels,List<object> roads)
+        public static Color32[] CoverPixels(BinaryReader r,int count,long eastCm,long northCm,bool banks,List<object> roads)
+        {
+            var pixels=new Color32[Side*Side];
+            foreach (var _ in Rasterize(r,count,eastCm,northCm,pixels,null,false,new KtlWater(),banks,roads)) {}
+            return pixels;
+        }
+
+        static IEnumerable<Material> Rasterize(BinaryReader r,int count,long eastCm,long northCm,Color32[] pixels,int[] faces,bool northEdge,KtlWater water,bool banks,List<object> roads,KtlForest forest=null)
         {
             // Absolute phase across all tile and strip boundaries.
             int east=checked((int)(eastCm/200)), north=checked((int)(northCm/200));
             var rows = new List<double>[Side];
             Array.Clear(pixels,0,Side*Side);
-            int filled = 0;
-            var margins=new KtlMargins();
-            var kinds=System.Buffers.ArrayPool<byte>.Shared.Rent(Side*Side);
-            try
+            int filled = 0, batch=0;
+            var margins=roads==null ? null : new KtlMargins();
+            var kinds=roads==null ? null : new byte[Side*Side];
+            for (int face=0; face<count; face++)
             {
-                for (int face=0; face<count; face++)
+                ulong source = r.ReadUInt64();
+                byte kind = r.ReadByte();
+                r.ReadByte(); // priority resolved offline
+                ushort variant = r.ReadUInt16();
+                var field = kind==1 ? new FieldFallback(source,variant) : default;
+                var color = Albedo(kind);
+                if (banks && kind==5) color=new Color32(61,65,48,255);
+                var crowns=kind==2 ? Canopy() : null;
+                int rings = r.ReadInt32();
+                Require(rings > 0);
+                if (kind==5) water.BeginFace();
+                int low=Side, high=0;
+                for (int ring=0; ring<rings; ring++)
                 {
-                    ulong source = r.ReadUInt64();
-                    byte kind = r.ReadByte();
-                    r.ReadByte(); // priority resolved offline
-                    var color = Albedo(kind,source,r.ReadUInt16());
-                    var crowns=kind==2 ? Canopy() : null;
-                    int rings = r.ReadInt32();
-                    Require(rings > 0);
-                    int low=Side, high=0;
-                    for (int ring=0; ring<rings; ring++)
+                    int n = r.ReadInt32();
+                    Require(n>=3 && n<=(r.BaseStream.Length-r.BaseStream.Position)/4);
+                    int firstX=r.ReadUInt16(), firstY=r.ReadUInt16();
+                    int x=firstX, y=firstY;
+                    for (int i=1; i<=n; i++)
                     {
-                        int n = r.ReadInt32();
-                        Require(n>=3 && n<=(r.BaseStream.Length-r.BaseStream.Position)/4);
-                        int firstX=r.ReadUInt16(), firstY=r.ReadUInt16();
-                        int x=firstX, y=firstY;
-                        for (int i=1; i<=n; i++)
+                        int u=i==n ? firstX : r.ReadUInt16();
+                        int v=i==n ? firstY : r.ReadUInt16();
+                        Require(u<=51200 && v<=51200 && x<=51200 && y<=51200);
+                        if (kind==1) margins?.Add(source,x,y,u,v);
+                        if (kind==5) water.Edge(x,y,u,v);
+                        int a=x, b=y;
+                        x=u; y=v;
+                        if (b==v) continue;
+                        if (b>v) { (a,u)=(u,a); (b,v)=(v,b); }
+                        int start=StartPixel(b), end=StartPixel(v);
+                        low=Math.Min(low,start);
+                        high=Math.Max(high,end);
+                        for (int j=start; j<end; j++)
                         {
-                            int u=i==n ? firstX : r.ReadUInt16();
-                            int v=i==n ? firstY : r.ReadUInt16();
-                            Require(u<=51200 && v<=51200 && x<=51200 && y<=51200);
-                            if (kind==1) margins.Add(source,x,y,u,v);
-                            int a=x, b=y;
-                            x=u; y=v;
-                            if (b==v) continue;
-                            if (b>v) { (a,u)=(u,a); (b,v)=(v,b); }
-                            int start=StartPixel(b), end=StartPixel(v);
-                            low=Math.Min(low,start);
-                            high=Math.Max(high,end);
-                            for (int j=start; j<end; j++)
-                            {
-                                double t=((j+.5)*Step-b)/(v-b);
-                                (rows[j] ??= new List<double>()).Add(a+t*(u-a));
-                            }
+                            double t=((j+.5)*Step-b)/(v-b);
+                            (rows[j] ??= new List<double>()).Add(a+t*(u-a));
                         }
-                    }
-                    for (int j=low; j<high; j++)
-                    {
-                        var cuts=rows[j];
-                        if (cuts==null) continue;
-                        Require((cuts.Count & 1)==0);
-                        cuts.Sort();
-                        for (int k=0; k<cuts.Count; k+=2)
-                        {
-                            int start=StartPixel(cuts[k]), end=StartPixel(cuts[k+1]);
-                            filled+=end-start;
-                            Array.Fill(kinds,kind,j*Side+start,end-start);
-                            if (crowns==null) Array.Fill(pixels,color,j*Side+start,end-start);
-                            else
-                            {
-
-                                for (int i=start; i<end; i++)
-                                    pixels[j*Side+i]=Crown(crowns,east+i,north+j);
-                            }
-                        }
-                        cuts.Clear();
                     }
                 }
-                End(r);
-                Require(filled==Side*Side);
-                margins.Trace();
-                margins.Paint(pixels,kinds,roads);
+                for (int j=low; j<high; j++)
+                {
+                    if (++batch%1024==0) yield return null; // WORKING_VALUE
+                    var cuts=rows[j];
+                    if (cuts==null) continue;
+                    Require((cuts.Count & 1)==0);
+                    cuts.Sort();
+                    for (int k=0; k<cuts.Count; k+=2)
+                    {
+                        int start=StartPixel(cuts[k]), end=StartPixel(cuts[k+1]);
+                        if(faces!=null && (northEdge ? j>=Side-Band : end>Side-Band))
+                            for(int x=northEdge ? start : Math.Max(start,Side-Band); x<end; x++)
+                                faces[(northEdge ? x : j)*Band+Side-1-(northEdge ? j : x)]=face;
+                        if (kinds!=null) Array.Fill(kinds,kind,j*Side+start,end-start);
+                        forest?.Span(j,start,end,kind);
+                        filled+=end-start;
+                        if (kind==1)
+                        {
+                            for (int i=start; i<end; i++)
+                                pixels[j*Side+i]=field.Sample(east+i,north+j);
+                        }
+                        else if (crowns==null) Array.Fill(pixels,color,j*Side+start,end-start);
+                        else
+                        {
+
+                            for (int i=start; i<end; i++)
+                                pixels[j*Side+i]=Crown(crowns,east+i,north+j);
+                        }
+                    }
+                    cuts.Clear();
+                }
+                if (kind==5) water.EndFace();
             }
-            finally { System.Buffers.ArrayPool<byte>.Shared.Return(kinds); }
+            End(r);
+            Require(filled==Side*Side);
+            margins?.Trace();
+            margins?.Paint(pixels,kinds,roads);
+            // WORKING_VALUE damp soil beneath the opaque surface and across the bank.
+            // Avoid a second blue outline from the lower resolution cover mip chain.
+            if (banks && !water.Empty)
+            for (int j=0;j<Side;j++)
+            for (int i=0;i<Side;i++)
+            {
+                double dry=water.BankFraction((i+.5)*Step,(j+.5)*Step);
+                if (dry>=1) continue;
+                int index=j*Side+i;
+                var c=pixels[index];
+                byte Mix(int wet,int land)=>(byte)(wet+(land-wet)*dry);
+                pixels[index]=new Color32(Mix(61,c.r),Mix(65,c.g),Mix(48,c.b),255);
+            }
         }
     }
 }

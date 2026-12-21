@@ -104,38 +104,63 @@ namespace TileLab
             return mesh;
         }
 
-        void Points(BinaryReader r,int count)
+        // art-source/world/vegetation/trees_meta.json, href_m in model metres.
+        static float ReferenceHeight(string name) => name switch {
+            "tree_pine_0"=>17.93f, "tree_pine_1"=>19.77f, "tree_pine_2"=>20.39f,
+            "tree_birch_0"=>15.03f, "tree_birch_1"=>13.43f, "tree_birch_2"=>14.71f,
+            "tree_spruce_0"=>21.03f, "tree_spruce_1"=>21.29f, "tree_spruce_2"=>21.86f,
+            _=>throw new InvalidDataException(name)
+        };
+
+        public int ShoreTreesRemoved { get; private set; }
+        IEnumerable<GameObject> Points(BinaryReader r,int count)
         {
             Require(Text(r,4)=="PTS1");
             int n=r.ReadUInt16(), groups=r.ReadInt32();
             Require(r.ReadInt32()==count && groups>=0 && groups<=count && n<=11);
             var lib=Own(ScriptableObject.CreateInstance<WorldInstanceSet>());
-            lib.materials=new Material[n];
+            var trees=Resources.Load<WorldInstanceSet>("KtlTrees");
+            int offset=trees ? trees.materials.Length : 0;
+            lib.materials=new Material[offset+n];
+            if (trees) Array.Copy(trees.materials,lib.materials,offset);
+            var href=new float[n];
             lib.prototypes=new WorldInstanceSet.Prototype[n];
             for (int i=0;i<n;i++)
             {
                 string name=Text(r,r.ReadUInt16());
-                var mesh=Prototype(name,out lib.materials[i]);
+                if (trees && name.StartsWith("tree_",StringComparison.Ordinal))
+                {
+                    var model=Array.Find(trees.prototypes,p=>p.name==name);
+                    Require(model!=null && model.lods.Length>=3);
+                    lib.prototypes[i]=model;
+                    href[i]=ReferenceHeight(name);
+                    continue;
+                }
+                var mesh=Prototype(name,out lib.materials[offset+i]);
+                href[i]=1;
                 lib.prototypes[i]=new WorldInstanceSet.Prototype { name=name,lods=new[]{mesh},
-                    lodEndM=new[]{1000f},materialStart=new[]{i},shadowLodMask=1 }; // WORKING_VALUE
+                    lodEndM=new[]{1000f},materialStart=new[]{offset+i},shadowLodMask=1 }; // WORKING_VALUE
             }
             var runs=new List<PointRenderer.PointRun>();
             var matrices=new List<Matrix4x4>();
+            int decoded=0;
             for (int i=0;i<groups;i++)
             {
                 int cell=r.ReadSByte()*256+r.ReadSByte(), id=r.ReadUInt16(), size=r.ReadUInt16();
-                Require(id<n && size>0 && size<=count-matrices.Count);
+                Require(id<n && size>0 && size<=count-decoded);
+                decoded+=size;
                 int start=0;
                 bool high=false;
                 for (int j=0;j<size;j++)
                 {
+                    if ((decoded-size+j)%1024==1023) yield return null;
                     r.ReadUInt64();
                     int flags=r.ReadByte();
                     bool wide=(flags&1)!=0, tree=(flags&4)!=0;
                     Require(flags<16 && tree==lib.prototypes[id].name.StartsWith("tree_",StringComparison.Ordinal));
                     if (high!=((flags&2)!=0))
                     {
-                        if (j>start) runs.Add(new PointRenderer.PointRun(cell,id,j-start,null,high));
+                        if (!tree && j>start) runs.Add(new PointRenderer.PointRun(cell,id,j-start,null,high));
                         start=j;
                         high=!high;
                     }
@@ -150,14 +175,46 @@ namespace TileLab
                         Require(scale>0);
                     }
                     if ((flags&8)!=0) Text(r,r.ReadUInt16());
+                    if (tree)
+                    {
+                        if (water.ExcludesTree(x,z)) { ShoreTreesRemoved++; continue; }
+                        forest.Add(x,z,new KtlForest.Seed(id,scale,lean,yaw,high));
+                        continue;
+                    }
                     matrices.Add(Matrix4x4.TRS(new Vector3(x,y,z),Quaternion.Euler(0,yaw,lean),Vector3.one*scale));
                 }
-                runs.Add(new PointRenderer.PointRun(cell,id,size-start,null,high));
+                if (!lib.prototypes[id].name.StartsWith("tree_",StringComparison.Ordinal))
+                    runs.Add(new PointRenderer.PointRun(cell,id,size-start,null,high));
             }
-            Require(matrices.Count==count);
+            Require(decoded==count);
             End(r);
-            if (count==0) return;
-            var set=Own(PointRenderer.Build(lib,runs,matrices.ToArray()));
+            var batches=new SortedDictionary<int,List<Matrix4x4>>();
+            int accepted=0;
+            yield return null;
+            forest.Visit(forestEast,forestNorth,(x,z,seed,yaw)=>{
+                if (water.ExcludesTree(x,z)) return;
+                accepted++;
+                int cell=(z+1024)/64*32+(x+1024)/64;
+                int key=(cell*n+seed.Prototype)*2+(seed.High ? 1 : 0);
+                if (!batches.TryGetValue(key,out var batch)) batches[key]=batch=new List<Matrix4x4>();
+                float y=TrunkHeight(x,z)-.15f; // InstanceImporter trunk embed
+                batch.Add(Matrix4x4.TRS(new Vector3(x,y,z),Quaternion.Euler(0,yaw,seed.Lean),
+                    Vector3.one*(seed.Height/href[seed.Prototype])));
+            });
+            var output=new Matrix4x4[matrices.Count+accepted];
+            matrices.CopyTo(output);
+            int next=matrices.Count;
+            foreach (var pair in batches)
+            {
+                int k=pair.Key/2;
+                // Separate namespace from the signed PTS1 furniture cells.
+                runs.Add(new PointRenderer.PointRun(65536+k/n,k%n,pair.Value.Count,null,(pair.Key&1)!=0));
+                pair.Value.CopyTo(output,next);
+                next+=pair.Value.Count;
+            }
+            if (output.Length==0) yield break;
+            yield return null;
+            var set=Own(PointRenderer.Build(lib,runs,output));
             gameObject.AddComponent<WorldInstances>().set=set;
         }
     }

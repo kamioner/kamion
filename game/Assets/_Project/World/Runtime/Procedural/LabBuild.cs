@@ -1,5 +1,7 @@
 #if UNITY_EDITOR
 using System.IO;
+using System.Collections.Generic;
+using Game.World;
 using UnityEditor;
 using UnityEditor.Build.Reporting;
 using UnityEditor.SceneManagement;
@@ -58,14 +60,66 @@ namespace TileLab
             review.foliage=Variant("KtlFoliage",true);
             AssetDatabase.SaveAssets();
             if(!EditorSceneManager.SaveScene(scene,path,true)) throw new IOException(path);
+            BakeTrees();
             BuildScenes(output,new[]{path,Folder+"dw678-11/World_dw678-11_High_Tile.unity",
                 Folder+"knyszyn-w/World_knyszyn-w_High_Tile.unity"});
+        }
+
+        // Bake only references to imported scene trees. Never mutate the scene sets.
+        public static void BakeTrees()
+        {
+            const string dir=Folder+"Resources";
+            const string path=dir+"/KtlTrees.asset";
+            var models=new List<WorldInstanceSet.Prototype>();
+            var materials=new List<Material>();
+            var sources=new List<WorldInstanceSet>();
+            foreach (var id in new[]{"dw678-11","knyszyn-w"})
+            foreach (var guid in AssetDatabase.FindAssets("t:WorldInstanceSet",new[]{Folder+id}))
+            {
+                var asset=AssetDatabase.LoadAssetAtPath<WorldInstanceSet>(AssetDatabase.GUIDToAssetPath(guid));
+                if (asset) sources.Add(asset);
+            }
+            sources.Sort((a,b)=>string.CompareOrdinal(AssetDatabase.GetAssetPath(a),AssetDatabase.GetAssetPath(b)));
+            foreach (var species in new[]{"pine","birch","spruce"})
+            for (int i=0;i<3;i++)
+            {
+                string name=$"tree_{species}_{i}";
+                foreach (var source in sources)
+                {
+                    var model=System.Array.Find(source.prototypes,p=>p.name==name && p.lods.Length>=3);
+                    if (model==null) continue;
+                    var starts=new int[model.lods.Length];
+                    for (int l=0;l<starts.Length;l++)
+                    {
+                        starts[l]=materials.Count;
+                        for (int j=0;j<model.lods[l].subMeshCount;j++)
+                            materials.Add(source.materials[model.materialStart[l]+j]);
+                    }
+                    models.Add(new WorldInstanceSet.Prototype { name=name,lods=model.lods,
+                        lodEndM=model.lodEndM,materialStart=starts,shadowLodMask=model.shadowLodMask });
+                    break;
+                }
+                if (!models.Exists(m=>m.name==name)) throw new IOException("Missing scene LODs for "+name);
+            }
+            if (!AssetDatabase.IsValidFolder(dir)) AssetDatabase.CreateFolder(Folder.TrimEnd('/'),"Resources");
+            var library=AssetDatabase.LoadAssetAtPath<WorldInstanceSet>(path);
+            if (!library)
+            {
+                library=ScriptableObject.CreateInstance<WorldInstanceSet>();
+                AssetDatabase.CreateAsset(library,path);
+            }
+            library.materials=materials.ToArray();
+            library.prototypes=models.ToArray();
+            PointRenderer.ValidateLibrary(library);
+            EditorUtility.SetDirty(library);
+            AssetDatabase.SaveAssets();
         }
 
         static void BuildScenes(string output,string[] scenes)
         {
             var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions {
                 scenes=scenes, locationPathName=output+"Probe.exe", target=BuildTarget.StandaloneWindows64,
+                extraScriptingDefines=new[] { "KAMION_EXPERIMENTAL_KTL" },
                 options=BuildOptions.CompressWithLz4 });
             if (report.summary.result!=BuildResult.Succeeded) throw new IOException("Build failed");
             string dest=output+"Probe_Data/StreamingAssets/KTLVegetation/";

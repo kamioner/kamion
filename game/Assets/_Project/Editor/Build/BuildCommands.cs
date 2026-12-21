@@ -204,6 +204,9 @@ namespace Game.Editor.Build
                           (development ? BuildOptions.Development : BuildOptions.CompressWithLz4HC),
             };
 
+            if (EditorTools.HasArg("-experimentalKtl"))
+                options.extraScriptingDefines = new[] { "KAMION_EXPERIMENTAL_KTL" };
+
             Debug.Log($"[BUILD] Windows x64 → {outputPath} (development={development}, worldHigh={worldHigh}) scenes=[{string.Join(", ", scenes)}]");
             // BuildInfoWriter sets the Android versionCode on every player build; restore it so ProjectSettings.asset stays clean.
             int savedVersionCode = PlayerSettings.Android.bundleVersionCode;

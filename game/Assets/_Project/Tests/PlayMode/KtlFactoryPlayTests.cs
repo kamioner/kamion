@@ -9,8 +9,134 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests
 {
+    // TileLab is not referenced by the test assemblies.
+    public static class KtlProbeMethods
+    {
+        public static T Call<T>(string name, params object[] args) =>
+            (T)System.Type.GetType("TileLab.KtlRoot, TileLab", true).GetMethod(name).Invoke(null,args);
+    }
+
     public sealed class KtlFactoryPlayTests
     {
+        [UnityTest]
+        public IEnumerator GroundProfilesSurviveLodAndReload()
+        {
+            string dir=System.Environment.GetEnvironmentVariable("KTL_INPUT");
+            if(string.IsNullOrEmpty(dir)) Assert.Ignore("KTL_INPUT requires both Q5-07 tiles");
+            foreach(bool north in new[]{true,false})
+            {
+                string id=north ? "podlaskie-092-092" : "podlaskie-090-108";
+                var host=new GameObject("scene fixture");
+                var region=host.AddComponent<WorldRegionRoot>();
+                region.regionId=north ? "dw678-11" : "knyszyn-w";
+                var source=new Material(Shader.Find("Kamion/World PBR"));
+                source.EnableKeyword("_GROUNDMASKS");
+                source.SetVector("_Tile",new Vector4(5,7,0,0));
+                var group=host.AddComponent<LODGroup>();
+                var levels=new LOD[2];
+                for(int l=0;l<2;l++)
+                {
+                    var child=new GameObject("terrain_lod"+l);
+                    child.transform.SetParent(host.transform,false);
+                    var renderer=child.AddComponent<MeshRenderer>();
+                    renderer.sharedMaterial=source;
+                    levels[l]=new LOD(l==0 ? .5f : .01f,new Renderer[]{renderer});
+                }
+                group.SetLODs(levels);
+                try
+                {
+                    for(int pass=0;pass<2;pass++)
+                    {
+                        var bytes=new KtlCatalog(dir).Read(id,KtlCatalog.Hash(KtlCatalog.Library),default);
+                        var tile=WorldStreamer.KtlRootFactory(id,bytes);
+                        try
+                        {
+                            var mat=tile.transform.Find("NMT").GetComponent<MeshRenderer>().sharedMaterial;
+                            var edge=mat.GetVector("_KtlEdge");
+                            Assert.AreEqual(north ? new Vector4(1,0,0,-2048) : new Vector4(0,1,-2048,0),edge);
+                            for(int l=0;l<2;l++)
+                            {
+                                group.ForceLOD(l);
+                                yield return null;
+                                var scene=levels[l].renderers[0].sharedMaterial;
+                                Assert.AreEqual(scene.GetVector("_Tile"),mat.GetVector("_Tile"));
+                                var row=(Texture2D)mat.GetTexture("_KtlMasks");
+                                Assert.AreSame(row,scene.GetTexture("_KtlMasks"));
+                                CollectionAssert.AreEqual(KtlProbeMethods.Call<byte[]>("SceneMasks",id),row.GetRawTextureData());
+                                for(int j=-1024;j<=1024;j+=4)
+                                {
+                                    var local=north ? new Vector2(j,1024) : new Vector2(1024,j);
+                                    var expected=north ? new Vector2(j,-1024) : new Vector2(-1024,j);
+                                    Assert.AreEqual(expected,local+new Vector2(edge.z,edge.w));
+                                }
+                            }
+                        }
+                        finally { Object.Destroy(tile); }
+                        yield return null;
+                        Assert.AreSame(source,levels[0].renderers[0].sharedMaterial);
+                    }
+                }
+                finally { Object.Destroy(host); Object.Destroy(source); }
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator ForestSceneLodsKeepOnePlacementPerTrunk()
+        {
+            string dir=System.Environment.GetEnvironmentVariable("KTL_INPUT") ?? @"F:\kamion-archiwum\ktl-podlasie";
+            if (!File.Exists(Path.Combine(dir,"manifest.json"))) Assert.Ignore("Set KTL_INPUT to stage 3");
+            var catalog=new KtlCatalog(dir);
+            var library=Resources.Load<WorldInstanceSet>("KtlTrees");
+            Assert.NotNull(library,"Run TileLab.LabBuild.BakeTrees after importing both High scenes");
+            foreach (var (suffix,count) in new[]{("095-140",207179),("096-142",207120),("101-139",206238)})
+            {
+                string id="podlaskie-"+suffix;
+                var go=WorldStreamer.KtlRootFactory(id,catalog.Read(id,KtlCatalog.Hash(KtlCatalog.Library),default));
+                try
+                {
+                    var set=go.GetComponent<WorldInstances>().set;
+                    Assert.AreEqual(count,set.matrices.Length);
+                    var positions=new System.Collections.Generic.HashSet<(float,float)>();
+                    foreach (var m in set.matrices)
+                        if (!positions.Add((m.m03,m.m23))) Assert.Fail("Duplicate trunk");
+                    Physics.SyncTransforms();
+                    // WORKING_VALUE sampling stride and 1 cm tolerance for collider floats.
+                    for (int i=0;i<count;i+=1021)
+                    {
+                        var m=set.matrices[i];
+                        int strip=(1024-(int)m.m23)/512;
+                        var terrain=go.transform.Find(strip==0 ? "NMT" : "NMT_"+(strip*256));
+                        var collider=terrain.GetComponent<MeshCollider>();
+                        var ray=new Ray(new Vector3(m.m03,collider.bounds.max.y+1,m.m23),Vector3.down);
+                        Assert.IsTrue(collider.Raycast(ray,out var hit,collider.bounds.size.y+2));
+                        Assert.AreEqual(hit.point.y,m.m13+.15f,.01f);
+                    }
+                    foreach (var p in set.prototypes)
+                    {
+                        var scene=System.Array.Find(library.prototypes,t=>t.name==p.name);
+                        Assert.NotNull(scene);
+                        Assert.AreEqual(3,p.lods.Length);
+                        for (int l=0;l<3;l++)
+                        {
+                            Assert.AreSame(scene.lods[l],p.lods[l]);
+                            float start=l==0 ? 0 : p.lodEndM[l-1];
+                            Assert.AreEqual(l,WorldInstances.LodAt(p.lodEndM,start,1,1));
+                        }
+                        Assert.Greater(WorldInstances.FadeEndOf(p.name,p.lodEndM,3,
+                            set.materials[p.materialStart[2]].name),0);
+                    }
+                    int covered=0;
+                    foreach (var run in set.runs) { Assert.AreEqual(covered,run.start); covered+=run.count; }
+                    Assert.AreEqual(count,covered);
+                    yield return null;
+                    Assert.AreSame(set,go.GetComponent<WorldInstances>().set);
+                    Assert.AreEqual(count,set.matrices.Length);
+                }
+                finally { Object.Destroy(go); }
+                yield return null;
+            }
+        }
+
         [UnityTest]
         public IEnumerator RuralReloadRecreatesIdenticalMeshes()
         {
@@ -22,7 +148,7 @@ namespace Game.Tests
             var prior=new System.Collections.Generic.Dictionary<string,Vector3[]>();
             for (int pass=0;pass<2;pass++)
             {
-                var root=KtlRoot.Build(id,bytes);
+                var root=WorldStreamer.KtlRootFactory(id,bytes);
                 Mesh mesh=null;
                 try
                 {
@@ -42,12 +168,98 @@ namespace Game.Tests
                 Assert.IsTrue(mesh==null);
             }
         }
+
+        [UnityTest]
+        public IEnumerator MunicipalBendSupportsBothWheelsAboveTerrain()
+        {
+            string dir=System.Environment.GetEnvironmentVariable("KTL_PROFILE_INPUT");
+            if (string.IsNullOrEmpty(dir)) Assert.Ignore("Generate review_profiles and set KTL_PROFILE_INPUT");
+            var catalog=new KtlCatalog(dir);
+            const string id="podlaskie-092-091";
+            var go=WorldStreamer.KtlRootFactory(id,catalog.Read(id,KtlCatalog.Hash(KtlCatalog.Library),default));
+            try
+            {
+                yield return new WaitForFixedUpdate();
+                var contact=go.GetComponent<MeshCollider>();
+                var all=go.GetComponentsInChildren<MeshCollider>();
+                var vertices=contact.sharedMesh.vertices;
+                int tested=0;
+                for(int j=2;j<vertices.Length;j+=5)
+                {
+                    var c=vertices[j];
+                    // Tight bend of OSM 741079132, local E/N in metres.
+                    if(Mathf.Abs(c.x-870.04f)>.005f || Mathf.Abs(c.z-863.96f)>.005f) continue;
+                    var tangent=Vector3.Cross(vertices[j+1]-vertices[j-1],Vector3.up).normalized;
+                    foreach(int side in new[]{-1,1})
+                    foreach(float distance in new[]{-.5f,-.05f,.05f,.5f})
+                    {
+                        var p=c+(vertices[j+side]-c)*.51f+tangent*distance;
+                        var ray=new Ray(go.transform.TransformPoint(p)+Vector3.up*2,Vector3.down);
+                        Assert.IsTrue(contact.Raycast(ray,out var wheel,4));
+                        bool found=false;
+                        foreach(var ground in all)
+                            if(ground!=contact && ground.name.StartsWith("NMT",System.StringComparison.Ordinal) && ground.Raycast(ray,out var soil,4))
+                            {
+                                found=true;
+                                Assert.Greater(wheel.point.y,soil.point.y);
+                            }
+                        Assert.IsTrue(found);
+                        tested++;
+                    }
+                }
+                Assert.AreEqual(16,tested);
+            }
+            finally { Object.Destroy(go); }
+
+        }
+
+        [UnityTest]
+        public IEnumerator ProfiledSeamSupportsBothShoulders()
+        {
+            string dir=System.Environment.GetEnvironmentVariable("KTL_PROFILE_INPUT");
+            if(string.IsNullOrEmpty(dir)) Assert.Ignore("Set KTL_PROFILE_INPUT to Q5-18 generated tiles");
+            var roots=new GameObject[2];
+            try
+            {
+                for(int i=0;i<2;i++)
+                {
+                    string id=i==0?"podlaskie-092-091":"podlaskie-092-090";
+                    roots[i]=WorldStreamer.KtlRootFactory(id,File.ReadAllBytes(Path.Combine(dir,id+".ktl")));
+                    roots[i].transform.position=new Vector3(1008.8f,0,i==0?1024:-1024);
+                }
+                yield return null;
+                Physics.SyncTransforms();
+                // EPSG:2180 760602.20 / 576767. WORKING_VALUE spacing and tolerance.
+                foreach(int sign in new[]{-1,1})
+                foreach(float along in new[]{-.05f,.05f})
+                for(int k=0;k<=16;k++)
+                {
+                    float t=k/16f;
+                    var point=sign*Vector3.Lerp(new Vector3(2.59f,0,1.30f),
+                        new Vector3(3.32f,0,1.66f),t)+along*new Vector3(.45f,0,-.89f);
+                    var ray=new Ray(point+Vector3.up*130,Vector3.down);
+                    int hits=0;
+                    foreach(var root in roots)
+                        if(root.GetComponent<MeshCollider>().Raycast(ray,out var hit,20))
+                        {
+                            hits++;
+                            Assert.Greater(hit.normal.y,0);
+                            float expected=122.47f-(sign<0 ? .17f : 0)*Mathf.Clamp01((t-.12f)/.92f);
+                            Assert.AreEqual(expected,hit.point.y,.03f);
+                        }
+                    Assert.AreEqual(1,hits,"Gap or overlapping contact at "+point);
+                }
+            }
+            finally { foreach(var root in roots) if(root) Object.Destroy(root); }
+        }
+
         [UnityTest]
         public IEnumerator MissingFactoryLeavesStreamedSeamClosed()
         {
             const string id="podlaskie-055-095";
             string dir=System.Environment.GetEnvironmentVariable("KTL_INPUT") ?? @"F:\kamion-archiwum\ktl-podlasie";
             if (!File.Exists(Path.Combine(dir,"manifest.json"))) Assert.Ignore("Set KTL_INPUT to stage 3");
+            var iterator=WorldStreamer.KtlStages;
             var previous=WorldStreamer.KtlRootFactory;
             var flag=WorldStreamer.KtlOverride;
             string path=WorldStreamer.KtlRootOverride;
@@ -56,6 +268,7 @@ namespace Game.Tests
             {
                 WorldStreamer.KtlOverride=true;
                 WorldStreamer.KtlRootOverride=dir;
+                WorldStreamer.KtlStages=null;
                 WorldStreamer.KtlRootFactory=null;
                 var start=host.AddComponent<WorldRegionRoot>();
                 start.regionId="fixture-start";
@@ -87,7 +300,90 @@ namespace Game.Tests
             {
                 WorldStreamer.KtlOverride=flag;
                 WorldStreamer.KtlRootOverride=path;
+                WorldStreamer.KtlStages=iterator;
                 WorldStreamer.KtlRootFactory=previous;
+                Object.Destroy(host);
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator CancelTurnBackThenUnloadThroughStreamer()
+        {
+            const string id="podlaskie-092-087";
+            var dir=System.Environment.GetEnvironmentVariable("KTL_INPUT") ?? @"F:\kamion-archiwum\ktl-podlasie";
+            if (!File.Exists(Path.Combine(dir,"manifest.json"))) Assert.Ignore("KTL_INPUT required");
+            var hash=KtlCatalog.Hash(KtlCatalog.Library);
+            var data=new KtlCatalog(dir).Read(id,hash,default);
+            var h=KtlReader.Validate(data,2,1,hash);
+            double x=h.EastCm/100d, y=h.NorthCm/100d;
+            var host=new GameObject("KTL turn");
+            var flag=WorldStreamer.KtlOverride;
+            string path=WorldStreamer.KtlRootOverride;
+            try
+            {
+                WorldStreamer.KtlOverride=true;
+                WorldStreamer.KtlRootOverride=dir;
+                var start=host.AddComponent<WorldRegionRoot>();
+                start.regionId="fixture-start";
+                start.anchorX=x-1024;
+                start.anchorY=y+1024;
+                var stream=host.AddComponent<WorldStreamer>();
+                stream.vehicle=host.transform;
+                stream.Init(new TileGraph(new TileGraphData { schema=TileGraph.Schema,tiles=new[] {
+                    new TileData {id=start.regionId,xmin=x-2048,xmax=x,ymin=y,ymax=y+2048,anchorX=x-1024,anchorY=y+1024,
+                        neighbors=new[]{new NeighborData{id=id,side="E",seamM=2048}}},
+                    new TileData {id=id,xmin=x,xmax=x+2048,ymin=y,ymax=y+2048,anchorX=x+1024,anchorY=y+1024,
+                        neighbors=new[]{new NeighborData{id=start.regionId,side="W",seamM=2048}}}
+                }}),0,start);
+                const System.Reflection.BindingFlags flags=System.Reflection.BindingFlags.NonPublic |
+                    System.Reflection.BindingFlags.Instance;
+                var type=typeof(WorldStreamer);
+                type.GetField("m_NextDecide",flags).SetValue(stream,float.PositiveInfinity);
+                var tile=((System.Array)type.GetField("m_Tiles",flags).GetValue(stream)).GetValue(1);
+                int ready=0;
+                stream.KtlReadyTime+=(key,ms)=>ready++;
+                double clock=0;
+                stream.Publication=new KtlFrame(()=>clock+=1);
+                for(int visit=0;visit<3;visit++)
+                {
+                    stream.Policy.SetState(1,TileState.Loading);
+                    type.GetMethod("BeginLoad",flags).Invoke(stream,new[]{tile});
+                    float deadline=Time.realtimeSinceStartup+60; // WORKING_VALUE
+                    while(stream.StateOf(id)!=TileState.Ready)
+                    {
+                        Assert.Less(Time.realtimeSinceStartup,deadline);
+                        Assert.IsNull(stream.FrameOf(1));
+                        Assert.IsFalse(EdgeClosureRules.SeamReady(TileState.Ready,stream.StateOf(id),true,false));
+                        if(visit==0 && tile.GetType().GetField("ktlStages").GetValue(tile)!=null) break;
+                        if(visit==1 && stream.StateOf(id)==TileState.Activating) break;
+                        yield return null;
+                    }
+                    var root=(WorldRegionRoot)tile.GetType().GetField("root").GetValue(tile);
+                    Mesh mesh=null;
+                    if(visit>0)
+                    {
+                        var ground=root.transform.Find("NMT").GetComponent<MeshCollider>();
+                        mesh=ground.sharedMesh;
+                        if(visit==2)
+                        {
+                            var bounds=ground.bounds;
+                            Assert.IsTrue(ground.Raycast(new Ray(bounds.center+Vector3.up*(bounds.extents.y+1),
+                                Vector3.down),out _,bounds.size.y+2));
+                        }
+                    }
+                    Assert.AreEqual(visit==2 ? 1 : 0,ready);
+                    stream.Policy.SetState(1,TileState.Unloading);
+                    type.GetMethod("BeginUnload",flags).Invoke(stream,new[]{tile});
+                    Assert.IsNull(stream.FrameOf(1));
+                    yield return null;
+                    Assert.IsTrue(root==null && mesh==null);
+                    Assert.IsNull(tile.GetType().GetField("ktlStages").GetValue(tile));
+                }
+            }
+            finally
+            {
+                WorldStreamer.KtlOverride=flag;
+                WorldStreamer.KtlRootOverride=path;
                 Object.Destroy(host);
             }
         }
@@ -129,7 +425,7 @@ namespace Game.Tests
                 Assert.AreEqual("KTL contact",contact.name);
                 Assert.Greater(contact.vertexCount,0);
                 set=root.GetComponent<WorldInstances>().set;
-                Assert.AreEqual(1713,set.matrices.Length);
+                Assert.AreEqual(21682,set.matrices.Length); // PTS1 1713, section 3 resampled minus 144 road hits
             }
             finally { Object.Destroy(root); }
             yield return null;

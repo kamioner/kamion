@@ -104,7 +104,8 @@ namespace TileLab
                 var edge=Obj(item);
                 var coords=Arr(edge["coords_cm4"]);
                 // Gravel plus half a texel diagonal, WORKING_VALUE.
-                double cutoff=(HalfWidth(Str(edge["highway"]))+.75+Math.Sqrt(2))*25;
+                double half=edge.TryGetValue("half_width_cm",out var width) ? Num(width)*.01 : HalfWidth(Str(edge["highway"]));
+                double cutoff=(half+.75+Math.Sqrt(2))*25;
                 for (int i=1;i<coords.Count;i++)
                 {
                     var a=Arr(coords[i-1]);

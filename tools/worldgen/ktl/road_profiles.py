@@ -70,8 +70,18 @@ def terrain(tiles):
             return round(interpolate(a // 4 * 4, b // 4 * 4, a, b, 4,
                                      lambda u, v: int(z.data[v, u])))
 
+        # TerrainJobs splits fine cells on NE-SW, not a bilinear surface.
+        if all(not z.mask[b, a] for b in (j, j+1) for a in (i, i+1)):
+            return round(triangle_height(x-i, y-j, node(i, j), node(i+1, j),
+                                         node(i, j+1), node(i+1, j+1)))
         return round(interpolate(i, j, x, y, 1, node))
     return sample
+
+
+def triangle_height(u, v, nw, ne, sw, se):
+    if u + v <= 1:
+        return nw + u*(ne-nw) + v*(sw-nw)
+    return se + (1-u)*(sw-se) + (1-v)*(ne-se)
 
 
 def interpolate(i, j, x, y, step, node):
@@ -109,7 +119,7 @@ def generate(tiles):
     for h, _, graph in tiles:
         origin = complex(h.east_cm, h.north_cm)
         for edge in graph["edges"]:
-            w = width(edge["highway"])
+            w = edge.get("half_width_cm", width(edge["highway"]))
             points = [origin + 4*complex(*p) for p in edge["coords_cm4"]]
             edge["profiles_cm"] = []
             for a, b in zip(points, points[1:]):
@@ -141,9 +151,14 @@ def generate(tiles):
             t = j/steps
             points = [complex(*xy(a+(b-a)*t + x*(1-t)+y*t)) for x, y in zip(start, end)]
             ground = [sample(p, origin) for p in points]
-            crown = max(ground[2]+8, ground[1]+2, ground[3]+2)
+            drop = edge.get("edge_drop_cm", 0)
+            crown = max(ground[2]+8, ground[1]+2+drop, ground[3]+2+drop)
+            if drop:
+                # WORKING_VALUE 8 cm reserve across the pavement, not just at the axis.
+                crown = max(crown, max(ground[1:4])+8+drop)
+            ground[1:4] = [crown-drop, crown, crown-drop]
             center = origin + complex(SIZE//2, SIZE//2)
-            rows.append([[round((p-center).real), ground[k] if k in (0, 4) else crown,
+            rows.append([[round((p-center).real), ground[k],
                           round((p-center).imag)] for k, p in enumerate(points)])
         if not valid(rows):
             raise ValueError(f"fold near {a} -> {b}")

@@ -34,17 +34,15 @@ namespace Game.Tests
                 ["highway"]="primary", ["coords_cm4"]=new List<object> {
                     new List<object>{0d,12800d}, new List<object>{51200d,12800d} }
             }};
-            var root=Type.GetType("TileLab.KtlRoot, TileLab",true);
-            var raster=root.GetMethod("Rasterize",BindingFlags.NonPublic|BindingFlags.Static);
-            var pixels=new Color32[1024*1024];
             using var reader=new BinaryReader(stream);
             stream.Position=0;
-            raster.Invoke(null,new object[]{reader,3,0L,0L,pixels,roads});
-            Color32 Pixel(int x,int y)=>pixels[1024*y+x];
-            Assert.AreNotEqual(Pixel(510,80),Pixel(511,80));
-            Assert.AreEqual(Pixel(510,256),Pixel(511,256));
-            Assert.AreEqual(Pixel(510,512),Pixel(511,512));
-            Assert.AreEqual(Pixel(510,80),Pixel(0,80));
+            var raw=KtlProbeMethods.Call<Color32[]>("CoverPixels",reader,3,0L,0L,true,null);
+            stream.Position=0;
+            var pixels=KtlProbeMethods.Call<Color32[]>("CoverPixels",reader,3,0L,0L,true,roads);
+            int Index(int x,int y)=>1024*y+x;
+            Assert.AreNotEqual(raw[Index(511,80)],pixels[Index(511,80)]);
+            foreach(var index in new[]{Index(511,256),Index(511,512),Index(0,80)})
+                Assert.AreEqual(raw[index],pixels[index]);
             yield return null;
         }
     }

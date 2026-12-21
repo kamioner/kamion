@@ -9,6 +9,27 @@ namespace TileLab
     // One static strip per streamed tile. Build off-thread, attach and detach on the main thread.
     public sealed class ContactStrip : IDisposable
     {
+#if UNITY_EDITOR
+        public static int ProbeBend(int folded)
+        {
+            // WORKING_VALUE synthetic bend. Both halves own only their intervals.
+            var rows=new ContactStrip.Point[15];
+            for(int j=0;j<3;j++)
+            for(int k=0;k<5;k++)
+            {
+                int x=new[]{-375,-300,0,300,375}[k];
+                rows[j*5+k]=new ContactStrip.Point(x+(j==2?100:0),
+                    k==0?96:k==4?93:100,500*j-x*j/10);
+            }
+            ContactStrip Build() => new ContactStrip(new[]{
+                new ContactStrip.Part(1,0,new ArraySegment<ContactStrip.Point>(rows,0,10).ToArray()),
+                new ContactStrip.Part(1,1,new ArraySegment<ContactStrip.Point>(rows,5,10).ToArray())});
+            if (folded>=0) rows[5+folded]=rows[7];
+            using var strip=Build();
+            return strip.TriangleCount;
+        }
+#endif
+
         // Shared simulation origin in cm (E,U,N), including grade, crown and shoulder fall.
         // The profile sampler supplies identical border rows on both tiles, rounded to even.
         public readonly struct Point
@@ -112,6 +133,18 @@ namespace TileLab
 
         // Dedicated static root in the shared frame. Boxes are borrowed, initially disabled,
         // from physics-flagged instances only. No terrain collider or renderer is created.
+        internal Mesh PrepareMesh()
+        {
+            if (disposed) throw new InvalidOperationException();
+            if (!mesh && vertices.Length!=0)
+            {
+                mesh = new Mesh { name = "KTL contact", indexFormat = IndexFormat.UInt32 };
+                mesh.vertices = vertices;
+                mesh.triangles = triangles;
+            }
+            return mesh;
+        }
+
         public void Attach(GameObject root, BoxCollider[] proxies, Vector3 focus, float radius)
         {
             if (disposed || attached) throw new InvalidOperationException();
@@ -125,9 +158,7 @@ namespace TileLab
             {
                 if (vertices.Length != 0)
                 {
-                    mesh = new Mesh { name = "KTL contact", indexFormat = IndexFormat.UInt32 };
-                    mesh.vertices = vertices;
-                    mesh.triangles = triangles;
+                    PrepareMesh();
                     surface = root.AddComponent<MeshCollider>();
                     surface.sharedMesh = mesh;
                 }

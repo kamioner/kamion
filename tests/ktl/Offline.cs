@@ -8,12 +8,29 @@ namespace Unity.Jobs
 }
 namespace UnityEngine
 {
-    public class Object { public static void Destroy(object o) {} }
+    public class Object { public static void DestroyImmediate(object o) {} public static void Destroy(object o) {} }
     public class Renderer {}
+    public enum MeshTopology { Triangles }
+    public class Mesh {
+        public int vertexCount = 3, subMeshCount = 1;
+        public MeshTopology GetTopology(int i) => MeshTopology.Triangles;
+        public int GetIndexCount(int i) => 3;
+    }
+    public class MeshFilter { public Mesh sharedMesh = new(); }
+    public class MeshRenderer {
+        public bool enabled = true;
+        public object sharedMaterial = new();
+        public bool TryGetComponent(out MeshFilter filter) { filter = new(); return true; }
+    }
+    public class MeshCollider : MeshFilter { public GameObject gameObject = new(); public bool enabled = true, isTrigger; }
+    public class WorldRegionRoot { public string regionId = "test"; public double anchorX, anchorY; }
     public class Collider {}
     public class GameObject
     {
-        public bool Ready;
+        public bool Ready, activeInHierarchy = true;
+        public T[] GetComponentsInChildren<T>(bool inactive) where T : new() => new[] { new T() };
+        public WorldRegionRoot Root = new();
+        public T GetComponent<T>() where T : class => Root as T;
         public void SetActive(bool active) {}
         public T GetComponentInChildren<T>(bool inactive) where T : class, new() => Ready ? new T() : null;
     }
@@ -23,7 +40,7 @@ namespace UnityEngine
         public static void LogException(Exception e) => throw e;
         public static void Log(string s) {}
     }
-    static class Application { public static string streamingAssetsPath => "."; }
+    static class Application { public static bool isPlaying => true; public static string streamingAssetsPath => "."; }
     static class Time { public static float realtimeSinceStartup => 0; }
 }
 
@@ -33,8 +50,10 @@ partial class Probe : UnityEngine.Object
     static string KtlRootOverride = ".";
     static byte[] KtlExpectedLibrarySha256;
     static Func<string, byte[], GameObject> KtlRootFactory;
+    static Func<string, byte[], IEnumerator<GameObject>> KtlStages;
     class Tile
     {
+        public IEnumerator<GameObject> ktlStages;
         public bool ktl, ktlFailed;
         public int index = 0;
         public float loadStart;
@@ -51,7 +70,7 @@ partial class Probe : UnityEngine.Object
     {
         public static readonly Region[] Tiles = { new Region() };
     }
-    class Region { public string id = "test"; }
+    class Region { public double anchorX, anchorY; public string id = "test"; }
     class LoadPhaseTrace { public enum Outcome { Cancelled } }
     void FinishTrace(Tile t, LoadPhaseTrace.Outcome o) {}
     Tile[] m_Tiles = { new Tile() };
@@ -68,6 +87,7 @@ partial class Probe : UnityEngine.Object
     {
         var t = m_Tiles[0] = new Tile();
         File.WriteAllBytes("test.ktl", data);
+        Publication = new Game.World.Streaming.KtlFrame(() => 0);
         StartKtlLoad(t, "test");
         Check(SpinWait.SpinUntil(() => t.ktlRead.IsCompleted, 5000));
         ProgressKtlLoads();
@@ -115,6 +135,17 @@ partial class Probe : UnityEngine.Object
 
     static void Main(string[] args)
     {
+        if (args[0] == "off") { Check(!KtlEnabled && !KtlTileAvailable("test")); return; }
+        if (args[0] == "on" || args[0] == "bad")
+        {
+            Check(KtlEnabled && KtlTileAvailable("test") && !KtlTileAvailable("unknown"));
+            var stream = new Probe();
+            var bytes = File.ReadAllBytes("package/test.ktl");
+            if (args[0] == "on") stream.Load(bytes, false); // missing adapter
+            KtlRootFactory = (_, _) => new GameObject { Ready = true };
+            stream.Load(bytes, args[0] == "on");
+            return;
+        }
         if (args[0] == "player") { Check(!KtlEnabled); return; }
         var hash = KtlExpectedLibrarySha256 = Convert.FromHexString(args[1]);
         var data = File.ReadAllBytes("tile");
@@ -138,6 +169,10 @@ partial class Probe : UnityEngine.Object
             }
             return;
         }
+        File.WriteAllText("manifest.json", System.Text.Json.JsonSerializer.Serialize(new {
+            schema = 2, generator = 2, library = 1, library_sha256 = KtlCatalog.Library,
+            tiles = new { test = new { tile = "test", sha256 = Convert.ToHexString(SHA256.HashData(data)) } }
+        }));
         var probe = new Probe();
         probe.Load(data, false);
         KtlRootFactory = (_, _) => null;
@@ -145,6 +180,8 @@ partial class Probe : UnityEngine.Object
         KtlRootFactory = (_, _) => throw new Exception("factory");
         probe.Load(data, false);
         KtlRootFactory = (_, _) => new GameObject();
+        probe.Load(data, false);
+        KtlRootFactory = (_, _) => new GameObject { Ready = true, Root = new() { anchorX = 1 } };
         probe.Load(data, false);
         KtlRootFactory = (_, _) => new GameObject { Ready = true };
         probe.Load("KTL1"u8.ToArray(), false);

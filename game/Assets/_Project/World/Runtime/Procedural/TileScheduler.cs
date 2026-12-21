@@ -41,6 +41,9 @@ namespace TileLab
         {
             public int Id;
             public List<Vector3> Points;
+            public List<Vector3> Normals;
+            public List<Vector2> Uvs;
+            public List<Color32> Colors;
             public List<int> Indices;
             public Material Material;
             public bool Solid;
@@ -71,12 +74,13 @@ namespace TileLab
 
         // Transfer ownership of one independent mesh chunk. Never clear/reuse
         // its lists after submission. Native mesh calls cannot be preempted.
-        public void Enqueue(List<Vector3> points, List<int> indices, Material material, bool solid)
+        public void Enqueue(List<Vector3> points, List<int> indices, Material material, bool solid,
+            List<Vector2> uvs = null, List<Color32> colors = null, List<Vector3> normals = null)
         {
             if (sealedInput || cancelled) throw new InvalidOperationException();
             if (points.Count == 0) return;
             pending.Enqueue(new Part { Id = ++serial, Points = points, Indices = indices,
-                Material = material, Solid = solid });
+                Uvs = uvs, Colors = colors, Normals = normals, Material = material, Solid = solid });
         }
 
         public void Seal() => sealedInput = true;
@@ -155,22 +159,40 @@ namespace TileLab
                     break;
                 case Phase.Vertices:
                     p.Mesh.SetVertices(p.Points);
+                    if (p.Colors != null && p.Colors.Count == p.Points.Count)
+                    {
+                        p.Mesh.SetColors(p.Colors);
+                        p.Colors = null;
+                    }
                     break;
                 case Phase.Triangles:
                     p.Mesh.SetTriangles(p.Indices, 0);
                     p.Indices = null;
                     break;
                 case Phase.Normals:
-                    p.Mesh.RecalculateNormals();
+                    if (p.Normals != null && p.Normals.Count == p.Points.Count)
+                    {
+                        p.Mesh.SetNormals(p.Normals);
+                        p.Normals = null;
+                    }
+                    else p.Mesh.RecalculateNormals();
                     break;
                 case Phase.UV:
-                    var uv = new Vector2[p.Points.Count];
-                    for (int i = 0; i < uv.Length; i++)
+                    if (p.Uvs != null && p.Uvs.Count == p.Points.Count)
                     {
-                        Vector3 v = p.Points[i];
-                        uv[i] = new Vector2(v.x + v.y, v.z + v.y) * 0.2f;
+                        p.Mesh.SetUVs(0, p.Uvs);
+                        p.Uvs = null;
                     }
-                    p.Mesh.uv = uv;
+                    else
+                    {
+                        var uv = new Vector2[p.Points.Count];
+                        for (int i = 0; i < uv.Length; i++)
+                        {
+                            Vector3 v = p.Points[i];
+                            uv[i] = new Vector2(v.x + v.y, v.z + v.y) * 0.2f;
+                        }
+                        p.Mesh.uv = uv;
+                    }
                     p.Points = null;
                     break;
                 case Phase.Tangents:

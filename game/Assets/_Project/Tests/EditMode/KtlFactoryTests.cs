@@ -9,26 +9,164 @@ namespace Game.Tests
     public sealed class KtlFactoryTests
     {
         [Test]
+        public void GroundWeightsAreBoundedAndMonotone()
+        {
+            Assert.AreEqual(1f,KtlProbeMethods.Call<float>("SceneWeight",-1));
+            Assert.AreEqual(.5f,KtlProbeMethods.Call<float>("SceneWeight",16));
+            Assert.AreEqual(0f,KtlProbeMethods.Call<float>("SceneWeight",32));
+            for(int i=1;i<=33;i++)
+                Assert.LessOrEqual(KtlProbeMethods.Call<float>("SceneWeight",i),KtlProbeMethods.Call<float>("SceneWeight",i-1));
+            Assert.IsNull(KtlProbeMethods.Call<byte[]>("SceneMasks","other"));
+        }
+
+        [Test]
+        public void AllTilesAndActivationShareOneClock()
+        {
+            double now=0;
+            var frame=new KtlFrame(()=>now);
+            frame.Begin(11);
+            using(frame.Measure()) now+=2.5;
+            frame.Begin(11);
+            now+=40; // worker gap
+            using(frame.Measure()) { now+=1.5; Assert.IsFalse(frame.Available); }
+            Assert.AreEqual(4,frame.Ms);
+            Assert.IsFalse(frame.Available);
+            frame.Begin(12);
+            Assert.IsTrue(frame.Available);
+            using(frame.Measure()) now+=101;
+            Assert.AreEqual(101,frame.Ms);
+        }
+
+        [Test]
+        public void ForestResamplingIsStableAndExcludesWaterRoadsAndDuplicates()
+        {
+            var forest=new KtlForest();
+            for(int j=0;j<64;j++)
+            {
+                forest.Span(j,0,64,2);
+                if (j>=16 && j<32) forest.Span(j,16,32,5);
+            }
+            forest.Road(-1000,-1024,-1000,-896,4);
+            var seed=new KtlForest.Seed(0,16,0,10,false);
+            forest.Add(-1010,-1010,seed);
+            forest.Add(-1010,-1010,seed);
+            var seen=new System.Collections.Generic.HashSet<(int,int)>();
+            var order=new System.Collections.Generic.List<(int,int,float)>();
+            forest.Visit(320000,290000,(x,z,s,yaw)=>{
+                Assert.IsTrue(seen.Add((x,z)));
+                Assert.Greater(Math.Abs(x+1000),4);
+                Assert.IsFalse(x>=-992 && x< -960 && z>=-992 && z< -960);
+                order.Add((x,z,yaw));
+            });
+            Assert.Greater(forest.Accepted,0);
+            Assert.Greater(forest.Candidates,forest.Accepted);
+            int i=0;
+            forest.Visit(320000,290000,(x,z,s,yaw)=>Assert.AreEqual(order[i++],(x,z,yaw)));
+            Assert.AreEqual(order.Count,i);
+        }
+
+        [Test]
+        public void ForestRequiresBothCoverAndPointData()
+        {
+            var empty=new KtlForest();
+            empty.Span(0,0,1024,2);
+            empty.Visit(0,0,(_,_,_,_)=>Assert.Fail());
+            var water=new KtlForest();
+            water.Span(0,0,1024,5);
+            water.Add(0,0,new KtlForest.Seed(0,12,0,0,false));
+            water.Visit(0,0,(_,_,_,_)=>Assert.Fail());
+        }
+
+        [Test]
         public void VillageFitsMeasuredEnvelopeAndSlope()
         {
-            var points=new System.Collections.Generic.List<UnityEngine.Vector2>
-                { new(0,0),new(16,0),new(16,7),new(0,7) };
-            var ring=new BuildingJobs.Ring { Count=4 };
-            var house=new BuildingJobs.House { RingCount=1 };
-            var cells=new System.Collections.Generic.List<BuildingJobs.Opening>();
-            Village.Plan(ref house,"sample",0,"barn","1030",6,4,6,float.NaN,ring,points,
-                p=>10+p.y/7,new(){-1,-1,-1,-1},new(),cells);
-            Assert.AreEqual(9.75f,house.Ground);
-            Assert.AreEqual(15,house.Eave);
-            Assert.AreEqual(17,house.Ridge);
-            Assert.AreEqual(3.5f,house.RidgeOffset);
-            Assert.IsTrue(cells.Exists(c=>c.Width==3.15f));
-            Assert.AreEqual(Village.Kind.Barn,Village.Classify("budynki produkcyjne, usÅ‚ugowe i gospodarcze dla rolnictwa",16,7));
-            Assert.AreEqual(Village.Kind.Utility,Village.Classify("shed",16,7));
-            Assert.AreEqual(Village.Kind.House,Village.Classify("house",16,7));
+            var village=Type.GetType("TileLab.Village, TileLab",true);
+            CollectionAssert.AreEqual(new[]{9.75f,15f,17f,3.5f,1f},
+                (float[])village.GetMethod("ProbeEnvelope").Invoke(null,null));
+            string Classify(string value)=>village.GetMethod("Classify").Invoke(null,new object[]{value,16f,7f}).ToString();
+            Assert.AreEqual("Barn",Classify("budynki produkcyjne, us³ugowe i gospodarcze dla rolnictwa"));
+            Assert.AreEqual("Utility",Classify("shed"));
+            Assert.AreEqual("House",Classify("house"));
+            var variant=(Func<string,uint,int>)village.GetMethod("Variant").CreateDelegate(typeof(Func<string,uint,int>));
             Assert.AreEqual(4,new System.Collections.Generic.HashSet<int>(
-                System.Linq.Enumerable.Select(System.Linq.Enumerable.Range(0,128),i=>Village.Variant(i.ToString(),0))).Count);
+                System.Linq.Enumerable.Select(System.Linq.Enumerable.Range(0,128),i=>variant(i.ToString(),0))).Count);
         }
+
+        [Test]
+        public void ReviewRouteSharesAllTwentyContactRowsAndMunicipalBends()
+        {
+            string dir=Environment.GetEnvironmentVariable("KTL_PROFILE_INPUT");
+            if (string.IsNullOrEmpty(dir)) Assert.Ignore("Generate review_profiles and set KTL_PROFILE_INPUT");
+            var catalog=new KtlCatalog(dir);
+            var expected=new int[][] {
+                new[]{76161612,76172140,76214188,76260088,76261916},
+                new[]{76060220,76064580,76070588,76074972,76098496,76104040,
+                      76106648,76107460,76107868,76122644,76126880},
+                new[]{76131628,76175672},new[]{76147548},new[]{76106268}
+            };
+            var south=new System.Collections.Generic.Dictionary<int,string>();
+            for(int i=92;i>=87;i--)
+            {
+                string id="podlaskie-092-0"+i;
+                var go=WorldStreamer.KtlRootFactory(id,catalog.Read(id,KtlCatalog.Hash(KtlCatalog.Library),default));
+                try
+                {
+                    var v=go.GetComponent<UnityEngine.MeshCollider>().sharedMesh.vertices;
+                    var next=new System.Collections.Generic.Dictionary<int,string>();
+                    int bends=0;
+                    for(int j=2;j<v.Length;j+=5)
+                    {
+                        int x=UnityEngine.Mathf.RoundToInt(v[j].x*100);
+                        int z=UnityEngine.Mathf.RoundToInt(v[j].z*100);
+                        // First two bends on 106582B. Both incident sections must agree.
+                        bool bend=i==92 && ((x==101616 && z==-99476) || (x==99708 && z==-101460));
+                        if(!bend && Math.Abs(z)!=102400) continue;
+                        var row=new string[5];
+                        for(int k=-2;k<=2;k++)
+                        {
+                            var p=UnityEngine.Vector3Int.RoundToInt(v[j+k]*100);
+                            row[k+2]=$"{p.x}/{p.y}/{p.z-z}";
+                        }
+                        Array.Sort(row,StringComparer.Ordinal);
+                        string key=string.Join(",",row);
+                        if(bend)
+                        {
+                            bends++;
+                            foreach(int k in new[]{-1,1})
+                            {
+                                Assert.AreEqual(.04f,v[j].y-v[j+k].y,.0001f);
+                                Assert.AreEqual(2f,(v[j+k]-v[j]).magnitude,.02f);
+                            }
+                            if(!south.TryAdd(x,key)) Assert.AreEqual(south[x],key);
+                            continue;
+                        }
+                        int east=76161100+x;
+                        if(z<0 && i>87) next.Add(east,key);
+                        if(z>0 && i<92)
+                        {
+                            Assert.AreEqual(south[east],key,id);
+                            south.Remove(east);
+                        }
+                    }
+                    if(i==92) { Assert.AreEqual(4,bends); Assert.AreEqual(2,south.Count); }
+                    else Assert.IsEmpty(south);
+                    if(i>87) CollectionAssert.AreEquivalent(expected[92-i],next.Keys);
+                    south=next;
+                }
+                finally { UnityEngine.Object.DestroyImmediate(go); }
+            }
+
+        }
+
+        [Test]
+        public void CurvedShouldersShareOneRowAndRejectFoldedRims()
+        {
+            var probe=(Func<int,int>)Type.GetType("TileLab.ContactStrip, TileLab",true)
+                .GetMethod("ProbeBend").CreateDelegate(typeof(Func<int,int>));
+            Assert.AreEqual(16,probe(-1));
+            foreach(int k in new[]{0,4}) Assert.Throws<ArgumentException>(()=>probe(k));
+        }
+
         [Test]
         public void RegisteredFactoryRejectsTruncatedTile()
         {

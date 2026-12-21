@@ -435,18 +435,21 @@ def upgrade(source, graph, sources, detailed=False, inlets=False):
         if tree and step == 2:
             y, x = np.mgrid[0:65:step, 0:65:step].reshape(2, -1)
             xy = np.column_stack((64 * (patch % 32) + x, 2048 - 64 * (patch // 32) - y))
-            distance = tree.query(xy)[0]
-            fade = np.clip((ends.query(xy)[0] - 12) / 8, 0, 1)
-            fade *= np.clip(np.minimum(xy, 2048 - xy).min(axis=1) / 8, 0, 1)
-            depth = np.rint(48 * fade * np.clip(1 - abs(distance - 6) / 2, 0, 1))
             if detailed:
-                # WORKING_VALUE: prevent terrain from hiding the outer lane on
-                # cross slopes. Limit cuts and preserve the original tile seams.
+                # KTLR builds the continuous rural ditch ribbon from the road
+                # profile in runtime (no 2 m grid ditch aliasing). Keep only
+                # cross-slope carriageway clearance where terrain rises above
+                # the road edge, preserving the original tile seams.
                 dist, near = road_tree.query(xy)
                 above = heights.astype(float)-all_road_z[near]+12
                 fade_road = np.clip((7-dist)/2, 0, 1)
                 fade_road *= np.clip(np.minimum(xy, 2048-xy).min(axis=1)/8, 0, 1)
-                depth = np.maximum(depth, np.rint(np.clip(above,0,48)*fade_road))
+                depth = np.rint(np.clip(above,0,48)*fade_road)
+            else:
+                distance = tree.query(xy)[0]
+                fade = np.clip((ends.query(xy)[0] - 12) / 8, 0, 1)
+                fade *= np.clip(np.minimum(xy, 2048 - xy).min(axis=1) / 8, 0, 1)
+                depth = np.rint(48 * fade * np.clip(1 - abs(distance - 6) / 2, 0, 1))
             changed += np.count_nonzero(depth)
             heights = np.maximum(0, heights - depth).astype("<u2")
         out.append(step)
