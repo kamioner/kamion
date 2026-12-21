@@ -529,6 +529,7 @@ aw\derived\<kafel> /MIR` dla każdego przebudowanego kafla; przed reimportem spr
 - 22.11 01:2x (s24) :17 — 4 agentów wznowionych po limicie pracuje.
 - 22.11 :xx (s24) **Scalony monuments-s24 (ADR 0325)**: figura Zygmunta Augusta (2380 tris, kryza/korona/łańcuchy/płaszcz bez rąk — jak rzeźba; twarz toporna, w cieniu ciemna), bruk Placu Czarnieckiego: granit w romby z czerwonymi pasami (krata 2,255 m / 53,75° z ortofoto), tekstury +16,6 MB High; EditMode 1412/0. Kafle NIE synchronizowane (fala 6 przebudowuje bez tego kodu → knyszyn/tykocin do przebudowy po fali). Do usunięcia ręcznie: C:\artifacts\monuments-s24 (rendery Blendera poza repo, blokada zabezpieczeń). Pozostali: regen-wave-6, road-surface, banks-verges.
 - 22.11 :17 (s24) — 3 agentów w toku (fala 6/build #4, road-surface, banks-verges).
+- **21.12 21:25 (lider s25): decyzja właściciela:** najpierw dopracować (fala q9: materiały, miedze, wsie), build #13 z KTL dopiero po odbiorze q9.
 - **21.12 21:20 (lider s25): KTL etap 3 ma odbiór WARUNKOWO (q8).** Scalone do main (defb05656f). TAK: publikacja 08 (0 klatek >4 ms, 0 >100 ms), szwy kół 09 (≤1,36 cm), pola 13, pobocza 18. WARUNKOWO: materiały 10, miedze 14, wsie 16. Zlecony codex-ktl-q9-plan-s25 (karty dla WARUNKOWO i odbiór q9). Zrzuty: artifacts/lead-s25/ktl-q8-przed-po.png. Pytanie do właściciela o build #13 z KTL.
 - **21.12 21:08 (auto-merge)** scalono 2, pominięto 0 (konflikty).
 - **21.12 20:42 (auto-merge)** scalono 0, pominięto 0 (konflikty).
