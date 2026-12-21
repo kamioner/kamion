@@ -1,0 +1,88 @@
+        Transform transform=>null;
+        T Own<T>(T v)=>v;
+        Material Surface(string label,Color c)=>throw new NotSupportedException();
+        double area;
+        int count;
+        void PublishStrip(TerrainJobs.Grid grid,int first,Material material)
+        {
+            var w=new TerrainJobs.Writer {grid=grid,vertices=new TerrainJobs.Vertex[600000],indices=new int[2000000]};
+            for(int p=first;p<first+256;p++) w.Patch(p);
+            var vertices=new List<Vector3>();
+            var indices=new List<int>();
+            water.Build(w.vertices.Take(w.vertexCount).Select(v=>v.position).ToArray(),w.indices[..w.indexCount],vertices,indices);
+            count+=indices.Count/3;
+            for(int i=0;i<indices.Count;i+=3)
+            {
+                var a=vertices[indices[i]];
+                var b=vertices[indices[i+1]]-a;
+                var c=vertices[indices[i+2]]-a;
+                double twice=(double)b.z*c.x-(double)b.x*c.z;
+                if(twice<=0) throw new Exception("winding");
+                area+=twice*.5;
+            }
+            Console.WriteLine($"NMT {first} triangles={w.indexCount/3} water={indices.Count/3} vertices={vertices.Count}");
+        }
+        public static GameObject Build(string id,byte[] bytes)=>throw new NotSupportedException();
+        static void TestSection()
+        {
+            using var memory=new MemoryStream();
+            var writer=new BinaryWriter(memory);
+            void Ring(int a,int b,bool hole=false)
+            {
+                writer.Write(4);
+                foreach(int value in hole ? new[]{a,a,b,a,b,b,a,b} : new[]{a,a,a,b,b,b,b,a})
+                    writer.Write((ushort)value);
+            }
+            void Face(byte kind,int rings)
+            {
+                writer.Write(1UL); writer.Write(kind); writer.Write((byte)0);
+                writer.Write((ushort)0); writer.Write(rings);
+            }
+            writer.Write(3);
+            Face(5,2); Ring(0,200); Ring(50,150,true);
+            Face(0,1); Ring(50,150);
+            Face(0,2); Ring(0,51200); Ring(0,200,true);
+            memory.Position=0;
+            var reader=new BinaryReader(memory);
+            var test=new KtlRoot();
+            test.Rasterize(reader,reader.ReadInt32(),0,0,new Color32[Side*Side]);
+            var vertices=new List<Vector3>();
+            var indices=new List<int>();
+            test.water.Build(new Vector3[]{new(-1024,0,-1024),new(-1024,0,-1016),
+                new(-1016,0,-1024),new(-1016,0,-1016)},new[]{0,1,2,2,1,3},vertices,indices);
+            double sum=0;
+            for(int i=0;i<indices.Count;i+=3)
+            {
+                var a=vertices[indices[i]];
+                sum+=Vector3.Cross(vertices[indices[i+1]]-a,vertices[indices[i+2]]-a).y*.5;
+            }
+            Require(sum==48 && test.water.Area==48);
+            Console.WriteLine($"Synthetic section 3: 64 - 16 = {sum} m2 PASS");
+        }
+        static void Main()
+        {
+            TestSection();
+            new Game.Tests.KtlWaterTests().DenseCutHasOneHeightEvenWithExtraIslandRows();
+            Console.WriteLine("Dense cut 32 samples per side PASS");
+            new Game.Tests.KtlWaterTests().ConcaveShoreHasOneContinuousSection();
+            new Game.Tests.KtlWaterTests().IslandAndSharedTileEdgeFollowSlopingTerrain();
+            Console.WriteLine("Island, sloping NMT and shared edge PASS");
+            var tile=new KtlReader.Tile(File.ReadAllBytes(@"F:\kamion-archiwum\ktl-podlasie\podlaskie-121-090.ktl"),2,1,Convert.FromHexString("ea0a11b59bc3365d4f0e3f9c2ea37a21c688fbbcb824d66904b29c50d9e686d4"));
+            var owner=new KtlRoot {baseCm=tile.Info.BaseCm};
+            using var cover=Section(tile,3,out int faces);
+            Require(cover.ReadUInt32()==faces);
+            owner.Rasterize(cover,faces,tile.Info.EastCm,tile.Info.NorthCm,new Color32[Side*Side]);
+            using var terrain=Section(tile,4,out _);
+            owner.Terrain(terrain,null);
+            using var points=Section(tile,5,out int instances);
+            owner.Points(points,instances);
+            Require(owner.ShoreTreesRemoved==13);
+            Console.WriteLine($"rings={owner.water.Area:R} mesh={owner.area:R} perimeter={owner.water.Perimeter:R} triangles={owner.count}");
+            Console.WriteLine($"gap m min={owner.water.Minimum:R} max={owner.water.Maximum:R}");
+            Require(Math.Abs(owner.water.Minimum)<.0001 && owner.water.Maximum<.0801 && owner.area>0 && Math.Abs(owner.area-owner.water.Area)<=owner.water.Perimeter*.02*Math.Sqrt(2));
+        }
+    }
+}
+
+
+

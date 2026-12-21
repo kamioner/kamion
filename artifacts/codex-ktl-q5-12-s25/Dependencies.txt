@@ -1,0 +1,28 @@
+using System;
+using System.IO;
+using System.Collections.Generic;
+using UnityEngine;
+using Game.World;
+namespace Unity.Burst { class BurstCompileAttribute:Attribute {} }
+namespace Game.World {
+ public class WorldRegionRoot:MonoBehaviour { public string regionId; public double anchorX,anchorY,anchorZ; }
+ public class WorldInstances:MonoBehaviour { public WorldInstanceSet set; }
+ namespace Streaming { static class WorldStreamer { public static Func<string,byte[],GameObject> KtlRootFactory; } }
+}
+namespace TileLab {
+ static class KtlCatalog { public const string Library=""; public static byte[] Hash(string s)=>null; }
+ class ContactStrip { public void Dispose(){} }
+ class Geometry {
+ public List<Vector3> points=new(); public List<int> indices=new();
+ public void Quad(Vector3 a,Vector3 b,Vector3 c,Vector3 d){}
+ public void Publish(Transform t,Material m,bool b){}
+ }
+ public sealed partial class KtlRoot {
+ void Roads(BinaryReader r,int count){}
+ void Buildings(BinaryReader r,int count){}
+ }
+ static class PointRenderer {
+ public struct PointRun { public PointRun(long cell,int id,int count,string forest,bool high){} }
+ public static WorldInstanceSet Build(WorldInstanceSet lib,List<PointRun> runs,Matrix4x4[] m)=>null;
+ }
+}
