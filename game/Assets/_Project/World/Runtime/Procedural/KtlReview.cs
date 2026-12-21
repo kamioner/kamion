@@ -95,6 +95,52 @@ namespace TileLab
                 yield return Photos(suffix+"-seam",seam,scene==1 ? new Vector3(450,360,-80) : new Vector3(-80,360,450));
             }
             yield return Photos(suffix,centre,new Vector3(0,490,-630));
+            // Supplemental High views, kept separate from the historical camera set.
+            if (scene==0)
+            {
+                var owner=go.GetComponent<KtlRoot>();
+                var instances=go.GetComponent<WorldInstances>();
+                int placements=instances ? instances.set.matrices.Length : 0;
+                Debug.Log(FormattableString.Invariant($"REVIEW {suffix} water_m2={owner.WaterArea:F2} placements={placements} fov={cam.fieldOfView}"));
+                var road=go.transform.Find("Asphalt");
+                var walls=go.transform.Find("Walls");
+                bool lake=suffix=="121-090";
+                if (road && (lake || walls))
+                {
+                    Vector3 target=centre;
+                    float best=float.PositiveInfinity;
+                    foreach (var mesh in go.GetComponentsInChildren<MeshFilter>())
+                    {
+                        if (lake ? !mesh.name.StartsWith("Water_",StringComparison.Ordinal) : mesh.transform!=walls) continue;
+                        foreach (var v in mesh.sharedMesh.vertices)
+                        {
+                            float d=(v-centre).sqrMagnitude;
+                            if (d>=best) continue;
+                            best=d;
+                            target=v;
+                        }
+                    }
+                    if (best<float.PositiveInfinity)
+                    {
+                        var eye=centre;
+                        best=float.PositiveInfinity;
+                        foreach(var v in road.GetComponent<MeshFilter>().sharedMesh.vertices)
+                        {
+                            float d=(v-target).sqrMagnitude;
+                            if (d>=best || d<100) continue;
+                            best=d;
+                            eye=v+Vector3.up*2.5f; // WORKING_VALUE
+                        }
+                        if (best<float.PositiveInfinity)
+                        {
+                            int first=shots.Count;
+                            yield return Photos(suffix+"-road",target,eye-target);
+                            File.AppendAllLines(Path.Combine(folder,"road.txt"),shots.GetRange(first,shots.Count-first));
+                            shots.RemoveRange(first,shots.Count-first);
+                        }
+                    }
+                }
+            }
             Destroy(go);
             yield return null;
             if(scene!=0) yield return SceneManager.UnloadSceneAsync(scene);

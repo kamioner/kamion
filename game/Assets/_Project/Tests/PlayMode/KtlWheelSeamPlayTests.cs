@@ -49,12 +49,14 @@ namespace Game.Tests
             tile.SetActive(true);
             yield return new WaitForFixedUpdate();
             using var log=File.CreateText(Path.Combine(Application.temporaryCachePath,id+"-wheel.csv"));
-            KtlWheelSeam.Check(scene,root,log);
+            var failures=new System.Collections.Generic.List<string>();
+            try { KtlWheelSeam.Check(scene,root,log); }
+            catch (InvalidDataException error) { failures.Add(error.Message); }
             var prior=Physics.simulationMode;
             try
             {
                 Physics.simulationMode=SimulationMode.Script;
-                var failures=new System.Collections.Generic.List<string>();
+
                 foreach (int dir in new[]{1,-1})
                 {
                     if (id==KtlWheelSeam.South) Drive(301,0,dir);
