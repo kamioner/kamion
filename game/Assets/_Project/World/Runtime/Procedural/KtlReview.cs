@@ -225,7 +225,6 @@ namespace TileLab
             cam.transform.position=new Vector3(0,130,0);
             for(int i=0;i<90;i++) { yield return null; Sample(); }
             using var gc=Unity.Profiling.ProfilerRecorder.StartNew(Unity.Profiling.ProfilerCategory.Memory,"GC Allocated In Frame");
-            int step=0;
             var checkedTiles=new HashSet<int>();
             var contacts=new List<string>{"retired,current,old_hit,live_hit"};
             double start=Time.realtimeSinceStartupAsDouble;
@@ -259,7 +258,6 @@ namespace TileLab
                 double now=Time.realtimeSinceStartupAsDouble;
                 long bytes=UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong();
                 frames.Add(((now-start)*1000,bytes,gc.Valid && gc.Count>0 ? gc.LastValue : -1,stream.Policy.Current,next,state));
-                step++;
                 start=now;
                 bool stopped=distance>=next*2048-1104 && state!=TileState.Ready;
                 Sample(stopped,stopped ? frames[frames.Count-1].ms : 0);

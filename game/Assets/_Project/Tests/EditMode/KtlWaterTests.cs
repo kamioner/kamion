@@ -126,7 +126,7 @@ namespace Game.Tests
                 Ring(water,x,0,200,false);
                 if (tile==0) Ring(water,x+50,50,100,true);
                 water.EndFace();
-                float west=x*.04f-1024;
+                float west=x/25f-1024;
                 var terrain=new Vector3[] {
                     new(west,100,-1024),new(west,102,-1016),
                     new(west+8,100,-1024),new(west+8,102,-1016)
