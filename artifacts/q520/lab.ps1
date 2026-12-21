@@ -26,7 +26,7 @@ foreach($run in 'drive','photos','seams'){
  $dir="$out/$run"
  New-Item -ItemType Directory -Force $dir | Out-Null
  $flags=@{drive='-drive';photos='';seams='-drive -seams'}[$run]
- $process=Start-Process artifacts/codex-ktl-odbior-unity-s25/player/Probe.exe -ArgumentList "-screen-fullscreen 0 -screen-width 1280 -screen-height 720 -force-d3d11 -ktl 1 -ktlDir $env:KTL_INPUT -review $dir -logFile $dir/player.log $flags" -PassThru -WindowStyle Hidden
+ $process=Start-Process artifacts/codex-ktl-odbior-unity-s25/player/Probe.exe -ArgumentList "-screen-fullscreen 0 -screen-width 1280 -screen-height 720 -force-d3d11 -ktl 1 -ktlDir $env:KTL_INPUT -review $dir -logFile $dir/player.log $flags" -PassThru -WindowStyle Normal
  if(!$process.WaitForExit(600000)){Stop-Process -Id $process.Id;throw "timeout $run"}
  "$run $($process.ExitCode)"
 }

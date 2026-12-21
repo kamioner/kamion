@@ -26,6 +26,7 @@ namespace TileLab
         readonly List<string> shots = new();
         readonly HashSet<int> ready = new();
         double timeout;
+        bool failedContact;
 
         void Update()
         {
@@ -79,7 +80,14 @@ namespace TileLab
                 go.transform.position=new Vector3((float)(root.anchorX-neighbour.anchorX),
                     -(float)neighbour.anchorZ,(float)(root.anchorY-neighbour.anchorY));
                 using (var csv=File.CreateText(Path.Combine(folder,suffix+"-wheel.csv")))
-                    KtlWheelSeam.Check(neighbour,root,csv);
+                {
+                    try { KtlWheelSeam.Check(neighbour,root,csv); }
+                    catch (InvalidDataException error)
+                    {
+                        failedContact=true;
+                        Debug.LogError(error.Message);
+                    }
+                }
                 centre+=go.transform.position;
                 var seam=centre-go.transform.position;
                 seam.y-=(float)neighbour.anchorZ;
@@ -155,7 +163,7 @@ namespace TileLab
             else yield return Traverse(Array.IndexOf(args,"-seams")>=0);
             File.WriteAllLines(Path.Combine(folder,"builds.csv"),builds);
             for(int i=0;i<15;i++) yield return null;
-            Application.Quit(0);
+            Application.Quit(failedContact ? 2 : 0);
         }
 
         IEnumerator ProbeEdge(WorldStreamer stream,int next)
@@ -256,7 +264,7 @@ namespace TileLab
                 bool stopped=distance>=next*2048-1104 && state!=TileState.Ready;
                 Sample(stopped,stopped ? frames[frames.Count-1].ms : 0);
                 if(!stopped) distance+=8;
-                if(step>=12000 || stream.Policy.IsUnavailable(next)) break;
+                if(stream.Policy.IsUnavailable(next)) break;
             }
             for(int i=0;i<600 && stream.Policy.Current!=6;i++) { yield return null; Sample(); }
             if (!inspect)
