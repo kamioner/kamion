@@ -9177,3 +9177,5 @@ Q8 · Roslyn OK, manifest Q7 zgodny 4036/4036, usunięto pozostały znacznik Q8.
 Dalej: pwsh artifacts/codex-ktl-q8-odbior-s25/lab.ps1
 Q8 · GIS 77/77.
 Dalej: pwsh artifacts/codex-ktl-q8-odbior-s25/lab.ps1
+Q8 · High Win64 EditMode 28/28, PlayMode 15/15, publikacja 4/4 PASS. Slot zwolniony.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-q8-odbior-s25/report.py
