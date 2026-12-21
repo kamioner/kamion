@@ -9076,3 +9076,5 @@ Próba 2 dała 83 OK, 16 BLOCKED, błąd kwantyzacji 119-086 przed manifestem. I
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-dane-s25\retry.py" --list-file "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-039-s25\tiles.txt" --out F:\kamion-archiwum\ktl-podlasie > "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-039-s25\export.log"
 Eksport 475,362 s, 83 OK, 16 BLOCKED, 1 ERROR. Kod 2.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd "$a\verify.py"
+SHA-256 i rozmiary 83/83 zgodne, schema.decode 3/3, brak 17 niedopuszczonych plików.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
