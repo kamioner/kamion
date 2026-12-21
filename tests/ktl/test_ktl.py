@@ -17,13 +17,14 @@ LIB = hashlib.sha256(b"ktl-library-1").digest()
 @pytest.fixture(scope="module")
 def runner(tmp_path_factory):
     work = tmp_path_factory.mktemp("ktl")
-    for src in (WORLD / "Streaming/KtlReader.cs", WORLD / "Procedural/KtlProvider.cs",
+    for src in (WORLD / "Streaming/KtlReader.cs", WORLD / "MiniJson.cs",
+                WORLD / "Streaming/KtlCatalog.cs", WORLD / "Procedural/KtlProvider.cs",
                 Path(__file__).with_name("Offline.cs")):
         shutil.copy(src, work)
     stream = (WORLD / "Streaming/WorldStreamer.cs").read_text(encoding="utf-8")
     assert "BuildKtlPlacementRoot" not in stream
     # Compile the actual launch gate and failure paths with minimal Unity doubles.
-    body = stream[stream.index("        // Editor launch settings"):stream.index("        void OnDestroy()")]
+    body = stream[stream.index("        static bool? s_KtlLaunch"):stream.index("        void OnDestroy()")]
     body = body[:body.index("            var root = go.GetComponent<WorldRegionRoot>")]
     (work / "Stream.cs").write_text(
         "using UnityEngine; partial class Probe {\n" + body + "Activated++; } }", encoding="utf-8")
@@ -65,6 +66,7 @@ def test_current(runner):
                                   schema.Section(1, 1, 1, b"road" * 1000)])
     assert schema.ENTRY.size == 28
     compare(runner, blob, 2)
+    run(runner, "player", config="Player")
     run(runner, "player", "-ktl", "1", config="Player")
     # Correct CRC with impossible LZ4 match distance.
     bad = bytearray(blob)

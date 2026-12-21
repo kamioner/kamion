@@ -1802,6 +1802,12 @@ namespace Game.World.Streaming
                     if (go != null) ReleaseKtl(go);
                     return;
                 }
+                var built = go.GetComponent<WorldRegionRoot>();
+                var target = Graph.Tiles[t.index];
+                if (built != null && (built.regionId != region ||
+                    !(System.Math.Abs(built.anchorX - target.anchorX) <= .005 &&
+                      System.Math.Abs(built.anchorY - target.anchorY) <= .005)))
+                    throw new InvalidDataException("KTL region or centre differs from tile graph");
                 if (!CompleteKtl(go))
                     throw new System.InvalidOperationException("Incomplete KTL geometry or collision");
             }
