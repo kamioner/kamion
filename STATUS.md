@@ -9186,3 +9186,11 @@ Q9 plan — trzy karty 10/14/16 i odbiór. Detale pól w 14, bez ponownego otwie
 Następny krok: Get-ChildItem artifacts/codex-ktl-q9-plan-s25/*/task.md | Get-FileHash
 Q9 plan — sprawdzono 4 kopie i wpisy kolejki, odbiór ostatni. Raport WYNIKI.md.
 Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-q9-odbior-s25\WYNIKI.md
+
+## mistral-audyt-788-kafli-s25 · Audyt kafli scen (read-only)
+
+- Krok 1 (recon). 791 katalogów w `Data/Regions`, 786 z `build_manifest.json` (schemat 6 kluczy sha256 inputów), 670 z `generated/world_manifest.json`, 83 z `Data/raw/derived/<r>/world` (junction do main; tylko odczyt). Pliki world: 16 436 szt., 57,92 GiB. Plan ADR 0203: kratownica 2048 m (x=776971+2048i, y=595199+2048j). Budżety tris wg `docs/PERFORMANCE_BUDGETS.md`: Low 350 k / High 1.5 M w widoku.
+- Krok 2 (skrypt + faza meta). `artifacts/mistral-audyt-788-kafli-s25/audit_kafli.py` (fazy meta/hash/report, hash z 3 równoległymi wątkami, wznawialny). Faza `meta` zielona w 4 m 17 s: 791 regionów, 137 880 refs → `audit_meta.jsonl` + `refs.jsonl` w artefaktach.
+- NASTĘPNY KROK: faza hashowania sha256 w przebiegach po ~22 GiB (foreground, timeout 300 s, wznawialna przez `hash_results.jsonl`):
+  `cd <worktree> && uv run --no-project python artifacts/mistral-audyt-788-kafli-s25/audit_kafli.py hash --repo . --out artifacts/mistral-audyt-788-kafli-s25 --budget-gb 22`
+  (powtarzać, aż `hash_results.jsonl` pokryje wszystkie present refs), potem `... report` → `kafli_audit.csv`, `podejrzane_kafle.csv`, `summary.json`, `WYNIKI.md` + kopia do `C:\Users\matma\Documents\Claude\kamion\artifacts\mistral-audyt-788-kafli-s25\`.
