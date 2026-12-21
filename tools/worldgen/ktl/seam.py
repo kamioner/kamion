@@ -2,7 +2,7 @@
 
 Scena trzyma siatkę terrain_conformed (cięcie drogi). Surowy NMT na wspólnej
 krawędzi jest zgodny, ale bez zamka KTL zostawiłby uskok rzędu 0,3–0,6 m.
-Krawędź KTL dostaje próbki conformed sceny; różnica wygasa w głąb kafla.
+Przy dostępnej kolizji właścicielem jest terrain_lod2. Różnica wygasa w głąb KTL.
 Graf bierze tylko DRIVABLE i tnie do bbox bez bufora 8 m, żeby oś nie
 wchodziła w scenę i nie dublowała jezdni.
 """
@@ -29,7 +29,15 @@ CONF_057 = Path(
 )
 
 SCENE_LOCKS = {
+    "podlaskie-092-092": {
+        "scene": "dw678-11",
+        "side": "north",
+        "bbox": (760587.0, 580863.0, 762635.0, 582911.0),
+        "conformed": ROOT / "Data/raw/derived/dw678-11/world/terrain_conformed.npy",
+        "collision": True,
+    },
     "podlaskie-090-108": {
+        "collision": True,
         "scene": "knyszyn-w",
         "side": "east",
         "bbox": (758539.0, 611583.0, 760587.0, 613631.0),
@@ -98,10 +106,15 @@ def scene_column(scene_z, side: str) -> np.ndarray:
 
 def lock_edge(z, scene_z, side: str, taper_m: int = TAPER_M) -> np.ndarray:
     """Pin the shared KTL edge to scene conformed samples and taper inland."""
-    out = np.array(z, dtype=np.float64, copy=True)
-    if out.shape != (GRID, GRID) or scene_z.shape != (GRID, GRID):
+    if scene_z.shape != (GRID, GRID):
         raise ValueError("expected 2049² grids")
-    src = scene_column(scene_z, side)
+    return lock_profile(z, scene_column(scene_z, side), side, taper_m)
+
+
+def lock_profile(z, src, side, taper_m=TAPER_M):
+    out = np.array(z, dtype=np.float64, copy=True)
+    if out.shape != (GRID, GRID) or src.shape != (GRID,):
+        raise ValueError("expected 2049² grid and 2049 edge samples")
     if side == "east":
         raw = out[:, -1].copy()
         out[:, -1] = src
@@ -141,21 +154,51 @@ def lock_edge(z, scene_z, side: str, taper_m: int = TAPER_M) -> np.ndarray:
     return out
 
 
+def collision_rows(world: Path, side: str):
+    """Two rows of scene LOD2, edge first, ordered west-east or north-south."""
+    from qa.route_obstacles import read_glb
+    from terrain_mesh.chunks import CHUNK_M, LODS
+
+    size = GRID - 1
+    step = LODS[2]
+    count = size // CHUNK_M
+    rows = np.full((2, size // step + 1), -np.inf)
+    if side not in ("north", "east"):
+        raise ValueError(side)
+    for k in range(count):
+        i, j = (k, count - 1) if side == "north" else (0, k)
+        path = world / f"chunk_{i}_{j}.glb"
+        for _, _, vertices, _ in read_glb(path, {"terrain_lod2"}):
+            e, n, h = vertices.T
+            along, depth = (e, n) if side == "north" else (-n, e)
+            depth = depth + size // 2
+            take = (depth == 0) | (depth == step)
+            indices = ((along[take] + size // 2) / step).astype(int)
+            # Vertical skirts duplicate the boundary below the driving surface.
+            np.maximum.at(rows, ((depth[take] / step).astype(int), indices), h[take])
+    if not np.isfinite(rows).all():
+        raise ValueError(f"Incomplete terrain_lod2 edge in {world} ({side})")
+    return rows
+
+
 def lock_tile(tile: str, z, bbox) -> tuple[np.ndarray, dict | None]:
     spec = SCENE_LOCKS.get(tile)
     if spec is None:
         return np.asarray(z, dtype=np.float64), None
     path = Path(spec["conformed"])
-    if not path.is_file():
-        raise FileNotFoundError(f"missing scene conformed for {tile}: {path}")
-    scene_z = load_conformed(path)
-    locked = lock_edge(z, scene_z, spec["side"])
-    edge = locked[:, -1] if spec["side"] == "east" else locked[:, 0]
-    target = scene_column(scene_z, spec["side"])
+    if spec.get("collision"):
+        profile = collision_rows(path.parent, spec["side"])[0]
+        target = np.interp(np.arange(GRID), np.linspace(0, GRID - 1, len(profile)), profile)
+    else:
+        target = scene_column(load_conformed(path), spec["side"])
+    locked = lock_profile(z, target, spec["side"])
+    opposite = {"north": "south", "south": "north", "east": "west", "west": "east"}
+    edge = scene_column(locked, opposite[spec["side"]])
     delta = edge - target
     finite = delta[np.isfinite(delta)]
     report = {
         "scene": spec["scene"],
+        "profile": "terrain_lod2" if spec.get("collision") else "terrain_conformed",
         "side": spec["side"],
         "n": int(finite.size),
         "max_abs_m": float(np.max(np.abs(finite))) if finite.size else None,
