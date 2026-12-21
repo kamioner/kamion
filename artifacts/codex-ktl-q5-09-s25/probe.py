@@ -45,7 +45,7 @@ def scene(region, north):
     return np.array(ground), np.array(road).reshape(-1, 3, 3), asphalt
 
 
-def tile(z, graph, north):
+def tile(z, graph, north, output, replay):
     # TerrainJobs diagonal NE-SW in the north-to-south array.
     rows = (z if north else z.T[::-1])[:2]
     assert not rows.mask.any()
@@ -74,16 +74,28 @@ def tile(z, graph, north):
                 x, y = xy/2
                 i, j = min(1023, int(x)), min(1023, int(-y))
                 values = (z if north else z.T[::-1])[j:j+2, i:i+2]
-                if -y > (w+3)/2:
+                if -y > 11:
                     prev = None
                     continue
                 assert not values.mask.any()
                 h = np.array([1+y+j, -y-j]) @ values.data @ [1-x+i, x-i]
                 row = np.round(np.column_stack((xy+np.outer([-w-.75, -w, 0, w, w+.75], right),
                                                 h/100+np.array([.0425, .08, .08, .08, .0425]))), 2)
+                if not north and max(p[1], q[1]) == 0:
+                    end = p if p[1] == 0 else q
+                    for k, (along, depth, up) in enumerate(row):
+                        values = [(1024-end[0])*100, (1024+xy[1])*100, (1024-xy[0])*100,
+                                  int(q[1]==0), k, (1024+depth)*100, up*100, (1024-along)*100]
+                        print(*np.rint(values).astype(int), file=output)
+                        if replay is not None:
+                            e, h, n = next(replay)/100
+                            row[k] = [1024-n, e-1024, h]
                 if prev is not None:
                     for k in range(4):
                         pair = [[prev[k], row[k], row[k+1]], [prev[k], row[k+1], prev[k+1]]]
+                        for tri in pair:
+                            u, v = np.diff(np.array(tri)[:, :2], axis=0)
+                            assert np.linalg.det([u,v]) < 0, tri
                         road.extend(pair)
                         if k in (1, 2):
                             asphalt.extend(pair)
@@ -104,13 +116,26 @@ def cuts(tris, d):
         yield from (l, (l+r)/2, r)
 
 
-def run(folder, region, suffix):
+def run(folder, region, suffix, output, replay):
     north = region == "dw678-11"
     header, sections = schema.decode((folder/f"podlaskie-{suffix}.ktl").read_bytes())
     z = heights.unpack(sections[4][2], header.base_evrf_cm)[0]
     sg, sr, sa = scene(region, north)
-    kg, kr, axes, ka = tile(z, json.loads(sections[1][2][4:]), north)
+    path = folder/f"podlaskie-{suffix}.ktl"
+    if replay is not None:
+        for i in [1, 4]:
+            assert Path(str(path)+"."+str(i)).read_bytes() == sections[i][2]
+    kg, kr, axes, ka = tile(z, json.loads(sections[1][2][4:]), north, output, replay)
+    if replay is not None and not north:
+        lips = np.loadtxt(folder/"lips.txt").reshape(-1, 3, 3)
+        for t in lips:
+            for v in t[[0, 2]]:
+                assert np.linalg.norm(sr.reshape(-1, 3)-v, axis=1).min() < .001
+        kr = np.concatenate((kr, lips))
     extra = sorted(set(axes + list(cuts(sa, .05)) + list(cuts(ka, -.05))))
+    if replay is not None:
+        old = np.loadtxt(Path(__file__).with_name(region+".csv"), skiprows=1, delimiter=",")
+        extra = sorted(set(extra+list(old[1024:, 0])))
     print(region, "axes", axes, "cuts", extra)
     data = []
     for x in list(range(1, 2048, 2))+extra:
@@ -118,7 +143,7 @@ def run(folder, region, suffix):
         # Oblique end caps can extend into the scene.
         c, d = max(a, ray(sr, x, .05), ray(kr, x, .05)), max(b, ray(kr, x, -.05), ray(sr, x, -.05))
         data.append((x, a, b, c, d, abs(a-b), abs(c-d)))
-    with open(Path(__file__).with_name(region+".csv"), "w", newline="") as f:
+    with open(Path(__file__).with_name(region+("-fit" if replay is not None else "")+".csv"), "w", newline="") as f:
         writer = csv.writer(f)
         writer.writerow("along,sceneTerrain,ktlTerrain,sceneTop,ktlTop,terrainDelta,topDelta".split(","))
         writer.writerows(data)
@@ -130,5 +155,11 @@ def run(folder, region, suffix):
 
 
 if __name__ == "__main__":
+    folder = Path(sys.argv[1])
+    replay = iter(np.loadtxt(folder/"fit.txt")) if "--fit" in sys.argv else None
+    output = (folder/"rows.txt").open("w")
     for pair in [("dw678-11", "092-092"), ("knyszyn-w", "090-108")]:
-        run(Path(sys.argv[1]), *pair)
+        run(folder, *pair, output, replay)
+    output.close()
+    assert replay is None or next(replay, None) is None
+

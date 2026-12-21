@@ -9123,3 +9123,5 @@ Q5-09: brak KtlRoot na bazie. Q5-04/05 grafika, Q5-06 GRF1 osobno, Q5-07 dwie pr
 Dalej: rg Collider .qa/game
 Q5-09: GLB low + GRF1 Q5-07. Knyszyn 7/1024 ponad 2 cm, dodatkowo 12/14. DW678 0/1024.
 Dalej: git show 36d11241af:game/Assets/_Project/World/Runtime/Procedural/KtlSurfaces.cs
+Q5-09: lokalny profil i cztery kliny pobocza. Roslyn KtlReader potwierdzil sekcje 1/4 oraz odrzucil uciete KTL. Model po: Knyszyn 0/1024 + 0/20 przekroczen.
+Dalej: git apply --check --directory=.qa artifacts/codex-ktl-q5-09-s25/contact.patch (czysta kopia fabryki)
