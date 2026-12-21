@@ -9078,3 +9078,7 @@ Następny krok: rg -A18 "def building_features" tools/worldgen/ktl/export_batch.
 ## codex-ktl-eksport2-042-s25 — obsłuż nieliczbową liczbę kondygnacji BDOT
 Brak liczby kondygnacji zapisany jako NaN trafia do istniejącej ścieżki default (WORKING_VALUE). Bez zmian danych.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-dane-s25\retry.py --list-file C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-042-s25\tiles.txt --out F:\kamion-archiwum\ktl-podlasie
+
+## codex-ktl-eksport2-042-s25 — ponowny eksport zakończony
+2 OK, 34 BLOCKED, 2 025 195 B, 62,546 s. Kod 0.
+Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-042-s25\export.log -Tail 3
