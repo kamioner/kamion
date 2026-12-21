@@ -108,3 +108,8 @@ Rozmiary logiczne w bajtach bez odsyłaczy. C obejmuje również C:\kamion-wt. P
 - E codex-ktl-q5-17-s25 — 6321266828
 - C codex-ktl-q5-15-s25 — 6277271162
 - E codex-ktl-q5-03-s25 — 9418012996
+## Osierocone katalogi
+- E codex-ktl-q5-04-s25 — 447623955
+- E codex-ktl-q5-07-s25 — 1014276566
+- C codex-ktl-q4-08-s25 — 4806233286
+q4-08 pozostał po błędzie długości ścieżki w rmwt. Przed próbą miał 8705436456 B. Pozostałe wartości dotyczą osieroconych katalogów w chwili usunięcia.
