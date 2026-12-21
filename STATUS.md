@@ -9198,3 +9198,7 @@ Następny krok: dotnet test tools/nav-runner/Tests/Tests.csproj -c Release -p:Nu
 ## codex-petla-oferty2-s25 · próby zestawu
 201/201 testów nav. Etap5-tam 11669,986 m, powrót StartOffRoad. Uaktualniono 8 powodów blokady, 5/13 aktywne.
 Następny krok: dotnet test tools/loop-runner/Tests/LoopTests.csproj -c Release -p:NuGetAudit=false
+
+## codex-petla-oferty2-s25 · zakończenie
+Release nav 201/201, loop 42/42, GIS 80/80. Raport i dowody w artifacts/codex-petla-oferty2-s25. Priorytet lidera B-209.
+Następny krok: Get-Content 'C:\Users\matma\Documents\Claude\kamion/artifacts/codex-petla-oferty2-s25/WYNIKI.md'
