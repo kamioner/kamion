@@ -9103,3 +9103,7 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C
 
 SHA-256 i rozmiary 97/97 zgodne, decode 3/3 OK. Trzy NoData bez plików i wpisów. Raport gotowy.
 Dalej dla lidera: Get-Content -Encoding utf8 C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-001-s25\WYNIKI.md
+
+## codex-ktl-odbior-unity-s25 — inwentaryzacja
+4034 wpisy manifestu, 4036 plików rekurencyjnie. Weryfikuję zakres eksportu.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ktl-odbior-unity-s25
