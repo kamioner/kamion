@@ -9086,3 +9086,7 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 ### Kontrola KTL2
 99/99 zgodnych rozmiarów i SHA, 3/3 schema.decode, 30/30 powtarzalnych. Brak pliku dla podlaskie-071-080.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+### Odbiór 005
+77 testów budżetowych OK. Raport WYNIKI.md gotowy. Lider sprawdza poprawkę i pokrycie NMT podlaskie-071-080.
+Następny krok: git show c63d5a64a5 -- tools/worldgen/ktl/export_batch.py
