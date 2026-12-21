@@ -9150,3 +9150,5 @@ Q7-08 | v3 2 przekroczenia z rozgrzewką, 9 na zimno. Oddzielenie aktywacji korz
 Dalej: pwsh artifacts/codex-ktl-q7-08-s25/lab.ps1 -from 5
 Q7-08 | Win64 warm 3,5894 ms, 0 >4, 0 >100, 6 Ready, 5 zwolnień. Zimny 7 >4, maks. 11,4383.
 Dalej: pwsh artifacts/codex-ktl-q7-08-s25/lab.ps1 -from 4 -TestsOnly
+Q7-08 | GIS 77/77, PlayMode 5/5, obejrzano 60 par PNG. Na szwie 6 przesunięcie lokalne o 2048 m. Photos kod 2 jak w Q6.
+Dalej: pwsh artifacts/codex-ktl-q7-08-s25/repeat.ps1

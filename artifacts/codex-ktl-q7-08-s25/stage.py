@@ -29,4 +29,3 @@ manifest.write_text(json.dumps(data,sort_keys=True,indent=2)+"\n",encoding="utf-
 errors = validate_export(out,manifest,paths)
 print(len(paths),hashlib.sha256(manifest.read_bytes()).hexdigest(),len(errors),errors[:10])
 raise SystemExit(bool(errors))
-
