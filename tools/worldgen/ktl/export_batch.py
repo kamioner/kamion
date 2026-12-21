@@ -24,6 +24,7 @@ for extra in (ROOT, WORLDGEN, WORLDGEN / "ktl", DEPS):
     if path not in sys.path:
         sys.path.insert(0, path)
 
+from lz4.block import LZ4BlockError
 import numpy as np
 import pyogrio
 import shapely
@@ -465,15 +466,57 @@ def export_tile(tile: str) -> tuple[bytes, dict]:
     return blob, report
 
 
+def validate_export(out: Path, manifest: Path, required=()) -> list[str]:
+    """Audit the pinned snapshot against disk, including previously exported tiles."""
+    data = json.loads(manifest.read_text(encoding="utf-8"))
+    rows = data.get("tiles")
+    if not isinstance(rows, dict) or not rows:
+        return ["empty or invalid tiles"]
+    errors = []
+    contract = {"schema": schema.SCHEMA_VERSION, "generator": GENERATOR_VERSION,
+                "library": LIBRARY_VERSION, "library_sha256": library_digest().hex()}
+    for key, value in contract.items():
+        if data.get(key) != value:
+            errors.append(f"manifest: incompatible {key}")
+    files = {path.stem: path for path in out.glob("*.ktl")}
+    for tile in sorted(files.keys() - rows.keys()):
+        errors.append(f"{tile}: outside snapshot")
+    for tile in sorted(set(required) - rows.keys()):
+        errors.append(f"{tile}: missing manifest entry")
+    for tile, row in rows.items():
+        if tile not in files:
+            errors.append(f"{tile}: missing file")
+            continue
+        try:
+            i, j = grid.parse_id(tile)
+            path = files[tile]
+            if path.stat().st_size > schema.MAX_TILE_BYTES:
+                raise ValueError("oversized file")
+            blob = path.read_bytes()
+            header, sections = schema.decode(blob)
+            if header.generator_version != GENERATOR_VERSION:
+                errors.append(f"{tile}: generator v{header.generator_version}")
+            if header.library_version != LIBRARY_VERSION or header.library_sha256 != library_digest():
+                errors.append(f"{tile}: incompatible library")
+            if header.grid_id != i * 1000 + j:
+                errors.append(f"{tile}: wrong grid ID")
+            if set(sections) != {1, 2, 3, 4, 5, 7} or any(s[0] != 1 for s in sections.values()):
+                errors.append(f"{tile}: incompatible sections")
+            if (not isinstance(row, dict) or row.get("tile") != tile
+                    or row.get("generator") != GENERATOR_VERSION
+                    or row.get("bytes") != len(blob) or row.get("sha256") != sha256_bytes(blob)):
+                errors.append(f"{tile}: inconsistent manifest entry")
+        except (OSError, ValueError, LZ4BlockError) as exc:
+            errors.append(f"{tile}: {exc}")
+    return errors
+
+
 def write_manifest(out: Path, reports: list[dict]):
     path = out / "manifest.json"
     current = {"schema": 2, "generator": GENERATOR_VERSION, "library": LIBRARY_VERSION,
                "library_sha256": library_digest().hex(), "tiles": {}}
     if path.exists():
         current = json.loads(path.read_text(encoding="utf-8"))
-        current["generator"] = GENERATOR_VERSION
-        current["library"] = LIBRARY_VERSION
-        current["library_sha256"] = library_digest().hex()
     for row in reports:
         current["tiles"][row["tile"]] = row
     path.write_text(json.dumps(current, indent=2, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
@@ -494,6 +537,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--list", action="store_true")
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--validate", action="store_true", help="read-only audit of --out")
+    parser.add_argument("--manifest", type=Path, help="pinned snapshot for --validate")
     parser.add_argument("--ready", type=int, default=0)
     parser.add_argument("--tiles")
     parser.add_argument("--list-file", type=Path)
@@ -519,6 +564,12 @@ def main(argv=None):
         tiles.extend(line.strip() for line in args.list_file.read_text(encoding="utf-8").splitlines() if line.strip())
     if args.ready:
         tiles.extend(ready_tiles(args.ready))
+    if args.validate:
+        errors = validate_export(args.out, args.manifest or args.out / "manifest.json", tiles)
+        print(json.dumps({"errors": errors}, ensure_ascii=False))
+        return int(bool(errors))
+    if args.manifest:
+        parser.error("--manifest requires --validate")
     if args.check:
         rows = [availability(tile) for tile in (tiles or grid.etap3_ids())]
         ready = sum(1 for row in rows if row["ready"])
@@ -573,7 +624,12 @@ def main(argv=None):
     }
     (args.out / "last-run.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({k: summary[k] for k in ("exported", "blocked", "seconds", "bytes", "over_target")}), flush=True)
-    return 0 if reports and not blocked else (0 if reports else 1)
+    if blocked or not reports:
+        return 1
+    errors = validate_export(args.out, args.out / "manifest.json", tiles)
+    for error in errors:
+        print(f"INVALID {error}")
+    return int(bool(errors))
 
 
 if __name__ == "__main__":

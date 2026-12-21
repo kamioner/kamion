@@ -9109,3 +9109,6 @@ Dalej: scripts/cli-jobs/wgpy.cmd tools/worldgen/ktl/export_batch.py --check --li
 
 Wyeksportowano 9/9 do artifacts/codex-ktl-q5-03-s25/ktl, 7665065 B, bez zmian archiwum.
 Dalej: dotnet run --project artifacts/codex-ktl-q5-03-s25/probe -- artifacts/codex-ktl-q5-03-s25/ktl
+
+KtlReader .NET 9/9, 54 sekcje. Dodano --validate i błąd częściowego eksportu.
+Dalej: scripts/cli-jobs/wgpy.cmd -m pytest tests/gis/test_ktl_seam_q405.py -q
