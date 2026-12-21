@@ -9078,3 +9078,7 @@ Następny krok: rg -n LICZBAKONDYGNACJI tools/worldgen/ktl/export_batch.py
 ### Brak liczby kondygnacji
 Wartości niefinitywne trafiają do istniejącej ścieżki default. test_storeys.py 5/5 OK.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-dane-s25\retry.py --list-file C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-005-s25\tiles.txt --out F:\kamion-archiwum\ktl-podlasie > C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-005-s25\export.log
+
+### Eksport 005
+Kod 0, 99 OK, 1 BLOCKED, 71 208 509 B, 1141,584 s.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-005-s25\verify.py
