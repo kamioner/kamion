@@ -9142,3 +9142,6 @@ Następnie scripts/cli-jobs/wgpy.cmd artifacts/codex-ktl-q7-18-s25/stage.py (PYT
 
 Q7-18. Zachowano profile Q5 poza korektą, dodano profil 109-078. Próbki pobocza ≤0 cm 1361 → 0.
 Następnie scripts/cli-jobs/wgpy.cmd artifacts/codex-ktl-q7-18-s25/stage.py --final
+
+Q7-18. Win64 Probe, 28/28 EditMode, 13/15 PlayMode (Dw678, Knyszyn), 802 kroki. PNG obejrzane, szczelina znikła. Slot oddany.
+Następnie scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
