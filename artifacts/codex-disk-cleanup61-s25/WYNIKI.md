@@ -76,3 +76,27 @@ Rozmiary logiczne w bajtach bez odsyłaczy. C obejmuje również C:\kamion-wt. P
 - 2878327423 — .\.claude\worktrees\agent-a492e5af856a32ed3
 - 2657114040 — C:\kamion-wt\codex-ktl-q5-02-s25
 - 580964730 — .\.claude\worktrees\agent-a1e9a7a0a869fb425
+## Usunięte przez rmwt.ps1, gałęzie zachowane
+- C codex-ktl-eksport2-011-s25 — 6268171292
+- C codex-ktl-eksport2-012-s25 — 6268133754
+- C codex-ktl-eksport2-013-s25 — 6268167960
+- C codex-ktl-eksport2-014-s25 — 6268133272
+- C codex-ktl-eksport2-015-s25 — 6268156118
+- C codex-ktl-eksport2-017-s25 — 6268165764
+- C codex-ktl-eksport2-018-s25 — 6268132823
+- C codex-ktl-eksport2-019-s25 — 6268137190
+- C codex-ktl-eksport2-022-s25 — 6268133627
+- C codex-ktl-eksport2-023-s25 — 6270227462
+- C codex-ktl-eksport2-025-s25 — 6270221080
+- C codex-ktl-eksport2-026-s25 — 6270199425
+- C codex-ktl-eksport2-027-s25 — 6270224895
+- C codex-ktl-eksport2-029-s25 — 6270235968
+- C codex-ktl-eksport2-030-s25 — 6270199531
+- C codex-ktl-eksport2-032-s25 — 6270198916
+- C codex-ktl-eksport2-034-s25 — 6270200769
+- C codex-ktl-eksport2-041-s25 — 6270200337
+- D codex-ktl-eksport2-005-s25 — 6268133028
+- E codex-ktl-eksport2-003-s25 — 6268132781
+- E codex-ktl-eksport2-036-s25 — 6270198818
+- E codex-ktl-luki-s25 — 6294192420
+- C codex-ktl-eksport2-039-s25 — 6270199367
