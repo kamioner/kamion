@@ -9139,3 +9139,5 @@ Następny krok: git diff --check 2a19d3faef~
 KTL S25 — Obsługa zakończenia odczytu w playerze, kontrola kotwicy i test MarkMissing.
 Następny krok: git diff --stat 2a19d3faef~
 
+KTL S25 — raport i logi w artifacts/codex-ktl-fabryka-s25. Odbiór Unity nadal otwarty.
+Następny krok lidera po sprawdzeniu PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ktl-odbior-unity-s25
