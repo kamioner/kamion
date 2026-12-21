@@ -247,6 +247,8 @@ def building_features(rows, bbox):
         storeys = getattr(rec, "LICZBAKONDYGNACJI", None)
         try:
             storeys = float(storeys) if storeys is not None and str(storeys) not in ("", "None") else None
+            if storeys is not None and not math.isfinite(storeys):
+                storeys = None
         except (TypeError, ValueError):
             storeys = None
         if storeys is not None and not math.isfinite(storeys):
