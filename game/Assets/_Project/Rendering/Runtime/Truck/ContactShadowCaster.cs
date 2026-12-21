@@ -73,6 +73,14 @@ namespace Game.Rendering
         static readonly List<ContactShadowCaster> s_All = new List<ContactShadowCaster>();
         public static bool GlobalEnabled = true;
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics()
+        {
+            s_All.Clear();
+            s_Material = null;
+            GlobalEnabled = true;
+        }
+
         Mesh m_Mesh;
         GameObject m_Go;
         MeshFilter m_Filter;

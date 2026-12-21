@@ -49,6 +49,16 @@ namespace Game.UI.Settings
 
         static bool s_TierFromArgument;
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics()
+        {
+            s_Store = null;
+            s_Current = null;
+            s_DisplayApplied = false;
+            s_LoadedFrom = PcSettingsLoadReport.Origin.Defaults;
+            s_TierFromArgument = false;
+        }
+
         /// <summary>Called once by GameBootstrap after its own tier / fps choice. A launch argument (<c>-tier</c>, <c>-fps</c>)
         /// wins over the file for this run (measurements, ADR 0261), without changing the file.</summary>
         public static void ApplyAtStartup(bool tierFromArgument, bool fpsFromArgument)

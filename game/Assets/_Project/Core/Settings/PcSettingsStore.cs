@@ -264,8 +264,22 @@ namespace Game.Core.Settings
                 if (File.Exists(to)) File.Delete(to);
                 File.Move(from, to);
             }
-            catch (IOException) { }
-            catch (UnauthorizedAccessException) { }
+            catch (IOException ex)
+            {
+#if UNITY_5_3_OR_NEWER
+                Debug.LogWarning($"[SETTINGS] Cannot move corrupt settings '{from}' -> '{to}': {ex.Message}");
+#else
+                _ = ex;
+#endif
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+#if UNITY_5_3_OR_NEWER
+                Debug.LogWarning($"[SETTINGS] Cannot move corrupt settings '{from}' -> '{to}': {ex.Message}");
+#else
+                _ = ex;
+#endif
+            }
         }
     }
 }

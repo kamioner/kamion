@@ -225,6 +225,11 @@ namespace Game.Controls
             }
         }
 
+        static bool s_ReadIdsWarned;
+
+        [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics() => s_ReadIdsWarned = false;
+
         /// <summary>USB vendor/product id from the HID descriptor JSON (0 when not a HID device or unreadable).</summary>
         internal static void ReadIds(InputDevice d, out int vid, out int pid)
         {
@@ -236,7 +241,15 @@ namespace Game.Controls
                 var desc = UnityEngine.InputSystem.HID.HID.HIDDeviceDescriptor.FromJson(caps);
                 vid = desc.vendorId; pid = desc.productId;
             }
-            catch (Exception) { }
+            catch (ArgumentException) { }   // Non-HID device descriptor: match by product name.
+            catch (Exception ex)
+            {
+                if (!s_ReadIdsWarned)
+                {
+                    s_ReadIdsWarned = true;
+                    UnityEngine.Debug.LogWarning($"[INPUT] Failed to parse HID descriptor for '{d.displayName}' (suppressing further warnings): {ex.Message}");
+                }
+            }
         }
 
         bool Bind(InputDevice d, WheelDeviceProfile p)

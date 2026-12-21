@@ -9186,3 +9186,8 @@ Q9 plan — trzy karty 10/14/16 i odbiór. Detale pól w 14, bez ponownego otwie
 Następny krok: Get-ChildItem artifacts/codex-ktl-q9-plan-s25/*/task.md | Get-FileHash
 Q9 plan — sprawdzono 4 kopie i wpisy kolejki, odbiór ostatni. Raport WYNIKI.md.
 Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-q9-odbior-s25\WYNIKI.md
+
+## helium-statyczne-i-catch-s25
+- Audyt D-02/D-05 (baza `c2dcdb51e0`, 609 plików runtime): naprawiono 27 plików C# (+268 / -9): reset `SubsystemRegistration` dla 3/3 brakujących `static event` (`FloatingOrigin`, `PcGraphicsTiers`, `QualityProfileApplier`) + kluczowych statycznych delegatów/stanów (łącznie 23 pliki) oraz 5 bloków `catch` z jednorazowym/niezalewającym logiem ostrzeżenia (`CameraRig`, `PcSettingsStore`, `InputBindingsStore`, `HidWheelDriverInput`, `DiagnosticsSampler`).
+- Weryfikacja: `verify_fixes.py` (0 błędów składni, 0/4 `static event` bez `SubsystemRegistration`), `spawn-runner` 63/63 PASS, `loop-runner` 42/42 PASS, `physics-runner/Sim` 0/0, `clock-runner` 0/0. Unity/PlayMode: `UNVERIFIED` (bez Unity w tym zadaniu). Raport: `artifacts/helium-statyczne-i-catch-s25/WYNIKI.md`.
+- Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (po scaleniu na `main` i zajęciu slotu Unity).
