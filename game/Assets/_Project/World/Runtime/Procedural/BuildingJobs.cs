@@ -14,6 +14,8 @@ namespace TileLab
         {
             public int FirstRing, RingCount, Floors;
             public int Wall, Roof; // shared library material IDs
+            public float Floor, Plinth; // rural finished floor and top of foundation
+            public int Trim;
             public float Ground, Eave, Ridge; // absolute local Y in metres
             public Vector2 Across; // unit normal to ridge in E,N (flat roof ignores it)
             public float RidgeOffset; // dot(Across, ridge point)
@@ -166,11 +168,12 @@ namespace TileLab
                         if (Rows[row+f].OpeningCount > 0) { allFar = false; break; }
                     if (allFar && width > 0 && inset > 0) { Plain(a,left); Plain(right,b); }
                     float bottom = house.Ground;
+                    float baseY = house.Trim==0 ? bottom : house.Floor;
                     for (int f = 0; f < house.Floors; ++f)
                     {
                         Row plan = Rows[row+f];
                         float top = f+1 == house.Floors ? house.Eave :
-                            house.Ground + (house.Eave-house.Ground)*(f+1)/house.Floors;
+                            baseY + (house.Eave-baseY)*(f+1)/house.Floors;
                         if (plan.OpeningCount > 0)
                             Near(a,b,length,bottom,top,plan);
                         else if (width == 0)
@@ -217,18 +220,49 @@ namespace TileLab
                 if (cell.Left > cursor) Panel(previous,l,cursor,bottom,top);
                 if (sill > bottom) Panel(l,r,cell.Left,bottom,sill);
                 if (head < top) Panel(l,r,cell.Left,head,top);
+                previous = r;
+                if (house.Trim!=0)
+                    Reveal(ref l,ref r,ref sill,ref head,cell);
                 Vector2 lo = cell.AtlasMin, hi = cell.AtlasMax;
                 Face(V(l,sill,lo.x,lo.y), V(l,head,lo.x,hi.y),
                      V(r,head,hi.x,hi.y), V(r,sill,hi.x,lo.y), cell.Material);
                 cursor = end;
-                previous = r;
             }
             if (cursor < length) Panel(previous,b,cursor,bottom,top);
+        }
+
+        // WORKING_VALUE metres. Recess towards the interior of the oriented ring.
+        void Reveal(ref Vector2 l,ref Vector2 r,ref float sill,ref float head,Opening cell)
+        {
+            Vector2 axis=(r-l).normalized;
+            Vector2 depth=new Vector2(-axis.y,axis.x)*.12f;
+            Vector2 a=l+depth+axis*.085f, b=r+depth-axis*.085f;
+            float low=sill+(cell.Material==2 ? .085f : .015f), high=head-.085f;
+            Vertex bl=V(l,sill,0,0), tl=V(l,head,0,1), tr=V(r,head,1,1), br=V(r,sill,1,0);
+            Vertex il=V(a,low,0,0), it=V(a,high,0,1), ir=V(b,high,1,1), ib=V(b,low,1,0);
+            Face(bl,tl,it,il,house.Trim);
+            Face(tl,tr,ir,it,house.Trim);
+            Face(tr,br,ib,ir,house.Trim);
+            Face(br,bl,il,ib,5);
+            if (cell.Material==2 && cell.Width>1)
+            {
+                Vector2 mid=(a+b)*.5f-depth*.25f;
+                Vector2 x=mid-axis*.032f, y=mid+axis*.032f;
+                Face(V(x,low,0,0),V(x,high,0,1),V(y,high,1,1),V(y,low,1,0),house.Trim);
+            }
+            l=a; r=b; sill=low; head=high;
         }
 
         void Panel(Vector2 a, Vector2 b, float u, float bottom, float top)
         {
             float end = u + (b-a).magnitude;
+            if (house.Trim!=0 && bottom<house.Plinth)
+            {
+                float cap=Mathf.Min(top,house.Plinth);
+                Face(V(a,bottom,u,0),V(a,cap,u,cap-bottom),V(b,cap,end,cap-bottom),V(b,bottom,end,0),3);
+                if (cap>=top) return;
+                bottom=cap;
+            }
             float v = bottom-house.Ground, h = top-house.Ground;
             Face(V(a,bottom,u,v), V(a,top,u,h), V(b,top,end,h), V(b,bottom,end,v), house.Wall);
         }

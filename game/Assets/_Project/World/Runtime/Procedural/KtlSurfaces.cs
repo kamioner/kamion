@@ -30,7 +30,7 @@ namespace TileLab
                 string id=Field();
                 Field(); // footprint source
                 string function=Field();
-                Field(); // height source
+                string source=Field(); // height source
                 string roof=Field();
                 int mask=r.ReadByte();
                 Require(mask<16 && (mask&2)!=0);
@@ -54,7 +54,7 @@ namespace TileLab
                 var house=new BuildingJobs.House { FirstRing=first,RingCount=n,Ground=y,
                     Eave=y+h,Ridge=y+h,Wall=0,Roof=1 };
                 Village.Plan(ref house,id,part,function,roof,h,eave,ridge,(mask&1)==0 ? float.NaN : y,
-                    rings[first],points,Height,rowIndex,plans,cells);
+                    rings[first],points,Height,rowIndex,plans,cells,source=="bdot10k_storeys");
                 houses.Add(house);
             }
             End(r);
