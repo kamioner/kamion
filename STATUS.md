@@ -1,3 +1,9 @@
+## codex-ktl-eksport2-012-s25 · Eksport KTL2 partia 012 (wznowienie po uzupełnieniu danych)
+
+- Krok 1. Przeczytano `CLAUDE.md`, `docs/owner/AGENT-RULES.md`, `docs/06_GRAFIKA_ANTI_AI_SLOP.md`, `retry.py`, `schema.py`, `export_batch.py`. Gałąź `codex-ktl-eksport2-012-s25` (HEAD `6ead6f1b59`). Bez scalania i bez Unity (D107).
+- Zweryfikowano zależności: `tiles.txt` = 100 kafli (0 istniejących `.ktl` w `F:\kamion-archiwum\ktl-podlasie`, 0 brakujących w `extended.csv`, 3 z `nodata_nodes > 0`: `podlaskie-083-118` [1], `podlaskie-083-154` [88365], `podlaskie-083-155` [2383293]). `lz4` i `schema` v2 importują się poprawnie (gen=2, lib=1). Wolne miejsce na `F:`: 3244,93 GB.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-dane-s25\retry.py" --list-file "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-012-s25\tiles.txt" --out F:\kamion-archiwum\ktl-podlasie | Tee-Object -FilePath "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-012-s25\export.log"`
+
 ## tile-dk19-sokolka-12-s25 · DK19 Wasilków – Sokółka, odcinek 12
 
 - Krok 1. Przeczytano `CLAUDE.md`, `docs/owner/AGENT-RULES.md`, `docs/06_GRAFIKA_ANTI_AI_SLOP.md`, ADR 0203/0166/0209/0960, `Data/Plans/d67-etap9/PLAN.md` (+ `szwy.csv`, `pokrycie.csv`, `paczki-powiatowe.csv`, `mosty.csv`, `hgv.csv`, `kolej.csv`, `arkusze.csv`), ADR sąsiadów 0970 (`dk19-sokolka-11`) i 0972 (`dk19-sokolka-13`). Gałąź `tile-dk19-sokolka-12-s25` (HEAD `8f6f2291e2`). Region `dk19-sokolka-12` (`definition_only: true`), siatka ADR 0203 bbox [789259, 613631, 791307, 615679], kotwica (790283, 614655), TERYT 2002 + 2011. `sources.authored.json` pinuje `nmt_year: "2025"`. Brak flag rail/water. ADR 0971 jeszcze nie istnieje.
