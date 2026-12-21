@@ -1,7 +1,8 @@
 ## codex-ktl-eksport2-011-s25 · Eksport KTL etapu 3, partia 011 (eksport2)
 
-- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06. Gałąź `codex-ktl-eksport2-011-s25` ma scalone karty q4-01..07/09 (merge w historii) — biblioteka `tools/worldgen/ktl` to wersja poprawiona (GENERATOR_VERSION=2, sekcje 1,2,3,4,5,7, schema.decode z MAX_TILE_BYTES). q4-08 dotyczy tylko navgraph/streetscape (nieużywane w eksporcie KTL) — brak scalania zgodnie z zakazem. lz4 4.4.5 w `artifacts/codex-ktl-q4-05-s25/deps` (sprawdzone: import lz4.block OK przez wgpy). Lista 100 kafli: `artifacts/codex-ktl-eksport2-011-s25/tiles.txt` (main), żaden nie ma jeszcze .ktl na F:. Nodata w partii (z extended.csv): 082-115, 082-154, 082-155 → BLOCKED przez retry.py.
-- NASTĘPNY KROK: pre-check dostępności: `cmd //c "C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-dane-s25\retry.py --list-file C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-011-s25\tiles.txt --check"` (cwd = worktree)
+- Krok 1. Kontekst + biblioteka OK (q4 scalone w gałęzi, GENERATOR_VERSION=2, sekcje 1,2,3,4,5,7). Pre-check retry.py --check: **100 sprawdzonych, 97 ready, 3 BLOCKED nodata** (082-115, 082-154, 082-155).
+- Krok 2. Pierwszy przebieg eksportu (rc=1, exported=0): wyjątek `ValueError: cannot convert NaN to integer` w footprints._units — NaN w LICZBAKONDYGNACJI BDOT daje height_m=NaN. Poprawka identyczna jak w partiach 012/014/016/018/020: guard `not math.isfinite(storeys) or storeys <= 0` w `building_features` (tools/worldgen/ktl/export_batch.py, +2 linie). Dane źródłowe nietknięte.
+- NASTĘPNY KROK: ponowny eksport: `cmd //c "C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-dane-s25\retry.py --list-file C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-011-s25\tiles.txt --out F:\kamion-archiwum\ktl-podlasie"` (cwd = worktree, log do artifacts/codex-ktl-eksport2-011-s25/export.log)
 
 ---
 ## tile-dk19-sokolka-12-s25 · DK19 Wasilków – Sokółka, odcinek 12
