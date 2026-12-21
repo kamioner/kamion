@@ -275,8 +275,22 @@ namespace Game.Controls
         {
             // Keep the original as well: valid tuning in a damaged wrapper is still useful on the next startup.
             try { File.Copy(path, path + ".bad", overwrite: true); }
-            catch (IOException) { }
-            catch (UnauthorizedAccessException) { }
+            catch (IOException ex)
+            {
+#if UNITY_5_3_OR_NEWER
+                UnityEngine.Debug.LogWarning($"[INPUT] Cannot keep corrupt bindings copy '{path}.bad': {ex.Message}");
+#else
+                _ = ex;
+#endif
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+#if UNITY_5_3_OR_NEWER
+                UnityEngine.Debug.LogWarning($"[INPUT] Cannot keep corrupt bindings copy '{path}.bad': {ex.Message}");
+#else
+                _ = ex;
+#endif
+            }
         }
 
 #if UNITY_5_3_OR_NEWER

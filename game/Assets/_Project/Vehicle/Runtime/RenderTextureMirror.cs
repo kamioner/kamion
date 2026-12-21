@@ -308,6 +308,23 @@ namespace Game.Vehicle.Runtime
         static RenderTextureMirror s_Hiding;
         static bool s_Hooked;
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics()
+        {
+            if (s_Hooked)
+            {
+                UnityEngine.Rendering.RenderPipelineManager.beginCameraRendering -= OnBeginCamera;
+                UnityEngine.Rendering.RenderPipelineManager.endCameraRendering -= OnEndCamera;
+                s_Hooked = false;
+            }
+            s_All.Clear();
+            s_Hiding = null;
+            s_Scheduler = null;
+            s_MotionFrame = -1;
+            s_StandingFor = 0f;
+            Standing = false;
+        }
+
         Camera m_Cam;
         UniversalAdditionalCameraData m_CameraData;
         RenderTexture m_Rt;

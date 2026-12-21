@@ -37,6 +37,13 @@ namespace Game.UI.Settings
         /// <summary>Tab opened last (the screen reopens there in this session).</summary>
         static int s_LastTab;
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics()
+        {
+            OpenControlSettings = null;
+            s_LastTab = 0;
+        }
+
         /// <summary>Settings shown in the controls (not applied yet).</summary>
         public PcSettingsData Pending { get; private set; }
         /// <summary>Settings in force (= saved file).</summary>

@@ -34,6 +34,14 @@ namespace Game.Telemetry
         static double s_MarkedLoadStart = -1;
         static double s_DrivingReady = -1;
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics()
+        {
+            s_Instance = null;
+            s_MarkedLoadStart = -1;
+            s_DrivingReady = -1;
+        }
+
         PcMetricsOptions m_Opt;
         bool m_Recording, m_Done;
         double m_RecStart;          // realtimeSinceStartupAsDouble at the start of the window

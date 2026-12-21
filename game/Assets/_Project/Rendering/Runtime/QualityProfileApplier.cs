@@ -162,6 +162,16 @@ namespace Game.Rendering
         /// <summary>Raised after a tier was applied (vegetation reads <see cref="Current"/>).</summary>
         public static event System.Action<QualityProfile.Tier> Applied;
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics()
+        {
+            Applied = null;
+            UseNearTreeCrowns = false;
+            s_NearPlotCrowns = null;
+            Current = default;
+            HasCurrent = false;
+        }
+
         /// <summary>Static entry for editor tools (visual QA) that render without entering play mode.</summary>
         public static void Apply(QualityProfile.Tier t, Camera cam, Volume volume, Texture[] worldTextures, ref Tonemapping tonemapping)
         {

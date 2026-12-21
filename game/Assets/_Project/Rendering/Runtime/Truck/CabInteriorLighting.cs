@@ -168,6 +168,9 @@ namespace Game.Rendering
         public static System.Collections.Generic.IReadOnlyList<CabInteriorLighting> Enabled => s_Enabled;
         internal static readonly System.Collections.Generic.List<CabInteriorLighting> s_Enabled = new System.Collections.Generic.List<CabInteriorLighting>(4);
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics() => s_Enabled.Clear();
+
         void OnEnable()
         {
             if (!s_Enabled.Contains(this)) s_Enabled.Add(this);

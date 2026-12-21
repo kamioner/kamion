@@ -30,6 +30,15 @@ namespace Game.Rendering
         readonly ThermalFpsGovernor m_Thermal = new ThermalFpsGovernor();
         readonly FramePacingGovernor m_Pacing = new FramePacingGovernor();
         public static bool PacingThrottled { get; private set; }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics()
+        {
+            ThermalStatusProvider = null;
+            CurrentScale = 1f;
+            ThermalThrottled = false;
+            PacingThrottled = false;
+        }
         readonly FrameTiming[] m_Timing = new FrameTiming[1];
         UniversalRenderPipelineAsset m_Urp;
         float m_TierScale = 1f;
