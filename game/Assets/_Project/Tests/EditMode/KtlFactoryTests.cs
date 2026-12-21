@@ -159,6 +159,15 @@ namespace Game.Tests
         }
 
         [Test]
+        public void CurvedShouldersShareOneRowAndRejectFoldedRims()
+        {
+            var probe=(Func<int,int>)Type.GetType("TileLab.ContactStrip, TileLab",true)
+                .GetMethod("ProbeBend").CreateDelegate(typeof(Func<int,int>));
+            Assert.AreEqual(16,probe(-1));
+            foreach(int k in new[]{0,4}) Assert.Throws<ArgumentException>(()=>probe(k));
+        }
+
+        [Test]
         public void RegisteredFactoryRejectsTruncatedTile()
         {
             Assert.NotNull(WorldStreamer.KtlRootFactory);

@@ -9169,3 +9169,6 @@ Następny krok — git merge --no-ff --no-commit codex-ktl-q5-17-s25
 
 KTL integracja q5-17 — Roslyn OK, 16 passed, 1 skipped in 13.71s
 Następny krok — git merge --no-ff --no-commit codex-ktl-q5-18-s25
+
+KTL integracja q5-18 — Roslyn OK, 16 passed, 1 skipped in 13.87s
+Następny krok — git diff --stat fa8ea8a098 HEAD

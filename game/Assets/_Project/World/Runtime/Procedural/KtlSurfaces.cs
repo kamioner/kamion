@@ -192,8 +192,9 @@ namespace TileLab
                                 Require(xyz.Count==3);
                                 int Code(int index)
                                 {
+                                    Require(xyz[index] is double);
                                     double n=Num(xyz[index]);
-                                    Require(xyz[index] is double && n==Math.Truncate(n));
+                                    Require(n==Math.Truncate(n));
                                     return checked((int)n);
                                 }
                                 var last=j==0 ? default(ContactStrip.Point) : profile[(j-1)*5+k];
@@ -254,3 +255,4 @@ namespace TileLab
         }
     }
 }
+
