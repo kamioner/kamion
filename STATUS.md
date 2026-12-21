@@ -1,3 +1,9 @@
+## codex-ktl-eksport2-013-s25 · Eksport KTL etapu 3, partia 013 (eksport2)
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06. Gałąź codex-ktl-eksport2-013-s25 (HEAD 6ead6f1b59) ma scalone codex-ktl-q4-08-s25 + codex-etap3-plan-s25 (poprawiona biblioteka KTL: export_batch.py + schema.decode). Gotowa lista C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-013-s25\tiles.txt = 100 kafli, 0 kolizji z istniejącymi 57 .ktl na F:\kamion-archiwum\ktl-podlasie. check_offline.py brak w worktree -> kontrola 3 kafli bezpośrednio przez schema.decode (sekcje 1,2,3,4,5,7). Smoke-test zależności (numpy/pyogrio/shapely/pyproj/lz4 z artifacts/codex-ktl-q4-05-s25/deps) OK.
+
+- Następny krok: eksport retry.py (cwd=worktree, stdout do export.log): `cmd //c 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-dane-s25\retry.py' --list-file 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-013-s25\tiles.txt' --out 'F:\kamion-archiwum\ktl-podlasie'`
+
 ## tile-dk19-sokolka-12-s25 · DK19 Wasilków – Sokółka, odcinek 12
 
 - Krok 1. Przeczytano `CLAUDE.md`, `docs/owner/AGENT-RULES.md`, `docs/06_GRAFIKA_ANTI_AI_SLOP.md`, ADR 0203/0166/0209/0960, `Data/Plans/d67-etap9/PLAN.md` (+ `szwy.csv`, `pokrycie.csv`, `paczki-powiatowe.csv`, `mosty.csv`, `hgv.csv`, `kolej.csv`, `arkusze.csv`), ADR sąsiadów 0970 (`dk19-sokolka-11`) i 0972 (`dk19-sokolka-13`). Gałąź `tile-dk19-sokolka-12-s25` (HEAD `8f6f2291e2`). Region `dk19-sokolka-12` (`definition_only: true`), siatka ADR 0203 bbox [789259, 613631, 791307, 615679], kotwica (790283, 614655), TERYT 2002 + 2011. `sources.authored.json` pinuje `nmt_year: "2025"`. Brak flag rail/water. ADR 0971 jeszcze nie istnieje.
