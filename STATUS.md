@@ -9186,3 +9186,7 @@ Q9 plan — trzy karty 10/14/16 i odbiór. Detale pól w 14, bez ponownego otwie
 Następny krok: Get-ChildItem artifacts/codex-ktl-q9-plan-s25/*/task.md | Get-FileHash
 Q9 plan — sprawdzono 4 kopie i wpisy kolejki, odbiór ostatni. Raport WYNIKI.md.
 Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-q9-odbior-s25\WYNIKI.md
+
+## codex-petla-oferty2-s25 · audyt
+37/37 grafów dróg, 7/37 route.bytes. 8 ofert wymaga ponownego sprawdzenia.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/navgraph/build_route_graph.py --region dk8-korycin-07
