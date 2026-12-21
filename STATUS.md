@@ -9137,3 +9137,6 @@ Następny krok: uv run --project tools/worldgen pytest -q tests/gis/test_budget_
 
 Q6-08 | GIS 77/77, Roslyn player/editor i oba zestawy KtlFactory skompilowane. Sonda liczy GC0, alokacje wątku głównego, pełne klatki >100 ms i przekroczenia budżetu publikacji.
 Następny krok: git log -1 --oneline -- artifacts/q520/lab.ps1 game/Assets/_Project/World/Runtime/Procedural/SceneContact.cs
+
+Q6-08 | Raport i dowody w artifacts/codex-ktl-q6-08-s25. Baza 110 przekroczeń 4 ms, 1 klatka >100 ms. Drive po zmianach UNVERIFIED, lider musi zintegrować Q5-20.
+Następny krok po integracji i odtworzeniu migawki: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ktl-q6-08-s25
