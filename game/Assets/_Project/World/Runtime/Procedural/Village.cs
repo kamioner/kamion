@@ -26,6 +26,8 @@ namespace TileLab
                 uint h=2166136261;
                 foreach (char c in id) h=(h^c)*16777619;
                 h=(h^part)*16777619;
+                h=(h^(h>>16))*2246822519u;
+                h^=h>>13;
                 return (int)(h>>30);
             }
         }
@@ -50,12 +52,13 @@ namespace TileLab
         {
             Vector2 Point(int i) => points[ring.First+i%ring.Count];
             Vector2 axis=Vector2.right;
+            int front=0;
             float longest=0, low=float.PositiveInfinity, high=float.NegativeInfinity;
             for (int i=0;i<ring.Count;i++)
             {
                 Vector2 a=Point(i), edge=Point(i+1)-a;
                 float length=edge.magnitude;
-                if (length>longest) { longest=length; axis=edge/length; }
+                if (length>longest) { front=i; longest=length; axis=edge/length; }
                 int samples=Mathf.Clamp(Mathf.CeilToInt(length/2),1,1024);
                 for (int j=0;j<samples;j++)
                 {
@@ -84,7 +87,7 @@ namespace TileLab
             bool pitched=roof=="" || roof=="1030" || roof=="gabled";
             float rise=Mathf.Min(width*(kind==Kind.Utility ? .16f : .28f),peak*.38f);
             float wall=eave>0 && eave<=peak ? eave : peak-rise;
-            if (!pitched || wall<2.5f) wall=peak;
+            if (!pitched || (eave<=0 && wall<2.5f)) wall=peak;
             else if (eave<=0 && kind!=Kind.House) wall=Mathf.Min(peak,Mathf.Max(3.1f,wall));
             house.Ground=low-.25f;
             house.Eave=floor+wall;
@@ -99,15 +102,21 @@ namespace TileLab
             for (int i=0;i<ring.Count;i++)
             {
                 float length=(Point(i+1)-Point(i)).magnitude;
-                int repeat=(int)(length/span);
-                if (repeat==0) continue;
+                bool entrance=i==front;
+                if (length<2) continue;
                 int first=openings.Count;
-                for (int j=0;j<repeat;j++)
+                // A single entrance group. Trim peripheral bays on short edges.
+                float centre=span*.5f;
+                if (entrance && length<span)
+                    foreach (var cell in module)
+                        if (cell.Material==3) { centre=cell.X+cell.Width*.5f; break; }
                 foreach (var cell in module)
                 {
-                    if (cell.Sill+cell.Height>wall) continue;
+                    if (cell.Material==3 && !entrance) continue;
+                    float left=length*.5f-centre+cell.X;
+                    if (left<.2f || left+cell.Width>length-.2f || cell.Sill+cell.Height>wall) continue;
                     openings.Add(new BuildingJobs.Opening {
-                        Left=(length-repeat*span)*.5f+j*span+cell.X, Width=cell.Width,
+                        Left=left, Width=cell.Width,
                         Sill=floor-house.Ground+cell.Sill, Height=cell.Height, Material=cell.Material });
                 }
                 if (openings.Count==first) continue;
@@ -117,4 +126,3 @@ namespace TileLab
         }
     }
 }
-

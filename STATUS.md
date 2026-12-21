@@ -9133,3 +9133,6 @@ Dalej: Get-Content game/Assets/_Project/World/Runtime/Procedural/KtlSurfaces.cs
 
 Q5-16 | KtlRoot podaje obrysy, profil i moduły do BuildingJobs. Dodane próby skali, okapu, osadzenia i przeładowania.
 Dalej: dotnet run --project artifacts/codex-ktl-q5-16-s25/check
+
+Q5-16 | Próba KTL i edge PASS, ograniczono wejścia do jednej grupy. 11111 trójkątów po zmianie.
+Dalej: & artifacts/codex-ktl-q5-16-s25/compile.ps1
