@@ -62,6 +62,7 @@ namespace Game.World.Import
                     typeof(WorldStreamer).GetMethod(method, Private).Invoke(ws, args);
                 Call("OnEnable");
                 ws.vehicle = start.transform;
+                ws.contentTier = "High";
                 ws.Init(new TileGraph(new TileGraphData { tiles = new[] {
                     new TileData { id = "west", xmin = x-2048, xmax = x, ymin = y, ymax = y+2048,
                         anchorX = x, anchorY = y, neighbors = new[] { new NeighborData { id = Id, side = "E" } } },
@@ -156,6 +157,7 @@ namespace Game.World.Import
         static void SetupCamera(out Camera camera, out EnvironmentLighting env)
         {
             QualitySettings.SetQualityLevel(Array.IndexOf(QualitySettings.names, "High"));
+            Check(QualitySettings.names[QualitySettings.GetQualityLevel()] == "High", "High quality");
             env = new GameObject("weather").AddComponent<EnvironmentLighting>();
             env.sun = new GameObject("sun").AddComponent<Light>();
             env.sun.type = LightType.Directional;
