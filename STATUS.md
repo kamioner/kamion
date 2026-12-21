@@ -9108,3 +9108,4 @@ Wyeksportowano podlaskie-055-095, 524022 B. Następnie Get-Content artifacts/cod
 Adapter NMT i kontrola mesh/collider gotowe do próby. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ktl-q5-01-s25
 Dodano próbę EditMode. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ktl-q5-01-s25
 Pierwszy przebieg potwierdził Ready i raycast, FAIL sprzątania EditMode. Dodano ExecuteAlways. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ktl-q5-01-s25
+Unity 0, 9 kontroli i 78 testów pytest PASS. Dodano anulowanie wewnątrz fabryki i osobny pomiar publikacji. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ktl-q5-01-s25

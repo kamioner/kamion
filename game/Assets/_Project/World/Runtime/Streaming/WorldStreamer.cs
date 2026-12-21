@@ -1774,6 +1774,12 @@ namespace Game.World.Streaming
                 if (!KtlEnabled || KtlRootFactory == null)
                     throw new System.InvalidOperationException("KTL factory unavailable");
                 go = KtlRootFactory(region, bytes);
+                // A factory callback can synchronously retire this request.
+                if (!t.ktl || Policy.StateOf(t.index) != TileState.Loading || t.ktlRead != null)
+                {
+                    if (go != null) ReleaseKtl(go);
+                    return;
+                }
                 if (!CompleteKtl(go))
                     throw new System.InvalidOperationException("Incomplete KTL geometry or collision");
             }

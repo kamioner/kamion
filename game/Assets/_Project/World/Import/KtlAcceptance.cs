@@ -87,6 +87,19 @@ namespace Game.World.Import
                 Check(ws.StateOf(Id) == TileState.Unloaded && ws.FrameOf(1) == null &&
                     !Object.FindAnyObjectByType<KtlTerrain>(FindObjectsInactive.Include), "cancel before publication");
 
+                GameObject retired = null;
+                WorldStreamer.KtlRootFactory = (id, bytes) =>
+                {
+                    retired = factory(id, bytes);
+                    Unload();
+                    return retired;
+                };
+                Load().GetAwaiter().GetResult();
+                Call("ProgressKtlLoads");
+                Check(!ReferenceEquals(retired, null) && !retired && ws.StateOf(Id) == TileState.Unloaded,
+                    "cancel during factory callback");
+                WorldStreamer.KtlRootFactory = factory;
+
                 SetupCamera(out var camera, out var env);
                 var direct = factory(Id, data);
                 direct.transform.position = new Vector3(1024, 0, 1024);
@@ -94,7 +107,10 @@ namespace Game.World.Import
                 Capture(camera, env, "before");
                 Object.DestroyImmediate(direct);
                 Load().GetAwaiter().GetResult();
+                watch.Restart();
                 Call("ProgressKtlLoads");
+                watch.Stop();
+                File.AppendAllText(Dir + "audit.txt", FormattableString.Invariant($"publish_ms={watch.Elapsed.TotalMilliseconds:F3}\n"));
                 Check(ws.StateOf(Id) == TileState.Activating && ws.FrameOf(1) == null, "Activating");
                 Call("ProgressActivation");
                 Transform frame = ws.FrameOf(1);
@@ -104,7 +120,7 @@ namespace Game.World.Import
                 var collider = frame.GetComponent<MeshCollider>();
                 Check(collider.sharedMesh == mesh && collider.Raycast(
                     new Ray(mesh.bounds.center + frame.position + Vector3.up * mesh.bounds.size.y, Vector3.down),
-                    out var hit, mesh.bounds.size.y * 2), "shared mesh and center raycast");
+                    out _, mesh.bounds.size.y * 2), "shared mesh and center raycast");
                 File.AppendAllText(Dir + "audit.txt", $"vertices={mesh.vertexCount} triangles={mesh.GetIndexCount(0)/3}\n");
                 Capture(camera, env, "after");
                 Unload();

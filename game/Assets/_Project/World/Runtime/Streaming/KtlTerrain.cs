@@ -43,6 +43,7 @@ namespace Game.World.Streaming
                 tile.Read(i, raw);
                 var go = new GameObject("KTL2 " + region);
                 var owner = go.AddComponent<KtlTerrain>();
+                go.SetActive(false); // No live collider until Place has applied the floating origin.
                 try
                 {
                     owner.mesh = TerrainMesh(raw, h.BaseCm, d);
@@ -53,7 +54,6 @@ namespace Game.World.Streaming
                     go.AddComponent<MeshFilter>().sharedMesh = owner.mesh;
                     go.AddComponent<MeshRenderer>().sharedMaterial = owner.material;
                     go.AddComponent<MeshCollider>().sharedMesh = owner.mesh;
-                    go.SetActive(false);
                     return go;
                 }
                 catch { WorldStreamer.ReleaseKtl(go); throw; }
