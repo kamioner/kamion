@@ -9129,3 +9129,4 @@ Q5-14 WIP: wspólne odcinki FIELD w albedo NMT, maski GRF1 i pokrycia. Dalej: pw
 Q5-14 WIP: testy EditMode i PlayMode, kompilacja Roslyn kopii runtime i testów. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 Q5-14 WIP: pytest 77/77, 25 próbek KTL, 27 odcinków, 135 zmienionych tekseli. Odbiór otwarty do Q5-13 i Q5-19. Dalej: git log -1 --oneline codex-ktl-q5-13-s25
 Q5-20 WIP 1. Q5-09 podłączone, Roslyn OK. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/q520/stage.py
+Q5-20 WIP 2. Prywatny input Q5-19, 4036/4036 OK. Dalej: pwsh artifacts/q520/lab.ps1
