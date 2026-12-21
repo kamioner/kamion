@@ -9185,3 +9185,6 @@ Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-q8
 ### codex-ktl-q9-10-s25 · rozpoznanie
 Q8 d54f9a66a8, 14 kadrów i 7 styków. Raster 2 m, profil sceny co 4 m. Waga urywa się na końcu działki, normalne są jednostronne.
 Następny krok: pwsh artifacts/codex-ktl-q8-odbior-s25/compile.ps1
+
+Q9-10 · Roslyn Q8 OK. Próba offline Prepared → Rasterize, bez opcjonalnej tekstury koron. Różne RGB w 30/7/24/63/50 z 1024 par tekseli na szwach KTL. Skok wagi do 255/255 przy końcu działki na obu profilach.
+Następny krok: dotnet run --project tests/ktl/seams
