@@ -9120,3 +9120,4 @@ Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-o
 Raport i trzy karty q5 przekazane do kolejki. Brak aktywacji i pomiarów jazdy.
 Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-odbior-unity-s25\WYNIKI.md'
 Q5-04 S25. Zmierzono bazę final/drive. HEAD faf45cbf6a bez fabryki i pasów, brak scen dw678-11 i playera w dowodach. Następnie git show a5c8a64a03:game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs
+Q5-04. WorldStreamer pompuje iterator i zwalnia go przy anulowaniu. Dalej git show a5c8a64a03:game/Assets/_Project/World/Runtime/Procedural/KtlReview.cs

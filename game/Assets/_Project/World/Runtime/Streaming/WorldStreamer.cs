@@ -70,6 +70,8 @@ namespace Game.World.Streaming
         public static string KtlRootOverride;
         /// <summary>Leader hook: build a region root from validated KTL bytes. Missing factory closes the seam.</summary>
         public static System.Func<string, byte[], GameObject> KtlRootFactory;
+        // A null step means pending. The first non-null root transfers ownership.
+        public static System.Func<string, byte[], System.Collections.Generic.IEnumerator<GameObject>> KtlStages;
 
         /// <summary>World-space point the safety net would restore the vehicle to (ADR 0273 §8). false = no safe pose yet,
         /// the scene spawn of the start tile would be used.</summary>
@@ -164,6 +166,7 @@ namespace Game.World.Streaming
             public bool ktl;
             public bool ktlFailed;
             public Task<byte[]> ktlRead;
+            public System.Collections.Generic.IEnumerator<GameObject> ktlStages;
             public System.Threading.CancellationTokenSource ktlCancel;
 
             public void ReleaseRead()
@@ -1697,6 +1700,9 @@ namespace Game.World.Streaming
 
         static void ObserveKtlRead(Tile t)
         {
+            var stages = t.ktlStages;
+            t.ktlStages = null;
+            stages?.Dispose();
             var task = t.ktlRead;
             t.ktlRead = null;
             if (task == null) return;
@@ -1735,45 +1741,60 @@ namespace Game.World.Streaming
             for (int i = 0; i < m_Tiles.Length; i++)
             {
                 var t = m_Tiles[i];
-                if (!t.ktl || t.ktlRead == null) continue;
+                if (!t.ktl || (t.ktlRead == null && t.ktlStages == null)) continue;
                 if (Policy.StateOf(i) != TileState.Loading)
                 {
                     ObserveKtlRead(t);
                     continue;
                 }
-                if (!t.ktlRead.IsCompleted) continue;
-                var task = t.ktlRead;
-                t.ktlRead = null;
-                t.ktlCancel.Dispose();
-                t.ktlCancel = null;
-                byte[] bytes;
-                try { bytes = task.GetAwaiter().GetResult(); }
+                if (t.ktlRead != null && !t.ktlRead.IsCompleted) continue;
+                var region = Graph.Tiles[i].id;
+                GameObject go = null;
+                try
+                {
+                    if (!KtlEnabled) throw new System.InvalidOperationException("KTL disabled");
+                    if (t.ktlRead != null)
+                    {
+                        var task = t.ktlRead;
+                        t.ktlRead = null;
+                        t.ktlCancel.Dispose();
+                        t.ktlCancel = null;
+                        var bytes = task.GetAwaiter().GetResult();
+                        if (KtlStages != null) t.ktlStages = KtlStages(region, bytes);
+                        else if (KtlRootFactory != null) go = KtlRootFactory(region, bytes);
+                        else throw new System.InvalidOperationException("KTL factory unavailable");
+                    }
+                    if (t.ktlStages != null)
+                    {
+                        var stages = t.ktlStages;
+                        if (!stages.MoveNext()) throw new InvalidDataException("Missing KTL root");
+                        go = stages.Current;
+                        if (go == null) return;
+                        t.ktlStages = null;
+                        stages.Dispose();
+                    }
+                }
                 catch (System.Exception ex)
                 {
-                    FailKtl(t, ex);
-                    continue;
+                    if (go != null) ReleaseKtl(go);
+                    if (t.ktl && t.ktlRead == null && Policy.StateOf(i) == TileState.Loading)
+                    {
+                        ObserveKtlRead(t);
+                        FailKtl(t, ex);
+                    }
+                    return;
                 }
                 LastLoadMs = (Time.realtimeSinceStartup - t.loadStart) * 1000f;
-                OnKtlReady(t, bytes);
-                return;   // one activation at a time, same as scene loads
+                OnKtlReady(t, go);
+                return;
             }
         }
 
-        void OnKtlReady(Tile t, byte[] bytes)
+        void OnKtlReady(Tile t, GameObject go)
         {
-            if (Policy.StateOf(t.index) != TileState.Loading)
-            {
-                FinishTrace(t, LoadPhaseTrace.Outcome.Cancelled);
-                t.ktl = false;
-                return;
-            }
             string region = Graph.Tiles[t.index].id;
-            GameObject go = null;
             try
             {
-                if (!KtlEnabled || KtlRootFactory == null)
-                    throw new System.InvalidOperationException("KTL factory unavailable");
-                go = KtlRootFactory(region, bytes);
                 // A factory callback can synchronously retire this request.
                 if (!t.ktl || Policy.StateOf(t.index) != TileState.Loading || t.ktlRead != null)
                 {
