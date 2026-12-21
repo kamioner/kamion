@@ -126,6 +126,15 @@ namespace TileLab
             Directory.CreateDirectory(dest);
             const string canopy="forest_canopy_mixed.png";
             File.Copy(Path.Combine(KtlRoot.Vegetation,canopy),dest+canopy,true);
+            // Preserve Unity mip filtering and colour conversion at build time.
+            using(var outputColors=new BinaryWriter(File.Create(dest+canopy+".rgba")))
+            foreach(var c in KtlRoot.Canopy())
+            {
+                outputColors.Write(c.r);
+                outputColors.Write(c.g);
+                outputColors.Write(c.b);
+                outputColors.Write(c.a);
+            }
             foreach (var species in new[]{"pine","birch","spruce"})
             for (int i=0;i<3;i++)
             {

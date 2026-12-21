@@ -119,7 +119,17 @@ namespace TileLab
             int n=r.ReadUInt16(), groups=r.ReadInt32();
             Require(r.ReadInt32()==count && groups>=0 && groups<=count && n<=11);
             var lib=Own(ScriptableObject.CreateInstance<WorldInstanceSet>());
-            var trees=Resources.Load<WorldInstanceSet>("KtlTrees");
+            WorldInstanceSet trees;
+            if(streaming)
+            {
+                Phase="PointLibrary";
+                var request=Resources.LoadAsync<WorldInstanceSet>("KtlTrees");
+                while(!request.isDone) yield return null;
+                trees=request.asset as WorldInstanceSet;
+                yield return null;
+            }
+            else trees=Resources.Load<WorldInstanceSet>("KtlTrees");
+            Phase="PointPrototypes";
             int offset=trees ? trees.materials.Length : 0;
             lib.materials=new Material[offset+n];
             if (trees) Array.Copy(trees.materials,lib.materials,offset);
@@ -136,12 +146,14 @@ namespace TileLab
                     href[i]=ReferenceHeight(name);
                     continue;
                 }
+                yield return null;
                 var mesh=Prototype(name,out lib.materials[offset+i]);
                 href[i]=1;
                 lib.prototypes[i]=new WorldInstanceSet.Prototype { name=name,lods=new[]{mesh},
                     lodEndM=new[]{1000f},materialStart=new[]{offset+i},shadowLodMask=1 }; // WORKING_VALUE
             }
             yield return null;
+            Phase="Points";
             var runs=new List<PointRenderer.PointRun>();
             var matrices=new List<Matrix4x4>();
             int decoded=0;
@@ -154,7 +166,7 @@ namespace TileLab
                 bool high=false;
                 for (int j=0;j<size;j++)
                 {
-                    if ((decoded-size+j)%1024==1023) yield return null;
+                    if ((decoded-size+j)%256==255) yield return null;
                     r.ReadUInt64();
                     int flags=r.ReadByte();
                     bool wide=(flags&1)!=0, tree=(flags&4)!=0;
