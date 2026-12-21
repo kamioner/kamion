@@ -9121,3 +9121,4 @@ Raport i trzy karty q5 przekazane do kolejki. Brak aktywacji i pomiarów jazdy.
 Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-odbior-unity-s25\WYNIKI.md'
 Q5-08. Kopia a5c8a64a03 z trzema łatkami Q5-04. Q5-05 osobna fabryka, Q5-06 profiles.patch, Q5-07 dane szwów. Dalej Get-Content artifacts/check08/game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs
 Q5-08. Porcje NMT, Jobs, aktywacja, licznik i bramka przejazdu w publication.patch. Dalej Set-Location artifacts/check08; pwsh ./compile.ps1
+Q5-08. Testy EditMode i PlayMode oraz telemetria skompilowane offline. Dalej git apply --check -p2 --directory=artifacts/check08/base artifacts/codex-ktl-q5-08-s25/publication.patch

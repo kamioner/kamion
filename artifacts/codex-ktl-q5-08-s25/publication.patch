@@ -1,3 +1,147 @@
+diff --git a/game/Assets/_Project/Tests/EditMode/KtlFactoryTests.cs b/game/Assets/_Project/Tests/EditMode/KtlFactoryTests.cs
+index 940f8a7230..e47d52e1eb 100644
+--- a/game/Assets/_Project/Tests/EditMode/KtlFactoryTests.cs
++++ b/game/Assets/_Project/Tests/EditMode/KtlFactoryTests.cs
+@@ -8,6 +8,24 @@ namespace Game.Tests
+ {
+     public sealed class KtlFactoryTests
+     {
++        [Test]
++        public void AllTilesAndActivationShareOneClock()
++        {
++            double now=0;
++            var frame=new KtlFrame(()=>now);
++            frame.Begin(11);
++            using(frame.Measure()) now+=2.5;
++            frame.Begin(11);
++            now+=40; // worker gap
++            using(frame.Measure()) { now+=1.5; Assert.IsFalse(frame.Available); }
++            Assert.AreEqual(4,frame.Ms);
++            Assert.IsFalse(frame.Available);
++            frame.Begin(12);
++            Assert.IsTrue(frame.Available);
++            using(frame.Measure()) now+=101;
++            Assert.AreEqual(101,frame.Ms);
++        }
++
+         [Test]
+         public void RegisteredFactoryRejectsTruncatedTile()
+         {
+diff --git a/game/Assets/_Project/Tests/PlayMode/KtlFactoryPlayTests.cs b/game/Assets/_Project/Tests/PlayMode/KtlFactoryPlayTests.cs
+index 2e921ea873..281cf0452b 100644
+--- a/game/Assets/_Project/Tests/PlayMode/KtlFactoryPlayTests.cs
++++ b/game/Assets/_Project/Tests/PlayMode/KtlFactoryPlayTests.cs
+@@ -17,6 +17,7 @@ namespace Game.Tests
+             const string id="podlaskie-055-095";
+             string dir=System.Environment.GetEnvironmentVariable("KTL_INPUT") ?? @"F:\kamion-archiwum\ktl-podlasie";
+             if (!File.Exists(Path.Combine(dir,"manifest.json"))) Assert.Ignore("Set KTL_INPUT to stage 3");
++            var iterator=WorldStreamer.KtlStages;
+             var previous=WorldStreamer.KtlRootFactory;
+             var flag=WorldStreamer.KtlOverride;
+             string path=WorldStreamer.KtlRootOverride;
+@@ -25,6 +26,7 @@ namespace Game.Tests
+             {
+                 WorldStreamer.KtlOverride=true;
+                 WorldStreamer.KtlRootOverride=dir;
++                WorldStreamer.KtlStages=null;
+                 WorldStreamer.KtlRootFactory=null;
+                 var start=host.AddComponent<WorldRegionRoot>();
+                 start.regionId="fixture-start";
+@@ -56,11 +58,94 @@ namespace Game.Tests
+             {
+                 WorldStreamer.KtlOverride=flag;
+                 WorldStreamer.KtlRootOverride=path;
++                WorldStreamer.KtlStages=iterator;
+                 WorldStreamer.KtlRootFactory=previous;
+                 Object.Destroy(host);
+             }
+         }
+ 
++        [UnityTest]
++        public IEnumerator CancelTurnBackThenUnloadThroughStreamer()
++        {
++            const string id="podlaskie-092-087";
++            var dir=System.Environment.GetEnvironmentVariable("KTL_INPUT") ?? @"F:\kamion-archiwum\ktl-podlasie";
++            if (!File.Exists(Path.Combine(dir,"manifest.json"))) Assert.Ignore("KTL_INPUT required");
++            var hash=KtlCatalog.Hash(KtlCatalog.Library);
++            var data=new KtlCatalog(dir).Read(id,hash,default);
++            var h=KtlReader.Validate(data,2,1,hash);
++            double x=h.EastCm/100d, y=h.NorthCm/100d;
++            var host=new GameObject("KTL turn");
++            var flag=WorldStreamer.KtlOverride;
++            string path=WorldStreamer.KtlRootOverride;
++            try
++            {
++                WorldStreamer.KtlOverride=true;
++                WorldStreamer.KtlRootOverride=dir;
++                var start=host.AddComponent<WorldRegionRoot>();
++                start.regionId="fixture-start";
++                start.anchorX=x-1024;
++                start.anchorY=y+1024;
++                var stream=host.AddComponent<WorldStreamer>();
++                stream.vehicle=host.transform;
++                stream.Init(new TileGraph(new TileGraphData { schema=TileGraph.Schema,tiles=new[] {
++                    new TileData {id=start.regionId,xmin=x-2048,xmax=x,ymin=y,ymax=y+2048,anchorX=x-1024,anchorY=y+1024,
++                        neighbors=new[]{new NeighborData{id=id,side="E",seamM=2048}}},
++                    new TileData {id=id,xmin=x,xmax=x+2048,ymin=y,ymax=y+2048,anchorX=x+1024,anchorY=y+1024,
++                        neighbors=new[]{new NeighborData{id=start.regionId,side="W",seamM=2048}}}
++                }}),0,start);
++                const System.Reflection.BindingFlags flags=System.Reflection.BindingFlags.NonPublic |
++                    System.Reflection.BindingFlags.Instance;
++                var type=typeof(WorldStreamer);
++                type.GetField("m_NextDecide",flags).SetValue(stream,float.PositiveInfinity);
++                var tile=((System.Array)type.GetField("m_Tiles",flags).GetValue(stream)).GetValue(1);
++                int ready=0;
++                stream.KtlReadyTime+=(key,ms)=>ready++;
++                double clock=0;
++                stream.Publication=new KtlFrame(()=>clock+=1);
++                for(int visit=0;visit<3;visit++)
++                {
++                    stream.Policy.SetState(1,TileState.Loading);
++                    type.GetMethod("BeginLoad",flags).Invoke(stream,new[]{tile});
++                    float deadline=Time.realtimeSinceStartup+60; // WORKING_VALUE
++                    while(stream.StateOf(id)!=TileState.Ready)
++                    {
++                        Assert.Less(Time.realtimeSinceStartup,deadline);
++                        Assert.IsNull(stream.FrameOf(1));
++                        Assert.IsFalse(EdgeClosureRules.SeamReady(TileState.Ready,stream.StateOf(id),true,false));
++                        if(visit==0 && tile.GetType().GetField("ktlStages").GetValue(tile)!=null) break;
++                        if(visit==1 && stream.StateOf(id)==TileState.Activating) break;
++                        yield return null;
++                    }
++                    var root=(WorldRegionRoot)tile.GetType().GetField("root").GetValue(tile);
++                    Mesh mesh=null;
++                    if(visit>0)
++                    {
++                        var ground=root.transform.Find("NMT").GetComponent<MeshCollider>();
++                        mesh=ground.sharedMesh;
++                        if(visit==2)
++                        {
++                            var bounds=ground.bounds;
++                            Assert.IsTrue(ground.Raycast(new Ray(bounds.center+Vector3.up*(bounds.extents.y+1),
++                                Vector3.down),out _,bounds.size.y+2));
++                        }
++                    }
++                    Assert.AreEqual(visit==2 ? 1 : 0,ready);
++                    stream.Policy.SetState(1,TileState.Unloading);
++                    type.GetMethod("BeginUnload",flags).Invoke(stream,new[]{tile});
++                    Assert.IsNull(stream.FrameOf(1));
++                    yield return null;
++                    Assert.IsTrue(root==null && mesh==null);
++                    Assert.IsNull(tile.GetType().GetField("ktlStages").GetValue(tile));
++                }
++            }
++            finally
++            {
++                WorldStreamer.KtlOverride=flag;
++                WorldStreamer.KtlRootOverride=path;
++                Object.Destroy(host);
++            }
++        }
++
+         [UnityTest]
+         public IEnumerator StageThreeTilePublishesMeshesContactAndInstancesThenReleasesThem()
+         {
 diff --git a/game/Assets/_Project/World/Runtime/Procedural/KtlPoints.cs b/game/Assets/_Project/World/Runtime/Procedural/KtlPoints.cs
 index 31af5acec2..363e90beca 100644
 --- a/game/Assets/_Project/World/Runtime/Procedural/KtlPoints.cs
@@ -286,7 +430,7 @@ index 197ec9b4d7..9a98d826d2 100644
      }
  }
 diff --git a/game/Assets/_Project/World/Runtime/Streaming/WorldStreamer.cs b/game/Assets/_Project/World/Runtime/Streaming/WorldStreamer.cs
-index d3a442be01..20d36c384c 100644
+index d3a442be01..023169a784 100644
 --- a/game/Assets/_Project/World/Runtime/Streaming/WorldStreamer.cs
 +++ b/game/Assets/_Project/World/Runtime/Streaming/WorldStreamer.cs
 @@ -583,6 +583,7 @@ namespace Game.World.Streaming
@@ -297,17 +441,7 @@ index d3a442be01..20d36c384c 100644
              ProgressKtlLoads();
              ProgressActivation();
              ProgressUnloads();
-@@ -717,7 +718,8 @@ namespace Game.World.Streaming
-                 if (m_Cmd[k].op == StreamOp.Load) BeginLoad(m_Tiles[i]);
-                 else if (m_Axles?.IsProtected(i) == true || (i == m_Ahead && Policy.ResidentCount() < settings.maxTiles &&
-                          Policy.ResidentMemoryMB() < settings.memoryBudgetMB))
--                    Policy.SetState(i, TileState.Ready); // Decide already marked the tile Unloading.
-+                    Policy.SetState(i, TileState.Ready);
-+                if (t.ktl) KtlReadyTime?.Invoke(Graph.Tiles[i].id, (Time.realtimeSinceStartupAsDouble-t.loadStart)*1000); // Decide already marked the tile Unloading.
-                 else
-                 {
-                     // A budget eviction ends speculative demand until the next visit.
-@@ -1060,6 +1062,8 @@ namespace Game.World.Streaming
+@@ -1060,6 +1061,8 @@ namespace Game.World.Streaming
              {
                  if (Policy.StateOf(i) != TileState.Activating) continue;
                  var t = m_Tiles[i];
@@ -316,7 +450,7 @@ index d3a442be01..20d36c384c 100644
                  m_Clock.Restart();
                  // At least one chunk per frame, then while the budget lasts.
                  while (t.nextChunk < t.chunks.Length)
-@@ -1067,13 +1071,22 @@ namespace Game.World.Streaming
+@@ -1067,13 +1070,22 @@ namespace Game.World.Streaming
                      if (allowChunk != null && !allowChunk(Graph.Tiles[i].id, t.nextChunk)) return;
                      var c = t.chunks[t.nextChunk++];
                      if (c != null) c.SetActive(true);
@@ -340,7 +474,7 @@ index d3a442be01..20d36c384c 100644
                  t.owner?.Finish(t.read, TileRetryGate.Outcome.Success);
                  CompleteDemand(i, true);
                  LastActivationMs = (Time.realtimeSinceStartup - t.activateStart) * 1000f;
-@@ -1254,7 +1267,11 @@ namespace Game.World.Streaming
+@@ -1254,7 +1266,11 @@ namespace Game.World.Streaming
              Transform edge = null;
              foreach (Transform c in root.transform)
              {
@@ -353,7 +487,7 @@ index d3a442be01..20d36c384c 100644
                  else if (c.name == "WorldEdge") edge = c;
              }
              t.chunks = chunks.ToArray();
-@@ -1675,15 +1692,21 @@ namespace Game.World.Streaming
+@@ -1675,15 +1691,21 @@ namespace Game.World.Streaming
          internal static void ReleaseKtl(GameObject go)
          {
              go.SetActive(false);
@@ -376,7 +510,7 @@ index d3a442be01..20d36c384c 100644
              var renderer = go.GetComponentInChildren<MeshRenderer>(true);
              var collider = go.GetComponentInChildren<MeshCollider>(true);
              return renderer != null && renderer.enabled && renderer.sharedMaterial != null &&
-@@ -1736,11 +1759,18 @@ namespace Game.World.Streaming
+@@ -1736,11 +1758,18 @@ namespace Game.World.Streaming
              Debug.Log($"[STREAM] ktl load {region} (resident {Policy.ResidentCount()} tiles)");
          }
  
@@ -396,7 +530,7 @@ index d3a442be01..20d36c384c 100644
                  var t = m_Tiles[i];
                  if (!t.ktl || (t.ktlRead == null && t.ktlStages == null)) continue;
                  if (Policy.StateOf(i) != TileState.Loading)
-@@ -1749,6 +1779,8 @@ namespace Game.World.Streaming
+@@ -1749,6 +1778,8 @@ namespace Game.World.Streaming
                      continue;
                  }
                  if (t.ktlRead != null && !t.ktlRead.IsCompleted) continue;
@@ -405,7 +539,7 @@ index d3a442be01..20d36c384c 100644
                  var region = Graph.Tiles[i].id;
                  GameObject go = null;
                  try
-@@ -1770,7 +1802,7 @@ namespace Game.World.Streaming
+@@ -1770,7 +1801,7 @@ namespace Game.World.Streaming
                          var stages = t.ktlStages;
                          if (!stages.MoveNext()) throw new InvalidDataException("Missing KTL root");
                          go = stages.Current;
@@ -414,7 +548,7 @@ index d3a442be01..20d36c384c 100644
                          t.ktlStages = null;
                          stages.Dispose();
                      }
-@@ -1787,7 +1819,6 @@ namespace Game.World.Streaming
+@@ -1787,7 +1818,6 @@ namespace Game.World.Streaming
                  }
                  LastLoadMs = (Time.realtimeSinceStartup - t.loadStart) * 1000f;
                  OnKtlReady(t, go);
@@ -422,7 +556,7 @@ index d3a442be01..20d36c384c 100644
              }
          }
  
-@@ -1814,7 +1845,7 @@ namespace Game.World.Streaming
+@@ -1814,7 +1844,7 @@ namespace Game.World.Streaming
              }
              catch (System.Exception ex)
              {
@@ -431,7 +565,7 @@ index d3a442be01..20d36c384c 100644
                  FailKtl(t, ex);
                  return;
              }
-@@ -1882,3 +1913,44 @@ namespace Game.World.Streaming
+@@ -1882,3 +1912,44 @@ namespace Game.World.Streaming
          }
      }
  }
