@@ -1,7 +1,7 @@
 from pathlib import Path
 import csv,math
 from PIL import Image,ImageDraw,ImageStat
-o=Path(__file__).resolve().parent
+o=Path('../../../artifacts/codex-ktl-q8-odbior-s25')
 b=Path('../../../artifacts/codex-ktl-q7-odbior-s25')
 def read(p):return list(csv.DictReader(p.open(encoding='utf-8-sig')))
 for group in ('photos','seams'):

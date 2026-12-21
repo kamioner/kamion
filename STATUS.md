@@ -9179,3 +9179,5 @@ Q8 · GIS 77/77.
 Dalej: pwsh artifacts/codex-ktl-q8-odbior-s25/lab.ps1
 Q8 · High Win64 EditMode 28/28, PlayMode 15/15, publikacja 4/4 PASS. Slot zwolniony.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-q8-odbior-s25/report.py
+Q8 WARUNKOWO · 08/09/13/18 TAK, 10/14/16 WARUNKOWO. 60 par PNG. Bez kart NIE.
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-q8-odbior-s25/WYNIKI.md
