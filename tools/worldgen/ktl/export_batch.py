@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import functools
 import json
 import math
 import sys
@@ -30,7 +31,9 @@ import shapely
 from pyproj import Transformer
 from shapely.geometry import box, mapping
 
-from fetch_osm import cached_pbf
+from fetch_osm import cached_pbf as find_pbf
+
+cached_pbf = functools.cache(find_pbf)
 from ktl import footprints, grid, heights, parcels, points, schema, seam
 from osm_extract import _parse
 from powiaty import load as load_powiaty
@@ -129,7 +132,7 @@ def tile_powiaty(bbox):
         return ()
 
 
-def availability(tile: str) -> dict:
+def availability(tile: str, fill_gaps=False) -> dict:
     bbox = grid.bbox_of(tile)
     sheets = needed_sheets(bbox)
     have = nmt_index()
@@ -137,7 +140,7 @@ def availability(tile: str) -> dict:
     counties = tile_powiaty(bbox)
     missing_bdot = [code for code in counties if bdot_path(code, "OT_BUBD_A") is None]
     reasons = []
-    if missing_nmt:
+    if missing_nmt and not fill_gaps:
         reasons.append("nmt:" + ",".join(missing_nmt))
     if not counties:
         reasons.append("prg")
@@ -389,24 +392,32 @@ def pack_index(tile, bbox, availability_row, counts):
     return b"IDX1" + payload, 1
 
 
-def export_tile(tile: str) -> tuple[bytes, dict]:
-    info = availability(tile)
+def export_tile(tile: str, gap_fill=None) -> tuple[bytes, dict]:
+    info = availability(tile, True) if gap_fill else availability(tile)
     if not info["ready"]:
         raise RuntimeError(f"{tile} not ready: {info['reasons']}")
     bbox = grid.bbox_of(tile)
-    sheets = [nmt_index()[godlo] for godlo in sorted(needed_sheets(bbox))]
-    z = mosaic_nodes(sheets, bbox)
+    if gap_fill:
+        z, repairs = gap_fill.terrain(bbox)
+    else:
+        sheets = [nmt_index()[godlo] for godlo in sorted(needed_sheets(bbox))]
+        z = mosaic_nodes(sheets, bbox)
     z, seam_report = seam.lock_tile(tile, z, bbox)
     if not np.isfinite(z).all():
         raise RuntimeError(f"{tile} NMT has gaps")
     base_cm = int(np.floor(np.nanmin(z) * 100))
-    osm = osm_layers(bbox)
+    osm = gap_fill.osm(bbox) if gap_fill else osm_layers(bbox)
     roads = seam.drivable_roads(osm.get("roads", []))
     buildings = read_bdot(bbox, info["powiaty"], "OT_BUBD_A")
     grass = read_bdot(bbox, info["powiaty"], "OT_PTTR_A")
     forest = read_bdot(bbox, info["powiaty"], "OT_PTLZ_A")
     water = read_bdot(bbox, info["powiaty"], "OT_PTWP_A")
 
+    if gap_fill and repairs["counts"][3]:
+        country = gap_fill.country.intersection(box(*bbox).buffer(201))
+        buildings = [(key, rec, geom.intersection(country)) for key, rec, geom in buildings]
+        allowed = country.buffer(200)
+        roads = [dict(rec, geometry=rec["geometry"].intersection(allowed)) for rec in roads]
     graph_raw, graph_n = seam.pack_graph(roads, bbox)
     house_raw, house_audit = footprints.export(building_features(buildings, bbox), bbox, base_cm)
     cover_raw, cover_n = parcels.pack_parcels(bbox, cover_masks(bbox, grass, forest, water))
@@ -432,7 +443,7 @@ def export_tile(tile: str) -> tuple[bytes, dict]:
     index_raw, index_n = pack_index(tile, bbox, info, counts)
     source_hash = hashlib.sha256(json.dumps({
         "tile": tile, "bbox": bbox, "powiaty": info["powiaty"],
-        "nmt": sorted(needed_sheets(bbox)),
+        "nmt": repairs if gap_fill else sorted(needed_sheets(bbox)),
         "generator": GENERATOR_VERSION,
     }, sort_keys=True).encode()).digest()
     i, j = grid.parse_id(tile)
@@ -462,6 +473,8 @@ def export_tile(tile: str) -> tuple[bytes, dict]:
         "base_cm": base_cm,
         "generator": GENERATOR_VERSION,
     }
+    if gap_fill:
+        report["nmt_fill"] = repairs
     return blob, report
 
 
@@ -476,8 +489,20 @@ def write_manifest(out: Path, reports: list[dict]):
         current["library_sha256"] = library_digest().hex()
     for row in reports:
         current["tiles"][row["tile"]] = row
-    path.write_text(json.dumps(current, indent=2, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
+    tmp = path.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(current, indent=2, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
+    tmp.replace(path)
     return path
+
+
+def publish(out, reports):
+    # Same lock as retry_s25.py on the shared Windows archive.
+    with (out / ".ktl2-manifest.lock").open("a+b") as lock:
+        if sys.platform == "win32":
+            import msvcrt
+            lock.seek(0)
+            msvcrt.locking(lock.fileno(), msvcrt.LK_LOCK, 1)
+        write_manifest(out, reports)
 
 
 def ready_tiles(limit=None):
@@ -498,7 +523,11 @@ def main(argv=None):
     parser.add_argument("--tiles")
     parser.add_argument("--list-file", type=Path)
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    parser.add_argument("--fill-gaps", action="store_true", help="ADR 0960 + marked regional S25 interpolation")
+    parser.add_argument("--prg", type=Path, help="PRG A00 EPSG:2180")
     args = parser.parse_args(argv)
+    if args.fill_gaps and (not args.prg or args.check or args.ready):
+        parser.error("--fill-gaps requires --prg and explicit --tiles or --list-file")
 
     if args.list:
         ids = grid.etap3_ids()
@@ -538,30 +567,48 @@ def main(argv=None):
     ready_boxes = []
     pending = []
     for tile in tiles:
-        info = availability(tile)
+        info = availability(tile, True) if args.fill_gaps else availability(tile)
         if not info["ready"]:
             blocked.append(info)
             print(f"BLOCKED {tile} {info['reasons']}", flush=True)
             continue
         pending.append(tile)
         ready_boxes.append(grid.bbox_of(tile))
+    gap_fill = None
     if ready_boxes:
-        preload_osm(ready_boxes)
+        layers = preload_osm(ready_boxes)
+        if args.fill_gaps:
+            from ktl.gaps import GapFill
+            gap_fill = GapFill(args.prg, nmt_index(), (RAW_GUGIK, *EXTRA_NMT_ROOTS))
+            gap_fill.index_osm(layers)
     for tile in pending:
         started = time.perf_counter()
         try:
-            blob, report = export_tile(tile)
-        except (ValueError, RuntimeError) as exc:
-            info = {"tile": tile, "ready": False, "reasons": [f"{type(exc).__name__}:{exc}"]}
-            blocked.append(info)
-            print(f"BLOCKED {tile} {info['reasons']}", flush=True)
+            blob, report = export_tile(tile, gap_fill) if gap_fill else export_tile(tile)
+        except (ValueError, RuntimeError, FileNotFoundError) as exc:
+            if not gap_fill:
+                raise
+            blocked.append({"tile": tile, "reasons": [str(exc)]})
+            print(f"BLOCKED {tile} {exc}", flush=True)
             continue
         target = args.out / f"{tile}.ktl"
-        target.write_bytes(blob)
+        tmp = target.with_suffix(".ktl.tmp")
+        tmp.write_bytes(blob)
+        tmp.replace(target)
         report["seconds"] = round(time.perf_counter() - started, 3)
         reports.append(report)
         print(f"OK {tile} {report['bytes']} B {report['sha256']} {report['seconds']} s", flush=True)
-    if reports:
+        if gap_fill and len(reports) % 20 == 0:
+            publish(args.out, reports[-20:])
+    if gap_fill:
+        if len(reports) % 20:
+            publish(args.out, reports[len(reports)//20*20:])
+        if reports:
+            from ktl.gaps import stitch
+            changed = stitch(args.out, reports)
+            if changed:
+                publish(args.out, changed)
+    elif reports:
         write_manifest(args.out, reports)
     summary = {
         "exported": len(reports),
@@ -571,8 +618,10 @@ def main(argv=None):
         "over_target": [r["tile"] for r in reports if r["over_target"]],
         "blocked_tiles": blocked,
     }
-    (args.out / "last-run.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    (args.out / ("last-fill.json" if gap_fill else "last-run.json")).write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({k: summary[k] for k in ("exported", "blocked", "seconds", "bytes", "over_target")}), flush=True)
+    if gap_fill and blocked:
+        return 1
     return 0 if reports and not blocked else (0 if reports else 1)
 
 
