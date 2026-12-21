@@ -17,19 +17,32 @@ namespace TileLab
             public enum Crop { Cultivation, Stubble, Meadow }
             public readonly Crop Style;
             readonly Color32 tint;
-            readonly int dx, dy, phase, amplitude;
+            readonly uint seed;
 
-            // WORKING_VALUE: muted sRGB, broad implement passes at 2 m/texel.
-            // Two independent scales modulate contrast along and across rows.
-            static readonly sbyte[] Wave = MakeWave();
-            static sbyte[] MakeWave()
+            // WORKING_VALUE: interpolate irregular tone at two landscape scales.
+            // Absolute coordinates keep clipped parts continuous across tiles.
+            int Tone(int x,int y)
             {
-                var wave = new sbyte[256];
-                for (int i=0; i<wave.Length; i++)
-                    wave[i]=(sbyte)Math.Round(16*Math.Sin(i*Math.PI/128));
-                return wave;
+                unchecked
+                {
+                    uint n=seed ^ ((uint)x*0x9e3779b9u) ^ ((uint)y*0x85ebca6bu);
+                    n=(n^(n>>16))*0x7feb352du;
+                    n=(n^(n>>15))*0x846ca68bu;
+                    return (int)(n>>24)-128;
+                }
             }
 
+            float Patch(int u,int v,int shift)
+            {
+                int x=u>>shift, y=v>>shift;
+                float a=(u-(x<<shift))/(float)(1<<shift);
+                float b=(v-(y<<shift))/(float)(1<<shift);
+                a=a*a*(3-2*a);
+                b=b*b*(3-2*b);
+                float lo=Tone(x,y)*(1-a)+Tone(x+1,y)*a;
+                float hi=Tone(x,y+1)*(1-a)+Tone(x+1,y+1)*a;
+                return lo*(1-b)+hi*b;
+            }
             public FieldFallback(ulong source, ushort variant)
             {
                 ulong h;
@@ -46,12 +59,7 @@ namespace TileLab
                     Crop.Stubble => new Color32(148,130,91,255),
                     _ => new Color32(87,105,73,255)
                 };
-                amplitude=Style==Crop.Meadow ? 2 : 6;
-                double angle=((h>>16)&65535)*Math.PI/65536;
-                double frequency=8192+((h>>32)&8191);
-                dx=(int)Math.Round(frequency*Math.Cos(angle));
-                dy=(int)Math.Round(frequency*Math.Sin(angle));
-                phase=unchecked((int)(h>>32));
+                seed=unchecked((uint)(h>>32));
                 int tone=(int)(h&15)-7;
                 tint=new Color32((byte)(tint.r+tone),(byte)(tint.g+tone),(byte)(tint.b+tone),255);
             }
@@ -60,12 +68,10 @@ namespace TileLab
             {
                 unchecked
                 {
-                    // Absolute 2 m lattice. Phase wrap is intentional.
-                    int u=east*dx+north*dy+phase;
-                    int v=north*dx-east*dy-phase;
-                    int broad=Wave[(u>>12)&255]+Wave[(v>>13)&255];
-                    int rows=Wave[((u>>8)+(broad>>1))&255];
-                    int d=(rows*amplitude*(32+broad)>>9)+(broad>>2);
+                    // Different bearings, ~114 m and ~36 m at 2 m per texel.
+                    float wide=Patch(2*east+north,2*north-east,7);
+                    float fine=Patch(east-north,east+north,5);
+                    int d=(int)Math.Round((wide+0.5f*fine)/24);
                     return new Color32((byte)(tint.r+d),(byte)(tint.g+d),(byte)(tint.b+d),255);
                 }
             }

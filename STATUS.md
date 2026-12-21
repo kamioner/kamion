@@ -9131,3 +9131,5 @@ Q5-14 WIP: pytest 77/77, 25 próbek KTL, 27 odcinków, 135 zmienionych tekseli. 
 
 Q6-13 | Obejrzano High Q5-20 clear i overcast. FieldFallback nakłada dwie fale i rzędy na FIELD. KtlReview ma cztery kamery.
 Dalej: Get-Content artifacts/codex-ktl-q5-13-s25/Probe.cs
+Q6-13 | Zastąpiono fale interpolacją tonu na dwóch skalach w układzie świata. Bez zmian geometrii.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ktl-q6-13-s25
