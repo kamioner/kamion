@@ -76,3 +76,5 @@ D:\kamion-archive i D:\kamion-backup nie znaleziono.
 - Usunięto C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-ktl-eksport2-038-s25 — 6270199037 B
 - Usunięto C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-ktl-eksport2-035-s25 — 6270199775 B
 Sprawdzono czystość, exit=0 oraz git merge-base --is-ancestor względem main. Gałęzie zachowano.
+## Osierocone katalogi
+Zachowano codex-game-triage126-s25 (483346342 B). Zlecenie exit=0, gałąź niescalona, w katalogu pozostały pliki.
