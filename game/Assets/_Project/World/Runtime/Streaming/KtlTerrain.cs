@@ -10,6 +10,7 @@ using UnityEngine.Rendering;
 namespace Game.World.Streaming
 {
     // ADR 0546, export_batch generator 2. Heights are absolute EVRF metres.
+    [ExecuteAlways]
     public sealed class KtlTerrain : MonoBehaviour
     {
         Mesh mesh;
@@ -46,6 +47,9 @@ namespace Game.World.Streaming
                 {
                     owner.mesh = TerrainMesh(raw, h.BaseCm, d);
                     owner.material = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+                    // WORKING_VALUE: matte diagnostic surface for the NMT probe.
+                    owner.material.color = new Color(.32f, .34f, .28f);
+                    owner.material.SetFloat("_Smoothness", 0);
                     go.AddComponent<MeshFilter>().sharedMesh = owner.mesh;
                     go.AddComponent<MeshRenderer>().sharedMaterial = owner.material;
                     go.AddComponent<MeshCollider>().sharedMesh = owner.mesh;

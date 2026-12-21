@@ -108,7 +108,8 @@ namespace Game.World.Import
                 File.AppendAllText(Dir + "audit.txt", $"vertices={mesh.vertexCount} triangles={mesh.GetIndexCount(0)/3}\n");
                 Capture(camera, env, "after");
                 Unload();
-                Check(ws.StateOf(Id) == TileState.Unloaded && !frame && !mesh && !material, "unload and free native objects");
+                Check(ws.StateOf(Id) == TileState.Unloaded && !frame, "unload");
+                Check(!mesh && !material, "free native objects");
                 GameObject bad = null;
                 WorldStreamer.KtlRootFactory = (id, bytes) =>
                 {
@@ -141,8 +142,8 @@ namespace Game.World.Import
             env.presets = new[] { AssetDatabase.LoadAssetAtPath<LightingPreset>(path+"Clear.asset"),
                 AssetDatabase.LoadAssetAtPath<LightingPreset>(path+"Overcast.asset") };
             camera = new GameObject("QA").AddComponent<Camera>();
-            camera.transform.position = new Vector3(1024, 260, 500);
-            camera.transform.LookAt(new Vector3(1024, 110, 920));
+            camera.transform.position = new Vector3(1024, 160, 500);
+            camera.transform.LookAt(new Vector3(1024, 110, 690));
             camera.farClipPlane = 3000;
         }
 

@@ -9107,3 +9107,4 @@ Q5-01 ADR 0546. Potwierdzono hook i odczyt KTL2, brak lokalnego pliku. Następni
 Wyeksportowano podlaskie-055-095, 524022 B. Następnie Get-Content artifacts/codex-ktl-odbior-unity-s25/manifest.json
 Adapter NMT i kontrola mesh/collider gotowe do próby. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ktl-q5-01-s25
 Dodano próbę EditMode. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ktl-q5-01-s25
+Pierwszy przebieg potwierdził Ready i raycast, FAIL sprzątania EditMode. Dodano ExecuteAlways. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ktl-q5-01-s25
