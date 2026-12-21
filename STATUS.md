@@ -9134,3 +9134,6 @@ Dalej: scripts\cli-jobs\wgpy.cmd artifacts/codex-ktl-q5-06-s25/audit.py F:/kamio
 
 Q5-06. Zapis różnicowy sprawdzony po dekodowaniu, 6/6 poniżej 2 MB. Ślady 6560/6560, maksymalny krok 1,13 cm. Bez fizyki.
 Dalej: Get-Content artifacts/codex-ktl-q5-06-s25/result.txt
+
+Q5-06. Obejrzane projekcje z obu stron. WYNIKI.md, próbka i dowody dla lidera. Odbiór fizyczny i wizualny otwarty.
+Dalej po integracji 36d11241af: git apply --check artifacts/codex-ktl-q5-06-s25/profiles.patch

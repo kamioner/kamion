@@ -149,4 +149,3 @@ def generate(tiles):
             raise ValueError(f"fold near {a} -> {b}")
         edge["profiles_cm"].append(rows)
     return nodes
-

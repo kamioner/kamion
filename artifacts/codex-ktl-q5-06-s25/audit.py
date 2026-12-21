@@ -110,3 +110,42 @@ with (out/"wheels.csv").open("w",newline="") as f:
                         last=height
                 writer.writerow([p.real/100,p.imag/100,sign,track,82,miss,round(max(changes),3)])
                 assert not miss
+# Mesh diagnostics only. WORKING_VALUE camera positions, no terrain or lighting.
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.collections import PolyCollection
+
+fig, axes = plt.subplots(2,2,figsize=(9.6,6))
+for row,p in enumerate((complex(76060220,57676700),complex(76161612,57881500))):
+    (a,_),(b,_)=nodes[p]
+    direction=a/abs(a)-b/abs(b)
+    direction/=abs(direction)
+    if direction.imag<0:
+        direction=-direction
+    base=ends[p][0][1][2][1]
+    for ax,sign in zip(axes[row],(1,-1)):
+        faces=[]
+        for i,tri in enumerate(triangles):
+            if abs(tri[0][0]-p)>2200:
+                continue
+            points=[]
+            for pos,h in tri:
+                v=(pos-p)/(sign*direction)
+                depth=1000+v.real
+                if depth<50:
+                    break
+                points.append((-v.imag/depth,(h-base-460)/depth))
+            if len(points)==3:
+                faces.append((depth,points,"#414e5b" if i%8 in (2,3,4,5) else "#b1a68d"))
+        faces.sort(reverse=True)
+        ax.add_collection(PolyCollection([x[1] for x in faces],facecolors=[x[2] for x in faces],
+                                        edgecolors="#82909a",linewidths=.35))
+        ax.set(xlim=(-.8,.8),ylim=(-.95,-.2))
+        ax.set_aspect("equal")
+        ax.axis("off")
+        ax.set_title(f"E {p.real/100:.2f}  N {p.imag/100:.0f}   "+("S → N" if sign==1 else "N → S"))
+fig.suptitle("GRF1   /   siatka kontaktu bez NMT   /   projekcja offline")
+fig.tight_layout()
+fig.savefig(out/"geometry.png",dpi=100)
+
