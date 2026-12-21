@@ -431,9 +431,19 @@ namespace Game.Tests
         }
 
         [UnityTest]
-        public IEnumerator CancelTurnBackThenUnloadThroughStreamer()
+        public IEnumerator CancelTurnBackThenUnloadThroughStreamer() =>
+            StreamAndUnload("podlaskie-092-087",0);
+
+        [UnityTest]
+        public IEnumerator FarmWindowsReachReadyDrivingTiles()
         {
-            const string id="podlaskie-092-087";
+            // Minimum glazing triangles measured from Q9 section 2 through BuildingJobs.
+            yield return StreamAndUnload("podlaskie-087-063",412);
+            yield return StreamAndUnload("podlaskie-109-078",502);
+        }
+
+        static IEnumerator StreamAndUnload(string id,int minimumGlass)
+        {
             var dir=System.Environment.GetEnvironmentVariable("KTL_INPUT") ?? @"F:\kamion-archiwum\ktl-podlasie";
             if (!File.Exists(Path.Combine(dir,"manifest.json"))) Assert.Ignore("KTL_INPUT required");
             var hash=KtlCatalog.Hash(KtlCatalog.Library);
@@ -490,6 +500,23 @@ namespace Game.Tests
                         mesh=ground.sharedMesh;
                         if(visit==2)
                         {
+                            if(minimumGlass>0)
+                            {
+                                int glass=0;
+                                foreach(Transform child in root.transform)
+                                {
+                                    if(child.name!="Glazing") continue;
+                                    Assert.IsTrue(child.gameObject.activeInHierarchy);
+                                    Assert.IsTrue(child.GetComponent<MeshRenderer>().enabled);
+                                    var pane=child.GetComponent<MeshFilter>().sharedMesh;
+                                    Assert.AreSame(pane,child.GetComponent<MeshCollider>().sharedMesh);
+                                    glass+=(int)pane.GetIndexCount(0)/3;
+                                }
+                                Assert.GreaterOrEqual(glass,minimumGlass,id);
+                                var roof=root.transform.Find("Roofs");
+                                Assert.IsTrue(roof.gameObject.activeInHierarchy);
+                                Assert.IsTrue(roof.GetComponent<MeshRenderer>().enabled);
+                            }
                             var bounds=ground.bounds;
                             Assert.IsTrue(ground.Raycast(new Ray(bounds.center+Vector3.up*(bounds.extents.y+1),
                                 Vector3.down),out _,bounds.size.y+2));

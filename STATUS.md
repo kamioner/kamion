@@ -9187,3 +9187,6 @@ Dalej: pwsh artifacts/codex-ktl-q9-16-s25/compile.ps1
 
 Q9-16. Pomiar bazowy offline: 087-063 26/26 siatek, 109-078 30/30. Po projekcji i NMT odpowiednio 18 i 10 ID z próbą piksela. Widoczność Unity UNVERIFIED.
 Dalej: uv run --no-project --with lz4 python artifacts/codex-ktl-q9-16-s25/audit.py
+
+Q9-16. Okna gospodarcze i niski spadek modułu Utility1. Próbki szkła 10→13 i 12→16, Roslyn OK. FarmWindowsReachReadyDrivingTiles czeka na PlayMode.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ktl-q9-16-s25
