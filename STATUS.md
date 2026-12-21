@@ -9137,3 +9137,6 @@ Dalej: pwsh -File artifacts/codex-ktl-q5-12-s25/compile.ps1
 
 Q5-12. Szew 32 przekroje na każdej stronie PASS. PlayMode sprawdza też 13 odrzuconych drzew.
 Dalej: Get-Content artifacts/codex-ktl-q5-12-s25/after.log
+
+Q5-12. Raport i dowody w artifacts/codex-ktl-q5-12-s25. Integracja i odbiór Q5-19 otwarte.
+Lider po fabryce, Q5-05 i Q5-11: git apply --check artifacts/codex-ktl-q5-12-s25/shore.patch
