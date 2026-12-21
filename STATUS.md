@@ -9123,3 +9123,7 @@ Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-o
 ## codex-ktl-q5-plan-s25 — plan
 Po zajętych 01–07 przygotowano 11 napraw i odbiór 19 z D107 oraz kamerami 21.12.
 Dalej wykonaj cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+## codex-ktl-q5-plan-s25 — kolejka
+Zapisano i sprawdzono 12 task.md oraz kolejność 08–19 w queue.txt. GIS 77/77. Unity tylko w 19 po integracji.
+Dalej wykonaj Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-q5-plan-s25\WYNIKI.md'
