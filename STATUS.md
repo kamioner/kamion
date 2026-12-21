@@ -9131,3 +9131,6 @@ Q5-14 WIP: pytest 77/77, 25 próbek KTL, 27 odcinków, 135 zmienionych tekseli. 
 
 Q6-18 — obejrzano base.png High clear/overcast z Q5-20. Baza cfa4b22bf0 bez 7860f4eb8d, zgłoszono liderowi potrzebę integracji kamer i poprawek lab.
 Dalej: git grep -n profiles_delta_cm -- tools/worldgen
+
+Q6-18 — generator nakładki lab. Po wspólnych przekrojach i korekcie NMT w próbkach pobocza 1548/11880 → 0 i 342/4884 → 0 nie dodatnich prześwitów. Przekrój szwu +1 cm WORKING_VALUE.
+Dalej: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
