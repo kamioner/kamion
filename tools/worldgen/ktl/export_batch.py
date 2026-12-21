@@ -249,6 +249,9 @@ def building_features(rows, bbox):
             storeys = float(storeys) if storeys is not None and str(storeys) not in ("", "None") else None
         except (TypeError, ValueError):
             storeys = None
+        # BDOT numeric nulls may arrive from pyogrio as NaN.
+        if storeys is not None and not math.isfinite(storeys):
+            storeys = None
         height = (storeys * 3.0 + 1.5) if storeys else 6.0  # WORKING_VALUE: jak buildings.py BASE_M
         features.append({
             "id": ident,
