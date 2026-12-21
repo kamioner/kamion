@@ -102,3 +102,16 @@ Rozmiary logiczne w bajtach. Pominięto junctiony, aktywne i chronione katalogi.
 - D:\kamion-wt\codex-ktl-q6-09-s25 — 6751482623 B
 - C:\kamion-wt\codex-ktl-q6-08-s25 — 6741657552 B
 - E:\kamion-wt\codex-ktl-q6-14-s25 — 6751663863 B
+## Osierocone katalogi i cache przed sprzątaniem
+Pozostałość codex-game-triage126-s25 (483346342 B) ma exit=0 i niescaloną gałąź. Zachowano. Drugi katalog poza rejestrem, tile-bialystok-dojlidy-gorne-s25, chroniony.
+- 7158 B  D:\kamion-wt\codex-ktl-q6-09-s25\.pytest_cache
+- 7158 B  D:\kamion-wt\codex-ktl-q7-08-s25\.pytest_cache
+- 3618310879 B  D:\kamion-wt\codex-ktl-q7-08-s25\game\Library
+- 7158 B  E:\kamion-wt\codex-ktl-q6-14-s25\.pytest_cache
+- 7158 B  E:\kamion-wt\codex-ktl-q8-08-s25\.pytest_cache
+- 3613504250 B  E:\kamion-wt\codex-ktl-q8-08-s25\game\Library
+- 7158 B  C:\kamion-wt\codex-ktl-q6-08-s25\.pytest_cache
+- 7158 B  C:\kamion-wt\codex-ktl-q7-09-s25\.pytest_cache
+- 3622122473 B  C:\kamion-wt\codex-ktl-q7-09-s25\game\Library
+- Usunięto 2166912234 B z codex-ktl-q7-08-s25 (Library z pominięciem PackageCache i katalogów z .meta oraz .pytest_cache).
+- Usunięto 2170723828 B z codex-ktl-q7-09-s25 (Library z pominięciem PackageCache i katalogów z .meta oraz .pytest_cache).
