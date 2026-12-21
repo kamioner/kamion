@@ -9106,3 +9106,6 @@ Dalej dla lidera: Get-Content -Encoding utf8 C:\Users\matma\Documents\Claude\kam
 
 KTL Q5-03: 7 v1 w 4034 wpisach i 2 poza migawką. Lista 9 ID w artifacts/codex-ktl-q5-03-s25/ids.txt.
 Dalej: scripts/cli-jobs/wgpy.cmd tools/worldgen/ktl/export_batch.py --check --list-file artifacts/codex-ktl-q5-03-s25/ids.txt
+
+Wyeksportowano 9/9 do artifacts/codex-ktl-q5-03-s25/ktl, 7665065 B, bez zmian archiwum.
+Dalej: dotnet run --project artifacts/codex-ktl-q5-03-s25/probe -- artifacts/codex-ktl-q5-03-s25/ktl
