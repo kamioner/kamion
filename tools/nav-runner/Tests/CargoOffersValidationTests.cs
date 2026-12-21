@@ -193,5 +193,29 @@ namespace NavRunner.Tests
                 Assert.False(catalog.DeliveryAvailable(job, job.tiles[0], _ => true), $"{job.id}: unaccepted offer must not be available");
             }
         }
+
+        [Fact]
+        public void SetCurrentBacktrackPreservesRepeatedS8TileVisit()
+        {
+            var catalog = LoadCatalog();
+            var anchors = LoadAnchors();
+            foreach (var (id, secondVisitIndex, afterIndex) in new[]
+            {
+                ("jezewo-materialy", 19, 20), // s8-11[17] -> s8-12[18] -> s8-11[19] -> dw671-jezewo-01[20]
+                ("jezewo-powrot", 6, 7),      // s8-11[4]  -> s8-12[5]  -> s8-11[6]  -> s8-10[7]
+            })
+            {
+                var job = catalog.Find(id);
+                Assert.NotNull(job);
+                Assert.Equal("s8-11", job.tiles[secondVisitIndex]);
+                var trip = new NavTrip(job, t => anchors.TryGetValue(t, out var a) ? (true, a.ax, a.ay) : (false, 0d, 0d), strict: true);
+                for (int i = 0; i <= afterIndex; i++) trip.SetCurrent(job.tiles[i]);
+                Assert.Equal(afterIndex, trip.Current);
+
+                // Backing up across the seam into s8-11 must land on the second visit, not jump back before s8-12.
+                trip.SetCurrent("s8-11");
+                Assert.Equal(secondVisitIndex, trip.Current);
+            }
+        }
     }
 }
