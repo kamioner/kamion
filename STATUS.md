@@ -9137,3 +9137,4 @@ Q5-20 WIP 6. EditMode 27/27. Knyszyn 10 zamiast 30. Zbieram jazdę mimo błędu 
 Q5-20 WIP 7. 48 par i 10 ujęć dodatkowych, GIS 77/77. Dodano porównanie 20 styków siatki kontaktu. Dalej: pwsh artifacts/q520/lab.ps1 -from 4 (sam PlayMode przez wariant lokalny)
 Q5-20 końcowy NIE. Raport ../../../artifacts/codex-ktl-q5-20-s25/WYNIKI.md. High 48 par + 10 ujęć, 20 styków OK, GIS 77/77, EditMode 27/27, PlayMode 12/14. 110 publikacji >4 ms, 1 klatka >100 ms. 7 kart Q6 w kolejce. Po poprawkach na prywatnym input: pwsh artifacts/q520/lab.ps1
 Q6 odbior 8 po 7/7 exit=0. Rozwiązano konflikty. Dalej git diff --check HEAD^ HEAD
+Q6 odbior 09 po 7/7 exit=0. Rozwiązano konflikty. Dalej git diff --check HEAD^ HEAD
