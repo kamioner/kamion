@@ -93,7 +93,7 @@ namespace Game.UI.Skins.M04
 
         void Language()
         {
-            Get<Label>("data-dostepne-teksty").text = $"Polski   ·   {HudTexts.Circuit1}   ·   {HudTexts.Retarder}";
+            Get<Label>("data-dostepne-teksty").text = "Polski";
             var select = Get<Button>("action-wybierz");
             select.SetEnabled(model.ChooseLanguage != null);
             status.text = "Język tekstów gry: polski";

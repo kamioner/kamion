@@ -1,3 +1,10 @@
+## mistral-teksty-gry-s25 · Teksty widoczne dla gracza (audyt + poprawki)
+
+- Krok 1. Przeczytano `CLAUDE.md`, `docs/owner/AGENT-RULES.md`, `docs/06_GRAFIKA_ANTI_AI_SLOP.md`. Audyt bez Unity: skrypty w `artifacts/mistral-teksty-gry-s25/scan/` (extract*.py, classify.py, stemscan.py, data_scan2.py) przejrzały wszystkie 131 UXML, ~2000 literałów stringów w kodzie runtime (UI/Gameplay/Input/Core/Audio/Platform), zasoby JSON/CSV (`region_catalog.json`, `cargo_trips.authored.json`, `nav_trips.json`, `region_menu.authored.csv`, `gps_manifest.json` — 100 kwestii GPS).
+- Krok 2. Poprawki (4 pliki, tylko teksty wyświetlane; klucze/elementy/zapis bez zmian): `M04/Binder.cs` ekran języka pokazywał `Polski · Obwód 1 · Zwalniacz` (złe stałe) → `Polski`; `TrailerBody.cs` `DisplayNamePl(Empty)` `pusta` → `pusty` (konteksty: „Zestaw: …”, „Rodzaj: …”, „Ładunek”); `Offers.uxml` (dysp+list) `Brak kursów` → `Brak dostępnych kursów` (zgodnie z `DispatchBoard.cs:249`).
+- Krok 3. Testy budżetowe zielone: `test_budget_0221.py test_typology_0238.py test_world_v31.py test_hero_bridge.py` → **77 passed** (log: `artifacts/mistral-teksty-gry-s25/scan/pytest.log`).
+- NASTĘPNY KROK dla lidera: scalenie gałęzi `mistral-teksty-gry-s25`; raport w `artifacts/mistral-teksty-gry-s25/WYNIKI.md` (także kopia w repo głównym).
+
 ## codex-ktl-eksport2-031-s25 · Eksport KTL2 partia 031 (eksport2, wznowienie BLOCKED)
 
 - Krok 2 (eksport — sukces). `retry.py --list-file …\tiles.txt --out F:\kamion-archiwum\ktl-podlasie` (wgpy.cmd, cwd=worktree): **EXIT 0**, `608,57 s`, **91 OK / 8 BLOCKED**, 0 błędów, stderr pusty. Bajty OK: min 376 449 (`podlaskie-105-084`), max 1 473 607 (`podlaskie-105-127`), suma 70 560 547 B, śr. 775 390,6 B, **0 > 2 MB**. BLOCKED bez pustych .ktl: `105-156`, `105-157`, `106-057…062` (nodata + brak NMT dla 105-157/106-057/106-058). Manifest: schema=2, generator=2, library=1, 3452 kafle, wszystkie 91 nasze z zgodnym SHA-256 (sprawdzone też bitowo vs dysk).
