@@ -1,0 +1,42 @@
+        Transform transform=>null;
+        T Own<T>(T v)=>v;
+        Material Surface(string label,Color c)=>throw new NotSupportedException();
+        double area;
+        int count;
+        void PublishStrip(TerrainJobs.Grid grid,int first,Material material)
+        {
+            var w=new TerrainJobs.Writer {grid=grid,vertices=new TerrainJobs.Vertex[600000],indices=new int[2000000]};
+            for(int p=first;p<first+256;p++) w.Patch(p);
+            var vertices=new List<Vector3>();
+            var indices=new List<int>();
+            water.Build(w.vertices.Take(w.vertexCount).Select(v=>v.position).ToArray(),w.indices[..w.indexCount],vertices,indices);
+            count+=indices.Count/3;
+            for(int i=0;i<indices.Count;i+=3)
+            {
+                var a=vertices[indices[i]];
+                var b=vertices[indices[i+1]]-a;
+                var c=vertices[indices[i+2]]-a;
+                double twice=(double)b.z*c.x-(double)b.x*c.z;
+                if(twice<=0) throw new Exception("winding");
+                area+=twice*.5;
+            }
+            Console.WriteLine($"NMT {first} triangles={w.indexCount/3} water={indices.Count/3} vertices={vertices.Count}");
+        }
+        public static GameObject Build(string id,byte[] bytes)=>throw new NotSupportedException();
+        static void Main()
+        {
+            new Game.Tests.KtlWaterTests().IslandAndSharedTileEdgeFollowSlopingTerrain();
+            Console.WriteLine("Island, sloping NMT and shared edge PASS");
+            var tile=new KtlReader.Tile(File.ReadAllBytes(@"F:\kamion-archiwum\ktl-podlasie\podlaskie-121-090.ktl"),2,1,Convert.FromHexString("ea0a11b59bc3365d4f0e3f9c2ea37a21c688fbbcb824d66904b29c50d9e686d4"));
+            var owner=new KtlRoot {baseCm=tile.Info.BaseCm};
+            using var cover=Section(tile,3,out int faces);
+            Require(cover.ReadUInt32()==faces);
+            owner.Rasterize(cover,faces,tile.Info.EastCm,tile.Info.NorthCm,new Color32[Side*Side]);
+            using var terrain=Section(tile,4,out _);
+            owner.Terrain(terrain,null);
+            Console.WriteLine($"rings={owner.water.Area:R} mesh={owner.area:R} perimeter={owner.water.Perimeter:R} triangles={owner.count}");
+            Require(owner.area>0 && Math.Abs(owner.area-owner.water.Area)<=owner.water.Perimeter*.02*Math.Sqrt(2));
+        }
+    }
+}
+

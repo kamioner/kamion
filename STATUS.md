@@ -9125,3 +9125,6 @@ Dalej: dotnet run --project artifacts/codex-ktl-q5-11-s25/check
 
 Q5-11. Łatka na 764a752299 dodaje przecięcie pierścieni z trójkątami NMT, wspólny materiał i odstęp 0,08 m WORKING_VALUE. Brak odbioru.
 Dalej: dotnet run --project artifacts/codex-ktl-q5-11-s25/check
+
+Q5-11. Dodane testy EditMode i PlayMode w łatce, 226558 wierzchołków po deduplikacji, 77 passed. Test wyspy i szwu wykonany offline.
+Dalej: pwsh -File artifacts/codex-ktl-q5-11-s25/offline.ps1
