@@ -9137,3 +9137,6 @@ Dalej: Get-Content artifacts/codex-ktl-q5-06-s25/result.txt
 
 Q5-06. Obejrzane projekcje z obu stron. WYNIKI.md, próbka i dowody dla lidera. Odbiór fizyczny i wizualny otwarty.
 Dalej po integracji 36d11241af: git apply --check artifacts/codex-ktl-q5-06-s25/profiles.patch
+
+Q5-06. Dowody skopiowane, poprawiony koniec audit.py.
+Dalej: git diff --check faf45cbf6a

@@ -148,4 +148,3 @@ for row,p in enumerate((complex(76060220,57676700),complex(76161612,57881500))):
 fig.suptitle("GRF1   /   siatka kontaktu bez NMT   /   projekcja offline")
 fig.tight_layout()
 fig.savefig(out/"geometry.png",dpi=100)
-
