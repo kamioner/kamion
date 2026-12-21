@@ -9119,3 +9119,6 @@ Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-o
 ## codex-ktl-odbior-unity-s25 — NIE
 Raport i trzy karty q5 przekazane do kolejki. Brak aktywacji i pomiarów jazdy.
 Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-odbior-unity-s25\WYNIKI.md'
+
+Q5-06. Brak KtlSurfaces na faf45cbf6a. W 36d11241af normalna liczona osobno dla każdego segmentu. Przy 761620 KTL/NMT 118.175/118.043 m.
+Dalej: scripts\cli-jobs\wgpy.cmd artifacts\codex-ktl-q5-06-s25\audit.py
