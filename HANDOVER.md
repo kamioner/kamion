@@ -529,6 +529,7 @@ aw\derived\<kafel> /MIR` dla każdego przebudowanego kafla; przed reimportem spr
 - 22.11 01:2x (s24) :17 — 4 agentów wznowionych po limicie pracuje.
 - 22.11 :xx (s24) **Scalony monuments-s24 (ADR 0325)**: figura Zygmunta Augusta (2380 tris, kryza/korona/łańcuchy/płaszcz bez rąk — jak rzeźba; twarz toporna, w cieniu ciemna), bruk Placu Czarnieckiego: granit w romby z czerwonymi pasami (krata 2,255 m / 53,75° z ortofoto), tekstury +16,6 MB High; EditMode 1412/0. Kafle NIE synchronizowane (fala 6 przebudowuje bez tego kodu → knyszyn/tykocin do przebudowy po fali). Do usunięcia ręcznie: C:\artifacts\monuments-s24 (rendery Blendera poza repo, blokada zabezpieczeń). Pozostali: regen-wave-6, road-surface, banks-verges.
 - 22.11 :17 (s24) — 3 agentów w toku (fala 6/build #4, road-surface, banks-verges).
+- **21.12 11:50 (lider s25): MASOWY EKSPORT KTL ETAPU 3 SKOŃCZONY.** 42/42 partie eksport2 z exit=0, **3787 kafli .ktl (2,8 GB)** na F:\kamion-archiwum\ktl-podlasie. Mapa (artifacts/lead-s25/mapa-postep.png): sceny 788 + KTL 3787 = 4575/5065 pól (90%). Do zrobienia 487 (głównie pas przy granicy z BY, LT), zlecenie codex-ktl-luki-s25 w toku. Brakują 3 kafle etapu 1–2 (Grajewo).
 - **21.12 11:40 (auto-merge)** scalono 11, pominięto 26 (konflikty).
 - **21.12 11:03 (auto-merge)** scalono 7, pominięto 15 (konflikty).
 - **21.12 10:55 (lider s25):** eksport KTL etapu 3 idzie: 2316 plików .ktl na F:\kamion-archiwum\ktl-podlasie (rano 11). Partie eksport2: 18/42 exit=0, 14 w toku, ostatnie 8 z later-ktl2 przeniesione do kolejek.
