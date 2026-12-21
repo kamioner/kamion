@@ -104,7 +104,7 @@ namespace Game.Tests
                         int lost=0, unloaded=0, steps=0;
                         using var trace=File.CreateText(Path.Combine(Application.temporaryCachePath,
                             FormattableString.Invariant($"{id}-{along:R}-{dir}-drive.csv")));
-                        trace.WriteLine("step,depth,east,north,speed,wheel,contact,Fz");
+                        trace.WriteLine("step,depth,east,north,speed,wheel,contact,Fz,hardpointAlong,hardpointDepth");
                         float Depth() => Vector3.Dot(truck.Body.position-origin,normal)*dir;
                         while (Depth()<1.5f && steps<1000)
                         {
@@ -113,7 +113,10 @@ namespace Game.Tests
                             var pos=scene.transform.InverseTransformPoint(truck.Body.position);
                             foreach (var wheel in truck.Model.Wheels)
                             {
-                                trace.WriteLine(FormattableString.Invariant($"{steps},{Depth():R},{pos.x:R},{pos.z:R},{truck.Body.linearVelocity.magnitude:R},{index++},{wheel.Contact},{wheel.Fz:R}"));
+                                var local=wheel.HardpointLocal;
+                                var hp=truck.Body.position+truck.Body.rotation*new Vector3((float)local.x,(float)local.y,(float)local.z);
+                                var station=along+Vector3.Dot(hp-origin,tangent);
+                                trace.WriteLine(FormattableString.Invariant($"{steps},{Depth():R},{pos.x:R},{pos.z:R},{truck.Body.linearVelocity.magnitude:R},{index++},{wheel.Contact},{wheel.Fz:R},{station:R},{Vector3.Dot(hp-origin,normal):R}"));
                                 if (!wheel.Contact) lost++;
                                 if (!(wheel.Fz>0)) unloaded++;
                             }

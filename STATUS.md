@@ -9138,3 +9138,5 @@ Q6-09 GIS 77/77 w 94,92 s. Migawki Q5-20 przed zmianą zebrane w before.jpg.
 Następny krok: Get-Content artifacts/codex-ktl-q6-09-s25/offline.ps1
 Q6-09 A/B offline Q5-07 + SceneContact z artefaktów, GLB z krawężnikami i dachami. Knyszyn przy ParkingBrake true 0/4, false 4/4 bez strat i Fz≤0. DW 388/273 strat bez hamulca. Bez PhysX.
 Następny krok: Get-Content artifacts/codex-ktl-q6-09-s25/drive-after.log
+Q6-09: CSV zawiera właściciela, warstwę i trójkąt najwyższego trafienia oraz ślad mocowań kół. DW678 straty tylnego lewego już przy starcie z obu stron. Dach i krawężnik nadal liczą się do przekroczeń.
+Następny krok: Get-Content artifacts/codex-ktl-q6-09-s25/loss.txt
