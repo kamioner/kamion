@@ -266,3 +266,6 @@ Dopasowanie po nazwie lokalnej gałęzi i artifacts. Kod różny od zera wymaga 
 - tile-podlaskie-090-138-s25 · exit=0
 - tile-podlaskie-091-136-s25 · exit=0
 - tile-podlaskie-104-151-r2-s25 · exit=0
+
+## Katalogi poza rejestrem
+Usunięto 0. Na D i E brak. Na C zachowano chroniony tile-bialystok-dojlidy-gorne-s25 i codex-game-triage126-s25 (0,483346 GB, exit=0, niescalona gałąź, pozostały m.in. game i scripts).
