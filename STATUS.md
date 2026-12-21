@@ -9127,3 +9127,6 @@ Q5-04. Raport i dowody w artifacts/codex-ktl-q5-04-s25. Lider po integracji a5c8
 
 Q5-16 | Baza 34560b196c zawiera 04–07. KtlSurfaces pomija typ, ID i okap, dach płaski dla wszystkich.
 Dalej: Get-Content tools/worldgen/ktl/footprints.py
+
+Q5-16 | Blender 4.2.16 wygenerował 12 modułów village-1. Próbki mają 41 mieszkalnych i 92 rolnicze, bez danych o dachu.
+Dalej: Get-Content game/Assets/_Project/World/Runtime/Procedural/KtlSurfaces.cs
