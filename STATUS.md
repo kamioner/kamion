@@ -9080,3 +9080,6 @@ Dalej dla lidera przed zbiorczym odbiorem D107: pwsh scripts/unity-slot.ps1 -Acq
 
 - Krok 4 (kontrola offline schema.decode): **ALL PASS** (`verify.log`): podlaskie-099-090 489676 B PASS, podlaskie-098-130 881814 B PASS, podlaskie-098-091 686844 B PASS (podstawiony za wylosowany BLOCKED podlaskie-098-156 — brak .ktl i wpisu w manifeście, nodata:600448). Sekcje 1,2,3,4,5,7, CRC OK, SHA-256 = manifest, bajty = manifest, gen=2 lib=1. Manifest: schema=2, 2770 kafli łącznie (wszystkie partie), library_sha256=ea0a11b59bc3365d…
 - NASTĘPNY KROK: testy budżetowe `wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem WYNIKI.md.
+
+- Krok 5 (testy budżetowe GIS): **77 passed in 120.67 s, rc=0** (`pytest.log`) — test_budget_0221, test_typology_0238, test_world_v31, test_hero_bridge zielone na HEAD z poprawioną biblioteką.
+- NASTĘPNY KROK: WYNIKI.md (OK/BLOCKED, bajty min/max, SHA, czas) do `artifacts/codex-ktl-eksport2-025-s25/WYNIKI.md` w main + kopia do worktree, finalny commit.
