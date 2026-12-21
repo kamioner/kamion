@@ -9140,3 +9140,6 @@ Następny krok: pwsh artifacts/codex-ktl-q6-10-s25/lab.ps1 5
 
 Q6-10 | High 2/2 powiązań w Win64. Na detail-1 pozostała wąska linia. Test LOD obejmuje oba shadery. Wycofano tymczasową sondę.
 Następny krok: pwsh artifacts/codex-ktl-q6-10-s25/check.ps1
+
+Q6-10 | GIS 77/77. PlayMode 0/1 bez Q5-20, 1/1 z poprawką PointRenderer. Detail-1 clear RGB 22,88 → 2,62, cienka linia pozostaje. Dowody artifacts/codex-ktl-q6-10-s25/WYNIKI.md.
+Następny krok po integracji Q5-20 przez lidera: pwsh artifacts/q520/lab.ps1
