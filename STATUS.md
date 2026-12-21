@@ -9140,3 +9140,4 @@ Q6 odbior 8 po 7/7 exit=0. Rozwiązano konflikty. Dalej git diff --check HEAD^ H
 Q6 odbior 09 po 7/7 exit=0. Rozwiązano konflikty. Dalej git diff --check HEAD^ HEAD
 Q6 odbior po 7/7 exit=0. Scalono 887cd1748c^2. Dalej git status -sb i kontrola integracji.
 Q6 odbior po 7/7 exit=0. Scalono codex-ktl-q6-13-s25. Dalej git status -sb i kontrola integracji.
+Q6 odbior 14 po 7/7 exit=0. Rozwiązano konflikty. Dalej git diff --check HEAD^ HEAD

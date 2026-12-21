@@ -141,6 +141,22 @@ namespace TileLab
                     }
                 }
             }
+            if (suffix=="109-078")
+            {
+                // Nearest GRF1 axis and shared FIELD boundary from audit_margins.py.
+                // WORKING_VALUE camera height above the road.
+                Physics.SyncTransforms();
+                Vector3 Ground(float x,float z)
+                {
+                    var origin=go.transform.position+new Vector3(x,centre.y+500,z);
+                    if (!Physics.Raycast(origin,Vector3.down,out var hit,1000,~0,QueryTriggerInteraction.Ignore))
+                        throw new InvalidDataException("Missing margin probe surface "+origin);
+                    return hit.point;
+                }
+                var eye=Ground(-498.378f,675.717f)+Vector3.up*2.5f;
+                var target=Ground(-497.96f,666.52f);
+                yield return Photos(suffix+"-margin",target,eye-target);
+            }
             Destroy(go);
             yield return null;
             if(scene!=0) yield return SceneManager.UnloadSceneAsync(scene);
