@@ -119,6 +119,7 @@ namespace TileLab
         {
             var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions {
                 scenes=scenes, locationPathName=output+"Probe.exe", target=BuildTarget.StandaloneWindows64,
+                extraScriptingDefines=new[] { "KAMION_EXPERIMENTAL_KTL" },
                 options=BuildOptions.CompressWithLz4 });
             if (report.summary.result!=BuildResult.Succeeded) throw new IOException("Build failed");
             string dest=output+"Probe_Data/StreamingAssets/KTLVegetation/";

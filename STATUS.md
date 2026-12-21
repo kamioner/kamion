@@ -9172,3 +9172,6 @@ Następny krok — git merge --no-ff --no-commit codex-ktl-q5-18-s25
 
 KTL integracja q5-18 — Roslyn OK, 16 passed, 1 skipped in 13.87s
 Następny krok — git diff --stat fa8ea8a098 HEAD
+
+KTL integracja — 16 scaleń, LabBuild z flagą eksperymentalną, końcowy Roslyn 14/14, KTL 16 PASS i 1 SKIP (KTL_ARCHIVE), GIS 77/77. Bez Unity.
+Następny krok lidera po przygotowaniu danych Q5-19 — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ktl-q5-19-s25
