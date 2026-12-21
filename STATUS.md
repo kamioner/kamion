@@ -9121,3 +9121,5 @@ Raport i trzy karty q5 przekazane do kolejki. Brak aktywacji i pomiarów jazdy.
 Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-odbior-unity-s25\WYNIKI.md'
 Q5-09: brak KtlRoot na bazie. Q5-04/05 grafika, Q5-06 GRF1 osobno, Q5-07 dwie probki sekcji 4. Lokalna kopia 36d11241af w .qa.
 Dalej: rg Collider .qa/game
+Q5-09: GLB low + GRF1 Q5-07. Knyszyn 7/1024 ponad 2 cm, dodatkowo 12/14. DW678 0/1024.
+Dalej: git show 36d11241af:game/Assets/_Project/World/Runtime/Procedural/KtlSurfaces.cs
