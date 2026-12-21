@@ -6,6 +6,10 @@
 - Krok 2. Run 1 eksportu (export.log, rc=1) padl na kaflu podlaskie-084-125: ValueError: cannot convert NaN to integer w footprints._encode — BDOT LICZBAKONDYGNACJI czytane jako float nan (truthy) -> height_m=NaN. Wynik run 1: 6 OK (084-119..084-124), 5 BLOCKED (084-118 nodata:3, 084-155 nodata:2502494, 084-160/084-161 nmt:N-34-70-B-a-3-2 + nodata, 085-116 nodata:1), crash przed zapisem manifestu.
 - Krok 2b. Poprawka 2 linii w tools/worldgen/ktl/export_batch.py:building_features (identyczna jak partie 012/015/019, commit 854ec5e74f/6433687baf): non-finite lub <=0 storeys = brak atrybutu -> default 6.0 m, height_source=default. Bez zmiany danych zródlowych.
 - Następny krok: test pojedynczego kafla 084-125, potem pelny rerun retry.py na calej liscie 100 kafli (run 2, stdout do export2.log).
+- Krok 3. Run 2 retry.py na pelnej liscie 100 kafli (export2.log, EXIT_CODE=0): **OK=95, BLOCKED=5, bledow 0**, 1297,966 s, 74 069 774 B razem, bajty min 317 935 (085-122) / max 1 323 124 (084-130), over_target=[] (cel ~2 MB/kafel OK). BLOCKED: 084-118 nodata:3, 084-155 nodata:2502494, 084-160+084-161 nmt:N-34-70-B-a-3-2 + nodata, 085-116 nodata:1 — same w logu, bez pustych .ktl.
+- Krok 4. Kontrola 3 kafli (ziarno 20261219+13: 085-082, 085-124, 085-107) przez schema.decode bezposrednio (check_offline.py brak w worktree; C# KtlReader nieuzyty): sekcje 1,2,3,4,5,7 OK, SHA-256 i bajty zgodne z manifest.json — VERIFY PASS (check3.log). Wszystkie 95 OK kafli w manifest.json z zgodnym SHA (check_manifest.log, ALL-MANIFEST PASS). manifest: schema=2 generator=2 library=1 library_sha256=ea0a11b5...; zapis pod lockiem .ktl2-manifest.lock. last-run.json na F: nadpisany przez rownolegla partie — wynik tej partii z export2.log.
+- Krok 5. WYNIKI.md w artifacts/codex-ktl-eksport2-013-s25 (main + kopia w worktree). Zmienione: tools/worldgen/ktl/export_batch.py (+2 linie NaN fix), STATUS.md.
+- Następny krok: testy budżetowe GIS (pytest przez wgpy.cmd): test_budget_0221, test_typology_0238, test_world_v31, test_hero_bridge.
 
 ## tile-dk19-sokolka-12-s25 · DK19 Wasilków – Sokółka, odcinek 12
 
