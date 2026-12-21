@@ -91,6 +91,9 @@ namespace Game.Tests
                                 yield return null;
                                 var scene=levels[l].renderers[0].sharedMaterial;
                                 Assert.AreSame(source.shader,mat.shader);
+                                Assert.AreEqual(north ? new Vector4(-723,116.08f,10,24) : Vector4.zero,
+                                    scene.GetVector("_KtlGrade"));
+                                Assert.AreEqual(Vector4.zero,mat.GetVector("_KtlGrade"));
                                 if(pbr) Assert.AreEqual(scene.GetVector("_Tile"),mat.GetVector("_Tile"));
                                 else Assert.AreEqual(7f,mat.GetFloat("_TileSize"));
                                 var row=(Texture2D)mat.GetTexture("_KtlMasks");

@@ -328,6 +328,7 @@ namespace TileLab
                     seamMaterial.SetTexture("_KtlMasks",seamMasks);
                     seamMaterial.SetVector("_KtlEdge",EdgeProjection(northEdge,false));
                     sceneCopy=new Material(source);
+                    if(northEdge) sceneCopy.SetVector("_KtlGrade",CrossingGrade);
                     sceneCopy.SetTexture("_KtlMasks",seamMasks);
                     sceneCopy.SetVector("_KtlEdge",EdgeProjection(northEdge,true));
                 }

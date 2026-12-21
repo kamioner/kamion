@@ -9191,3 +9191,6 @@ Następny krok: dotnet run --project tests/ktl/seams
 
 Q9-10 · Na cięciu pokrycie z pierścieni sekcji 3, wygaszanie w pierwszej działce i zgodna płaszczyzna oświetlenia na styku. Publikacja wiąże osobne instancje LOD, test PlayMode sprawdza też KtlStages i odczyt GPU. Roslyn OK, PlayMode i PNG UNVERIFIED.
 Następny krok: dotnet run --project tests/ktl/seams
+
+Q9-10 · W GLB DW678 LOD0/1 na 302 m od zachodu 115,56 m, profil kolizji Q8 116,08 m. Parametry istniejącego authored_overrides wspólne z widoczną sceną w forward, depth i shadow. Kompilacja C# OK.
+Następny krok: scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py

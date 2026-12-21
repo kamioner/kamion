@@ -49,6 +49,7 @@ Shader "Kamion/World Surface"
         _Emission ("Emission luminance (cd/m2, linear; street lamp glass)", Color) = (0, 0, 0, 0)
         [Enum(UnityEngine.Rendering.CullMode)] _Cull ("Cull (lamp glass: Off - the generator's glass quad faces up)", Float) = 2
         [Toggle] _GroundMasks ("Terrain ground masks from COLOR_0 (R road distance/20 m, G forest floor, B unmown, A bare soil)", Float) = 0
+        [HideInInspector] _KtlGrade ("Lab crossing x, height and radii", Vector) = (0,0,0,0)
         [HideInInspector] _KtlEdge ("KTL along axis and offset to scene", Vector) = (0,0,0,0)
         [HideInInspector] _KtlMasks ("Shared ground profile", 2D) = "white" {}
         [HideInInspector] _KtlCover ("KTL cover and scene weight", 2D) = "white" {}
@@ -77,8 +78,20 @@ Shader "Kamion/World Surface"
             float4 _SkyOcc;
             float _ArchitecturalGlass;
             float4 _FurnitureDetail;
-            float4 _KtlEdge;
+            float4 _KtlEdge, _KtlGrade;
         CBUFFER_END
+
+        // The lab collider already uses this authored profile (KtlRoot.Grade).
+        // Scene render meshes are GPU-only. Apply it in all three passes.
+        float3 KtlScenePosition(float3 p)
+        {
+            if (_KtlGrade.w > 0)
+            {
+                float d = max(abs(p.x - _KtlGrade.x), abs(p.z + 1024.0));
+                p.y = lerp(_KtlGrade.y, p.y, smoothstep(_KtlGrade.z, _KtlGrade.w, d));
+            }
+            return p;
+        }
         float _KamionStreetLamps, _KamionLampLights, _KamionExposure;
         float _KamionGlassShadowBias;
         #include "KamionLampPools.hlsl"
@@ -222,7 +235,7 @@ Shader "Kamion/World Surface"
                 UNITY_SETUP_INSTANCE_ID(v);
                 UNITY_TRANSFER_INSTANCE_ID(v, o);
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
-                VertexPositionInputs p = GetVertexPositionInputs(v.positionOS.xyz);
+                VertexPositionInputs p = GetVertexPositionInputs(KtlScenePosition(v.positionOS.xyz));
                 o.positionCS = p.positionCS;
                 o.positionWS = p.positionWS;
                 o.normalWS = TransformObjectToWorldNormal(v.normalOS);
@@ -514,7 +527,7 @@ Shader "Kamion/World Surface"
             {
                 UNITY_SETUP_INSTANCE_ID(v);
                 V o;
-                float3 pw = TransformObjectToWorld(v.positionOS.xyz);
+                float3 pw = TransformObjectToWorld(KtlScenePosition(v.positionOS.xyz));
                 float3 nw = TransformObjectToWorldNormal(v.normalOS);
             #if _CASTING_PUNCTUAL_LIGHT_SHADOW
                 float3 ld = normalize(_LightPosition - pw);
@@ -572,9 +585,9 @@ Shader "Kamion/World Surface"
             };
             V DepthVert(A v)
             {
-                UNITY_SETUP_INSTANCE_ID(v); V o; o.positionCS = TransformObjectToHClip(v.positionOS.xyz);
+                UNITY_SETUP_INSTANCE_ID(v); V o; o.positionCS = TransformObjectToHClip(KtlScenePosition(v.positionOS.xyz));
             #if defined(_FAR_RING_CLIP)
-                o.positionWSxz = TransformObjectToWorld(v.positionOS.xyz).xz;
+                o.positionWSxz = TransformObjectToWorld(KtlScenePosition(v.positionOS.xyz)).xz;
                 o.farOwner = KamionFarRingOwner();
             #if defined(_FAR_FACADE)
                 o.wireFade = float2(1.0, v.uv1.y);
