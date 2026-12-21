@@ -9107,3 +9107,6 @@ Dalej dla lidera: Get-Content -Encoding utf8 C:\Users\matma\Documents\Claude\kam
 ## codex-ktl-q5-02-s25
 ADR 0546 i eksport sprawdzone. Player zawsze wyłącza KTL, brak fabryki kończy się MarkMissing.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ktl-q5-02-s25
+
+DrivingLab High przed zmianami, clear i overcast. Unity dopisało metadane Nav poza zakresem.
+Dalej: Get-Content tools/worldgen/ktl/export_batch.py | Select-Object -Skip 455 -First 30
