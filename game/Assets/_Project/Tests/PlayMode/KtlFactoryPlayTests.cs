@@ -12,6 +12,37 @@ namespace Game.Tests
     public sealed class KtlFactoryPlayTests
     {
         [UnityTest]
+        public IEnumerator RuralReloadRecreatesIdenticalMeshes()
+        {
+            const string id="podlaskie-080-080";
+            var file=Path.Combine(System.Environment.GetEnvironmentVariable("KTL_INPUT") ??
+                @"F:\kamion-archiwum\ktl-podlasie",id+".ktl");
+            if (!File.Exists(file)) Assert.Ignore("Set KTL_INPUT to stage 3");
+            var bytes=File.ReadAllBytes(file);
+            var prior=new System.Collections.Generic.Dictionary<string,Vector3[]>();
+            for (int pass=0;pass<2;pass++)
+            {
+                var root=KtlRoot.Build(id,bytes);
+                Mesh mesh=null;
+                try
+                {
+                    foreach (string name in new[]{"Walls","Roofs","Glazing","Doors"})
+                    {
+                        var child=root.transform.Find(name);
+                        Assert.IsNotNull(child,name);
+                        mesh=child.GetComponent<MeshFilter>().sharedMesh;
+                        Assert.Greater(mesh.vertexCount,0);
+                        if (pass==0) prior.Add(name,mesh.vertices);
+                        else CollectionAssert.AreEqual(prior[name],mesh.vertices,name);
+                    }
+                }
+                finally { Object.Destroy(root); }
+                yield return null;
+                yield return null;
+                Assert.IsTrue(mesh==null);
+            }
+        }
+        [UnityTest]
         public IEnumerator MissingFactoryLeavesStreamedSeamClosed()
         {
             const string id="podlaskie-055-095";
