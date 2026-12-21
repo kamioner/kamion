@@ -9112,3 +9112,6 @@ Dalej: dotnet run --project artifacts/codex-ktl-q5-03-s25/probe -- artifacts/cod
 
 KtlReader .NET 9/9, 54 sekcje. Dodano --validate i błąd częściowego eksportu.
 Dalej: scripts/cli-jobs/wgpy.cmd -m pytest tests/gis/test_ktl_seam_q405.py -q
+
+Regresje wersji, braków i częściowego sukcesu, budżety i interop: 81 passed, 1 skipped.
+Dalej: scripts/cli-jobs/wgpy.cmd tools/worldgen/ktl/export_batch.py --validate --out artifacts/private-4036
