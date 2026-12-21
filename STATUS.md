@@ -1,3 +1,10 @@
+## helium-ocena-obrazow-ktl-s25 · Krytyczna ocena wizualna etapu 3 (KTL Q8)
+
+- Krok 1. Przeczytano `CLAUDE.md`, `docs/owner/AGENT-RULES.md`, `docs/06_GRAFIKA_ANTI_AI_SLOP.md` i `artifacts/codex-audyt-helium-s25/WYNIKI.md`. Gałąź `helium-ocena-obrazow-ktl-s25` (`d3dbf97f6c`, czyste drzewo, bez zmian w kodzie i bez Unity/`build_world`).
+- Krok 2. Obejrzano **66/66 PNG** z `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-q8-odbior-s25` (6 arkuszy zbiorczych + 36 `photos/` + 24 `seams/`, warianty `clear` i `overcast`). Werdykt bramki `docs/06` §5: **FAIL**.
+- Krok 3. Zweryfikowano przyczyny w kodzie worktree (`KtlCover.cs`, `KtlRoot.cs`, `KtlSurfaces.cs`, `KtlWater.cs`, `KtlMargins.cs`, `KtlForest.cs`, `KtlPoints.cs`, `Village.cs`, `VillageModules.cs`, `JunctionJobs.cs`, `WorldInstances.cs`, `parcels.py`) i `git diff d54f9a66a8..HEAD` (Q9-10 `bc4d8ac958` i Q9-14 `2cedc849af` scalone jako offline/wizualnie `UNVERIFIED`, Q9-16 w toku). Zapisano `WYNIKI.md` (TOP 12 najgorszych rzeczy) w worktree i w `C:\Users\matma\Documents\Claude\kamion\artifacts\helium-ocena-obrazow-ktl-s25\WYNIKI.md`.
+- NASTĘPNY KROK dla lidera: `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\helium-ocena-obrazow-ktl-s25\WYNIKI.md` (oraz przeprowadzić odbiór wizualny `codex-ktl-q9-odbior-s25` i otworzyć karty dla skośnych pasm `090-108`/`092-092`, geometrii skrzyżowań `detail-4`, materiałów PBR pól/dróg/wsi/wody oraz HLOD koron lasu).
+
 ## codex-ktl-eksport2-031-s25 · Eksport KTL2 partia 031 (eksport2, wznowienie BLOCKED)
 
 - Krok 2 (eksport — sukces). `retry.py --list-file …\tiles.txt --out F:\kamion-archiwum\ktl-podlasie` (wgpy.cmd, cwd=worktree): **EXIT 0**, `608,57 s`, **91 OK / 8 BLOCKED**, 0 błędów, stderr pusty. Bajty OK: min 376 449 (`podlaskie-105-084`), max 1 473 607 (`podlaskie-105-127`), suma 70 560 547 B, śr. 775 390,6 B, **0 > 2 MB**. BLOCKED bez pustych .ktl: `105-156`, `105-157`, `106-057…062` (nodata + brak NMT dla 105-157/106-057/106-058). Manifest: schema=2, generator=2, library=1, 3452 kafle, wszystkie 91 nasze z zgodnym SHA-256 (sprawdzone też bitowo vs dysk).
