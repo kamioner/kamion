@@ -9136,3 +9136,15 @@ Q5-20 WIP 5. Pierwsze 48 par High, 6 Ready, 30 przekroczeń Knyszyn. Sprawdzam d
 Q5-20 WIP 6. EditMode 27/27. Knyszyn 10 zamiast 30. Zbieram jazdę mimo błędu statycznego oraz kadry z drogi. Dalej: pwsh artifacts/q520/lab.ps1 -from 4
 Q5-20 WIP 7. 48 par i 10 ujęć dodatkowych, GIS 77/77. Dodano porównanie 20 styków siatki kontaktu. Dalej: pwsh artifacts/q520/lab.ps1 -from 4 (sam PlayMode przez wariant lokalny)
 Q5-20 końcowy NIE. Raport ../../../artifacts/codex-ktl-q5-20-s25/WYNIKI.md. High 48 par + 10 ujęć, 20 styków OK, GIS 77/77, EditMode 27/27, PlayMode 12/14. 110 publikacji >4 ms, 1 klatka >100 ms. 7 kart Q6 w kolejce. Po poprawkach na prywatnym input: pwsh artifacts/q520/lab.ps1
+
+Q7-18 lab. Odtworzenie odbioru 6d894950cb przez lab.patch. Q6 zapisał dwa z sześciu profili trasy.
+Następnie scripts/cli-jobs/wgpy.cmd artifacts/codex-ktl-q7-18-s25/stage.py (PYTHONPATH z lz4).
+
+Q7-18. Zachowano profile Q5 poza korektą, dodano profil 109-078. Próbki pobocza ≤0 cm 1361 → 0.
+Następnie scripts/cli-jobs/wgpy.cmd artifacts/codex-ktl-q7-18-s25/stage.py --final
+
+Q7-18. Win64 Probe, 28/28 EditMode, 13/15 PlayMode (Dw678, Knyszyn), 802 kroki. PNG obejrzane, szczelina znikła. Slot oddany.
+Następnie scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+Q7-18. GIS 77/77, kamery 6/6, raport i final/manifest.json w dowodach. Otwarte Dw678 i Knyszyn.
+Lider po przygotowaniu final i lab.patch zgodnie z WYNIKI.md — pwsh artifacts/codex-ktl-q7-18-s25/lab.ps1

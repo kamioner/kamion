@@ -133,6 +133,15 @@ namespace TileLab
                         }
                         if (best<float.PositiveInfinity)
                         {
+                            // Q5-20 road.txt, world coordinates at the recorded precision.
+                            switch(suffix)
+                            {
+                                case "109-078": eye=new Vector3(745.07f, 190.99f, 723.75f); target=new Vector3(766.68f, 185.74f, 196.84f); break;
+                                case "082-085": eye=new Vector3(685.60f, 153.28f, -242.97f); target=new Vector3(668.24f, 150.03f, -232.88f); break;
+                                case "087-063": eye=new Vector3(872.41f, 165.27f, 1009.82f); target=new Vector3(778.08f, 160.34f, 995.92f); break;
+                                case "080-080": eye=new Vector3(148.06f, 154.48f, 565.17f); target=new Vector3(150.04f, 151.20f, 575.16f); break;
+                                case "121-090": eye=new Vector3(96.57f, 149.72f, 98.36f); target=new Vector3(0.00f, 142.91f, 0.00f); break;
+                            }
                             int first=shots.Count;
                             yield return Photos(suffix+"-road",target,eye-target);
                             File.AppendAllLines(Path.Combine(folder,"road.txt"),shots.GetRange(first,shots.Count-first));
@@ -140,6 +149,22 @@ namespace TileLab
                         }
                     }
                 }
+            }
+            if (suffix=="109-078")
+            {
+                // Nearest GRF1 axis and shared FIELD boundary from audit_margins.py.
+                // WORKING_VALUE camera height above the road.
+                Physics.SyncTransforms();
+                Vector3 Ground(float x,float z)
+                {
+                    var origin=go.transform.position+new Vector3(x,centre.y+500,z);
+                    if (!Physics.Raycast(origin,Vector3.down,out var hit,1000,~0,QueryTriggerInteraction.Ignore))
+                        throw new InvalidDataException("Missing margin probe surface "+origin);
+                    return hit.point;
+                }
+                var eye=Ground(-498.378f,675.717f)+Vector3.up*2.5f;
+                var target=Ground(-497.96f,666.52f);
+                yield return Photos(suffix+"-margin",target,eye-target);
             }
             Destroy(go);
             yield return null;
@@ -271,9 +296,14 @@ namespace TileLab
             cam.transform.position=new Vector3(0,130,0);
             for(int i=0;i<90;i++) { yield return null; Sample(); }
             using var gc=Unity.Profiling.ProfilerRecorder.StartNew(Unity.Profiling.ProfilerCategory.Memory,"GC Allocated In Frame");
+            int collections=GC.CollectionCount(0);
+            long mainBytes=GC.GetAllocatedBytesForCurrentThread();
+            int slowFrames=0;
+            bool finished=false;
             var checkedTiles=new HashSet<int>();
             var contacts=new List<string>{"retired,current,old_hit,live_hit"};
             double start=Time.realtimeSinceStartupAsDouble;
+            double deadline=start+120; // WORKING_VALUE seconds
             // WORKING_VALUE accelerated camera path. Wait 80 m before an unready boundary.
             for(int distance=0;distance<=12288;)
             {
@@ -304,23 +334,28 @@ namespace TileLab
                 double now=Time.realtimeSinceStartupAsDouble;
                 long bytes=UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong();
                 frames.Add(((now-start)*1000,bytes,gc.Valid && gc.Count>0 ? gc.LastValue : -1,stream.Policy.Current,next,state));
+                if (now-start>.1) slowFrames++;
                 start=now;
                 bool stopped=distance>=next*2048-1104 && state!=TileState.Ready;
                 Sample(stopped,stopped ? frames[frames.Count-1].ms : 0);
                 if(!stopped) distance+=8;
-                if(stream.Policy.IsUnavailable(next)) break;
+                finished=distance>12288;
+                if(now>=deadline || stream.Policy.IsUnavailable(next)) break;
             }
             for(int i=0;i<600 && stream.Policy.Current!=6;i++) { yield return null; Sample(); }
             if (!inspect)
             {
+                mainBytes=GC.GetAllocatedBytesForCurrentThread()-mainBytes;
+                collections=GC.CollectionCount(0)-collections;
                 double peak=0,wait=0;
-                int hitches=0,holds=0;
+                int hitches=0,holds=0,overBudget=0;
                 using var output=File.CreateText(Path.Combine(folder,"publication.csv"));
                 output.WriteLine("frame,publication_ms,stopped,wait_ms");
                 foreach(var f in publication)
                 {
                     output.WriteLine(FormattableString.Invariant($"{f.frame},{f.ms:F6},{f.stopped},{f.wait:F4}"));
                     peak=Math.Max(peak,f.ms);
+                    if(f.ms>KtlFrame.LimitMs) overBudget++;
                     if(f.ms>100) hitches++;
                     if(f.stopped) holds++;
                     wait+=f.wait;
@@ -328,10 +363,10 @@ namespace TileLab
                 using var times=File.CreateText(Path.Combine(folder,"ready.csv"));
                 times.WriteLine("tile,load_to_ready_ms");
                 foreach(var t in latency) times.WriteLine(FormattableString.Invariant($"{t.id},{t.ms:F4}"));
-                bool pass=peak>0 && peak<=KtlFrame.LimitMs && hitches==0 && ready.Count==6 &&
+                bool pass=finished && slowFrames==0 && peak>0 && peak<=KtlFrame.LimitMs && hitches==0 && ready.Count==6 &&
                     latency.Count==6 && stream.UnloadCount==5 && stream.Policy.Current==6;
                 File.WriteAllText(Path.Combine(folder,"gate.txt"),FormattableString.Invariant(
-                    $"pass={pass} max_ms={peak:F6} over100={hitches} stopped_frames={holds} wait_ms={wait:F4}"));
+                    $"pass={pass} max_ms={peak:F6} over100={hitches} stopped_frames={holds} wait_ms={wait:F4} over_budget={overBudget} drive_over100={slowFrames} finished={finished} gc0={collections} main_alloc_bytes={mainBytes}"));
             }
             if(inspect) File.WriteAllLines(Path.Combine(folder,"unload.csv"),contacts);
             if(inspect) File.WriteAllLines(Path.Combine(folder,"cameras.txt"),shots);

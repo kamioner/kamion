@@ -78,7 +78,7 @@ namespace TileLab
                 while (!job.IsCompleted) yield return null;
             }
             finally { job.Complete(); }
-            var batches=new Geometry[8];
+            var batches=new List<Geometry>[8];
             for (int index=0;index<tris.Length;index++)
             {
                 if ((index & 2047)==2047) yield return null; // WORKING_VALUE
@@ -89,19 +89,23 @@ namespace TileLab
                     Vector3 a=verts[t.A].Position, b=verts[t.B].Position, c=verts[t.C].Position;
                     if ((double)(b.x-a.x)*(c.z-a.z)==(double)(b.z-a.z)*(c.x-a.x)) continue;
                 }
-                var g=batches[t.Material] ??= new Geometry();
+                // Building triangles own their vertices, so cuts preserve normals and UVs.
+                var chunks=batches[t.Material] ??= new List<Geometry>();
+                if (chunks.Count==0 || chunks[chunks.Count-1].points.Count>=3*1024) // WORKING_VALUE
+                    chunks.Add(new Geometry());
+                var g=chunks[chunks.Count-1];
                 Add(t.A); Add(t.B); Add(t.C);
                 void Add(int k) { g.indices.Add(g.points.Count); g.points.Add(verts[k].Position); }
             }
             Require((batches[0] ?? batches[4] ?? batches[5] ?? batches[6])!=null &&
                     (batches[1] ?? batches[7])!=null);
-            var solids=new List<(Geometry part,Material material)>();
+            var outputs=new List<(Geometry part,Material material,bool solid)>();
             bool wall=false;
             void Emit(int slot,string label,Color color,bool solid=true)
             {
                 if (batches[slot]==null) return;
-                if (solid) solids.Add((batches[slot],Surface(label,color)));
-                else Publish(batches[slot],Surface(label,color));
+                var material=Surface(label,color);
+                foreach (var chunk in batches[slot]) outputs.Add((chunk,material,solid));
             }
             // Preserve the first wall and roof names used by streaming probes.
             void Wall(int slot,string label,Color color)
@@ -118,8 +122,18 @@ namespace TileLab
             Emit(7,batches[1]==null ? "Roofs" : "Slate",new Color(.32f,.34f,.35f),false);
             Emit(2,"Glazing",new Color(.19f,.24f,.26f));
             Emit(3,"Doors",new Color(.27f,.23f,.18f));
-            foreach (var item in solids)
-                foreach (var step in Solid(item.part,item.material)) yield return step;
+            foreach (var item in outputs)
+            {
+                if (item.solid)
+                {
+                    foreach (var step in Solid(item.part,item.material)) yield return step;
+                }
+                else
+                {
+                    Publish(item.part,item.material);
+                    yield return null;
+                }
+            }
         }
 
         // Legacy GRF1 without profiles. WORKING_VALUE widths, gravel, NMT clearance and spacing.
@@ -178,7 +192,7 @@ namespace TileLab
                     var current=new Vector3[5];
                     for (int j=0;j<=steps;j++)
                     {
-                        if (++stations%512==0) yield return null; // WORKING_VALUE
+                        if (++stations%128==0) yield return null; // WORKING_VALUE
                         var v=Vector2.Lerp(a,b,j/(float)steps);
                         var row=rows==null ? null : Arr(rows[j]);
                         Require(row==null || row.Count==5);
@@ -234,6 +248,7 @@ namespace TileLab
             yield return null;
             var contactMesh=contact.PrepareMesh();
             Require(contactMesh);
+            yield return null;
             foreach (var step in Cook(contactMesh)) yield return step;
             yield return null;
             contact.Attach(gameObject,Array.Empty<BoxCollider>(),Vector3.zero,0);
@@ -257,7 +272,9 @@ namespace TileLab
                 }
                 foreach (var step in Solid(lips,Surface("Seam gravel",new Color(.50f,.46f,.40f)))) yield return step;
             }
+            yield return null;
             var junctions=new Geometry();
+            int aprons=0;
             foreach (var pair in nodes)
             {
                 if (pair.Value.degree<3) continue;
@@ -272,6 +289,7 @@ namespace TileLab
                 }
                 for (int k=0;k<16;k++) contour.Add(new JunctionJobs.Edge { A=At(k), B=At((k+1)%16) });
                 junctions.Junction(contour);
+                if (++aprons%16==0) yield return null; // WORKING_VALUE
             }
             foreach (var step in Solid(junctions,asphalt)) yield return step;
         }

@@ -39,7 +39,7 @@ namespace Game.World
                 throw new InvalidDataException("Unexpected scene "+scene.regionId);
             Physics.SyncTransforms();
             int misses=0, failed=0, count=0;
-            csv.WriteLine("along,sceneTerrain,ktlTerrain,sceneTop,ktlTop,sceneCollider,ktlCollider");
+            csv.WriteLine("along,sceneTerrain,ktlTerrain,sceneTop,ktlTop,sceneCollider,ktlCollider,sceneOwner,ktlOwner,sceneLayer,ktlLayer,sceneTriangle,ktlTriangle");
             foreach (float s in Stations(id))
             {
                 var a=Hit(s,.05f);
@@ -50,15 +50,17 @@ namespace Game.World
                 if (axis && (!a.road || !b.road)) misses++;
                 else if (a.name==null || b.name==null || float.IsNaN(a.ground) || float.IsNaN(b.ground)) misses++;
                 else if (!Pass(a.top,b.top) || !Pass(a.ground,b.ground)) failed++;
-                csv.WriteLine(FormattableString.Invariant($"{s:R},{a.ground:R},{b.ground:R},{a.top:R},{b.top:R},{a.name},{b.name}"));
+                csv.WriteLine(FormattableString.Invariant($"{s:R},{a.ground:R},{b.ground:R},{a.top:R},{b.top:R},{a.name},{b.name},{a.region},{b.region},{a.layer},{b.layer},{a.triangle},{b.triangle}"));
             }
             if (misses+failed!=0)
                 throw new InvalidDataException($"{id} pairs={count} missed={misses} over2cm={failed}");
 
-            (float ground,float top,string name,bool road) Hit(float s,float depth)
+            (float ground,float top,string name,bool road,string region,int layer,int triangle) Hit(float s,float depth)
             {
                 float ground=float.NaN, top=float.NegativeInfinity;
                 string name=null;
+                string region=null;
+                int layer=-1, triangle=-1;
                 bool road=false;
                 var origin=scene.transform.TransformPoint(Point(id,s,depth));
                 foreach (var hit in Physics.RaycastAll(origin,Vector3.down,1000,~0,QueryTriggerInteraction.Ignore))
@@ -72,10 +74,14 @@ namespace Game.World
                     if (h<=top) continue;
                     top=h;
                     name=c.name;
-                    road=depth>0 ? owner==scene && name.StartsWith("col_",StringComparison.Ordinal)
-                        && name!="col_terrain" : owner==tile && c.gameObject==tile.gameObject;
+                    region=owner.regionId;
+                    layer=c.gameObject.layer;
+                    triangle=hit.triangleIndex;
+                    // Keep the raw highest hit even for roofs and kerbs. Neither can prove road continuity.
+                    road=depth>0 ? Streaming.EdgeClosureRules.HeightPriority(name,owner==scene,hit.normal.y)==2
+                        : owner==tile && c.gameObject==tile.gameObject;
                 }
-                return (ground,top,name,road);
+                return (ground,top,name,road,region,layer,triangle);
             }
         }
     }
