@@ -108,7 +108,8 @@ namespace TileLab
             public ushort[] samples;
             public int low, baseCm, edges, houses, instances;
             public double east, north;
-            public BinaryReader roads, buildings, points, cover;
+            public List<object> axes;
+            public BinaryReader buildings, points, cover;
             public int faces;
             public long eastCm,northCm;
 
@@ -127,7 +128,9 @@ namespace TileLab
                 cover=Section(tile,3,out faces);
                 eastCm=tile.Info.EastCm;
                 northCm=tile.Info.NorthCm;
-                roads=Section(tile,1,out edges);
+                using var roads=Section(tile,1,out edges);
+                axes=Arr(Json(roads,"GRF1")["edges"]);
+                Require(axes.Count==edges);
                 buildings=Section(tile,2,out houses);
                 points=Section(tile,5,out instances);
             }
@@ -235,7 +238,7 @@ namespace TileLab
                 root.anchorZ=input.baseCm/100d;
                 owner.heights=input;
                 foreach (var step in owner.Terrain(input,staged)) yield return step;
-                foreach (var step in owner.Roads(input.roads,input.edges)) yield return step;
+                foreach (var step in owner.Roads(input.axes)) yield return step;
                 yield return null;
                 foreach (var step in owner.Buildings(input.buildings,input.houses)) yield return step;
                 yield return null;
@@ -249,7 +252,6 @@ namespace TileLab
             finally
             {
                 input.cover.Dispose();
-                input.roads.Dispose();
                 input.buildings.Dispose();
                 input.points.Dispose();
                 if (!transferred)
@@ -276,7 +278,7 @@ namespace TileLab
             var grid=new TerrainJobs.Grid { steps=sizes, offsets=starts, samples=samples,
                 columns=32, rows=32, unitsPerMetre=1, northWest=new Vector3(-1024,input.low*.01f,1024) };
             Material material=null;
-            foreach (var item in CoverMaterial(input.cover,input.faces,input.eastCm,input.northCm))
+            foreach (var item in CoverMaterial(input.cover,input.faces,input.eastCm,input.northCm,input.axes))
             {
                 if (item) material=item;
                 yield return null;

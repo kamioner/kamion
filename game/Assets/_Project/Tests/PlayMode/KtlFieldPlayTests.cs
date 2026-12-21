@@ -15,6 +15,12 @@ namespace Game.Tests
             using var sha=System.Security.Cryptography.SHA256.Create();
             var hash=sha.ComputeHash(System.Text.Encoding.ASCII.GetBytes("ktl-library-1"));
             var tile=new KtlReader.Tile(bytes,2,1,hash);
+            var road=0;
+            while(tile[road].Type!=1) road++;
+            var data=new byte[tile[road].RawBytes];
+            tile.Read(road,data);
+            var axes=Game.World.Import.MiniJson.Arr(Game.World.Import.MiniJson.Obj(
+                Game.World.Import.MiniJson.Parse(System.Text.Encoding.UTF8.GetString(data,4,data.Length-4)))["edges"]);
             for(int i=0;i<tile.Info.SectionCount;i++)
             {
                 if(tile[i].Type!=3) continue;
@@ -22,7 +28,7 @@ namespace Game.Tests
                 tile.Read(i,raw);
                 using var input=new BinaryReader(new MemoryStream(raw));
                 Assert.AreEqual(tile[i].Count,input.ReadInt32());
-                return KtlProbeMethods.Call<Color32[]>("CoverPixels",input,tile[i].Count,tile.Info.EastCm,tile.Info.NorthCm,true);
+                return KtlProbeMethods.Call<Color32[]>("CoverPixels",input,tile[i].Count,tile.Info.EastCm,tile.Info.NorthCm,true,axes);
             }
             throw new InvalidDataException("Missing section 3");
         }

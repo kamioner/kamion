@@ -83,12 +83,9 @@ namespace TileLab
         }
 
         // GRF1 provides axes only. WORKING_VALUE widths, gravel, NMT clearance and spacing.
-        IEnumerable<GameObject> Roads(BinaryReader r,int count)
+        IEnumerable<GameObject> Roads(List<object> edges)
         {
-            var graph=Json(r,"GRF1");
-            var edges=Arr(graph["edges"]);
-            Require(edges.Count==count);
-            if (count==0) yield break;
+            if (edges.Count==0) yield break;
             var pavement=new Geometry();
             var gravel=new Geometry();
             var parts=new List<ContactStrip.Part>();
@@ -99,9 +96,7 @@ namespace TileLab
                 var edge=Obj(item);
                 var coords=Arr(edge["coords_cm4"]);
                 Require(coords.Count>=2);
-                float half=Str(edge["highway"]) switch {
-                    "primary" or "trunk" or "motorway" => 3.5f,
-                    "service" or "track" => 1.75f, _ => 3f };
+                float half=KtlMargins.HalfWidth(Str(edge["highway"]));
                 var side=new RoadJobs.Side { halfWidth=half,laneWidth=half,gravel=.75f,gravelGrade=-.05f };
                 var profiles=edge.TryGetValue("profiles_delta_cm",out var value) ? Arr(value) : null;
                 int segment=0;

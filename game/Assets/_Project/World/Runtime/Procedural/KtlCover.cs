@@ -225,7 +225,7 @@ namespace TileLab
         }
 
 
-        IEnumerable<Material> CoverMaterial(BinaryReader r, int count, long eastCm, long northCm)
+        IEnumerable<Material> CoverMaterial(BinaryReader r, int count, long eastCm, long northCm,List<object> roads)
         {
             Require(count > 0 && r.ReadUInt32() == count);
             var map = Own(new Texture2D(Side,Side,TextureFormat.RGBA32,true) {
@@ -238,7 +238,7 @@ namespace TileLab
             var pixels = System.Buffers.ArrayPool<Color32>.Shared.Rent(Side*Side);
             try
             {
-                foreach (var step in Rasterize(r,count,eastCm,northCm,pixels,faces,north,water,true)) yield return step;
+                foreach (var step in Rasterize(r,count,eastCm,northCm,pixels,faces,north,water,true,roads)) yield return step;
                 yield return null;
                 if(faces!=null) SetWeights(pixels,faces,north);
                 map.SetPixelData(pixels,0);
@@ -255,20 +255,22 @@ namespace TileLab
             yield return material;
         }
 
-        public static Color32[] CoverPixels(BinaryReader r,int count,long eastCm,long northCm,bool banks)
+        public static Color32[] CoverPixels(BinaryReader r,int count,long eastCm,long northCm,bool banks,List<object> roads)
         {
             var pixels=new Color32[Side*Side];
-            foreach (var _ in Rasterize(r,count,eastCm,northCm,pixels,null,false,new KtlWater(),banks)) {}
+            foreach (var _ in Rasterize(r,count,eastCm,northCm,pixels,null,false,new KtlWater(),banks,roads)) {}
             return pixels;
         }
 
-        static IEnumerable<Material> Rasterize(BinaryReader r,int count,long eastCm,long northCm,Color32[] pixels,int[] faces,bool northEdge,KtlWater water,bool banks)
+        static IEnumerable<Material> Rasterize(BinaryReader r,int count,long eastCm,long northCm,Color32[] pixels,int[] faces,bool northEdge,KtlWater water,bool banks,List<object> roads)
         {
             // Absolute phase across all tile and strip boundaries.
             int east=checked((int)(eastCm/200)), north=checked((int)(northCm/200));
             var rows = new List<double>[Side];
             Array.Clear(pixels,0,Side*Side);
             int filled = 0, batch=0;
+            var margins=roads==null ? null : new KtlMargins();
+            var kinds=roads==null ? null : new byte[Side*Side];
             for (int face=0; face<count; face++)
             {
                 ulong source = r.ReadUInt64();
@@ -294,6 +296,7 @@ namespace TileLab
                         int u=i==n ? firstX : r.ReadUInt16();
                         int v=i==n ? firstY : r.ReadUInt16();
                         Require(u<=51200 && v<=51200 && x<=51200 && y<=51200);
+                        if (kind==1) margins?.Add(source,x,y,u,v);
                         if (kind==5) water.Edge(x,y,u,v);
                         int a=x, b=y;
                         x=u; y=v;
@@ -322,6 +325,7 @@ namespace TileLab
                         if(faces!=null && (northEdge ? j>=Side-Band : end>Side-Band))
                             for(int x=northEdge ? start : Math.Max(start,Side-Band); x<end; x++)
                                 faces[(northEdge ? x : j)*Band+Side-1-(northEdge ? j : x)]=face;
+                        if (kinds!=null) Array.Fill(kinds,kind,j*Side+start,end-start);
                         filled+=end-start;
                         if (kind==1)
                         {
@@ -342,6 +346,8 @@ namespace TileLab
             }
             End(r);
             Require(filled==Side*Side);
+            margins?.Trace();
+            margins?.Paint(pixels,kinds,roads);
             // WORKING_VALUE damp soil beneath the opaque surface and across the bank.
             // Avoid a second blue outline from the lower resolution cover mip chain.
             if (banks && !water.Empty)

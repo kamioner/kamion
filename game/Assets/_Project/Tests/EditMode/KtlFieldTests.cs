@@ -29,7 +29,7 @@ namespace Game.Tests
             Ring(125,175,975,575);
             if(split) { Face(1,1); Ring(25600,0,51200,51200); }
             stream.Position=0;
-            var map=KtlProbeMethods.Call<Color32[]>("CoverPixels",new BinaryReader(stream),split ? 3 : 2,60000000L,50000000L,false);
+            var map=KtlProbeMethods.Call<Color32[]>("CoverPixels",new BinaryReader(stream),split ? 3 : 2,60000000L,50000000L,false,null);
             return map;
         }
 
