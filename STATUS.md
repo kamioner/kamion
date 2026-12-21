@@ -9127,3 +9127,6 @@ Q5-04. Raport i dowody w artifacts/codex-ktl-q5-04-s25. Lider po integracji a5c8
 
 KTL integracja fabryka — Roslyn OK, 13 passed, 1 skipped in 10.36s
 Następny krok — git merge --no-ff --no-commit codex-ktl-q4-08-s25
+
+KTL integracja q4-08 — Roslyn OK, 13 passed, 1 skipped in 9.12s
+Następny krok — git merge --no-ff --no-commit codex-ktl-20-ktl_gate-s25
