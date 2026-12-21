@@ -549,7 +549,13 @@ def main(argv=None):
         preload_osm(ready_boxes)
     for tile in pending:
         started = time.perf_counter()
-        blob, report = export_tile(tile)
+        try:
+            blob, report = export_tile(tile)
+        except (ValueError, RuntimeError) as exc:
+            info = {"tile": tile, "ready": False, "reasons": [f"{type(exc).__name__}:{exc}"]}
+            blocked.append(info)
+            print(f"BLOCKED {tile} {info['reasons']}", flush=True)
+            continue
         target = args.out / f"{tile}.ktl"
         target.write_bytes(blob)
         report["seconds"] = round(time.perf_counter() - started, 3)
