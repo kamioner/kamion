@@ -9124,3 +9124,4 @@ Q5-08. Porcje NMT, Jobs, aktywacja, licznik i bramka przejazdu w publication.pat
 Q5-08. Testy EditMode i PlayMode oraz telemetria skompilowane offline. Dalej git apply --check -p2 --directory=artifacts/check08/base artifacts/codex-ktl-q5-08-s25/publication.patch
 Q5-08. Cooking pasa kontaktu w Job, 6 prób rzeczywistych, 6 anulowań i 6 uszkodzeń OK. GIS 77/77. Dalej Get-Content artifacts/codex-ktl-q5-08-s25/offline.log
 Q5-08. Wariant Q5-05 + Q5-06 z porcjami pokrycia kompiluje się, próbka 6/6. Dalej git apply --check --directory=artifacts/check08/pre artifacts/codex-ktl-q5-08-s25/cover-profiles.patch
+Q5-08. WYNIKI.md i dowody gotowe, odbiór otwarty. Dalej Get-Content artifacts/codex-ktl-q5-08-s25/WYNIKI.md
