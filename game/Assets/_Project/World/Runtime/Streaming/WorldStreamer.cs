@@ -1109,7 +1109,7 @@ namespace Game.World.Streaming
             }
             if (t.ktl)
             {
-                if (t.root != null) Destroy(t.root.gameObject);
+                if (t.root != null) ReleaseKtl(t.root.gameObject);
                 ObserveKtlRead(t);
                 t.ktl = false;
                 t.ktlFailed = false;
@@ -1668,6 +1668,25 @@ namespace Game.World.Streaming
             catch (System.Exception ex) { Debug.LogException(ex); return false; }
         }
 
+        internal static void ReleaseKtl(GameObject go)
+        {
+            go.SetActive(false);
+            if (Application.isPlaying) Destroy(go);
+            else DestroyImmediate(go);
+        }
+
+        static bool CompleteKtl(GameObject go)
+        {
+            if (go == null) return false;
+            static bool Usable(Mesh m) => m != null && m.vertexCount >= 3 && m.subMeshCount > 0 &&
+                m.GetTopology(0) == MeshTopology.Triangles && m.GetIndexCount(0) >= 3;
+            var renderer = go.GetComponentInChildren<MeshRenderer>(true);
+            var collider = go.GetComponentInChildren<MeshCollider>(true);
+            return renderer != null && renderer.enabled && renderer.sharedMaterial != null &&
+                renderer.TryGetComponent(out MeshFilter filter) && Usable(filter.sharedMesh) &&
+                collider != null && collider.enabled && !collider.isTrigger && Usable(collider.sharedMesh);
+        }
+
         void FailKtl(Tile t, System.Exception error)
         {
             t.ktlFailed = true;
@@ -1755,13 +1774,18 @@ namespace Game.World.Streaming
                 if (!KtlEnabled || KtlRootFactory == null)
                     throw new System.InvalidOperationException("KTL factory unavailable");
                 go = KtlRootFactory(region, bytes);
-                if (go == null || go.GetComponentInChildren<Renderer>(true) == null ||
-                    go.GetComponentInChildren<Collider>(true) == null)
+                // A factory callback can synchronously retire this request.
+                if (!t.ktl || Policy.StateOf(t.index) != TileState.Loading || t.ktlRead != null)
+                {
+                    if (go != null) ReleaseKtl(go);
+                    return;
+                }
+                if (!CompleteKtl(go))
                     throw new System.InvalidOperationException("Incomplete KTL geometry or collision");
             }
             catch (System.Exception ex)
             {
-                if (go != null) { go.SetActive(false); Destroy(go); }
+                if (go != null) ReleaseKtl(go);
                 FailKtl(t, ex);
                 return;
             }
@@ -1784,6 +1808,7 @@ namespace Game.World.Streaming
             Register(t, root, null);
             if (t.edgeRoot != null) t.edgeRoot.SetActive(false);
             Place(t);
+            go.SetActive(true);
             t.activateStart = Time.realtimeSinceStartup;
             if (t.cooker != null) t.cooker.BeginCook();
             Policy.SetState(t.index, TileState.Activating);
@@ -1817,7 +1842,7 @@ namespace Game.World.Streaming
                 if (tile.pendingLoad != null) tile.pendingLoad.Retire(release);
                 else if (tile.ktl)
                 {
-                    if (tile.root != null) Destroy(tile.root.gameObject);
+                    if (tile.root != null) ReleaseKtl(tile.root.gameObject);
                     ObserveKtlRead(tile);
                     tile.ktl = false;
                     release?.Invoke();
