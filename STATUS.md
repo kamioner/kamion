@@ -9119,3 +9119,6 @@ Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-o
 ## codex-ktl-odbior-unity-s25 — NIE
 Raport i trzy karty q5 przekazane do kolejki. Brak aktywacji i pomiarów jazdy.
 Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-odbior-unity-s25\WYNIKI.md'
+
+Q5-12. Sprawdzono Q5-04–07 i Q5-11. Brak fabryki w HEAD, baza 764a752299 + water.patch f2eb2178f3.
+Dalej: git show codex-ktl-q5-11-s25:artifacts/codex-ktl-q5-11-s25/water.patch
