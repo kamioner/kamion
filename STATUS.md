@@ -1,3 +1,10 @@
+## mistral-repo-health-s25 · Audyt P-03: scripts/repo-health.ps1 (kontrola spójności repo)
+
+- Krok 1. Przeczytano `CLAUDE.md`, `docs/owner/AGENT-RULES.md`, `docs/06_GRAFIKA_ANTI_AI_SLOP.md`, audyt źródłowy `artifacts/codex-audyt-helium-s25/WYNIKI.md`. Stan main: `origin/main` = `b8414cee60` jest przodkiem HEAD (`d3dbf97f6c`) — branch zawiera aktualny main; kolizje ADR 0311/0317/0318/0546 z audytu są już zamknięte, zostały 0237/1035/1070 (DRAFT nie liczą się jako numery).
+- Krok 2. `scripts/repo-health.ps1` — 6 kontroli równolegle (ThreadJob): unikalne numery ADR (`docs/adr/NNNN*.md`), śledzone pliki > 50 MB poza LFS (blob z `git cat-file --batch-check`), pary plik/.meta w `game/Assets`, powtórzone GUID w `.meta`, pliki z `docs/LICENSES.md` (z fallbackiem do głównego checkoutu dla worktree), sekrety (`git grep -f wzorce`, raport tylko `ścieżka:linia`). Exit 0/1/2. Wzorce sekretów idą plikiem `-f`, bo cudzysłowy w argv są psute przez PowerShell.
+- Krok 3. Test `tests/scripts/test_repo_health.py` (3 testy: dirty repo → exit 1 + wszystkie ustalenia i brak wartości sekretu w wyjściu; clean repo → exit 0; nie-repo → exit 2): `pytest -q tests/scripts/test_repo_health.py` → **3 passed in 6,15 s** (RC=0).
+- NASTĘPNY KROK: `pwsh scripts/repo-health.ps1` na tym worktree (foreground, time) → wynik + czas do `artifacts/mistral-repo-health-s25/WYNIKI.md`, zielone testy budżetowe GIS, końcowy commit.
+
 ## codex-ktl-eksport2-031-s25 · Eksport KTL2 partia 031 (eksport2, wznowienie BLOCKED)
 
 - Krok 2 (eksport — sukces). `retry.py --list-file …\tiles.txt --out F:\kamion-archiwum\ktl-podlasie` (wgpy.cmd, cwd=worktree): **EXIT 0**, `608,57 s`, **91 OK / 8 BLOCKED**, 0 błędów, stderr pusty. Bajty OK: min 376 449 (`podlaskie-105-084`), max 1 473 607 (`podlaskie-105-127`), suma 70 560 547 B, śr. 775 390,6 B, **0 > 2 MB**. BLOCKED bez pustych .ktl: `105-156`, `105-157`, `106-057…062` (nodata + brak NMT dla 105-157/106-057/106-058). Manifest: schema=2, generator=2, library=1, 3452 kafle, wszystkie 91 nasze z zgodnym SHA-256 (sprawdzone też bitowo vs dysk).
