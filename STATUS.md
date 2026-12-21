@@ -9076,3 +9076,6 @@ Dalej: rg -n storeys tools/worldgen/ktl/export_batch.py
 
 Obsługa niefinitywnej liczby kondygnacji jak braku danych. Test NaN, None, inf i 2 przeszedł.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-dane-s25\retry.py --list-file C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-009-s25\tiles.txt --out F:\kamion-archiwum\ktl-podlasie > C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-009-s25\export.log
+
+Ponowienie 009 zakończone kodem 0, 94 OK, 5 BLOCKED, 71481907 B, 1042.663 s.
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-009-s25\export.log -Tail 1
