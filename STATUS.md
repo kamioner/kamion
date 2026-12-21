@@ -10,6 +10,9 @@
 - Krok 4. Kontrola 3 kafli (ziarno 20261219+13: 085-082, 085-124, 085-107) przez schema.decode bezposrednio (check_offline.py brak w worktree; C# KtlReader nieuzyty): sekcje 1,2,3,4,5,7 OK, SHA-256 i bajty zgodne z manifest.json — VERIFY PASS (check3.log). Wszystkie 95 OK kafli w manifest.json z zgodnym SHA (check_manifest.log, ALL-MANIFEST PASS). manifest: schema=2 generator=2 library=1 library_sha256=ea0a11b5...; zapis pod lockiem .ktl2-manifest.lock. last-run.json na F: nadpisany przez rownolegla partie — wynik tej partii z export2.log.
 - Krok 5. WYNIKI.md w artifacts/codex-ktl-eksport2-013-s25 (main + kopia w worktree). Zmienione: tools/worldgen/ktl/export_batch.py (+2 linie NaN fix), STATUS.md.
 - Następny krok: testy budżetowe GIS (pytest przez wgpy.cmd): test_budget_0221, test_typology_0238, test_world_v31, test_hero_bridge.
+- Krok 6. Testy budżetowe GIS przez wgpy.cmd (gis-tests.log): **77 passed in 147.23s, EXIT_CODE=0** (test_budget_0221 + test_typology_0238 + test_world_v31 + test_hero_bridge) — zielone.
+- Koniec zadania. WYNIKI.md: artifacts/codex-ktl-eksport2-013-s25/WYNIKI.md (main + worktree). Gałąź codex-ktl-eksport2-013-s25, zmiany: export_batch.py (+2 linie NaN), STATUS.md. Nie pushowano, nie scalano.
+- Następny krok dla lidera: `git merge --no-ff codex-ktl-eksport2-013-s25` (uwaga na konflikt STATUS.md z rownoleglymi partiami; fix NaN w building_features prawdopodobnie do wzięcia też przez inne partie eksport2).
 
 ## tile-dk19-sokolka-12-s25 · DK19 Wasilków – Sokółka, odcinek 12
 
