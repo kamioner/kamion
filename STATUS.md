@@ -9153,3 +9153,31 @@ Q7-09 zintegrowane, Roslyn OK CS0649. Dalej: cmd /c C:\Users\matma\Documents\Cla
 GIS 77/77, walidacja 4036/4036, Q7-18 final. Dalej: pwsh artifacts/codex-ktl-q7-odbior-s25/lab.ps1
 Unity High 28/28 i 15/15, 60 par PNG. Publikacja NIE, Seam >10 ms. Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-q7-odbior-s25/drive/gate.txt
 Q7 NIE, Q8-08 w kolejce lidera. Dowody C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-q7-odbior-s25/WYNIKI.md. Po poprawce: pwsh artifacts/codex-ktl-q7-odbior-s25/lab.ps1
+
+Q8-08 Kod b8a081c6e9 i zweryfikowana migawka 4036/4036
+Następnie rg PrepareSeam game/Assets
+
+Q8-08 Podział Seam i Points, próbki koron z buildu i kompilacja Mono podczas dekodowania
+Następnie pwsh artifacts/codex-ktl-q8-08-s25/lab.ps1
+
+Q8-08 Ktl 28+15 PASS, próba z ukrytym oknem nieważna, przywrócono okno Probe Q7
+Następnie pwsh artifacts/codex-ktl-q8-08-s25/lab.ps1 -from 6
+
+Q8-08 Ciepłe 3/3, zimne 4 przekroczenia. Przenieś przygotowanie dróg i budynków do Prepare
+Następnie pwsh artifacts/codex-ktl-q8-08-s25/lab.ps1 -from 3
+
+Q8-08 Win64 4/4 PASS, maks. 3,8886 ms, Ktl 28+15 PASS
+Następnie uv run --with pillow python artifacts/codex-ktl-q8-08-s25/report.py
+
+Q8-08 Raport Q8, porównanie 60 par i GIS 77/77. Lider po integracji powtarza serię
+Następnie pwsh artifacts/codex-ktl-q8-08-s25/lab.ps1
+Q8 odbiór · scalono Q8-08 na bazie Procedural identycznej z b8a081c6e9. Oba wpisy zachowane.
+Dalej: pwsh artifacts/codex-ktl-q8-odbior-s25/compile.ps1
+Q8 · Roslyn OK, manifest Q7 zgodny 4036/4036, usunięto pozostały znacznik Q8.
+Dalej: pwsh artifacts/codex-ktl-q8-odbior-s25/lab.ps1
+Q8 · GIS 77/77.
+Dalej: pwsh artifacts/codex-ktl-q8-odbior-s25/lab.ps1
+Q8 · High Win64 EditMode 28/28, PlayMode 15/15, publikacja 4/4 PASS. Slot zwolniony.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-q8-odbior-s25/report.py
+Q8 WARUNKOWO · 08/09/13/18 TAK, 10/14/16 WARUNKOWO. 60 par PNG. Bez kart NIE.
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-q8-odbior-s25/WYNIKI.md
