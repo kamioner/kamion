@@ -81,3 +81,5 @@ Rozmiary logiczne w bajtach. Pominięto junctiony, zadania aktywne, kolejki i ka
 ## Osierocone katalogi (0 usuniętych)
 - codex-game-triage126-s25 — 483 346 342 B, exit=0, niescalony. Zachowany do odbioru.
 - tile-bialystok-dojlidy-gorne-s25 — chroniony.
+## Cache i logi
+uv cache prune usunął 589 plików (8,1 MiB). Automatyczna kontrola odrzuciła czyszczenie Library i 4 katalogów .pytest_cache (blocked by policy). Pozostały na miejscu wraz z .meta. W badanym zakresie brak __pycache__, game/Temp, game/obj i cli-try*.log >50 MB.
