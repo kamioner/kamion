@@ -9070,3 +9070,7 @@ Dalej dla lidera przed zbiorczym odbiorem D107: pwsh scripts/unity-slot.ps1 -Acq
 ## codex-ktl-eksport2-005-s25 — wejście
 100 unikalnych ID, 0 KTL. Lokalny export_batch i schema.decode obecne. Brak pełnego scalenia planu i Q4-08, profil lab poza eksportem.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-dane-s25\retry.py --list-file C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-005-s25\tiles.txt --out F:\kamion-archiwum\ktl-podlasie > C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-005-s25\export.log
+
+### Próba 1
+30 OK, 1 BLOCKED, wyjątek NaN w wysokości budynku przed zapisem manifestu. Logi export-1.log i stderr-1.log.
+Następny krok: rg -n LICZBAKONDYGNACJI tools/worldgen/ktl/export_batch.py
