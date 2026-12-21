@@ -9122,3 +9122,6 @@ Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-o
 
 Q5-11 D107. Sprawdzono Q5-04–07. Brak KtlRoot na HEAD, kopia Q5-05 764a752299 w artifacts/codex-ktl-q5-11-s25/check. Próbka 121-090 dostępna.
 Dalej: dotnet run --project artifacts/codex-ktl-q5-11-s25/check
+
+Q5-11. Łatka na 764a752299 dodaje przecięcie pierścieni z trójkątami NMT, wspólny materiał i odstęp 0,08 m WORKING_VALUE. Brak odbioru.
+Dalej: dotnet run --project artifacts/codex-ktl-q5-11-s25/check

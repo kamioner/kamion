@@ -1,0 +1,265 @@
+diff --git a/game/Assets/_Project/World/Runtime/Procedural/KtlCover.cs b/game/Assets/_Project/World/Runtime/Procedural/KtlCover.cs
+index 205f1763b5..fd88735442 100644
+--- a/game/Assets/_Project/World/Runtime/Procedural/KtlCover.cs
++++ b/game/Assets/_Project/World/Runtime/Procedural/KtlCover.cs
+@@ -94,7 +94,7 @@ namespace TileLab
+             return material;
+         }
+ 
+-        static void Rasterize(BinaryReader r,int count,long eastCm,long northCm,Color32[] pixels)
++        void Rasterize(BinaryReader r,int count,long eastCm,long northCm,Color32[] pixels)
+         {
+             // Absolute phase across all tile and strip boundaries.
+             int east=checked((int)(eastCm/200)), north=checked((int)(northCm/200));
+@@ -110,6 +110,7 @@ namespace TileLab
+                 var crowns=kind==2 ? Canopy() : null;
+                 int rings = r.ReadInt32();
+                 Require(rings > 0);
++                if (kind==5) water.BeginFace();
+                 int low=Side, high=0;
+                 for (int ring=0; ring<rings; ring++)
+                 {
+@@ -122,6 +123,7 @@ namespace TileLab
+                         int u=i==n ? firstX : r.ReadUInt16();
+                         int v=i==n ? firstY : r.ReadUInt16();
+                         Require(u<=51200 && v<=51200 && x<=51200 && y<=51200);
++                        if (kind==5) water.Edge(x,y,u,v);
+                         int a=x, b=y;
+                         x=u; y=v;
+                         if (b==v) continue;
+@@ -136,6 +138,7 @@ namespace TileLab
+                         }
+                     }
+                 }
++                if (kind==5) water.EndFace();
+                 for (int j=low; j<high; j++)
+                 {
+                     var cuts=rows[j];
+diff --git a/game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs b/game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs
+index 9faad0a3ab..c41c0f3288 100644
+--- a/game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs
++++ b/game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs
+@@ -105,6 +105,7 @@ namespace TileLab
+                 Require(grids==1);
+                 using var cover = Section(tile,3,out int faces);
+                 owner.Terrain(terrain,owner.CoverMaterial(cover,faces,tile.Info.EastCm,tile.Info.NorthCm));
++                owner.water=null;
+                 using var roads = Section(tile,1,out int edges);
+                 owner.Roads(roads,edges);
+                 using var buildings = Section(tile,2,out int houses);
+@@ -185,6 +186,7 @@ namespace TileLab
+             double ms=0;
+             TerrainJobs.Publish(data,mesh,ref ms);
+             Require(mesh.vertexCount>0);
++            PublishWater(mesh);
+             var bounds=first==0 ? mesh.bounds : TerrainBounds;
+             bounds.Encapsulate(mesh.bounds);
+             TerrainBounds=bounds;
+diff --git b/game/Assets/_Project/World/Runtime/Procedural/KtlWater.cs b/game/Assets/_Project/World/Runtime/Procedural/KtlWater.cs
+new file mode 100644
+index 0000000000..69beec7848
+--- /dev/null
++++ b/game/Assets/_Project/World/Runtime/Procedural/KtlWater.cs
+@@ -0,0 +1,202 @@
++using System;
++using System.Collections.Generic;
++using System.IO;
++using UnityEngine;
++
++namespace TileLab
++{
++    // Section 3 coordinates in 4 cm units. Split each face at every ring
++    // vertex latitude. Even-odd pairs bound convex strips, including islands.
++    public sealed class KtlWater
++    {
++        public const float Clearance = .08f; // WORKING_VALUE, metres above visual NMT
++        readonly struct Side
++        {
++            readonly int x, dx;
++            public readonly int South, North;
++            public Side(int x,int y,int u,int v)
++            {
++                this.x=x; dx=u-x; South=y; North=v;
++            }
++            public double At(double y) => x+dx*(y-South)/(North-South);
++        }
++
++        readonly struct Strip
++        {
++            public readonly Side Left, Right;
++            public readonly int Bottom, Top;
++            public readonly double Min, Max;
++            public Strip(Side l,Side r,int bottom,int top)
++            {
++                Left=l; Right=r; Bottom=bottom; Top=top;
++                Min=Math.Min(l.At(bottom),l.At(top));
++                Max=Math.Max(r.At(bottom),r.At(top));
++            }
++        }
++
++        readonly List<Side> edges=new();
++        readonly SortedSet<int> levels=new();
++        readonly List<Strip>[] rows=new List<Strip>[256];
++        public bool Empty { get; private set; } = true;
++        public double Area { get; private set; }
++        public double Perimeter { get; private set; }
++        long twiceArea;
++
++        public void BeginFace()
++        {
++            edges.Clear();
++            levels.Clear();
++            twiceArea=0;
++        }
++
++        public void Edge(int x,int y,int u,int v)
++        {
++            twiceArea+=(long)x*v-(long)y*u;
++            Perimeter+=.04*Math.Sqrt((double)(x-u)*(x-u)+(double)(y-v)*(y-v));
++            if (y==v) return;
++            levels.Add(y);
++            levels.Add(v);
++            edges.Add(y<v ? new Side(x,y,u,v) : new Side(u,v,x,y));
++        }
++
++        public void EndFace()
++        {
++            Area+=Math.Abs(twiceArea)*.0008;
++            edges.Sort((a,b)=>a.South.CompareTo(b.South));
++            var active=new List<Side>();
++            int next=0, bottom=-1;
++            foreach (int top in levels)
++            {
++                if (bottom<0) { bottom=top; continue; }
++                for (int i=active.Count-1;i>=0;i--)
++                    if (active[i].North<=bottom) active.RemoveAt(i);
++                while (next<edges.Count && edges[next].South<=bottom) active.Add(edges[next++]);
++                if ((active.Count&1)!=0) throw new InvalidDataException("Open water ring");
++                double mid=(bottom+top)*.5;
++                active.Sort((a,b)=>a.At(mid).CompareTo(b.At(mid)));
++                for (int i=0;i<active.Count;i+=2)
++                {
++                    var strip=new Strip(active[i],active[i+1],bottom,top);
++                    for (int j=bottom/200;j<=(top-1)/200;j++)
++                        (rows[j] ??= new List<Strip>()).Add(strip);
++                    Empty=false;
++                }
++                bottom=top;
++            }
++        }
++
++        // Clip the actual rendered triangles, including fans along mixed LODs.
++        // Linear interpolation preserves clearance everywhere inside a triangle.
++        struct Point
++        {
++            public double x,y,h;
++            public Point(Vector3 p) { x=(p.x+1024d)*25; y=(p.z+1024d)*25; h=p.y; }
++            public Vector3 Position => new((float)(x*.04-1024),(float)h+Clearance,(float)(y*.04-1024));
++            public double Distance(Strip s,int plane) => plane switch {
++                0 => y-s.Bottom, 1 => s.Top-y, 2 => x-s.Left.At(y), _ => s.Right.At(y)-x
++            };
++        }
++
++        static int Clip(Point[] input,int n,Point[] output,Strip s,int plane)
++        {
++            int m=0;
++            Point a=input[n-1];
++            double d=a.Distance(s,plane);
++            for (int i=0;i<n;i++)
++            {
++                Point b=input[i];
++                double e=b.Distance(s,plane);
++                if (d*e<0)
++                {
++                    double t=d/(d-e);
++                    output[m++]=new Point { x=a.x+t*(b.x-a.x), y=a.y+t*(b.y-a.y), h=a.h+t*(b.h-a.h) };
++                }
++                if (e>=0) output[m++]=b;
++                a=b; d=e;
++            }
++            return m;
++        }
++
++        public void Build(Vector3[] ground,int[] indices,List<Vector3> vertices,List<int> triangles)
++        {
++            var p=new Point[8];
++            var q=new Point[8];
++            for (int k=0;k<indices.Length;k+=3)
++            {
++                var a=new Point(ground[indices[k]]);
++                var b=new Point(ground[indices[k+1]]);
++                var c=new Point(ground[indices[k+2]]);
++                int lo=(int)Math.Min(a.y,Math.Min(b.y,c.y));
++                int hi=(int)Math.Max(a.y,Math.Max(b.y,c.y));
++                double west=Math.Min(a.x,Math.Min(b.x,c.x)), east=Math.Max(a.x,Math.Max(b.x,c.x));
++                for (int j=lo/200;j<=(hi-1)/200;j++)
++                {
++                    if (rows[j]==null) continue;
++                    foreach (var s in rows[j])
++                    {
++                        if (j!=Math.Max(lo,s.Bottom)/200 || s.Bottom>=hi || s.Top<=lo ||
++                            s.Min>=east || s.Max<=west) continue;
++                        p[0]=a; p[1]=b; p[2]=c;
++                        int n=3;
++                        for (int plane=0;plane<4 && n>=3;plane++)
++                        {
++                            n=Clip(p,n,q,s,plane);
++                            (p,q)=(q,p);
++                        }
++                        int start=vertices.Count;
++                        for (int i=1;i+1<n;i++)
++                        {
++                            var origin=p[0].Position;
++                            var u=p[i].Position-origin;
++                            var v=p[i+1].Position-origin;
++                            if (u.z*v.x<=u.x*v.z) continue;
++                            if (vertices.Count==start)
++                                for (int h=0;h<n;h++) vertices.Add(p[h].Position);
++                            triangles.Add(start);
++                            triangles.Add(start+i);
++                            triangles.Add(start+i+1);
++                        }
++                    }
++                }
++            }
++        }
++    }
++
++    public sealed partial class KtlRoot
++    {
++        KtlWater water=new();
++        Material waterMaterial;
++        public double WaterArea => waterArea;
++        public double WaterPerimeter => waterPerimeter;
++        double waterArea, waterPerimeter;
++
++        void PublishWater(Mesh terrain)
++        {
++            if (water.Empty) return;
++            waterArea=water.Area;
++            waterPerimeter=water.Perimeter;
++            var points=new List<Vector3>();
++            var indices=new List<int>();
++            water.Build(terrain.vertices,terrain.triangles,points,indices);
++            if (indices.Count==0) return;
++            if (!waterMaterial)
++            {
++                waterMaterial=Surface("KTL water",Albedo(5,0,0));
++                waterMaterial.SetFloat("_Smoothness",.72f); // WORKING_VALUE
++            }
++            var mesh=Own(new Mesh { name="Water_"+terrain.name,
++                indexFormat=UnityEngine.Rendering.IndexFormat.UInt32 });
++            mesh.SetVertices(points);
++            mesh.SetTriangles(indices,0);
++            var normals=new Vector3[points.Count];
++            Array.Fill(normals,Vector3.up);
++            mesh.normals=normals;
++            var go=new GameObject(mesh.name);
++            go.transform.SetParent(transform,false);
++            go.AddComponent<MeshFilter>().sharedMesh=mesh;
++            var renderer=go.AddComponent<MeshRenderer>();
++            renderer.sharedMaterial=waterMaterial;
++            renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
++        }
++    }
++}
