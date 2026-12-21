@@ -9070,3 +9070,6 @@ Dalej dla lidera przed zbiorczym odbiorem D107: pwsh scripts/unity-slot.ps1 -Acq
 ## codex-ktl-eksport2-009-s25
 Sprawdzono 99 unikalnych ID, 0 plików przed eksportem, importy i LZ4 4.4.5.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-dane-s25\retry.py --list-file C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-009-s25\tiles.txt --out F:\kamion-archiwum\ktl-podlasie > C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-009-s25\export.log
+
+Próba 1 przerwana przed manifestem, ValueError przy NaN kondygnacji. Zachowano export-1.log i stderr-1.log.
+Dalej: rg -n storeys tools/worldgen/ktl/export_batch.py
