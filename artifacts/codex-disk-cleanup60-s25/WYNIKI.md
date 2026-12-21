@@ -72,3 +72,7 @@ Rozmiary logiczne w bajtach. Pominięto dowiązania i niedostępne wpisy. Aliasy
 - 171589777 B — C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g5-opor-s25
 - 171577099 B — C:\Users\matma\Documents\Claude\kamion\artifacts\neon-tykocin-facades-s24
 D:\kamion-archive i D:\kamion-backup nie znaleziono.
+- Usunięto D:\kamion-wt\codex-ktl-eksport2-042-s25 — 6270205943 B
+- Usunięto C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-ktl-eksport2-038-s25 — 6270199037 B
+- Usunięto C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-ktl-eksport2-035-s25 — 6270199775 B
+Sprawdzono czystość, exit=0 oraz git merge-base --is-ancestor względem main. Gałęzie zachowano.
