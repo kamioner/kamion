@@ -9130,3 +9130,6 @@ Następny krok — git merge --no-ff --no-commit codex-ktl-q4-08-s25
 
 KTL integracja q4-08 — Roslyn OK, 13 passed, 1 skipped in 9.12s
 Następny krok — git merge --no-ff --no-commit codex-ktl-20-ktl_gate-s25
+
+KTL integracja 20-ktl_gate — Roslyn OK, 13 passed, 1 skipped in 10.17s
+Następny krok — git merge --no-ff --no-commit codex-ktl-q5-02-s25
