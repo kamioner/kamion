@@ -153,7 +153,8 @@ namespace TileLab
             }
             End(r);
             Require((long)high-low<=65535);
-            using var samples = new NativeArray<ushort>(total,Allocator.TempJob);
+            using var storage = new NativeArray<ushort>(total,Allocator.TempJob);
+            var samples=storage;
             int next=0;
             for (int p=0; p<1024; p++)
             for (int j=0; j<=32; j+=steps[p]/2)

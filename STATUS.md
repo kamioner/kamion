@@ -9127,3 +9127,7 @@ Następny krok: Get-Content game/Assets/_Project/World/Runtime/Procedural/Terrai
 KTL S25 — Rejestracja TileLab i budowa KTL2 z NMT, GRF1, obrysów i PTS1.
 Następny krok: Get-Content game/Assets/_Project/World/Runtime/Procedural/LabBuild.cs
 
+
+KTL S25 — LabBuild generuje własną scenę i kopiuje atlasy do playera.
+Następny krok: pwsh artifacts/codex-ktl-fabryka-s25/compile.ps1
+
