@@ -46,7 +46,7 @@ namespace TileLab
                     Require(size>=3);
                     rings.Add(new BuildingJobs.Ring { First=points.Count, Count=size });
                     for (int k=0;k<size;k++)
-                        points.Add(new Vector2(Value(r,wide)*.04f-1024,Value(r,wide)*.04f-1024));
+                        points.Add(new Vector2(Value(r,wide)/25f-1024,Value(r,wide)/25f-1024));
                 }
                 while (rowIndex.Count<points.Count) rowIndex.Add(-1);
                 if ((flags&2)!=0) continue; // context belongs to another tile
@@ -125,6 +125,7 @@ namespace TileLab
         // Legacy GRF1 without profiles. WORKING_VALUE widths, gravel, NMT clearance and spacing.
         IEnumerable<GameObject> Roads(List<object> edges)
         {
+            var regionId=GetComponent<Game.World.WorldRegionRoot>().regionId;
             if (edges.Count==0) yield break;
             var pavement=new Geometry();
             var gravel=new Geometry();
@@ -150,7 +151,7 @@ namespace TileLab
                 {
                     var pair=Arr(coords[i]);
                     Require(pair.Count==2);
-                    var b=new Vector2((float)Num(pair[0])*.04f-1024,(float)Num(pair[1])*.04f-1024);
+                    var b=new Vector2((float)Num(pair[0])/25f-1024,(float)Num(pair[1])/25f-1024);
                     Require(Mathf.Abs(b.x)<=1024 && Mathf.Abs(b.y)<=1024);
                     if (i==0) { a=b; continue; }
                     if (a==b) continue;
@@ -210,6 +211,12 @@ namespace TileLab
                                 var p=RoadJobs.Sample(station,RoadJobs.Crown+(k==0 ? -3 : k==4 ? 3 : k-2)).position;
                                 q=new ContactStrip.Point(Mathf.RoundToInt(p.x*100),Mathf.RoundToInt(p.y*100),Mathf.RoundToInt(p.z*100));
                             }
+                            if (a.x==1024 || b.x==1024)
+                            {
+                                var fit=SceneContact.Fit(regionId,
+                                    a.x==1024 ? a.y : b.y,v.x,v.y,b.x==1024,k,q.E,q.U,q.N);
+                                q=new ContactStrip.Point(fit.e,fit.h,fit.n);
+                            }
                             profile[j*5+k]=q;
                             current[k]=q.Metres;
                             if (j>0 && k>0) (k==1 || k==4 ? gravel : pavement).Quad(
@@ -235,6 +242,21 @@ namespace TileLab
             Publish(pavement,asphalt);
             yield return null;
             Publish(gravel,Surface("Gravel",new Color(.50f,.46f,.40f)));
+            if (regionId=="podlaskie-090-108")
+            {
+                var lips=new Geometry();
+                foreach (var t in SceneContact.Lips)
+                {
+                    int i=lips.points.Count;
+                    lips.points.Add(new Vector3(1024,t.h,1024-t.x));
+                    lips.points.Add(new Vector3(1024,t.h,1024-t.x-t.width));
+                    lips.points.Add(new Vector3(1024+t.d,t.dh,1024-t.dx));
+                    lips.indices.Add(i);
+                    lips.indices.Add(i+(t.width>0 ? 2 : 1));
+                    lips.indices.Add(i+(t.width>0 ? 1 : 2));
+                }
+                foreach (var step in Solid(lips,Surface("Seam gravel",new Color(.50f,.46f,.40f)))) yield return step;
+            }
             var junctions=new Geometry();
             foreach (var pair in nodes)
             {

@@ -26,6 +26,7 @@ namespace TileLab
         readonly List<string> shots = new();
         readonly HashSet<int> ready = new();
         double timeout;
+        bool failedContact;
 
         void Update()
         {
@@ -78,6 +79,15 @@ namespace TileLab
             {
                 go.transform.position=new Vector3((float)(root.anchorX-neighbour.anchorX),
                     -(float)neighbour.anchorZ,(float)(root.anchorY-neighbour.anchorY));
+                using (var csv=File.CreateText(Path.Combine(folder,suffix+"-wheel.csv")))
+                {
+                    try { KtlWheelSeam.Check(neighbour,root,csv); }
+                    catch (InvalidDataException error)
+                    {
+                        failedContact=true;
+                        Debug.LogError(error.Message);
+                    }
+                }
                 centre+=go.transform.position;
                 var seam=centre-go.transform.position;
                 seam.y-=(float)neighbour.anchorZ;
@@ -85,6 +95,52 @@ namespace TileLab
                 yield return Photos(suffix+"-seam",seam,scene==1 ? new Vector3(450,360,-80) : new Vector3(-80,360,450));
             }
             yield return Photos(suffix,centre,new Vector3(0,490,-630));
+            // Supplemental High views, kept separate from the historical camera set.
+            if (scene==0)
+            {
+                var owner=go.GetComponent<KtlRoot>();
+                var instances=go.GetComponent<WorldInstances>();
+                int placements=instances ? instances.set.matrices.Length : 0;
+                Debug.Log(FormattableString.Invariant($"REVIEW {suffix} water_m2={owner.WaterArea:F2} placements={placements} fov={cam.fieldOfView}"));
+                var road=go.transform.Find("Asphalt");
+                var walls=go.transform.Find("Walls");
+                bool lake=suffix=="121-090";
+                if (road && (lake || walls))
+                {
+                    Vector3 target=centre;
+                    float best=float.PositiveInfinity;
+                    foreach (var mesh in go.GetComponentsInChildren<MeshFilter>())
+                    {
+                        if (lake ? !mesh.name.StartsWith("Water_",StringComparison.Ordinal) : mesh.transform!=walls) continue;
+                        foreach (var v in mesh.sharedMesh.vertices)
+                        {
+                            float d=(v-centre).sqrMagnitude;
+                            if (d>=best) continue;
+                            best=d;
+                            target=v;
+                        }
+                    }
+                    if (best<float.PositiveInfinity)
+                    {
+                        var eye=centre;
+                        best=float.PositiveInfinity;
+                        foreach(var v in road.GetComponent<MeshFilter>().sharedMesh.vertices)
+                        {
+                            float d=(v-target).sqrMagnitude;
+                            if (d>=best || d<100) continue;
+                            best=d;
+                            eye=v+Vector3.up*2.5f; // WORKING_VALUE
+                        }
+                        if (best<float.PositiveInfinity)
+                        {
+                            int first=shots.Count;
+                            yield return Photos(suffix+"-road",target,eye-target);
+                            File.AppendAllLines(Path.Combine(folder,"road.txt"),shots.GetRange(first,shots.Count-first));
+                            shots.RemoveRange(first,shots.Count-first);
+                        }
+                    }
+                }
+            }
             Destroy(go);
             yield return null;
             if(scene!=0) yield return SceneManager.UnloadSceneAsync(scene);
@@ -153,7 +209,7 @@ namespace TileLab
             else yield return Traverse(Array.IndexOf(args,"-seams")>=0);
             File.WriteAllLines(Path.Combine(folder,"builds.csv"),builds);
             for(int i=0;i<15;i++) yield return null;
-            Application.Quit(0);
+            Application.Quit(failedContact ? 2 : 0);
         }
 
         IEnumerator ProbeEdge(WorldStreamer stream,int next)
@@ -215,7 +271,6 @@ namespace TileLab
             cam.transform.position=new Vector3(0,130,0);
             for(int i=0;i<90;i++) { yield return null; Sample(); }
             using var gc=Unity.Profiling.ProfilerRecorder.StartNew(Unity.Profiling.ProfilerCategory.Memory,"GC Allocated In Frame");
-            int step=0;
             var checkedTiles=new HashSet<int>();
             var contacts=new List<string>{"retired,current,old_hit,live_hit"};
             double start=Time.realtimeSinceStartupAsDouble;
@@ -249,12 +304,11 @@ namespace TileLab
                 double now=Time.realtimeSinceStartupAsDouble;
                 long bytes=UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong();
                 frames.Add(((now-start)*1000,bytes,gc.Valid && gc.Count>0 ? gc.LastValue : -1,stream.Policy.Current,next,state));
-                step++;
                 start=now;
                 bool stopped=distance>=next*2048-1104 && state!=TileState.Ready;
                 Sample(stopped,stopped ? frames[frames.Count-1].ms : 0);
                 if(!stopped) distance+=8;
-                if(step>=12000 || stream.Policy.IsUnavailable(next)) break;
+                if(stream.Policy.IsUnavailable(next)) break;
             }
             for(int i=0;i<600 && stream.Policy.Current!=6;i++) { yield return null; Sample(); }
             if (!inspect)
