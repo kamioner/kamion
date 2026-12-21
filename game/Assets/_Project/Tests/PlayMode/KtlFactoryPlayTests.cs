@@ -311,6 +311,73 @@ namespace Game.Tests
         }
 
         [UnityTest]
+        public IEnumerator LoadedWheelCrossesBothShoulders()
+        {
+            string dir=System.Environment.GetEnvironmentVariable("KTL_PROFILE_INPUT");
+            if(string.IsNullOrEmpty(dir)) Assert.Ignore("Set KTL_PROFILE_INPUT to review tiles");
+            var roots=new GameObject[2];
+            var prior=Physics.simulationMode;
+            try
+            {
+                Physics.simulationMode=SimulationMode.Script;
+                for(int i=0;i<2;i++)
+                {
+                    string id=i==0?"podlaskie-092-091":"podlaskie-092-090";
+                    var root=roots[i]=WorldStreamer.KtlRootFactory(id,File.ReadAllBytes(Path.Combine(dir,id+".ktl")));
+                    root.transform.position=new Vector3(1008.8f,0,i==0?1024:-1024);
+                    // A terrain hit must not hide a missing road triangle.
+                    foreach(var collider in root.GetComponentsInChildren<Collider>())
+                        if(collider.gameObject!=root) collider.enabled=false;
+                }
+                yield return null;
+                Physics.SyncTransforms();
+                foreach(int side in new[]{-1,1})
+                foreach(int direction in new[]{-1,1})
+                {
+                    // WORKING_VALUE single loaded wheel rig, constrained heading, free suspension.
+                    var rig=new GameObject("Shoulder wheel");
+                    try
+                    {
+                        var mid=side*new Vector3(3.015f,0,1.51f);
+                        var forward=direction*new Vector3(.45f,0,-.89f).normalized;
+                        rig.transform.SetPositionAndRotation(mid-forward+123.1f*Vector3.up,
+                            Quaternion.LookRotation(forward));
+                        var body=rig.AddComponent<Rigidbody>();
+                        body.mass=250;
+                        body.constraints=RigidbodyConstraints.FreezeRotation;
+                        var wheel=rig.AddComponent<WheelCollider>();
+                        wheel.radius=.5f;
+                        wheel.suspensionDistance=.4f;
+                        Physics.SyncTransforms();
+                        const float dt=.005f;
+                        for(int i=0;i<200;i++) Physics.Simulate(dt);
+                        int seen=0, steps=0;
+                        while(Vector3.Dot(body.position-mid,forward)<1 && steps<300)
+                        {
+                            body.linearVelocity=2*forward+Vector3.up*body.linearVelocity.y;
+                            Physics.Simulate(dt);
+                            ++steps;
+                            Assert.IsTrue(wheel.GetGroundHit(out var hit),$"Airborne {side}/{direction} step {steps}");
+                            Assert.Greater(hit.force,0);
+                            int owner=hit.collider.gameObject==roots[0]?1:hit.collider.gameObject==roots[1]?2:0;
+                            Assert.AreNotEqual(0,owner);
+                            seen|=owner;
+                        }
+                        Debug.Log($"Shoulder side={side} direction={direction} steps={steps} owners={seen}");
+                        Assert.AreEqual(3,seen);
+                        Assert.GreaterOrEqual(Vector3.Dot(body.position-mid,forward),1);
+                    }
+                    finally { Object.DestroyImmediate(rig); }
+                }
+            }
+            finally
+            {
+                Physics.simulationMode=prior;
+                foreach(var root in roots) if(root) Object.Destroy(root);
+            }
+        }
+
+        [UnityTest]
         public IEnumerator MissingFactoryLeavesStreamedSeamClosed()
         {
             const string id="podlaskie-055-095";
