@@ -17,6 +17,8 @@ namespace Game.Tests
             add(1,100,100,500,300);
             add((ulong)neighbour,700,400,300,200);
             add((ulong)neighbour,300,200,100,100);
+            // Later lower endpoint makes this a deterministic replay after matching.
+            add((ulong)neighbour,700,400,300,200);
             add(3,0,500,0,100);
             add(4,0,100,0,500);
             add(5,100,51200,500,51200);

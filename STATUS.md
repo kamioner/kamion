@@ -9134,3 +9134,6 @@ Dalej: Get-Content game/Assets/_Project/World/Runtime/Streaming/KtlReader.cs
 
 Q6-14 | GEOS na sekcji 3. Tylko 109-078 ma 34 odcinki, 6 ciągów, 1772,27 m. Zero dubli i przecięć masek. Zbliżenia Q5-20 nie dowodzą ciągłości.
 Dalej: Get-Content game/Assets/_Project/World/Runtime/Procedural/KtlMargins.cs
+
+Q6-14 | Powtórzenie boku 2 → 1, rzeczywiste 34 → 34, 1795 tych samych indeksów. Kamera 109-078-margin w labie, GIS 77/77.
+Dalej: $env:PYTHONPATH='tools/worldgen'; tools/worldgen/.venv/Scripts/python.exe tools/tilelab/audit_margins.py F:/kamion-archiwum/ktl-podlasie
