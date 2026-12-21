@@ -9190,3 +9190,6 @@ Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\cod
 ## codex-grajewo-3kafle-s25
 Odzyskano GIS i QA 22/23 z fb3799fd7b i 86d8d2e71a oraz ochronę BDOT przed NaN. 20 bez commitów, 22 merge-skip, 23 deadline.
 Dalej: wgpy.cmd tools/worldgen/build_region.py --region dk65-grajewo-20 --offline-index --output-root artifacts/g20
+
+20 po build_region offline w artifacts/g20, 29 węzłów, 28 krawędzi i 104 budynki.
+Dalej: wgpy.cmd scripts/export-route.py --region dk65-grajewo-20
