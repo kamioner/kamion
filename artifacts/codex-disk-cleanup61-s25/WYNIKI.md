@@ -100,3 +100,11 @@ Rozmiary logiczne w bajtach bez odsyłaczy. C obejmuje również C:\kamion-wt. P
 - E codex-ktl-eksport2-036-s25 — 6270198818
 - E codex-ktl-luki-s25 — 6294192420
 - C codex-ktl-eksport2-039-s25 — 6270199367
+## Druga kontrola po kolejnych scaleniach
+- E codex-ktl-fabryka-s25 — 6271162716
+- E codex-ktl-q5-18-s25 — 6287702829
+- C codex-ktl-20-ktl_gate-s25 — 4416340933
+- E codex-ktl-integracja-s25 — 6273246625
+- E codex-ktl-q5-17-s25 — 6321266828
+- C codex-ktl-q5-15-s25 — 6277271162
+- E codex-ktl-q5-03-s25 — 9418012996
