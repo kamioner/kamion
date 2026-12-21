@@ -1441,3 +1441,7 @@ W research/podlasie/miasteczka/{suchowola,dabrowa-bialostocka,janow,korycin,szta
 NMT, ortofotomapa, PRG, BDOT10k i modele budynków 3D pochodzą z GUGiK (www.geoportal.gov.pl). Szczegóły atrybucji i status weryfikacji prawnej zawierają manifesty w Data/SourceManifests. Budynki 3D na CC BY 4.0. OSM © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0, wyciąg Geofabrik.
 
 Karta 35 wykorzystuje też [WCS GRID1 GUGiK](https://www.geoportal.gov.pl/pl/usluga/uslugi-pobierania-wcs/). Dla 468 węzłów przeliczono PL-KRON86-NH na PL-EVRF2007-NH, używając siatek geoid2011 z [PROJ](https://cdn.proj.org/) opracowanych na podstawie danych GUGiK, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Oryginały i wynik identyfikuje manifest wave-offline-nmt-podlaskie-064-082.
+
+## KTL village-1
+
+Autorskie moduły elewacji i profile brył projektu, wszystkie prawa zastrzeżone. Generator tools/blender/ktl_village.py, Blender 4.2.16 LTS (GPL-3.0-or-later, narzędzie bez dystrybucji). Bez importowanych modeli i tekstur. Obrysy i funkcje z istniejącej sekcji KTL BDOT10k GUGiK. Wersja modułów niezależna od skrótu biblioteki danych KTL2.

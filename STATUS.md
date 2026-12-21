@@ -9163,3 +9163,6 @@ Następny krok — git merge --no-ff --no-commit codex-ktl-q5-15-s25
 
 KTL integracja q5-15 — Roslyn OK, 16 passed, 1 skipped in 16.35s
 Następny krok — git merge --no-ff --no-commit codex-ktl-q5-16-s25
+
+KTL integracja q5-16 — Roslyn OK, 16 passed, 1 skipped in 15.91s
+Następny krok — git merge --no-ff --no-commit codex-ktl-q5-17-s25
