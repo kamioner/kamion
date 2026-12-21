@@ -9151,3 +9151,4 @@ Lider po przygotowaniu final i lab.patch zgodnie z WYNIKI.md — pwsh artifacts/
 Q7 odbiór 3/3 exit=0, baza 1b9bf128c4, integracja 08 z kamerami Q6. Dalej: git merge --no-ff codex-ktl-q7-09-s25
 Q7-09 zintegrowane, Roslyn OK CS0649. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-ktl-q7-odbior-s25/stage.py
 GIS 77/77, walidacja 4036/4036, Q7-18 final. Dalej: pwsh artifacts/codex-ktl-q7-odbior-s25/lab.ps1
+Unity High 28/28 i 15/15, 60 par PNG. Publikacja NIE, Seam >10 ms. Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-q7-odbior-s25/drive/gate.txt
