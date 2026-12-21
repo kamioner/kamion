@@ -9175,3 +9175,5 @@ Q8 odbiór · scalono Q8-08 na bazie Procedural identycznej z b8a081c6e9. Oba wp
 Dalej: pwsh artifacts/codex-ktl-q8-odbior-s25/compile.ps1
 Q8 · Roslyn OK, manifest Q7 zgodny 4036/4036, usunięto pozostały znacznik Q8.
 Dalej: pwsh artifacts/codex-ktl-q8-odbior-s25/lab.ps1
+Q8 · GIS 77/77.
+Dalej: pwsh artifacts/codex-ktl-q8-odbior-s25/lab.ps1
