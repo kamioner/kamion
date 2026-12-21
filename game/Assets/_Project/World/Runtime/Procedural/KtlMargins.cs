@@ -34,7 +34,7 @@ namespace TileLab
             list.Add(new Edge { X=x,Y=y,U=u,V=v,Id=id });
         }
 
-        internal Action<int,int,int,int> OnSegment;
+        internal Action<int,int,int,int> OnSegment { get; set; }
 
         public void Trace()
         {

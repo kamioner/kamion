@@ -9183,3 +9183,5 @@ Q8 WARUNKOWO · 08/09/13/18 TAK, 10/14/16 WARUNKOWO. 60 par PNG. Bez kart NIE.
 Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-q8-odbior-s25/WYNIKI.md
 Q9-14 · WORKING_VALUE lokalne płaty roślinności i rdzeń miedzy, test KtlStages po reloadzie. Wizualnie UNVERIFIED.
 Dalej: pwsh artifacts/codex-ktl-q9-14-s25/compile.ps1
+Q9-14 · Q8 SHA zgodne 4036/4036, 1574443 wejść FIELD, 15497 emisji i tyle samo po reloadzie. Dwa cięcia po 4 cm z różnymi ID.
+Dalej: scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py

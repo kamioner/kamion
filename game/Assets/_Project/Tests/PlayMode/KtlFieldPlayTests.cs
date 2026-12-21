@@ -64,7 +64,9 @@ namespace Game.Tests
                         foreach(var renderer in root.GetComponentsInChildren<MeshRenderer>(true))
                         {
                             var m=renderer.sharedMaterial;
-                            if(m && m.name=="NMT") { map=m.mainTexture as Texture2D; break; }
+                            if(!m || m.name!="NMT") continue;
+                            if(map) Assert.AreSame(map,m.mainTexture,id);
+                            else map=m.mainTexture as Texture2D;
                         }
                         Assert.IsNotNull(map,id);
                         Assert.AreEqual("KTL cover",map.name);
