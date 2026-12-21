@@ -9119,3 +9119,8 @@ Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-o
 ## codex-ktl-odbior-unity-s25 — NIE
 Raport i trzy karty q5 przekazane do kolejki. Brak aktywacji i pomiarów jazdy.
 Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-odbior-unity-s25\WYNIKI.md'
+Q5-04 S25. Zmierzono bazę final/drive. HEAD faf45cbf6a bez fabryki i pasów, brak scen dw678-11 i playera w dowodach. Następnie git show a5c8a64a03:game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs
+Q5-04. WorldStreamer pompuje iterator i zwalnia go przy anulowaniu. Dalej git show a5c8a64a03:game/Assets/_Project/World/Runtime/Procedural/KtlReview.cs
+Q5-04. Fabryka na bazie a5c8a64a03 w factory.patch, odpowiednik streamera po integracji w streamer.patch. Dalsza kontrola pwsh artifacts/codex-ktl-q5-04-s25/check/compile.ps1
+Q5-04. 77 testów GIS OK. Roslyn na gałęzi i na a5c8a64a03 z trzema łatkami OK. Dodano A/B, GC i raycast po unload. Dalej scripts/cli-jobs/wgpy.cmd artifacts/codex-ktl-q5-04-s25/metrics.py ../../../artifacts/codex-ktl-odbior-unity-s25/retest/final/drive
+Q5-04. Raport i dowody w artifacts/codex-ktl-q5-04-s25. Lider po integracji a5c8a64a03: git apply --check artifacts/codex-ktl-q5-04-s25/streamer.patch artifacts/codex-ktl-q5-04-s25/factory.patch artifacts/codex-ktl-q5-04-s25/review.patch
