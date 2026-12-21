@@ -9137,3 +9137,6 @@ Następny krok: rg -n _GroundMasks game/Assets -g '*.shader'
 
 Q6-10 | World Surface przyjmuje wspólny profil i maskę KTL. Projekcja w metrach świata, bez zmian siatek. Pre High w pre/.
 Następny krok: pwsh artifacts/codex-ktl-q6-10-s25/lab.ps1 5
+
+Q6-10 | High 2/2 powiązań w Win64. Na detail-1 pozostała wąska linia. Test LOD obejmuje oba shadery. Wycofano tymczasową sondę.
+Następny krok: pwsh artifacts/codex-ktl-q6-10-s25/check.ps1
