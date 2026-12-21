@@ -15,31 +15,21 @@ if($LASTEXITCODE){throw 'slot'}
 try {
  $source=Get-Content $review -Raw
  $extra=@'
-            foreach(var line in File.ReadAllLines(Path.Combine(folder,"../road.txt")))
+            foreach(string view in new[]{"road","near"})
+            foreach(var line in File.ReadAllLines(Path.Combine(folder,"../"+view+".txt")))
             {
-                if(!line.StartsWith(suffix+"-road-High-clear")) continue;
+                if(!line.StartsWith(suffix+"-"+view+"-High-clear")) continue;
                 var m=System.Text.RegularExpressions.Regex.Matches(line.Substring(line.IndexOf('(')),@"-?\d+\.\d+");
                 float Num(int i)=>float.Parse(m[i].Value,System.Globalization.CultureInfo.InvariantCulture);
                 var eye=new Vector3(Num(0),Num(1),Num(2));
                 var aim=new Vector3(Num(3),Num(4),Num(5));
-                yield return Photos(suffix+"-road",aim,eye-aim);
-            }
-            var glazing=go.transform.Find("Glazing");
-            if(glazing){
-                float best=float.PositiveInfinity;
-                Vector3 eye=default,aim=default;
-                var windows=glazing.GetComponent<MeshFilter>().sharedMesh.vertices;
-                foreach(string label in new[]{"Asphalt","Gravel"}){
-                    var road=go.transform.Find(label);
-                    if(!road) continue;
-                    foreach(var a in road.GetComponent<MeshFilter>().sharedMesh.vertices)
-                    foreach(var w in windows){
-                        float d=(a-w).sqrMagnitude;
-                        if(d<225 || d>=best) continue;
-                        best=d; eye=a+Vector3.up*2.5f; aim=w;
-                    }
+                yield return Photos(suffix+"-"+view,aim,eye-aim);
+                if(suffix=="109-078" && view=="near"){
+                    float fov=cam.fieldOfView;
+                    cam.fieldOfView=8; // WORKING_VALUE, diagnostic only
+                    yield return Photos(suffix+"-zoom",aim,eye-aim);
+                    cam.fieldOfView=fov;
                 }
-                if(best<float.PositiveInfinity) yield return Photos(suffix+"-near",aim,eye-aim);
             }
             foreach(var mf in go.GetComponentsInChildren<MeshFilter>())
                 if(Array.IndexOf(new[]{"Walls","Lime","Timber","Masonry","Glazing","Doors","Roofs","Slate"},mf.name)>=0)
@@ -62,8 +52,11 @@ try {
  if($run -ne 'before'){Invoke-LabStage 2 EditMode "-runTests -testPlatform EditMode -testFilter KtlFactoryTests.Village -testResults $out/EditMode.xml"}
  Invoke-LabStage 3 build '-quit -executeMethod TileLab.LabBuild.Review'
  while(Test-Path ../../../artifacts/locks/PHONE_RUN){Start-Sleep -Seconds 60}
- $process=Start-Process artifacts/codex-ktl-odbior-unity-s25/player/Probe.exe -ArgumentList "-screen-fullscreen 0 -screen-width 1280 -screen-height 720 -force-d3d11 -ktl 1 -ktlDir $env:KTL_INPUT -review $out -logFile $out/player.log" -Wait -PassThru -WindowStyle Hidden
- if($process.ExitCode -or (Get-ChildItem "$out/*.png").Count -lt 16){throw 'photos'}
+ $process=Start-Process artifacts/codex-ktl-odbior-unity-s25/player/Probe.exe -ArgumentList "-screen-fullscreen 0 -screen-width 1280 -screen-height 720 -force-d3d11 -ktl 1 -ktlDir $env:KTL_INPUT -review $out -logFile $out/player.log" -Wait -PassThru -WindowStyle Normal
+ if($process.ExitCode -or (Get-ChildItem "$out/*.png").Count -ne 26){throw 'photos'}
+ foreach($png in Get-ChildItem "$out/*.png"){
+    if([int](magick identify -format "%k" $png.FullName) -le 1){throw $png.Name}
+ }
 }finally{
  git restore -- $review $points game/ProjectSettings/QualitySettings.asset game/ProjectSettings/ProjectSettings.asset game/Assets/_Project/Rendering/Settings/Lighting/M_Sky.mat
  pwsh scripts/unity-slot.ps1 -Release -Pool heavy -Owner $id

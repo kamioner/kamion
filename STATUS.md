@@ -9134,3 +9134,6 @@ Dalej: Get-Content game/Assets/_Project/World/Runtime/Procedural/BuildingJobs.cs
 
 Q6-16: SHA 4/4, domy 8/14/8/10. Lab odtwarza road.txt i dodaje near, poprawka UV tylko na czas próby.
 Dalej: pwsh artifacts/codex-ktl-q6-16-s25/lab.ps1
+
+Q6-16: import i build Win64 OK, po powtórzeniu z widocznym oknem obejrzano road i near. Zamrożono near, 109-078 ok. 334 m, dodano zoom diagnostyczny.
+Dalej: pwsh artifacts/codex-ktl-q6-16-s25/lab.ps1 before 3
