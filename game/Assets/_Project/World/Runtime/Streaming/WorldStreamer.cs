@@ -61,11 +61,11 @@ namespace Game.World.Streaming
         public static bool? EnabledOverride;
 
         /// <summary>
-        /// Editor only, ADR 0546: launch <c>-ktl 1</c> (or this override) lets a neighbour load from a KTL file instead of a tile scene.
+        /// ADR 0546: launch <c>-ktl 1</c> (or this override) lets a neighbour load from a KTL file instead of a tile scene.
         /// Null / unset keeps the #12 scene path. Reset after tests.
         /// </summary>
         public static bool? KtlOverride;
-        public static byte[] KtlExpectedLibrarySha256;
+        public static byte[] KtlExpectedLibrarySha256 = TileLab.KtlCatalog.Hash(TileLab.KtlCatalog.Library);
         /// <summary>Directory of <c>&lt;region&gt;.ktl</c> files. Launch <c>-ktlDir</c>; default StreamingAssets/KTL.</summary>
         public static string KtlRootOverride;
         /// <summary>Leader hook: build a region root from validated KTL bytes. Missing factory closes the seam.</summary>

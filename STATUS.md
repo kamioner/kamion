@@ -9130,3 +9130,5 @@ Q5-05. Obie sceny High po 64 chunki. Audyt sekcji 3/5 wykazał 56,3477% wody, 93
 Następny krok: Get-Content game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs
 Q5-05. Sekcja 3 w KtlRoot, jedna mapa albedo dla 4 pasów z otworami i wariantami źródeł. Geometria i kolizje bez zmian.
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ktl-q5-05-s25
+Q5-05. Pierwszy player kod 3 przed odczytem. Uzupełniono inicjalizację hash biblioteki jak w fabryce. Pominąć ten commit po integracji fabryki.
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ktl-q5-05-s25
