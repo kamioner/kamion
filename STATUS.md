@@ -9070,3 +9070,6 @@ Dalej dla lidera przed zbiorczym odbiorem D107: pwsh scripts/unity-slot.ps1 -Acq
 ## codex-ktl-eksport2-006-s25 — 21.12.2026
 100 unikalnych ID, 0 plików przed eksportem. retry.py --help działa.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-dane-s25\retry.py --list-file C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-006-s25\tiles.txt --out F:\kamion-archiwum\ktl-podlasie > C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-006-s25\export.log
+
+Próba 1 zakończona przed zapisem. NaN w wysokości budynku, traceback w attempt1.stderr.log.
+Dalej: rg -A26 'def building_features' tools/worldgen/ktl/export_batch.py
