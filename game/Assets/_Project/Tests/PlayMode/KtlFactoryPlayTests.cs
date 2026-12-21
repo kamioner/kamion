@@ -169,6 +169,52 @@ namespace Game.Tests
             }
         }
 
+        // Q5-17 joins.csv. Compare collision vertices at centimetre precision in a common frame.
+        [UnityTest]
+        public IEnumerator TwentyProfileJoinsMatchAcrossTiles()
+        {
+            string dir=System.Environment.GetEnvironmentVariable("KTL_PROFILE_INPUT");
+            if (string.IsNullOrEmpty(dir)) Assert.Ignore("Set KTL_PROFILE_INPUT to Q5-17 combined tiles");
+            double[][] east={
+                new[]{761616.12,761721.4,762141.88,762600.88,762619.16},
+                new[]{760602.2,760645.8,760705.88,760749.72,760984.96,761040.4,761066.48,761074.6,761078.68,761226.44,761268.8},
+                new[]{761316.28,761756.72},new[]{761475.48},new[]{761062.68}
+            };
+            Vector3[] previous=null;
+            for(int i=0;i<=east.Length;i++)
+            {
+                string id="podlaskie-092-0"+(92-i);
+                var go=WorldStreamer.KtlRootFactory(id,File.ReadAllBytes(Path.Combine(dir,id+".ktl")));
+                Vector3[] current;
+                try { current=go.GetComponent<MeshCollider>().sharedMesh.vertices; }
+                finally { Object.Destroy(go); }
+                if(i>0)
+                foreach(double e in east[i-1])
+                {
+                    var a=Section(previous,-1024,e);
+                    var b=Section(current,1024,e);
+                    CollectionAssert.AreEquivalent(a,b,"E="+e);
+                }
+                previous=current;
+                yield return null;
+            }
+
+            Vector3Int[] Section(Vector3[] vertices,int edge,double e)
+            {
+                for(int j=2;j<vertices.Length;j+=5)
+                {
+                    var p=vertices[j];
+                    if(System.Math.Abs(p.x+761611d-e)>.005 || Mathf.Abs(p.z-edge)>.005f) continue;
+                    var row=new Vector3Int[5];
+                    for(int k=0;k<5;k++)
+                        row[k]=Vector3Int.RoundToInt((vertices[j-2+k]-Vector3.forward*edge)*100);
+                    return row;
+                }
+                Assert.Fail($"Missing E={e} edge={edge}");
+                return null;
+            }
+        }
+
         [UnityTest]
         public IEnumerator MunicipalBendSupportsBothWheelsAboveTerrain()
         {

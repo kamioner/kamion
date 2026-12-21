@@ -9134,3 +9134,4 @@ Q5-20 WIP 3. Import High i BakeTrees OK. Ready 0 przez mesh.uv na nieczytelnej s
 Q5-20 WIP 4. Po UV Ready 1, limit kroków przerwał próbę. Zachowano timeout, błąd szwu kończy zdjęcia kodem 2 po zapisaniu kompletu. Dalej: pwsh artifacts/q520/lab.ps1 -from 5
 Q5-20 WIP 5. Pierwsze 48 par High, 6 Ready, 30 przekroczeń Knyszyn. Sprawdzam dokładne przeliczenie jednostek 4 cm. Dalej: pwsh artifacts/q520/lab.ps1 -from 3
 Q5-20 WIP 6. EditMode 27/27. Knyszyn 10 zamiast 30. Zbieram jazdę mimo błędu statycznego oraz kadry z drogi. Dalej: pwsh artifacts/q520/lab.ps1 -from 4
+Q5-20 WIP 7. 48 par i 10 ujęć dodatkowych, GIS 77/77. Dodano porównanie 20 styków siatki kontaktu. Dalej: pwsh artifacts/q520/lab.ps1 -from 4 (sam PlayMode przez wariant lokalny)
