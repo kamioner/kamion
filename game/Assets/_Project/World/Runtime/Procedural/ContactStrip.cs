@@ -172,9 +172,9 @@ namespace TileLab
             {
                 surface.enabled = false;
                 surface.sharedMesh = null;
-                UnityEngine.Object.Destroy(surface);
+                if (Application.isPlaying) UnityEngine.Object.Destroy(surface); else UnityEngine.Object.DestroyImmediate(surface);
             }
-            if (mesh) UnityEngine.Object.Destroy(mesh);
+            if (mesh && Application.isPlaying) UnityEngine.Object.Destroy(mesh); else if (mesh) UnityEngine.Object.DestroyImmediate(mesh);
         }
     }
 }

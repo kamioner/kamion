@@ -114,6 +114,12 @@ namespace TileLab
                 for (int i=0; i<count; i++)
                     edges.Add(new JunctionJobs.Edge { A=pts[i], B=pts[(i+1)%count] });
             }
+            Junction(edges,ringPoints);
+        }
+
+        public void Junction(List<JunctionJobs.Edge> edges, List<List<JunctionJobs.Point>> ringPoints=null)
+        {
+            bool skirt = ringPoints!=null;
             using var source = new NativeArray<JunctionJobs.Edge>(edges.ToArray(),Allocator.TempJob);
             using var scratch = new NativeArray<JunctionJobs.Crossing>(edges.Count,Allocator.TempJob);
             using var rows = new NativeArray<long>(edges.Count,Allocator.TempJob);
@@ -248,3 +254,4 @@ namespace TileLab
         }
     }
 }
+

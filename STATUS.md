@@ -9123,3 +9123,7 @@ Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-o
 KTL S25 — Wybór kafli w playerze przez -ktl 1 i manifest, weryfikacja SHA256.
 Następny krok: Get-Content game/Assets/_Project/World/Runtime/Procedural/TerrainJobs.cs
 
+
+KTL S25 — Rejestracja TileLab i budowa KTL2 z NMT, GRF1, obrysów i PTS1.
+Następny krok: Get-Content game/Assets/_Project/World/Runtime/Procedural/LabBuild.cs
+
