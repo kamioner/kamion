@@ -9122,3 +9122,6 @@ Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-o
 
 Q5-12. Sprawdzono Q5-04–07 i Q5-11. Brak fabryki w HEAD, baza 764a752299 + water.patch f2eb2178f3.
 Dalej: git show codex-ktl-q5-11-s25:artifacts/codex-ktl-q5-11-s25/water.patch
+
+Q5-12. Pomiar .NET na 121-090 przed zmianą 442143 trójkąty, prześwit 0,079975–0,080024 m.
+Dalej: git -C artifacts/codex-ktl-q5-12-s25/check diff
