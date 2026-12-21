@@ -142,6 +142,40 @@ index 2e921ea873..281cf0452b 100644
          [UnityTest]
          public IEnumerator StageThreeTilePublishesMeshesContactAndInstancesThenReleasesThem()
          {
+diff --git a/game/Assets/_Project/World/Runtime/Procedural/ContactStrip.cs b/game/Assets/_Project/World/Runtime/Procedural/ContactStrip.cs
+index 22110491fe..8fd3f0dac3 100644
+--- a/game/Assets/_Project/World/Runtime/Procedural/ContactStrip.cs
++++ b/game/Assets/_Project/World/Runtime/Procedural/ContactStrip.cs
+@@ -112,6 +112,18 @@ namespace TileLab
+ 
+         // Dedicated static root in the shared frame. Boxes are borrowed, initially disabled,
+         // from physics-flagged instances only. No terrain collider or renderer is created.
++        internal Mesh PrepareMesh()
++        {
++            if (disposed) throw new InvalidOperationException();
++            if (!mesh && vertices.Length!=0)
++            {
++                mesh = new Mesh { name = "KTL contact", indexFormat = IndexFormat.UInt32 };
++                mesh.vertices = vertices;
++                mesh.triangles = triangles;
++            }
++            return mesh;
++        }
++
+         public void Attach(GameObject root, BoxCollider[] proxies, Vector3 focus, float radius)
+         {
+             if (disposed || attached) throw new InvalidOperationException();
+@@ -125,9 +137,7 @@ namespace TileLab
+             {
+                 if (vertices.Length != 0)
+                 {
+-                    mesh = new Mesh { name = "KTL contact", indexFormat = IndexFormat.UInt32 };
+-                    mesh.vertices = vertices;
+-                    mesh.triangles = triangles;
++                    PrepareMesh();
+                     surface = root.AddComponent<MeshCollider>();
+                     surface.sharedMesh = mesh;
+                 }
 diff --git a/game/Assets/_Project/World/Runtime/Procedural/KtlPoints.cs b/game/Assets/_Project/World/Runtime/Procedural/KtlPoints.cs
 index 31af5acec2..363e90beca 100644
 --- a/game/Assets/_Project/World/Runtime/Procedural/KtlPoints.cs
@@ -232,7 +266,7 @@ index 92c788d2de..e8d1aa108e 100644
              if(inspect) File.WriteAllLines(Path.Combine(folder,"cameras.txt"),shots);
              else using(var csv=File.CreateText(Path.Combine(folder,"frames.csv")))
 diff --git a/game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs b/game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs
-index 88560fcd70..af5a5000f9 100644
+index 88560fcd70..d2f684da49 100644
 --- a/game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs
 +++ b/game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs
 @@ -15,7 +15,7 @@ using static Game.World.Import.MiniJson;
@@ -295,7 +329,7 @@ index 88560fcd70..af5a5000f9 100644
                      job=new Bake { meshId=mesh.GetEntityId() }.Schedule();
                      JobHandle.ScheduleBatchedJobs();
                      if (staged) yield return null;
-@@ -303,6 +307,22 @@ namespace TileLab
+@@ -303,6 +307,27 @@ namespace TileLab
              }
          }
  
@@ -305,6 +339,12 @@ index 88560fcd70..af5a5000f9 100644
 +            Publish(part,material);
 +            var child=transform.GetChild(transform.childCount-1);
 +            var mesh=child.GetComponent<MeshFilter>().sharedMesh;
++            foreach (var step in Cook(mesh)) yield return step;
++            child.gameObject.AddComponent<MeshCollider>().sharedMesh=mesh;
++        }
++
++        static IEnumerable<GameObject> Cook(Mesh mesh)
++        {
 +            var bake=new Bake { meshId=mesh.GetEntityId() }.Schedule();
 +            try
 +            {
@@ -312,14 +352,13 @@ index 88560fcd70..af5a5000f9 100644
 +                while (!bake.IsCompleted) yield return null;
 +            }
 +            finally { bake.Complete(); }
-+            child.gameObject.AddComponent<MeshCollider>().sharedMesh=mesh;
 +        }
 +
          void Publish(Geometry part, Material material, bool solid=false)
          {
              if (part.points.Count==0) return;
 diff --git a/game/Assets/_Project/World/Runtime/Procedural/KtlSurfaces.cs b/game/Assets/_Project/World/Runtime/Procedural/KtlSurfaces.cs
-index 197ec9b4d7..9a98d826d2 100644
+index 197ec9b4d7..e85f0b0d3a 100644
 --- a/game/Assets/_Project/World/Runtime/Procedural/KtlSurfaces.cs
 +++ b/game/Assets/_Project/World/Runtime/Procedural/KtlSurfaces.cs
 @@ -10,7 +10,7 @@ namespace TileLab
@@ -407,10 +446,14 @@ index 197ec9b4d7..9a98d826d2 100644
                          var v=Vector2.Lerp(a,b,j/(float)steps);
                          var station=new RoadJobs.Station { axis=new Vector3(v.x,Height(v)+.08f,v.y),
                              right=new Vector2(dir.y,-dir.x), left=side,rightSide=side };
-@@ -135,9 +147,12 @@ namespace TileLab
+@@ -135,9 +147,16 @@ namespace TileLab
              }
              Require(parts.Count>0);
              contact=new ContactStrip(parts.ToArray());
++            yield return null;
++            var contactMesh=contact.PrepareMesh();
++            Require(contactMesh);
++            foreach (var step in Cook(contactMesh)) yield return step;
 +            yield return null;
              contact.Attach(gameObject,Array.Empty<BoxCollider>(),Vector3.zero,0);
              var asphalt=Surface("Asphalt",new Color(.26f,.26f,.25f));
@@ -420,7 +463,7 @@ index 197ec9b4d7..9a98d826d2 100644
              Publish(gravel,Surface("Gravel",new Color(.50f,.46f,.40f)));
              var junctions=new Geometry();
              foreach (var pair in nodes)
-@@ -155,7 +170,7 @@ namespace TileLab
+@@ -155,7 +174,7 @@ namespace TileLab
                  for (int k=0;k<16;k++) contour.Add(new JunctionJobs.Edge { A=At(k), B=At((k+1)%16) });
                  junctions.Junction(contour);
              }
@@ -430,7 +473,7 @@ index 197ec9b4d7..9a98d826d2 100644
      }
  }
 diff --git a/game/Assets/_Project/World/Runtime/Streaming/WorldStreamer.cs b/game/Assets/_Project/World/Runtime/Streaming/WorldStreamer.cs
-index d3a442be01..023169a784 100644
+index d3a442be01..96ee591b2c 100644
 --- a/game/Assets/_Project/World/Runtime/Streaming/WorldStreamer.cs
 +++ b/game/Assets/_Project/World/Runtime/Streaming/WorldStreamer.cs
 @@ -583,6 +583,7 @@ namespace Game.World.Streaming
@@ -474,7 +517,15 @@ index d3a442be01..023169a784 100644
                  t.owner?.Finish(t.read, TileRetryGate.Outcome.Success);
                  CompleteDemand(i, true);
                  LastActivationMs = (Time.realtimeSinceStartup - t.activateStart) * 1000f;
-@@ -1254,7 +1266,11 @@ namespace Game.World.Streaming
+@@ -1110,6 +1122,7 @@ namespace Game.World.Streaming
+             }
+             if (t.ktl)
+             {
++                using var retirement = Publication.Measure();
+                 if (t.root != null) ReleaseKtl(t.root.gameObject);
+                 ObserveKtlRead(t);
+                 t.ktl = false;
+@@ -1254,7 +1267,11 @@ namespace Game.World.Streaming
              Transform edge = null;
              foreach (Transform c in root.transform)
              {
@@ -487,7 +538,7 @@ index d3a442be01..023169a784 100644
                  else if (c.name == "WorldEdge") edge = c;
              }
              t.chunks = chunks.ToArray();
-@@ -1675,15 +1691,21 @@ namespace Game.World.Streaming
+@@ -1675,15 +1692,21 @@ namespace Game.World.Streaming
          internal static void ReleaseKtl(GameObject go)
          {
              go.SetActive(false);
@@ -510,7 +561,7 @@ index d3a442be01..023169a784 100644
              var renderer = go.GetComponentInChildren<MeshRenderer>(true);
              var collider = go.GetComponentInChildren<MeshCollider>(true);
              return renderer != null && renderer.enabled && renderer.sharedMaterial != null &&
-@@ -1736,11 +1758,18 @@ namespace Game.World.Streaming
+@@ -1736,19 +1759,28 @@ namespace Game.World.Streaming
              Debug.Log($"[STREAM] ktl load {region} (resident {Policy.ResidentCount()} tiles)");
          }
  
@@ -530,7 +581,9 @@ index d3a442be01..023169a784 100644
                  var t = m_Tiles[i];
                  if (!t.ktl || (t.ktlRead == null && t.ktlStages == null)) continue;
                  if (Policy.StateOf(i) != TileState.Loading)
-@@ -1749,6 +1778,8 @@ namespace Game.World.Streaming
+                 {
+-                    ObserveKtlRead(t);
++                    using (Publication.Measure()) ObserveKtlRead(t);
                      continue;
                  }
                  if (t.ktlRead != null && !t.ktlRead.IsCompleted) continue;
@@ -539,7 +592,7 @@ index d3a442be01..023169a784 100644
                  var region = Graph.Tiles[i].id;
                  GameObject go = null;
                  try
-@@ -1770,7 +1801,7 @@ namespace Game.World.Streaming
+@@ -1770,7 +1802,7 @@ namespace Game.World.Streaming
                          var stages = t.ktlStages;
                          if (!stages.MoveNext()) throw new InvalidDataException("Missing KTL root");
                          go = stages.Current;
@@ -548,7 +601,7 @@ index d3a442be01..023169a784 100644
                          t.ktlStages = null;
                          stages.Dispose();
                      }
-@@ -1787,7 +1818,6 @@ namespace Game.World.Streaming
+@@ -1787,7 +1819,6 @@ namespace Game.World.Streaming
                  }
                  LastLoadMs = (Time.realtimeSinceStartup - t.loadStart) * 1000f;
                  OnKtlReady(t, go);
@@ -556,7 +609,7 @@ index d3a442be01..023169a784 100644
              }
          }
  
-@@ -1814,7 +1844,7 @@ namespace Game.World.Streaming
+@@ -1814,7 +1845,7 @@ namespace Game.World.Streaming
              }
              catch (System.Exception ex)
              {
@@ -565,7 +618,7 @@ index d3a442be01..023169a784 100644
                  FailKtl(t, ex);
                  return;
              }
-@@ -1882,3 +1912,44 @@ namespace Game.World.Streaming
+@@ -1882,3 +1913,42 @@ namespace Game.World.Streaming
          }
      }
  }
@@ -581,9 +634,9 @@ index d3a442be01..023169a784 100644
 +        readonly System.Func<double> now;
 +        int frame = -1;
 +        double total, start;
-+        bool measuring;
++        int depth;
 +        public KtlFrame(System.Func<double> clock) => now = clock;
-+        public double Ms => total + (measuring ? now()-start : 0);
++        public double Ms => total + (depth>0 ? now()-start : 0);
 +        public bool Available => Ms < LimitMs;
 +        public void Begin(int number)
 +        {
@@ -593,8 +646,7 @@ index d3a442be01..023169a784 100644
 +        }
 +        public Charge Measure()
 +        {
-+            start = now();
-+            measuring = true;
++            if (depth++ == 0) start = now();
 +            return new Charge(this);
 +        }
 +        public readonly struct Charge : System.IDisposable
@@ -604,8 +656,7 @@ index d3a442be01..023169a784 100644
 +            public void Dispose()
 +            {
 +                if (owner == null) return;
-+                owner.total = owner.Ms;
-+                owner.measuring = false;
++                if (--owner.depth == 0) owner.total += owner.now()-owner.start;
 +            }
 +        }
 +    }
