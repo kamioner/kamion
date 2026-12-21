@@ -235,6 +235,7 @@ namespace TileLab
         {
             if(root.regionId!=neighbourId) return false;
             RestoreLayers();
+            BindCollision(root);
             var layers=root.GetComponentsInChildren<MeshRenderer>(true);
             foreach(var renderer in layers)
             {
@@ -408,3 +409,4 @@ namespace TileLab
         }
     }
 }
+

@@ -9139,3 +9139,6 @@ Q5-20 końcowy NIE. Raport ../../../artifacts/codex-ktl-q5-20-s25/WYNIKI.md. Hig
 
 Q7-09. Przywrócono odbiór 6d894950cb. Q6 ma 6 trafień krawężników i 4 dachu ponad próg.
 Dalej: .\wgpy.cmd artifacts/codex-ktl-q7-09-s25/stage.py
+
+Q7-09. Migawka Q6 4036/4036 zgodna. W labie przekrój betonu i niwelacja terenu DW678.
+Dalej: pwsh artifacts/codex-ktl-q7-09-s25/lab.ps1 -FixedPhotos
