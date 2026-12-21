@@ -9119,3 +9119,6 @@ Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-o
 ## codex-ktl-odbior-unity-s25 — NIE
 Raport i trzy karty q5 przekazane do kolejki. Brak aktywacji i pomiarów jazdy.
 Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-odbior-unity-s25\WYNIKI.md'
+
+Q5-11 D107. Sprawdzono Q5-04–07. Brak KtlRoot na HEAD, kopia Q5-05 764a752299 w artifacts/codex-ktl-q5-11-s25/check. Próbka 121-090 dostępna.
+Dalej: dotnet run --project artifacts/codex-ktl-q5-11-s25/check
