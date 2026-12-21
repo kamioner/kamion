@@ -92,6 +92,8 @@ namespace TileLab
                     "primary" or "trunk" or "motorway" => 3.5f,
                     "service" or "track" => 1.75f, _ => 3f };
                 var side=new RoadJobs.Side { halfWidth=half,laneWidth=half,gravel=.75f,gravelGrade=-.05f };
+                var profiles=edge.TryGetValue("profiles_delta_cm",out var value) ? Arr(value) : null;
+                int segment=0;
                 Vector2 a=default;
                 for (int i=0;i<coords.Count;i++)
                 {
@@ -110,18 +112,50 @@ namespace TileLab
                     var dir=(b-a).normalized;
                     int steps=Mathf.CeilToInt((b-a).magnitude/2);
                     Require(steps>0 && steps<2048);
+                    List<object> rows=null;
+                    if (profiles!=null)
+                    {
+                        Require(segment<profiles.Count);
+                        rows=Arr(profiles[segment++]);
+                        Require(rows.Count>=2 && rows.Count<=2048);
+                        steps=rows.Count-1;
+                    }
                     var profile=new ContactStrip.Point[(steps+1)*5];
                     var previous=new Vector3[5];
                     var current=new Vector3[5];
                     for (int j=0;j<=steps;j++)
                     {
                         var v=Vector2.Lerp(a,b,j/(float)steps);
+                        var row=rows==null ? null : Arr(rows[j]);
+                        Require(row==null || row.Count==5);
                         var station=new RoadJobs.Station { axis=new Vector3(v.x,Height(v)+.08f,v.y),
                             right=new Vector2(dir.y,-dir.x), left=side,rightSide=side };
                         for (int k=0;k<5;k++)
                         {
-                            var p=RoadJobs.Sample(station,RoadJobs.Crown+(k==0 ? -3 : k==4 ? 3 : k-2)).position;
-                            var q=new ContactStrip.Point(Mathf.RoundToInt(p.x*100),Mathf.RoundToInt(p.y*100),Mathf.RoundToInt(p.z*100));
+                            ContactStrip.Point q;
+                            if (row!=null)
+                            {
+                                var xyz=Arr(row[k]);
+                                Require(xyz.Count==3);
+                                int Code(int index)
+                                {
+                                    double n=Num(xyz[index]);
+                                    Require(n==Math.Truncate(n));
+                                    return checked((int)n);
+                                }
+                                var last=j==0 ? default(ContactStrip.Point) : profile[(j-1)*5+k];
+                                q=new ContactStrip.Point(checked(last.E+Code(0)),
+                                    checked(last.U+Code(1)),checked(last.N+Code(2)));
+                                Require(Mathf.Abs(q.Metres.y-station.axis.y)<100);
+                                // WORKING_VALUE bounds incl. miter and cm rounding.
+                                float limit=k==2 ? .02f : 6.5f;
+                                Require(Mathf.Abs(q.Metres.x-v.x)<=limit && Mathf.Abs(q.Metres.z-v.y)<=limit);
+                            }
+                            else
+                            {
+                                var p=RoadJobs.Sample(station,RoadJobs.Crown+(k==0 ? -3 : k==4 ? 3 : k-2)).position;
+                                q=new ContactStrip.Point(Mathf.RoundToInt(p.x*100),Mathf.RoundToInt(p.y*100),Mathf.RoundToInt(p.z*100));
+                            }
                             profile[j*5+k]=q;
                             current[k]=q.Metres;
                             if (j>0 && k>0) (k==1 || k==4 ? gravel : pavement).Quad(
@@ -132,6 +166,7 @@ namespace TileLab
                     parts.Add(new ContactStrip.Part((ulong)parts.Count,0,profile));
                     a=b;
                 }
+                Require(profiles==null || segment==profiles.Count);
             }
             Require(parts.Count>0);
             contact=new ContactStrip(parts.ToArray());
