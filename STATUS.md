@@ -9066,3 +9066,8 @@ Dalej dla lidera przed zbiorczym odbiorem D107: pwsh scripts/unity-slot.ps1 -Acq
 - Poprawki: `NavTrip.cs` (symetryczne użycie `approach` dla `b.Entry` + retry `0,2 m` na krótkich kikutach szwów), `build_route_graph.py` + `s8-08_route.bytes` (interpolacja osi dla krawędzi `w415473452` 0,394 m — uskok `s8-08->s8-07` spadł z 1,212 m do 0,000 m), `NavTripTests.cs` (5 zatwierdzonych, etapy 3–6 `false`), nowy `tools/nav-runner/Tests/CargoOffersValidationTests.cs`.
 - Testy offline (D107): `NavRunner` **199/199 PASS**, `LoopTests` **42/42 PASS**, GIS **80/80 PASS** (`test_budget_0221`, `test_typology_0238`, `test_world_v31`, `test_hero_bridge`, `test_b209_dock`). Raport i obrazy: `artifacts/codex-petla-oferty-s25/WYNIKI.md`.
 - Następny krok dla lidera: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-petla-oferty-s25` i przy odbiorze D107 uruchomić `NavTripTests` + `Petla*` w Unity oraz sprawdzić pełny przejazd i rozładunek jednej z 5 ofert.
+
+## KTL — partia 1, codex-ktl-auto2-s25
+dispatch2.py 1 uruchomiono raz na pierwszym planie. Kod 1, komunikat „later-ktl2.txt pusta, bez zmian.” W artifacts/lead-s25 liczba wierszy queue.txt 3 → 3, later-ktl2.txt 0 → 0. Dodano 0 kart.
+Brak artifacts/codex-etap3-dane-s25/batch-01.txt i artifacts/codex-ktl-auto2-02-s25/task.md. Bez ponowienia, eksportów, Unity, build_world, testów i zmian źródeł. W repo zmieniono tylko STATUS.md.
+Lider może sprawdzić listę bez ponawiania zapisu poleceniem `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\lead-s25\later-ktl2.txt`.
