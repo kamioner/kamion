@@ -9197,3 +9197,6 @@ Następny krok: scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_022
 
 Q9-10 · 52/52 wpisy CSV, 86 068 porównań z powtórkami kamer i odczytu. Wspólne RGB 174 → 0 różnic. Roslyn 10/10, GIS 77 + 13. Testy PlayMode skompilowane, wykonanie i obraz UNVERIFIED.
 Następny krok: pwsh tests/ktl/seams/run.ps1
+
+Q9-10 · Raport i dowody w artifacts/codex-ktl-q9-10-s25. Obraz i PlayMode czekają na Q9-odbior, brak aktywacji.
+Następny krok lidera: Get-Content artifacts/codex-ktl-q9-10-s25/WYNIKI.md
