@@ -9103,3 +9103,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C
 
 SHA-256 i rozmiary 97/97 zgodne, decode 3/3 OK. Trzy NoData bez plików i wpisów. Raport gotowy.
 Dalej dla lidera: Get-Content -Encoding utf8 C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-001-s25\WYNIKI.md
+
+KTL Q5-03: 7 v1 w 4034 wpisach i 2 poza migawką. Lista 9 ID w artifacts/codex-ktl-q5-03-s25/ids.txt.
+Dalej: scripts/cli-jobs/wgpy.cmd tools/worldgen/ktl/export_batch.py --check --list-file artifacts/codex-ktl-q5-03-s25/ids.txt
