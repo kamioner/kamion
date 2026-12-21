@@ -9082,3 +9082,7 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 ### Eksport 005
 Kod 0, 99 OK, 1 BLOCKED, 71 208 509 B, 1141,584 s.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-005-s25\verify.py
+
+### Kontrola KTL2
+99/99 zgodnych rozmiarów i SHA, 3/3 schema.decode, 30/30 powtarzalnych. Brak pliku dla podlaskie-071-080.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
