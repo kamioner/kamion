@@ -39,6 +39,7 @@ for w in ('clear','overcast'):
  sheet=Image.new('RGB',(800,len(files)*243))
  for i,p in enumerate(files):
   for j,d in enumerate((b,o)):
-   sheet.paste(Image.open(d/'photos'/p.name).resize((400,225)),(400*j,243*i))
+   sheet.paste(Image.open((d if not j else d/'fixed')/'photos'/p.name).resize((400,225)),(400*j,243*i))
   ImageDraw.Draw(sheet).text((0,243*i+225),p.name)
  sheet.save(o/f'road-{w}.png')
+
