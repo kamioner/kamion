@@ -617,6 +617,7 @@ def main(argv=None):
         "bytes": sum(r["bytes"] for r in reports),
         "over_target": [r["tile"] for r in reports if r["over_target"]],
         "blocked_tiles": blocked,
+        "errors": errors,
     }
     (args.out / ("last-fill.json" if gap_fill else "last-run.json")).write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({k: summary[k] for k in ("exported", "blocked", "seconds", "bytes", "over_target")}), flush=True)
