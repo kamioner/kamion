@@ -9137,3 +9137,6 @@ Dalej: Get-Content game/Assets/_Project/World/Runtime/Procedural/KtlMargins.cs
 
 Q6-14 | Powtórzenie boku 2 → 1, rzeczywiste 34 → 34, 1795 tych samych indeksów. Kamera 109-078-margin w labie, GIS 77/77.
 Dalej: $env:PYTHONPATH='tools/worldgen'; tools/worldgen/.venv/Scripts/python.exe tools/tilelab/audit_margins.py F:/kamion-archiwum/ktl-podlasie
+
+Q6-14 | geometry.txt, WYNIKI.md i wycinki High w artifacts/codex-ktl-q6-14-s25. Luka obrysu 0,255 m, poza zasięgiem interpolacji 0 m. Odbiór otwarty.
+Lider po integracji Q5-20 i odtworzeniu labu: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ktl-q6-14-s25
