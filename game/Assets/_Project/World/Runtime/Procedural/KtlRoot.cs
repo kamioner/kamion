@@ -240,6 +240,7 @@ namespace TileLab
                 foreach (var step in owner.Buildings(input.buildings,input.houses)) yield return step;
                 yield return null;
                 foreach (var step in owner.Points(input.points,input.instances)) yield return step;
+                owner.water=null;
                 owner.heights=null;
                 if (!staged) go.SetActive(true);
                 transferred=true;
@@ -298,6 +299,7 @@ namespace TileLab
                     TerrainJobs.Publish(data,mesh,ref ms);
                     applied=true;
                     Require(mesh.vertexCount>0);
+                    PublishWater(mesh);
                     if (staged) yield return null;
                     job=new Bake { meshId=mesh.GetEntityId() }.Schedule();
                     JobHandle.ScheduleBatchedJobs();

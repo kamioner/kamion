@@ -201,7 +201,7 @@ namespace TileLab
             yield return material;
         }
 
-        static IEnumerable<Material> Rasterize(BinaryReader r,int count,long eastCm,long northCm,Color32[] pixels,int[] faces,bool northEdge)
+        IEnumerable<Material> Rasterize(BinaryReader r,int count,long eastCm,long northCm,Color32[] pixels,int[] faces,bool northEdge)
         {
             // Absolute phase across all tile and strip boundaries.
             int east=checked((int)(eastCm/200)), north=checked((int)(northCm/200));
@@ -217,6 +217,7 @@ namespace TileLab
                 var crowns=kind==2 ? Canopy() : null;
                 int rings = r.ReadInt32();
                 Require(rings > 0);
+                if (kind==5) water.BeginFace();
                 int low=Side, high=0;
                 for (int ring=0; ring<rings; ring++)
                 {
@@ -229,6 +230,7 @@ namespace TileLab
                         int u=i==n ? firstX : r.ReadUInt16();
                         int v=i==n ? firstY : r.ReadUInt16();
                         Require(u<=51200 && v<=51200 && x<=51200 && y<=51200);
+                        if (kind==5) water.Edge(x,y,u,v);
                         int a=x, b=y;
                         x=u; y=v;
                         if (b==v) continue;
@@ -267,6 +269,7 @@ namespace TileLab
                     }
                     cuts.Clear();
                 }
+                if (kind==5) water.EndFace();
             }
             End(r);
             Require(filled==Side*Side);
