@@ -9139,3 +9139,4 @@ Q5-20 końcowy NIE. Raport ../../../artifacts/codex-ktl-q5-20-s25/WYNIKI.md. Hig
 Q6 odbior 8 po 7/7 exit=0. Rozwiązano konflikty. Dalej git diff --check HEAD^ HEAD
 Q6 odbior 09 po 7/7 exit=0. Rozwiązano konflikty. Dalej git diff --check HEAD^ HEAD
 Q6 odbior po 7/7 exit=0. Scalono 887cd1748c^2. Dalej git status -sb i kontrola integracji.
+Q6 odbior po 7/7 exit=0. Scalono codex-ktl-q6-13-s25. Dalej git status -sb i kontrola integracji.

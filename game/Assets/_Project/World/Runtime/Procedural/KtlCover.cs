@@ -17,19 +17,32 @@ namespace TileLab
             public enum Crop { Cultivation, Stubble, Meadow }
             public readonly Crop Style;
             readonly Color32 tint;
-            readonly int dx, dy, phase, amplitude;
+            readonly uint seed;
 
-            // WORKING_VALUE: muted sRGB, broad implement passes at 2 m/texel.
-            // Two independent scales modulate contrast along and across rows.
-            static readonly sbyte[] Wave = MakeWave();
-            static sbyte[] MakeWave()
+            // WORKING_VALUE: interpolate irregular tone at two landscape scales.
+            // Absolute coordinates keep clipped parts continuous across tiles.
+            int Tone(int x,int y)
             {
-                var wave = new sbyte[256];
-                for (int i=0; i<wave.Length; i++)
-                    wave[i]=(sbyte)Math.Round(16*Math.Sin(i*Math.PI/128));
-                return wave;
+                unchecked
+                {
+                    uint n=seed ^ ((uint)x*0x9e3779b9u) ^ ((uint)y*0x85ebca6bu);
+                    n=(n^(n>>16))*0x7feb352du;
+                    n=(n^(n>>15))*0x846ca68bu;
+                    return (int)(n>>24)-128;
+                }
             }
 
+            float Patch(int u,int v,int shift)
+            {
+                int x=u>>shift, y=v>>shift;
+                float a=(u-(x<<shift))/(float)(1<<shift);
+                float b=(v-(y<<shift))/(float)(1<<shift);
+                a=a*a*(3-2*a);
+                b=b*b*(3-2*b);
+                float lo=Tone(x,y)*(1-a)+Tone(x+1,y)*a;
+                float hi=Tone(x,y+1)*(1-a)+Tone(x+1,y+1)*a;
+                return lo*(1-b)+hi*b;
+            }
             public FieldFallback(ulong source, ushort variant)
             {
                 ulong h;
@@ -46,27 +59,52 @@ namespace TileLab
                     Crop.Stubble => new Color32(148,130,91,255),
                     _ => new Color32(87,105,73,255)
                 };
-                amplitude=Style==Crop.Meadow ? 2 : 6;
-                double angle=((h>>16)&65535)*Math.PI/65536;
-                double frequency=8192+((h>>32)&8191);
-                dx=(int)Math.Round(frequency*Math.Cos(angle));
-                dy=(int)Math.Round(frequency*Math.Sin(angle));
-                phase=unchecked((int)(h>>32));
+                seed=unchecked((uint)(h>>32));
                 int tone=(int)(h&15)-7;
                 tint=new Color32((byte)(tint.r+tone),(byte)(tint.g+tone),(byte)(tint.b+tone),255);
             }
 
-            public Color32 Sample(int east, int north)
+            // WORKING_VALUE: sample every 32 m along the absolute scanline.
+            // Fixed-point interpolation preserves phase across holes and tiles.
+            const int Stride=16, Scale=128;
+            int Knot(int east,int north)
             {
-                unchecked
+                float wide=Patch(2*east+north,2*north-east,7);
+                float fine=Patch(east-north,east+north,5);
+                return (int)((wide+0.5f*fine)*(Scale/24f));
+            }
+
+            Color32 Shade(int value)
+            {
+                int d=(value+Stride*Scale/2)>>11; // 16 * 128
+                return new Color32((byte)(tint.r+d),(byte)(tint.g+d),(byte)(tint.b+d),255);
+            }
+
+            public Color32 Sample(int east,int north)
+            {
+                int offset=east&(Stride-1);
+                int start=east-offset;
+                return Shade(Knot(start,north)*(Stride-offset)+Knot(start+Stride,north)*offset);
+            }
+
+            public void Fill(Color32[] pixels,int index,int east,int north,int count)
+            {
+                if(count<=0) return;
+                int offset=east&(Stride-1);
+                int start=east-offset;
+                int left=Knot(start,north);
+                while(count>0)
                 {
-                    // Absolute 2 m lattice. Phase wrap is intentional.
-                    int u=east*dx+north*dy+phase;
-                    int v=north*dx-east*dy-phase;
-                    int broad=Wave[(u>>12)&255]+Wave[(v>>13)&255];
-                    int rows=Wave[((u>>8)+(broad>>1))&255];
-                    int d=(rows*amplitude*(32+broad)>>9)+(broad>>2);
-                    return new Color32((byte)(tint.r+d),(byte)(tint.g+d),(byte)(tint.b+d),255);
+                    start+=Stride;
+                    int right=Knot(start,north);
+                    int delta=right-left;
+                    int value=left*Stride+offset*delta;
+                    int length=Math.Min(count,Stride-offset);
+                    for(int i=0;i<length;i++,value+=delta)
+                        pixels[index++]=Shade(value);
+                    count-=length;
+                    offset=0;
+                    left=right;
                 }
             }
         }
@@ -336,8 +374,7 @@ namespace TileLab
                         filled+=end-start;
                         if (kind==1)
                         {
-                            for (int i=start; i<end; i++)
-                                pixels[j*Side+i]=field.Sample(east+i,north+j);
+                            field.Fill(pixels,j*Side+start,east+start,north+j,end-start);
                         }
                         else if (crowns==null) Array.Fill(pixels,color,j*Side+start,end-start);
                         else
