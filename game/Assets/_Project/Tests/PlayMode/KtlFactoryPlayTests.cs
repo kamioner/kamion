@@ -12,6 +12,49 @@ namespace Game.Tests
     public sealed class KtlFactoryPlayTests
     {
         [UnityTest]
+        public IEnumerator MunicipalBendSupportsBothWheelsAboveTerrain()
+        {
+            string dir=System.Environment.GetEnvironmentVariable("KTL_PROFILE_INPUT");
+            if (string.IsNullOrEmpty(dir)) Assert.Ignore("Generate review_profiles and set KTL_PROFILE_INPUT");
+            var catalog=new KtlCatalog(dir);
+            const string id="podlaskie-092-091";
+            var go=WorldStreamer.KtlRootFactory(id,catalog.Read(id,KtlCatalog.Hash(KtlCatalog.Library),default));
+            try
+            {
+                yield return new WaitForFixedUpdate();
+                var contact=go.GetComponent<MeshCollider>();
+                var all=go.GetComponentsInChildren<MeshCollider>();
+                var vertices=contact.sharedMesh.vertices;
+                int tested=0;
+                for(int j=2;j<vertices.Length;j+=5)
+                {
+                    var c=vertices[j];
+                    // Tight bend of OSM 741079132, local E/N in metres.
+                    if(Mathf.Abs(c.x-870.04f)>.005f || Mathf.Abs(c.z-863.96f)>.005f) continue;
+                    var tangent=Vector3.Cross(vertices[j+1]-vertices[j-1],Vector3.up).normalized;
+                    foreach(int side in new[]{-1,1})
+                    foreach(float distance in new[]{-.5f,-.05f,.05f,.5f})
+                    {
+                        var p=c+(vertices[j+side]-c)*.51f+tangent*distance;
+                        var ray=new Ray(go.transform.TransformPoint(p)+Vector3.up*2,Vector3.down);
+                        Assert.IsTrue(contact.Raycast(ray,out var wheel,4));
+                        bool found=false;
+                        foreach(var ground in all)
+                            if(ground!=contact && ground.name.StartsWith("NMT",System.StringComparison.Ordinal) && ground.Raycast(ray,out var soil,4))
+                            {
+                                found=true;
+                                Assert.Greater(wheel.point.y,soil.point.y);
+                            }
+                        Assert.IsTrue(found);
+                        tested++;
+                    }
+                }
+                Assert.AreEqual(16,tested);
+            }
+            finally { Object.Destroy(go); }
+        }
+
+        [UnityTest]
         public IEnumerator MissingFactoryLeavesStreamedSeamClosed()
         {
             const string id="podlaskie-055-095";
