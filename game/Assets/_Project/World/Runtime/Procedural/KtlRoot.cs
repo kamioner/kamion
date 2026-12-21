@@ -260,6 +260,7 @@ namespace TileLab
             }
         }
 
+        internal static string Phase;
         static IEnumerator<GameObject> PublishTile(string id,Prepared input,bool staged)
         {
             var go=new GameObject("KTL "+id);
@@ -275,11 +276,15 @@ namespace TileLab
                 owner.baseCm=input.baseCm;
                 root.anchorZ=input.baseCm/100d;
                 owner.heights=input;
+                Phase="Terrain";
                 foreach (var step in owner.Terrain(input,staged)) yield return step;
+                Phase="Roads";
                 foreach (var step in owner.Roads(input.axes)) yield return step;
                 yield return null;
+                Phase="Buildings";
                 foreach (var step in owner.Buildings(input.buildings,input.houses)) yield return step;
                 yield return null;
+                Phase="Points";
                 foreach (var step in owner.Points(input.points,input.instances)) yield return step;
                 owner.forest=null;
                 owner.water=null;
@@ -317,6 +322,7 @@ namespace TileLab
             var grid=new TerrainJobs.Grid { steps=sizes, offsets=starts, samples=samples,
                 columns=32, rows=32, unitsPerMetre=1, northWest=new Vector3(-1024,input.low*.01f,1024) };
             Material material=null;
+            Phase="Cover";
             foreach (var item in CoverMaterial(input.cover,input.faces,input.eastCm,input.northCm,input.axes))
             {
                 if (item) material=item;
@@ -326,6 +332,7 @@ namespace TileLab
             int stride=staged ? 16 : 256; // WORKING_VALUE
             for (int first=0;first<1024;first+=stride)
             {
+                Phase="Terrain";
                 var mesh=Own(new Mesh { name=first==0 ? "NMT" : "NMT_"+first });
                 var data=Mesh.AllocateWritableMeshData(1);
                 JobHandle job=default;
@@ -341,8 +348,10 @@ namespace TileLab
                     applied=true;
                     Require(mesh.vertexCount>0);
                     if (staged) yield return null;
+                    Phase="Water";
                     PublishWater(mesh);
                     if (staged) yield return null;
+                    Phase="Bake";
                     job=new Bake { meshId=mesh.GetEntityId() }.Schedule();
                     JobHandle.ScheduleBatchedJobs();
                     if (staged) yield return null;
@@ -353,6 +362,7 @@ namespace TileLab
                     try { job.Complete(); }
                     finally { if (!applied) data.Dispose(); }
                 }
+                Phase="Collider";
                 var bounds=first==0 ? mesh.bounds : TerrainBounds;
                 bounds.Encapsulate(mesh.bounds);
                 TerrainBounds=bounds;

@@ -171,20 +171,25 @@ namespace TileLab
             if(scene!=0) yield return SceneManager.UnloadSceneAsync(scene);
         }
 
+        readonly List<(int frame,string id,string phase,double ms)> steps=new(32768);
         IEnumerator<GameObject> Measure(string id,IEnumerator<GameObject> stages)
         {
             using (stages)
             {
                 var elapsed=Clock.StartNew();
                 double total=0, peak=0;
+                string phase="Decode";
                 var step=new Clock();
                 while (true)
                 {
+                    KtlRoot.Phase=phase;
                     step.Restart();
                     bool more=stages.MoveNext();
                     step.Stop();
                     if (!more) throw new InvalidDataException(id);
                     double ms=step.Elapsed.TotalMilliseconds;
+                    phase=KtlRoot.Phase;
+                    steps.Add((Time.frameCount,id,phase,ms));
                     peak=Math.Max(peak,ms);
                     total+=ms;
                     var root=stages.Current;
@@ -347,6 +352,9 @@ namespace TileLab
             {
                 mainBytes=GC.GetAllocatedBytesForCurrentThread()-mainBytes;
                 collections=GC.CollectionCount(0)-collections;
+                using var trace=File.CreateText(Path.Combine(folder,"steps.csv"));
+                trace.WriteLine("frame,tile,phase,ms");
+                foreach(var t in steps) trace.WriteLine(FormattableString.Invariant($"{t.frame},{t.id},{t.phase},{t.ms:F6}"));
                 double peak=0,wait=0;
                 int hitches=0,holds=0,overBudget=0;
                 using var output=File.CreateText(Path.Combine(folder,"publication.csv"));
@@ -381,4 +389,3 @@ namespace TileLab
         }
     }
 }
-

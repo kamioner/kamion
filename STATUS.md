@@ -9138,3 +9138,5 @@ Q5-20 WIP 7. 48 par i 10 ujęć dodatkowych, GIS 77/77. Dodano porównanie 20 st
 Q5-20 końcowy NIE. Raport ../../../artifacts/codex-ktl-q5-20-s25/WYNIKI.md. High 48 par + 10 ujęć, 20 styków OK, GIS 77/77, EditMode 27/27, PlayMode 12/14. 110 publikacji >4 ms, 1 klatka >100 ms. 7 kart Q6 w kolejce. Po poprawkach na prywatnym input: pwsh artifacts/q520/lab.ps1
 Q7-08 | Migawka Q6 4036/4036, identyczny SHA manifestu. Kod lab z 6d894950cb, nakładki Surfaces/Margins tymczasowe.
 Dalej: pwsh artifacts/codex-ktl-q7-08-s25/lab.ps1
+Q7-08 | Pomiar MoveNext z fazą i numerem klatki w steps.csv.
+Dalej: pwsh artifacts/codex-ktl-q7-08-s25/lab.ps1
