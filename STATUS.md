@@ -9134,3 +9134,6 @@ Dalej dotnet build artifacts/codex-ktl-q5-10-s25/check.csproj
 
 Q5-10. 77 GIS PASS, dwie kopie Q5-05 i Q5-04 z adapterem, Roslyn 0 błędów. Testy ścieżki 2 kafle i A/B/A PASS.
 Dalej pwsh artifacts/codex-ktl-q5-10-s25/check.ps1
+
+Q5-10. Raport i dowody gotowe, kopie robocze wyłączone z indeksu. Odbiór Q5-19 otwarty.
+Dalej po integracji Q5-05 git apply --check artifacts/codex-ktl-q5-10-s25/seam.patch
