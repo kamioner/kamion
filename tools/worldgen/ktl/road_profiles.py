@@ -30,7 +30,18 @@ def load(path):
 
 def encode(tile):
     header, sections, graph = tile
-    raw = b"GRF1" + json.dumps(graph, separators=(",", ":"), allow_nan=False).encode()
+    # First station absolute, then per-column signed deltas for LZ4.
+    def delta(rows):
+        yield rows[0]
+        for prev, row in zip(rows, rows[1:]):
+            yield [[x-y for x, y in zip(a, b)] for a, b in zip(row, prev)]
+
+    edges = []
+    for edge in graph["edges"]:
+        record = edge.copy()
+        record["profiles_delta_cm"] = [list(delta(rows)) for rows in record.pop("profiles_cm")]
+        edges.append(record)
+    raw = b"GRF1" + json.dumps(dict(graph, edges=edges), separators=(",", ":"), allow_nan=False).encode()
     return schema.encode(header, (schema.Section(k, version, count, raw if k == 1 else data)
                                   for k, (version, count, data) in sections.items()))
 

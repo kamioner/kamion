@@ -4,12 +4,12 @@
                      "primary" or "trunk" or "motorway" => 3.5f,
                      "service" or "track" => 1.75f, _ => 3f };
                  var side=new RoadJobs.Side { halfWidth=half,laneWidth=half,gravel=.75f,gravelGrade=-.05f };
-+                var profiles=edge.TryGetValue("profiles_cm",out var value) ? Arr(value) : null;
++                var profiles=edge.TryGetValue("profiles_delta_cm",out var value) ? Arr(value) : null;
 +                int segment=0;
                  Vector2 a=default;
                  for (int i=0;i<coords.Count;i++)
                  {
-@@ -110,18 +112,47 @@
+@@ -110,18 +112,50 @@
                      var dir=(b-a).normalized;
                      int steps=Mathf.CeilToInt((b-a).magnitude/2);
                      Require(steps>0 && steps<2048);
@@ -46,7 +46,10 @@
 +                                    Require(n==Math.Truncate(n));
 +                                    return checked((int)n);
 +                                }
-+                                q=new ContactStrip.Point(Code(0),Code(1),Code(2));
++                                var last=j==0 ? default(ContactStrip.Point) : profile[(j-1)*5+k];
++                                q=new ContactStrip.Point(checked(last.E+Code(0)),
++                                    checked(last.U+Code(1)),checked(last.N+Code(2)));
++                                Require(Mathf.Abs(q.Metres.y-station.axis.y)<100);
 +                                // WORKING_VALUE bounds incl. miter and cm rounding.
 +                                float limit=k==2 ? .02f : 6.5f;
 +                                Require(Mathf.Abs(q.Metres.x-v.x)<=limit && Mathf.Abs(q.Metres.z-v.y)<=limit);
@@ -59,7 +62,7 @@
                              profile[j*5+k]=q;
                              current[k]=q.Metres;
                              if (j>0 && k>0) (k==1 || k==4 ? gravel : pavement).Quad(
-@@ -132,6 +163,7 @@
+@@ -132,6 +166,7 @@
                      parts.Add(new ContactStrip.Part((ulong)parts.Count,0,profile));
                      a=b;
                  }

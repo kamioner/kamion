@@ -9131,3 +9131,6 @@ Dalej: scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py test
 
 Q5-06. Budżety 77/77. Poprawiona deklaracja q, git apply --cached na izolowanym indeksie 36d11241af OK.
 Dalej: scripts\cli-jobs\wgpy.cmd artifacts/codex-ktl-q5-06-s25/audit.py F:/kamion-archiwum/ktl-podlasie ../../../artifacts/codex-ktl-odbior-unity-s25/retest/audit.txt
+
+Q5-06. Zapis różnicowy sprawdzony po dekodowaniu, 6/6 poniżej 2 MB. Ślady 6560/6560, maksymalny krok 1,13 cm. Bez fizyki.
+Dalej: Get-Content artifacts/codex-ktl-q5-06-s25/result.txt
