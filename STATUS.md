@@ -9184,3 +9184,6 @@ Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-q8
 
 Q9-16. Q8 d54f9a66a8 w historii. KtlRoot → Buildings → Village.Plan → BuildingJobs → Solid/Publish. Kontekst pomijany po odczycie pierścieni.
 Dalej: pwsh artifacts/codex-ktl-q9-16-s25/compile.ps1
+
+Q9-16. Pomiar bazowy offline: 087-063 26/26 siatek, 109-078 30/30. Po projekcji i NMT odpowiednio 18 i 10 ID z próbą piksela. Widoczność Unity UNVERIFIED.
+Dalej: uv run --no-project --with lz4 python artifacts/codex-ktl-q9-16-s25/audit.py
