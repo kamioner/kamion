@@ -9066,3 +9066,9 @@ Dalej dla lidera przed zbiorczym odbiorem D107: pwsh scripts/unity-slot.ps1 -Acq
 - Poprawki: `NavTrip.cs` (symetryczne użycie `approach` dla `b.Entry` + retry `0,2 m` na krótkich kikutach szwów), `build_route_graph.py` + `s8-08_route.bytes` (interpolacja osi dla krawędzi `w415473452` 0,394 m — uskok `s8-08->s8-07` spadł z 1,212 m do 0,000 m), `NavTripTests.cs` (5 zatwierdzonych, etapy 3–6 `false`), nowy `tools/nav-runner/Tests/CargoOffersValidationTests.cs`.
 - Testy offline (D107): `NavRunner` **199/199 PASS**, `LoopTests` **42/42 PASS**, GIS **80/80 PASS** (`test_budget_0221`, `test_typology_0238`, `test_world_v31`, `test_hero_bridge`, `test_b209_dock`). Raport i obrazy: `artifacts/codex-petla-oferty-s25/WYNIKI.md`.
 - Następny krok dla lidera: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-petla-oferty-s25` i przy odbiorze D107 uruchomić `NavTripTests` + `Petla*` w Unity oraz sprawdzić pełny przejazd i rozładunek jednej z 5 ofert.
+
+## codex-ktl-eksport2-026-s25 · Eksport KTL etapu 3 (partia 026, retry)
+
+- Krok 1. Przeczytano `CLAUDE.md`, `docs/owner/AGENT-RULES.md`, `docs/06_GRAFIKA_ANTI_AI_SLOP.md`, `retry.py`, `schema.py`, `export_batch.py`. Gałąź `codex-ktl-eksport2-026-s25`, HEAD `97908d6f14`. Potwierdzono istnienie `tiles.txt` (100 kafli), `retry.py`, `extended.csv`, `extra.json`, `deps/lz4` (4.4.5) oraz `F:\kamion-archiwum\ktl-podlasie\manifest.json`. Brak `tools/worldgen/ktl/check_offline.py` — weryfikacja odbędzie się przez `schema.decode`.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-dane-s25\retry.py" --list-file "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-026-s25\tiles.txt" --out F:\kamion-archiwum\ktl-podlasie`
+
