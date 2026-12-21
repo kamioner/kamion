@@ -1,4 +1,4 @@
-# ADR 1070 — DK19 Wasilków – Sokółka, odcinek 7
+# ADR 1074 — DK19 Wasilków – Sokółka, odcinek 7
 
 20.12.2026 · WIP · d67-etap9 · odbiór Win64 oczekuje
 

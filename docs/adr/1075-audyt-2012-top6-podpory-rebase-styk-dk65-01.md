@@ -1,4 +1,4 @@
-# ADR 1070 — Audyt 20.12, TOP 6: podpory naczepy po rebase i styk dk65-01 z sąsiadami
+# ADR 1075 — Audyt 20.12, TOP 6: podpory naczepy po rebase i styk dk65-01 z sąsiadami
 
 **Status:** przyjęta (zmiana na gałęzi `codex-audyt-fix-dk65-s25`, 2026-12-20); dziura na szwie S dk65-01 otwarta jako karta `artifacts/codex-audyt-fix-dk65-s25/KARTA-dk65-01-seam-w310634008.md`
 **Data:** 2026-12-20
