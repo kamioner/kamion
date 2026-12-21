@@ -9150,3 +9150,4 @@ Q7-18. GIS 77/77, kamery 6/6, raport i final/manifest.json w dowodach. Otwarte D
 Lider po przygotowaniu final i lab.patch zgodnie z WYNIKI.md — pwsh artifacts/codex-ktl-q7-18-s25/lab.ps1
 Q7 odbiór 3/3 exit=0, baza 1b9bf128c4, integracja 08 z kamerami Q6. Dalej: git merge --no-ff codex-ktl-q7-09-s25
 Q7-09 zintegrowane, Roslyn OK CS0649. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-ktl-q7-odbior-s25/stage.py
+GIS 77/77, walidacja 4036/4036, Q7-18 final. Dalej: pwsh artifacts/codex-ktl-q7-odbior-s25/lab.ps1
