@@ -9196,3 +9196,6 @@ Dalej: wgpy.cmd scripts/export-route.py --region dk65-grajewo-20
 
 Eksport tras 20 i 23 zakończony, odpowiednio 138 i 1288 punktów.
 Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+Szwy 19–23 zgodne dla 21 przecięć, 4 par tras oraz 4 × 2049 próbek NMT. Dowód w seams.log.
+Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
