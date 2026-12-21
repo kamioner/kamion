@@ -9151,3 +9151,6 @@ Lider po przygotowaniu final i lab.patch zgodnie z WYNIKI.md — pwsh artifacts/
 
 Q8-08 Kod b8a081c6e9 i zweryfikowana migawka 4036/4036
 Następnie rg PrepareSeam game/Assets
+
+Q8-08 Podział Seam i Points, próbki koron z buildu i kompilacja Mono podczas dekodowania
+Następnie pwsh artifacts/codex-ktl-q8-08-s25/lab.ps1

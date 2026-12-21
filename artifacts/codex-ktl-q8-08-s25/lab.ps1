@@ -28,9 +28,11 @@ foreach($run in 'cold','drive','repeat2','repeat3','photos','seams'){
  $dir=if($FixedPhotos){"$out/fixed/photos"}else{"$out/$run"}
  New-Item -ItemType Directory -Force $dir | Out-Null
  $flags=@{cold='-drive';drive='-drive -warmKtl';repeat2='-drive -warmKtl';repeat3='-drive -warmKtl';photos='';seams='-drive -seams'}[$run]
- $process=Start-Process artifacts/codex-ktl-odbior-unity-s25/player/Probe.exe -ArgumentList "-screen-fullscreen 0 -screen-width 1280 -screen-height 720 -force-d3d11 -ktl 1 -ktlDir $env:KTL_INPUT -review $dir -logFile $dir/player.log $flags" -PassThru -NoNewWindow
+ while(Test-Path ../../../artifacts/locks/PHONE_RUN){Start-Sleep 60}
+ $process=Start-Process artifacts/codex-ktl-odbior-unity-s25/player/Probe.exe -ArgumentList "-screen-fullscreen 0 -screen-width 1280 -screen-height 720 -force-d3d11 -ktl 1 -ktlDir $env:KTL_INPUT -review $dir -logFile $dir/player.log $flags" -PassThru -WindowStyle Hidden -Wait
  if(!$process.WaitForExit(600000)){Stop-Process -Id $process.Id;throw "timeout $run"}
  "$run $($process.ExitCode)"
 }
 }finally{pwsh scripts/unity-slot.ps1 -Release -Pool heavy -Owner $id}
+
 

@@ -132,10 +132,19 @@ namespace TileLab
         const string CanopyFile = "forest_canopy_mixed.png";
         const int Repeat = 24;
         static Color32[] canopy;
-        static Color32[] Canopy()
+        internal static Color32[] Canopy()
         {
             if (canopy != null) return canopy;
             string path=Path.Combine(Vegetation,CanopyFile);
+            if (!Application.isEditor && File.Exists(path+".rgba"))
+            {
+                var bytes=File.ReadAllBytes(path+".rgba");
+                Require(bytes.Length==Repeat*Repeat*4);
+                var colors=new Color32[Repeat*Repeat];
+                for(int i=0;i<colors.Length;i++)
+                    colors[i]=new Color32(bytes[4*i],bytes[4*i+1],bytes[4*i+2],bytes[4*i+3]);
+                return canopy=colors;
+            }
             if (!File.Exists(path)) return null;
             var tex=new Texture2D(2,2,TextureFormat.RGBA32,true);
             try
@@ -211,14 +220,27 @@ namespace TileLab
             var roots=UnityEngine.Object.FindObjectsByType<Game.World.WorldRegionRoot>(
                 FindObjectsInactive.Include,FindObjectsSortMode.None);
             yield return null;
-            foreach(var root in roots) if(BindTerrain(root)) break;
+            foreach(var root in roots)
+            {
+                if(!root || root.regionId!=neighbourId) continue;
+                Phase="SeamFind";
+                foreach(var step in BindCollision(root)) yield return step;
+                Phase="SeamLayers";
+                if(root) BindTerrain(root);
+                break;
+            }
             UnityEngine.SceneManagement.SceneManager.sceneLoaded+=OnRegionLoaded;
         }
 
         void OnRegionLoaded(UnityEngine.SceneManagement.Scene scene,UnityEngine.SceneManagement.LoadSceneMode mode)
         {
             foreach(var go in scene.GetRootGameObjects())
-                if(go.TryGetComponent<Game.World.WorldRegionRoot>(out var root) && BindTerrain(root)) break;
+                if(go.TryGetComponent<Game.World.WorldRegionRoot>(out var root) && root.regionId==neighbourId)
+                {
+                    foreach(var _ in BindCollision(root)) {}
+                    BindTerrain(root);
+                    break;
+                }
         }
 
         readonly List<MeshRenderer> sceneLayers=new();
@@ -233,11 +255,9 @@ namespace TileLab
             original=sceneCopy=null;
         }
 
-        bool BindTerrain(Game.World.WorldRegionRoot root)
+        void BindTerrain(Game.World.WorldRegionRoot root)
         {
-            if(root.regionId!=neighbourId) return false;
             RestoreLayers();
-            BindCollision(root);
             var layers=root.GetComponentsInChildren<MeshRenderer>(true);
             foreach(var renderer in layers)
             {
@@ -263,9 +283,8 @@ namespace TileLab
                         sceneLayers.Add(layer);
                         layer.sharedMaterial=sceneCopy;
                     }
-                return true;
+                return;
             }
-            return false;
         }
 
 
@@ -302,6 +321,8 @@ namespace TileLab
             yield return null;
             Phase="CoverApply";
             map.Apply(true,true);
+            yield return null;
+            Phase="CoverMaterial";
             var material=Surface("NMT",Color.white);
             material.mainTexture=map;
             // TerrainJobs emits centred local XZ * 0.2 for unmasked NMT.

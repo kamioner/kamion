@@ -242,11 +242,31 @@ namespace TileLab
             throw new InvalidDataException();
         }
 
+#if ENABLE_MONO && !UNITY_EDITOR
+        // Pay Mono iterator compilation during measured decode, including cold runs.
+        static readonly Lazy<bool> compiled=new Lazy<bool>(() => {
+            foreach(var type in new[]{typeof(KtlRoot),typeof(PointRenderer)})
+            foreach(var nested in type.GetNestedTypes(System.Reflection.BindingFlags.NonPublic))
+            {
+                if(nested.ContainsGenericParameters || !typeof(System.Collections.IEnumerator).IsAssignableFrom(nested)) continue;
+                nested.GetMethod("MoveNext",System.Reflection.BindingFlags.Instance |
+                    System.Reflection.BindingFlags.NonPublic)?.MethodHandle.GetFunctionPointer();
+            }
+            return true;
+        });
+        static void CompilePublishers() => _=compiled.Value;
+#endif
+
         static IEnumerator<GameObject> Stages(string id, byte[] bytes)
         {
             using var stop=new CancellationTokenSource();
             var token=stop.Token;
-            var decode=Task.Run(()=>new Prepared(id,bytes,token),token);
+            var decode=Task.Run(()=>{
+#if ENABLE_MONO && !UNITY_EDITOR
+                CompilePublishers();
+#endif
+                return new Prepared(id,bytes,token);
+            },token);
             try
             {
                 while (!decode.IsCompleted) yield return null;
@@ -470,12 +490,12 @@ namespace TileLab
             mesh.RecalculateBounds();
         }
 
-        void BindCollision(WorldRegionRoot scene)
+        IEnumerable<Material> BindCollision(WorldRegionRoot scene)
         {
             RestoreCollision();
             foreach(var c in scene.GetComponentsInChildren<MeshCollider>(true))
             {
-                if(!c.sharedMesh) continue;
+                if(!c || !c.sharedMesh) continue;
                 if(northEdge ? c.name!="col_terrain" :
                     c.name!="col_concrete" && c.name!="col_concrete_kerb") continue;
                 var matrix=scene.transform.worldToLocalMatrix*c.transform.localToWorldMatrix;
@@ -484,15 +504,27 @@ namespace TileLab
                 float radius=bounds.extents.magnitude;
                 if(northEdge ? Mathf.Max(Mathf.Abs(centre.x+723),Mathf.Abs(centre.z+1024))>radius+24 :
                     Mathf.Abs(centre.x+1024)>radius+1) continue;
-                var copy=Instantiate(c.sharedMesh);
+                Phase="SeamCopy";
+                var source=c.sharedMesh;
+                var copy=Instantiate(source);
+                // Register before yielding so cancellation also releases unpublished copies.
+                seamCopies.Add((c,source,copy));
+                yield return null;
+                Phase="SeamGrade";
                 if(northEdge) Grade(copy,matrix,-1024);
                 else if(!JoinConcrete(copy,matrix,c.name=="col_concrete_kerb"))
                 {
+                    seamCopies.RemoveAt(seamCopies.Count-1);
                     Release(copy);
                     continue;
                 }
-                seamCopies.Add((c,c.sharedMesh,copy));
-                c.sharedMesh=copy;
+                yield return null;
+                Phase="SeamCook";
+                foreach(var _ in Cook(copy)) yield return null;
+                yield return null;
+                Phase="SeamAttach";
+                if(c && c.sharedMesh==source) c.sharedMesh=copy;
+                yield return null;
             }
         }
 

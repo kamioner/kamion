@@ -64,13 +64,16 @@ namespace TileLab
             using var buildings=new NativeArray<BuildingJobs.House>(houses.ToArray(),alloc);
             using var contours=new NativeArray<BuildingJobs.Ring>(rings.ToArray(),alloc);
             using var nodes=new NativeArray<Vector2>(points.ToArray(),alloc);
+            yield return null;
             using var firstRows=new NativeArray<int>(rowIndex.ToArray(),alloc);
             using var rows=new NativeArray<BuildingJobs.Row>(plans.ToArray(),alloc);
             using var openings=new NativeArray<BuildingJobs.Opening>(cells.ToArray(),alloc);
             using var cuts=new NativeList<float>(alloc);
             using var hits=new NativeList<BuildingJobs.Crossing>(alloc);
+            yield return null;
             using var verts=new NativeList<BuildingJobs.Vertex>(alloc);
             using var tris=new NativeList<BuildingJobs.Triangle>(alloc);
+            yield return null;
             var job=new BuildingJobs { Houses=buildings,Rings=contours,Points=nodes,FirstRow=firstRows,
                 Rows=rows,Openings=openings,Cuts=cuts,Hits=hits,Vertices=verts,Triangles=tris }.Schedule();
             try
@@ -82,7 +85,7 @@ namespace TileLab
             var batches=new List<Geometry>[8];
             for (int index=0;index<tris.Length;index++)
             {
-                if ((index & 511)==511) yield return null; // WORKING_VALUE
+                if ((index & 127)==127) yield return null; // WORKING_VALUE
                 var t=tris[index];
                 // At a ridge cut, distinct elevations can round to the same EN point.
                 if (t.Material==1 || t.Material==7)
@@ -195,7 +198,7 @@ namespace TileLab
                     var current=new Vector3[5];
                     for (int j=0;j<=steps;j++)
                     {
-                        if (++stations%128==0) yield return null; // WORKING_VALUE
+                        if (++stations%32==0) yield return null; // WORKING_VALUE
                         var v=Vector2.Lerp(a,b,j/(float)steps);
                         var row=rows==null ? null : Arr(rows[j]);
                         Require(row==null || row.Count==5);
