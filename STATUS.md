@@ -9126,3 +9126,5 @@ Q5-05. Osobny commit zależności do lokalnego playera z 55f5539d7c, zachowane k
 Następny krok: scripts/cli-jobs/wgpy.cmd -m pytest tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 Q5-05. Import zatrzymał CS0246 w teście z 55f5539d7c. Dołączono późniejszą poprawkę odbioru d354090d71 bez zmian asmdef.
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ktl-q5-05-s25
+Q5-05. Obie sceny High po 64 chunki. Audyt sekcji 3/5 wykazał 56,3477% wody, 93,2468% pól, 16344 drzewa na 095-140.
+Następny krok: Get-Content game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs
