@@ -9134,3 +9134,5 @@ Brak SceneContact i wywołania Check w KtlReview, zgłoszono liderowi. CSV Q5-20
 Następny krok: Get-Content game/Assets/_Project/Vehicle/Runtime/VehicleBody.cs
 Q6-09: wyłączono komendę postojowego przy starcie tocznym, zapisano ślad każdego koła, błędy statyczne pozostają w wyniku po jazdach. GLB potwierdza dach collision_building.
 Następny krok: uv run --project tools/worldgen pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+Q6-09 GIS 77/77 w 94,92 s. Migawki Q5-20 przed zmianą zebrane w before.jpg.
+Następny krok: Get-Content artifacts/codex-ktl-q6-09-s25/offline.ps1
