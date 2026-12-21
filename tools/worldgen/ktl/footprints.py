@@ -36,6 +36,37 @@ def _ring(ring, sw):
     return points
 
 
+def _quantized_ring(ring):
+    points = []
+    for e, n, *_ in ring.coords:
+        point = (_units(e, 1), _units(n, 1))
+        if not points or point != points[-1]:
+            points.append(point)
+    if points and points[0] == points[-1]:
+        points.pop()
+    return points
+
+
+def _repair_snapped(snapped, orig_area, expected_holes):
+    """Repair only micro-slivers/spikes introduced by 4 cm grid quantization."""
+    fixed = snapped.buffer(0)
+    if fixed.is_empty or fixed.geom_type != "Polygon" or len(fixed.interiors) != expected_holes:
+        return None
+    if orig_area <= 0 or abs(fixed.area - orig_area) / orig_area >= 0.01:
+        return None
+    fixed = orient(fixed, sign=1)
+    rings = [_quantized_ring(r) for r in (fixed.exterior, *fixed.interiors)]
+    if any(len(r) < 3 for r in rings):
+        return None
+    repaired = Polygon(rings[0], rings[1:])
+    if (not repaired.is_valid or not repaired.exterior.is_ccw
+            or any(r.is_ccw for r in repaired.interiors)
+            or len(repaired.interiors) != expected_holes
+            or abs(repaired.area - orig_area) / orig_area >= 0.01):
+        return None
+    return rings, repaired
+
+
 def _encode(key, props, rings, context, base_cm):
     fields = [key[0], props.get("footprint_source"), props.get("function"),
               props.get("height_source"), props.get("roof_type_lod2")]
@@ -93,7 +124,10 @@ def export(features, bbox, base_cm):
             snapped = Polygon(rings[0], rings[1:])
             if (not snapped.is_valid or not snapped.exterior.is_ccw
                     or any(r.is_ccw for r in snapped.interiors)):
-                raise ValueError(f"invalid quantized footprint {key}")
+                repaired = _repair_snapped(snapped, poly.area * 625, len(poly.interiors))
+                if repaired is None:
+                    raise ValueError(f"invalid quantized footprint {key}")
+                rings, snapped = repaired
             record, wide = _encode(key, props, rings, not owner, base_cm)
             data.extend(record)
             audit.append(dict(id=key[0], part=part, owner=owner, wide=wide,
