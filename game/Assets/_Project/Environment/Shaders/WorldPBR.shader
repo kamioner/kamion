@@ -374,6 +374,13 @@ Shader "Kamion/World PBR"
                 n *= IS_FRONT_VFACE(isFront, 1.0, -1.0);
                 float3 pw = i.positionWS;
             #if defined(_GROUNDMASKS)
+                // Independently triangulated LODs have one-sided normal stencils.
+                // Match lighting and the projection plane over one profile interval.
+                if (any(_KtlEdge.xy != 0))
+                {
+                    float d = 1024.0 - dot(i.posEN, _KtlEdge.yx);
+                    n = normalize(lerp(half3(0,1,0), n, smoothstep(0,4,d)));
+                }
                 half4 ktl = half4(0,0,0,1);
                 if (any(_KtlEdge.xy < 0))
                 {

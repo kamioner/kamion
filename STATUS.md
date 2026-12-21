@@ -9188,3 +9188,6 @@ Następny krok: pwsh artifacts/codex-ktl-q8-odbior-s25/compile.ps1
 
 Q9-10 · Roslyn Q8 OK. Próba offline Prepared → Rasterize, bez opcjonalnej tekstury koron. Różne RGB w 30/7/24/63/50 z 1024 par tekseli na szwach KTL. Skok wagi do 255/255 przy końcu działki na obu profilach.
 Następny krok: dotnet run --project tests/ktl/seams
+
+Q9-10 · Na cięciu pokrycie z pierścieni sekcji 3, wygaszanie w pierwszej działce i zgodna płaszczyzna oświetlenia na styku. Publikacja wiąże osobne instancje LOD, test PlayMode sprawdza też KtlStages i odczyt GPU. Roslyn OK, PlayMode i PNG UNVERIFIED.
+Następny krok: dotnet run --project tests/ktl/seams

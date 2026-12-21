@@ -289,6 +289,13 @@ Shader "Kamion/World Surface"
             #endif
             #endif
                 half3 n = normalize(i.normalWS);
+                // Independently triangulated LODs have one-sided normal stencils.
+                // Match lighting and the projection plane over one profile interval.
+                if (any(_KtlEdge.xy != 0))
+                {
+                    float d = 1024.0 - dot(TransformWorldToObject(i.positionWS).xz, _KtlEdge.yx);
+                    n = normalize(lerp(half3(0,1,0), n, smoothstep(0,4,d)));
+                }
                 float2 uvm = ProjectUV(i.positionWS, n);
 
                 half det = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, uvm / _TileSize).r;

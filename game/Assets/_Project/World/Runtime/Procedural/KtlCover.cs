@@ -193,11 +193,56 @@ namespace TileLab
         {
             for(int i=0;i<Side*Side;i++) pixels[i].a=0;
             for(int j=0;j<Side;j++)
-            for(int k=0;k<Band;k++)
             {
-                if(faces[j*Band+k]!=faces[j*Band]) break;
-                int index=north ? (Side-1-k)*Side+j : j*Side+Side-1-k;
-                pixels[index].a=(byte)Math.Round(255*SceneWeight(k==0 ? 0 : 2*k+1));
+                int run=1;
+                while(run<Band && faces[j*Band+run]==faces[j*Band]) run++;
+                // Fit the smooth fade inside the first parcel. The clamped edge
+                // texel remains fully scene-owned even for a one-texel sliver.
+                for(int k=0;k<run;k++)
+                {
+                    int index=north ? (Side-1-k)*Side+j : j*Side+Side-1-k;
+                    pixels[index].a=(byte)Math.Round(255*SceneWeight(2f*Band*k/run));
+                }
+            }
+        }
+
+        // Section 3 clips each ring to [0,51200]. Sample the actual cut, not
+        // the two different land parcels that may contain the nearest centres.
+        // At corners the horizontal cut owns the single shared texel.
+        sealed class CoverBorder
+        {
+            readonly Color32[] edge=new Color32[4*Side];
+            public void Add(int x,int y,int u,int v,int east,int north,byte kind,
+                FieldFallback field,Color32[] crowns,Color32 color)
+            {
+                bool horizontal=y==v && (y==0 || y==Side*Step);
+                if(!horizontal && !(x==u && (x==0 || x==Side*Step))) return;
+                int a=horizontal ? x : y, b=horizontal ? u : v;
+                int offset=horizontal ? (y==0 ? 0 : Side) : (x==0 ? 2*Side : 3*Side);
+                int end=StartPixel(Math.Max(a,b));
+                for(int j=StartPixel(Math.Min(a,b));j<end;j++)
+                {
+                    int e=east+(horizontal ? j : x/Step);
+                    int n=north+(horizontal ? y/Step : j);
+                    edge[offset+j]=kind==1 ? field.Sample(e,n) :
+                        crowns!=null ? Crown(crowns,e,n) : color;
+                }
+            }
+
+            public void Publish(Color32[] pixels)
+            {
+                void Put(int index,int slot)
+                {
+                    if(edge[slot].a!=0) pixels[index]=edge[slot];
+                }
+                for(int j=0;j<Side;j++)
+                {
+                    Put(j, j);
+                    Put(Side*(Side-1)+j,Side+j);
+                    if(j==0 || j==Side-1) continue;
+                    Put(j*Side,2*Side+j);
+                    Put(j*Side+Side-1,3*Side+j);
+                }
             }
         }
 
@@ -243,16 +288,22 @@ namespace TileLab
                 }
         }
 
-        readonly List<MeshRenderer> sceneLayers=new();
-        Material original, sceneCopy;
+        readonly List<(MeshRenderer renderer,Material original)> sceneLayers=new();
+        Material sceneCopy;
+
+        static Vector4 EdgeProjection(bool north,bool scene) => scene
+            ? (north ? new Vector4(-1,0,0,0) : new Vector4(0,-1,0,0))
+            : (north ? new Vector4(1,0,0,-2048) : new Vector4(0,1,-2048,0));
+
+        static Vector2 CoverScale() => Vector2.one/(2048f*.2f);
 
         void RestoreLayers()
         {
             foreach(var layer in sceneLayers)
-                if(layer && layer.sharedMaterial==sceneCopy) layer.sharedMaterial=original;
+                if(layer.renderer && layer.renderer.sharedMaterial==sceneCopy) layer.renderer.sharedMaterial=layer.original;
             sceneLayers.Clear();
             if(sceneCopy) Release(sceneCopy);
-            original=sceneCopy=null;
+            sceneCopy=null;
         }
 
         void BindTerrain(Game.World.WorldRegionRoot root)
@@ -267,23 +318,22 @@ namespace TileLab
                 // High geometry can use Medium materials (World Surface uses a float).
                 if(!source.IsKeywordEnabled("_GROUNDMASKS") &&
                     !(source.HasProperty("_GroundMasks") && source.GetFloat("_GroundMasks")>.5f)) continue;
-                seamMaterial.shader=source.shader;
-                seamMaterial.CopyPropertiesFromMaterial(source);
-                seamMaterial.SetTexture("_KtlCover",seamCover);
-                seamMaterial.SetTexture("_KtlMasks",seamMasks);
-                seamMaterial.SetVector("_KtlEdge",northEdge ? new Vector4(1,0,0,-2048) : new Vector4(0,1,-2048,0));
-                // Share the authoritative LOD2 row with all scene LODs. Never edit the asset.
-                original=source;
-                sceneCopy=new Material(source);
-                sceneCopy.SetTexture("_KtlMasks",seamMasks);
-                sceneCopy.SetVector("_KtlEdge",northEdge ? new Vector4(-1,0,0,0) : new Vector4(0,-1,0,0));
-                foreach(var layer in layers)
-                    if(layer.sharedMaterial==source && layer.name.StartsWith("terrain_",StringComparison.Ordinal))
-                    {
-                        sceneLayers.Add(layer);
-                        layer.sharedMaterial=sceneCopy;
-                    }
-                return;
+                // Different LODs can hold distinct instances of the same ground
+                // material. Bind one projection and restore each original on unload.
+                if(!sceneCopy)
+                {
+                    seamMaterial.shader=source.shader;
+                    seamMaterial.CopyPropertiesFromMaterial(source);
+                    seamMaterial.SetTexture("_KtlCover",seamCover);
+                    seamMaterial.SetTexture("_KtlMasks",seamMasks);
+                    seamMaterial.SetVector("_KtlEdge",EdgeProjection(northEdge,false));
+                    sceneCopy=new Material(source);
+                    sceneCopy.SetTexture("_KtlMasks",seamMasks);
+                    sceneCopy.SetVector("_KtlEdge",EdgeProjection(northEdge,true));
+                }
+                if(source.shader!=sceneCopy.shader) continue;
+                sceneLayers.Add((renderer,source));
+                renderer.sharedMaterial=sceneCopy;
             }
         }
 
@@ -326,7 +376,7 @@ namespace TileLab
             var material=Surface("NMT",Color.white);
             material.mainTexture=map;
             // TerrainJobs emits centred local XZ * 0.2 for unmasked NMT.
-            material.mainTextureScale=Vector2.one/(2048f*.2f);
+            material.mainTextureScale=CoverScale();
             material.mainTextureOffset=Vector2.one*.5f;
             if(masks!=null)
             {
@@ -351,6 +401,7 @@ namespace TileLab
             var rows = new List<double>[Side];
             Array.Clear(pixels,0,Side*Side);
             int filled = 0, batch=0;
+            var border=banks ? new CoverBorder() : null;
             var margins=roads==null ? null : new KtlMargins();
             var kinds=roads==null ? null : new byte[Side*Side];
             for (int face=0; face<count; face++)
@@ -378,6 +429,7 @@ namespace TileLab
                         int u=i==n ? firstX : r.ReadUInt16();
                         int v=i==n ? firstY : r.ReadUInt16();
                         Require(u<=51200 && v<=51200 && x<=51200 && y<=51200);
+                        border?.Add(x,y,u,v,east,north,kind,field,crowns,color);
                         if (kind==1) margins?.Add(source,x,y,u,v);
                         if (kind==5) water.Edge(x,y,u,v);
                         int a=x, b=y;
@@ -443,6 +495,9 @@ namespace TileLab
                 byte Mix(int wet,int land)=>(byte)(wet+(land-wet)*dry);
                 pixels[index]=new Color32(Mix(61,c.r),Mix(65,c.g),Mix(48,c.b),255);
             }
+            // Bank and margin distances are local to the clipped geometry.
+            // At the cut use the partition itself, including water and field IDs.
+            border?.Publish(pixels);
         }
     }
 }

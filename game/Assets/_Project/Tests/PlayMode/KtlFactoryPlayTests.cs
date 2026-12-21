@@ -42,13 +42,14 @@ namespace Game.Tests
                     source.SetFloat("_TileSize",7);
                 }
                 var group=host.AddComponent<LODGroup>();
+                var alternate=new Material(source);
                 var levels=new LOD[2];
                 for(int l=0;l<2;l++)
                 {
                     var child=new GameObject("terrain_lod"+l);
                     child.transform.SetParent(host.transform,false);
                     var renderer=child.AddComponent<MeshRenderer>();
-                    renderer.sharedMaterial=source;
+                    renderer.sharedMaterial=l==0 ? source : alternate;
                     levels[l]=new LOD(l==0 ? .5f : .01f,new Renderer[]{renderer});
                 }
                 group.SetLODs(levels);
@@ -57,10 +58,31 @@ namespace Game.Tests
                     for(int pass=0;pass<2;pass++)
                     {
                         var bytes=new KtlCatalog(dir).Read(id,KtlCatalog.Hash(KtlCatalog.Library),default);
-                        var tile=WorldStreamer.KtlRootFactory(id,bytes);
+                        GameObject tile=null;
+                        if(pass==0) tile=WorldStreamer.KtlRootFactory(id,bytes);
+                        else
+                        {
+                            using var stages=WorldStreamer.KtlStages(id,bytes);
+                            while(stages.MoveNext())
+                            {
+                                if(stages.Current) { tile=stages.Current; break; }
+                                yield return null;
+                            }
+                            Assert.IsNotNull(tile);
+                            tile.SetActive(true);
+                        }
                         try
                         {
                             var mat=tile.transform.Find("NMT").GetComponent<MeshRenderer>().sharedMaterial;
+                            foreach(var chunk in tile.GetComponentsInChildren<MeshRenderer>(true))
+                                if(chunk.name.StartsWith("NMT")) Assert.AreSame(mat,chunk.sharedMaterial);
+                            var cover=(Texture2D)mat.GetTexture("_KtlCover");
+                            var read=UnityEngine.Rendering.AsyncGPUReadback.Request(cover,0);
+                            while(!read.done) yield return null;
+                            Assert.IsFalse(read.hasError);
+                            var pixels=read.GetData<Color32>().ToArray();
+                            for(int j=0;j<1024;j++)
+                                Assert.AreEqual(255,pixels[north ? 1023*1024+j : j*1024+1023].a);
                             var edge=mat.GetVector("_KtlEdge");
                             Assert.AreEqual(north ? new Vector4(1,0,0,-2048) : new Vector4(0,1,-2048,0),edge);
                             for(int l=0;l<2;l++)
@@ -85,9 +107,10 @@ namespace Game.Tests
                         finally { Object.Destroy(tile); }
                         yield return null;
                         Assert.AreSame(source,levels[0].renderers[0].sharedMaterial);
+                        Assert.AreSame(alternate,levels[1].renderers[0].sharedMaterial);
                     }
                 }
-                finally { Object.Destroy(host); Object.Destroy(source); }
+                finally { Object.Destroy(host); Object.Destroy(source); Object.Destroy(alternate); }
             }
         }
 
