@@ -9128,3 +9128,5 @@ Q5-05. Import zatrzymał CS0246 w teście z 55f5539d7c. Dołączono późniejsz�
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ktl-q5-05-s25
 Q5-05. Obie sceny High po 64 chunki. Audyt sekcji 3/5 wykazał 56,3477% wody, 93,2468% pól, 16344 drzewa na 095-140.
 Następny krok: Get-Content game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs
+Q5-05. Sekcja 3 w KtlRoot, jedna mapa albedo dla 4 pasów z otworami i wariantami źródeł. Geometria i kolizje bez zmian.
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ktl-q5-05-s25

@@ -103,7 +103,8 @@ namespace TileLab
                 root.anchorZ=owner.baseCm/100d;
                 using var terrain = Section(tile,4,out int grids);
                 Require(grids==1);
-                owner.Terrain(terrain);
+                using var cover = Section(tile,3,out int faces);
+                owner.Terrain(terrain,owner.CoverMaterial(cover,faces));
                 using var roads = Section(tile,1,out int edges);
                 owner.Roads(roads,edges);
                 using var buildings = Section(tile,2,out int houses);
@@ -124,7 +125,7 @@ namespace TileLab
         }
 
         // Unique north-to-south nodes, including both faces of each shared border (heights.py).
-        void Terrain(BinaryReader r)
+        void Terrain(BinaryReader r, Material material)
         {
             var flags = r.ReadBytes(128);
             Require(flags.Length==128);
@@ -168,7 +169,7 @@ namespace TileLab
                 columns=32, rows=32, unitsPerMetre=1, northWest=new Vector3(-1024,low*.01f,1024) };
             // Eight rows per strip bound even an entirely fine grid to 524288 triangles.
             // Each job sees the full grid for edge samples and the normal stencil.
-            var material=Surface("NMT",new Color(.38f,.43f,.27f));
+
             for (int first=0;first<1024;first+=256)
                 PublishStrip(grid,first,material);
         }
