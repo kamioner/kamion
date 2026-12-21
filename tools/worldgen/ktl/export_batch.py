@@ -247,6 +247,8 @@ def building_features(rows, bbox):
         storeys = getattr(rec, "LICZBAKONDYGNACJI", None)
         try:
             storeys = float(storeys) if storeys is not None and str(storeys) not in ("", "None") else None
+            if storeys is not None and (not math.isfinite(storeys) or storeys <= 0):
+                storeys = None
         except (TypeError, ValueError):
             storeys = None
         height = (storeys * 3.0 + 1.5) if storeys else 6.0  # WORKING_VALUE: jak buildings.py BASE_M

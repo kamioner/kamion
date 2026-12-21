@@ -2,7 +2,9 @@
 
 - Krok 1. Przeczytano `CLAUDE.md`, `docs/owner/AGENT-RULES.md`, `docs/06_GRAFIKA_ANTI_AI_SLOP.md`, `retry.py`, `schema.py`, `export_batch.py`. Gałąź `codex-ktl-eksport2-012-s25` (HEAD `6ead6f1b59`). Bez scalania i bez Unity (D107).
 - Zweryfikowano zależności: `tiles.txt` = 100 kafli (0 istniejących `.ktl` w `F:\kamion-archiwum\ktl-podlasie`, 0 brakujących w `extended.csv`, 3 z `nodata_nodes > 0`: `podlaskie-083-118` [1], `podlaskie-083-154` [88365], `podlaskie-083-155` [2383293]). `lz4` i `schema` v2 importują się poprawnie (gen=2, lib=1). Wolne miejsce na `F:`: 3244,93 GB.
-- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-dane-s25\retry.py" --list-file "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-012-s25\tiles.txt" --out F:\kamion-archiwum\ktl-podlasie | Tee-Object -FilePath "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-012-s25\export.log"`
+- Krok 2. Próba 1 (`export-run1.log` / `export-run1.err`, 177,553 s, exit 1): 3 BLOCKED (`083-118` `nodata:1`, `083-154` `nodata:88365`, `083-155` `nodata:2383293`), 9 OK (`083-104`..`083-112`), po czym crash na `podlaskie-083-113`: `ValueError: cannot convert NaN to integer` w `footprints.py:25` (brakujące `LICZBAKONDYGNACJI` jako `nan` w `export_batch.py:building_features`; manifest nie zdążył się zapisać). Skan wszystkich 100 kafli wykrył `NaN` w `LICZBAKONDYGNACJI` na **17 kaflach** (39 budynków; 0 kafli z `<= 0`).
+- Krok 2b. Poprawka 2 linii w `tools/worldgen/ktl/export_batch.py:building_features` (`not math.isfinite(storeys) or storeys <= 0` → `None`, fallback 6.0 m / `default`, zgodnie z `tools/worldgen/buildings.py`). Przetestowane na `podlaskie-083-113` (273 budynków, 39 730 B, budynek `2002917F-8D81-5C99-E053-CC2BA8C01CFC` → `default`, 6.0 m).
+- Następny krok: ponowne uruchomienie `retry.py` na pełnej liście 100 kafli (stdout → `export.log`, stderr → `export.err`).
 
 ## tile-dk19-sokolka-12-s25 · DK19 Wasilków – Sokółka, odcinek 12
 
