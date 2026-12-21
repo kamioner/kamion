@@ -202,7 +202,10 @@ namespace TileLab
             {
                 if(!renderer.name.StartsWith("terrain_",StringComparison.Ordinal)) continue;
                 var source=renderer.sharedMaterial;
-                if(!source || !source.IsKeywordEnabled("_GROUNDMASKS") || !source.HasProperty("_KtlEdge")) continue;
+                if(!source || !source.HasProperty("_KtlEdge")) continue;
+                // High geometry can use Medium materials (World Surface uses a float).
+                if(!source.IsKeywordEnabled("_GROUNDMASKS") &&
+                    !(source.HasProperty("_GroundMasks") && source.GetFloat("_GroundMasks")>.5f)) continue;
                 seamMaterial.shader=source.shader;
                 seamMaterial.CopyPropertiesFromMaterial(source);
                 seamMaterial.SetTexture("_KtlCover",seamCover);
