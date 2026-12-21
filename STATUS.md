@@ -9071,3 +9071,4 @@ KTL eksport2-002 | 100 unikalnych, 0 plików przed. Lokalny retry działa, brak 
 KTL eksport2-002 | Przerwano po 22 OK i 3 BLOCKED, NaN w footprints, przed manifestem. Dalej Get-Content tools/worldgen/ktl/export_batch.py
 KTL eksport2-002 | Nieskończone i NaN jak brak kondygnacji. Dalej powtórzyć komendę retry.py z wpisu wejściowego, następnie Get-Content export.log -Tail 1 w katalogu wyników.
 KTL eksport2-002 | 97 OK, 3 BLOCKED, 1050.513 s. Dalej Get-FileHash C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-002-s25\export.log i kontrola schema.decode.
+KTL eksport2-002 | SHA 97/97, decode 3/3, testy 77/77. Lider: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-002-s25\WYNIKI.md'
