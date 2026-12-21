@@ -78,3 +78,9 @@ D:\kamion-archive i D:\kamion-backup nie znaleziono.
 Sprawdzono czystość, exit=0 oraz git merge-base --is-ancestor względem main. Gałęzie zachowano.
 ## Osierocone katalogi
 Zachowano codex-game-triage126-s25 (483346342 B). Zlecenie exit=0, gałąź niescalona, w katalogu pozostały pliki.
+## Cache i logi
+Usunięto nieśledzone pliki __pycache__ i .pytest_cache zakończonych zleceń poza Data.
+- C — 75 plików, 194319 B
+- D — 4 plików, 7158 B
+- E — 8 plików, 14316 B
+Nie znaleziono cli-try*.log powyżej 50 MB. Library, Temp i obj bez danych do usunięcia poza wyłączeniami. Globalny cache uv poza repo pozostawiono.
