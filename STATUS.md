@@ -9082,3 +9082,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 Cztery zestawy budżetowe GIS, 77 passed w 150,52 s.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-001-s25\verify.py
+
+SHA-256 i rozmiary 97/97 zgodne, decode 3/3 OK. Trzy NoData bez plików i wpisów. Raport gotowy.
+Dalej dla lidera: Get-Content -Encoding utf8 C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-001-s25\WYNIKI.md
