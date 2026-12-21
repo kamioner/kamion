@@ -1,3 +1,100 @@
+diff --git a/game/Assets/_Project/Tests/EditMode/KtlWaterTests.cs b/game/Assets/_Project/Tests/EditMode/KtlWaterTests.cs
+index c84e11c..03682cd 100644
+--- a/game/Assets/_Project/Tests/EditMode/KtlWaterTests.cs
++++ b/game/Assets/_Project/Tests/EditMode/KtlWaterTests.cs
+@@ -8,6 +8,61 @@ namespace Game.Tests
+ {
+     public sealed class KtlWaterTests
+     {
++        [Test]
++        public void ConcaveShoreHasOneContinuousSection()
++        {
++            var water=new KtlWater();
++            water.BeginFace();
++            int[] x={0,0,200,200,100,100,200,200,0};
++            int[] z={0,200,200,150,150,50,50,0,0};
++            for (int i=0;i<8;i++) water.Edge(x[i],z[i],x[i+1],z[i+1]);
++            water.EndFace();
++            var v=new List<Vector3>();
++            var t=new List<int>();
++            water.Build(new Vector3[]{new(-1024,0,-1024),new(-1024,0,-1016),
++                new(-1016,0,-1024),new(-1016,0,-1016)},new[]{0,1,2,2,1,3},v,t);
++            CheckSection(v,t,3.25f,0,4);
++            CheckSection(v,t,6.25f,0,8);
++            Assert.IsTrue(water.ExcludesTree(-1021,-1021));
++            Assert.IsFalse(water.ExcludesTree(-1017,-1020));
++        }
++
++        static void CheckSection(List<Vector3> v,List<int> t,float z,params float[] expected)
++        {
++            float west=float.PositiveInfinity;
++            foreach (var point in v) west=Math.Min(west,point.x);
++            var hits=new List<(float x,float h)>();
++            for (int i=0;i<t.Count;i+=3)
++            {
++                var o=v[t[i]];
++                Assert.Greater(Vector3.Cross(v[t[i+1]]-o,v[t[i+2]]-o).y,0);
++                for (int j=0;j<3;j++)
++                {
++                    var a=v[t[i+j]];
++                    var b=v[t[i+(j+1)%3]];
++                    if ((a.z+1024>z)==(b.z+1024>z)) continue;
++                    var p=a+(b-a)*((z-(a.z+1024))/(b.z-a.z));
++                    hits.Add((p.x-west,p.y));
++                }
++            }
++            hits.Sort();
++            int k=0;
++            for (int i=0;i<expected.Length;i+=2)
++            {
++                Assert.AreEqual(expected[i],hits[k].x,.0001);
++                if (expected[i]>0) Assert.AreEqual(z*.25+100,hits[k].h,.0001);
++                while (hits[k+1].x<expected[i+1]-.0001)
++                {
++                    Assert.AreEqual(hits[k+1].x,hits[k+2].x,.0001);
++                    Assert.AreEqual(hits[k+1].h,hits[k+2].h,.0001);
++                    k+=2;
++                }
++                Assert.AreEqual(expected[i+1],hits[k+1].x,.0001);
++                if (expected[i+1]<8) Assert.AreEqual(i==0 && expected.Length==2 ? 0 : z*.25+100,hits[k+1].h,.0001);
++                k+=2;
++            }
++            Assert.AreEqual(hits.Count,k);
++        }
+         static void Ring(KtlWater water,int x,int z,int size,bool hole)
+         {
+             int u=x+size,v=z+size;
+@@ -42,7 +97,8 @@ namespace Game.Tests
+                 seams[tile]=new List<float>();
+                 foreach (var p in vertices)
+                 {
+-                    Assert.AreEqual(100+(p.z+1024)*.25f+KtlWater.Clearance,p.y,.00002f);
++                    float depth=p.y-100-(p.z+1024)*.25f;
++                    Assert.That(depth,Is.InRange(-.00003f,KtlWater.Clearance+.00003f));
+                     if (p.x==(tile==0 ? 1024 : -1024)) seams[tile].Add(p.y);
+                 }
+                 for (int i=0;i<indices.Count;i+=3)
+@@ -61,6 +117,8 @@ namespace Game.Tests
+                 }
+                 Assert.AreEqual(tile==0 ? 48 : 64,area);
+                 Assert.AreEqual(water.Area,area,water.Perimeter*.02*Math.Sqrt(2));
++                if (tile==0) CheckSection(vertices,indices,3.25f,0,2,6,8);
++                else CheckSection(vertices,indices,3.25f,0,8);
+                 seams[tile].Sort();
+             }
+             Assert.AreEqual(2,seams[1].Count);
+diff --git a/game/Assets/_Project/Tests/PlayMode/KtlWaterPlayTests.cs b/game/Assets/_Project/Tests/PlayMode/KtlWaterPlayTests.cs
+index 3d2de6b..51bba45 100644
+--- a/game/Assets/_Project/Tests/PlayMode/KtlWaterPlayTests.cs
++++ b/game/Assets/_Project/Tests/PlayMode/KtlWaterPlayTests.cs
+@@ -35,6 +35,7 @@ namespace Game.Tests
+                         var a=v[t[i]];
+                         var b=v[t[i+1]]-a;
+                         var c=v[t[i+2]]-a;
++                        Assert.Greater(Vector3.Cross(b,c).y,0);
+                         area+=((double)b.z*c.x-(double)b.x*c.z)*.5;
+                     }
+                 }
 diff --git a/game/Assets/_Project/World/Runtime/Procedural/KtlCover.cs b/game/Assets/_Project/World/Runtime/Procedural/KtlCover.cs
 index fd88735..d0dd17d 100644
 --- a/game/Assets/_Project/World/Runtime/Procedural/KtlCover.cs
@@ -84,15 +181,14 @@ index 31af5ac..587664a 100644
              gameObject.AddComponent<WorldInstances>().set=set;
          }
 diff --git a/game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs b/game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs
-index c41c0f3..77c3995 100644
+index c41c0f3..a8d007a 100644
 --- a/game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs
 +++ b/game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs
-@@ -105,13 +105,14 @@ namespace TileLab
+@@ -105,13 +105,13 @@ namespace TileLab
                  Require(grids==1);
                  using var cover = Section(tile,3,out int faces);
                  owner.Terrain(terrain,owner.CoverMaterial(cover,faces,tile.Info.EastCm,tile.Info.NorthCm));
 -                owner.water=null;
-+
                  using var roads = Section(tile,1,out int edges);
                  owner.Roads(roads,edges);
                  using var buildings = Section(tile,2,out int houses);
@@ -104,10 +200,10 @@ index c41c0f3..77c3995 100644
                  owner.present=null;
                  return go;
 diff --git a/game/Assets/_Project/World/Runtime/Procedural/KtlWater.cs b/game/Assets/_Project/World/Runtime/Procedural/KtlWater.cs
-index fbb4dfa..948cf65 100644
+index fbb4dfa..fbfd657 100644
 --- a/game/Assets/_Project/World/Runtime/Procedural/KtlWater.cs
 +++ b/game/Assets/_Project/World/Runtime/Procedural/KtlWater.cs
-@@ -40,6 +40,56 @@ namespace TileLab
+@@ -40,6 +40,86 @@ namespace TileLab
          public bool Empty { get; private set; } = true;
          public double Area { get; private set; }
          public double Perimeter { get; private set; }
@@ -116,9 +212,39 @@ index fbb4dfa..948cf65 100644
 +        const int Margin=50;
 +        readonly Dictionary<int,List<(int x,int y,int u,int v)>> shores=new();
 +
++        // Dense NMT border nodes are 50 units apart. Interpolate between
++        // identical knots even when the two tiles have different scan rows.
++        readonly List<(int side,int low,int high)> cuts=new();
++        double Profile(double x,double y)
++        {
++            int side=x==0 ? 0 : x==51200 ? 1 : y==0 ? 2 : y==51200 ? 3 : -1;
++            if (side<0) return BankFraction(x,y);
++            double p=side<2 ? y : x;
++            foreach (var cut in cuts)
++            {
++                if (cut.side!=side || p<cut.low || p>cut.high) continue;
++                double a=Math.Max(cut.low,Math.Floor(p/50)*50);
++                double b=Math.Min(cut.high,Math.Ceiling(p/50)*50);
++                double Weight(double q) => Math.Min(1,Math.Min(
++                    cut.low==0 ? 1 : (q-cut.low)/Margin,
++                    cut.high==51200 ? 1 : (cut.high-q)/Margin));
++                return a==b ? Weight(p) : Weight(a)+(Weight(b)-Weight(a))*(p-a)/(b-a);
++            }
++            return BankFraction(x,y);
++        }
 +        void IndexShore(int x,int y,int u,int v)
 +        {
-+            if ((x==u && (x==0 || x==51200)) || (y==v && (y==0 || y==51200))) return;
++            if (x==u && y==v) return;
++            if (x==u && (x==0 || x==51200))
++            {
++                cuts.Add((x==0 ? 0 : 1,Math.Min(y,v),Math.Max(y,v)));
++                return;
++            }
++            if (y==v && (y==0 || y==51200))
++            {
++                cuts.Add((y==0 ? 2 : 3,Math.Min(x,u),Math.Max(x,u)));
++                return;
++            }
 +            for (int j=Math.Max(0,Math.Min(y,v)-Margin)/200;j<=Math.Min(51199,Math.Max(y,v)+Margin)/200;j++)
 +            for (int i=Math.Max(0,Math.Min(x,u)-Margin)/200;i<=Math.Min(51199,Math.Max(x,u)+Margin)/200;i++)
 +            {
@@ -158,13 +284,13 @@ index fbb4dfa..948cf65 100644
 +        Vector3 SurfacePoint(Point p)
 +        {
 +            // Keep the NMT plane, close the offset continuously at the actual ring.
-+            return new Vector3((float)(p.x*.04-1024),(float)(p.h+Clearance*BankFraction(p.x,p.y)),
++            return new Vector3((float)(p.x*.04-1024),(float)(p.h+Clearance*Profile(p.x,p.y)),
 +                (float)(p.y*.04-1024));
 +        }
          long twiceArea;
  
          public void BeginFace()
-@@ -51,6 +101,7 @@ namespace TileLab
+@@ -51,6 +131,7 @@ namespace TileLab
  
          public void Edge(int x,int y,int u,int v)
          {
@@ -172,7 +298,7 @@ index fbb4dfa..948cf65 100644
              twiceArea+=(long)x*v-(long)y*u;
              Perimeter+=.04*Math.Sqrt((double)(x-u)*(x-u)+(double)(y-v)*(y-v));
              if (y==v) return;
-@@ -86,12 +137,12 @@ namespace TileLab
+@@ -86,12 +167,12 @@ namespace TileLab
          }
  
          // Clip the actual rendered triangles, including fans along mixed LODs.
@@ -187,7 +313,7 @@ index fbb4dfa..948cf65 100644
              public double Distance(Strip s,int plane) => plane switch {
                  0 => y-s.Bottom, 1 => s.Top-y, 2 => x-s.Left.At(y), _ => s.Right.At(y)-x
              };
-@@ -153,15 +204,27 @@ namespace TileLab
+@@ -153,15 +234,27 @@ namespace TileLab
                              (p,q)=(q,p);
                          }
  

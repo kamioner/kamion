@@ -9128,3 +9128,6 @@ Dalej: git -C artifacts/codex-ktl-q5-12-s25/check diff
 
 Q5-12. Profil kontaktu, barwa podłoża i filtr drzew sekcji 5 w shore.patch. Pas 2 m WORKING_VALUE.
 Dalej: Get-Content artifacts/codex-ktl-q5-12-s25/check/game/Assets/_Project/Tests/EditMode/KtlWaterTests.cs
+
+Q5-12. Przekroje .NET i sekcje 3/4/5 PASS, 475893 trójkąty, usunięto 13 drzew z 2864 instancji.
+Dalej: pwsh -File artifacts/codex-ktl-q5-12-s25/offline.ps1
