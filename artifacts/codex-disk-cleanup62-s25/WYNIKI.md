@@ -83,3 +83,72 @@ Rozmiary logiczne w bajtach. Pominięto junctiony, zadania aktywne, kolejki i ka
 - tile-bialystok-dojlidy-gorne-s25 — chroniony.
 ## Cache i logi
 uv cache prune usunął 589 plików (8,1 MiB). Automatyczna kontrola odrzuciła czyszczenie Library i 4 katalogów .pytest_cache (blocked by policy). Pozostały na miejscu wraz z .meta. W badanym zakresie brak __pycache__, game/Temp, game/obj i cli-try*.log >50 MB.
+## Zarejestrowane niescalone poza ochroną (59) — osobno osierocony powyżej
+- codex-etap3-plan-s25 exit=0
+- codex-g63-b3903-s25 exit=0
+- codex-g63-b3907-s25 exit=0
+- codex-g70-b4614-s25 exit=0
+- codex-g80-b5601-s25 exit=0
+- codex-ktl-eksport-006-s25 exit=0
+- codex-ktl-q6-08-s25 exit=0
+- codex-ktl-q6-10-s25 exit=0
+- codex-petla-fix-01-s25 exit=0
+- codex-g121-b9712-s25 exit=0
+- codex-g50-b2609-s25 exit=0
+- codex-g51-b2701-s25 exit=0
+- codex-g51-b2702-s25 exit=0
+- codex-g51-b2715-s25 exit=0
+- codex-g54-b3001-s25 exit=0
+- codex-g56-b3207-s25 exit=0
+- codex-g56-b3210-s25 exit=0
+- codex-g56-b3214-s25 exit=0
+- codex-ktl-eksport-002-s25 exit=0
+- codex-ktl-eksport-003-s25 exit=0
+- codex-ktl-eksport-004-s25 exit=0
+- codex-ktl-eksport-007-s25 exit=0
+- codex-ktl-eksport-008-s25 exit=0
+- codex-ktl-eksport-009-s25 exit=0
+- codex-ktl-eksport-010-s25 exit=0
+- codex-ktl-eksport-012-s25 exit=0
+- codex-ktl-eksport-014-s25 exit=0
+- codex-ktl-eksport-016-s25 exit=0
+- codex-ktl-eksport-018-s25 exit=0
+- codex-ktl-eksport-020-s25 exit=0
+- codex-ktl-eksport-030-s25 exit=0
+- codex-ktl-eksport-031-s25 exit=0
+- codex-ktl-eksport-032-s25 exit=0
+- codex-ktl-eksport-033-s25 exit=0
+- codex-ktl-eksport-034-s25 exit=0
+- codex-ktl-eksport-035-s25 exit=0
+- codex-ktl-eksport-036-s25 exit=0
+- codex-ktl-eksport-037-s25 exit=0
+- codex-ktl-eksport-038-s25 exit=0
+- codex-ktl-eksport-039-s25 exit=0
+- codex-ktl-eksport-040-s25 exit=0
+- codex-ktl-eksport-042-s25 exit=0
+- tile-dk65-grajewo-22-s25 exit=0
+- tile-dk65-grajewo-23-s25 exit=3
+- codex-audyt-k02-sprzatanie-s25 exit=0
+- codex-g56-b3201-s25 exit=0
+- codex-g91-b6703-s25 exit=0
+- codex-game-triage122-s25 exit=0
+- codex-ktl-eksport-001-s25 exit=0
+- codex-ktl-odbior-unity-s25 exit=0
+- codex-ktl-q5-19-s25 exit=0
+- codex-ktl-q6-09-s25 exit=0
+- codex-ktl-q6-16-s25 exit=0
+- codex-post12-integ3-s25 exit=0
+- codex-post12-integ4-s25 exit=0
+- codex-g11-polskie-nazwy-s25 exit=0
+- codex-g71-b4703-s25 exit=0
+- codex-ktl-eksport-027-s25 exit=0
+- codex-ktl-q6-14-s25 exit=0
+## Bilans wolnego miejsca w GB (10^9 B)
+
+Dysk | Przed | Po | Zmiana netto
+---|---:|---:|---:
+C | 295,914 | 303,372 | 7,458
+D | 115,336 | 115,321 | -0,016
+E | 234,243 | 233,584 | -0,659
+
+Bilans obejmuje równoległe zapisy. Lider może po odbiorze scalić wyniki exit=0, sprawdzić exit=3 i zdecydować o usunięciu cache Unity (3,62 GB) oraz archiwizacji największych artefaktów. Bez zmian gry, uruchamiania Unity, visual-qa i testów GIS.
