@@ -9124,3 +9124,4 @@ Q5-04. WorldStreamer pompuje iterator i zwalnia go przy anulowaniu. Dalej git sh
 Q5-04. Fabryka na bazie a5c8a64a03 w factory.patch, odpowiednik streamera po integracji w streamer.patch. Dalsza kontrola pwsh artifacts/codex-ktl-q5-04-s25/check/compile.ps1
 Q5-04. 77 testów GIS OK. Roslyn na gałęzi i na a5c8a64a03 z trzema łatkami OK. Dodano A/B, GC i raycast po unload. Dalej scripts/cli-jobs/wgpy.cmd artifacts/codex-ktl-q5-04-s25/metrics.py ../../../artifacts/codex-ktl-odbior-unity-s25/retest/final/drive
 Q5-04. Raport i dowody w artifacts/codex-ktl-q5-04-s25. Lider po integracji a5c8a64a03: git apply --check artifacts/codex-ktl-q5-04-s25/streamer.patch artifacts/codex-ktl-q5-04-s25/factory.patch artifacts/codex-ktl-q5-04-s25/review.patch
+Q5-14 WIP: sprawdzone ADR 0546/0968/1070 i gałęzie Q5-04–07. Q5-13 na bcf9719c7c bez implementacji. Dalej: git diff -- game/Assets/_Project/World/Runtime/Procedural
