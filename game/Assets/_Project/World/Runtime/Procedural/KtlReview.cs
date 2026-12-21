@@ -133,6 +133,15 @@ namespace TileLab
                         }
                         if (best<float.PositiveInfinity)
                         {
+                            // Q5-20 road.txt, world coordinates at the recorded precision.
+                            switch(suffix)
+                            {
+                                case "109-078": eye=new Vector3(745.07f, 190.99f, 723.75f); target=new Vector3(766.68f, 185.74f, 196.84f); break;
+                                case "082-085": eye=new Vector3(685.60f, 153.28f, -242.97f); target=new Vector3(668.24f, 150.03f, -232.88f); break;
+                                case "087-063": eye=new Vector3(872.41f, 165.27f, 1009.82f); target=new Vector3(778.08f, 160.34f, 995.92f); break;
+                                case "080-080": eye=new Vector3(148.06f, 154.48f, 565.17f); target=new Vector3(150.04f, 151.20f, 575.16f); break;
+                                case "121-090": eye=new Vector3(96.57f, 149.72f, 98.36f); target=new Vector3(0.00f, 142.91f, 0.00f); break;
+                            }
                             int first=shots.Count;
                             yield return Photos(suffix+"-road",target,eye-target);
                             File.AppendAllLines(Path.Combine(folder,"road.txt"),shots.GetRange(first,shots.Count-first));
