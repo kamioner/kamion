@@ -9115,3 +9115,6 @@ Dalej: scripts/cli-jobs/wgpy.cmd -m pytest tests/gis/test_ktl_seam_q405.py -q
 
 Regresje wersji, braków i częściowego sukcesu, budżety i interop: 81 passed, 1 skipped.
 Dalej: scripts/cli-jobs/wgpy.cmd tools/worldgen/ktl/export_batch.py --validate --out artifacts/private-4036
+
+Prywatna kopia 4036/4036 OK, historyczny interop 2/2. Raport WYNIKI.md.
+Dalej: dotnet run --project artifacts/codex-ktl-q5-03-s25/probe -- artifacts/private-4036
