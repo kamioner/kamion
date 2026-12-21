@@ -9134,3 +9134,6 @@ Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-kt
 
 Q6-10 | Win64 High oba kafle 0/2 powiązań. Scena Kamion/World Surface bez _GROUNDMASKS, KTL URP/Lit. Slot zwolniony.
 Następny krok: rg -n _GroundMasks game/Assets -g '*.shader'
+
+Q6-10 | World Surface przyjmuje wspólny profil i maskę KTL. Projekcja w metrach świata, bez zmian siatek. Pre High w pre/.
+Następny krok: pwsh artifacts/codex-ktl-q6-10-s25/lab.ps1 5

@@ -49,6 +49,9 @@ Shader "Kamion/World Surface"
         _Emission ("Emission luminance (cd/m2, linear; street lamp glass)", Color) = (0, 0, 0, 0)
         [Enum(UnityEngine.Rendering.CullMode)] _Cull ("Cull (lamp glass: Off - the generator's glass quad faces up)", Float) = 2
         [Toggle] _GroundMasks ("Terrain ground masks from COLOR_0 (R road distance/20 m, G forest floor, B unmown, A bare soil)", Float) = 0
+        [HideInInspector] _KtlEdge ("KTL along axis and offset to scene", Vector) = (0,0,0,0)
+        [HideInInspector] _KtlMasks ("Shared ground profile", 2D) = "white" {}
+        [HideInInspector] _KtlCover ("KTL cover and scene weight", 2D) = "white" {}
         _FurnitureMap ("Marked fence-board scan (mean 0.5 linear)", 2D) = "grey" {}
         _FurnitureDetail ("Fence board: tile m, dirt height m, dirt strength", Vector) = (1, 0.25, 0.55, 0)
     }
@@ -74,6 +77,7 @@ Shader "Kamion/World Surface"
             float4 _SkyOcc;
             float _ArchitecturalGlass;
             float4 _FurnitureDetail;
+            float4 _KtlEdge;
         CBUFFER_END
         float _KamionStreetLamps, _KamionLampLights, _KamionExposure;
         float _KamionGlassShadowBias;
@@ -174,6 +178,8 @@ Shader "Kamion/World Surface"
         #endif
 
             TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
+            TEXTURE2D(_KtlMasks); SAMPLER(sampler_KtlMasks);
+            TEXTURE2D(_KtlCover); SAMPLER(sampler_KtlCover);
             TEXTURE2D(_MacroMap); SAMPLER(sampler_MacroMap);
         #if defined(_FURNITURE_PLINTH)
             TEXTURE2D(_FurnitureMap); SAMPLER(sampler_FurnitureMap);
@@ -298,6 +304,7 @@ Shader "Kamion/World Surface"
                 half m = (macro - 0.5) * 2.0;
                 half3 albedo = _BaseColor.rgb * (2.0 * det) * (1.0 + _MacroStrength * m);
                 albedo *= lerp(half3(1, 1, 1), _MacroTint.rgb, saturate(m));
+                half4 ktl = half4(0,0,0,1);
                 if (_GroundMasks > 0.5)
                 {
                     // Generator ground masks (docs/WORLD_GENERATION.md): G forest floor (needle/leaf litter with moss),
@@ -305,6 +312,24 @@ Shader "Kamion/World Surface"
                     // grit and sand along the paved edge. Albedos are linear means (WORKING_VALUE, judged against the
                     // Blender control renders until photo scans exist).
                     half4 k = i.masks;
+                    // Same 513 samples as WorldPBR. Only masks use tile coordinates.
+                    // Both renderers project detail and macro in world metres above.
+                    if (any(_KtlEdge.xy != 0))
+                    {
+                        float2 localM = TransformWorldToObject(i.positionWS).xz + 1024.0;
+                        float2 axis = abs(_KtlEdge.xy);
+                        float2 uv = float2((dot(localM,axis)*0.25+0.5)/513.0,0.5);
+                        half4 row = SAMPLE_TEXTURE2D_LOD(_KtlMasks, sampler_KtlMasks, uv, 0);
+                        if (any(_KtlEdge.xy > 0))
+                        {
+                            k = row;
+                            float2 coverUV = localM/2048.0;
+                            ktl = SAMPLE_TEXTURE2D(_KtlCover, sampler_KtlCover, coverUV);
+                            ktl.a = SAMPLE_TEXTURE2D_LOD(_KtlCover, sampler_KtlCover, coverUV, 0).a;
+                        }
+                        else
+                            k = lerp(row,k,smoothstep(0,4,dot(localM,axis.yx)));
+                    }
                     half3 detail = (2.0 * det) * (1.0 + _MacroStrength * m);
                     albedo = lerp(albedo, albedo * _DryTint.rgb, k.b * 0.8);
                     // Same ground-mask response as World PBR; no extra samples or passes.
@@ -313,6 +338,7 @@ Shader "Kamion/World Surface"
                     albedo = lerp(albedo, half3(0.13, 0.11, 0.085) * detail, k.a);
                     half grit = KamionGrassGrit(k, macro);
                     albedo = lerp(albedo, half3(0.19, 0.17, 0.14) * detail, grit);
+                    albedo = lerp(ktl.rgb, albedo, ktl.a);
                 }
             #if defined(_FURNITURE_PLINTH)
                 // ADR0120: COLOR_0 B=64/255,A=128/255 is reserved for our fence boards.
@@ -354,6 +380,7 @@ Shader "Kamion/World Surface"
                     albedo = lerp(_FadeColor.rgb, albedo, coverage);
                 }
                 half smooth = saturate(_Smoothness + _SmoothnessVar * (det - 0.5));
+                smooth = lerp(0.12h, smooth, ktl.a);
             #if defined(_FAR_FACADE)
                 {
                     albedo *= i.masks.rgb;
