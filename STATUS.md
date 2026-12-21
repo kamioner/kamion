@@ -9131,3 +9131,6 @@ Q5-14 WIP: pytest 77/77, 25 próbek KTL, 27 odcinków, 135 zmienionych tekseli. 
 
 Q6-14 | Baza 3e33bf7237 ma KtlMargins, brak zdjęć drogowych w KtlReview. Lider potrzebny do integracji Q5-20 przed QA Win64.
 Dalej: Get-Content game/Assets/_Project/World/Runtime/Streaming/KtlReader.cs
+
+Q6-14 | GEOS na sekcji 3. Tylko 109-078 ma 34 odcinki, 6 ciągów, 1772,27 m. Zero dubli i przecięć masek. Zbliżenia Q5-20 nie dowodzą ciągłości.
+Dalej: Get-Content game/Assets/_Project/World/Runtime/Procedural/KtlMargins.cs
