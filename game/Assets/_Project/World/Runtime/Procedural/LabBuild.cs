@@ -70,6 +70,8 @@ namespace TileLab
             if (report.summary.result!=BuildResult.Succeeded) throw new IOException("Build failed");
             string dest=output+"Probe_Data/StreamingAssets/KTLVegetation/";
             Directory.CreateDirectory(dest);
+            const string canopy="forest_canopy_mixed.png";
+            File.Copy(Path.Combine(KtlRoot.Vegetation,canopy),dest+canopy,true);
             foreach (var species in new[]{"pine","birch","spruce"})
             for (int i=0;i<3;i++)
             {

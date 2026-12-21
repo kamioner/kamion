@@ -104,7 +104,7 @@ namespace TileLab
                 using var terrain = Section(tile,4,out int grids);
                 Require(grids==1);
                 using var cover = Section(tile,3,out int faces);
-                owner.Terrain(terrain,owner.CoverMaterial(cover,faces));
+                owner.Terrain(terrain,owner.CoverMaterial(cover,faces,tile.Info.EastCm,tile.Info.NorthCm));
                 using var roads = Section(tile,1,out int edges);
                 owner.Roads(roads,edges);
                 using var buildings = Section(tile,2,out int houses);

@@ -9132,3 +9132,5 @@ Q5-05. Sekcja 3 w KtlRoot, jedna mapa albedo dla 4 pasów z otworami i wariantam
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ktl-q5-05-s25
 Q5-05. Pierwszy player kod 3 przed odczytem. Uzupełniono inicjalizację hash biblioteki jak w fabryce. Pominąć ten commit po integracji fabryki.
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ktl-q5-05-s25
+Q5-05. Próba 1 player 0, 24 zgodne kamery. Widoczna woda, za jasne pola, gładki las poza zasięgiem. Dołożono wypiek koron 48 m projektu i stonowano pola.
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ktl-q5-05-s25

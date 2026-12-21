@@ -11,8 +11,8 @@ namespace TileLab
         // WORKING_VALUE: 2 m per texel, muted sRGB albedos for the review player.
         const int Side = 1024, Step = 51200 / Side;
         static readonly Color32[] Fields = {
-            new(133,124,80,255), new(126,132,81,255), new(151,137,96,255),
-            new(107,117,67,255), new(139,122,91,255), new(120,126,70,255)
+            new(118,110,85,255), new(114,113,80,255), new(129,117,91,255),
+            new(97,105,74,255), new(122,104,82,255), new(108,110,77,255)
         };
 
         static Color32 Albedo(byte kind, ulong source, ushort variant)
@@ -35,13 +35,41 @@ namespace TileLab
         static int StartPixel(double coordinate) =>
             (int)Math.Ceiling(coordinate / Step - .5);
 
-        Material CoverMaterial(BinaryReader r, int count)
+        // Project HLOD bake (make_trees.py, 48 m). Keep only one CPU tile of
+        // downsampled colour. The optional asset may be absent in an older player.
+        const string CanopyFile = "forest_canopy_mixed.png";
+        const int Repeat = 24;
+        static Color32[] canopy;
+        static Color32[] Canopy()
+        {
+            if (canopy != null) return canopy;
+            string path=Path.Combine(Vegetation,CanopyFile);
+            if (!File.Exists(path)) return null;
+            var tex=new Texture2D(2,2,TextureFormat.RGBA32,true);
+            try
+            {
+                if (!tex.LoadImage(File.ReadAllBytes(path)) || tex.mipmapCount<=4) return null;
+                var sample=new Color32[Repeat*Repeat];
+                for (int j=0; j<Repeat; j++)
+                for (int i=0; i<Repeat; i++)
+                {
+                    Color32 c=tex.GetPixelBilinear((i+.5f)/Repeat,(j+.5f)/Repeat,4);
+                    // WORKING_VALUE: retain some ground light between crowns.
+                    sample[j*Repeat+i]=Color32.Lerp(c,new Color32(57,78,52,255),.35f);
+                }
+                return canopy=sample;
+            }
+            finally { Release(tex); }
+        }
+        Material CoverMaterial(BinaryReader r, int count, long eastCm, long northCm)
         {
             Require(count > 0 && r.ReadUInt32() == count);
             var map = Own(new Texture2D(Side,Side,TextureFormat.RGBA32,true) {
                 name="KTL cover", wrapMode=TextureWrapMode.Clamp, filterMode=FilterMode.Trilinear
             });
-            var pixels = map.GetPixelData<Color32>(0);
+            var pixels = new Color32[Side*Side];
+            // Absolute phase across all tile and strip boundaries.
+            int east=(int)(eastCm/200 % Repeat), north=(int)(northCm/200 % Repeat);
             var rows = new List<double>[Side];
             int filled = 0;
             for (int face=0; face<count; face++)
@@ -50,6 +78,7 @@ namespace TileLab
                 byte kind = r.ReadByte();
                 r.ReadByte(); // priority resolved offline
                 var color = Albedo(kind,source,r.ReadUInt16());
+                var crowns=kind==2 ? Canopy() : null;
                 int rings = r.ReadInt32();
                 Require(rings > 0);
                 int low=Side, high=0;
@@ -88,13 +117,20 @@ namespace TileLab
                     {
                         int start=StartPixel(cuts[k]), end=StartPixel(cuts[k+1]);
                         filled+=end-start;
-                        for (int i=start; i<end; i++) pixels[j*Side+i]=color;
+                        if (crowns==null) Array.Fill(pixels,color,j*Side+start,end-start);
+                        else
+                        {
+                            int row=((north+j)%Repeat)*Repeat;
+                            for (int i=start; i<end; i++)
+                                pixels[j*Side+i]=crowns[row+(east+i)%Repeat];
+                        }
                     }
                     cuts.Clear();
                 }
             }
             End(r);
             Require(filled==Side*Side);
+            map.SetPixelData(pixels,0);
             map.Apply(true,true);
             var material=Surface("NMT",Color.white);
             material.mainTexture=map;
