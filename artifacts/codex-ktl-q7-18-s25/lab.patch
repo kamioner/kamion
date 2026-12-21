@@ -1,0 +1,393 @@
+diff --git a/game/Assets/_Project/Tests/EditMode/KtlMarginTests.cs b/game/Assets/_Project/Tests/EditMode/KtlMarginTests.cs
+index 3ce291b84a..13cb26a1e4 100644
+--- a/game/Assets/_Project/Tests/EditMode/KtlMarginTests.cs
++++ b/game/Assets/_Project/Tests/EditMode/KtlMarginTests.cs
+@@ -17,6 +17,8 @@ namespace Game.Tests
+             add(1,100,100,500,300);
+             add((ulong)neighbour,700,400,300,200);
+             add((ulong)neighbour,300,200,100,100);
++            // Later lower endpoint makes this a deterministic replay after matching.
++            add((ulong)neighbour,700,400,300,200);
+             add(3,0,500,0,100);
+             add(4,0,100,0,500);
+             add(5,100,51200,500,51200);
+diff --git a/game/Assets/_Project/Tests/PlayMode/KtlWheelSeamPlayTests.cs b/game/Assets/_Project/Tests/PlayMode/KtlWheelSeamPlayTests.cs
+index d19057aafe..61e72cb14a 100644
+--- a/game/Assets/_Project/Tests/PlayMode/KtlWheelSeamPlayTests.cs
++++ b/game/Assets/_Project/Tests/PlayMode/KtlWheelSeamPlayTests.cs
+@@ -50,13 +50,13 @@ namespace Game.Tests
+             yield return new WaitForFixedUpdate();
+             using var log=File.CreateText(Path.Combine(Application.temporaryCachePath,id+"-wheel.csv"));
+             var failures=new System.Collections.Generic.List<string>();
++            // A failed static gate must not suppress either direction of the drive.
+             try { KtlWheelSeam.Check(scene,root,log); }
+-            catch (InvalidDataException error) { failures.Add(error.Message); }
++            catch (InvalidDataException e) { failures.Add(e.Message); }
+             var prior=Physics.simulationMode;
+             try
+             {
+                 Physics.simulationMode=SimulationMode.Script;
+-
+                 foreach (int dir in new[]{1,-1})
+                 {
+                     if (id==KtlWheelSeam.South) Drive(301,0,dir);
+@@ -77,25 +77,46 @@ namespace Game.Tests
+                     Vector3 forward=(normal+tangent*slope).normalized*dir;
+                     Vector3 Ground(Vector3 p)
+                     {
+-                        Assert.True(Physics.Raycast(p,Vector3.down,out var h,1000,
+-                            Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore));
++                        int mask=Physics.DefaultRaycastLayers & ~(1<<UnityGroundQuery.ResolveVehicleLayer());
++                        if (!Physics.Raycast(p,Vector3.down,out var h,1000,mask,QueryTriggerInteraction.Ignore))
++                            throw new InvalidDataException($"{id} along={along} dir={dir} MISS spawn at {p}");
++                        var owner=h.collider.GetComponentInParent<WorldRegionRoot>();
++                        if (owner!=scene && owner!=root)
++                            throw new InvalidDataException($"{id} along={along} dir={dir} invalid spawn at {p}");
++                        Debug.Log($"{id} along={along} dir={dir} spawn={h.point:F4} collider={h.collider.name} layer={h.collider.gameObject.layer}");
+                         return h.point;
+                     }
+-                    var rear=Ground(origin-forward*5.5f);
+-                    var front=Ground(origin-forward*1.8f);
++                    Vector3 rear,front;
++                    try
++                    {
++                        rear=Ground(origin-forward*5.5f);
++                        front=Ground(origin-forward*1.8f);
++                    }
++                    catch (InvalidDataException e) { failures.Add(e.Message); return; }
+                     var truck=GrayboxTractorBuilder.Build(VehicleDataAsset.LoadDefault(),null,null);
+                     try
+                     {
+                         truck.ResetPose(rear,Quaternion.LookRotation(front-rear));
++                        // SetMoving releases the chambers but Tick reads the driver's command again.
++                        truck.Input.ParkingBrake=false;
+                         truck.SetMoving(4,0);
+                         Physics.SyncTransforms();
+                         int lost=0, unloaded=0, steps=0;
++                        using var trace=File.CreateText(Path.Combine(Application.temporaryCachePath,
++                            FormattableString.Invariant($"{id}-{along:R}-{dir}-drive.csv")));
++                        trace.WriteLine("step,depth,east,north,speed,wheel,contact,Fz,hardpointAlong,hardpointDepth");
+                         float Depth() => Vector3.Dot(truck.Body.position-origin,normal)*dir;
+                         while (Depth()<1.5f && steps<1000)
+                         {
+                             truck.Tick(.005f);
++                            int index=0;
++                            var pos=scene.transform.InverseTransformPoint(truck.Body.position);
+                             foreach (var wheel in truck.Model.Wheels)
+                             {
++                                var local=wheel.HardpointLocal;
++                                var hp=truck.Body.position+truck.Body.rotation*new Vector3((float)local.x,(float)local.y,(float)local.z);
++                                var station=along+Vector3.Dot(hp-origin,tangent);
++                                trace.WriteLine(FormattableString.Invariant($"{steps},{Depth():R},{pos.x:R},{pos.z:R},{truck.Body.linearVelocity.magnitude:R},{index++},{wheel.Contact},{wheel.Fz:R},{station:R},{Vector3.Dot(hp-origin,normal):R}"));
+                                 if (!wheel.Contact) lost++;
+                                 if (!(wheel.Fz>0)) unloaded++;
+                             }
+diff --git a/game/Assets/_Project/World/Runtime/KtlWheelSeam.cs b/game/Assets/_Project/World/Runtime/KtlWheelSeam.cs
+index b0b49795bd..7a31764709 100644
+--- a/game/Assets/_Project/World/Runtime/KtlWheelSeam.cs
++++ b/game/Assets/_Project/World/Runtime/KtlWheelSeam.cs
+@@ -39,7 +39,7 @@ namespace Game.World
+                 throw new InvalidDataException("Unexpected scene "+scene.regionId);
+             Physics.SyncTransforms();
+             int misses=0, failed=0, count=0;
+-            csv.WriteLine("along,sceneTerrain,ktlTerrain,sceneTop,ktlTop,sceneCollider,ktlCollider");
++            csv.WriteLine("along,sceneTerrain,ktlTerrain,sceneTop,ktlTop,sceneCollider,ktlCollider,sceneOwner,ktlOwner,sceneLayer,ktlLayer,sceneTriangle,ktlTriangle");
+             foreach (float s in Stations(id))
+             {
+                 var a=Hit(s,.05f);
+@@ -50,15 +50,17 @@ namespace Game.World
+                 if (axis && (!a.road || !b.road)) misses++;
+                 else if (a.name==null || b.name==null || float.IsNaN(a.ground) || float.IsNaN(b.ground)) misses++;
+                 else if (!Pass(a.top,b.top) || !Pass(a.ground,b.ground)) failed++;
+-                csv.WriteLine(FormattableString.Invariant($"{s:R},{a.ground:R},{b.ground:R},{a.top:R},{b.top:R},{a.name},{b.name}"));
++                csv.WriteLine(FormattableString.Invariant($"{s:R},{a.ground:R},{b.ground:R},{a.top:R},{b.top:R},{a.name},{b.name},{a.region},{b.region},{a.layer},{b.layer},{a.triangle},{b.triangle}"));
+             }
+             if (misses+failed!=0)
+                 throw new InvalidDataException($"{id} pairs={count} missed={misses} over2cm={failed}");
+ 
+-            (float ground,float top,string name,bool road) Hit(float s,float depth)
++            (float ground,float top,string name,bool road,string region,int layer,int triangle) Hit(float s,float depth)
+             {
+                 float ground=float.NaN, top=float.NegativeInfinity;
+                 string name=null;
++                string region=null;
++                int layer=-1, triangle=-1;
+                 bool road=false;
+                 var origin=scene.transform.TransformPoint(Point(id,s,depth));
+                 foreach (var hit in Physics.RaycastAll(origin,Vector3.down,1000,~0,QueryTriggerInteraction.Ignore))
+@@ -72,10 +74,14 @@ namespace Game.World
+                     if (h<=top) continue;
+                     top=h;
+                     name=c.name;
+-                    road=depth>0 ? owner==scene && name.StartsWith("col_",StringComparison.Ordinal)
+-                        && name!="col_terrain" : owner==tile && c.gameObject==tile.gameObject;
++                    region=owner.regionId;
++                    layer=c.gameObject.layer;
++                    triangle=hit.triangleIndex;
++                    // Keep the raw highest hit even for roofs and kerbs. Neither can prove road continuity.
++                    road=depth>0 ? Streaming.EdgeClosureRules.HeightPriority(name,owner==scene,hit.normal.y)==2
++                        : owner==tile && c.gameObject==tile.gameObject;
+                 }
+-                return (ground,top,name,road);
++                return (ground,top,name,road,region,layer,triangle);
+             }
+         }
+     }
+diff --git a/game/Assets/_Project/World/Runtime/Procedural/KtlMargins.cs b/game/Assets/_Project/World/Runtime/Procedural/KtlMargins.cs
+index b80ffa0459..57e6e3f4dc 100644
+--- a/game/Assets/_Project/World/Runtime/Procedural/KtlMargins.cs
++++ b/game/Assets/_Project/World/Runtime/Procedural/KtlMargins.cs
+@@ -49,6 +49,11 @@ namespace TileLab
+                 foreach (var e in list)
+                 {
+                     bool up=Start(e)<End(e);
++                    // A replayed ring can repeat a side after its opposite was
++                    // matched. The partition forbids other same-side overlaps.
++                    Edge previous=up ? forward : reverse;
++                    if (previous.Id==e.Id && Start(previous)==Start(e) && End(previous)==End(e))
++                        continue;
+                     if (up) forward=e;
+                     else reverse=e;
+                     if (forward.Id==reverse.Id || forward.Id==0 || reverse.Id==0) continue;
+diff --git a/game/Assets/_Project/World/Runtime/Procedural/KtlReview.cs b/game/Assets/_Project/World/Runtime/Procedural/KtlReview.cs
+index 1a0a2bbf39..6950f2774e 100644
+--- a/game/Assets/_Project/World/Runtime/Procedural/KtlReview.cs
++++ b/game/Assets/_Project/World/Runtime/Procedural/KtlReview.cs
+@@ -133,6 +133,15 @@ namespace TileLab
+                         }
+                         if (best<float.PositiveInfinity)
+                         {
++                            // Q5-20 road.txt, world coordinates at the recorded precision.
++                            switch(suffix)
++                            {
++                                case "109-078": eye=new Vector3(745.07f, 190.99f, 723.75f); target=new Vector3(766.68f, 185.74f, 196.84f); break;
++                                case "082-085": eye=new Vector3(685.60f, 153.28f, -242.97f); target=new Vector3(668.24f, 150.03f, -232.88f); break;
++                                case "087-063": eye=new Vector3(872.41f, 165.27f, 1009.82f); target=new Vector3(778.08f, 160.34f, 995.92f); break;
++                                case "080-080": eye=new Vector3(148.06f, 154.48f, 565.17f); target=new Vector3(150.04f, 151.20f, 575.16f); break;
++                                case "121-090": eye=new Vector3(96.57f, 149.72f, 98.36f); target=new Vector3(0.00f, 142.91f, 0.00f); break;
++                            }
+                             int first=shots.Count;
+                             yield return Photos(suffix+"-road",target,eye-target);
+                             File.AppendAllLines(Path.Combine(folder,"road.txt"),shots.GetRange(first,shots.Count-first));
+@@ -141,6 +150,22 @@ namespace TileLab
+                     }
+                 }
+             }
++            if (suffix=="109-078")
++            {
++                // Nearest GRF1 axis and shared FIELD boundary from audit_margins.py.
++                // WORKING_VALUE camera height above the road.
++                Physics.SyncTransforms();
++                Vector3 Ground(float x,float z)
++                {
++                    var origin=go.transform.position+new Vector3(x,centre.y+500,z);
++                    if (!Physics.Raycast(origin,Vector3.down,out var hit,1000,~0,QueryTriggerInteraction.Ignore))
++                        throw new InvalidDataException("Missing margin probe surface "+origin);
++                    return hit.point;
++                }
++                var eye=Ground(-498.378f,675.717f)+Vector3.up*2.5f;
++                var target=Ground(-497.96f,666.52f);
++                yield return Photos(suffix+"-margin",target,eye-target);
++            }
+             Destroy(go);
+             yield return null;
+             if(scene!=0) yield return SceneManager.UnloadSceneAsync(scene);
+@@ -271,9 +296,14 @@ namespace TileLab
+             cam.transform.position=new Vector3(0,130,0);
+             for(int i=0;i<90;i++) { yield return null; Sample(); }
+             using var gc=Unity.Profiling.ProfilerRecorder.StartNew(Unity.Profiling.ProfilerCategory.Memory,"GC Allocated In Frame");
++            int collections=GC.CollectionCount(0);
++            long mainBytes=GC.GetAllocatedBytesForCurrentThread();
++            int slowFrames=0;
++            bool finished=false;
+             var checkedTiles=new HashSet<int>();
+             var contacts=new List<string>{"retired,current,old_hit,live_hit"};
+             double start=Time.realtimeSinceStartupAsDouble;
++            double deadline=start+120; // WORKING_VALUE seconds
+             // WORKING_VALUE accelerated camera path. Wait 80 m before an unready boundary.
+             for(int distance=0;distance<=12288;)
+             {
+@@ -304,23 +334,28 @@ namespace TileLab
+                 double now=Time.realtimeSinceStartupAsDouble;
+                 long bytes=UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong();
+                 frames.Add(((now-start)*1000,bytes,gc.Valid && gc.Count>0 ? gc.LastValue : -1,stream.Policy.Current,next,state));
++                if (now-start>.1) slowFrames++;
+                 start=now;
+                 bool stopped=distance>=next*2048-1104 && state!=TileState.Ready;
+                 Sample(stopped,stopped ? frames[frames.Count-1].ms : 0);
+                 if(!stopped) distance+=8;
+-                if(stream.Policy.IsUnavailable(next)) break;
++                finished=distance>12288;
++                if(now>=deadline || stream.Policy.IsUnavailable(next)) break;
+             }
+             for(int i=0;i<600 && stream.Policy.Current!=6;i++) { yield return null; Sample(); }
+             if (!inspect)
+             {
++                mainBytes=GC.GetAllocatedBytesForCurrentThread()-mainBytes;
++                collections=GC.CollectionCount(0)-collections;
+                 double peak=0,wait=0;
+-                int hitches=0,holds=0;
++                int hitches=0,holds=0,overBudget=0;
+                 using var output=File.CreateText(Path.Combine(folder,"publication.csv"));
+                 output.WriteLine("frame,publication_ms,stopped,wait_ms");
+                 foreach(var f in publication)
+                 {
+                     output.WriteLine(FormattableString.Invariant($"{f.frame},{f.ms:F6},{f.stopped},{f.wait:F4}"));
+                     peak=Math.Max(peak,f.ms);
++                    if(f.ms>KtlFrame.LimitMs) overBudget++;
+                     if(f.ms>100) hitches++;
+                     if(f.stopped) holds++;
+                     wait+=f.wait;
+@@ -328,10 +363,10 @@ namespace TileLab
+                 using var times=File.CreateText(Path.Combine(folder,"ready.csv"));
+                 times.WriteLine("tile,load_to_ready_ms");
+                 foreach(var t in latency) times.WriteLine(FormattableString.Invariant($"{t.id},{t.ms:F4}"));
+-                bool pass=peak>0 && peak<=KtlFrame.LimitMs && hitches==0 && ready.Count==6 &&
++                bool pass=finished && slowFrames==0 && peak>0 && peak<=KtlFrame.LimitMs && hitches==0 && ready.Count==6 &&
+                     latency.Count==6 && stream.UnloadCount==5 && stream.Policy.Current==6;
+                 File.WriteAllText(Path.Combine(folder,"gate.txt"),FormattableString.Invariant(
+-                    $"pass={pass} max_ms={peak:F6} over100={hitches} stopped_frames={holds} wait_ms={wait:F4}"));
++                    $"pass={pass} max_ms={peak:F6} over100={hitches} stopped_frames={holds} wait_ms={wait:F4} over_budget={overBudget} drive_over100={slowFrames} finished={finished} gc0={collections} main_alloc_bytes={mainBytes}"));
+             }
+             if(inspect) File.WriteAllLines(Path.Combine(folder,"unload.csv"),contacts);
+             if(inspect) File.WriteAllLines(Path.Combine(folder,"cameras.txt"),shots);
+diff --git a/game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs b/game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs
+index acee8a0308..04ca5c6dab 100644
+--- a/game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs
++++ b/game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs
+@@ -323,7 +323,7 @@ namespace TileLab
+                 yield return null;
+             }
+             Require(material);
+-            int stride=staged ? 64 : 256; // WORKING_VALUE
++            int stride=staged ? 16 : 256; // WORKING_VALUE
+             for (int first=0;first<1024;first+=stride)
+             {
+                 var mesh=Own(new Mesh { name=first==0 ? "NMT" : "NMT_"+first });
+@@ -340,6 +340,7 @@ namespace TileLab
+                     TerrainJobs.Publish(data,mesh,ref ms);
+                     applied=true;
+                     Require(mesh.vertexCount>0);
++                    if (staged) yield return null;
+                     PublishWater(mesh);
+                     if (staged) yield return null;
+                     job=new Bake { meshId=mesh.GetEntityId() }.Schedule();
+@@ -358,6 +359,7 @@ namespace TileLab
+                 var ground=new GameObject(mesh.name);
+                 ground.transform.SetParent(transform,false);
+                 ground.AddComponent<MeshCollider>().sharedMesh=mesh;
++                if (staged) yield return null;
+                 ground.AddComponent<MeshFilter>().sharedMesh=mesh;
+                 ground.AddComponent<MeshRenderer>().sharedMaterial=material;
+                 yield return null;
+@@ -368,10 +370,13 @@ namespace TileLab
+         {
+             if (part.points.Count==0) yield break;
+             Publish(part,material);
++            yield return null;
+             var child=transform.GetChild(transform.childCount-1);
+             var mesh=child.GetComponent<MeshFilter>().sharedMesh;
+             foreach (var step in Cook(mesh)) yield return step;
++            yield return null;
+             child.gameObject.AddComponent<MeshCollider>().sharedMesh=mesh;
++            yield return null;
+         }
+ 
+         static IEnumerable<GameObject> Cook(Mesh mesh)
+diff --git a/game/Assets/_Project/World/Runtime/Procedural/KtlSurfaces.cs b/game/Assets/_Project/World/Runtime/Procedural/KtlSurfaces.cs
+index 1dca14477d..b1e9b88107 100644
+--- a/game/Assets/_Project/World/Runtime/Procedural/KtlSurfaces.cs
++++ b/game/Assets/_Project/World/Runtime/Procedural/KtlSurfaces.cs
+@@ -78,7 +78,7 @@ namespace TileLab
+                 while (!job.IsCompleted) yield return null;
+             }
+             finally { job.Complete(); }
+-            var batches=new Geometry[8];
++            var batches=new List<Geometry>[8];
+             for (int index=0;index<tris.Length;index++)
+             {
+                 if ((index & 2047)==2047) yield return null; // WORKING_VALUE
+@@ -89,19 +89,23 @@ namespace TileLab
+                     Vector3 a=verts[t.A].Position, b=verts[t.B].Position, c=verts[t.C].Position;
+                     if ((double)(b.x-a.x)*(c.z-a.z)==(double)(b.z-a.z)*(c.x-a.x)) continue;
+                 }
+-                var g=batches[t.Material] ??= new Geometry();
++                // Building triangles own their vertices, so cuts preserve normals and UVs.
++                var chunks=batches[t.Material] ??= new List<Geometry>();
++                if (chunks.Count==0 || chunks[chunks.Count-1].points.Count>=3*1024) // WORKING_VALUE
++                    chunks.Add(new Geometry());
++                var g=chunks[chunks.Count-1];
+                 Add(t.A); Add(t.B); Add(t.C);
+                 void Add(int k) { g.indices.Add(g.points.Count); g.points.Add(verts[k].Position); }
+             }
+             Require((batches[0] ?? batches[4] ?? batches[5] ?? batches[6])!=null &&
+                     (batches[1] ?? batches[7])!=null);
+-            var solids=new List<(Geometry part,Material material)>();
++            var outputs=new List<(Geometry part,Material material,bool solid)>();
+             bool wall=false;
+             void Emit(int slot,string label,Color color,bool solid=true)
+             {
+                 if (batches[slot]==null) return;
+-                if (solid) solids.Add((batches[slot],Surface(label,color)));
+-                else Publish(batches[slot],Surface(label,color));
++                var material=Surface(label,color);
++                foreach (var chunk in batches[slot]) outputs.Add((chunk,material,solid));
+             }
+             // Preserve the first wall and roof names used by streaming probes.
+             void Wall(int slot,string label,Color color)
+@@ -118,8 +122,18 @@ namespace TileLab
+             Emit(7,batches[1]==null ? "Roofs" : "Slate",new Color(.32f,.34f,.35f),false);
+             Emit(2,"Glazing",new Color(.19f,.24f,.26f));
+             Emit(3,"Doors",new Color(.27f,.23f,.18f));
+-            foreach (var item in solids)
+-                foreach (var step in Solid(item.part,item.material)) yield return step;
++            foreach (var item in outputs)
++            {
++                if (item.solid)
++                {
++                    foreach (var step in Solid(item.part,item.material)) yield return step;
++                }
++                else
++                {
++                    Publish(item.part,item.material);
++                    yield return null;
++                }
++            }
+         }
+ 
+         // Legacy GRF1 without profiles. WORKING_VALUE widths, gravel, NMT clearance and spacing.
+@@ -178,7 +192,7 @@ namespace TileLab
+                     var current=new Vector3[5];
+                     for (int j=0;j<=steps;j++)
+                     {
+-                        if (++stations%512==0) yield return null; // WORKING_VALUE
++                        if (++stations%128==0) yield return null; // WORKING_VALUE
+                         var v=Vector2.Lerp(a,b,j/(float)steps);
+                         var row=rows==null ? null : Arr(rows[j]);
+                         Require(row==null || row.Count==5);
+@@ -234,6 +248,7 @@ namespace TileLab
+             yield return null;
+             var contactMesh=contact.PrepareMesh();
+             Require(contactMesh);
++            yield return null;
+             foreach (var step in Cook(contactMesh)) yield return step;
+             yield return null;
+             contact.Attach(gameObject,Array.Empty<BoxCollider>(),Vector3.zero,0);
+@@ -257,7 +272,9 @@ namespace TileLab
+                 }
+                 foreach (var step in Solid(lips,Surface("Seam gravel",new Color(.50f,.46f,.40f)))) yield return step;
+             }
++            yield return null;
+             var junctions=new Geometry();
++            int aprons=0;
+             foreach (var pair in nodes)
+             {
+                 if (pair.Value.degree<3) continue;
+@@ -272,6 +289,7 @@ namespace TileLab
+                 }
+                 for (int k=0;k<16;k++) contour.Add(new JunctionJobs.Edge { A=At(k), B=At((k+1)%16) });
+                 junctions.Junction(contour);
++                if (++aprons%16==0) yield return null; // WORKING_VALUE
+             }
+             foreach (var step in Solid(junctions,asphalt)) yield return step;
+         }
