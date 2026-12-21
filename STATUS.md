@@ -9186,3 +9186,9 @@ Q9 plan — trzy karty 10/14/16 i odbiór. Detale pól w 14, bez ponownego otwie
 Następny krok: Get-ChildItem artifacts/codex-ktl-q9-plan-s25/*/task.md | Get-FileHash
 Q9 plan — sprawdzono 4 kopie i wpisy kolejki, odbiór ostatni. Raport WYNIKI.md.
 Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-q9-odbior-s25\WYNIKI.md
+
+## mistral-audyt-plikow-ktl-s25 · Audyt wszystkich plików KTL (tylko odczyt)
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06, ADR 0546/0203, czytnik `tools/worldgen/ktl/schema.py` (KTL2: header+CRC32+LZ4, sekcje {1,2,3,4,5,7}) i `export_batch.py` (GENERATOR=2, LIBRARY=1, TARGET_BYTES=2 MB, manifest.json w archiwum). Plan etap3 (`grid.etap3_ids()`): 4136 kafli; na dysku F:\kamion-archiwum\ktl-podlasie: 4036 .ktl, wszystkie w planie, 100 kafli planu bez pliku; manifest ma 4034 wpisy, 2 pliki poza manifestem (podlaskie-115-072, podlaskie-115-073). lz4/numpy/shapely przez `uv run --no-project --with ...` (działa, 4.4.5).
+- Krok 2. Napisano skrypt audytu `artifacts/mistral-audyt-plikow-ktl-s25/audit_ktl_archive.py` (używa `schema.decode`, sprawdza nagłówek/CRC/bibliotekę/liczby rekordów/zakres wysokości NMT vs manifest, duplikaty SHA256/SW, puste/małe kafle, luki vs plan). Działa w 3 równoległych częściach (`--part k/3`) + `--merge`.
+- NASTĘPNY KROK: `cd <worktree> && uv run --no-project --with lz4 --with numpy --with shapely python artifacts/mistral-audyt-plikow-ktl-s25/audit_ktl_archive.py --part 0/3` (i 1/3, 2/3 równolegle), potem `--merge`, wyniki CSV+summary.json do artifacts, WYNIKI.md.
