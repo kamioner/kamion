@@ -9071,3 +9071,9 @@ Dalej dla lidera przed zbiorczym odbiorem D107: pwsh scripts/unity-slot.ps1 -Acq
 - Zweryfikowano gałąź `codex-ktl-eksport2-022-s25`, zależności (`lz4`, `pyogrio`, `shapely`, `pyproj`, `numpy`), `retry.py`, `extended.csv`, `extra.json`, `F:\kamion-archiwum\ktl-podlasie\manifest.json`.
 - Lista `tiles.txt`: 100 kafli, 1 z `nodata_nodes > 0` w `extended.csv` (`podlaskie-094-162`), 0 brakujących w CSV, 0 istniejących `.ktl` w katalogu docelowym. Brak `check_offline.py` (użyjemy bezpośrednio `schema.decode`).
 - Następny krok: `cmd /c "C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-dane-s25\retry.py --list-file C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-022-s25\tiles.txt --out F:\kamion-archiwum\ktl-podlasie > C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-022-s25\export.log 2>&1"`
+
+### codex-ktl-eksport2-022-s25 — krok 2a: diagnostyka crasha NaN i poprawka
+- Pierwsza próba eksportu (`export-attempt1-crash.log`, 215.812 s, exit 1): `podlaskie-094-162` BLOCKED (`nmt:N-34-71-A-a-2-1,N-34-71-A-a-2-2`, `nodata:77792`), 13 kafli OK (`podlaskie-094-135`..`094-149`), następnie crash na `podlaskie-094-150` w `footprints.py:25` (`ValueError: cannot convert NaN to integer`).
+- Skan wszystkich 99 pozostałych kafli: 0 `not_ready`, 0 `neg_tiles`, 0 `bad_geom`, 15 kafli z `NaN` w `LICZBAKONDYGNACJI` (30 budynków łącznie).
+- Poprawka w `tools/worldgen/ktl/export_batch.py` (sprawdzenie `math.isfinite(storeys) and storeys > 0`, zgodnie z `tools/worldgen/buildings.py:171`). Testy: `test_ktl_seam_q405.py`, `test_ktl.py`, `test_ktl2.py` → `7 passed, 1 skipped`.
+- Następny krok: ponowne uruchomienie `retry.py` z zapisem do `export.log`.
