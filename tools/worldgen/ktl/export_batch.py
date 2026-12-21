@@ -603,6 +603,11 @@ def main(argv=None):
     if gap_fill:
         if len(reports) % 20:
             publish(args.out, reports[len(reports)//20*20:])
+        if reports:
+            from ktl.gaps import stitch
+            changed = stitch(args.out, reports)
+            if changed:
+                publish(args.out, changed)
     elif reports:
         write_manifest(args.out, reports)
     summary = {

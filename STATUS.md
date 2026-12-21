@@ -9104,3 +9104,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tool
 
 318/318 KTL na F, 196103753 B, 0 blokad, 2519,411 s. Zapisano migawki manifestu.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_ktl_gaps.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+Po korekcie 93 kafli różnice szwów 99 → 0 na 655 parach, 0 zmian pomiarów. Offline 318/318. Razem 196297468 B.
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_ktl_gaps.py tests/gis/test_ktl_seam_q405.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py

@@ -163,3 +163,98 @@ class GapFill:
         rect = shapely.box(*bbox)
         return {k: [rows[i] for i in sorted(tree.query(rect))]
                 for k, (rows, tree) in self.layers.items()}
+
+
+def edge_adjustment(z, codes, target):
+    """Centimetres. Fade corrections into synthetic terrain over 128 m (WORKING_VALUE)."""
+    delta = np.zeros_like(z, dtype=float)
+    for view, grid, values in zip((delta, delta[::-1], delta.T, delta.T[::-1]),
+                                  (z, z[::-1], z.T, z.T[::-1]), target):
+        diff = values - grid[0]
+        if np.any(diff):
+            t = np.arange(64) / 64
+            view[:64] += (1-t*t*(3-2*t))[:, None] * diff
+    delta[codes < 2] = 0
+    for view, grid, values in zip((delta, delta[::-1], delta.T, delta.T[::-1]),
+                                  (z, z[::-1], z.T, z.T[::-1]), target):
+        view[0] = values - grid[0]
+    return np.rint(delta).astype("i4")
+
+
+def stitch(out, reports):
+    """Reconcile the packed 2 m borders. Older archive tiles remain read-only."""
+    import json
+    from dataclasses import replace
+    from ktl import heights, schema, grid, points
+
+    manifest = json.loads((out / "manifest.json").read_text(encoding="utf8"))["tiles"]
+    selected = {r["tile"] for r in reports}
+    coords = {grid.parse_id(t): t for t in selected}
+    neighbours = {(i+dx, j+dy) for i,j in coords for dx in (-1,0,1) for dy in (-1,0,1)}
+    edges = {}
+    corners = {}
+
+    def read(tile):
+        data = (out / (tile+".ktl")).read_bytes()
+        if hashlib.sha256(data).hexdigest() != manifest[tile]["sha256"]:
+            raise ValueError(f"{tile} SHA mismatch")
+        h, sections = schema.decode(data)
+        z, _ = heights.unpack(sections[4][2], h.base_evrf_cm)
+        return h, sections, z
+
+    for ij in sorted(neighbours, key=lambda p: (p not in coords, p)):
+        i, j = ij
+        tile = f"podlaskie-{i:03}-{j:03}"
+        if tile not in manifest:
+            continue
+        _, _, z = read(tile)
+        borders = (z.data[0], z.data[-1], z.data[:,0], z.data[:,-1])
+        for key, row in zip(((i,j+1,0),(i,j,0),(i,j,1),(i+1,j,1)), borders):
+            edges[key] = row.copy()
+        for x in (0,1):
+            for y in (0,1):
+                corners[i+x,j+y] = z.data[y-1,-x]
+
+    changed = []
+    for report in reports:
+        tile = report["tile"]
+        i,j = grid.parse_id(tile)
+        target = [edges[key].copy() for key in ((i,j+1,0),(i,j,0),(i,j,1),(i+1,j,1))]
+        for x in (0,1):
+            for y in (0,1):
+                target[1-y][-x] = target[2+x][y-1] = corners[i+x,j+y]
+        h, sections, z = read(tile)
+        meta = report["nmt_fill"]
+        codes = np.frombuffer(zlib.decompress(base64.b64decode(meta["repairs"]["zlib_base64"])),
+                              "u1").reshape(meta["shape"])[::2,::2]
+        delta = edge_adjustment(z.data, codes, target)
+        if not delta.any():
+            continue
+        meta["edge_delta_cm"] = dict(sha256=hashlib.sha256(delta.astype("<i4").tobytes()).hexdigest(),
+                                     max_abs=int(np.abs(delta).max()),
+                                     measured=int(np.count_nonzero(delta[codes < 2])))
+        base = h.base_evrf_cm
+        v, count, raw = sections[4]
+        raw = raw[:heights.FLAGS] + heights._encode((z.data+delta)[~z.mask], base)
+        sections[4] = v, count, raw
+        v, count, pts = sections[5]
+        rows = points.decode_points(pts, base_cm=base)
+        for row in rows.values():
+            row.pop("cell")
+            row["z"] += delta[round((1024-row["n"])/2),round((1024+row["e"])/2)] / 100
+        sections[5] = v, count, points.encode_points(rows.values(), tile=tile, base_cm=base)
+        report["counts"]["nmt_bytes"] = len(raw)
+        v, count, idx = sections[7]
+        index = json.loads(idx[4:])
+        index["counts"] = report["counts"]
+        sections[7] = v, count, b"IDX1"+json.dumps(index,sort_keys=True,separators=(",",":")).encode()
+        h = replace(h, overrides_sha256=bytes.fromhex(meta["edge_delta_cm"]["sha256"]))
+        blob = schema.encode(h, [schema.Section(k,*val) for k,val in sections.items()])
+        schema.decode(blob)
+        tmp = out / (tile+".ktl.tmp")
+        tmp.write_bytes(blob)
+        tmp.replace(out / (tile+".ktl"))
+        report.update(bytes=len(blob), sha256=hashlib.sha256(blob).hexdigest(),
+                      over_target=len(blob)>2_000_000)
+        changed.append(report)
+    return changed

@@ -48,3 +48,14 @@ def test_no_neighbours():
     z = np.full((80, 80), np.nan)
     with pytest.raises(ValueError, match="neighbours"):
         repair(z, np.ones_like(z, bool), np.zeros_like(z, bool), lambda: z[CORE])
+
+def test_stitch_preserves_interior_measurements():
+    from tools.worldgen.ktl.gaps import edge_adjustment
+    z = np.full((129,129), 15000)
+    codes = np.full_like(z, 3)
+    codes[1, 60] = 0
+    target = [r.copy() for r in (z[0], z[-1], z[:,0], z[:,-1])]
+    target[0][1:-1] += 100
+    delta = edge_adjustment(z, codes, target)
+    np.testing.assert_array_equal((z+delta)[0], target[0])
+    assert delta[1,60] == 0 and delta[32,64] == 50 and delta[64,64] == 0
