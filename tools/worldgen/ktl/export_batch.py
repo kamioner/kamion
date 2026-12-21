@@ -545,9 +545,15 @@ def main(argv=None):
         ready_boxes.append(grid.bbox_of(tile))
     if ready_boxes:
         preload_osm(ready_boxes)
+    errors = []
     for tile in pending:
         started = time.perf_counter()
-        blob, report = export_tile(tile)
+        try:
+            blob, report = export_tile(tile)
+        except ValueError as exc:
+            errors.append({"tile": tile, "error": str(exc)})
+            print(f"ERROR {tile} {exc}", flush=True)
+            continue
         target = args.out / f"{tile}.ktl"
         target.write_bytes(blob)
         report["seconds"] = round(time.perf_counter() - started, 3)
@@ -562,10 +568,11 @@ def main(argv=None):
         "bytes": sum(r["bytes"] for r in reports),
         "over_target": [r["tile"] for r in reports if r["over_target"]],
         "blocked_tiles": blocked,
+        "errors": errors,
     }
     (args.out / "last-run.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({k: summary[k] for k in ("exported", "blocked", "seconds", "bytes", "over_target")}), flush=True)
-    return 0 if reports and not blocked else (0 if reports else 1)
+    return 0 if reports and not errors else 1
 
 
 if __name__ == "__main__":
