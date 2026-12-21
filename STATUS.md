@@ -9128,3 +9128,6 @@ Dalej: scripts\cli-jobs\wgpy.cmd artifacts/codex-ktl-q5-06-s25/audit.py
 
 Q5-06. 20/20 zgodnych profili, 288488 trójkątów. profiles.patch dla 36d11241af, odbiór po integracji lidera.
 Dalej: scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+Q5-06. Budżety 77/77. Poprawiona deklaracja q, git apply --cached na izolowanym indeksie 36d11241af OK.
+Dalej: scripts\cli-jobs\wgpy.cmd artifacts/codex-ktl-q5-06-s25/audit.py F:/kamion-archiwum/ktl-podlasie ../../../artifacts/codex-ktl-odbior-unity-s25/retest/audit.txt
