@@ -9101,3 +9101,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m p
 
 KTL --fill-gaps, maski i testy 4/4 OK. Kod 4 = interpolacja regionalna S25.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/ktl/export_batch.py --fill-gaps --prg 'artifacts\codex-ktl-luki-s25/A00.gml' --list-file 'artifacts\codex-ktl-luki-s25/tiles.txt' --out 'F:\kamion-archiwum\ktl-podlasie'
+
+318/318 KTL na F, 196103753 B, 0 blokad, 2519,411 s. Zapisano migawki manifestu.
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_ktl_gaps.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
