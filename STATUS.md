@@ -3,6 +3,9 @@
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06. Gałąź codex-ktl-eksport2-013-s25 (HEAD 6ead6f1b59) ma scalone codex-ktl-q4-08-s25 + codex-etap3-plan-s25 (poprawiona biblioteka KTL: export_batch.py + schema.decode). Gotowa lista C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-013-s25\tiles.txt = 100 kafli, 0 kolizji z istniejącymi 57 .ktl na F:\kamion-archiwum\ktl-podlasie. check_offline.py brak w worktree -> kontrola 3 kafli bezpośrednio przez schema.decode (sekcje 1,2,3,4,5,7). Smoke-test zależności (numpy/pyogrio/shapely/pyproj/lz4 z artifacts/codex-ktl-q4-05-s25/deps) OK.
 
 - Następny krok: eksport retry.py (cwd=worktree, stdout do export.log): `cmd //c 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-dane-s25\retry.py' --list-file 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-013-s25\tiles.txt' --out 'F:\kamion-archiwum\ktl-podlasie'`
+- Krok 2. Run 1 eksportu (export.log, rc=1) padl na kaflu podlaskie-084-125: ValueError: cannot convert NaN to integer w footprints._encode — BDOT LICZBAKONDYGNACJI czytane jako float nan (truthy) -> height_m=NaN. Wynik run 1: 6 OK (084-119..084-124), 5 BLOCKED (084-118 nodata:3, 084-155 nodata:2502494, 084-160/084-161 nmt:N-34-70-B-a-3-2 + nodata, 085-116 nodata:1), crash przed zapisem manifestu.
+- Krok 2b. Poprawka 2 linii w tools/worldgen/ktl/export_batch.py:building_features (identyczna jak partie 012/015/019, commit 854ec5e74f/6433687baf): non-finite lub <=0 storeys = brak atrybutu -> default 6.0 m, height_source=default. Bez zmiany danych zródlowych.
+- Następny krok: test pojedynczego kafla 084-125, potem pelny rerun retry.py na calej liscie 100 kafli (run 2, stdout do export2.log).
 
 ## tile-dk19-sokolka-12-s25 · DK19 Wasilków – Sokółka, odcinek 12
 
