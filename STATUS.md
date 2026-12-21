@@ -9125,3 +9125,6 @@ Dalej: scripts\cli-jobs\wgpy.cmd artifacts\codex-ktl-q5-06-s25\audit.py
 
 Q5-06. Generator profiles_cm przetworzył 6 kafli. Dwa wywinięcia na krótkich odcinkach usunięte, kontrola orientacji przeszła.
 Dalej: scripts\cli-jobs\wgpy.cmd artifacts/codex-ktl-q5-06-s25/audit.py
+
+Q5-06. 20/20 zgodnych profili, 288488 trójkątów. profiles.patch dla 36d11241af, odbiór po integracji lidera.
+Dalej: scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
