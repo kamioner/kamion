@@ -9130,3 +9130,4 @@ Q5-14 WIP: testy EditMode i PlayMode, kompilacja Roslyn kopii runtime i testów.
 Q5-14 WIP: pytest 77/77, 25 próbek KTL, 27 odcinków, 135 zmienionych tekseli. Odbiór otwarty do Q5-13 i Q5-19. Dalej: git log -1 --oneline codex-ktl-q5-13-s25
 Q5-20 WIP 1. Q5-09 podłączone, Roslyn OK. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/q520/stage.py
 Q5-20 WIP 2. Prywatny input Q5-19, 4036/4036 OK. Dalej: pwsh artifacts/q520/lab.ps1
+Q5-20 WIP 3. Import High i BakeTrees OK. Ready 0 przez mesh.uv na nieczytelnej siatce, zmieniono na HasVertexAttribute. Dalej: pwsh artifacts/q520/lab.ps1 -from 3

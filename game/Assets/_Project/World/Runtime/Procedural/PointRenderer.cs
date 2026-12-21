@@ -191,7 +191,7 @@ namespace TileLab
                     var mat = library.materials[start + s];
                     if (mat == null || mat.mainTexture == null && mat.GetTexture("_MainTex") == null)
                         throw new InvalidDataException($"Prototype {proto.name} submesh {s} has no albedo");
-                    if (mesh.uv != null && mesh.uv.Length == 0)
+                    if (!mesh.HasVertexAttribute(UnityEngine.Rendering.VertexAttribute.TexCoord0))
                         throw new InvalidDataException($"Prototype {proto.name} has no UVs");
                 }
             }
