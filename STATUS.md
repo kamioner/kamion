@@ -1,7 +1,9 @@
 ## codex-ktl-eksport2-028-s25 · Eksport KTL2 partia 028 (ponowny eksport)
 
 - Krok 1. Przeczytano `CLAUDE.md`, `docs/owner/AGENT-RULES.md`, `docs/06_GRAFIKA_ANTI_AI_SLOP.md`, `retry.py`, `export_batch.py`, `schema.py` oraz `tiles.txt`. Gałąź `codex-ktl-eksport2-028-s25` (HEAD `97908d6f14`). Zależności OK: `codex-ktl-q4-05-s25/deps`, `extended.csv`, `extra.json`, `F:\kamion-archiwum\ktl-podlasie\manifest.json` (294034 B). `tiles.txt`: 100 unikalnych kafli, 0 brakujących w `extended.csv`, 0 istniejących `.ktl`, 1 kafel z NoData (`podlaskie-101-156`, `nodata_nodes=693179`). Brak `check_offline.py` — weryfikacja będzie przez `schema.decode`.
-- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-dane-s25\retry.py" --list-file "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-028-s25\tiles.txt" --out F:\kamion-archiwum\ktl-podlasie` (stdout → `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-028-s25\export.log`).
+- Krok 2. Próba 1 `retry.py` zakończyła się kodem 1 po `8m06s`: `BLOCKED podlaskie-101-156 ['nodata:693179']`, `33 OK` (`podlaskie-101-133`..`podlaskie-102-061`), awaria na `podlaskie-102-062` (`ValueError: cannot convert NaN to integer` w `footprints._units`). Przyczyna: `LICZBAKONDYGNACJI=nan` w BDOT10k (`OT_BUBD_A`); w pozostałej części partii 9 kafli ma takie wartości (`podlaskie-102-062,072,087,092,093,102,108,109,110`). Log zapisano w `export-attempt1.log`. Manifest nie został zaktualizowany z powodu wyjątku przed `write_manifest`.
+- Krok 3. Naprawiono `tools/worldgen/ktl/export_batch.py` (`if storeys is not None and not math.isfinite(storeys): storeys = None` — fallback `height=6.0`, `height_source="default"`). Weryfikacja obrysów `OT_BUBD_A` na wszystkich gotowych kaflach partii 028: `TOTAL footprint errors: 0`.
+- Następny krok: ponowne uruchomienie `retry.py` na `tiles.txt` → `export.log` (zapisze wszystkie gotowe `.ktl` oraz wpis do `manifest.json`).
 
 ## tile-dk19-sokolka-12-s25 · DK19 Wasilków – Sokółka, odcinek 12
 
