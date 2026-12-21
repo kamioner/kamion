@@ -9119,3 +9119,6 @@ Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-o
 ## codex-ktl-odbior-unity-s25 — NIE
 Raport i trzy karty q5 przekazane do kolejki. Brak aktywacji i pomiarów jazdy.
 Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-odbior-unity-s25\WYNIKI.md'
+
+Q5-05. Obejrzano 8 kadrów final/photos, brak wody i podziału pól. HEAD bez fabryki, bazą integracji jest KtlRoot z 55f5539d7c.
+Następny krok: git show 55f5539d7c:game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs
