@@ -23,7 +23,7 @@ index ffae9bf..0af61e5 100644
 @@ -211,6 +215,10 @@ Shader "Kamion/World PBR"
              #include "Assets/_Project/Rendering/Shaders/KamionWorldGI.hlsl"   // ADR 0064 baked sky visibility + far ground shadows
              #include "Assets/_Project/Environment/Shaders/KamionFieldMosaic.hlsl"   // ADR 0298 farmland mosaic per pixel
- 
+
 +            #if defined(_GROUNDMASKS)
 +            TEXTURE2D(_KtlCover); SAMPLER(sampler_KtlCover);
 +            TEXTURE2D(_KtlMasks); SAMPLER(sampler_KtlMasks);
@@ -66,7 +66,7 @@ index ffae9bf..0af61e5 100644
 @@ -1702,6 +1735,16 @@ Shader "Kamion/World PBR"
                  }
              #endif
- 
+
 +            #if defined(_GROUNDMASKS)
 +                if (any(_KtlEdge.xy > 0))
 +                {
@@ -176,14 +176,13 @@ index 2e921ea..eafe8e3 100644
          public IEnumerator MissingFactoryLeavesStreamedSeamClosed()
          {
 diff --git a/game/Assets/_Project/World/Runtime/Procedural/KtlCover.cs b/game/Assets/_Project/World/Runtime/Procedural/KtlCover.cs
-index 205f176..bfa4852 100644
+index 205f176..dcaf649 100644
 --- a/game/Assets/_Project/World/Runtime/Procedural/KtlCover.cs
 +++ b/game/Assets/_Project/World/Runtime/Procedural/KtlCover.cs
-@@ -72,16 +72,119 @@ namespace TileLab
+@@ -72,16 +72,120 @@ namespace TileLab
              int v=(int)((h>>8)%Repeat)+y%patch;
              return sample[(v%Repeat)*Repeat+u%Repeat];
          }
--        Material CoverMaterial(BinaryReader r, int count, long eastCm, long northCm)
 +        // Q5-10. Profile order is increasing E (north) or N (east).
 +        const int Band = 16; // WORKING_VALUE, 32 m at the cover resolution
 +        public static float SceneWeight(float metres)
@@ -283,12 +282,13 @@ index 205f176..bfa4852 100644
 +        }
 +
 +
-+        Material CoverMaterial(string id,BinaryReader r, int count, long eastCm, long northCm)
+         Material CoverMaterial(BinaryReader r, int count, long eastCm, long northCm)
          {
              Require(count > 0 && r.ReadUInt32() == count);
              var map = Own(new Texture2D(Side,Side,TextureFormat.RGBA32,true) {
                  name="KTL cover", wrapMode=TextureWrapMode.Clamp, filterMode=FilterMode.Trilinear
              });
++            string id=GetComponent<Game.World.WorldRegionRoot>().regionId;
 +            var masks=SceneMasks(id);
 +            bool north=id=="podlaskie-092-092";
 +            var faces=masks==null ? null : new int[Side*Band];
@@ -301,20 +301,20 @@ index 205f176..bfa4852 100644
                  map.SetPixelData(pixels,0);
              }
              finally { System.Buffers.ArrayPool<Color32>.Shared.Return(pixels); }
-@@ -91,10 +194,11 @@ namespace TileLab
+@@ -91,10 +195,11 @@ namespace TileLab
              // TerrainJobs emits centred local XZ * 0.2 for unmasked NMT.
              material.mainTextureScale=Vector2.one/(2048f*.2f);
              material.mainTextureOffset=Vector2.one*.5f;
 +            if(masks!=null) PrepareSeam(material,map,masks,north);
              return material;
          }
- 
+
 -        static void Rasterize(BinaryReader r,int count,long eastCm,long northCm,Color32[] pixels)
 +        static void Rasterize(BinaryReader r,int count,long eastCm,long northCm,Color32[] pixels,int[] faces,bool northEdge)
          {
              // Absolute phase across all tile and strip boundaries.
              int east=checked((int)(eastCm/200)), north=checked((int)(northCm/200));
-@@ -145,6 +249,9 @@ namespace TileLab
+@@ -145,6 +250,9 @@ namespace TileLab
                      for (int k=0; k<cuts.Count; k+=2)
                      {
                          int start=StartPixel(cuts[k]), end=StartPixel(cuts[k+1]);
@@ -325,11 +325,11 @@ index 205f176..bfa4852 100644
                          if (crowns==null) Array.Fill(pixels,color,j*Side+start,end-start);
                          else
 diff --git a/game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs b/game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs
-index 9faad0a..75378dc 100644
+index 9faad0a..1859b99 100644
 --- a/game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs
 +++ b/game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs
 @@ -33,6 +33,8 @@ namespace TileLab
- 
+
          void OnDestroy()
          {
 +            if(neighbourId!=null) UnityEngine.SceneManagement.SceneManager.sceneLoaded-=OnRegionLoaded;
@@ -337,12 +337,3 @@ index 9faad0a..75378dc 100644
              contact?.Dispose();
              contact = null;
              foreach (var item in owned) if (item) Release(item);
-@@ -104,7 +106,7 @@ namespace TileLab
-                 using var terrain = Section(tile,4,out int grids);
-                 Require(grids==1);
-                 using var cover = Section(tile,3,out int faces);
--                owner.Terrain(terrain,owner.CoverMaterial(cover,faces,tile.Info.EastCm,tile.Info.NorthCm));
-+                owner.Terrain(terrain,owner.CoverMaterial(id,cover,faces,tile.Info.EastCm,tile.Info.NorthCm));
-                 using var roads = Section(tile,1,out int edges);
-                 owner.Roads(roads,edges);
-                 using var buildings = Section(tile,2,out int houses);

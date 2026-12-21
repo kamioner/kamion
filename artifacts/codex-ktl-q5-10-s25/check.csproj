@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><TargetFramework>net10.0</TargetFramework><OutputType>Exe</OutputType>
+<U>C:/Program Files/Unity/Hub/Editor/6000.3.28f1/Editor/Data</U></PropertyGroup>
+<ItemGroup>
+<Compile Remove="q04/**/*.cs;run-*/**/*.cs" />
+<Compile Remove="copy/**/KtlRoot.cs" Condition="'$(Staged)'=='true'"/>
+<Compile Include="q04/**/KtlRoot.cs" Condition="'$(Staged)'=='true'"/>
+<Reference Include="$(U)/Managed/UnityEngine/UnityEngine.CoreModule.dll"/>
+<Reference Include="$(U)/Managed/UnityEngine/UnityEngine.PhysicsModule.dll"/>
+<Reference Include="$(U)/Managed/UnityEngine/UnityEngine.ImageConversionModule.dll"/>
+<Reference Include="$(U)/Resources/PackageManager/BuiltInPackages/com.unity.ext.nunit/net40/unity-custom/nunit.framework.dll"/>
+</ItemGroup>
+</Project>

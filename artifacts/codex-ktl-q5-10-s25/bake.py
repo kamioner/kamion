@@ -1,5 +1,6 @@
 """Bake scene ground masks in increasing east or north, from Q5-07 collision nodes."""
 import base64
+import re
 import json
 from pathlib import Path
 import struct
@@ -47,10 +48,16 @@ if __name__ == "__main__":
     path = Path(__file__).with_name("profiles.txt")
     path.write_text(edge("dw678-11", True)+"\n"+edge("knyszyn-w", False)+"\n", encoding="ascii")
 
+    patch = path.with_name("seam.patch")
+    rows = iter(path.read_text().splitlines())
+    text, count = re.subn(r'Convert.FromBase64String\("[A-Za-z0-9+/=]+"\)',
+                          lambda _: f'Convert.FromBase64String("{next(rows)}")', patch.read_text())
+    if count != 2:
+        raise ValueError("Expected both profiles")
+    patch.write_text(text, newline="\n")
     for scene, north in [("dw678-11", True), ("knyszyn-w", False)]:
         row = np.frombuffer(base64.b64decode(edge(scene, north)), "u1").reshape(-1,4).astype(float)
         for lod in (0,1,3):
             values=edge(scene,north,lod)
             errors=[abs(v[1]-np.array([np.interp(k,np.arange(513)*4,c) for c in row.T])).max() for k,v in values.items()]
             print(scene,lod,len(errors),max(errors,default=None))
-

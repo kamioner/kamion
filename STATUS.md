@@ -9131,3 +9131,6 @@ Dalej git -C artifacts/codex-ktl-q5-10-s25/copy apply --reverse --check ../seam.
 
 Q5-10. Różnice masek LOD 34 i 41/255, wspólny profil po obu stronach, EditMode i PlayMode.
 Dalej dotnet build artifacts/codex-ktl-q5-10-s25/check.csproj
+
+Q5-10. 77 GIS PASS, dwie kopie Q5-05 i Q5-04 z adapterem, Roslyn 0 błędów. Testy ścieżki 2 kafle i A/B/A PASS.
+Dalej pwsh artifacts/codex-ktl-q5-10-s25/check.ps1
