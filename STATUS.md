@@ -9077,3 +9077,9 @@ Dalej dla lidera przed zbiorczym odbiorem D107: pwsh scripts/unity-slot.ps1 -Acq
 - Skan wszystkich 99 pozostałych kafli: 0 `not_ready`, 0 `neg_tiles`, 0 `bad_geom`, 15 kafli z `NaN` w `LICZBAKONDYGNACJI` (30 budynków łącznie).
 - Poprawka w `tools/worldgen/ktl/export_batch.py` (sprawdzenie `math.isfinite(storeys) and storeys > 0`, zgodnie z `tools/worldgen/buildings.py:171`). Testy: `test_ktl_seam_q405.py`, `test_ktl.py`, `test_ktl2.py` → `7 passed, 1 skipped`.
 - Następny krok: ponowne uruchomienie `retry.py` z zapisem do `export.log`.
+
+### codex-ktl-eksport2-022-s25 — krok 3–4: eksport zakończony, weryfikacja i raport
+- Ponowny eksport `retry.py` (`export.log`): exit `0`, **99 OK**, **1 BLOCKED** (`podlaskie-094-162`: brak `N-34-71-A-a-2-1,N-34-71-A-a-2-2` i `nodata:77792`), `78 286 400 B` (min `307 553 B`, max `1 508 001 B`, 0 ponad 2 MB), `1368.252 s`, 15 ostrzeżeń `[terrain] overlap disagreement`.
+- Weryfikacja `verify.log`: 99/99 plików zgodnych z `export.log` i `manifest.json` (łącznie 772 kafle w manifeście), brak pliku dla BLOCKED; `schema.decode` (sekcje 1,2,3,4,5,7) OK dla 3 losowych (seed `20261241`: `podlaskie-094-145`, `094-156`, `095-121`) oraz `095-120`. Testy GIS budżetowe: `77 passed in 131.77s`.
+- Raport: `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-022-s25\WYNIKI.md`.
+- Następny krok dla lidera: `git show 09c1d88628` (ocena 2-liniowej poprawki `NaN` w `export_batch.py`) oraz uzupełnienie NMT dla `podlaskie-094-162`.
