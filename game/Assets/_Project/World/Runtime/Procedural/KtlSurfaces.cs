@@ -241,8 +241,9 @@ namespace TileLab
                         }
                         (previous,current)=(current,previous);
                     }
-                    if (pavement.points.Count>=8192) // WORKING_VALUE, complete segments only
+                    if (pavement.points.Count>=4096) // WORKING_VALUE, complete segments only
                     {
+                        yield return null;
                         Publish(pavement,roadMaterial);
                         yield return null;
                         Publish(gravel,gravelMaterial);

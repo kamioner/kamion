@@ -247,7 +247,8 @@ namespace TileLab
                     foreach (var method in typeof(WorldStreamer).GetMethods(
                         System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance |
                         System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.DeclaredOnly))
-                        if (method.Name.Contains("Ktl") && !method.ContainsGenericParameters)
+                        if ((method.Name.Contains("Ktl") || method.Name=="RefreshEdgesAround" ||
+                            method.Name=="FinishTrace" || method.Name=="CompleteDemand") && !method.ContainsGenericParameters)
                             method.MethodHandle.GetFunctionPointer();
 #endif
                     // Independent fixture, never one of the six requested tiles.
@@ -261,7 +262,16 @@ namespace TileLab
                     yield return trees;
                 }
                 File.WriteAllText(Path.Combine(folder,"warmup.txt"),FormattableString.Invariant($"assets_ms={warm.Elapsed.TotalMilliseconds:F3}"));
-                yield return Traverse(Array.IndexOf(args,"-seams")>=0);
+                var slice=UnityEngine.Scripting.GarbageCollector.incrementalTimeSliceNanoseconds;
+                try
+                {
+                    // WORKING_VALUE: leave headroom for mesh uploads in the 4 ms lab budget.
+                    UnityEngine.Scripting.GarbageCollector.incrementalTimeSliceNanoseconds=1000000;
+                    File.AppendAllText(Path.Combine(folder,"warmup.txt"),
+                        $" gc_slice_ns={slice}->{UnityEngine.Scripting.GarbageCollector.incrementalTimeSliceNanoseconds}");
+                    yield return Traverse(Array.IndexOf(args,"-seams")>=0);
+                }
+                finally { UnityEngine.Scripting.GarbageCollector.incrementalTimeSliceNanoseconds=slice; }
                 GC.KeepAlive(trees);
             }
             File.WriteAllLines(Path.Combine(folder,"builds.csv"),builds);

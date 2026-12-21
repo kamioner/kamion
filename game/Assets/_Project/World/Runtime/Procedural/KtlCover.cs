@@ -197,7 +197,7 @@ namespace TileLab
         string neighbourId;
         bool northEdge;
 
-        void PrepareSeam(Material material,Texture2D cover,byte[] masks,bool north)
+        IEnumerable<Material> PrepareSeam(Material material,Texture2D cover,byte[] masks,bool north)
         {
             seamMaterial=material;
             seamCover=cover;
@@ -207,8 +207,10 @@ namespace TileLab
                 wrapMode=TextureWrapMode.Clamp, filterMode=FilterMode.Bilinear });
             seamMasks.LoadRawTextureData(masks);
             seamMasks.Apply(false,false);
+            yield return null;
             var roots=UnityEngine.Object.FindObjectsByType<Game.World.WorldRegionRoot>(
                 FindObjectsInactive.Include,FindObjectsSortMode.None);
+            yield return null;
             foreach(var root in roots) if(BindTerrain(root)) break;
             UnityEngine.SceneManagement.SceneManager.sceneLoaded+=OnRegionLoaded;
         }
@@ -308,7 +310,7 @@ namespace TileLab
             {
                 yield return null;
                 Phase="Seam";
-                PrepareSeam(material,map,masks,north);
+                foreach (var step in PrepareSeam(material,map,masks,north)) yield return step;
             }
             yield return material;
         }

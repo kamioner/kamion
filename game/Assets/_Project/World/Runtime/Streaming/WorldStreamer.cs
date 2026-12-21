@@ -167,6 +167,7 @@ namespace Game.World.Streaming
             public bool ktlFailed;
             public int ktlRegisteredFrame;
             public bool ktlActivateRoot;
+            public bool ktlValidated;
             public Task<byte[]> ktlRead;
             public System.Collections.Generic.IEnumerator<GameObject> ktlStages;
             public System.Threading.CancellationTokenSource ktlCancel;
@@ -1086,11 +1087,17 @@ namespace Game.World.Streaming
                 if (t.ktl && !Publication.Available) return;
                 bool cooked = t.cooker == null || t.cooker.PollCook(collidersPerFrame);
                 if (t.nextChunk < t.chunks.Length || !cooked) return;   // one activating tile at a time
-                if (t.ktl && !CompleteKtl(t.root.gameObject, true))
+                if (t.ktl && !t.ktlValidated && !CompleteKtl(t.root.gameObject, true))
                 {
                     ReleaseKtl(t.root.gameObject);
                     Clear(t);
                     FailKtl(t, new InvalidDataException("Inactive KTL collision"));
+                    return;
+                }
+                if (t.ktl && !t.ktlValidated)
+                {
+                    Physics.SyncTransforms();
+                    t.ktlValidated = true;
                     return;
                 }
                 if (t.instances != null) t.instances.enabled = true;
@@ -1917,6 +1924,7 @@ namespace Game.World.Streaming
             // Register, activate the root and activate children in separate frames.
             t.ktlRegisteredFrame = Time.frameCount;
             t.ktlActivateRoot = true;
+            t.ktlValidated = false;
             t.activateStart = Time.realtimeSinceStartup;
             Policy.SetState(t.index, TileState.Activating);
             Debug.Log(string.Format(CultureInfo.InvariantCulture, "[STREAM] ktl {0} validated in {1:F0} ms, activating", region, LastLoadMs));
