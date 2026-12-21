@@ -1,5 +1,5 @@
 """Kontrola pełnej siatki węzłów zgodnie z terrain.mosaic_nodes."""
-import functools
+import functools, json, csv
 import zlib
 import numpy as np
 import rasterio
@@ -16,11 +16,11 @@ def mask(path):
         valid=np.isfinite(z)&(z>-9998)&(z!=ds.nodata)
         return round(x),round(y),ds.width,ds.height,zlib.compress(np.packbits(valid),1)
 
-def gaps(t):
+def gaps(t,extra=()):
     x,y,r,n=map(int,e.grid.bbox_of(t))
     valid=np.zeros((n-y+1,r-x+1),bool)
     missing=[]
-    for k in sorted(e.needed_sheets((x,y,r,n))):
+    for k in sorted(e.needed_sheets((x,y,r,n)) | set(extra)):
         p=e.nmt_index().get(k)
         if not p:
             missing.append(k)
@@ -34,9 +34,21 @@ def gaps(t):
     return valid.size-valid.sum(),missing
 
 if __name__=='__main__':
+    if 'edges' in __import__('sys').argv:
+        extra=json.loads((out/'extra.json').read_text())
+        with (out/'coverage.csv').open() as src,(out/'extended.csv').open('w') as dst:
+            print('tile,nodata_nodes,missing',file=dst)
+            for row in csv.DictReader(src):
+                t=row['tile']
+                if t in extra:
+                    count,missing=gaps(t,extra[t])
+                    print(t,count,'|'.join(missing),sep=',',file=dst)
+                else:print(*row.values(),sep=',',file=dst)
+        raise SystemExit
     with (out/'coverage.csv').open('w') as f:
         print('tile,nodata_nodes,missing',file=f)
         for i,t in enumerate(tiles):
             if i%200==0:log('coverage',i)
             count,missing=gaps(t)
             print(t,count,'|'.join(missing),sep=',',file=f,flush=True)
+

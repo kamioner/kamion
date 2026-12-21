@@ -9055,3 +9055,6 @@ Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd t
 
 66 ZIP XYZ i ASC bez interpolacji. 4021 dostępnych, 115 braków NMT.
 Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ktl/coverage_s25.py C:/Users/matma/Documents/Claude/kamion/artifacts/codex-etap3-dane-s25
+
+3613 pełnych, 408 z NoData, 115 z brakami, 77 testów OK. Dla 225 znaleziono dodatkowe godła na krawędzi.
+Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ktl/coverage_s25.py C:/Users/matma/Documents/Claude/kamion/artifacts/codex-etap3-dane-s25 edges
