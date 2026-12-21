@@ -269,3 +269,6 @@ Dopasowanie po nazwie lokalnej gałęzi i artifacts. Kod różny od zera wymaga 
 
 ## Katalogi poza rejestrem
 Usunięto 0. Na D i E brak. Na C zachowano chroniony tile-bialystok-dojlidy-gorne-s25 i codex-game-triage126-s25 (0,483346 GB, exit=0, niescalona gałąź, pozostały m.in. game i scripts).
+
+## Cache i logi
+W 54 zakończonych worktree poza wyłączeniami nie znaleziono __pycache__ ani .pytest_cache. Library, Temp i obj w game bez danych do usunięcia. uv cache prune zwrócił No unused entries found. Brak cli-try*.log > 50 MiB, bez kompresji.
