@@ -239,6 +239,15 @@ namespace TileLab
             else
             {
                 var warm=Clock.StartNew();
+                if (Array.IndexOf(args,"-warmKtl")>=0)
+                {
+                    // Independent fixture, never one of the six requested tiles.
+                    const string fixture="podlaskie-080-080";
+                    var bytes=WorldStreamer.Catalog.Read(fixture,WorldStreamer.KtlExpectedLibrarySha256,default);
+                    var sample=KtlRoot.Build(fixture,bytes);
+                    Destroy(sample);
+                    yield return null;
+                }
                 KtlRoot.Canopy();
                 var trees=Resources.LoadAsync<WorldInstanceSet>("KtlTrees");
                 yield return trees;
@@ -356,7 +365,16 @@ namespace TileLab
                 finished=distance>12288;
                 if(now>=deadline || stream.Policy.IsUnavailable(next)) break;
             }
-            for(int i=0;i<600 && stream.Policy.Current!=6;i++) { yield return null; Sample(); }
+            for(int i=0;i<600 && (stream.Policy.Current!=6 || stream.UnloadCount<5);i++)
+            {
+                yield return null;
+                double now=Time.realtimeSinceStartupAsDouble;
+                if (now-start>.1) slowFrames++;
+                frames.Add(((now-start)*1000,UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong(),
+                    gc.Valid && gc.Count>0 ? gc.LastValue : -1,stream.Policy.Current,6,stream.Policy.StateOf(6)));
+                start=now;
+                Sample();
+            }
             if (!inspect)
             {
                 mainBytes=GC.GetAllocatedBytesForCurrentThread()-mainBytes;

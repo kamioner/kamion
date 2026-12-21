@@ -21,7 +21,7 @@ namespace TileLab
             var cells=new List<BuildingJobs.Opening>();
             for (int i=0; i<count; i++)
             {
-                if (i%128==127) yield return null; // WORKING_VALUE
+                if (i%32==31) yield return null; // WORKING_VALUE
                 int flags=r.ReadByte();
                 Require(flags<=3);
                 bool wide=(flags&1)!=0;
@@ -58,6 +58,7 @@ namespace TileLab
                 houses.Add(house);
             }
             End(r);
+            yield return null;
             if (houses.Count==0) yield break;
             const Allocator alloc=Allocator.Persistent;
             using var buildings=new NativeArray<BuildingJobs.House>(houses.ToArray(),alloc);
@@ -298,7 +299,9 @@ namespace TileLab
                 }
                 for (int k=0;k<16;k++) contour.Add(new JunctionJobs.Edge { A=At(k), B=At((k+1)%16) });
                 junctions.Junction(contour);
-                if (++aprons%16==0) yield return null; // WORKING_VALUE
+                if (junctions.points.Count>=3072) // WORKING_VALUE
+                    foreach (var step in Solid(junctions,asphalt)) yield return step;
+                if (++aprons%4==0) yield return null; // WORKING_VALUE
             }
             foreach (var step in Solid(junctions,asphalt)) yield return step;
         }

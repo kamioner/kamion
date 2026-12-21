@@ -266,7 +266,7 @@ namespace TileLab
         }
 
 
-        KtlForest forest=new();
+        KtlForest forest;
         int forestEast,forestNorth;
         IEnumerable<Material> CoverMaterial(BinaryReader r, int count, long eastCm, long northCm,List<object> roads)
         {
@@ -284,6 +284,7 @@ namespace TileLab
             {
                 var crowns=Canopy();
                 foreach (var _ in Prepare(()=>{
+                    forest=new KtlForest();
                     foreach (var step in Rasterize(r,count,eastCm,northCm,pixels,faces,north,water,true,roads,forest,crowns)) {}
                     if(faces!=null) SetWeights(pixels,faces,north);
                 })) yield return null;
@@ -299,7 +300,12 @@ namespace TileLab
             // TerrainJobs emits centred local XZ * 0.2 for unmasked NMT.
             material.mainTextureScale=Vector2.one/(2048f*.2f);
             material.mainTextureOffset=Vector2.one*.5f;
-            if(masks!=null) PrepareSeam(material,map,masks,north);
+            if(masks!=null)
+            {
+                yield return null;
+                Phase="Seam";
+                PrepareSeam(material,map,masks,north);
+            }
             yield return material;
         }
 

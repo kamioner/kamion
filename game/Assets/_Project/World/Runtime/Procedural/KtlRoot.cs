@@ -292,8 +292,10 @@ namespace TileLab
                 root.anchorZ=input.baseCm/100d;
                 owner.streaming=staged;
                 owner.heights=input;
+                if (staged) yield return null;
                 Phase="Terrain";
                 foreach (var step in owner.Terrain(input,staged)) yield return step;
+                yield return null;
                 Phase="Roads";
                 foreach (var step in owner.Roads(input.axes)) yield return step;
                 yield return null;
@@ -338,6 +340,7 @@ namespace TileLab
             var grid=new TerrainJobs.Grid { steps=sizes, offsets=starts, samples=samples,
                 columns=32, rows=32, unitsPerMetre=1, northWest=new Vector3(-1024,input.low*.01f,1024) };
             Material material=null;
+            if (staged) yield return null;
             Phase="Cover";
             foreach (var item in CoverMaterial(input.cover,input.faces,input.eastCm,input.northCm,input.axes))
             {

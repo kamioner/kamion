@@ -22,16 +22,17 @@ $i=0
 foreach($region in 'dw678-11','knyszyn-w'){Invoke-LabStage $i $region "-quit -executeMethod Game.World.Import.RegionImporter.ImportBatch -region $region -tiers High -materialTier Medium -cityBudget B";$i++}
 Invoke-LabStage 2 trees '-quit -executeMethod TileLab.LabBuild.BakeTrees'
 Invoke-LabStage 5 build '-quit -executeMethod TileLab.LabBuild.Review'
-foreach($run in 'drive','photos'){
+foreach($run in 'cold','drive','photos','seams'){
  if($FixedPhotos -and $run -ne "photos"){continue}
  $dir=if($FixedPhotos){"$out/fixed/photos"}else{"$out/$run"}
  New-Item -ItemType Directory -Force $dir | Out-Null
- $flags=@{drive='-drive';photos='';seams='-drive -seams'}[$run]
+ $flags=@{cold='-drive';drive='-drive -warmKtl';photos='';seams='-drive -seams'}[$run]
  $process=Start-Process artifacts/codex-ktl-odbior-unity-s25/player/Probe.exe -ArgumentList "-screen-fullscreen 0 -screen-width 1280 -screen-height 720 -force-d3d11 -ktl 1 -ktlDir $env:KTL_INPUT -review $dir -logFile $dir/player.log $flags" -PassThru -NoNewWindow
  if(!$process.WaitForExit(600000)){Stop-Process -Id $process.Id;throw "timeout $run"}
  "$run $($process.ExitCode)"
 }
 }finally{pwsh scripts/unity-slot.ps1 -Release -Pool heavy -Owner $id}
+
 
 
 
