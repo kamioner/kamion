@@ -9139,3 +9139,5 @@ Q6-13 | Win64 lab z tymczasowym UV, prywatne 4 kafle. Po odrzuceniu czarnych PNG
 Dalej: uv run --project tools/worldgen python -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 Q6-13 | GIS 77/77. 3 688 597 FIELD, 0 błędów. Mediana CPU .NET przy pełnym próbkowaniu 35–45 ms wobec 13–16 ms. Optymalizacja przed odbiorem.
 Dalej: pwsh artifacts/codex-ktl-q6-13-s25/masks.ps1
+Q6-13 | Interpolacja wzdłuż wiersza obniżyła mediany .NET do 13–18 ms, 0 błędów maski.
+Dalej: pwsh artifacts/codex-ktl-q6-13-s25/lab.ps1

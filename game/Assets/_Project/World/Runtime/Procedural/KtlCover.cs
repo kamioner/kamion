@@ -64,15 +64,47 @@ namespace TileLab
                 tint=new Color32((byte)(tint.r+tone),(byte)(tint.g+tone),(byte)(tint.b+tone),255);
             }
 
-            public Color32 Sample(int east, int north)
+            // WORKING_VALUE: sample every 32 m along the absolute scanline.
+            // Fixed-point interpolation preserves phase across holes and tiles.
+            const int Stride=16, Scale=128;
+            int Knot(int east,int north)
             {
-                unchecked
+                float wide=Patch(2*east+north,2*north-east,7);
+                float fine=Patch(east-north,east+north,5);
+                return (int)((wide+0.5f*fine)*(Scale/24f));
+            }
+
+            Color32 Shade(int value)
+            {
+                int d=(value+Stride*Scale/2)>>11; // 16 * 128
+                return new Color32((byte)(tint.r+d),(byte)(tint.g+d),(byte)(tint.b+d),255);
+            }
+
+            public Color32 Sample(int east,int north)
+            {
+                int offset=east&(Stride-1);
+                int start=east-offset;
+                return Shade(Knot(start,north)*(Stride-offset)+Knot(start+Stride,north)*offset);
+            }
+
+            public void Fill(Color32[] pixels,int index,int east,int north,int count)
+            {
+                if(count<=0) return;
+                int offset=east&(Stride-1);
+                int start=east-offset;
+                int left=Knot(start,north);
+                while(count>0)
                 {
-                    // Different bearings, ~114 m and ~36 m at 2 m per texel.
-                    float wide=Patch(2*east+north,2*north-east,7);
-                    float fine=Patch(east-north,east+north,5);
-                    int d=(int)Math.Round((wide+0.5f*fine)/24);
-                    return new Color32((byte)(tint.r+d),(byte)(tint.g+d),(byte)(tint.b+d),255);
+                    start+=Stride;
+                    int right=Knot(start,north);
+                    int delta=right-left;
+                    int value=left*Stride+offset*delta;
+                    int length=Math.Min(count,Stride-offset);
+                    for(int i=0;i<length;i++,value+=delta)
+                        pixels[index++]=Shade(value);
+                    count-=length;
+                    offset=0;
+                    left=right;
                 }
             }
         }
@@ -339,8 +371,7 @@ namespace TileLab
                         filled+=end-start;
                         if (kind==1)
                         {
-                            for (int i=start; i<end; i++)
-                                pixels[j*Side+i]=field.Sample(east+i,north+j);
+                            field.Fill(pixels,j*Side+start,east+start,north+j,end-start);
                         }
                         else if (crowns==null) Array.Fill(pixels,color,j*Side+start,end-start);
                         else
