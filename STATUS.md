@@ -9137,3 +9137,5 @@ Q6-13 | Oba importy i build OK, probe=3 (brak poprawki UV Q5-20, odrzucenie mani
 Dalej: Get-Content game/Assets/_Project/World/Runtime/Streaming/KtlPackage.cs
 Q6-13 | Win64 lab z tymczasowym UV, prywatne 4 kafle. Po odrzuceniu czarnych PNG ponowny probe=0, 8/8 kamer zgodne, bez kraty w obu pogodach. Release OK.
 Dalej: uv run --project tools/worldgen python -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+Q6-13 | GIS 77/77. 3 688 597 FIELD, 0 błędów. Mediana CPU .NET przy pełnym próbkowaniu 35–45 ms wobec 13–16 ms. Optymalizacja przed odbiorem.
+Dalej: pwsh artifacts/codex-ktl-q6-13-s25/masks.ps1
