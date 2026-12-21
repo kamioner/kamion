@@ -9110,3 +9110,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ktl-q5-02-s
 
 DrivingLab High przed zmianami, clear i overcast. Unity dopisało metadane Nav poza zakresem.
 Dalej: Get-Content tools/worldgen/ktl/export_batch.py | Select-Object -Skip 455 -First 30
+
+Win64 -ExperimentalKtl z osobnym katalogiem i symbolem kompilacji, walidacja manifestu oraz danych w workerze.
+Dalej po zajęciu heavy: pwsh scripts/build-windows.ps1 -ExperimentalKtl
