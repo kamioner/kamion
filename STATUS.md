@@ -9154,3 +9154,6 @@ Następnie rg PrepareSeam game/Assets
 
 Q8-08 Podział Seam i Points, próbki koron z buildu i kompilacja Mono podczas dekodowania
 Następnie pwsh artifacts/codex-ktl-q8-08-s25/lab.ps1
+
+Q8-08 Ktl 28+15 PASS, próba z ukrytym oknem nieważna, przywrócono okno Probe Q7
+Następnie pwsh artifacts/codex-ktl-q8-08-s25/lab.ps1 -from 6
