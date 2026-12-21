@@ -9140,3 +9140,6 @@ Dalej: pwsh artifacts/codex-ktl-q6-16-s25/lab.ps1 before 3
 
 Q6-16: warianty gospodarcze, wnęki i cokół, piętra z BDOT, test spadku i pochodzenia wysokości. Baza zoom potwierdza dom na 109-078.
 Dalej: pwsh artifacts/codex-ktl-q6-16-s25/lab.ps1 after 2
+
+Q6-16: EditMode 2/2. Po pierwszej pętli rozdzielono wykończenie i dach od modułu, sąsiedzi 087-063 mieli wariant 3. Oryginały w after.
+Dalej: pwsh artifacts/codex-ktl-q6-16-s25/lab.ps1 final 2

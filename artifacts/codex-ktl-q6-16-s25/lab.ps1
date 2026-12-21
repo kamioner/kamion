@@ -9,7 +9,8 @@ $review="$p/KtlReview.cs"
 $points="$p/PointRenderer.cs"
 $env:KTL_INPUT="$PSScriptRoot/input"
 $env:KTL_OUT=$out
-if(git diff --name-only -- $review $points){throw 'lab files dirty'}
+$nav='game/Assets/_Project/UI/Resources/CabDisplay/Nav/dk8-korycin-02_route.bytes.meta'
+if(git diff --name-only -- $review $points $nav){throw 'lab files dirty'}
 pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner $id
 if($LASTEXITCODE){throw 'slot'}
 try {
@@ -58,6 +59,6 @@ try {
     if([int](magick identify -format "%k" $png.FullName) -le 1){throw $png.Name}
  }
 }finally{
- git restore -- $review $points game/ProjectSettings/QualitySettings.asset game/ProjectSettings/ProjectSettings.asset game/Assets/_Project/Rendering/Settings/Lighting/M_Sky.mat
+ git restore -- $review $points $nav game/ProjectSettings/QualitySettings.asset game/ProjectSettings/ProjectSettings.asset game/Assets/_Project/Rendering/Settings/Lighting/M_Sky.mat
  pwsh scripts/unity-slot.ps1 -Release -Pool heavy -Owner $id
 }

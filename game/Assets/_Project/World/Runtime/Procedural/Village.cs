@@ -57,7 +57,9 @@ namespace TileLab
             }
         }
 
-        public static int Variant(string id,uint part)
+        public static int Variant(string id,uint part) => (int)(Style(id,part)>>30);
+
+        static uint Style(string id,uint part)
         {
             unchecked
             {
@@ -66,7 +68,7 @@ namespace TileLab
                 h=(h^part)*16777619;
                 h=(h^(h>>16))*2246822519u;
                 h^=h>>13;
-                return (int)(h>>30);
+                return h;
             }
         }
 
@@ -119,11 +121,15 @@ namespace TileLab
             bool rural=kind!=Kind.Other && house.RingCount==1 && width>=2 && lengthM>=2 &&
                 (kind!=Kind.House || (height<=10.5f && lengthM<=25 && width<=20));
             if (!rural) return;
-            int variant=Variant(id,part);
+            // Keep the module stable. Independent bits select finish, covering and slope.
+            uint style=Style(id,part);
+            int variant=(int)(style>>30);
+            int finish=(int)(style&3);
             float floor=float.IsNaN(datum) ? high : Mathf.Max(high,datum);
             float peak=ridge>eave && eave>0 ? ridge : height;
             bool pitched=roof=="" || roof=="1030" || roof=="gabled";
-            float rise=Mathf.Min(width*(kind==Kind.Utility ? .16f : .28f),peak*.38f);
+            float slope=kind==Kind.Utility ? .16f : kind==Kind.House && (style&24)==0 ? .12f : .28f;
+            float rise=Mathf.Min(width*slope,peak*.38f);
             float wall=eave>0 && eave<=peak ? eave : peak-rise;
             if (!pitched || (eave<=0 && wall<2.5f)) wall=peak;
             else if (eave<=0 && kind!=Kind.House) wall=Mathf.Min(peak,Mathf.Max(3.1f,wall));
@@ -140,13 +146,18 @@ namespace TileLab
             house.Ground=low-.25f;
             house.Floor=floor;
             house.Plinth=floor+.32f;
-            house.Trim=variant%2==0 ? 6 : 4;
+            house.Trim=finish==0 || (style&4)==0 ? 6 : 4;
             house.Eave=floor+wall;
             house.Ridge=floor+peak;
             house.Across=across;
             house.RidgeOffset=(min+max)*.5f;
-            house.Wall=kind==Kind.Barn ? 4 : kind==Kind.Utility ? (variant==2 ? 4 : variant==3 ? 0 : 5) : variant%2==0 ? 0 : 6;
-            house.Roof=variant>=2 ? 7 : 1;
+            house.Wall=kind switch
+            {
+                Kind.Barn => 4,
+                Kind.Utility => finish==0 ? 4 : finish==3 ? 0 : 5,
+                _ => finish==0 && floors==1 ? 4 : finish==2 ? 6 : 0
+            };
+            house.Roof=(style&16)!=0 ? 7 : 1;
             house.Floors=floors;
             var module=Modules[4*(int)kind+variant];
             float span=module[module.Length-1].X+module[module.Length-1].Width+.45f;
