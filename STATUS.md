@@ -9070,3 +9070,5 @@ Dalej dla lidera przed zbiorczym odbiorem D107: pwsh scripts/unity-slot.ps1 -Acq
 ### codex-ktl-eksport2-010-s25 — kontrola wejścia
 99 unikalnych, 0 plików KTL przed. retry.py ładuje generator 2 i bibliotekę 1. Bez scalania, końcówki Q4-08 i planu poza HEAD.
 Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-etap3-dane-s25\retry.py --list-file C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-010-s25\tiles.txt --out F:\kamion-archiwum\ktl-podlasie > C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-010-s25\export.log
+Próba 1 — 4 BLOCKED, 1 OK przed zapisem manifestu, błąd NaN przy 081-064. Zachowano export-first.log.
+Następny krok — rg -A20 'def building_features' tools/worldgen/ktl/export_batch.py
