@@ -9,6 +9,45 @@ namespace Game.Tests
     public sealed class KtlFactoryTests
     {
         [Test]
+        public void ForestResamplingIsStableAndExcludesWaterRoadsAndDuplicates()
+        {
+            var forest=new KtlForest();
+            for(int j=0;j<64;j++)
+            {
+                forest.Span(j,0,64,2);
+                if (j>=16 && j<32) forest.Span(j,16,32,5);
+            }
+            forest.Road(-1000,-1024,-1000,-896,4);
+            var seed=new KtlForest.Seed(0,16,0,10,false);
+            forest.Add(-1010,-1010,seed);
+            forest.Add(-1010,-1010,seed);
+            var seen=new System.Collections.Generic.HashSet<(int,int)>();
+            var order=new System.Collections.Generic.List<(int,int,float)>();
+            forest.Visit(320000,290000,(x,z,s,yaw)=>{
+                Assert.IsTrue(seen.Add((x,z)));
+                Assert.Greater(Math.Abs(x+1000),4);
+                Assert.IsFalse(x>=-992 && x< -960 && z>=-992 && z< -960);
+                order.Add((x,z,yaw));
+            });
+            Assert.Greater(forest.Accepted,0);
+            Assert.Greater(forest.Candidates,forest.Accepted);
+            int i=0;
+            forest.Visit(320000,290000,(x,z,s,yaw)=>Assert.AreEqual(order[i++],(x,z,yaw)));
+            Assert.AreEqual(order.Count,i);
+        }
+
+        [Test]
+        public void ForestRequiresBothCoverAndPointData()
+        {
+            var empty=new KtlForest();
+            empty.Span(0,0,1024,2);
+            empty.Visit(0,0,(_,_,_,_)=>Assert.Fail());
+            var water=new KtlForest();
+            water.Span(0,0,1024,5);
+            water.Add(0,0,new KtlForest.Seed(0,12,0,0,false));
+            water.Visit(0,0,(_,_,_,_)=>Assert.Fail());
+        }
+        [Test]
         public void RegisteredFactoryRejectsTruncatedTile()
         {
             Assert.NotNull(WorldStreamer.KtlRootFactory);
