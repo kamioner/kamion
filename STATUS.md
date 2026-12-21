@@ -9115,3 +9115,7 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 ## codex-ktl-odbior-unity-s25 — dane i budżety
 77 testów OK. 5125 par NMT zgodnych na pięciu granicach. Próba i współrzędne w audit.txt.
 Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-odbior-unity-s25\audit.txt'
+
+## codex-ktl-odbior-unity-s25 — NIE
+Raport i trzy karty q5 przekazane do kolejki. Brak aktywacji i pomiarów jazdy.
+Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-odbior-unity-s25\WYNIKI.md'
