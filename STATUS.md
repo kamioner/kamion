@@ -9119,3 +9119,7 @@ Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-o
 ## codex-ktl-odbior-unity-s25 — NIE
 Raport i trzy karty q5 przekazane do kolejki. Brak aktywacji i pomiarów jazdy.
 Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-odbior-unity-s25\WYNIKI.md'
+
+## codex-ktl-q5-plan-s25 — plan
+Po zajętych 01–07 przygotowano 11 napraw i odbiór 19 z D107 oraz kamerami 21.12.
+Dalej wykonaj cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
