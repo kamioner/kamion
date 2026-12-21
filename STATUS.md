@@ -9136,3 +9136,5 @@ Q5-05. Próba 1 player 0, 24 zgodne kamery. Widoczna woda, za jasne pola, gładk
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ktl-q5-05-s25
 Q5-05. Próba 2 player 0, hash kamer identyczny, 77/77 GIS. Widoczny wzór co 48 m. Zmiana próbkowania koron wg EPSG:2180, bufor mapy z puli.
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ktl-q5-05-s25
+Q5-05. Player 0, 24 PNG High, identyczny SHA-256 kamer, 77/77 GIS. Raport i łatka w artifacts/codex-ktl-q5-05-s25. Otwarty szew przy knyszyn-w.
+Następny krok lidera po fabryce i odbiorze: git apply --check artifacts/codex-ktl-q5-05-s25/cover.patch
