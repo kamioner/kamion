@@ -1,0 +1,681 @@
+{
+  "id": "gugik-nmt-ktl-xyz-s25",
+  "name": "GUGiK NMT KTL S25",
+  "provider": "Główny Urząd Geodezji i Kartografii",
+  "product": "NMT",
+  "region": "Podlasie",
+  "index_service": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NumerycznyModelTerenuEVRF2007/WFS/Skorowidze",
+  "format": "ASCII XYZ GRID in ZIP",
+  "crs": "EPSG:2180 (PL-1992)",
+  "license": "GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)",
+  "license_status": "LEGAL_REVIEW_REQUIRED (statutory basis cited from secondary sources, not from ISAP text)",
+  "attribution": "Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)",
+  "used_by": [
+    "tools/worldgen/ktl/export_batch.py"
+  ],
+  "in_git": false,
+  "files": [
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/70503/70503_838774_N-34-70-B-d-4-4.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/70503_838774_N-34-70-B-d-4-4.xyz.zip",
+      "sha256": "7f597f2215c9abd533d3591f1c6f0d6ea4aca5a44c3bc5b3a5d13a82ff7a33e8",
+      "size_bytes": 15711023,
+      "downloaded_utc": "2026-12-21T04:47:39.088947+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/70503_838774_N-34-70-B-d-4-4.asc",
+      "asc_sha256": "a86f06cbb8967ef3c7fbfa2d7749f2fb0e1a28b9e2bee96df1445cd7ca645221",
+      "nodata": 535040
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/70503/70503_838768_N-34-70-B-d-3-2.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/70503_838768_N-34-70-B-d-3-2.xyz.zip",
+      "sha256": "a796ce988ec862bcb7491d2e637ca2f53d5a531aca6875db9561f0dfa5b40c2e",
+      "size_bytes": 15628614,
+      "downloaded_utc": "2026-12-21T04:48:44.856154+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/70503_838768_N-34-70-B-d-3-2.asc",
+      "asc_sha256": "c83285f0b68d118eb7a26d23a305bcb7adbb1e21be00f2e7125216ab8b782a9f",
+      "nodata": 530598
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/70503/70503_838736_N-34-70-B-b-2-4.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/70503_838736_N-34-70-B-b-2-4.xyz.zip",
+      "sha256": "f2fe1f4338925bc31f505b5ae4d7bbd173af0299206da8fde41a0925a1c67a11",
+      "size_bytes": 15673927,
+      "downloaded_utc": "2026-12-21T04:48:44.537730+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/70503_838736_N-34-70-B-b-2-4.asc",
+      "asc_sha256": "c1ce439e500bf18c82a972a86a0867709c136739a43c49c2c2303bd1b2093e7c",
+      "nodata": 536864
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73758/73758_1020615_N-34-70-A-c-4-1.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/73758_1020615_N-34-70-A-c-4-1.xyz.zip",
+      "sha256": "223120d1aa3cb74ebf7b9414ccf7f215ae1da4cb58d66e237bd0b400c780a7a9",
+      "size_bytes": 23129322,
+      "downloaded_utc": "2026-12-21T04:50:00.439538+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/73758_1020615_N-34-70-A-c-4-1.asc",
+      "asc_sha256": "0f8d1c71a866a471cef9d86e10007db7fe638dbf484f3a46c0defc4a153f3653",
+      "nodata": 481199
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73758/73758_1020601_N-34-70-A-c-2-3.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/73758_1020601_N-34-70-A-c-2-3.xyz.zip",
+      "sha256": "65e27226f2387b734ec3d701f2b014914235f1555cda3ca42b1cda2da15e8fd2",
+      "size_bytes": 21131507,
+      "downloaded_utc": "2026-12-21T04:50:23.498190+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/73758_1020601_N-34-70-A-c-2-3.asc",
+      "asc_sha256": "9580a8ce9d693eff75eaec00d32bca58c3753c5cf8ea86e6decf0c3e2e0d88cf",
+      "nodata": 484007
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/70503/70503_838661_N-34-58-D-d-3-3.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/70503_838661_N-34-58-D-d-3-3.xyz.zip",
+      "sha256": "d52cbb8bb65fc6d697ac17642881db9a4fb83b80307c4185f538f17580a4970f",
+      "size_bytes": 15971218,
+      "downloaded_utc": "2026-12-21T04:50:19.670726+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/70503_838661_N-34-58-D-d-3-3.asc",
+      "asc_sha256": "207314ea210b1c9b454c054c8154b0bf3d9fc5b88153d8d8afd4c5de10d59935",
+      "nodata": 523762
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/70503/70503_838659_N-34-58-D-d-3-1.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/70503_838659_N-34-58-D-d-3-1.xyz.zip",
+      "sha256": "8c3509d4b665c34c312f280bbaec076d8e4cd2af12b5f2a497cebceb787ab075",
+      "size_bytes": 15675951,
+      "downloaded_utc": "2026-12-21T04:51:18.545415+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/70503_838659_N-34-58-D-d-3-1.asc",
+      "asc_sha256": "66db8ae6714cf5f29f3b624fb2a8e255adfcb1643112a88325a836c5b50dd3d2",
+      "nodata": 523277
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73758/73758_1020559_N-34-58-D-c-3-2.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/73758_1020559_N-34-58-D-c-3-2.xyz.zip",
+      "sha256": "6e3f2bc791ee815086b3ab574ee930127388569cd1028ced204af8850dec1149",
+      "size_bytes": 22454136,
+      "downloaded_utc": "2026-12-21T04:51:58.566790+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/73758_1020559_N-34-58-D-c-3-2.asc",
+      "asc_sha256": "12a252828a72a07dfc08d6237aa1fd7d50e5f5c304834084bf96adb4fd362087",
+      "nodata": 744103
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/70503/70503_838925_N-34-71-B-c-4-4.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/70503_838925_N-34-71-B-c-4-4.xyz.zip",
+      "sha256": "86f24cf5f766825462b6d8a8de1e089b55a0490527a5d89108251db6907f1677",
+      "size_bytes": 15319856,
+      "downloaded_utc": "2026-12-21T04:51:53.950505+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/70503_838925_N-34-71-B-c-4-4.asc",
+      "asc_sha256": "1c5ee072521adedc38d48d20fc917f42578d385c8350acc47fa3598a5cc57fd8",
+      "nodata": 588804
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/70503/70503_838916_N-34-71-B-c-2-3.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/70503_838916_N-34-71-B-c-2-3.xyz.zip",
+      "sha256": "463087cbc997dbc81a076a92cc7504935d5ddc0bb88b0693a2e3078cd840311e",
+      "size_bytes": 15666573,
+      "downloaded_utc": "2026-12-21T04:52:45.950160+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/70503_838916_N-34-71-B-c-2-3.asc",
+      "asc_sha256": "d5272e7185eca6bcfcc5965b714f26fb41b70384bb1da3d095c148a4dff37e77",
+      "nodata": 582429
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/70503/70503_838913_N-34-71-B-c-1-4.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/70503_838913_N-34-71-B-c-1-4.xyz.zip",
+      "sha256": "62450434124d1ce853616cec858f655e7da4cb42b1af6528b5cf4fa8f4ad02c0",
+      "size_bytes": 15664629,
+      "downloaded_utc": "2026-12-21T04:59:17.902700+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/70503_838913_N-34-71-B-c-1-4.asc",
+      "asc_sha256": "1cfceea98e4c3c67051867211e5f854a65cf08b66e93edf172a2cf43910bf19f",
+      "nodata": 577950
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/70503/70503_838912_N-34-71-B-c-1-3.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/70503_838912_N-34-71-B-c-1-3.xyz.zip",
+      "sha256": "3fed4f0bf5f145a47d1903beead68881d8d2736e0bc4485fe1e45a97606b1f2e",
+      "size_bytes": 15361174,
+      "downloaded_utc": "2026-12-21T04:59:00.525718+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/70503_838912_N-34-71-B-c-1-3.asc",
+      "asc_sha256": "e3486eca40294a417c1f16ed085286873d7822de723db8d6df21b9ac4a33e09c",
+      "nodata": 573471
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/70503/70503_838898_N-34-71-A-d-2-4.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/70503_838898_N-34-71-A-d-2-4.xyz.zip",
+      "sha256": "947c4ea62153ff6114f311f54ec3dcf667d35c261d8475f4bf97b206f0449e13",
+      "size_bytes": 15688046,
+      "downloaded_utc": "2026-12-21T04:59:17.743448+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/70503_838898_N-34-71-A-d-2-4.asc",
+      "asc_sha256": "ab7852fddced76e18700f5d7e04a76a42989f4a44190a42a4cf993c8167c5672",
+      "nodata": 571414
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/70503/70503_838897_N-34-71-A-d-2-3.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/70503_838897_N-34-71-A-d-2-3.xyz.zip",
+      "sha256": "43f9e3a61a9f57235f168a271434237bf2feffe6d13ce4d6bb488e2c760f6890",
+      "size_bytes": 15017864,
+      "downloaded_utc": "2026-12-21T05:00:27.074646+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/70503_838897_N-34-71-A-d-2-3.asc",
+      "asc_sha256": "5b788f47ae907f2ec233eec7c75f5300475a8d68daf2cb7e778229c3d42a54c3",
+      "nodata": 566678
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/70503/70503_838896_N-34-71-A-d-2-2.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/70503_838896_N-34-71-A-d-2-2.xyz.zip",
+      "sha256": "87f0141c94d9bb39e7c2e3dda56891d798710933daca70ce0f46f24f0fde6eac",
+      "size_bytes": 15402193,
+      "downloaded_utc": "2026-12-21T05:00:51.289361+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/70503_838896_N-34-71-A-d-2-2.asc",
+      "asc_sha256": "587660a28256e146eb220c0b9cdc69ad07402ef514f227ace81484f5052b7bd4",
+      "nodata": 568506
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/70503/70503_838895_N-34-71-A-d-2-1.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/70503_838895_N-34-71-A-d-2-1.xyz.zip",
+      "sha256": "3dd02e68d967b52ee6e99e03cfea5bc78a59d5d81c502f60ff9c386016b361d3",
+      "size_bytes": 15485842,
+      "downloaded_utc": "2026-12-21T05:00:49.660619+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/70503_838895_N-34-71-A-d-2-1.asc",
+      "asc_sha256": "5e1b9eb0da04b38ae33917eb73921b6a696624cedc74ad3c4fd7e2882fc46ab6",
+      "nodata": 566187
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/70503/70503_838893_N-34-71-A-d-1-3.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/70503_838893_N-34-71-A-d-1-3.xyz.zip",
+      "sha256": "a86f5bee116b8efe2621b827d5202bcf48ed20165ae1fd3d423e5ba324da5392",
+      "size_bytes": 15775034,
+      "downloaded_utc": "2026-12-21T05:01:46.147871+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/70503_838893_N-34-71-A-d-1-3.asc",
+      "asc_sha256": "85273ba50cef15f39c9b91d1c9c403f785e52b1407c28b761058334675cb86d3",
+      "nodata": 557693
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/70503/70503_838892_N-34-71-A-d-1-2.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/70503_838892_N-34-71-A-d-1-2.xyz.zip",
+      "sha256": "fc61cd6f9f5de5407c23a4f298a7f3a846bffff5b5e0b916cc6bb8cfa97b7656",
+      "size_bytes": 15668916,
+      "downloaded_utc": "2026-12-21T05:02:19.459209+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/70503_838892_N-34-71-A-d-1-2.asc",
+      "asc_sha256": "e07c40c12f7f92679916a92cc636d84f93092340f2f592895cf43aa119dedbe9",
+      "nodata": 564137
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/70503/70503_838891_N-34-71-A-d-1-1.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/70503_838891_N-34-71-A-d-1-1.xyz.zip",
+      "sha256": "f10bf8e84c7cdd84ff90f994752e1501e972d327af8b217f523dc81328afcbb5",
+      "size_bytes": 16028353,
+      "downloaded_utc": "2026-12-21T05:02:22.501520+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/70503_838891_N-34-71-A-d-1-1.asc",
+      "asc_sha256": "d94aa8ed4c0dde90991178b6f95ab4b887efa68f111ea585ec7fed6e348be0c1",
+      "nodata": 559673
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/70503/70503_838885_N-34-71-A-c-3-3.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/70503_838885_N-34-71-A-c-3-3.xyz.zip",
+      "sha256": "b4ff83b5622a566ef505a392ae9e3c5a9b46eaf1c49c267dfe70f67d021c4112",
+      "size_bytes": 15567533,
+      "downloaded_utc": "2026-12-21T05:03:10.867702+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/70503_838885_N-34-71-A-c-3-3.asc",
+      "asc_sha256": "973d00cb37d4f9d78a15e217824ce0d2bf0999739df5f3b13bad24c6ddbabd50",
+      "nodata": 539517
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/70503/70503_838884_N-34-71-A-c-3-2.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/70503_838884_N-34-71-A-c-3-2.xyz.zip",
+      "sha256": "b7a06d0f914de9bca9c33770d1f1f026b97c9d5d509b0772f9cda29957f9176d",
+      "size_bytes": 15777380,
+      "downloaded_utc": "2026-12-21T05:04:32.745683+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/70503_838884_N-34-71-A-c-3-2.asc",
+      "asc_sha256": "c5e61be48d4dbca7e2aebfefa4aacb31c7476a0e2367e2a384582c6cebb1de83",
+      "nodata": 546091
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/70503/70503_838883_N-34-71-A-c-3-1.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/70503_838883_N-34-71-A-c-3-1.xyz.zip",
+      "sha256": "23d4611e6d3126f9f4a973c8aa7245b23c14a68fcdf8136623edd073d04c478d",
+      "size_bytes": 15739440,
+      "downloaded_utc": "2026-12-21T05:04:33.723491+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/70503_838883_N-34-71-A-c-3-1.asc",
+      "asc_sha256": "e43d1148d33f266e38cd2d3dd8dcf983dd20b5a4fc51b9b390c3081d99e5f143",
+      "nodata": 541613
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/70503/70503_838882_N-34-71-A-c-2-4.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/70503_838882_N-34-71-A-c-2-4.xyz.zip",
+      "sha256": "0e8cfd211457cfa73a8918600326b55544828d8bcfce3c4fd3d3dede779ab05a",
+      "size_bytes": 15201978,
+      "downloaded_utc": "2026-12-21T05:04:32.280775+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/70503_838882_N-34-71-A-c-2-4.asc",
+      "asc_sha256": "f6165f3d72678c92f3d1b0a41285bbeca93b3e9630e5d978d0b5540564969b63",
+      "nodata": 551074
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/70503/70503_838881_N-34-71-A-c-2-3.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/70503_838881_N-34-71-A-c-2-3.xyz.zip",
+      "sha256": "a4ed558aa1b90b14427274173c2600ecb6bd4aa63ee6117cb5bddcbd737e99c5",
+      "size_bytes": 15588098,
+      "downloaded_utc": "2026-12-21T05:06:13.415085+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/70503_838881_N-34-71-A-c-2-3.asc",
+      "asc_sha256": "04ce1152e3281b3ccc705974732df3d62c561087a445c23a7a73313cf34674df",
+      "nodata": 548770
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/70503/70503_838880_N-34-71-A-c-2-2.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/70503_838880_N-34-71-A-c-2-2.xyz.zip",
+      "sha256": "ec4001106e9f0ffedd1a7e1febc29910693297daad6207622baab1d9ac7f5df2",
+      "size_bytes": 15696734,
+      "downloaded_utc": "2026-12-21T05:06:15.515436+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/70503_838880_N-34-71-A-c-2-2.asc",
+      "asc_sha256": "5d28aefe4cb2e7e9d486e48958065ac8c955c942bd05ef26120281fa1973fdb6",
+      "nodata": 552750
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/70503/70503_838879_N-34-71-A-c-2-1.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/70503_838879_N-34-71-A-c-2-1.xyz.zip",
+      "sha256": "b5bdd3d9c56270d12230c379dae22af47c16cf738561c03452e0062dada28860",
+      "size_bytes": 15472080,
+      "downloaded_utc": "2026-12-21T05:06:15.246034+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/70503_838879_N-34-71-A-c-2-1.asc",
+      "asc_sha256": "55fcc6110d2715c325009a7bae27f6662301d170569eebda53fb909a468d9678",
+      "nodata": 548280
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/70503/70503_838878_N-34-71-A-c-1-4.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/70503_838878_N-34-71-A-c-1-4.xyz.zip",
+      "sha256": "1effded9754af09ae851995cc14eb49427c8ec1cf07bcb19c297119a0e7a5b6a",
+      "size_bytes": 15637558,
+      "downloaded_utc": "2026-12-21T05:07:51.257862+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/70503_838878_N-34-71-A-c-1-4.asc",
+      "asc_sha256": "77241308099aa0facde51400bfb993af825dba15d272a3b8af1dce20e2bce194",
+      "nodata": 544297
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/70503/70503_838863_N-34-71-A-a-4-3.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/70503_838863_N-34-71-A-a-4-3.xyz.zip",
+      "sha256": "dbd65d9c2c7c62e376cce1408ee7760e70990f7812ea528c075fcfb5bf46e0e9",
+      "size_bytes": 15547005,
+      "downloaded_utc": "2026-12-21T05:07:52.502268+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/70503_838863_N-34-71-A-a-4-3.asc",
+      "asc_sha256": "03e2db23ed327267caa10639687209939c0d2eda11378db0ecf3edf458b0036d",
+      "nodata": 550634
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/70503/70503_838856_N-34-71-A-a-2-4.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/70503_838856_N-34-71-A-a-2-4.xyz.zip",
+      "sha256": "b2b989122e080086984493e6e1f3822d63fdc2c94ba6404188c3d73698a754d4",
+      "size_bytes": 15669367,
+      "downloaded_utc": "2026-12-21T05:07:54.113814+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/70503_838856_N-34-71-A-a-2-4.asc",
+      "asc_sha256": "05d5e3195a7eabf46b3c0cb49c88b2e4bdf5d92e16d6e801140ba8e00ca5ebeb",
+      "nodata": 552566
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/70406/70406_835520_N-34-117-D-d-3-4.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/70406_835520_N-34-117-D-d-3-4.xyz.zip",
+      "sha256": "49b8370bc75359dea262c8cce110b27a8ab43fe35925462f6f7f1ce10adbd39b",
+      "size_bytes": 14360715,
+      "downloaded_utc": "2026-12-21T05:09:23.584528+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/70406_835520_N-34-117-D-d-3-4.asc",
+      "asc_sha256": "67d5fe5bbb2dc8074becd263959ab08816730980df5f531f6a834b884ecdfdb8",
+      "nodata": 468453
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73773/73773_1026946_N-34-117-C-a-2-1.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/73773_1026946_N-34-117-C-a-2-1.xyz.zip",
+      "sha256": "53ca132ddaaee80c07932a8e30e47a907845e7b111bf11f542591f48ccc331bf",
+      "size_bytes": 20702446,
+      "downloaded_utc": "2026-12-21T05:10:43.220993+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/73773_1026946_N-34-117-C-a-2-1.asc",
+      "asc_sha256": "c1c605928e162ded2d83212ffba4d6187f1747fa6427dd4179fa74ba9e459bf7",
+      "nodata": 420401
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73773/73773_1026947_N-34-117-C-a-2-2.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/73773_1026947_N-34-117-C-a-2-2.xyz.zip",
+      "sha256": "c20492c51916b54d11a16f5a726d1207689aa3ff628e121912e36eefb56cbc85",
+      "size_bytes": 20890625,
+      "downloaded_utc": "2026-12-21T05:11:04.793425+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/73773_1026947_N-34-117-C-a-2-2.asc",
+      "asc_sha256": "e9bb77d73a5fe35c4fb04aaa15553067098ac7ed6eb218c2a69900d16440f2b8",
+      "nodata": 424893
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73773/73773_1026957_N-34-117-C-b-1-1.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/73773_1026957_N-34-117-C-b-1-1.xyz.zip",
+      "sha256": "cfe7dfa84c1a67ddbc987149fec44de7726e038b9ec726783ee857c591f1dc1c",
+      "size_bytes": 20876608,
+      "downloaded_utc": "2026-12-21T05:11:05.752606+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/73773_1026957_N-34-117-C-b-1-1.asc",
+      "asc_sha256": "a644d6665c5eae804893f4eebfb62fe99c29abc03721bc9011ffd530cadc9063",
+      "nodata": 427016
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73773/73773_1026958_N-34-117-C-b-1-2.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/73773_1026958_N-34-117-C-b-1-2.xyz.zip",
+      "sha256": "84d6af30db8235925ecee95899c1ed31bc87dfcfe08ee1df93a14d1fa66f0cdc",
+      "size_bytes": 21312812,
+      "downloaded_utc": "2026-12-21T05:12:13.186526+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/73773_1026958_N-34-117-C-b-1-2.asc",
+      "asc_sha256": "52e24af99dfc697df352f309a17b7a125167a1ef0763d9c48ab4176c0601b331",
+      "nodata": 431508
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73773/73773_1026996_N-34-117-D-b-3-2.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/73773_1026996_N-34-117-D-b-3-2.xyz.zip",
+      "sha256": "e9daf01c515f04f14786680b0b338cf507c32db4d5a220e60f586aaca0d9dc87",
+      "size_bytes": 21306030,
+      "downloaded_utc": "2026-12-21T05:12:48.587249+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/73773_1026996_N-34-117-D-b-3-2.asc",
+      "asc_sha256": "777f776c47929311ec751d46fa6deb15320046255c71a381a7c6df17cf6b47f4",
+      "nodata": 466012
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73773/73773_1026997_N-34-117-D-b-3-3.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/73773_1026997_N-34-117-D-b-3-3.xyz.zip",
+      "sha256": "35baa0d16ff0296f500b3a41847c5a733b50a13a2b70c360ddbb9d2e00fbacdd",
+      "size_bytes": 20670753,
+      "downloaded_utc": "2026-12-21T05:12:49.426574+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/73773_1026997_N-34-117-D-b-3-3.asc",
+      "asc_sha256": "05331339565c2a2d559618938dc7482622d4a7abad8c10e588014c4bf7bf284d",
+      "nodata": 461130
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73773/73773_1026998_N-34-117-D-b-3-4.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/73773_1026998_N-34-117-D-b-3-4.xyz.zip",
+      "sha256": "ae793137c778e3f4a00b792abace63fe35fa184be8713b156bd34166a2d9b2f9",
+      "size_bytes": 22038878,
+      "downloaded_utc": "2026-12-21T05:13:52.111945+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/73773_1026998_N-34-117-D-b-3-4.asc",
+      "asc_sha256": "27c30b7a9325b9cb39a175fa32dcb8ddf4e00f4b708119c024f05e6ec8254c13",
+      "nodata": 465658
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73773/73773_1027016_N-34-117-D-d-1-2.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/73773_1027016_N-34-117-D-d-1-2.xyz.zip",
+      "sha256": "4ff0bf7cc96219519a244087c53226660d53432b6cc0be427811392118fdc400",
+      "size_bytes": 22328934,
+      "downloaded_utc": "2026-12-21T05:14:39.765440+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/73773_1027016_N-34-117-D-d-1-2.asc",
+      "asc_sha256": "5590db0efbc6e2eae86a297f66ff1048e16a0ecac7c1e9fb6786851614ce484c",
+      "nodata": 468178
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73773/73773_1027018_N-34-117-D-d-1-4.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/73773_1027018_N-34-117-D-d-1-4.xyz.zip",
+      "sha256": "88d65efcb0ede14cd0dacbb7caf5b39a033072ba68e2380578245f285ff5543a",
+      "size_bytes": 21131257,
+      "downloaded_utc": "2026-12-21T05:14:38.592860+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/73773_1027018_N-34-117-D-d-1-4.asc",
+      "asc_sha256": "30b84747cfa038353a426aafee50fc2d14966ba7d284914d86b9e80f67dcec35",
+      "nodata": 466305
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73215/73215_983026_N-34-70-A-c-1-1.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/73215_983026_N-34-70-A-c-1-1.xyz.zip",
+      "sha256": "a261f85a1f871b10c387e94f5ccd17916241da4df20c96c8fe18acce6559b4c5",
+      "size_bytes": 15738657,
+      "downloaded_utc": "2026-12-21T05:15:25.251077+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/73215_983026_N-34-70-A-c-1-1.asc",
+      "asc_sha256": "0b178e982eb5ac423e4ffba51272b960162c87100bd693925df62061ffc97a53",
+      "nodata": 472176
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73215/73215_982874_N-34-69-B-d-4-2.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/73215_982874_N-34-69-B-d-4-2.xyz.zip",
+      "sha256": "e06993fbda0df3f3d9a9a0512a8fd62faba6eeac273daa63a3aaeb326d995f24",
+      "size_bytes": 15702531,
+      "downloaded_utc": "2026-12-21T05:16:55.938517+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/73215_982874_N-34-69-B-d-4-2.asc",
+      "asc_sha256": "1063b508851f93ae974ee4994e337081479f0103e61e66450cabcd712a5d89cf",
+      "nodata": 469959
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73773/73773_1026459_N-34-104-D-c-4-2.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/73773_1026459_N-34-104-D-c-4-2.xyz.zip",
+      "sha256": "0f24c6704bff2c089af431bd1cffb2396ab2d57a449e7db3c238acdb2ff7890c",
+      "size_bytes": 801643,
+      "downloaded_utc": "2026-12-21T05:16:33.430479+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/73773_1026459_N-34-104-D-c-4-2.asc",
+      "asc_sha256": "cfe1885d5b1a5feff3d9c693fad30fb455687b0515c83a86140abf910e61b3ee",
+      "nodata": 5009621
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73773/73773_1026461_N-34-104-D-c-4-4.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/73773_1026461_N-34-104-D-c-4-4.xyz.zip",
+      "sha256": "1f9f76cfd2e2f0fddbc495c31c5e55b1a9e5aff9bf483403ba3b68bc0ddd5b20",
+      "size_bytes": 816688,
+      "downloaded_utc": "2026-12-21T05:16:31.331076+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/73773_1026461_N-34-104-D-c-4-4.asc",
+      "asc_sha256": "cab199460e880d16e92a7c6b837f68d1d68409a5dc8ebe529870603687267aa8",
+      "nodata": 5032298
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73773/73773_1026773_N-34-116-B-b-1-4.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/73773_1026773_N-34-116-B-b-1-4.xyz.zip",
+      "sha256": "20d3365879699149d461a6d849652abc8f709cc06c3b0a5cc3a506cbd287c025",
+      "size_bytes": 811850,
+      "downloaded_utc": "2026-12-21T05:16:37.531108+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/73773_1026773_N-34-116-B-b-1-4.asc",
+      "asc_sha256": "c710755dbaad1e4bc02a9105cae552c485c0d5d1620002c98757f74a9d626c0d",
+      "nodata": 4975897
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73853/73853_1043568_N-34-129-B-b-1-2.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/73853_1043568_N-34-129-B-b-1-2.xyz.zip",
+      "sha256": "258481aeb107b79060cdacbe0055c3b7876ab99a5b2e033de239159917632216",
+      "size_bytes": 21352245,
+      "downloaded_utc": "2026-12-21T05:17:09.381828+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/73853_1043568_N-34-129-B-b-1-2.asc",
+      "asc_sha256": "19da4bcdad86eb23cfe69247c0fb750c610bc438710b7acf34bbfc8f61b190e9",
+      "nodata": 466589
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73773/73773_1026964_N-34-117-C-b-2-4.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/73773_1026964_N-34-117-C-b-2-4.xyz.zip",
+      "sha256": "1658f70494dfa50107629e9e85bfbdddc5b80e2d4cc3aab2da6c778bc58754d1",
+      "size_bytes": 849886,
+      "downloaded_utc": "2026-12-21T05:16:46.036817+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/73773_1026964_N-34-117-C-b-2-4.asc",
+      "asc_sha256": "59703d98116c85b8d22f13afae1737cb056e3f7f2b007243a8f40cc22c206374",
+      "nodata": 5066345
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73773/73773_1026943_N-34-117-C-a-1-2.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/73773_1026943_N-34-117-C-a-1-2.xyz.zip",
+      "sha256": "3729ac01db4d492a6a71991709f0fa5f7de455a297f75bd85de277c564b12a45",
+      "size_bytes": 809615,
+      "downloaded_utc": "2026-12-21T05:16:53.052510+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/73773_1026943_N-34-117-C-a-1-2.asc",
+      "asc_sha256": "5bc46b4b80250fd5a027b92011e06bc1342c14b239359d948c28b8cc3de2022a",
+      "nodata": 5078348
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73853/73853_1043570_N-34-129-B-b-1-4.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/73853_1043570_N-34-129-B-b-1-4.xyz.zip",
+      "sha256": "1fba2fd91465ccc7926e24e8cb8490adc850f064825c7bbd89a6930f875419ac",
+      "size_bytes": 22079357,
+      "downloaded_utc": "2026-12-21T05:17:25.943682+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/73853_1043570_N-34-129-B-b-1-4.asc",
+      "asc_sha256": "a0f1c6999d1d198efddab64506175e487f90521c61a0d40b75984bddb8b3dbd9",
+      "nodata": 468653
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73853/73853_1043575_N-34-129-B-b-3-1.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/73853_1043575_N-34-129-B-b-3-1.xyz.zip",
+      "sha256": "255f11fb478383b8ccfbedfa0ace9701e0ada839349a29f5e760b735ef6c90db",
+      "size_bytes": 21210177,
+      "downloaded_utc": "2026-12-21T05:18:26.871935+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/73853_1043575_N-34-129-B-b-3-1.asc",
+      "asc_sha256": "198b62233b64fafdb7b93916ab7bf1391d07adf6b331362c755524b225645567",
+      "nodata": 464040
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73853/73853_1043577_N-34-129-B-b-3-3.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/73853_1043577_N-34-129-B-b-3-3.xyz.zip",
+      "sha256": "0453c9beebc6e1fb9846efe4df0113060004dc56ab11648ee5e4cfa9e85753b5",
+      "size_bytes": 21063807,
+      "downloaded_utc": "2026-12-21T05:18:48.617858+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/73853_1043577_N-34-129-B-b-3-3.asc",
+      "asc_sha256": "99a27db88bd1a57d26f49bcee1df3b4bd5bfa14d9fad5bc8b2b8c22fac5b2743",
+      "nodata": 462347
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73853/73853_1043752_N-34-130-C-d-3-1.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/73853_1043752_N-34-130-C-d-3-1.xyz.zip",
+      "sha256": "f0c79f547d9c7f3f87ec87ed35f53df2623ae283b9df93a6389d6908efa25cc8",
+      "size_bytes": 20444883,
+      "downloaded_utc": "2026-12-21T05:20:43.971802+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/73853_1043752_N-34-130-C-d-3-1.asc",
+      "asc_sha256": "cd67848050efe501db8623b8fcac4d5c57cf9844a0a0f67c10b7e970e88aad5a",
+      "nodata": 499307
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73853/73853_1043730_N-34-130-C-a-3-1.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/73853_1043730_N-34-130-C-a-3-1.xyz.zip",
+      "sha256": "1792583b220b4423c36e715302fc9e18084c20ba816b09f0be8790cd7b6b3f3f",
+      "size_bytes": 21438193,
+      "downloaded_utc": "2026-12-21T05:20:20.396841+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/73853_1043730_N-34-130-C-a-3-1.asc",
+      "asc_sha256": "9b55394aa5b6c80b8d85ee25535ad281d30a8e794b3810d072e4a7e86479cf07",
+      "nodata": 480728
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73853/73853_1043755_N-34-130-C-d-4-1.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/73853_1043755_N-34-130-C-d-4-1.xyz.zip",
+      "sha256": "b4dfb90bee507de3e2190e0724684647279a4537e46cdf518e701026ff58bf3c",
+      "size_bytes": 21672716,
+      "downloaded_utc": "2026-12-21T05:20:40.707732+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/73853_1043755_N-34-130-C-d-4-1.asc",
+      "asc_sha256": "8525fc02e795bb59945ed9a6b06f145540fce5cfa5107517e5f02876f0fca90c",
+      "nodata": 508378
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73853/73853_1043746_N-34-130-C-c-4-2.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/73853_1043746_N-34-130-C-c-4-2.xyz.zip",
+      "sha256": "8e2b529e8a0938ee8a9de7e032e0710c8c62927f7ba4cde678b9a66005f4f98f",
+      "size_bytes": 20955358,
+      "downloaded_utc": "2026-12-21T05:22:00.497253+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/73853_1043746_N-34-130-C-c-4-2.asc",
+      "asc_sha256": "be5318417786b547a583e991732e2ac1466512ecc40e9bcc00b227f7c5417af3",
+      "nodata": 494759
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73853/73853_1043736_N-34-130-C-c-1-4.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/73853_1043736_N-34-130-C-c-1-4.xyz.zip",
+      "sha256": "93e8856d72dfa8c664dffa4e5a8b5df1aa91ab2e89286abad51dcb179a75ea24",
+      "size_bytes": 22564512,
+      "downloaded_utc": "2026-12-21T05:22:37.993144+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/73853_1043736_N-34-130-C-c-1-4.asc",
+      "asc_sha256": "061ad5d9c194e3e3ddd17ab70612c4787ab08a0ab5127c227add461e8f7d5a31",
+      "nodata": 485586
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73853/73853_1043598_N-34-129-B-d-1-2.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/73853_1043598_N-34-129-B-d-1-2.xyz.zip",
+      "sha256": "5612e88a6fc2931573fb812690ccaeddc1293b33581b1e7d35cca558af0b8f87",
+      "size_bytes": 21047265,
+      "downloaded_utc": "2026-12-21T05:22:38.468102+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/73853_1043598_N-34-129-B-d-1-2.asc",
+      "asc_sha256": "4823bad36f0535ffb4cf49fe9ff4908b124e8531ff3c89119a61578917ac36e3",
+      "nodata": 466509
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73853/73853_1043603_N-34-129-B-d-2-3.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/73853_1043603_N-34-129-B-d-2-3.xyz.zip",
+      "sha256": "e46181a6050e87e36aeac1320efe4dfa171a0f4ff7cd2e53bd3d8298e454e4d0",
+      "size_bytes": 20706473,
+      "downloaded_utc": "2026-12-21T05:23:46.114569+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/73853_1043603_N-34-129-B-d-2-3.asc",
+      "asc_sha256": "fde691bad414c0611feada75c9830cc5d674e2d88829ef017645795777524b90",
+      "nodata": 471149
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73853/73853_1043610_N-34-129-B-d-4-2.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/73853_1043610_N-34-129-B-d-4-2.xyz.zip",
+      "sha256": "1d964e6b5677e839ce68eacb52e458e53d6a2b1f8fa881546d5b3517aabe637b",
+      "size_bytes": 21158356,
+      "downloaded_utc": "2026-12-21T05:24:30.487003+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/73853_1043610_N-34-129-B-d-4-2.asc",
+      "asc_sha256": "96499021f6c20339f06701f9415dc734e97f0beedef2314b9d3580a3016a2960",
+      "nodata": 474014
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73853/73853_1043763_N-34-130-D-c-3-4.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/73853_1043763_N-34-130-D-c-3-4.xyz.zip",
+      "sha256": "a263381e5d7670412d587803e912daa657105066a004040b40fdf210f1c6c39c",
+      "size_bytes": 21785076,
+      "downloaded_utc": "2026-12-21T05:24:33.023998+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/73853_1043763_N-34-130-D-c-3-4.asc",
+      "asc_sha256": "a25240f323118c3c344760ee11fdc9c0cb73db21c8e0adb680f6a2142697874e",
+      "nodata": 520321
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73853/73853_1043766_N-34-130-D-c-4-3.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/73853_1043766_N-34-130-D-c-4-3.xyz.zip",
+      "sha256": "61c520411c9f847b042949740a2ca9793a91a670e84f59b6459854d633a725e0",
+      "size_bytes": 22120383,
+      "downloaded_utc": "2026-12-21T05:25:28.920413+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/73853_1043766_N-34-130-D-c-4-3.asc",
+      "asc_sha256": "9393bd44dfe28a93dc4e0bc1ba663546d6ae9a6c4f0a0c9b9a64451fe39728e3",
+      "nodata": 520191
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73853/73853_1043767_N-34-130-D-c-4-4.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/73853_1043767_N-34-130-D-c-4-4.xyz.zip",
+      "sha256": "008612b6ecd3bb2805ccf0e8da4712a8c408f5ed3e31c21c9b7b28a085de553b",
+      "size_bytes": 23100283,
+      "downloaded_utc": "2026-12-21T05:27:03.282282+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/73853_1043767_N-34-130-D-c-4-4.asc",
+      "asc_sha256": "5b74003b122e8842a6254ba12b1516e1fcc6a352ee18bd95072782947ed715a7",
+      "nodata": 529412
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73853/73853_1043770_N-34-130-D-d-3-3.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/73853_1043770_N-34-130-D-d-3-3.xyz.zip",
+      "sha256": "4c70406505479f9354e0cb95f001f24d287af087643933fb778592b39ec9b5c5",
+      "size_bytes": 21826081,
+      "downloaded_utc": "2026-12-21T05:27:01.412400+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/73853_1043770_N-34-130-D-d-3-3.asc",
+      "asc_sha256": "1a801d8031ce59daaed054b41f1925949c74113e11dd6fa5c98a0be4c8cb477c",
+      "nodata": 531530
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73853/73853_1043771_N-34-130-D-d-3-4.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/73853_1043771_N-34-130-D-d-3-4.xyz.zip",
+      "sha256": "ba3b52425c53632dbef9cc4085cf160d2be224d08e6254022b6e5a45373022e0",
+      "size_bytes": 21952215,
+      "downloaded_utc": "2026-12-21T05:27:03.698025+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/73853_1043771_N-34-130-D-d-3-4.asc",
+      "asc_sha256": "ff030c1a488ab9ad0f94905855d34717f6776eecc1eb36a1fb984ca7cff15134",
+      "nodata": 536253
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73853/73853_1043774_N-34-130-D-d-4-3.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/73853_1043774_N-34-130-D-d-4-3.xyz.zip",
+      "sha256": "64ec62b231b55ceca630a9bdba367acc49e8cdd7d13ea0ec51ab8cfd67c32acb",
+      "size_bytes": 23060672,
+      "downloaded_utc": "2026-12-21T05:29:22.514352+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/73853_1043774_N-34-130-D-d-4-3.asc",
+      "asc_sha256": "33708c086911a7df7f28c68a0258874dfa889ee46ada4de104a98acc7700b7e8",
+      "nodata": 538374
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73853/73853_1043757_N-34-130-C-d-4-3.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/73853_1043757_N-34-130-C-d-4-3.xyz.zip",
+      "sha256": "4ee56dfc4fe86e11e230ad372d5e29c76efdbd87861af867d6aa77749e0a3c91",
+      "size_bytes": 22862777,
+      "downloaded_utc": "2026-12-21T05:28:55.651592+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/73853_1043757_N-34-130-C-d-4-3.asc",
+      "asc_sha256": "481d0d023b8e8ffa2119a1394b202176dd3bc9376cd2d8320eac312d03cc18a3",
+      "nodata": 506695
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73853/73853_1043758_N-34-130-C-d-4-4.xyz.zip",
+      "local_path": "Data/raw/gugik/ktl-s25-xyz/73853_1043758_N-34-130-C-d-4-4.xyz.zip",
+      "sha256": "46213aab383abfed9bf2c86e717e3278ca02f4a10f5c7e44e50bb8f747c62f2a",
+      "size_bytes": 22640517,
+      "downloaded_utc": "2026-12-21T05:29:12.458688+00:00",
+      "asc": "Data/raw/gugik/ktl-s25-xyz/73853_1043758_N-34-130-C-d-4-4.asc",
+      "asc_sha256": "7d71c1ce67f1fbf13ba44215a3099665dc3c7aba3330584d0ce8793da408b209",
+      "nodata": 511238
+    }
+  ],
+  "resolution_m": 1.0,
+  "vertical_crs": "PL-EVRF2007-NH"
+}
