@@ -88,3 +88,5 @@ Rozmiary logiczne bez punktów ponownej analizy. Aliasy policzono według lokali
 Usunięto D:\kamion-wt\codex-ktl-q7-08-s25 — 12821875676 B. Gałąź zachowana.
 
 Usunięto E:\kamion-wt\codex-ktl-q8-08-s25 — 15387606330 B. Gałąź zachowana.
+
+Usunięto C:\kamion-wt\codex-ktl-q7-09-s25 — 12660872229 B. Gałąź zachowana.
