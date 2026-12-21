@@ -9082,3 +9082,7 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 ## codex-ktl-eksport2-042-s25 — ponowny eksport zakończony
 2 OK, 34 BLOCKED, 2 025 195 B, 62,546 s. Kod 0.
 Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-eksport2-042-s25\export.log -Tail 3
+
+## codex-ktl-eksport2-042-s25 — weryfikacja offline
+Oba OK zgodne z manifestem i schema.decode. 34 BLOCKED bez plików. Test brakujących kondygnacji OK.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
