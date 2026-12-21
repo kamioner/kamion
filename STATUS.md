@@ -9127,3 +9127,5 @@ Q5-04. Raport i dowody w artifacts/codex-ktl-q5-04-s25. Lider po integracji a5c8
 
 ## Q5-19 — BLOKADA na 34560b196c
 Q5-04–07 scalone, fabryka synchroniczna. Q5-08–18 poza HEAD. PHONE_RUN nieobecny, bez slotu. Następnie sprawdzenie łatek na kopii przez `git apply --check artifacts/codex-ktl-q5-06-s25/profiles.patch`.
+
+Q5-19 BLOKADA. Próba .NET 6/6, GIS 77/77. Raport artifacts/codex-ktl-q5-19-s25/WYNIKI.md. Po integracji sprawdzić `git log -1 --oneline codex-ktl-integracja-s25`.
