@@ -160,6 +160,8 @@ function Find-DuplicateGuids {
 }
 
 # 5. Istnienie plików wskazanych w docs/LICENSES.md.
+#    Ścieżka może być względem repo, docs/ lub podkatalogu (wtedy rozwiązywana po sufiksie
+#    względem śledzonych plików); główny checkout (dla worktree) jako fallback dla nieśledzonych (artifacts/).
 function Find-MissingLicenseFiles {
     param([string]$Root, $Unused)
     $licPath = Join-Path $Root 'docs/LICENSES.md'
@@ -167,28 +169,42 @@ function Find-MissingLicenseFiles {
         return New-Result 'licencje-pliki' 'brak docs/LICENSES.md' @('brak docs/LICENSES.md')
     }
     $text = Get-Content -LiteralPath $licPath -Raw
-    # Główny checkout (dla worktree): katalog ze wspólnym .git; tam mogą żyć nieśledzone pliki (artifacts/).
     $mainRoot = $Root
     $common = (& git -C $Root rev-parse --path-format=absolute --git-common-dir 2>$null)
     if ($LASTEXITCODE -eq 0 -and $common) {
         $common = "$common".Trim()
         if ($common -match '[/\\]\.git$') { $mainRoot = Split-Path $common -Parent }
     }
+    $tracked = Invoke-GitLines $Root @('ls-files')
+    # Indeks sufiksów śledzonych ścieżek (k ostatnich komponentów, k<=4) — O(1) na kandydata.
+    $suffixIndex = @{}
+    foreach ($t in $tracked) {
+        $comps = $t.ToLowerInvariant() -split '/'
+        $n = $comps.Count
+        $maxK = [Math]::Min(4, $n)
+        for ($k = 1; $k -le $maxK; $k++) {
+            $key = "$k|" + (($comps[($n - $k)..($n - 1)]) -join '/')
+            if (-not $suffixIndex.ContainsKey($key)) { $suffixIndex[$key] = 0 }
+            $suffixIndex[$key]++
+        }
+    }
     $cands = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
     foreach ($m in [regex]::Matches($text, '`([^`\r\n]+)`')) { [void]$cands.Add($m.Groups[1].Value) }
     foreach ($m in [regex]::Matches($text, '\]\(([^)\s]+)\)')) { [void]$cands.Add($m.Groups[1].Value) }
     $skipChars = [char[]]'<>…{}*?:"| '
-    $missing = @(); $checked = 0
+    $missing = @(); $checked = 0; $bySuffix = 0
     foreach ($c in ($cands | Sort-Object)) {
         if ($c -match '^(https?://|mailto:|#)') { continue }
         $c2 = ($c -split '#')[0]
         if (-not $c2 -or $c2.EndsWith('/')) { continue }
-        if ($c2.Contains('xx')) { continue }                 # wzorce typu GPS_Bxx_ii.wav
+        if ($c2.Contains('xx')) { continue }                          # wzorce typu GPS_Bxx_ii.wav
         $bad = $false
         foreach ($ch in $skipChars) { if ($c2.Contains($ch)) { $bad = $true; break } }
-        if ($bad) { continue }                                # placeholdery <id>, {a,b}, kotwice :NN, URL-e
-        if ($c2 -notmatch '\.[A-Za-z0-9]{1,6}$') { continue } # musi mieć rozszerzenie pliku
-        if ($c2 -notmatch '^(\.\./|[A-Za-z0-9_.-]+/)') { continue }  # zakotwiczona ścieżka
+        if ($bad) { continue }                                         # placeholdery <id>, {a,b}, kotwice :NN
+        if ($c2 -notmatch '\.[A-Za-z0-9]{1,6}$') { continue }          # musi mieć rozszerzenie pliku
+        if ($c2 -match '\.[0-9]+$') { continue }                       # wersje typu 1.0, nie rozszerzenia
+        if ($c2 -notmatch '^(\.\./|[A-Za-z0-9_.-]+/)') { continue }   # zakotwiczona ścieżka
+        if ($c2 -match '^[A-Za-z0-9.-]+\.[A-Za-z]{2,}/') { continue } # fragment URL-a (domena/...)
         $checked++
         $paths = @()
         if ($c2.StartsWith('../')) {
@@ -204,11 +220,20 @@ function Find-MissingLicenseFiles {
         }
         $exists = $false
         foreach ($p in $paths) { if (Test-Path -LiteralPath $p) { $exists = $true; break } }
+        if (-not $exists -and $c2.Contains('/')) {
+            # ścieżka względna do podkatalogu: rozwiąż po sufiksie (od pełnej długości do samej nazwy pliku)
+            $comps = $c2.ToLowerInvariant() -split '/'
+            $startK = [Math]::Min(4, $comps.Count)
+            for ($k = $startK; $k -ge 1 -and -not $exists; $k--) {
+                $key = "$k|" + (($comps[($comps.Count - $k)..($comps.Count - 1)]) -join '/')
+                if ($suffixIndex.ContainsKey($key)) { $exists = $true; $bySuffix++ }
+            }
+        }
         if (-not $exists) { $missing += $c2 }
     }
     $findings = @()
     foreach ($m in $missing) { $findings += "brak pliku wskazanego w docs/LICENSES.md: $m" }
-    return New-Result 'licencje-pliki' "sprawdzono $checked ścieżek z docs/LICENSES.md" $findings
+    return New-Result 'licencje-pliki' "sprawdzono $checked ścieżek z docs/LICENSES.md ($bySuffix rozwiązanych po sufiksie)" $findings
 }
 
 # 6. Fragment skanu sekretów (jedna paczka ścieżek; wartości nigdy nie opuszczają tej funkcji).

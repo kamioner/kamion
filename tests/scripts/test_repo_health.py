@@ -44,10 +44,12 @@ def make_repo(tmp_path, dirty):
         write(root, "docs/adr/0001-duplikat.md", "# ADR 0001 kopia\nStatus: Proposed\n")
 
     write(root, "tools/exists.py", "# ok\n")
+    write(root, "tools/worldgen/nested/thing.py", "# ok\n")
     licenses = [
         "# LICENSES",
         "",
         "- istnieje: `tools/exists.py`",
+        "- wzgledna do podkatalogu: `nested/thing.py`",
         "- url: [x](https://example.com/x.json) i `https://example.com/y`",
         "- wzorzec: `Data/Regions/<id>/generated/x.json` oraz `game/.../GPS_Bxx_ii.wav`",
     ]
@@ -64,7 +66,8 @@ def make_repo(tmp_path, dirty):
         write(root, "game/Assets/D.cs", "class D {}\n")
         write(root, "game/Assets/D.cs.meta", meta(GUID_1))  # duplikat GUID z A.cs.meta
         write(root, "big.bin", "x" * 2048)  # > limit 1 KB
-        write(root, "config.txt", f'api_key = "{SECRET_VALUE}"\n')
+        # sekret składany w runtime, żeby źródło testu samo nie pasowało do wzorca
+        write(root, "config.txt", "api_key = " + chr(34) + SECRET_VALUE + chr(34) + "\n")
     else:
         write(root, "game/Assets/D.cs", "class D {}\n")
         write(root, "game/Assets/D.cs.meta", meta(GUID_2))
@@ -95,6 +98,7 @@ def test_repo_health_reports_all_findings(tmp_path):
     assert "sierota .meta" in out and "game/Assets/C.cs.meta" in out
     assert "[FAIL] guidy" in out and GUID_1 in out and "A.cs.meta" in out and "D.cs.meta" in out
     assert "gone.json" in out
+    assert "nested/thing.py" not in out  # ścieżka względna rozwiązana po sufiksie
     assert "config.txt:1" in out
     # wartość sekretu nigdy nie może się pojawić w raporcie
     assert SECRET_VALUE not in out and SECRET_VALUE not in proc.stderr
