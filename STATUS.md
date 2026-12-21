@@ -9171,6 +9171,7 @@ Następnie uv run --with pillow python artifacts/codex-ktl-q8-08-s25/report.py
 
 Q8-08 Raport Q8, porównanie 60 par i GIS 77/77. Lider po integracji powtarza serię
 Następnie pwsh artifacts/codex-ktl-q8-08-s25/lab.ps1
->>>>>>> codex-ktl-q8-08-s25
 Q8 odbiór · scalono Q8-08 na bazie Procedural identycznej z b8a081c6e9. Oba wpisy zachowane.
 Dalej: pwsh artifacts/codex-ktl-q8-odbior-s25/compile.ps1
+Q8 · Roslyn OK, manifest Q7 zgodny 4036/4036, usunięto pozostały znacznik Q8.
+Dalej: pwsh artifacts/codex-ktl-q8-odbior-s25/lab.ps1
