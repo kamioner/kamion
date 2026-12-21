@@ -1,0 +1,177 @@
+diff --git a/game/Assets/_Project/World/Runtime/Procedural/KtlCover.cs b/game/Assets/_Project/World/Runtime/Procedural/KtlCover.cs
+index 5932a893de..6964177e1e 100644
+--- a/game/Assets/_Project/World/Runtime/Procedural/KtlCover.cs
++++ b/game/Assets/_Project/World/Runtime/Procedural/KtlCover.cs
+@@ -72,7 +72,7 @@ namespace TileLab
+             int v=(int)((h>>8)%Repeat)+y%patch;
+             return sample[(v%Repeat)*Repeat+u%Repeat];
+         }
+-        Material CoverMaterial(BinaryReader r, int count, long eastCm, long northCm)
++        IEnumerable<Material> CoverMaterial(BinaryReader r, int count, long eastCm, long northCm)
+         {
+             Require(count > 0 && r.ReadUInt32() == count);
+             var map = Own(new Texture2D(Side,Side,TextureFormat.RGBA32,true) {
+@@ -81,26 +81,28 @@ namespace TileLab
+             var pixels = System.Buffers.ArrayPool<Color32>.Shared.Rent(Side*Side);
+             try
+             {
+-                Rasterize(r,count,eastCm,northCm,pixels);
++                foreach (var step in Rasterize(r,count,eastCm,northCm,pixels)) yield return step;
++                yield return null;
+                 map.SetPixelData(pixels,0);
+             }
+             finally { System.Buffers.ArrayPool<Color32>.Shared.Return(pixels); }
++            yield return null;
+             map.Apply(true,true);
+             var material=Surface("NMT",Color.white);
+             material.mainTexture=map;
+             // TerrainJobs emits centred local XZ * 0.2 for unmasked NMT.
+             material.mainTextureScale=Vector2.one/(2048f*.2f);
+             material.mainTextureOffset=Vector2.one*.5f;
+-            return material;
++            yield return material;
+         }
+ 
+-        static void Rasterize(BinaryReader r,int count,long eastCm,long northCm,Color32[] pixels)
++        static IEnumerable<Material> Rasterize(BinaryReader r,int count,long eastCm,long northCm,Color32[] pixels)
+         {
+             // Absolute phase across all tile and strip boundaries.
+             int east=checked((int)(eastCm/200)), north=checked((int)(northCm/200));
+             var rows = new List<double>[Side];
+             Array.Clear(pixels,0,Side*Side);
+-            int filled = 0;
++            int filled = 0, batch=0;
+             for (int face=0; face<count; face++)
+             {
+                 ulong source = r.ReadUInt64();
+@@ -138,6 +140,7 @@ namespace TileLab
+                 }
+                 for (int j=low; j<high; j++)
+                 {
++                    if (++batch%1024==0) yield return null; // WORKING_VALUE
+                     var cuts=rows[j];
+                     if (cuts==null) continue;
+                     Require((cuts.Count & 1)==0);
+diff --git a/game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs b/game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs
+index d2f684da49..97cda94672 100644
+--- a/game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs
++++ b/game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs
+@@ -106,7 +106,9 @@ namespace TileLab
+             public ushort[] samples;
+             public int low, baseCm, edges, houses, instances;
+             public double east, north;
+-            public BinaryReader roads, buildings, points;
++            public BinaryReader roads, buildings, points, cover;
++            public int faces;
++            public long eastCm,northCm;
+ 
+             public Prepared(string id, byte[] bytes, CancellationToken stop)
+             {
+@@ -120,6 +122,9 @@ namespace TileLab
+                 Require(grids==1);
+                 Terrain(terrain,stop);
+                 stop.ThrowIfCancellationRequested();
++                cover=Section(tile,3,out faces);
++                eastCm=tile.Info.EastCm;
++                northCm=tile.Info.NorthCm;
+                 roads=Section(tile,1,out edges);
+                 buildings=Section(tile,2,out houses);
+                 points=Section(tile,5,out instances);
+@@ -240,6 +245,7 @@ namespace TileLab
+             }
+             finally
+             {
++                input.cover.Dispose();
+                 input.roads.Dispose();
+                 input.buildings.Dispose();
+                 input.points.Dispose();
+@@ -266,7 +272,13 @@ namespace TileLab
+             using var starts=new NativeArray<int>(input.offsets,Allocator.Persistent);
+             var grid=new TerrainJobs.Grid { steps=sizes, offsets=starts, samples=samples,
+                 columns=32, rows=32, unitsPerMetre=1, northWest=new Vector3(-1024,input.low*.01f,1024) };
+-            var material=Surface("NMT",new Color(.38f,.43f,.27f));
++            Material material=null;
++            foreach (var item in CoverMaterial(input.cover,input.faces,input.eastCm,input.northCm))
++            {
++                if (item) material=item;
++                yield return null;
++            }
++            Require(material);
+             int stride=staged ? 64 : 256; // WORKING_VALUE
+             for (int first=0;first<1024;first+=stride)
+             {
+diff --git a/game/Assets/_Project/World/Runtime/Procedural/KtlSurfaces.cs b/game/Assets/_Project/World/Runtime/Procedural/KtlSurfaces.cs
+index e85f0b0d3a..2a3b03c83b 100644
+--- a/game/Assets/_Project/World/Runtime/Procedural/KtlSurfaces.cs
++++ b/game/Assets/_Project/World/Runtime/Procedural/KtlSurfaces.cs
+@@ -103,6 +103,8 @@ namespace TileLab
+                     "primary" or "trunk" or "motorway" => 3.5f,
+                     "service" or "track" => 1.75f, _ => 3f };
+                 var side=new RoadJobs.Side { halfWidth=half,laneWidth=half,gravel=.75f,gravelGrade=-.05f };
++                var profiles=edge.TryGetValue("profiles_delta_cm",out var value) ? Arr(value) : null;
++                int segment=0;
+                 Vector2 a=default;
+                 for (int i=0;i<coords.Count;i++)
+                 {
+@@ -121,6 +123,14 @@ namespace TileLab
+                     var dir=(b-a).normalized;
+                     int steps=Mathf.CeilToInt((b-a).magnitude/2);
+                     Require(steps>0 && steps<2048);
++                    List<object> rows=null;
++                    if (profiles!=null)
++                    {
++                        Require(segment<profiles.Count);
++                        rows=Arr(profiles[segment++]);
++                        Require(rows.Count>=2 && rows.Count<=2048);
++                        steps=rows.Count-1;
++                    }
+                     var profile=new ContactStrip.Point[(steps+1)*5];
+                     var previous=new Vector3[5];
+                     var current=new Vector3[5];
+@@ -128,12 +138,36 @@ namespace TileLab
+                     {
+                         if (++stations%512==0) yield return null; // WORKING_VALUE
+                         var v=Vector2.Lerp(a,b,j/(float)steps);
++                        var row=rows==null ? null : Arr(rows[j]);
++                        Require(row==null || row.Count==5);
+                         var station=new RoadJobs.Station { axis=new Vector3(v.x,Height(v)+.08f,v.y),
+                             right=new Vector2(dir.y,-dir.x), left=side,rightSide=side };
+                         for (int k=0;k<5;k++)
+                         {
+-                            var p=RoadJobs.Sample(station,RoadJobs.Crown+(k==0 ? -3 : k==4 ? 3 : k-2)).position;
+-                            var q=new ContactStrip.Point(Mathf.RoundToInt(p.x*100),Mathf.RoundToInt(p.y*100),Mathf.RoundToInt(p.z*100));
++                            ContactStrip.Point q;
++                            if (row!=null)
++                            {
++                                var xyz=Arr(row[k]);
++                                Require(xyz.Count==3);
++                                int Code(int index)
++                                {
++                                    double n=Num(xyz[index]);
++                                    Require(n==Math.Truncate(n));
++                                    return checked((int)n);
++                                }
++                                var last=j==0 ? default(ContactStrip.Point) : profile[(j-1)*5+k];
++                                q=new ContactStrip.Point(checked(last.E+Code(0)),
++                                    checked(last.U+Code(1)),checked(last.N+Code(2)));
++                                Require(Mathf.Abs(q.Metres.y-station.axis.y)<100);
++                                // WORKING_VALUE bounds incl. miter and cm rounding.
++                                float limit=k==2 ? .02f : 6.5f;
++                                Require(Mathf.Abs(q.Metres.x-v.x)<=limit && Mathf.Abs(q.Metres.z-v.y)<=limit);
++                            }
++                            else
++                            {
++                                var p=RoadJobs.Sample(station,RoadJobs.Crown+(k==0 ? -3 : k==4 ? 3 : k-2)).position;
++                                q=new ContactStrip.Point(Mathf.RoundToInt(p.x*100),Mathf.RoundToInt(p.y*100),Mathf.RoundToInt(p.z*100));
++                            }
+                             profile[j*5+k]=q;
+                             current[k]=q.Metres;
+                             if (j>0 && k>0) (k==1 || k==4 ? gravel : pavement).Quad(
+@@ -144,6 +178,7 @@ namespace TileLab
+                     parts.Add(new ContactStrip.Part((ulong)parts.Count,0,profile));
+                     a=b;
+                 }
++                Require(profiles==null || segment==profiles.Count);
+             }
+             Require(parts.Count>0);
+             contact=new ContactStrip(parts.ToArray());
