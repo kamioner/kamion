@@ -9474,3 +9474,5 @@ Obejrzano zestawienia przed/po High. Win64 bez fioletu. Stary log Android X8000 
 Dalej pod heavy pwsh scripts/build-windows.ps1 -Regions 'knyszyn-w,tykocin' z tymczasową sondą.
 Tykocin High Win64 z sondą, kontakt 4,480863 m/s, pierwszy impuls 17624,74 Ns. Przywrócono VehicleBody.cs.
 Dalej pod heavy pwsh scripts/visual-qa.ps1 -Scene World_knyszyn-w_High -Tier High -Pc -BuildTarget Android -Lighting night -Cameras route-s1278
+Naprawiono X8000 dla _FAR_FACADE w podglądzie mobilnym D3D11. Wycinek nocny 327 → 0, clear/overcast po 0.
+Dalej pod heavy pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter ImportTests

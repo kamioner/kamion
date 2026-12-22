@@ -215,7 +215,13 @@ Shader "Kamion/World Surface"
                 float3 positionWS : TEXCOORD0;
                 half3 normalWS : TEXCOORD1;
                 half fogFactor : TEXCOORD2;
+            #if defined(_FAR_FACADE) && defined(SHADER_API_D3D11) && defined(SHADER_API_MOBILE)
+                // Android preview on D3D11: FXC X8000 with a min-precision interpolator.
+                // Casting masks.a in frag alone does not prevent the invalid bytecode.
+                float4 masks : TEXCOORD3;
+            #else
                 half4 masks : TEXCOORD3;
+            #endif
             #if defined(_ROOF_FELT)
                 float2 roofUV : TEXCOORD6;
             #endif
@@ -298,7 +304,7 @@ Shader "Kamion/World Surface"
             #if defined(_FAR_RING_CLIP)
                 if (KamionFarRingHidden(i.positionWS.xz, i.farOwner)) discard;   // ADR 0354
             #if defined(_FAR_FACADE)
-                if (i.masks.a < 0.05h && i.facade.y <= -99.5 && i.facade.x <= 0.005) discard;   // ADR 0351 addendum: wire faded out
+                if (i.masks.a < 0.05 && i.facade.y <= -99.5 && i.facade.x <= 0.005) discard;   // ADR 0351 addendum: wire faded out
             #endif
             #endif
                 half3 n = normalize(i.normalWS);
