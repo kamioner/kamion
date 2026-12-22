@@ -9246,3 +9246,5 @@ R16 zgodne dla 7 kafli po odtworzeniu DW676 i pobraniu Starosielc z artefaktów.
 Następnie: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-kafle-przebudowa12-s25\run.ps1 bialystok-porosly
 Porosły High 1994367 -> 1994992, Low 961764 -> 961788, drogi 51 -> 46, szwy FAIL 1 -> 0. Wynik izolowany, para w toku.
 Następnie: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-kafle-przebudowa12-s25\run.ps1 bialystok-starosielce-zachod
+bialystok-starosielce-zachod High 2305633 -> 2305431, Low 797855 -> 797378, drogi 33 -> 33, szwy FAIL 2 -> 0, HOLD=False.
+Nastepnie: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-kafle-przebudowa12-s25\run.ps1 bialystok-industrial-c
