@@ -9492,3 +9492,7 @@ Następny krok: git show f800ee3c19
 ### codex-limity-predkosci-s25
 Dwa przeciwne B-33 na w308701554 wewnątrz krawędzi. DW671 dw671-jezewo-02 ma dwa limity kierunkowe, brak zapisu w KRTG v2.
 Następny krok: Get-Content tools/worldgen/roadgraph.py
+
+### codex-limity-predkosci-s25 — graf i oznakowanie
+KRTG v4 i oba grafy odświeżone. Pileckiego 226,418 m między B-33, DW671 198,657 m z kierunkami. 25 testów OK.
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-limity-predkosci-s25
