@@ -9242,3 +9242,4 @@ Grajewo naprawa S25 | git merge main FF e3d5de7b13. Brak lokalnych WIP w reflogu
 Grajewo S25 | Kierunki pasów i strzałek w odwróconych łańcuchach, 5 PASS. Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 Grajewo S25 | 93 PASS. NMT 3/3 zgodne, QA dróg (bez instancji) 20 0/0, 22 2/0, 23 115/14. Następnie git diff -- Data/Regions/dk65-grajewo-23/overrides.yaml
 Grajewo S25 | Dwa authored_overrides, QA dróg ze streetscape_sources 23 113/12, na trasie 0 arrow_no_exit. Następnie Get-Content artifacts/codex-grajewo-naprawa-s25/corners23.txt
+Grajewo S25 | lanes_follow_width i promienie WORKING_VALUE, QA 23: 105/4. Wycofano nieskuteczny promień 22. Następnie Get-Content artifacts/codex-grajewo-naprawa-s25/hits23.txt
