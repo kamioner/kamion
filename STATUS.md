@@ -1,3 +1,13 @@
+## helium-ktl-reeksport7-s25 · Ponowny eksport 7 kafli KTL generatorem 2
+
+- Baza: `80f8bf67e4` (gałąź `helium-ktl-reeksport7-s25`). Bez Unity, `build_world`, zmian kodu produkcyjnego, `game/ProjectSettings/`, `game/Packages/`, `.asmdef`, `HANDOVER.md`, `Data/raw/derived` ani `Data/Regions/*/generated`.
+- Kopia zapasowa 7 starych plików `.ktl` (`generator=1`) + `manifest.json` zapisana i zweryfikowana SHA-256 (8/8) w `F:\kamion-archiwum\ktl-podlasie-bak-pre-helium-ktl-reeksport7-s25-20261222\`.
+- Ponownie wyeksportowano wszystkie **7/7** kafli z `helium-ktl-manifest-s25/reexport-gen1.txt` (`podlaskie-077-093`, `078-120`, `081-119`, `086-099`, `086-115`, `086-116`, `105-107`) istniejącym `tools/worldgen/ktl/export_batch.py:export_tile` (`generator=2`), atomowo podmieniono `.ktl` (`.ktl.tmp` → `replace`) oraz `manifest.json` pod `.ktl2-manifest.lock`. Pozostałe 4129 `.ktl`, `last-fill.json`, `last-run.json` i wcześniejsza kopia `manifest.json.bak-...` bez zmian.
+- Pełny audyt `F:\kamion-archiwum\ktl-podlasie\`: **`4136 / 4136` zgodnych z czytnikiem C#** (`KtlCatalog.cs` / `KtlPackage.cs`), `header_generator_counts: {"2": 4136}`, `errors: []`, `disk_minus_manifest: []`, `manifest_minus_disk: []`, `total_ktl_bytes: 3 184 494 734 B` (`-2 354 147 B`), `manifest.json` SHA-256 `2d77492e8a6c3a5d4b905c9f2b8acf7d9cf3029e5ec2890668ec57ed13d7a9aa` (diff semantyczny = dokładnie 7 wpisów). Wszystkie 7 reeksportowanych kafli przeszło pełne `schema.decode()` (LZ4).
+- Szwy: **13/13** granic KTL↔KTL (w tym `086-115 N ↔ 086-116` oraz `086-116 W ↔ 085-116 [fill=True]`): `max_abs_m = 0,0000 m`, `over_5cm = 0`, `nan = 0`. Dla 2 sąsiednich scen z `terrain_conformed.npy` pre-istniejący uskok bez zmiany (`086-099 E ↔ dw671-jezewo-01`: `0,4484 m` / 31 > 5 cm; `086-099 S ↔ s8-12`: `0,6659 m` / 17 > 5 cm). 12 pozostałych scen bez `derived` = `UNVERIFIED`.
+- Testy (`wgpy.cmd`, 1 proces): `test_ktl_export.py` + `test_budget_0221.py` + `test_typology_0238.py` + `test_world_v31.py` + `test_hero_bridge.py`: **95 passed in 89.78s**.
+- NASTĘPNY KROK dla lidera: `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\helium-ktl-reeksport7-s25\WYNIKI.md`
+
 ## helium-oferty-place2-s25 · Ostatnie brakujące place ofert etapów 3–5
 
 - Aktywne oferty: `5/13 → 5/13` (żadna nie aktywowana; `surveyAccepted: false` bez zmian dla etapów 3–6). Bez Unity, `build_world`, zmian `ProjectSettings/`, `Packages/`, `.asmdef`, `HANDOVER.md`, `Data/raw/derived`.
