@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-ktl-eksport-003-s25\tools\worldgen\ktl\check_offline.py", line 53, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-ktl-eksport-003-s25\tools\worldgen\ktl\check_offline.py", line 47, in main
+    row = check_tile(args.dir, tile)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-ktl-eksport-003-s25\tools\worldgen\ktl\check_offline.py", line 26, in check_tile
+    blob = path.read_bytes()
+           ^^^^^^^^^^^^^^^^^
+  File "C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'F:\\kamion-archiwum\\ktl-podlasie\\podlaskie-066-089.ktl'
