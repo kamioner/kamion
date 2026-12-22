@@ -922,13 +922,8 @@ namespace Game.World.Import
         public static Texture2D ImportTexture(RegionImporter.Result r, string png, bool clamp, bool linear = false)
         {
             string file = Path.GetFileName(png);
-            string dst = $"{r.Dir}/Textures/{file}";
-            string full = Path.Combine(EditorTools.ProjectRoot, dst);
-            if (!File.Exists(full) || !File.ReadAllBytes(full).SequenceEqual(File.ReadAllBytes(png)))
-            {
-                File.Copy(png, full, true);
-                AssetDatabase.ImportAsset(dst, ImportAssetOptions.ForceSynchronousImport);
-            }
+            bool fenceCoverage = Game.Rendering.FenceMeshCoverage.IsFenceMeshTexture(file) && FenceShaderOrNull() != null;
+            string dst = RegionImporter.SharedTexture(r, png, file, $"instance|{clamp}|{linear}|{fenceCoverage}");
             var ti = (TextureImporter)AssetImporter.GetAtPath(dst);
             bool alpha = !linear && (file.StartsWith("leaves_") || file.StartsWith("impostor_") || file.StartsWith("fence_") || file.StartsWith("dock_") || !file.StartsWith("bark_"));
             bool text = file.StartsWith("dock_") || file.Contains("-");   // sign faces (A-7, B-33_30, E-2_*) and dock numbers: legible
@@ -941,7 +936,6 @@ namespace Game.World.Import
             // mean alpha as coverage (sharp wires near, a ~15 % veil far). History: coverage-preserving mips + cutoff drew
             // a white moire lattice at 40 m on Low (review 0179, P11-094); plain mips + cutoff (ADR 0185) lost the mesh
             // from ~10 m (s20 lead, kwadrat-park-gate Low). Without the shader the old moire variant stays.
-            bool fenceCoverage = Game.Rendering.FenceMeshCoverage.IsFenceMeshTexture(file) && FenceShaderOrNull() != null;
             ti.mipMapsPreserveCoverage = Game.Rendering.FenceMeshCoverage.PreserveCoverageMips(file, alpha, fenceCoverage);
             if (fenceCoverage) ti.mipmapFilter = TextureImporterMipFilter.BoxFilter;   // no Kaiser ringing in the alpha
             ti.alphaTestReferenceValue = 0.5f;

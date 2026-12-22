@@ -19,7 +19,7 @@ namespace Game.World.Import
     /// material: "tiling_set" (calibrated albedo, world-planar or mesh UV), "modulation_set" (neutral map × manifest
     /// colour, mesh UV0 in metres), "decal_atlas" (oil). Layers: macro_variation (every material), asphalt_cracks_layer
     /// and asphalt_detail_photo (asphalt). Unknown sets fall back to the previous Kamion/World Surface path.
-    /// Textures are copied into Assets/_Generated/World/&lt;id&gt;/Textures/PBR/ (gitignored) with ASTC per the spec
+    /// Textures are copied into Assets/_Generated/World/_Shared/&lt;hash&gt;/Textures/ (gitignored) with ASTC per the spec
     /// (tier -materialTier, default Medium: 1024 px for 4 m tiles = 3.9 mm/texel).
     /// </summary>
     public static class WorldPbrMaterials
@@ -703,17 +703,6 @@ namespace Game.World.Import
             if (s_Tex.TryGetValue(key, out var cached)) return cached;
             string src = Path.Combine(SetRoot, dir, file);
             if (!File.Exists(src)) return null;
-            string dstDir = $"{r.Dir}/Textures/PBR/{setName}";
-            Directory.CreateDirectory(Path.Combine(EditorTools.ProjectRoot, dstDir));
-            string dst = $"{dstDir}/{file}";
-            string full = Path.Combine(EditorTools.ProjectRoot, dst);
-            bool copy = !File.Exists(full) || new FileInfo(full).Length != new FileInfo(src).Length || !File.ReadAllBytes(full).SequenceEqual(File.ReadAllBytes(src));
-            if (copy)
-            {
-                File.Copy(src, full, true);
-                AssetDatabase.ImportAsset(dst, ImportAssetOptions.ForceSynchronousImport);
-            }
-            var ti = (TextureImporter)AssetImporter.GetAtPath(dst);
             bool normal = slot == "_NormalMap" || file.Contains("Normal");
             bool srgb = slot == "_BaseMap" && !file.Contains("_Mask") && !file.Contains("macro");
             bool var = file.EndsWith("_Var.png");
@@ -742,7 +731,9 @@ namespace Game.World.Import
             // filtered mips and trilinear filtering, so soil coverage and albedo are filtered alike.
             bool grassVar = var && GrassSoilSet(setName);
             string sig = $"pbr3|{normal}|{srgb}|{var}|{hasAlpha}|{maxRes}|{astc}|{apkMax}" + (grassVar ? "|grassVarMips" : "");
-            if (copy || ti.userData != sig)
+            string dst = RegionImporter.SharedTexture(r, src, file, sig);
+            var ti = (TextureImporter)AssetImporter.GetAtPath(dst);
+            if (ti.userData != sig)
             {
                 ti.textureType = normal ? TextureImporterType.NormalMap : TextureImporterType.Default;
                 ti.sRGBTexture = srgb;
@@ -765,7 +756,11 @@ namespace Game.World.Import
             }
             var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(dst);
             s_Tex[key] = tex;
-            if (tex != null && !var) Imported.Add(tex);
+            if (tex != null && !var)
+            {
+                Imported.Add(tex);
+                r.PbrTextures.Add(tex);
+            }
             return tex;
         }
 
