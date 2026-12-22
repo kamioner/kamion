@@ -9454,3 +9454,5 @@ codex-ktl-q10-odbior-s25 | GIS cztery budżety 77/77 (65,71 s), budgets.txt. KTL
 Dalej: pwsh artifacts/codex-ktl-q10-odbior-s25/lab.ps1
 codex-ktl-q10-odbior-s25 | Pierwsza próba F: bez nakładek Q9 w archive-only. Edit 58/69 Play 15/23. DW678 500/1024 >2 cm, photos exit 2. Build 0, slot zwolniony. delta.txt wykazał różnice Q5/Q7 poza reexport67.
 Dalej: scripts/cli-jobs/wgpy.cmd artifacts/codex-ktl-q10-odbior-s25/stage.py
+codex-ktl-q10-odbior-s25 | Migawka końcowa 4036/4036, 67/67 nowych, 8 innych SHA z nakładek Q9. 7d7503023fe50fd3f9054bd6d7823ca35db3098daf12d6cdc180623496f607f5.
+Dalej: pwsh artifacts/codex-ktl-q10-odbior-s25/recheck.ps1 -from 3
