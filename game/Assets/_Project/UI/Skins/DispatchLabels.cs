@@ -35,7 +35,7 @@ namespace Game.UI.Skins
         static readonly System.Globalization.CultureInfo Polish = System.Globalization.CultureInfo.GetCultureInfo("pl-PL");
 
         public static string Line(System.Guid id, decimal payment, decimal balance, string course = null) =>
-            "Pokwitowanie " + (string.IsNullOrWhiteSpace(course) ? id.ToString("N")[..8] : course) + "\nWypłacono " + payment.ToString("N2", Polish) +
+            "Pokwitowanie " + (string.IsNullOrWhiteSpace(course) ? id.ToString("N") : course) + "\nWypłacono " + payment.ToString("N2", Polish) +
             " PLN    Saldo " + balance.ToString("N2", Polish) + " PLN";
     }
 }
