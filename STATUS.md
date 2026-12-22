@@ -9348,3 +9348,6 @@ Dalej: rg 'SetWeights|CoverMaterial' game/Assets/_Project/World/Runtime/Procedur
 
 Q10-02 | Publikacja NMT z RGB Q9, kodami upraw i miedzy oraz materiałem Resources/Q10Field. Specjalne przejścia scen bez zmian.
 Dalej: pwsh ../../../artifacts/codex-ktl-q10-02-s25/Q10FieldCompile.ps1
+
+Q10-02 | C# player/editor/testy i DXC VS/PS OK. PrepareCover RGB zgodne na 4 kaflach, tagi 0/2048 różnic. Wzorzec UV i rzędów PASS. GIS 77/77. PlayMode poszerzony o zasoby i fazy.
+Dalej: git diff --check bd9d38dba0 HEAD

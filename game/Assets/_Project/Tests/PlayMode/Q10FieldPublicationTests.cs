@@ -14,6 +14,9 @@ namespace Game.Tests
         {
             string dir = System.Environment.GetEnvironmentVariable("KTL_INPUT")
                 ?? @"F:\kamion-archiwum\ktl-podlasie";
+            var template = Resources.Load<Material>("Q10Field");
+            Assert.IsTrue(template && template.shader.isSupported);
+            Assert.AreEqual("TileLab/Q10Field", template.shader.name);
             foreach (string suffix in new[] { "109-078", "110-078", "109-078" })
             {
                 string id = "podlaskie-" + suffix;
@@ -44,6 +47,20 @@ namespace Game.Tests
                         var m = renderer.sharedMaterial;
                         if (!m || m.name != "NMT") continue;
                         if (cover) Assert.AreSame(cover, m.mainTexture, id);
+                        Assert.AreSame(template.shader, m.shader);
+                        foreach (var key in new[] { "_Q10Grass", "_Q10Macro" })
+                        {
+                            var texture = m.GetTexture(key);
+                            Assert.IsTrue(texture != null);
+                            Assert.AreSame(template.GetTexture(key), texture);
+                            Assert.AreEqual(key.Replace("_Q10", "T_World_"), texture.name);
+                        }
+                        long e = System.BitConverter.ToInt64(bytes, 24) + 102400;
+                        long n = System.BitConverter.ToInt64(bytes, 32) + 102400;
+                        Assert.AreEqual(new Vector4(e % 700 * .01f, n % 700 * .01f,
+                            e % 5300 * .01f, n % 5300 * .01f), m.GetVector("_Q10Phase"));
+                        Assert.AreEqual(new Vector4(e % 204800 * .01f, n % 204800 * .01f, 0, 0),
+                            m.GetVector("_Q10Rows"));
                         terrain = m;
                         cover = m.mainTexture;
                         Assert.AreEqual("KTL cover", cover.name);
