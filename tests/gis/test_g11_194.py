@@ -46,7 +46,13 @@ def test_graph_line_endings(anchor):
     graph, _ = anchor
     wave.anchor_files("test", verify=True)
     graph.write_bytes(GRAPH.replace(b"\n", b"\r\n"))
+    # CRLF is normalized before hashing (ADR 0173, wave_preflight.anchor_files), so verify must still pass...
     wave.anchor_files("test", verify=True)
+    # ...and a positive control: verification is really active here, a content change must be rejected.
+    # Without this, a no-op verify would let this test pass vacuously.
+    graph.write_bytes(GRAPH.replace(b"2", b"3"))
+    with pytest.raises(ValueError, match="GLB z innego grafu"):
+        wave.anchor_files("test", verify=True)
 
 
 def test_graph_value_changed(anchor):
