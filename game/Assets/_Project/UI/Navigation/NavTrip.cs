@@ -578,7 +578,10 @@ namespace Game.UI.Navigation
                     int pointBase = b - (b > 0 && p.Count > 0 && (p.Points[0] + off - c.Points[b - 1]).sqrMagnitude < 1e-4f ? 1 : 0);
                     int pt = Mathf.Clamp(pointBase + p.ManPoint[k], 0, c.Count - 1);
                     ushort mn = p.ManName[k] < leg.NameMap.Length ? leg.NameMap[p.ManName[k]] : (ushort)0;
-                    c.AddManeuver(pt, p.ManType[k], p.ManTurn[k], p.ManExit[k], mn, -1);
+                    // ManIn is a directed edge of THIS leg's graph. MiniMap draws lanes from the current tile graph,
+                    // so only the current leg may keep its incoming edge; later legs stay -1 (no empty lane bar).
+                    int inDir = (Current >= 0 && i == Current) ? p.ManIn[k] : -1;
+                    c.AddManeuver(pt, p.ManType[k], p.ManTurn[k], p.ManExit[k], mn, inDir);
                     int m = c.ManCount - 1;
                     c.ManEndPoint[m] = Mathf.Clamp(pointBase + p.ManEndPoint[k], 0, c.Count - 1);
                     c.ManLaneCount[m] = p.ManLaneCount[k]; c.ManLaneCls[m] = p.ManLaneCls[k];

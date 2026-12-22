@@ -286,9 +286,10 @@ namespace Game.UI.Navigation
             float x, float y, float w, float h, in DisplayPalette.Nav pal)
         {
             if (count <= 0 || laneSrc < 0 || g == null) return;
+            int e = laneSrc >> 1;
+            if (g.EdgeLaneStart == null || (uint)e >= (uint)g.EdgeCount || e + 1 >= g.EdgeLaneStart.Length) return;
             d.Rect(x, y, w, h, pal.Box);
             float cw = w / count;
-            int e = laneSrc >> 1;
             bool rev = RouteGraph.Reversed(laneSrc);
             Color32 dim = DisplayPalette.Scale(pal.BoxText, 0.3f);
             for (int i = 0; i < count; i++)

@@ -130,5 +130,49 @@ namespace NavRunner.Tests
             }
             Assert.True(spoken > 0, "re-planned current leg must be allowed to announce again");
         }
+
+        [Fact]
+        public void Compose_CopiesManInForCurrentLeg()
+        {
+            string tripsFile = Path.Combine(Application.dataPath, "_Project", "Gameplay", "Resources", "Nav", "nav_trips.json");
+            var data = JsonUtility.FromJson<NavTripsData>(File.ReadAllText(tripsFile)).Find("tykocin");
+            var trip = new NavTrip(data, Anchor);
+            trip.SetCurrent("bialystok-industrial-c");
+            var start = new Vector2(729.5f, -395.7f);
+            while (!trip.StepPlan(start, -152f)) { }
+            Assert.False(trip.Failed, trip.FailReason);
+            var origin = Anchor("bialystok-industrial-c");
+            trip.Compose(origin.x, origin.y);
+
+            var c = trip.Combined;
+            var leg = trip.Legs[trip.Current];
+            int copied = 0, laterNeg = 0, laterAny = 0;
+            int m = 0;
+            for (int i = trip.Current; i < trip.Legs.Length; i++)
+            {
+                var p = trip.Legs[i].Path;
+                bool last = i == trip.Legs.Length - 1;
+                for (int k = 0; k < p.ManCount; k++)
+                {
+                    if (p.ManType[k] == Maneuver.Arrive && !last) continue;
+                    Assert.True(m < c.ManCount);
+                    if (i == trip.Current)
+                    {
+                        Assert.Equal(p.ManIn[k], c.ManIn[m]);
+                        if (c.ManIn[m] >= 0) copied++;
+                    }
+                    else
+                    {
+                        laterAny++;
+                        Assert.True(c.ManIn[m] < 0, "later-tile manoeuvre must not point at a foreign graph edge");
+                        if (c.ManIn[m] < 0) laterNeg++;
+                    }
+                    m++;
+                }
+            }
+            Assert.True(copied > 0, "current leg of tykocin should keep at least one incoming edge for the lane bar");
+            Assert.True(laterAny > 0 && laterNeg == laterAny);
+            Assert.True(leg.Path.ManCount > 0);
+        }
     }
 }

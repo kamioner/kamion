@@ -1,3 +1,8 @@
+## grok-kod-gps-s25 · Pasek pasów na trasie wielokafelkowej
+
+- P1: `Compose` zerował `ManIn` (`-1`), a kopiowało liczbę pasów — HUD rezerwował pusty pasek. Bieżący odcinek zachowuje `ManIn`; dalsze kafle zostają `-1`. MiniMap wymaga `NextLaneSrc >= 0`; `LaneBar` sprawdza zakres krawędzi. Test `Compose_CopiesManInForCurrentLeg`. nav-runner trip+compose: **5 PASS**. HUD w playerze: `UNVERIFIED` (bez Unity).
+- NASTĘPNY KROK: dalszy przegląd reroute / ronda / zakazy / cisza — bez Unity.
+
 ## grok-kod-gps-s25 · Compose nie powtarza komunikatu GPS
 
 - P1: `NavTrip.Compose` podbijał `Combined.Version`, a `NavVoiceDriver` resetował progi — po złożeniu trasy to samo zdanie padało drugi raz (diagnostyka tykocin: `spokenAgain=5`). `PlanVersion` rośnie tylko przy nowym planie; Compose przy tym samym manewrze zostawia wypowiedziane progi. Testy `Compose_DoesNotRepeatTheSameAnnouncement`, `ReplanCurrentLeg_Compose_AllowsTheAnnouncementAgain`. nav-runner compose+głos: **3 PASS**.
