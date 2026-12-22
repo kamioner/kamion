@@ -141,19 +141,21 @@ namespace TileLab
         const string CanopyFile = "forest_canopy_mixed.png";
         const int Repeat = 24;
         static Color32[] canopy;
+        static Color32[] DecodeCanopy(byte[] bytes)
+        {
+            Require(bytes.Length==Repeat*Repeat*4);
+            var colors=new Color32[Repeat*Repeat];
+            for(int i=0;i<colors.Length;i++)
+                colors[i]=new Color32(bytes[4*i],bytes[4*i+1],bytes[4*i+2],255);
+            return colors;
+        }
+
         internal static Color32[] Canopy()
         {
             if (canopy != null) return canopy;
             string path=Path.Combine(Vegetation,CanopyFile);
             if (!Application.isEditor && File.Exists(path+".rgba"))
-            {
-                var bytes=File.ReadAllBytes(path+".rgba");
-                Require(bytes.Length==Repeat*Repeat*4);
-                var colors=new Color32[Repeat*Repeat];
-                for(int i=0;i<colors.Length;i++)
-                    colors[i]=new Color32(bytes[4*i],bytes[4*i+1],bytes[4*i+2],255);
-                return canopy=colors;
-            }
+                return canopy=DecodeCanopy(File.ReadAllBytes(path+".rgba"));
             if (!File.Exists(path)) return null;
             var tex=new Texture2D(2,2,TextureFormat.RGBA32,true);
             try

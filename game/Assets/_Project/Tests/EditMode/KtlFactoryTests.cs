@@ -32,6 +32,36 @@ namespace Game.Tests
             Assert.AreEqual(edge[2048],pixels[0]);
             Assert.AreEqual(edge[1023],pixels[1023]);
         }
+
+        [Test]
+        public void BakedCanopyCannotEraseBorder()
+        {
+            var decode=Type.GetType("TileLab.KtlRoot, TileLab",true).GetMethod("DecodeCanopy",
+                System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static);
+            var bytes=new byte[24*24*4];
+            bytes[0]=91;
+            var colors=(UnityEngine.Color32[])decode.Invoke(null,new object[]{bytes});
+            Assert.AreEqual(91,colors[0].r);
+            foreach(var pixel in colors) Assert.AreEqual(255,pixel.a);
+            var error=Assert.Throws<System.Reflection.TargetInvocationException>(
+                ()=>decode.Invoke(null,new object[]{new byte[bytes.Length-1]}));
+            Assert.IsInstanceOf<InvalidDataException>(error.InnerException);
+        }
+
+        [Test]
+        public void PartiallyDecodedTileClosesOnlyOpenedReaders()
+        {
+            var type=Type.GetType("TileLab.KtlRoot+Prepared, TileLab",true);
+            var partial=System.Runtime.Serialization.FormatterServices.GetUninitializedObject(type);
+            using var cover=new MemoryStream();
+            using var buildings=new MemoryStream();
+            type.GetField("cover").SetValue(partial,new BinaryReader(cover));
+            type.GetField("buildings").SetValue(partial,new BinaryReader(buildings));
+            type.GetMethod("ReleaseReaders").Invoke(partial,null);
+            Assert.IsFalse(cover.CanRead);
+            Assert.IsFalse(buildings.CanRead);
+        }
+
         [Test]
         public void GroundWeightsAreBoundedAndMonotone()
         {

@@ -279,23 +279,33 @@ namespace TileLab
         {
             using var stop=new CancellationTokenSource();
             var token=stop.Token;
+            // Resolve Unity paths on the main thread. The player bake is plain RGBA.
+            string bake=!Application.isEditor && canopy==null
+                ? Path.Combine(Vegetation,CanopyFile+".rgba") : null;
             var decode=Task.Run(()=>{
+                if(bake!=null && File.Exists(bake))
+                    Interlocked.CompareExchange(ref canopy,DecodeCanopy(File.ReadAllBytes(bake)),null);
 #if ENABLE_MONO && !UNITY_EDITOR
                 CompilePublishers();
 #endif
                 return new Prepared(id,bytes,token);
             },token);
+            bool handedOff=false;
             try
             {
                 while (!decode.IsCompleted) yield return null;
                 using var stages=PublishTile(id,decode.GetAwaiter().GetResult(),true);
+                handedOff=true;
                 while (stages.MoveNext()) yield return stages.Current;
             }
             finally
             {
                 stop.Cancel();
-                if (!decode.IsCompletedSuccessfully)
-                    _=decode.ContinueWith(t=>{ _=t.Exception; }, TaskScheduler.Default);
+                if (!handedOff)
+                    _=decode.ContinueWith(t=>{
+                        if(t.IsCompletedSuccessfully) t.Result.ReleaseReaders();
+                        else _=t.Exception;
+                    }, TaskScheduler.Default);
             }
         }
 

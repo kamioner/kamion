@@ -9472,3 +9472,5 @@ codex-ktl-q10-odbior-s25 | Test GUID OK, sześć programów offline zakończonyc
 Dalej: & ./artifacts/codex-ktl-q10-odbior-s25/full.ps1 q9,q10,p1,c1,p23,c2,c3,p4,c4,p56,c5,c6
 codex-ktl-q10-odbior-s25 | Pełne przebiegi Q9/Q10 i 6 kart względem rodziców. cost.csv: +6,816 MiB, 04 +17,074, 06 +33,906. URP/Lit Asphalt i Gravel OK. 70 par Probe i 98 par edytora obejrzane na planszach.
 Dalej: dotnet run --project tests/ktl/seams -- artifacts/codex-ktl-q9-10-s25/samples artifacts/codex-ktl-q10-odbior-s25/input
+codex-ktl-q10-odbior-s25 | Q9-10 52/52, Q9-14 15497 właścicieli, Q9-16 130/130 ID. N7 odrzucone dla obu importów (512 terrain). N5 odczyt RGBA podczas dekodowania, N9 obsługa anulowania. Testy N6 i N9 oraz gradientów N2. Roslyn OK.
+Dalej: & ./artifacts/codex-ktl-q10-odbior-s25/final.ps1 q10
