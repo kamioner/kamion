@@ -9369,3 +9369,6 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 Odbiór3. Po prywatnym imporcie cel GPS osiągnięty, postój na zamkniętej bramie (drive16). Dodano open_sliding_gate, otwór z projekcji 6,813 m, jazda po tej zmianie UNVERIFIED. Wycofano sondy gracza.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+Odbiór3. GIS 77/77. DrivingLab High clear/overcast po zmianach po 59 PNG, obejrzane zestawienia.
+Następny krok: pwsh scripts/test.ps1 -BuildTarget Win64
