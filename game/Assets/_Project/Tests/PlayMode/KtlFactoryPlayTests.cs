@@ -171,6 +171,7 @@ namespace Game.Tests
             var catalog=new KtlCatalog(dir);
             var library=Resources.Load<WorldInstanceSet>("KtlTrees");
             Assert.NotNull(library,"Run TileLab.LabBuild.BakeTrees after importing both High scenes");
+            var embedM=System.Type.GetType("TileLab.Q10ForestMath, TileLab",true).GetMethod("EmbedM").CreateDelegate(typeof(System.Func<float,float>)) as System.Func<float,float>;
             foreach (var (suffix,count) in new[]{("095-140",207179),("096-142",207120),("101-139",206238)})
             {
                 string id="podlaskie-"+suffix;
@@ -178,15 +179,42 @@ namespace Game.Tests
                 try
                 {
                     var set=go.GetComponent<WorldInstances>().set;
-                    Assert.AreEqual(count,set.matrices.Length);
+                    var root=go.GetComponent("KtlRoot");
+                    int Count(string field) => (int)root.GetType().GetField("Q10Forest"+field).GetValue(root);
+                    Assert.AreEqual(count,Count("Candidates"),id);
+                    var trunks=new System.Collections.Generic.List<Matrix4x4>(count);
                     var positions=new System.Collections.Generic.HashSet<(float,float)>();
-                    foreach (var m in set.matrices)
-                        if (!positions.Add((m.m03,m.m23))) Assert.Fail("Duplicate trunk");
+                    var layers=new System.Collections.Generic.Dictionary<string,int>();
+                    foreach (var run in set.runs)
+                    {
+                        string name=set.prototypes[run.prototype].name;
+                        if (name is "tree_shrub_q10" or "tree_floor_q10" or "tree_q10_bark")
+                        {
+                            layers.TryGetValue(name,out int previous);
+                            layers[name]=previous+run.count;
+                            continue;
+                        }
+                        for (int k=0;k<run.count;k++)
+                        {
+                            var m=set.matrices[run.start+k];
+                            if (!positions.Add((m.m03,m.m23))) Assert.Fail("Duplicate trunk");
+                            trunks.Add(m);
+                        }
+                    }
+                    Assert.AreEqual(Count("Canopy"),trunks.Count);
+                    Assert.Greater(trunks.Count,0);
+                    foreach (var (name,field) in new[]{("tree_shrub_q10","Shrubs"),("tree_floor_q10","Tufts"),("tree_q10_bark","Bark")})
+                    {
+                        layers.TryGetValue(name,out int actual);
+                        Assert.AreEqual(Count(field),actual,name);
+                    }
+                    int total=trunks.Count+Count("Shrubs")+Count("Tufts")+Count("Bark");
+                    Assert.AreEqual(total,set.matrices.Length);
                     Physics.SyncTransforms();
                     // WORKING_VALUE sampling stride and 1 cm tolerance for collider floats.
-                    for (int i=0;i<count;i+=1021)
+                    for (int i=0;i<trunks.Count;i+=1021)
                     {
-                        var m=set.matrices[i];
+                        var m=trunks[i];
                         // Measure the Q10 slope independently on the terrain, including strip boundaries.
                         float Ground(float x, float z)
                         {
@@ -201,13 +229,22 @@ namespace Game.Tests
                         float z0=Mathf.Max(-1023,m.m23-2), z1=Mathf.Min(1023,m.m23+2);
                         float dx=(Ground(x1,m.m23)-Ground(x0,m.m23))/(x1-x0);
                         float dz=(Ground(m.m03,z1)-Ground(m.m03,z0))/(z1-z0);
-                        float embed=Q10ForestMath.EmbedM(Mathf.Sqrt(dx*dx+dz*dz));
+                        float embed=embedM(Mathf.Sqrt(dx*dx+dz*dz));
                         Assert.AreEqual(Ground(m.m03,m.m23),m.m13+embed,.01f,$"{id} trunk {i}");
                     }
                     foreach (var p in set.prototypes)
                     {
+                        // Q10 adds single-mesh ground layers to the baked tree library.
+                        if (p.name is "tree_shrub_q10" or "tree_floor_q10" or "tree_q10_bark")
+                        {
+                            Assert.AreEqual(1,p.lods.Length,p.name);
+                            Assert.IsTrue(p.lods[0],p.name);
+                            Assert.Greater(p.lodEndM[0],0,p.name);
+                            Assert.IsTrue(set.materials[p.materialStart[0]],p.name);
+                            continue;
+                        }
                         var scene=System.Array.Find(library.prototypes,t=>t.name==p.name);
-                        Assert.NotNull(scene);
+                        Assert.NotNull(scene,p.name);
                         Assert.AreEqual(3,p.lods.Length);
                         for (int l=0;l<3;l++)
                         {
@@ -220,10 +257,10 @@ namespace Game.Tests
                     }
                     int covered=0;
                     foreach (var run in set.runs) { Assert.AreEqual(covered,run.start); covered+=run.count; }
-                    Assert.AreEqual(count,covered);
+                    Assert.AreEqual(total,covered);
                     yield return null;
                     Assert.AreSame(set,go.GetComponent<WorldInstances>().set);
-                    Assert.AreEqual(count,set.matrices.Length);
+                    Assert.AreEqual(total,set.matrices.Length);
                 }
                 finally { Object.Destroy(go); }
                 yield return null;
