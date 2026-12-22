@@ -9452,3 +9452,5 @@ codex-ktl-q10-odbior-s25 | Roslyn player/editor i testy Q10 OK po poprawkach kom
 Dalej: scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 codex-ktl-q10-odbior-s25 | GIS cztery budżety 77/77 (65,71 s), budgets.txt. KTL tylko lab.
 Dalej: pwsh artifacts/codex-ktl-q10-odbior-s25/lab.ps1
+codex-ktl-q10-odbior-s25 | Pierwsza próba F: bez nakładek Q9 w archive-only. Edit 58/69 Play 15/23. DW678 500/1024 >2 cm, photos exit 2. Build 0, slot zwolniony. delta.txt wykazał różnice Q5/Q7 poza reexport67.
+Dalej: scripts/cli-jobs/wgpy.cmd artifacts/codex-ktl-q10-odbior-s25/stage.py
