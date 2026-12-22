@@ -1,7 +1,8 @@
 ## grok-kod-hamulce-s25 · Przegląd napędu, skrzyni, hamulców i retardera
 
 - Potwierdzone sondą .NET: D→R przy 15 m/s zostawia bieg 8; po zejściu do 0,4 m/s stare R wchodziło jako bieg −1. Poprawka B-512 w `AmtController`: odmowa przeciwnego kierunku przy |v|≥1 m/s zostaje po zatrzymaniu, aż selektor zejdzie z tego żądania. `AmtSelectorTests` + `AmtClutchTests`: 14/14. N→D przy 15 m/s nadal zostawia bieg 0.
-- NASTĘPNY KROK: przyjąć N→D w ruchu do przodu i dobrać bieg do prędkości, potem `dotnet test tools/physics-runner/Tests/Tests.csproj -c Release --filter FullyQualifiedName~AmtSelectorTests`
+- N→D przy 15 m/s: przed poprawką bieg 0, po poprawce bieg 10 / Launch. N→R przy −8 m/s zostaje na N (jeden bieg wsteczny). Testy silnika/AMT/pneumatyki/retardera/selektora: 49/49. Raport: `artifacts/grok-kod-hamulce-s25/WYNIKI.md`.
+- NASTĘPNY KROK dla lidera: `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\grok-kod-hamulce-s25\WYNIKI.md`
 
 ## grok-sterownik-ronda-s25 · Zjazd automatu na rondzie dw678-01
 

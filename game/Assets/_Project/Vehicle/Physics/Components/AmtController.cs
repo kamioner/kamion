@@ -178,7 +178,13 @@ namespace Game.Vehicle.Physics
                 else
                 {
                     bool slow = Math.Abs(vehicleSpeed) < SelectorEngageSpeed;
-                    if (input.Selector == GearSelector.Neutral || slow)
+                    // From Neutral, Drive is allowed while rolling forward so an accidental N does not
+                    // leave the truck without a gear until walking pace. Reverse stays gated: the single
+                    // reverse ratio would over-rev if engaged well above walking pace.
+                    bool rollingDrive = input.Selector == GearSelector.Drive
+                        && _lastSelector == GearSelector.Neutral
+                        && vehicleSpeed >= -SelectorEngageSpeed;
+                    if (input.Selector == GearSelector.Neutral || slow || rollingDrive)
                     {
                         LastShiftRejection = ShiftRejection.None;
                         Gear = 0; State = AmtState.Idle; ClutchCommand = 0; _lastSelector = input.Selector;
@@ -245,7 +251,14 @@ namespace Game.Vehicle.Physics
                         launch = _manualGear;
                     }
                     else launch = ChooseLaunchGear(massKg, gradeSin, wheelRadius, engine.FullLoadTorque(Def.launchRpmFull * MathUtil.RpmToRadS));
-                    if (Math.Abs(vehicleSpeed) < 2.0 || Gear == 0) Gear = launch;
+                    if (!reverse && Gear == 0 && Math.Abs(vehicleSpeed) >= 2.0)
+                    {
+                        // Re-engaging Drive from Neutral at road speed: a launch gear would over-rev.
+                        int road = GearForRoadSpeed(drivelineOmega, ebMode, engine);
+                        if (road > 0) { Gear = road; _manualGear = road; }
+                        else Gear = launch;
+                    }
+                    else if (Math.Abs(vehicleSpeed) < 2.0 || Gear == 0) Gear = launch;
                     if (throttle > 0.02 && !engine.Stalled) State = AmtState.Launch;
                     else if (!reverse && Gear > 0 && Math.Abs(vehicleSpeed) >= 2.0 && input.Brake < 0.05 && !AbsActive)
                     {
@@ -534,6 +547,23 @@ namespace Game.Vehicle.Physics
         {
             ClutchEnergyJ += slipPowerW * dt;
             ClutchTempC += (slipPowerW / Def.clutchHeatCapacity - (ClutchTempC - ambientC) / Def.clutchCoolingTimeConstant) * dt;
+        }
+
+        /// <summary>Road gear for a rolling engagement: comfort window first, otherwise the highest gear under max rpm.</summary>
+        int GearForRoadSpeed(double drivelineOmega, bool ebMode, Engine engine)
+        {
+            double minRpm = ebMode ? Def.engineBrakeDownshiftRpm : Def.downshiftRpmLight + 150;
+            double maxRpm = ebMode ? Def.engineBrakeUpshiftRpm : Def.upshiftRpmFull;
+            int g = BestGearForSpeed(drivelineOmega, minRpm, maxRpm);
+            if (g > 0) return g;
+            int best = 0;
+            for (int i = 1; i <= Def.ForwardGearCount; i++)
+            {
+                double rpm = Math.Abs(GearRatio(i) * _finalDrive * drivelineOmega) * MathUtil.RadSToRpm;
+                if (rpm <= engine.Def.maxRpm) best = i;
+                else break;
+            }
+            return best;
         }
 
         public int BestGearForSpeed(double drivelineOmega, double minRpm) => BestGearForSpeed(drivelineOmega, minRpm, Def.upshiftRpmFull);

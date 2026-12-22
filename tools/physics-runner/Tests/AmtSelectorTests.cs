@@ -19,6 +19,56 @@ namespace PhysicsRunner.Tests
         }
 
         [Fact]
+        public void NeutralThenDrive_WhileRollingForward_ReengagesARoadGear()
+        {
+            var m = NewModel();
+            var amt = m.Amt;
+            var e = m.Engine;
+            amt.ForceState(8, true);
+            e.Omega = 1400 * MathUtil.RpmToRadS;
+            const double v = 15.0;
+
+            Step(amt, e, m, new DriverInput { Selector = GearSelector.Drive, Throttle = 0.2 }, v);
+            Step(amt, e, m, new DriverInput { Selector = GearSelector.Neutral }, v);
+            Assert.Equal(0, amt.Gear);
+
+            Step(amt, e, m, new DriverInput { Selector = GearSelector.Drive, Throttle = 0 }, v, 20);
+            Assert.True(amt.Gear > amt.Def.maxLaunchGear,
+                $"rolling re-engage picked gear {amt.Gear}; launch gears would over-rev at {v} m/s");
+            Assert.NotEqual(AmtState.Idle, amt.State);
+        }
+
+        [Fact]
+        public void NeutralThenDrive_WithThrottle_DoesNotLaunchInALowGearAtSpeed()
+        {
+            var m = NewModel();
+            var amt = m.Amt;
+            var e = m.Engine;
+            amt.ForceState(8, true);
+            e.Omega = 1400 * MathUtil.RpmToRadS;
+            const double v = 15.0;
+
+            Step(amt, e, m, new DriverInput { Selector = GearSelector.Neutral }, v);
+            Step(amt, e, m, new DriverInput { Selector = GearSelector.Drive, Throttle = 0.5 }, v, 5);
+            Assert.True(amt.Gear > amt.Def.maxLaunchGear,
+                $"throttle re-engage picked gear {amt.Gear} at {v} m/s");
+        }
+
+        [Fact]
+        public void NeutralThenDrive_WhileRollingBackward_StaysNeutral()
+        {
+            var m = NewModel();
+            var amt = m.Amt;
+            var e = m.Engine;
+            amt.ForceState(-1, true);
+            e.Omega = 1200 * MathUtil.RpmToRadS;
+
+            Step(amt, e, m, new DriverInput { Selector = GearSelector.Neutral }, -8.0);
+            Step(amt, e, m, new DriverInput { Selector = GearSelector.Drive }, -8.0, 10);
+            Assert.Equal(0, amt.Gear);
+        }
+
+        [Fact]
         public void ReverseRequestAtSpeed_IsIgnored_AndDoesNotEngageAfterStop()
         {
             var m = NewModel();
