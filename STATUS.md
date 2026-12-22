@@ -9516,3 +9516,5 @@ DW669. Włączono main 1493d85596, odbiór3 nadal bez raportu. Test na kopii.
 Następny krok — cmd /c ../../../scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/seams.py --tiles dw669-bacieczki,dw669-starosielce,dw669-paderewskiego,dw669-wiadukt
 DW669. 8 szwów bez FAIL i uwag, budżety 77/77. 3bf04b4aab nadal poza main.
 Następny krok — git diff main 3bf04b4aab -- game/Assets/_Project/World/Runtime/Streaming/EdgeClosureRules.cs
+DW669. Wstrzymano publikację i player do integracji ronda i rozstrzygnięcia 38 linii różnicy Wiaduktu. SHA 560/560, wejścia 9/12 → 12/12, raport artifacts/codex-dw669-publikacja-s25/WYNIKI.md.
+Następny krok — git diff main codex-petla-odbior3-s25 -- Data/Regions/dw669-wiadukt/overrides.yaml game/Assets/_Project/World/Runtime/Streaming/EdgeClosureRules.cs
