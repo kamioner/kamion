@@ -89,6 +89,9 @@ def test_local_source_coverage():
     available = set()
     for pattern in ("gugik-nmt-*.json", "gugik-orto-*-rgb-0p25-*.json"):
         for path in manifests.glob(pattern):
+            # KTL raw ASC/XYZ manifests use a different schema without 1:5000 sheet godlo.
+            if path.name.startswith("gugik-nmt-ktl-"):
+                continue
             manifest = read_json(path)
             available.update((manifest["product"], f["godlo"]) for f in manifest["files"])
     assert {(r["produkt"], r["godło_1_5000"]) for r in sheets} <= available
