@@ -140,3 +140,15 @@ ax.add_collection(PolyCollection(xy[close],facecolor='lime',edgecolor='lime',lin
 ax.set_title('Zielony - projekt obnizenia progu - GUGiK')
 fig.savefig(out/'project.png')
 
+for suffix in ['.glb','.low.glb']:
+    tris=dict(mesh(Path('artifacts/private/world/chunk_4_5'+suffix)))['collision_curb']
+    vertices=tris[:,:,[0,2]]
+    walls=np.linalg.norm(vertices-np.roll(vertices,1,1),axis=2)<.01
+    rises=np.where(walls,abs(tris[:,:,1]-np.roll(tris[:,:,1],1,1)),0).max(1)
+    shapes=sh.convex_hull(sh.multipoints(vertices))
+    near=sh.distance(wheel,shapes)
+    print(suffix,'max rise on wheels',rises[near==0].max(initial=0),'nearest high wall',near[rises>.02].min())
+    if suffix=='.glb':
+        ax.set_title('Po budowie • GUGiK • ślady osi • zjazd zielony')
+        ax.add_collection(PolyCollection(vertices[(rises>.02)&(near<4)],facecolor='red',edgecolor='red',linewidth=1))
+        fig.savefig(out/'after.png')
