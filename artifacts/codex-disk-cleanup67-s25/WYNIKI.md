@@ -87,3 +87,5 @@ Pomiar przed sprzątaniem. GB dziesiętne, logiczne rozmiary plików bez przecho
 | 0,555 | `E:\kamion-wt\codex-petla-odbior2-s25` |
 
 Pomiar zakończony. Następny krok — `pwsh scripts/cli-jobs/rmwt.ps1 -Names codex-disk-cleanup66-s25 -DryRun`.
+
+Usunięto przez rmwt.ps1 po dry-run i kontroli is-ancestor main — `C:/kamion-wt/codex-disk-cleanup66-s25`, 6 280 339 623 B, exit=1, czysty Git. Gałąź zachowana. Kolejny krok — `git worktree list`.
