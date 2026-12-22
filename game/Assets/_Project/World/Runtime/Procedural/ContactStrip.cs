@@ -1,6 +1,8 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Security.Cryptography;
+using Unity.Collections;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -50,6 +52,9 @@ namespace TileLab
         }
 
         const int Width = 5;
+        // WORKING_VALUE chunk sizes keep each staged upload step inside KtlFrame.LimitMs (4 ms).
+        const int VertexChunk = 8192;
+        const int IndexChunk = 16384;
         readonly Vector3[] vertices;
         readonly int[] triangles;
         Mesh mesh;
@@ -155,15 +160,79 @@ namespace TileLab
 
         // Dedicated static root in the shared frame. Boxes are borrowed, initially disabled,
         // from physics-flagged instances only. No terrain collider or renderer is created.
+        internal IEnumerable<int> PrepareMeshStages()
+        {
+            if (disposed) throw new InvalidOperationException();
+            if (mesh || vertices.Length == 0) yield break;
+            var target = new Mesh { name = "KTL contact", indexFormat = IndexFormat.UInt32 };
+            var data = Mesh.AllocateWritableMeshData(1);
+            bool applied = false;
+            try
+            {
+                var writable = data[0];
+                writable.SetVertexBufferParams(vertices.Length,
+                    new VertexAttributeDescriptor(VertexAttribute.Position, VertexAttributeFormat.Float32, 3));
+                writable.SetIndexBufferParams(triangles.Length, IndexFormat.UInt32);
+                yield return 0;
+
+                var low = vertices[0];
+                var high = vertices[0];
+                for (int offset = 0; offset < vertices.Length; offset += VertexChunk)
+                {
+                    if (disposed) throw new InvalidOperationException();
+                    int count = Math.Min(VertexChunk, vertices.Length - offset);
+                    NativeArray<Vector3>.Copy(vertices, offset, data[0].GetVertexData<Vector3>(), offset, count);
+                    int end = offset + count;
+                    for (int i = offset; i < end; i++)
+                    {
+                        low = Vector3.Min(low, vertices[i]);
+                        high = Vector3.Max(high, vertices[i]);
+                    }
+                    yield return 0;
+                }
+
+                for (int offset = 0; offset < triangles.Length; offset += IndexChunk)
+                {
+                    if (disposed) throw new InvalidOperationException();
+                    int count = Math.Min(IndexChunk, triangles.Length - offset);
+                    NativeArray<int>.Copy(triangles, offset, data[0].GetIndexData<int>(), offset, count);
+                    yield return 0;
+                }
+
+                if (disposed) throw new InvalidOperationException();
+                var bounds = new Bounds((low + high) * 0.5f, high - low);
+                writable = data[0];
+                writable.subMeshCount = 1;
+                writable.SetSubMesh(0, new SubMeshDescriptor(0, triangles.Length, MeshTopology.Triangles)
+                {
+                    bounds = bounds,
+                    vertexCount = vertices.Length
+                }, MeshUpdateFlags.DontRecalculateBounds | MeshUpdateFlags.DontValidateIndices);
+                Mesh.ApplyAndDisposeWritableMeshData(data, target,
+                    MeshUpdateFlags.DontRecalculateBounds | MeshUpdateFlags.DontValidateIndices);
+                applied = true;
+                target.bounds = bounds;
+                mesh = target;
+            }
+            finally
+            {
+                if (!applied)
+                {
+                    data.Dispose();
+                    if (target)
+                    {
+                        if (Application.isPlaying) UnityEngine.Object.Destroy(target);
+                        else UnityEngine.Object.DestroyImmediate(target);
+                    }
+                }
+            }
+        }
+
         internal Mesh PrepareMesh()
         {
             if (disposed) throw new InvalidOperationException();
-            if (!mesh && vertices.Length!=0)
-            {
-                mesh = new Mesh { name = "KTL contact", indexFormat = IndexFormat.UInt32 };
-                mesh.vertices = vertices;
-                mesh.triangles = triangles;
-            }
+            if (!mesh && vertices.Length != 0)
+                foreach (var _ in PrepareMeshStages()) { }
             return mesh;
         }
 

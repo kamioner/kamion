@@ -66,6 +66,7 @@ namespace UnityEngine {
         public static float Sin(float v)=>MathF.Sin(v);
         public static float Cos(float v)=>MathF.Cos(v);
         public static float Abs(float v)=>MathF.Abs(v);
+        public static float Min(float x,float y)=>MathF.Min(x,y);
         public static float Max(float x,float y)=>MathF.Max(x,y);
         public static float Clamp(float x,float a,float b)=>Math.Clamp(x,a,b);
         public static float Lerp(float a,float b,float t)=>a+(b-a)*Clamp(t,0,1);

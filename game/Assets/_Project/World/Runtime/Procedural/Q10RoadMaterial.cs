@@ -9,29 +9,22 @@ namespace TileLab
         IEnumerable<int> Q10RoadMaterial(string label,Action<Material> ready)
         {
             string key="Q10Road"+label;
-            Texture2D map,normal;
+            Material template;
             if(streaming)
             {
-                var albedo=Resources.LoadAsync<Texture2D>(key+"Base");
-                var bump=Resources.LoadAsync<Texture2D>(key+"Normal");
-                while(!albedo.isDone || !bump.isDone) yield return 0;
-                map=albedo.asset as Texture2D;
-                normal=bump.asset as Texture2D;
+                var request=Resources.LoadAsync<Material>(key);
+                while(!request.isDone) yield return 0;
+                template=request.asset as Material;
             }
             else
             {
-                map=Resources.Load<Texture2D>(key+"Base");
-                normal=Resources.Load<Texture2D>(key+"Normal");
+                template=Resources.Load<Material>(key);
             }
-            var mat=Surface(label,Color.white);
-            Require(map && normal);
-            mat.SetTexture("_BaseMap",map);
-            mat.SetTexture("_BumpMap",normal);
-            mat.SetFloat("_BumpScale",.8f); // WORKING_VALUE
-            mat.EnableKeyword("_NORMALMAP");
-            mat.SetFloat("_Smoothness",1);
-            mat.SetFloat("_SmoothnessTextureChannel",1);
-            mat.EnableKeyword("_SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A");
+            Require(template && template.shader && template.shader.name=="Universal Render Pipeline/Lit");
+            var mat=Own(new Material(template) { name=label, enableInstancing=true });
+            Require(mat.GetTexture("_BaseMap") && mat.GetTexture("_BumpMap"));
+            Require(mat.IsKeywordEnabled("_NORMALMAP") &&
+                    mat.IsKeywordEnabled("_SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A"));
             ready(mat);
             if(streaming) yield return 0;
         }
