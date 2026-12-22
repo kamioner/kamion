@@ -9226,3 +9226,7 @@ Q10-02 | Przygotowano test PlayMode publikacji etapowej, projekcji Q9 i zwalnian
 Następny krok: git rev-parse codex-ktl-q10-01-s25
 Q10-02 | 01:49:24 Q10-01 nadal bez statusu i raportu. Raport częściowy w artifacts/codex-ktl-q10-02-s25. Blokada zgłoszona.
 Następny krok: Get-Content ../../../artifacts/codex-ktl-q10-01-s25/cli.status -Tail 1; Get-Content ../../../artifacts/codex-ktl-q10-01-s25/WYNIKI.md; git rev-parse codex-ktl-q10-01-s25
+
+helium-krtg-eksport-s25 | Stan main c778d07eed: 81 KNAV v2 + 145 KRTG (134x v2, 11x v3) = 64 niesparowane _route.bytes (15 bez .meta). export-odbl-derivative.py padał (exit 1, unmatched regions), BuildCommands.SaveNavigationAssets nie rzuca błędu lecz kopiuje wszystkie spakowane .bytes (UNVERIFIED bez Unity). Dogenerowano 64 brakujące KNAV v2 (3,65 MB, tools/ui/build_nav_map.py) + 64 .meta (unikalne GUID) i dodano test regresji test_repo_nav_assets_have_complete_knav_krtg_pairs_and_collect w tests/dist/test_export_odbl_derivative.py. Bez osłabiania kontroli licencji.
+Wyniki: eksport game/Assets exit 0 (294 pliki, 7 680 332 B, pominięto 72 197 obrysów BDOT10k); test_export_odbl_derivative 42 passed; test_package_windows (odbl/b322/b531/b533/build12) 33 passed; budżety GIS 7+34+36 = 77 passed. docs/owner/nowe-drogi.png jest już w docs/LICENSES.md:44 (audit.py: covered), ale bez podanej licencji — nie zgadywano.
+Następny krok: git merge --no-ff helium-krtg-eksport-s25 (po stronie lidera; dla częściowych buildów osobno rozstrzygnąć pakowanie Resources/CabDisplay/Nav vs expected_regions w package-windows.py).
