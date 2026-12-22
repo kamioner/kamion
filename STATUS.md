@@ -9243,3 +9243,4 @@ codex-ktl-q9-wydajnosc-s25 WIP 1. Sprawdzono bazę q9 i raporty. Dalej: cmd /c C
 codex-ktl-q9-wydajnosc-s25 WIP 2. Migawka 4036/4036, tymczasowe znaczniki. Dalej: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-q9-wydajnosc-s25/lab.ps1
 codex-ktl-q9-wydajnosc-s25 WIP 3. CS0122, udostępniono miernik między zestawami. Dalej: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-q9-wydajnosc-s25/lab.ps1
 codex-ktl-q9-wydajnosc-s25 WIP 4. Profil przed w before/, podział rejestracji i prototypów, usunięto miernik. Dalej: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-q9-wydajnosc-s25/measure.ps1 -from 3 -batch after
+codex-ktl-q9-wydajnosc-s25 WIP 5. after 2/4 PASS, zdjęcia i przekroje zapisane. Dalej: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-q9-wydajnosc-s25/quiet.ps1 -from 6 -batch quiet
