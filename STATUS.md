@@ -9351,3 +9351,6 @@ Dalej: pwsh ../../../artifacts/codex-ktl-q10-02-s25/Q10FieldCompile.ps1
 
 Q10-02 | C# player/editor/testy i DXC VS/PS OK. PrepareCover RGB zgodne na 4 kaflach, tagi 0/2048 różnic. Wzorzec UV i rzędów PASS. GIS 77/77. PlayMode poszerzony o zasoby i fazy.
 Dalej: git diff --check bd9d38dba0 HEAD
+
+Q10-02 | Raport i dowody w artifacts/codex-ktl-q10-02-s25/WYNIKI.md. Odbiór wizualny, liczniki i czas UNVERIFIED.
+Dalej w Q10-odbior po zajęciu slotu: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Game.Tests.Q10FieldPublicationTests
