@@ -9258,3 +9258,5 @@ bialystok-bojary High 3294974 -> 3283646, Low 1461628 -> 1462311, drogi 187 -> 1
 Nastepnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-kafle-przebudowa12-s25\bialystok-bojary.qa.json
 Bojary HOLD: poza trasą w244216847 i w1091322731 na zachodnim brzegu. R16 zgodne dla 12/12 po odtworzeniu z GUGiK (8 pośrednich ASC różni się, ZIP i R16 zgodne).
 Następnie: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-kafle-przebudowa12-s25\run.ps1 podlaskie-093-056
+podlaskie-093-056 High 2021997 -> 2021993, Low 473315 -> 473315, drogi 0 -> 0, szwy FAIL 1 -> 0, HOLD=False.
+Nastepnie: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-kafle-przebudowa12-s25\run.ps1 podlaskie-093-057
