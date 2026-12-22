@@ -9239,3 +9239,6 @@ Dalej: pwsh artifacts/codex-ktl-q9-odbior-s25/lab.ps1
 
 Q9 odbiór · Win64 f6cc6ebf9a Edit 28 Play 17 OK, 6 publikacji ponad 4 ms, 1 klatka ponad 100 ms
 Dalej: scripts/cli-jobs/wgpy.cmd artifacts/codex-ktl-q9-odbior-s25/report.py
+
+Q9 odbiór · Q9 NIE 08, TAK 09/13/18, WARUNKOWO 10/14/16. 60 par PNG, audyt CSV, edge-4 Masonry
+Dalej: Get-Content ../../../artifacts/codex-ktl-q9-odbior-s25/WYNIKI.md -Encoding utf8
