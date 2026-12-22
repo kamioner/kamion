@@ -9541,3 +9541,6 @@ Następnie `git diff bddb2cca80 HEAD -- **/RouteGraph.cs`
 
 Kamera przez resolver, test nieobsługiwanej wersji KRTG 5 po dodaniu v4. Prefab z 17 XI.
 Następnie `pwsh scripts/build-lab.ps1 -BuildTarget Win64`
+
+Po regeneracji naczepy i poprawkach EditMode 3025 OK, 198 pominiętych, 0 błędów
+Następnie `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64`
