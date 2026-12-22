@@ -9328,3 +9328,6 @@ Następny krok: git merge --no-ff helium-krtg-eksport-s25 (po stronie lidera; dl
 
 Q10-01 | Merge main, zachowano oba dzienniki. Q9 f62c02ff14 exit=0, wynik NIE, tylko lab.
 Dalej: pwsh artifacts/codex-ktl-q10-01-s25/Q10FixCompile.ps1
+
+Q10-01 | Buildings przeniesione 1:1, kompilacja offline OK.
+Dalej: pwsh tests/ktl/Q10FixOffline.ps1
