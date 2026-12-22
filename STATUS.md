@@ -9267,3 +9267,7 @@ Wyniki: eksport game/Assets exit 0 (294 pliki, 7 680 332 B, pominięto 72 197 ob
 Następny krok: git merge --no-ff helium-krtg-eksport-s25 (po stronie lidera; dla częściowych buildów osobno rozstrzygnąć pakowanie Resources/CabDisplay/Nav vs expected_regions w package-windows.py).
 Wznowienie odbioru pętli na main e3d5de7b13. Zachowano obie historie STATUS.md.
 Następny krok: dotnet test tools/loop-runner/Tests
+
+## codex-petla-odbior2-s25 — odbiór #13 NIE
+main do e3d5de7b13, Loop 50/50, GIS 77/77, PlayMode filtr 61/61. Pełne zestawy czerwone. Brak dwóch fizycznych przejazdów. Raport i dowody skopiowane.
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-petla-odbior2-s25
