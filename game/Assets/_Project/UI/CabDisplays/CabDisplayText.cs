@@ -25,6 +25,26 @@ namespace Game.UI.CabDisplays
         public const string Manual = "M";
         public const string Neutral = "N";
         public const string Reverse = "R";
+        public const int GearNeutral = 0, GearReverse = 1, GearForward = 2;
+
+        /// <summary>
+        /// Cluster gear face. Reverse is shown only after the box is in a reverse gear, or while R is selected and
+        /// the box is still in neutral. A forward gear stays a forward number even if the driver has already asked for R
+        /// (the AMT keeps the current gear until walking pace).
+        /// </summary>
+        public static int GearFace(char selector, int shown, out int reverseNumber)
+        {
+            reverseNumber = 0;
+            if (selector == 'N') return GearNeutral;
+            if (shown < 0 || (selector == 'R' && shown <= 0))
+            {
+                reverseNumber = shown < 0 ? -shown : 1;
+                if (reverseNumber < 1) reverseNumber = 1;
+                return GearReverse;
+            }
+            if (shown == 0) return GearNeutral;
+            return GearForward;
+        }
         public const string BrakeCruise = "BC";
         public const string EngineBrake = "EB";
         public const string Retarder = "R";
