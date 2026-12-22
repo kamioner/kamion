@@ -139,7 +139,8 @@ namespace TileLab
             if (eave<=0 && pitched)
             {
                 if (kind==Kind.House) wall=Mathf.Max(wall,Mathf.Min(peak,2.65f*floors));
-                else if (kind==Kind.Utility && variant==1) wall=peak;
+                // Low pitch for the shallow utility module, keeping the source ridge.
+                else if (kind==Kind.Utility && variant==1) wall=Mathf.Min(peak,Mathf.Max(3.1f,peak-width*.12f));
                 else if (kind==Kind.Utility && variant==3) wall=Mathf.Min(peak,Mathf.Max(3.1f,peak-width*.27f));
             }
             floors=Mathf.Min(floors,Mathf.Max(1,Mathf.FloorToInt(wall/2.5f)));
@@ -192,6 +193,19 @@ namespace TileLab
                     if (first==openings.Count && kind==Kind.House && length>=3 && wall/floors>=2.4f)
                         openings.Add(new BuildingJobs.Opening { Left=(length-1.2f)*.5f, Width=1.2f,
                             Sill=offset+.9f, Height=1.3f, Material=2 });
+                    // WORKING_VALUE. A high service window on blind farm walls, or a
+                    // second bay in the free span beyond a single central window.
+                    // Keep the gate group and residential modules intact.
+                    if (!entrance && kind!=Kind.House && wall>=2.8f && length>=4 &&
+                        openings.Count-first<=1)
+                    {
+                        float startX=first==openings.Count ? 0 :
+                            openings[first].Left+openings[first].Width+.9f;
+                        if (length-startX>=3.2f)
+                            openings.Add(new BuildingJobs.Opening {
+                                Left=(startX+length-1.6f)*.5f, Width=1.6f,
+                                Sill=offset+1.55f, Height=1f, Material=2 });
+                    }
                     rows.Add(new BuildingJobs.Row { FirstOpening=first,OpeningCount=openings.Count-first });
                 }
                 if (rows[firstRow].OpeningCount>0) firstRows[ring.First+i]=firstRow;

@@ -1,0 +1,98 @@
+using TileLab;
+using UnityEngine;
+using Unity.Collections;
+namespace Unity.Jobs { public interface IJob {} }
+namespace Unity.Burst { public class BurstCompileAttribute:Attribute {} }
+namespace Unity.Collections {
+ public class ReadOnlyAttribute:Attribute {}
+ public enum Allocator {Persistent}
+ public class NativeList<T>:List<T>,IDisposable {
+    public NativeList(Allocator a){}
+    public int Length=>Count;
+    public void Dispose(){}
+ }
+ public class NativeArray<T>(T[] data,Allocator a):List<T>(data),IDisposable {
+    public int Length=>Count;
+    public void Dispose(){_=a;}
+ }
+}
+namespace UnityEngine {
+ public record struct Vector3(float x,float y,float z);
+ public record struct Vector2(float x,float y){
+    public static Vector2 right=>new(1,0);
+    public static Vector2 up=>new(0,1);
+    public static float Dot(Vector2 a,Vector2 b)=>a.x*b.x+a.y*b.y;
+    public float magnitude=>MathF.Sqrt(Dot(this,this));
+    public Vector2 normalized=>magnitude>1e-5f?this/magnitude:default;
+    public static Vector2 operator +(Vector2 a,Vector2 b)=>new(a.x+b.x,a.y+b.y);
+    public static Vector2 operator -(Vector2 a,Vector2 b)=>new(a.x-b.x,a.y-b.y);
+    public static Vector2 operator *(Vector2 a,float b)=>new(a.x*b,a.y*b);
+    public static Vector2 operator /(Vector2 a,float b)=>new(a.x/b,a.y/b);
+ }
+ public static class Mathf {
+    public static float Lerp(float a,float b,float t)=>a+(b-a)*Math.Clamp(t,0,1);
+    public static float Clamp(float a,float b,float c)=>Math.Clamp(a,b,c);
+    public static int Clamp(int a,int b,int c)=>Math.Clamp(a,b,c);
+    public static int RoundToInt(float x)=>(int)MathF.Round(x);
+    public static int FloorToInt(float x)=>(int)MathF.Floor(x);
+    public static int CeilToInt(float x)=>(int)MathF.Ceiling(x);
+    public static float Floor(float x)=>MathF.Floor(x);
+    public static float Min(float a,float b)=>Math.Min(a,b);
+    public static float Max(float a,float b)=>Math.Max(a,b);
+    public static int Min(int a,int b)=>Math.Min(a,b);
+    public static int Max(int a,int b)=>Math.Max(a,b);
+ }
+}
+class Probe {
+ int[] cm=new int[1025*1025],steps,offsets;
+ bool[] present=new bool[1025*1025];
+ int low,baseCm;
+ ushort[] samples;
+ static void Require(bool ok){if(!ok)throw new InvalidDataException();}
+ static void End(BinaryReader r)=>Require(r.BaseStream.Position==r.BaseStream.Length);
+ static int Value(BinaryReader r,bool wide)=>wide?r.ReadInt32():r.ReadUInt16();
+ static string Text(BinaryReader r,int n)=>System.Text.Encoding.UTF8.GetString(r.ReadBytes(n));
+ /*terrain*/
+ static void Main(){
+    foreach(var file in Directory.GetFiles(".","*.base"))new Probe().Run(Path.GetFileNameWithoutExtension(file));
+ }
+ void Run(string tile){
+    baseCm=int.Parse(File.ReadAllText(tile+".base"));
+    using var dem=new BinaryReader(File.OpenRead(tile+".terrain"));
+    Terrain(dem,default);
+    using(var grid=new BinaryWriter(File.Create(tile+".grid")))
+        for(int z=0;z<=1024;z++)
+        for(int x=0;x<=1024;x++)grid.Write(Node(x,z));
+    using var r=new BinaryReader(File.OpenRead(tile));
+    using var csv=File.CreateText(tile+".csv");
+    using var mesh=new BinaryWriter(File.Create(tile+".mesh"));
+    int count=r.ReadInt32();
+    for(int i=0;i<count;i++){
+        var houses=new List<BuildingJobs.House>();
+        var rings=new List<BuildingJobs.Ring>();
+        var points=new List<Vector2>();
+        var rowIndex=new List<int>();
+        var plans=new List<BuildingJobs.Row>();
+        var cells=new List<BuildingJobs.Opening>();
+        int dropped=0;
+        /*plan*/
+        houses.Add(house);
+        int emitted=0;
+        /*emit*/
+            mesh.Write(i);mesh.Write(t.Material);
+            foreach(int k in new[]{t.A,t.B,t.C}){
+                var p=verts[k].Position;
+                mesh.Write(p.x);mesh.Write(p.y);mesh.Write(p.z);
+            }
+            emitted++;
+        }
+        dropped=tris.Length-emitted;
+        Require(emitted>0);
+        Log(house.Floors==0?"plain":"planned",emitted,cells.Count,house.Ridge-house.Eave);
+        void Log(string reason,int triangles,int windows,float rise){
+            csv.WriteLine(FormattableString.Invariant($"{i},{id},{part},\"{function}\",{roof},{h},{reason},{triangles},{windows},{rise},{dropped}"));
+        }
+    }
+    End(r);
+ }
+}
