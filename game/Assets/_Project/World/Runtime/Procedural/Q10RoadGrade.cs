@@ -49,7 +49,10 @@ namespace TileLab
                 }
                 if(weights==0) continue;
                 float border=1024-Mathf.Max(Mathf.Abs(p.x),Mathf.Abs(p.z));
-                float target=Mathf.Max(sum/weights,height(new Vector2(p.x,p.z)));
+                float nmt=height(new Vector2(p.x,p.z));
+                // Never lower a vertex below NMT (nor deeper than its raw legacy height),
+                // and avoid snapping seam-adjacent legacy shoulders upward out of alignment.
+                float target=Mathf.Max(sum/weights,Mathf.Min(p.y,nmt));
                 points[i]=new Vector3(p.x,Mathf.Lerp(p.y,target,amount*Mathf.Clamp((border-2)/2,0,1)),p.z);
             }
         }
