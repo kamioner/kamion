@@ -9226,3 +9226,8 @@ Q10-02 | Przygotowano test PlayMode publikacji etapowej, projekcji Q9 i zwalnian
 Następny krok: git rev-parse codex-ktl-q10-01-s25
 Q10-02 | 01:49:24 Q10-01 nadal bez statusu i raportu. Raport częściowy w artifacts/codex-ktl-q10-02-s25. Blokada zgłoszona.
 Następny krok: Get-Content ../../../artifacts/codex-ktl-q10-01-s25/cli.status -Tail 1; Get-Content ../../../artifacts/codex-ktl-q10-01-s25/WYNIKI.md; git rev-parse codex-ktl-q10-01-s25
+
+## helium-place-ofert-s25
+Zbadano 37 kafli nieaktywnych ofert (etapy 3–6) z lokalnych OSM (`podlaskie-261108.osm.pbf`), BDOT10k (2002/2004/2008/2011 BUBD/2061), ortofoto GUGiK 2022–2025 (17 wycinków, pokrycie 100 %) i `roads.graph.json`. Bez Unity, bez zmian ofert/tras, bez Google Maps.
+Przygotowano tabelę propozycji w `artifacts/helium-place-ofert-s25/WYNIKI.md` (odległości bram do osi `roads.graph`: 0,36–21,47 m; wszystkie ograniczenia HGV z `hgv.csv` i elementy `UNVERIFIED` oznaczone).
+Następny krok: `Get-Content artifacts/helium-place-ofert-s25/WYNIKI.md` (wybór/podmiana punktów w katalogu dla etapów 5–6, potem 3–4 i powtórzenie prób A* `NavTrip`).
