@@ -28,7 +28,10 @@ namespace Game.Tests
 
         static NavTripData Job(string id) => new NavTripData
         {
-            id = id, label = id, surveyAccepted = true, cargoPreset = "Empty",
+            id = id, label = id, surveyAccepted = true, cargoPreset = "Cargo24t",
+            // WORKING_VALUE: synthetic offer terms for the loaded rig.
+            agreedGrosz = 10000, companyId = "test", gateId = "1", grossKg = 38500, maxGrossKg = 40000,
+            dockX = 175, dockY = 100, dockWidthM = 4, dockLengthM = 17, dockYawMeasured = true,
             tiles = new[] { A, B }, goalTile = B, goalX = 175, goalY = 100,
             pickupX = 20, pickupY = 100, pickupRadiusM = 5,
             joins = new[] { new NavTripJoin { from = A, to = B, side = "E", x = 100, y = 100 } }
@@ -115,10 +118,10 @@ namespace Game.Tests
             nav.SetPoseForTest(edge + Vector2.right, 90, 0);
             Restart("Jesteś poza placem odbioru.");
             nav.SetPoseForTest(edge, 90, 0);
-            first.cargoPreset = "Cargo24t";
+            truck.ConnectTrailer(trailer, false);
             second.pickupX = 60;
             Restart("Na tym placu potrzebujesz innego zestawu.");
-            first.cargoPreset = "Empty";
+            truck.ConnectTrailer(trailer, true);
             second.pickupX = first.pickupX;
             Restart(scanning);
             Step();

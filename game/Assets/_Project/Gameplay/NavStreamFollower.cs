@@ -507,11 +507,9 @@ namespace Game.Gameplay
         void AbandonActiveCargo(WorldStreamer ws)
         {
             if (m_Resume == null || Offers?.Active == null) return;
-            long seq = TryGetComponent(out TrailerPickup pickup) ? pickup.NextSequence() : 0;
-            int leg = m_CargoTrip != null ? m_CargoTrip.Current : 0;
             try
             {
-                if (!m_Resume.Abandon(nav.regionId, leg, seq, out var abandonedId)) return;
+                if (!m_Resume.Abandon(out var abandonedId)) return;
                 if (TryGetComponent(out ManifestLoad manifest)) manifest.ClearAbandoned(abandonedId);
                 m_CargoTrip = null;
                 m_ResumeError = null;

@@ -115,9 +115,11 @@ namespace Game.Tests
                 StringAssert.Contains("1 min", sub.text);
                 Assert.AreNotEqual(first.Split('·')[0], sub.text.Split('·')[0]);
 
-                var clear = map.GetComponentsInChildren<Button>().Single(b => b.name == "Secondary");
-                Assert.AreEqual(NavText.ClearRoute, clear.GetComponentInChildren<Text>().text);
+                var clear = map.GetComponentsInChildren<Button>(true).Single(b => b.name == "Secondary");
+                Assert.IsFalse(clear.gameObject.activeInHierarchy);
                 clear.onClick.Invoke();
+                Assert.AreSame(cargo, nav.Trip);
+                nav.EndTrip(false);
                 Assert.IsNull(nav.Trip);
                 Assert.IsFalse(nav.HasPin);
                 map.SendMessage("LateUpdate");

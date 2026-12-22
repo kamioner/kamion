@@ -19,7 +19,10 @@ namespace Game.Gameplay
             // True only for entries abandoned without payment or penalty.
             public bool IsAbandoned { get; }
 
-            internal Delivery(Guid id, string definitionId, decimal? payment, bool abandoned = false)
+            internal Delivery(Guid id, string definitionId, decimal? payment)
+                : this(id, definitionId, payment, false) { }
+
+            internal Delivery(Guid id, string definitionId, decimal? payment, bool abandoned)
             {
                 Id = id;
                 DefinitionId = definitionId;
