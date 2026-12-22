@@ -1,0 +1,26 @@
+ID: grok-zk-00-s25__r03
+ZRODLO: artifacts/grok-zk-00-s25/USTALENIA.tsv wiersz 5
+
+== waga ==
+P2
+
+== plik_lub_kafel ==
+bialystok-bacieczki-lence / buildings.geojson + roads_qa
+
+== linia_lub_wspolrzedne ==
+773883.2/600867.4; bdot:7580db11-a825-11ef-b846-b8ca3aa2e5c2; way 208555568
+
+== usterka ==
+Obrys BDOT budynku gospodarczego (43,2 m²) nachodzi na wygenerowaną jezdnię way 208555568. Odległość obrysu od osi 1,93 m, szerokość jezdni 6,0 m (PTB2022), nachodzenie 9,69 m². OSM nie ma tagu width; surface=ground.
+
+== skutek_dla_gracza ==
+Kolizja budynku wchodzi w skraj wygenerowanego pasa. Oś przejazdu zostaje wolna, ale zestaw przy krawędzi może zahaczyć o budynek.
+
+== dowod ==
+Ponowny pomiar shapely: dist 1,93 m, overlap 9,69 m². roads_qa chain c:w208555568:2188410369-2188410394 width_m 6.0. drogi.csv wiersz 13: highway=residential, surface=ground, bez width. Orto L12 (środek 773847/600841): szopa stoi przy południowej stronie drogi gruntowej; bufor 6 m wchodzi na jej północną krawędź.
+
+== najmniejsza_naprawa ==
+Zwęzić jezdnię 208555568 do widocznego śladu albo odsunąć krawędź jezdni od obrysu BDOT, bez przesuwania budynku.
+
+== pewnosc ==
+pewne

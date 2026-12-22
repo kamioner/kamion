@@ -1,0 +1,26 @@
+ID: grok-zk-04-s25__r00
+ZRODLO: artifacts/grok-zk-04-s25/USTALENIA.tsv wiersz 2
+
+== waga ==
+P1
+
+== plik_lub_kafel ==
+bialystok-kleeberga / roads.graph.json
+
+== linia_lub_wspolrzedne ==
+773060.85/595221.11 node 3144095647; 773269.08/595309.78 node 3144095882; way 308701554
+
+== usterka ==
+Na Rotmistrza Witolda Pileckiego dwa węzły OSM leżą na way i mają traffic_sign=maxspeed oraz maxspeed=40 (direction backward i forward). Way nie ma tagu maxspeed. Wszystkie 4 krawędzie grafu mają maxspeed=50 src default.
+
+== skutek_dla_gracza ==
+W świecie stoją dwa B-33_40, ale atrybut odcinka zostaje 50. HUD kabiny czyta limit tylko z trasy startowej (route_start maxspeed_kmh = 70), więc ta trasa się nie zmienia. Poza nią dane odcinka nie niosą 40.
+
+== dowod ==
+PBF podlaskie-261108: way 308701554 highway=residential, name Pileckiego, bez maxspeed; węzły 3144095647 i 3144095882 są na tym way. Drugi odczyt grafu: 4 krawędzie w308701554 maxspeed 50 default. streetscape_sources osm/nodes: oba punkty z maxspeed=40. streetscape_qa osm_signs placed B-33_40=2. roadgraph.py zapisuje 50, gdy way nie ma maxspeed; znak bierze wartość z węzła.
+
+== najmniejsza_naprawa ==
+Zapisać maxspeed=40 na way 308701554 między tymi węzłami albo przenieść limit z węzła na odcinek.
+
+== pewnosc ==
+pewne

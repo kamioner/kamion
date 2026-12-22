@@ -1,0 +1,26 @@
+ID: grok-zp-00-s25__r10
+ZRODLO: artifacts/grok-zp-00-s25/USTALENIA.tsv wiersz 12
+
+== waga ==
+P1
+
+== plik_lub_kafel ==
+podlaskie-059-113
+
+== linia_lub_wspolrzedne ==
+694986.05, 621924.58
+
+== usterka ==
+Droga zbiorcza BDOT i oś OSM 1537270912 nie są w grafie; OSM oznacza way jako construction.
+
+== skutek_dla_gracza ==
+Trzy domy nie mają dojazdu drogą z grafu.
+
+== dowod ==
+Siedem odcinków OT_SKJZ_L, droga zbiorcza, 6,0 m, masa bitumiczna, leży 0,05–1,12 m od OSM highway=construction 1537270912 (opening_date 30.11.2026, unsigned_ref 1880B). Migawka OSM: 2026-11-08T21:21:00Z. Way nie występuje w roads.graph.json. Przykład SKJZ a1d954b9-c432-4813-8f2e-a898b4640f3c: 190,2 m w kaflu, środek 479,2 m od najbliższej krawędzi grafu. Domy: 2a8bfe47 22,9 m od osi BDOT i 522,8 m od grafu; 82c6e1f6 27,8 m i 380,5 m; 821b0819 33,3 m i 455,3 m. Drugi pomiar tych samych geometrii.
+
+== najmniejsza_naprawa ==
+Po dacie otwarcia wprowadzić oś do grafu z OSM albo BDOT i przebudować kafel; do tego czasu domy zostają bez jezdni.
+
+== pewnosc ==
+pewne

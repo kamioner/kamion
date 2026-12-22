@@ -1,0 +1,26 @@
+ID: grok-zw-06-s25__r00
+ZRODLO: artifacts/grok-zw-06-s25/USTALENIA.tsv wiersz 2
+
+== waga ==
+P2
+
+== plik lub kafel ==
+tools/audio/tyre_slip_scan.py
+
+== linia lub współrzędne ==
+155-159
+
+== usterka ==
+Przy braku sprzęgu skaner bierze kąt szurania wyłącznie z kół, których nazwa zaczyna się od rear. Gra i ADR 0145 biorą największy kąt ze wszystkich kół ciągnika, w tym front_L i front_R.
+
+== skutek dla gracza ==
+Skan może pokazać szuranie 0 dla samego ciągnika, gdy gra odtworzy pętlę szurania z kąta kół przednich. Tabela ADR 0145 dotyczy zestawu 40 t ze sprzęgiem, więc opublikowane wiersze tej tabeli nie zależą od tej gałęzi.
+
+== dowód ==
+TruckAudioController.UpdateTyres: Accumulate(m.Wheels) i alpha = alphaTractor bez sprzęgu. WheelGroup.Name = namePrefix + oś + _L/_R, ciągnik bez przedrostka, więc koła to front_L/R i rear_L/R. ADR 0145: bez sprzęgu α z osi ciągnika. Test no-rear-wheels oczekuje scrub_v2 = 0 przy samym kole front. Ślad samego ciągnika w ciasnym skręcie nie był w tym przeglądzie.
+
+== najmniejsza naprawa ==
+Bez sprzęgu brać max |alpha| ze wszystkich kół ciągnika spełniających kontakt i obciążenie, tak jak Accumulate.
+
+== pewne/UNVERIFIED ==
+pewne co do rozjazdu kodu; UNVERIFIED co do wartości na śladzie solo

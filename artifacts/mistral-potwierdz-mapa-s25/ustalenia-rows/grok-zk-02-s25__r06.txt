@@ -1,0 +1,26 @@
+ID: grok-zk-02-s25__r06
+ZRODLO: artifacts/grok-zk-02-s25/USTALENIA.tsv wiersz 8
+
+== waga ==
+P1
+
+== plik_lub_kafel ==
+bialystok-dojlidy-solniczki / generated/streetscape_qa.json
+
+== linia_lub_wspolrzedne ==
+782057.25/585227.55–782060.85/585158.34; way 1527541346; krawędź w1527541346:13920170968-13920170967
+
+== usterka ==
+OSM ma na way 1527541346 maxspeed=30 i source:maxspeed=sign. Graf i route_start niosą 30, potem 50 na 1527541345. streetscape_qa ma speed_signs=0 i brak B-33_30 oraz znaku końca tego limitu. Łańcuch QA c:w1527541345:13920170967-4576285066 ma 253,2 m i scala 1527541347 (50), 1527541346 (30) i odcinek 1527541345 (50). Reguła speed_signs stawia B-33 30 m od końca łańcucha; oba końce leżą na odcinku 50, więc limit 30 nie dostaje znaku.
+
+== skutek_dla_gracza ==
+Na trasie startowej kierowca nie widzi znaku 30 ani jego odwołania. Dane trasy mają 30, ale świat nie pokazuje ograniczenia ze źródła.
+
+== dowod ==
+osm.csv wiersz 785: maxspeed=30 source:maxspeed=sign, lanes=2. Ponowny odczyt grafu: maxspeed 30 src osm, length 69.297. Sąsiednie 1527541347 i 1527541345: maxspeed 50. route_start.json maxspeed_kmh przechodzi z 50 na 30 i z powrotem na 50. streetscape_qa speed_signs=0. roads_qa length_m 253.2. furniture.py speed_signs pomija v=50 i próbkuje SPEED_SIGN_AFTER_JUNCTION=30 m od końca łańcucha. README: oznakowanie w terenie UNVERIFIED; ustalenie dotyczy braku znaku w wygenerowanym świecie względem OSM.
+
+== najmniejsza_naprawa ==
+Postawić B-33_30 na obu końcach way 1527541346 i znak końca limitu przy powrocie do 50, bez zmiany maxspeed w grafie.
+
+== pewnosc ==
+pewne

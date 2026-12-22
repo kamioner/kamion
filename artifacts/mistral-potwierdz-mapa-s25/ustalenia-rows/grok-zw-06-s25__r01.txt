@@ -1,0 +1,26 @@
+ID: grok-zw-06-s25__r01
+ZRODLO: artifacts/grok-zw-06-s25/USTALENIA.tsv wiersz 3
+
+== waga ==
+P2
+
+== plik lub kafel ==
+tools/blender/truck/exterior/a6_export.py
+
+== linia lub współrzędne ==
+2404-2423
+
+== usterka ==
+Porównanie z wnętrzem bierze pierwszy obiekt, którego nazwa zaczyna się od CAB_Glass. Ta nazwa obejmuje szybkę zegarów CAB_Glass (2 trójkąty) i zastępczą szybę CAB_Glass_Windows. Zapisany wynik ma zakres Z 2,0338–2,1347 m i samples 0, a otwór szyby przedniej to 1,94–3,12 m. Eksport i tak zapisuje glass_interface.json.
+
+== skutek dla gracza ==
+Gracz widzi szyby zewnętrza. Kontrola odstępu zastępczej szyby wnętrza od szyby zewnętrza nie mierzy żadnego punktu, więc rozjazd tych dwóch powierzchni nie zatrzymuje eksportu. Osobna bramka check_fit.py sprawdza wnętrze na FBX.
+
+== dowód ==
+interior/a6_export.py: windscreen → CAB_Glass_Windows, cluster_glass → CAB_Glass. cab_interior_manifest.json: CAB_Glass_LOD2 ma 2 trójkąty, CAB_Glass_Windows_LOD2 ma 130. glass_interface.json measured_vs_interior_lod2: interior_windscreen_z_range_m 2.0338–2.1347, samples 0; visible_opening_z_m 1.94–3.12. Ten sam pusty pomiar jest w truck_exterior_manifest.json.
+
+== najmniejsza naprawa ==
+Wybierać obiekt CAB_Glass_Windows, wymagać samples > 0 i kończyć eksport kodem niezerowym, gdy porównanie nie trafi w szybę.
+
+== pewne/UNVERIFIED ==
+pewne
