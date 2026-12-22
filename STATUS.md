@@ -1,3 +1,11 @@
+## mistral-testy-pozorne-s25 · Audyt testów bez realnej asercji (audyt Astry pkt 17) — DONE
+
+- Poprawione 8 metod testowych w 6 plikach (tylko testy): TouchSteeringTests.cs:78,90 (jazda), LampPhotometryTests.cs:103, test_g11_194.py:45 (trasa), test_fab_processor.py:230, BusLimiterTests.cs:89 (dźwięk, pkt 17), Stage2CaptureTests.cs:181,211 (jazda, Unity UNVERIFIED-run).
+- Dowody mutacją: 4 logi w `artifacts/mistral-testy-pozorne-s25/proof/` — każda mutacja produkcji łamie poprawiony test, revert → green. Kod produkcyjny bez zmian.
+- Zielone w 1 procesie: physics-runner 458, lamp-check 187, nav-runner 212, loop-runner 75 (dotnet test -c Release); pytest 119 passed / 0 skipped (w tym budżetowe test_budget_0221, test_typology_0238, test_world_v31, test_hero_bridge). Logi w `proof/`.
+- UNVERIFIED: 3 testy Unity (brak Unity), 2 pliki tests/audio (brak soundfile w env). Tabela wszystkich trafień: `artifacts/mistral-testy-pozorne-s25/audit/TABELA.md`. Raport: `artifacts/mistral-testy-pozorne-s25/WYNIKI.md` (worktree + kopia w głównym `artifacts/mistral-testy-pozorne-s25/`).
+- NASTĘPNY KROK dla lidera: `pwsh scripts/test.ps1 -Platform EditMode` + PlayMode w kolejce Unity dla 3 zmienionych testów Unity; potem merge gałęzi.
+
 ## mistral-testy-pozorne-s25 · Audyt testów bez realnej asercji (audyt Astry pkt 17) — krok 4
 
 - FIX świat/vegetacja (runnable): `tests/gis/test_fab_processor.py:230 test_crossed_billboard_covers_both_yaw_directions` — dodana kontrola pozytywna (karta z równoległymi płaszczyznami musi zostać odrzucona). 29 passed. DOWÓD: mutacja walidatora do no-op → `DID NOT RAISE ValueError` (log `proof/pytest_fab_mutacja_noop_validator.log`), revert → green.
