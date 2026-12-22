@@ -197,7 +197,27 @@ namespace TileLab {
             Console.WriteLine($"wall UV capacity {uvBytes} bytes");
             int vertices=gos.Sum(g=>g.Get<MeshFilter>().sharedMesh.vertices.Length);
             Console.WriteLine($"{id} owners={Q10VillageOwners} paths={paths} vertices={vertices}");
-            if(id.EndsWith("080-080") || id.EndsWith("082-085")) Require(paths>0);
+            if(id.EndsWith("080-080") || id.EndsWith("082-085"))
+            {
+                bool south=id.EndsWith("080-080");
+                string house=south ? "9d72aa80-3578-11ef-a4e0-480fcf3c9bd7" : "9ea62151-3578-11ef-8442-480fcf3c9bd7";
+                Require(result.Any(row=>row.Contains(house+",0,0,True,") && row.EndsWith("painted_plaster_wall")));
+                var eye=south ? new Vector2(148.06f,565.17f) : new Vector2(685.60f,-242.97f);
+                var target=south ? new Vector2(150.04f,575.16f) : new Vector2(668.24f,-232.88f);
+                var verts=paving.Get<MeshFilter>().sharedMesh.vertices;
+                bool facing=false;
+                for(int i=0;i<verts.Length;i+=64)
+                {
+                    Vector2 XZ(int j)=>new(verts[i+j].x,verts[i+j].z);
+                    var centre=(XZ(0)+XZ(1))*.5f;
+                    if((centre-target).magnitude>12 || Vector2.Dot(eye-centre,XZ(3)-XZ(0))<=0) continue;
+                    float cosine=Vector2.Dot((centre-eye).normalized,(target-eye).normalized);
+                    if(cosine<.90f) continue;
+                    Console.WriteLine($"{house} facing entry EN={centre.x},{centre.y} cosine={cosine}");
+                    facing=true;
+                }
+                Require(facing);
+            }
             return result;
         }
     }

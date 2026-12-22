@@ -9358,3 +9358,5 @@ Q10-04 EditMode Q10VillageTests dla odbioru, Roslyn OK. Replay sprawdza wnęki, 
 Następny krok: pwsh tests/ktl/Q10VillageOffline.ps1
 Q10-04 po przeglądzie Q8: jawne authored_overrides 9d72aa80 w pustej osi House0, wejście od drogi bez usunięcia wnęk Q9. Replay 8+5.
 Następny krok: pwsh tests/ktl/Q10VillageOffline.ps1
+Q10-04 z bazy 0133029006 do karty geometria 106692 → 107578 wierzchołków. Dwa wskazane progi zwrócone do kamer Q8. Roslyn ponownie OK.
+Następny krok: git diff --check 0133029006 HEAD
