@@ -5,6 +5,7 @@
 - Wyniki: `dotnet test tools/loop-runner/Tests/LoopTests.csproj -c Release` → **74/74 PASS** (49 przed + 25 nowych, RC=0; log `artifacts/mistral-przeglad-ksiega-s25/loop-tests.log`); testy budżetowe GIS → **77/77 passed in 114,63 s** RC=0 (`artifacts/mistral-przeglad-ksiega-s25/gis-tests.log`).
 - Znaleziska (testy `_REPRO`, kodu nie zmieniam): **PK-1** — bit-flip w polu wersji (pierwsze 4 bajty) `deliveries.bin` daje `NotSupportedException` i POMIJA fallback na ważny `.bak` (przy każdej innej korupcji treści jest `InvalidDataException` + recovery); **PK-2** — `ConfirmUnload` przyjmuje ujemną kwotę (saldo spada, `Payment` = ujemne). `CompanyProfile.Store.TryAbandon` (internal, bez `InternalsVisibleTo`) — ścieżka Store = UNVERIFIED poza odczytem kodu.
 - NASTĘPNY KROK: lider czyta `artifacts/mistral-przeglad-ksiega-s25/WYNIKI.md` (worktree + `C:\Users\matma\Documents\Claude\kamion\artifacts\mistral-przeglad-ksiega-s25\`), a `codex-petla-odbior2-s25` bierze PK-1/PK-2 do naprawy; reszta zielona.
+- KONIEC: commit `5f06f26cd6` (drzewo czyste), WYNIKI.md + logi skopiowane do głównego `artifacts/mistral-przeglad-ksiega-s25/`. Brak zmian `ProjectSettings/`, `HANDOVER.md`, kodu gry; Unity/build_world nieuruchamiane.
 
 ## helium-przeglad-q9-kod-s25 · Niezależny przegląd kodu fali q9 (q9-10, q9-14, q9-16)
 
