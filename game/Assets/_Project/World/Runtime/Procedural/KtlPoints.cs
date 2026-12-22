@@ -159,6 +159,8 @@ namespace TileLab
                 lib.prototypes[i]=new WorldInstanceSet.Prototype { name=name,lods=new[]{mesh},
                     lodEndM=new[]{1000f},materialStart=new[]{offset+i},shadowLodMask=1 }; // WORKING_VALUE
             }
+            foreach (var step in Q10ForestAttachSteps(lib, n, href, (newN, newHref) => { n = newN; href = newHref; }))
+                yield return null;
             yield return null;
             Phase="Points";
             var runs=new List<PointRenderer.PointRun>();
@@ -216,16 +218,12 @@ namespace TileLab
             foreach (var _ in Prepare(Collect)) yield return null;
             void Collect()
             {
+                var canopy=new List<Q10Canopy>();
                 forest.Visit(forestEast,forestNorth,(x,z,seed,yaw)=>{
                     if (water.ExcludesTree(x,z)) return;
-                    accepted++;
-                    int cell=(z+1024)/64*32+(x+1024)/64;
-                    int key=(cell*n+seed.Prototype)*2+(seed.High ? 1 : 0);
-                    if (!batches.TryGetValue(key,out var batch)) batches[key]=batch=new List<Matrix4x4>();
-                    float y=TrunkHeight(x,z)-.15f; // InstanceImporter trunk embed
-                    batch.Add(Matrix4x4.TRS(new Vector3(x,y,z),Quaternion.Euler(0,yaw,seed.Lean),
-                        Vector3.one*(seed.Height/href[seed.Prototype])));
+                    canopy.Add(new Q10Canopy(x,z,seed,yaw));
                 });
+                Q10ForestCollect(canopy,batches,ref accepted,n,href);
                 output=new Matrix4x4[matrices.Count+accepted];
                 matrices.CopyTo(output);
                 int next=matrices.Count;

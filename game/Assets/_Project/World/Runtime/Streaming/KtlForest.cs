@@ -48,6 +48,12 @@ namespace TileLab
             }
         }
 
+        public bool IsForest(int localX, int localZ)
+        {
+            int x = (localX + 1023) / 2, z = (localZ + 1023) / 2;
+            return (uint)x < Side && (uint)z < Side && mask[z * Side + x] == 2;
+        }
+
         public void Add(float x,float z,Seed seed)
         {
             int cell=Math.Clamp((int)((z+1024)/64),0,31)*32+Math.Clamp((int)((x+1024)/64),0,31);
