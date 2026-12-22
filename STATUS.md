@@ -9447,3 +9447,6 @@ Dalej (lider): `git merge --no-ff helium-dziury-kolizji-s25`
 
 DW669. Wpisy Groka 7ff9cddda3, generator 3b82bf4d2c. InstanceImporter.cs:396 pomija kolizję *_gate.
 Następny krok po zajęciu heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-bramy-dw669-s25/build.py dw669-bacieczki
+
+Bacieczki eksport prywatny 64 GLB High/Low. Bramy na osi 1 → 0. Pozostałe 4 oferty bez trafień. 77 passed, 3 szwy bez FAIL.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd art-source/world/materials/_src/build_all.py --tier High
