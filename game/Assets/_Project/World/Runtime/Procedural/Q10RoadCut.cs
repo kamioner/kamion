@@ -29,7 +29,29 @@ namespace TileLab
                 (this.a,this.b,this.c,this.owner)=(a,b,c,owner);
         }
 
-        readonly List<Mask> masks=new();
+        // Fixed blocks avoid temporarily duplicating the full index on growth.
+        const int Block=2048;
+        readonly List<Mask[]> blocks=new();
+        int count;
+        Mask At(int i)=>blocks[i/Block][i%Block];
+        readonly Dictionary<(Vector3,Vector2),int> vertices=new();
+        Geometry current;
+        void Add(Geometry g,Vertex v)
+        {
+            if(current!=g)
+            {
+                vertices.Clear();
+                current=g;
+            }
+            if(!vertices.TryGetValue((v.p,v.uv),out int id))
+            {
+                vertices.Add((v.p,v.uv),id=g.points.Count);
+                g.points.Add(v.p);
+                g.uvs.Add(v.uv);
+            }
+            g.indices.Add(id);
+        }
+
         readonly Dictionary<(int,int),List<int>> cells=new();
         readonly HashSet<int> seen=new();
         readonly List<int> hits=new();
@@ -46,13 +68,12 @@ namespace TileLab
             Apart(a,b,x,y,z) || Apart(b,c,x,y,z) || Apart(c,a,x,y,z);
 
         // WORKING_VALUE 8 m grid. Keep insertion order even across cell boundaries.
-        void Visit(Vector3 a,Vector3 b,Vector3 c,int owner,bool insert)
+        void Visit(Vector3 a,Vector3 b,Vector3 c,int owner,int id=-1)
         {
             int Cell(float f)=>Mathf.FloorToInt(f/8);
             int x0=Cell(Math.Min(a.x,Math.Min(b.x,c.x))), x1=Cell(Math.Max(a.x,Math.Max(b.x,c.x)));
             int z0=Cell(Math.Min(a.z,Math.Min(b.z,c.z))), z1=Cell(Math.Max(a.z,Math.Max(b.z,c.z)));
-            int id=masks.Count;
-            if(insert) masks.Add(new Mask(a,b,c,owner));
+            bool insert=id>=0;
             for(int x=x0;x<=x1;x++)
             for(int z=z0;z<=z1;z++)
             {
@@ -64,9 +85,9 @@ namespace TileLab
                 if(insert) list.Add(id);
                 else foreach(int i in list)
                 {
-                    var m=masks[i];
-                    if(m.owner==owner || !seen.Add(i)) continue;
-                    if(!Separate(a,b,c,m.a,m.b,m.c) && !Separate(m.a,m.b,m.c,a,b,c)) hits.Add(i);
+                    var m=At(i);
+                    if(m.owner==owner || seen.Contains(i)) continue;
+                    if(!Separate(a,b,c,m.a,m.b,m.c) && !Separate(m.a,m.b,m.c,a,b,c)) { seen.Add(i); hits.Add(i); }
                 }
             }
         }
@@ -79,6 +100,24 @@ namespace TileLab
             var d=q-p;
             float u=((v.x-p.x)*d.x+(v.z-p.z)*d.z)/(d.x*d.x+d.z*d.z);
             if(u>=0 && u<=1) v.y=p.y+u*d.y;
+            // Snap a rounded intersection to the existing corner on both faces.
+            // WORKING_VALUE 0.1 mm, about one float ULP near the tile limit.
+            bool Corner(Vector3 w)=>Math.Abs(v.x-w.x)<.0001f && Math.Abs(v.z-w.z)<.0001f;
+            if(Corner(p)) v=p;
+            else if(Corner(q)) v=q;
+            else if(u>=0 && u<=1 && Side(p,q,v)<0)
+            {
+                // A T vertex rounded outside its receiving edge opens a hairline
+                // crack. Round the dominant component toward the occupied side.
+                float Step(float value,float direction)
+                {
+                    if(value==0) return direction>0 ? float.Epsilon : -float.Epsilon;
+                    int bits=BitConverter.SingleToInt32Bits(value);
+                    return BitConverter.Int32BitsToSingle(bits+((value>0)==(direction>0) ? 1 : -1));
+                }
+                if(Math.Abs(d.z)>=Math.Abs(d.x)) v.x=Step(v.x,d.z);
+                else v.z=Step(v.z,-d.x);
+            }
             return new Vertex(v,Vector2.Lerp(a.uv,b.uv,(float)t));
         }
 
@@ -131,17 +170,11 @@ namespace TileLab
             foreach(int i in hits)
             {
                 next.Clear();
-                foreach(var f in pending) Subtract(f,masks[i]);
+                foreach(var f in pending) Subtract(f,At(i));
                 (pending,next)=(next,pending);
                 if(pending.Count==0) break;
             }
-            void Add(Vertex v)
-            {
-                g.indices.Add(g.points.Count);
-                g.points.Add(v.p);
-                g.uvs.Add(v.uv);
-            }
-            foreach(var f in pending) { Add(f.a); Add(f.b); Add(f.c); }
+            foreach(var f in pending) { Add(g,f.a); Add(g,f.b); Add(g,f.c); }
         }
 
         public void Quad(Geometry g,int owner,Vector3 a,Vector3 b,Vector3 c,Vector3 d,
@@ -153,14 +186,15 @@ namespace TileLab
             var vd=new Vertex(d,new Vector2(right,from));
             bool first=Side(a,b,c)>0,second=Side(a,c,d)>0;
             if(!first && !second) return;
+
             hits.Clear();
             seen.Clear();
-            if(first) Visit(a,b,c,owner,false);
-            if(second) Visit(a,c,d,owner,false);
+            if(first) Visit(a,b,c,owner);
+            if(second) Visit(a,c,d,owner);
             if(hits.Count==0 && first && second)
             {
-                g.Quad(a,b,c,d);
-                g.uvs.Add(va.uv); g.uvs.Add(vb.uv); g.uvs.Add(vc.uv); g.uvs.Add(vd.uv);
+                Add(g,va); Add(g,vb); Add(g,vc);
+                Add(g,va); Add(g,vc); Add(g,vd);
             }
             else
             {
@@ -168,8 +202,17 @@ namespace TileLab
                 if(first) Draw(g,va,vb,vc);
                 if(second) Draw(g,va,vc,vd);
             }
-            if(first) Visit(a,b,c,owner,true);
-            if(second) Visit(a,c,d,owner,true);
+            // Index the original footprint once. Triangulation after subtraction
+            // creates internal edges that must not subdivide later shoulders.
+            if(first) Insert(a,b,c,owner);
+            if(second) Insert(a,c,d,owner);
+        }
+
+        void Insert(Vector3 a,Vector3 b,Vector3 c,int owner)
+        {
+            if(count%Block==0) blocks.Add(new Mask[Block]);
+            blocks[count/Block][count%Block]=new Mask(a,b,c,owner);
+            Visit(a,b,c,owner,count++);
         }
     }
 }

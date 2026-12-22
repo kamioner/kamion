@@ -9348,3 +9348,6 @@ Następny krok — $ Get-Content game/Assets/_Project/World/Runtime/Procedural/K
 
 Q10-03 Wspólne cięcie i collider, UV, korekta słupka PTS1. Roslyn TileLab player i editor OK.
 Następny krok — $ Get-Content game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs
+
+Q10-03 Współdzielone wierzchołki i kliny węzłów. 9 kafli offline, 0 MISS, 60 par na szwach, 0 przecięć ponad 0,2 mm.
+Następny krok — $ pwsh tests/ktl/Q10RoadOffline.ps1
