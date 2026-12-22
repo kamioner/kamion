@@ -1,0 +1,90 @@
+using Game.Vehicle.Physics;
+using PhysicsRunner.Sim;
+using Xunit;
+
+namespace PhysicsRunner.Tests
+{
+    /// <summary>
+    /// A Reverse/Drive request refused at speed must not execute later from the cab's latched selector (B-512).
+    /// </summary>
+    public class AmtSelectorTests
+    {
+        static VehicleModel NewModel() => ScenarioRunner.Defs.CreateModel("tractor_4x2_generic", new SolverSettings());
+
+        static void Step(AmtController amt, Engine e, VehicleModel m, DriverInput inp, double v, int n = 1)
+        {
+            double w = v / m.WheelRadiusRef;
+            for (int i = 0; i < n; i++)
+                amt.Update(0.01, inp, v, w, e, 18000, 0, m.WheelRadiusRef);
+        }
+
+        [Fact]
+        public void ReverseRequestAtSpeed_IsIgnored_AndDoesNotEngageAfterStop()
+        {
+            var m = NewModel();
+            var amt = m.Amt;
+            var e = m.Engine;
+            amt.ForceState(8, true);
+            e.Omega = 1400 * MathUtil.RpmToRadS;
+
+            var reverse = new DriverInput { Selector = GearSelector.Reverse, Brake = 0.3 };
+            Step(amt, e, m, reverse, 15.0);
+            Assert.True(amt.Gear > 0, $"R at 15 m/s changed gear to {amt.Gear}");
+
+            Step(amt, e, m, reverse, 0.4, 20);
+            Assert.True(amt.Gear > 0, $"stale R engaged reverse after stop: gear {amt.Gear}");
+        }
+
+        [Fact]
+        public void ReverseRequest_AfterReturningToDrive_EngagesAtStandstill()
+        {
+            var m = NewModel();
+            var amt = m.Amt;
+            var e = m.Engine;
+            amt.ForceState(8, true);
+            e.Omega = 1400 * MathUtil.RpmToRadS;
+
+            var reverse = new DriverInput { Selector = GearSelector.Reverse, Brake = 1 };
+            Step(amt, e, m, reverse, 15.0);
+            Step(amt, e, m, reverse, 0.0, 5);
+            Assert.True(amt.Gear > 0, "stale R must stay rejected at standstill");
+
+            Step(amt, e, m, new DriverInput { Selector = GearSelector.Drive, Brake = 1 }, 0.0, 5);
+            Step(amt, e, m, reverse, 0.0, 5);
+            Assert.True(amt.Gear < 0, $"fresh R at standstill did not engage reverse: gear {amt.Gear}");
+        }
+
+        [Fact]
+        public void DriveRequestAtSpeed_WhileReversing_DoesNotEngageAfterStop()
+        {
+            var m = NewModel();
+            var amt = m.Amt;
+            var e = m.Engine;
+            amt.ForceState(-1, true);
+            e.Omega = 1200 * MathUtil.RpmToRadS;
+
+            var drive = new DriverInput { Selector = GearSelector.Drive, Brake = 0.3 };
+            Step(amt, e, m, drive, -8.0);
+            Assert.True(amt.Gear < 0, $"D while reversing changed gear to {amt.Gear}");
+
+            Step(amt, e, m, drive, -0.4, 20);
+            Assert.True(amt.Gear < 0, $"stale D engaged a forward gear after stop: gear {amt.Gear}");
+        }
+
+        [Fact]
+        public void Standstill_DriveAndReverse_StillEngage()
+        {
+            var m = NewModel();
+            var amt = m.Amt;
+            var e = m.Engine;
+            amt.ForceState(0, false);
+
+            Step(amt, e, m, new DriverInput { Selector = GearSelector.Drive }, 0.0, 5);
+            Assert.InRange(amt.Gear, 1, amt.Def.maxLaunchGear);
+
+            Step(amt, e, m, new DriverInput { Selector = GearSelector.Neutral }, 0.0, 2);
+            Step(amt, e, m, new DriverInput { Selector = GearSelector.Reverse }, 0.0, 5);
+            Assert.Equal(-1, amt.Gear);
+        }
+    }
+}

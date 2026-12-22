@@ -82,6 +82,11 @@ namespace Game.Vehicle.Physics
         bool _prevUp, _prevDown;
         int _manualGear;
         GearSelector _lastSelector = GearSelector.Neutral;
+        /// <summary>Direction request refused above walking pace. The same latched request stays refused after the stop
+        /// until the selector leaves it (B-512): the cab keeps the last button, so a stale R/D must not engage later.</summary>
+        bool _selectorRejectHold;
+        GearSelector _rejectedSelector;
+        const double SelectorEngageSpeed = 1.0;
 
         public AmtController(GearboxDefinition def, double finalDrive)
         {
@@ -104,6 +109,7 @@ namespace Game.Vehicle.Physics
         public void ForceState(int gear, bool clutchClosed)
         {
             LastShiftRejection = ShiftRejection.None;
+            _selectorRejectHold = false;
             _lastSelector = gear > 0 ? GearSelector.Drive : (gear < 0 ? GearSelector.Reverse : GearSelector.Neutral);
             Gear = gear;
             TargetGear = gear;
@@ -165,13 +171,29 @@ namespace Game.Vehicle.Physics
             // --- selector handling ---
             if (input.Selector != _lastSelector)
             {
-                bool slow = Math.Abs(vehicleSpeed) < 1.0;
-                if (input.Selector == GearSelector.Neutral || slow)
+                if (_selectorRejectHold && input.Selector == _rejectedSelector)
                 {
-                    LastShiftRejection = ShiftRejection.None;
-                    Gear = 0; State = AmtState.Idle; ClutchCommand = 0; _lastSelector = input.Selector;
+                    // Same request still held after a high-speed refusal: do not engage it once the truck stops.
+                }
+                else
+                {
+                    bool slow = Math.Abs(vehicleSpeed) < SelectorEngageSpeed;
+                    if (input.Selector == GearSelector.Neutral || slow)
+                    {
+                        LastShiftRejection = ShiftRejection.None;
+                        Gear = 0; State = AmtState.Idle; ClutchCommand = 0; _lastSelector = input.Selector;
+                        _selectorRejectHold = false;
+                    }
+                    else if ((_lastSelector == GearSelector.Drive && input.Selector == GearSelector.Reverse)
+                        || (_lastSelector == GearSelector.Reverse && input.Selector == GearSelector.Drive))
+                    {
+                        // Opposite direction at speed: keep the current gear and remember the refusal (B-512).
+                        _selectorRejectHold = true;
+                        _rejectedSelector = input.Selector;
+                    }
                 }
             }
+            else _selectorRejectHold = false;
 
             if (_lastSelector == GearSelector.Neutral)
             {

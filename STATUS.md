@@ -1,4 +1,10 @@
+## grok-kod-hamulce-s25 · Przegląd napędu, skrzyni, hamulców i retardera
+
+- Potwierdzone sondą .NET: D→R przy 15 m/s zostawia bieg 8; po zejściu do 0,4 m/s stare R wchodziło jako bieg −1. Poprawka B-512 w `AmtController`: odmowa przeciwnego kierunku przy |v|≥1 m/s zostaje po zatrzymaniu, aż selektor zejdzie z tego żądania. `AmtSelectorTests` + `AmtClutchTests`: 14/14. N→D przy 15 m/s nadal zostawia bieg 0.
+- NASTĘPNY KROK: przyjąć N→D w ruchu do przodu i dobrać bieg do prędkości, potem `dotnet test tools/physics-runner/Tests/Tests.csproj -c Release --filter FullyQualifiedName~AmtSelectorTests`
+
 ## grok-sterownik-ronda-s25 · Zjazd automatu na rondzie dw678-01
+
 
 - Analiza bez Unity. Zjazd `drive6` **8,196 m** na rondzie Działkowa to sterownik testowy (`PathFollower`, dojazd **22,72 km/h**, `MinLookAhead=5`): w t=571 ciągnik **22,86 m** od środka, postój **33,02 m** od środka, naczepa **48,84°** od ciągnika. GPS `NavTrip` `etap2-powrot` leży na osi pierścienia (mediana **24,97 m**, `radius_gen` **24,95**). `drive8` przy **9 km/h**: max `cross` **0,463 m**. Pozostałe ronda czynnych ofert: NavTrip strict 5/5; punkty „wewnątrz” okręgu to wiadukty, tunele albo dolna Paderewskiego. `drive9` stanął na `dw669-wiadukt` **533,72 m** od najbliższego ronda. Przejazd gracza: `UNVERIFIED`. Raport: `artifacts/grok-sterownik-ronda-s25/WYNIKI.md`.
 - NASTĘPNY KROK dla lidera: `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\grok-sterownik-ronda-s25\WYNIKI.md`
