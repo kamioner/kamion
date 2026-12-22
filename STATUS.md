@@ -9354,3 +9354,6 @@ Dalej: git diff --check bd9d38dba0 HEAD
 
 Q10-02 | Raport i dowody w artifacts/codex-ktl-q10-02-s25/WYNIKI.md. Odbiór wizualny, liczniki i czas UNVERIFIED.
 Dalej w Q10-odbior po zajęciu slotu: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Game.Tests.Q10FieldPublicationTests
+
+helium-q10-poprawki-0203-s25 | P0 warianty URP/Lit: dodano Q10RoadAsphalt.mat i Q10RoadGravel.mat w Streaming/Resources (_NORMALMAP, _SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A, URP/Lit 933532a4fcc9baf4fa0491de14d08ed7), Q10RoadMaterial.cs klonuje szablon z Resources i wymaga słów kluczowych (build/stripping playera UNVERIFIED).
+Dalej: edycja ContactStrip.cs i KtlSurfaces.cs (porcjowanie PrepareMeshStages w budżecie 4 ms).
