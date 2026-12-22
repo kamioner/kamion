@@ -6,6 +6,8 @@ while true; do
     git show-ref -q refs/heads/$x || continue; grep -qx "$x" artifacts/lead-s25/merge-skip.txt 2>/dev/null && continue; tail -n1 $f | grep -q '^exit=0' || continue
     git merge-base --is-ancestor $x HEAD && continue
     { [ -f $d/WYNIKI.md ] || git diff --name-only main...$x | grep -qi wyniki; } || continue
+    # raport zakazuje scalania -> wstrzymaj dla lidera
+    { cat $d/WYNIKI.md 2>/dev/null || git show $x:artifacts/$x/WYNIKI.md 2>/dev/null; } | grep -v "^$" | head -14 | grep -qiE "porzuci|nie scala(ć|c)([^a-zł]|$)|nie włączać" && { echo $x >> artifacts/lead-s25/merge-skip.txt; echo "$(date +%T) auto-merge: WSTRZYMANO $x (raport zakazuje scalania)" >> $LOG; continue; }
     L="$L $x"; done
   if [ -n "$L" ]; then git status --short | grep -q '^ M STATUS.md' && git checkout -- STATUS.md
     bash artifacts/lead-s25/merge.sh $L > /tmp/automerge.out 2>&1
