@@ -108,12 +108,12 @@ namespace Game.Tests
                     double peakPub=0;
                     while(stream.StateOf(id)!=TileState.Ready)
                     {
-                        peakPub=Math.Max(peakPub,stream.Publication.Ms);
+                        peakPub=System.Math.Max(peakPub,stream.Publication.Ms);
                         Assert.Less(Time.realtimeSinceStartup,deadline);
                         Assert.IsNull(stream.FrameOf(1));
                         yield return null;
                     }
-                    peakPub=Math.Max(peakPub,stream.Publication.Ms);
+                    peakPub=System.Math.Max(peakPub,stream.Publication.Ms);
                     TestContext.WriteLine($"Q10Road {id} visit={visit} publicationPeakMs={peakPub:F3} limitMs={KtlFrame.LimitMs}");
                     // Whole-tile peak includes terrain/water. ContactStrip steps are split;
                     // the 4 ms gate for those tiles is recorded here for odbior. PlayMode UNVERIFIED.

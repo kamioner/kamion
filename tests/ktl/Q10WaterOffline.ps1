@@ -3,7 +3,7 @@ $root = 'game/Assets/_Project/World/Runtime'
 $d = 'artifacts/grok-woda-szew-s25/offline'
 New-Item -ItemType Directory -Force $d | Out-Null
 
-foreach ($file in 'MiniJson', 'Streaming/KtlCatalog', 'Streaming/KtlReader', 'KtlWaterGeometry', 'Procedural/Q10Water') {
+foreach ($file in 'MiniJson', 'Streaming/KtlCatalog', 'Streaming/KtlReader', 'KtlWaterGeometry', 'Q10Water') {
     Copy-Item "$root/$file.cs" $d
 }
 
