@@ -9213,3 +9213,5 @@ Q10-02 | Analiza publikacji NMT. Baza def6a0d9f6, Q10-01 bez cli.status i WYNIKI
 Następny krok: Get-Content game/Assets/_Project/Tests/PlayMode/KtlFieldPlayTests.cs
 Q10-02 | Wzorzec offline UV i próbek PNG dla osi E/N po zmianie początku, 2049 punktów na brzeg. Bez wykonania shadera.
 Następny krok: Get-Content ../../../artifacts/codex-ktl-q10-01-s25/cli.status -Tail 1
+Q10-02 | Niezależny wzorzec z pozycji absolutnej wykrył błąd zaokrąglenia UV. Modulo przed dzieleniem daje dokładną zgodność na danych testowych.
+Następny krok: git rev-parse codex-ktl-q10-01-s25

@@ -18,7 +18,7 @@ def center(tile):
 
 def probe(image, period, origin, scene_center, local):
     # Reduce the centre before adding the sub-metre offset (shader float precision).
-    uv = tuple((((s + o) % period + x) / period) % 1
+    uv = tuple((((s + o) % period + x) % period) / period
                for s, o, x in zip(scene_center, origin, local))
     u, v = uv
     return uv, image.getpixel((int(u * image.width), image.height - 1 - int(v * image.height)))
@@ -51,4 +51,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
