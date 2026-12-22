@@ -9270,3 +9270,5 @@ podlaskie-106-093 High 1550583 -> 1550486, Low 501294 -> 501290, drogi 12 -> 11,
 Nastepnie: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-kafle-przebudowa12-s25\run.ps1 dw676-suprasl-01
 dw676-suprasl-01 High 606746 -> 607593, Low 227603 -> 227820, drogi 9 -> 9, szwy FAIL 2 -> 0, HOLD=False.
 Nastepnie: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-kafle-przebudowa12-s25\run.ps1 dw676-suprasl-03
+dw676-suprasl-03 High 1619288 -> 1617291, Low 367755 -> 369128, drogi 1 -> 1, szwy FAIL 2 -> 0, HOLD=False.
+Nastepnie: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-kafle-przebudowa12-s25\run.ps1 bialystok-mickiewicza
