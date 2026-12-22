@@ -9351,3 +9351,6 @@ Następnie: pwsh artifacts/codex-tekstury-wspolne-s25/run.ps1 przed
 
 [codex-tekstury-wspolne-s25] Import Low+High OK, knyszyn-w 1076 s z inicjalizacją i tykocin 418 s.
 Następnie: pwsh artifacts/codex-tekstury-wspolne-s25/run.ps1 przed build
+
+[codex-tekstury-wspolne-s25] Baza data.unity3d 664424012 B, QA clear i overcast. Próba 405 par PNG zgodnych także wg meta.
+Następnie: pwsh artifacts/codex-tekstury-wspolne-s25/run.ps1 proba build
