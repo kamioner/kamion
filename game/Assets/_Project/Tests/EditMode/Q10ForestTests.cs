@@ -47,13 +47,18 @@ namespace Game.Tests
                     var blocked = owner.GetType().GetMethod("Q10ForestBlocked",
                         System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
                     Assert.NotNull(blocked);
+                    var mathType = owner.GetType().Assembly.GetType("TileLab.Q10ForestMath");
+                    Assert.NotNull(mathType);
+                    float shrubPad = (float)mathType.GetField("ShrubRoadPadM").GetRawConstantValue();
+                    float tuftPad = (float)mathType.GetField("TuftRoadPadM").GetRawConstantValue();
                     foreach (string row in rows)
                     {
                         var f = row.Split(',');
                         if (f[0].EndsWith(":canopy")) continue;
                         float x = float.Parse(f[2], System.Globalization.CultureInfo.InvariantCulture);
                         float z = float.Parse(f[4], System.Globalization.CultureInfo.InvariantCulture);
-                        float radius = f[0].EndsWith(":shrub") ? 0.7f : f[0].EndsWith(":tuft") ? 0.45f : 0.2f;
+                        float radius = f[0].EndsWith(":shrub") ? shrubPad
+                            : f[0].EndsWith(":tuft") ? tuftPad : 0.2f;
                         Assert.IsFalse((bool)blocked.Invoke(owner, new object[] { x, z, radius }), "road or water " + row);
                     }
                     var instances = go.GetComponent<WorldInstances>();

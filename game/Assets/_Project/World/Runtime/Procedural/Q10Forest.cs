@@ -14,6 +14,7 @@ namespace TileLab
 
         const int Q10ForestShrubSlot = 0, Q10ForestTuftSlot = 1, Q10ForestBarkSlot = 2;
         static readonly Dictionary<string, Q10ForestAtlas> q10ForestAtlas = new();
+        bool[] q10PinePrototypes;
 
         sealed class Q10ForestAtlas
         {
@@ -52,13 +53,20 @@ namespace TileLab
             if (entry.owned && entry.texture) Release(entry.texture);
         }
 
-        Texture2D Q10ForestTexture(string key, string resource, params string[] paths)
+        IEnumerable<int> Q10ForestTextureSteps(string key, string resource, string[] paths, Action<Texture2D> done)
         {
             if (!q10ForestAtlas.TryGetValue(key, out var entry) || !entry.texture)
             {
                 Texture2D tex = null;
                 bool owned = false;
-                var loaded = Resources.Load<Texture2D>(resource);
+                Texture2D loaded;
+                if (streaming)
+                {
+                    var req = Resources.LoadAsync<Texture2D>(resource);
+                    while (!req.isDone) yield return 0;
+                    loaded = req.asset as Texture2D;
+                }
+                else loaded = Resources.Load<Texture2D>(resource);
                 if (loaded)
                 {
                     tex = loaded;
@@ -73,7 +81,7 @@ namespace TileLab
                         break;
                     }
                     if (png == null) throw new FileNotFoundException(key);
-                    tex = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+                    tex = new Texture2D(2, 2, TextureFormat.RGBA32, true);
                     if (!tex.LoadImage(png, false))
                     {
                         Release(tex);
@@ -89,7 +97,7 @@ namespace TileLab
                 q10ForestAtlas[key] = entry = new Q10ForestAtlas { texture = tex, owned = owned };
             }
             entry.users++;
-            return entry.texture;
+            done(entry.texture);
         }
 
         static Texture2D Q10ForestLimit(Texture2D source, int maxSide)
@@ -118,7 +126,7 @@ namespace TileLab
                 }
                 dst[y * w + x] = new Color32((byte)(r / n), (byte)(g / n), (byte)(b / n), (byte)(a / n));
             }
-            var scaled = new Texture2D(w, h, TextureFormat.RGBA32, false);
+            var scaled = new Texture2D(w, h, TextureFormat.RGBA32, true);
             scaled.SetPixels32(dst);
             Release(source);
             return scaled;
@@ -136,11 +144,11 @@ namespace TileLab
             return list.ToArray();
         }
 
-        Material Q10ForestMaterial(string label, Texture2D texture, bool clip)
+        Material Q10ForestMaterial(string label, Texture2D texture, bool clip, float cull = 0f)
         {
             var mat = Surface(label, Color.white);
             mat.mainTexture = texture;
-            mat.SetFloat("_Cull", 0);
+            mat.SetFloat("_Cull", cull);
             mat.SetFloat("_Smoothness", 0.08f);
             if (clip)
             {
@@ -197,13 +205,26 @@ namespace TileLab
             return mesh;
         }
 
-        // Main thread. Adds three prototypes after the PTS1 library.
-        int Q10ForestAttach(WorldInstanceSet lib, int n, ref float[] href)
+        // Main thread. Adds three prototypes after the PTS1 library, yielding between steps
+        // to stay compatible with codex-ktl-q9-wydajnosc-s25 frame-budget splitting.
+        IEnumerable<int> Q10ForestAttachSteps(WorldInstanceSet lib, int n, float[] href, Action<int, float[]> done)
         {
-            var tufts = Q10ForestTexture("tufts", "Q10ForestTufts",
-                Q10ForestPaths("Q10ForestTufts.png", "../../art-source/world/textures/verge_tufts.png"));
-            var bark = Q10ForestTexture("bark", "Q10ForestBark",
-                Q10ForestPaths("Q10ForestBark.png", "../../art-source/world/vegetation/bark_pine.png"));
+            q10PinePrototypes = new bool[n];
+            for (int i = 0; i < n; i++)
+                q10PinePrototypes[i] = Q10ForestMath.IsPineName(lib.prototypes[i]?.name);
+
+            Texture2D tufts = null, bark = null;
+            foreach (var _ in Q10ForestTextureSteps("tufts", "Q10ForestTufts",
+                Q10ForestPaths("Q10ForestTufts.png", "../../art-source/world/textures/verge_tufts.png"),
+                t => tufts = t))
+                yield return 0;
+            yield return 0;
+            foreach (var _ in Q10ForestTextureSteps("bark", "Q10ForestBark",
+                Q10ForestPaths("Q10ForestBark.png", "../../art-source/world/vegetation/bark_pine.png"),
+                t => bark = t))
+                yield return 0;
+            yield return 0;
+
             var hold = gameObject.AddComponent<Q10ForestHold>();
             hold.keys = new[] { "tufts", "bark" };
 
@@ -213,13 +234,23 @@ namespace TileLab
             Array.Resize(ref href, n + extra);
             int mat0 = lib.materials.Length - extra;
 
-            lib.materials[mat0 + Q10ForestShrubSlot] = Q10ForestMaterial("Q10ForestShrub", tufts, true);
-            lib.materials[mat0 + Q10ForestTuftSlot] = Q10ForestMaterial("Q10ForestTuft", tufts, true);
-            lib.materials[mat0 + Q10ForestBarkSlot] = Q10ForestMaterial("Q10ForestBark", bark, false);
+            lib.materials[mat0 + Q10ForestShrubSlot] = Q10ForestMaterial("Q10ForestShrub", tufts, true, 0f);
+            lib.materials[mat0 + Q10ForestTuftSlot] = Q10ForestMaterial("Q10ForestTuft", tufts, true, 0f);
+            lib.materials[mat0 + Q10ForestBarkSlot] = Q10ForestMaterial("Q10ForestBark", bark, false, 2f);
+            yield return 0;
 
-            // Top of verge_tufts: dense shrubs. Bottom: grasses. PNG top is high V after LoadImage.
-            var shrub = Q10ForestCards("tree_shrub_q10", 2.4f, 2.8f, 0.52f, 0.98f, 4, 1);
-            var tuft = Q10ForestCards("tree_floor_q10", 1.1f, 0.62f, 0.02f, 0.48f, 8, 2);
+            // verge_tufts.png: V_TALL (0.25..0.50) cell 6 = mugwort bush; V_SHORT (0.00..0.25) cell 0 = tuft.
+            // Never sample V_MAIZE (0.50..1.00) as forest undergrowth.
+            var shrub = Q10ForestCards("tree_shrub_q10",
+                Q10ForestMath.ShrubWidthM, Q10ForestMath.ShrubHeightM,
+                Q10ForestMath.ShrubV0, Q10ForestMath.ShrubV1,
+                Q10ForestMath.ShrubCols, Q10ForestMath.ShrubCol);
+            yield return 0;
+            var tuft = Q10ForestCards("tree_floor_q10",
+                Q10ForestMath.TuftWidthM, Q10ForestMath.TuftHeightM,
+                Q10ForestMath.TuftV0, Q10ForestMath.TuftV1,
+                Q10ForestMath.TuftCols, Q10ForestMath.TuftCol);
+            yield return 0;
             var collar = Q10ForestCollar();
             lib.prototypes[n + Q10ForestShrubSlot] = new WorldInstanceSet.Prototype
             {
@@ -234,12 +265,12 @@ namespace TileLab
             lib.prototypes[n + Q10ForestBarkSlot] = new WorldInstanceSet.Prototype
             {
                 name = "tree_q10_bark", lods = new[] { collar }, lodEndM = new[] { 90f },
-                materialStart = new[] { mat0 + Q10ForestBarkSlot }, shadowLodMask = 1
+                materialStart = new[] { mat0 + Q10ForestBarkSlot }, shadowLodMask = 0
             };
-            href[n + Q10ForestShrubSlot] = 2.8f;
-            href[n + Q10ForestTuftSlot] = 0.62f;
+            href[n + Q10ForestShrubSlot] = Q10ForestMath.ShrubHeightM;
+            href[n + Q10ForestTuftSlot] = Q10ForestMath.TuftHeightM;
             href[n + Q10ForestBarkSlot] = 0.55f;
-            return n + extra;
+            done(n + extra, href);
         }
 
         float Q10ForestSlope(int x, int z)
@@ -331,7 +362,9 @@ namespace TileLab
         void Q10ForestCollect(List<Q10Canopy> canopy, SortedDictionary<int, List<Matrix4x4>> batches,
             ref int accepted, int protoCount, float[] href)
         {
+#if UNITY_EDITOR || UNITY_INCLUDE_TESTS
             Q10ForestRecords.Clear();
+#endif
             Q10ForestCanopy = Q10ForestShrubs = Q10ForestTufts = Q10ForestBark = 0;
             var occupied = new bool[Q10ForestMath.Side * Q10ForestMath.Side];
             foreach (var tree in canopy)
@@ -343,8 +376,10 @@ namespace TileLab
             Q10ForestMath.FillSpacing(occupied);
             var road = new bool[Q10ForestMath.Side * Q10ForestMath.Side];
             var verge = new bool[Q10ForestMath.Side * Q10ForestMath.Side];
-            Q10ForestPaintRoad(road, 0.7f);
+            Q10ForestPaintRoad(road, Q10ForestMath.TuftRoadPadM);
             Q10ForestPaintRoad(verge, Q10ForestMath.RoadTuftM);
+            var shrubSeen = new HashSet<int>();
+            var tuftSeen = new HashSet<int>();
 
             int originE = forestEast * 2, originN = forestNorth * 2;
             int added = accepted;
@@ -355,46 +390,50 @@ namespace TileLab
                 if (!batches.TryGetValue(key, out var batch)) batches[key] = batch = new List<Matrix4x4>();
                 batch.Add(Matrix4x4.TRS(new Vector3(x, y, z), Quaternion.Euler(0, yaw, 0), Vector3.one * scale));
                 added++;
+#if UNITY_EDITOR || UNITY_INCLUDE_TESTS
                 Q10ForestRecords.Add(Q10ForestMath.Id(
                     Q10ForestMath.AbsCm(originE, x), Q10ForestMath.AbsCm(originN, z), layer) +
                     "," + proto + "," + x + "," + y.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture) + "," + z);
+#endif
             }
 
             foreach (var tree in canopy)
             {
                 int tx = Q10ForestMath.Texel(tree.X), tz = Q10ForestMath.Texel(tree.Z);
-                int edge = Q10ForestMath.MarginM(occupied, tx, tz);
+                int edge = Q10ForestMath.MarginWithRoadM(occupied, road, tx, tz);
                 uint hash = Q10ForestMath.Hash(forestEast + tx, forestNorth + tz, 1);
                 bool nearRoad = Q10ForestMaskHit(verge, tree.X, tree.Z);
                 float slope = Q10ForestSlope(tree.X, tree.Z);
                 float ground = TrunkHeight(tree.X, tree.Z);
                 float embed = Q10ForestMath.EmbedM(slope);
                 bool keep = Q10ForestMath.KeepCanopy(edge, hash);
+                float treeScale = tree.Seed.Height / href[tree.Seed.Prototype] * Q10ForestMath.HeightScale(edge, hash);
 
                 if (keep)
                 {
-                    float scale = tree.Seed.Height / href[tree.Seed.Prototype] * Q10ForestMath.HeightScale(edge, hash);
                     int cell = (tree.Z + 1024) / 64 * 32 + (tree.X + 1024) / 64;
                     int key = (cell * protoCount + tree.Seed.Prototype) * 2 + (tree.Seed.High ? 1 : 0);
                     if (!batches.TryGetValue(key, out var batch)) batches[key] = batch = new List<Matrix4x4>();
                     batch.Add(Matrix4x4.TRS(new Vector3(tree.X, ground - embed, tree.Z),
-                        Quaternion.Euler(0, tree.Yaw, tree.Seed.Lean), Vector3.one * scale));
+                        Quaternion.Euler(0, tree.Yaw, tree.Seed.Lean), Vector3.one * treeScale));
                     added++;
                     Q10ForestCanopy++;
+#if UNITY_EDITOR || UNITY_INCLUDE_TESTS
                     Q10ForestRecords.Add(Q10ForestMath.Id(
                         Q10ForestMath.AbsCm(originE, tree.X), Q10ForestMath.AbsCm(originN, tree.Z), "canopy") +
                         "," + tree.Seed.Prototype + "," + tree.X + "," + (ground - embed).ToString("0.###", System.Globalization.CultureInfo.InvariantCulture) + "," + tree.Z);
+#endif
                 }
 
                 uint h2 = Q10ForestMath.Hash(forestEast + tx, forestNorth + tz, 2);
                 if (Q10ForestMath.WantShrub(edge, h2))
                 {
-                    int ox = tree.X + ((int)(h2 % 5) - 2);
-                    int oz = tree.Z + ((int)((h2 >> 4) % 5) - 2);
-                    ox = Math.Clamp(ox | 1, -1023, 1023);
-                    oz = Math.Clamp(oz | 1, -1023, 1023);
-                    if (!water.ExcludesTree(ox, oz) && !Q10ForestMaskHit(road, ox, oz) &&
-                        Mathf.Abs(ox) <= 1023.5f && Mathf.Abs(oz) <= 1023.5f)
+                    int ox = Q10ForestMath.JitterOdd(tree.X, h2, 0);
+                    int oz = Q10ForestMath.JitterOdd(tree.Z, h2, 4);
+                    if (forest.IsForest(ox, oz) && !water.ExcludesTree(ox, oz) &&
+                        !Q10ForestOnRoad(ox, oz, Q10ForestMath.ShrubRoadPadM) &&
+                        Mathf.Abs(ox) <= 1023.5f && Mathf.Abs(oz) <= 1023.5f &&
+                        shrubSeen.Add(Q10ForestMath.LayerKey(ox, oz)))
                     {
                         float gy = TrunkHeight(ox, oz);
                         Add(protoCount - 3 + Q10ForestShrubSlot, ox, oz, gy - 0.04f,
@@ -406,12 +445,12 @@ namespace TileLab
                 uint h3 = Q10ForestMath.Hash(forestEast + tx, forestNorth + tz, 3);
                 if (Q10ForestMath.WantTuft(edge, nearRoad, h3))
                 {
-                    int ox = tree.X + ((int)(h3 % 3) - 1);
-                    int oz = tree.Z + ((int)((h3 >> 3) % 3) - 1);
-                    ox = Math.Clamp(ox | 1, -1023, 1023);
-                    oz = Math.Clamp(oz | 1, -1023, 1023);
-                    if (!water.ExcludesTree(ox, oz) && !Q10ForestMaskHit(road, ox, oz) &&
-                        Mathf.Abs(ox) <= 1023.5f && Mathf.Abs(oz) <= 1023.5f)
+                    int ox = Q10ForestMath.JitterOdd(tree.X, h3, 0);
+                    int oz = Q10ForestMath.JitterOdd(tree.Z, h3, 3);
+                    if (forest.IsForest(ox, oz) && !water.ExcludesTree(ox, oz) &&
+                        !Q10ForestMaskHit(road, ox, oz) &&
+                        Mathf.Abs(ox) <= 1023.5f && Mathf.Abs(oz) <= 1023.5f &&
+                        tuftSeen.Add(Q10ForestMath.LayerKey(ox, oz)))
                     {
                         float gy = TrunkHeight(ox, oz);
                         Add(protoCount - 3 + Q10ForestTuftSlot, ox, oz, gy - 0.02f,
@@ -420,11 +459,14 @@ namespace TileLab
                     }
                 }
 
-                if (keep && Q10ForestMath.WantBark(edge, nearRoad) &&
+                bool isPine = q10PinePrototypes != null && (uint)tree.Seed.Prototype < q10PinePrototypes.Length &&
+                    q10PinePrototypes[tree.Seed.Prototype];
+                if (keep && isPine && Q10ForestMath.WantBark(edge, nearRoad) &&
                     !water.ExcludesTree(tree.X, tree.Z) && !Q10ForestMaskHit(road, tree.X, tree.Z))
                 {
+                    float collarScale = Mathf.Clamp(treeScale, 0.45f, 1f);
                     Add(protoCount - 3 + Q10ForestBarkSlot, tree.X, tree.Z, ground - embed,
-                        tree.Yaw, 1f, true, "bark");
+                        tree.Yaw, collarScale, true, "bark");
                     Q10ForestBark++;
                 }
             }

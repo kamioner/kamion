@@ -74,6 +74,51 @@ static class Q10ForestOffline
         Check(Q10ForestMath.WantTuft(20, true, 1), "roadside interior gets tuft");
         Check(!Q10ForestMath.WantBark(20, false), "deep interior skips bark collar");
 
+        // Regression tests from helium-przeglad-las-s25 review:
+        // 1. Atlas UV rows never enter V_MAIZE (0.50..1.00).
+        Check(Q10ForestMath.ShrubV0 >= 0.25f && Q10ForestMath.ShrubV1 <= 0.50f, "shrub stays in V_TALL, not maize");
+        Check(Q10ForestMath.TuftV0 >= 0.00f && Q10ForestMath.TuftV1 <= 0.25f, "tuft stays in V_SHORT single row");
+        // 2. Road padding covers full scaled card half-width.
+        Check(Q10ForestMath.ShrubRoadPadM > Q10ForestMath.ShrubWidthM * Q10ForestMath.ShrubMaxScale * 0.5f,
+            "shrub road pad covers scaled card half-width");
+        Check(Q10ForestMath.TuftRoadPadM > Q10ForestMath.TuftWidthM * Q10ForestMath.TuftMaxScale * 0.5f,
+            "tuft road pad covers scaled card half-width");
+        // 3. Narrow forest road is not bridged by FillSpacing(r=3).
+        var forestWithRoad = new bool[Q10ForestMath.Side * Q10ForestMath.Side];
+        var roadMask = new bool[Q10ForestMath.Side * Q10ForestMath.Side];
+        for (int z = 100; z < 160; z++)
+        for (int x = 100; x < 160; x++)
+        {
+            if (x >= 129 && x <= 131) roadMask[z * Q10ForestMath.Side + x] = true; // 6 m wide forest track
+            else if (x % 2 == 0 && z % 2 == 0) forestWithRoad[z * Q10ForestMath.Side + x] = true;
+        }
+        Q10ForestMath.FillSpacing(forestWithRoad);
+        int bridgedOnly = Q10ForestMath.MarginM(forestWithRoad, 128, 130);
+        int withRoad = Q10ForestMath.MarginWithRoadM(forestWithRoad, roadMask, 128, 130);
+        int farFromRoad = Q10ForestMath.MarginWithRoadM(forestWithRoad, roadMask, 148, 130);
+        Check(bridgedOnly > Q10ForestMath.EdgeFarM, "FillSpacing alone bridges narrow forest road, got " + bridgedOnly);
+        Check(withRoad <= Q10ForestMath.EdgeNearM, "MarginWithRoadM keeps narrow forest road as near edge, got " + withRoad);
+        Check(farFromRoad > Q10ForestMath.EdgeFarM, "interior far from road stays deep interior, got " + farFromRoad);
+        // 4. Symmetric odd jitter and layer key deduplication.
+        int cNeg = 0, cZero = 0, cPos = 0;
+        bool allOdd = true;
+        for (int i = 0; i < 900; i++)
+        {
+            int j = Q10ForestMath.JitterOdd(11, Q10ForestMath.Hash(i, 3, 2), 0);
+            if ((j & 1) == 0) allOdd = false;
+            if (j == 9) cNeg++; else if (j == 11) cZero++; else if (j == 13) cPos++;
+        }
+        Check(allOdd, "jitter stays odd");
+        Check(cNeg > 200 && cZero > 200 && cPos > 200, "jitter is symmetric around base");
+        var seen = new System.Collections.Generic.HashSet<int>();
+        Check(seen.Add(Q10ForestMath.LayerKey(-1023, 1023)), "layer key min/max");
+        Check(!seen.Add(Q10ForestMath.LayerKey(-1023, 1023)), "layer key rejects duplicate");
+        Check(seen.Add(Q10ForestMath.LayerKey(1023, -1023)), "layer key distinguishes swapped coords");
+        // 5. Pine bark collar restricted to pine species.
+        Check(Q10ForestMath.IsPineName("tree_pine_0"), "pine_0 accepted");
+        Check(!Q10ForestMath.IsPineName("tree_birch_0"), "birch_0 rejected for pine collar");
+        Check(!Q10ForestMath.IsPineName("tree_spruce_2"), "spruce_2 rejected for pine collar");
+
         Console.WriteLine(fails == 0 ? "ALL PASS" : "FAILS " + fails);
         return fails == 0 ? 0 : 1;
     }
