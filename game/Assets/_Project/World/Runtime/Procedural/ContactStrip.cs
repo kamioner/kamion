@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Security.Cryptography;
-using Unity.Collections;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -160,19 +159,21 @@ namespace TileLab
 
         // Dedicated static root in the shared frame. Boxes are borrowed, initially disabled,
         // from physics-flagged instances only. No terrain collider or renderer is created.
+        // Each yield is one publication step. Vertex/index ranges upload through
+        // SetVertexBufferData / SetIndexBufferData so no single step applies the whole mesh.
         internal IEnumerable<int> PrepareMeshStages()
         {
             if (disposed) throw new InvalidOperationException();
             if (mesh || vertices.Length == 0) yield break;
             var target = new Mesh { name = "KTL contact", indexFormat = IndexFormat.UInt32 };
-            var data = Mesh.AllocateWritableMeshData(1);
             bool applied = false;
+            const MeshUpdateFlags flags = MeshUpdateFlags.DontRecalculateBounds
+                | MeshUpdateFlags.DontValidateIndices
+                | MeshUpdateFlags.DontNotifyMeshUsers;
             try
             {
-                var writable = data[0];
-                writable.SetVertexBufferParams(vertices.Length,
+                target.SetVertexBufferParams(vertices.Length,
                     new VertexAttributeDescriptor(VertexAttribute.Position, VertexAttributeFormat.Float32, 3));
-                writable.SetIndexBufferParams(triangles.Length, IndexFormat.UInt32);
                 yield return 0;
 
                 var low = vertices[0];
@@ -181,7 +182,7 @@ namespace TileLab
                 {
                     if (disposed) throw new InvalidOperationException();
                     int count = Math.Min(VertexChunk, vertices.Length - offset);
-                    NativeArray<Vector3>.Copy(vertices, offset, data[0].GetVertexData<Vector3>(), offset, count);
+                    target.SetVertexBufferData(vertices, offset, offset, count, 0, flags);
                     int end = offset + count;
                     for (int i = offset; i < end; i++)
                     {
@@ -191,39 +192,35 @@ namespace TileLab
                     yield return 0;
                 }
 
+                target.SetIndexBufferParams(triangles.Length, IndexFormat.UInt32);
+                yield return 0;
+
                 for (int offset = 0; offset < triangles.Length; offset += IndexChunk)
                 {
                     if (disposed) throw new InvalidOperationException();
                     int count = Math.Min(IndexChunk, triangles.Length - offset);
-                    NativeArray<int>.Copy(triangles, offset, data[0].GetIndexData<int>(), offset, count);
+                    target.SetIndexBufferData(triangles, offset, offset, count, flags);
                     yield return 0;
                 }
 
                 if (disposed) throw new InvalidOperationException();
                 var bounds = new Bounds((low + high) * 0.5f, high - low);
-                writable = data[0];
-                writable.subMeshCount = 1;
-                writable.SetSubMesh(0, new SubMeshDescriptor(0, triangles.Length, MeshTopology.Triangles)
+                target.subMeshCount = 1;
+                target.SetSubMesh(0, new SubMeshDescriptor(0, triangles.Length, MeshTopology.Triangles)
                 {
                     bounds = bounds,
                     vertexCount = vertices.Length
-                }, MeshUpdateFlags.DontRecalculateBounds | MeshUpdateFlags.DontValidateIndices);
-                Mesh.ApplyAndDisposeWritableMeshData(data, target,
-                    MeshUpdateFlags.DontRecalculateBounds | MeshUpdateFlags.DontValidateIndices);
-                applied = true;
+                }, flags);
                 target.bounds = bounds;
                 mesh = target;
+                applied = true;
             }
             finally
             {
-                if (!applied)
+                if (!applied && target)
                 {
-                    data.Dispose();
-                    if (target)
-                    {
-                        if (Application.isPlaying) UnityEngine.Object.Destroy(target);
-                        else UnityEngine.Object.DestroyImmediate(target);
-                    }
+                    if (Application.isPlaying) UnityEngine.Object.Destroy(target);
+                    else UnityEngine.Object.DestroyImmediate(target);
                 }
             }
         }
@@ -238,6 +235,13 @@ namespace TileLab
 
         public void Attach(GameObject root, BoxCollider[] proxies, Vector3 focus, float radius)
         {
+            foreach (var _ in AttachStages(root, proxies, focus, radius)) { }
+        }
+
+        // Streaming path: AddComponent and sharedMesh are separate publication steps.
+        // Cook must already have baked the mesh so sharedMesh does not recook on this step.
+        internal IEnumerable<int> AttachStages(GameObject root, BoxCollider[] proxies, Vector3 focus, float radius)
+        {
             if (disposed || attached) throw new InvalidOperationException();
             if (!root || root.GetComponent<Collider>() || root.GetComponentInParent<Rigidbody>())
                 throw new ArgumentException("Expected an empty static collision root");
@@ -245,20 +249,24 @@ namespace TileLab
                 if (!box || box.enabled) throw new ArgumentException("Expected disabled object proxies");
             objects = (BoxCollider[])proxies.Clone();
             attached = true;
+            bool ok = false;
             try
             {
                 if (vertices.Length != 0)
                 {
-                    PrepareMesh();
+                    if (!mesh)
+                        foreach (var step in PrepareMeshStages()) yield return step;
                     surface = root.AddComponent<MeshCollider>();
+                    yield return 0;
                     surface.sharedMesh = mesh;
+                    yield return 0;
                 }
                 Refresh(focus, radius);
+                ok = true;
             }
-            catch
+            finally
             {
-                Dispose();
-                throw;
+                if (!ok) Dispose();
             }
         }
 

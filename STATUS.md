@@ -2,7 +2,8 @@
 
 - Scalono `helium-ktl-q10-05-s25` (`a98cc78d52`) do gałęzi `grok-woda-szew-s25` (baza main `d81ba5a668`). Kod q10-05 (`Q10Water`, `KtlWater`, testy, `Q10WaterOffline.ps1`) jest w worktree. Bez Unity / `build_world` / `ProjectSettings/` / `HANDOVER.md`.
 - P1-1: `BuildShoreIndexWithNeighbors` dokłada brzegi 8 sąsiadów w `Prepare`. Offline: szew `092-090`/`092-091` localMax **2,160 m** → joinedMax **0,000 m**; jezioro `121-090` N localMax **1,887 m** → **0,000 m**; pozostałe styki jeziora **0,000 m**. Syntetyka 7,200 → 0,000 m. `Q10WaterOffline.ps1` PASS. Player/PNG `UNVERIFIED`.
-- NASTĘPNY KROK: P1-2 — podziel `ContactStrip` (`PrepareMeshStages`/`AttachStages`) i zmierz największą porcję C# offline.
+- P1-2: `ContactStrip` uploaduje porcjami `SetVertexBufferData`/`SetIndexBufferData` (8192/16384); `AttachStages` rozdziela `AddComponent` i `sharedMesh`. Offline C#: `092-090` 151578 v / max chunk **0,168 ms**; `092-091` 161510 v / **0,305 ms**; limit 4 ms. Unity upload/`Publication.Ms` `UNVERIFIED`.
+- NASTĘPNY KROK: GIS budżety w 1 procesie: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
 
 ## grok-gis-decyzje-s25 · Rozstrzygnięcie RAW_OK +7 i crossings dk19-sokolka-09
 
