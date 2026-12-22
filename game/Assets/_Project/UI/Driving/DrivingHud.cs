@@ -5,6 +5,7 @@ using Game.Cameras;
 using Game.Controls;
 using Game.Rendering;
 using Game.Telemetry;
+using Game.UI.CabDisplays;
 using Game.UI.Layout;
 using Game.Vehicle.Physics;
 using Game.Vehicle.Runtime;
@@ -1137,7 +1138,7 @@ namespace Game.UI.Driving
         static string GearLabel(GearSelector sel, bool manual, int gear)
         {
             if (sel == GearSelector.Neutral) return "N";
-            if (sel == GearSelector.Reverse) return "R";
+            if (CabDisplayText.HudShowsReverse(sel == GearSelector.Reverse ? 'R' : 'D', gear)) return "R";
             var arr = manual ? k_ManualGears : k_DriveGears;
             return arr[Mathf.Clamp(gear, 0, arr.Length - 1)];
         }

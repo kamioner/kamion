@@ -1,3 +1,8 @@
+## grok-kod-hud-menu-s25 · HUD: R dopiero po wrzuceniu wstecznego
+
+- DrivingHud.GearLabel pokazywał R od razu po wyborze wstecznego, choć AMT trzyma bieg do prędkości marszu. Teraz R tylko gdy bieg <= 0. Test Hud_ReverseFace. `dotnet test tools/hud-runner/Tests/HudTests.csproj` → 29 passed.
+- NASTĘPNY KROK: ukryć klucz katalogu klienta na tablicy zleceń i commit, potem `dotnet test tools/hud-runner/Tests/HudTests.csproj`
+
 ## grok-kod-hud-menu-s25 · Zestaw: bieg zamiast R4
 
 - ClusterLayout: przy żądaniu R w ruchu AMT trzyma bieg do prędkości marszu; wcześniej zestaw rysował np. R4. Teraz GearFace pokazuje bieżący bieg do wrzucenia wstecznego. `dotnet test tools/hud-runner/Tests/HudTests.csproj` → 24 passed.

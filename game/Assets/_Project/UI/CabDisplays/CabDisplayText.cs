@@ -45,6 +45,12 @@ namespace Game.UI.CabDisplays
             if (shown == 0) return GearNeutral;
             return GearForward;
         }
+
+        /// <summary>
+        /// Desktop HUD reverse face. Same rule as the cluster: R only after reverse is engaged, or while R is selected
+        /// and the box is still in neutral. A forward gear stays visible while the AMT refuses reverse above walking pace.
+        /// </summary>
+        public static bool HudShowsReverse(char selector, int gear) => selector == 'R' && gear <= 0;
         public const string BrakeCruise = "BC";
         public const string EngineBrake = "EB";
         public const string Retarder = "R";

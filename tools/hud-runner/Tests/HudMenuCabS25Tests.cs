@@ -19,5 +19,16 @@ namespace HudRunner.Tests
             Assert.Equal(face, kind);
             Assert.Equal(reverse, n);
         }
+
+        [Theory]
+        [InlineData('R', -1, true)]
+        [InlineData('R', 0, true)]
+        [InlineData('R', 4, false)]
+        [InlineData('D', 4, false)]
+        [InlineData('N', 0, false)]
+        public void Hud_ReverseFace_WaitsUntilGearboxIsInReverse(char selector, int gear, bool reverse)
+        {
+            Assert.Equal(reverse, CabDisplayText.HudShowsReverse(selector, gear));
+        }
     }
 }
