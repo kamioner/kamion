@@ -1,4 +1,3 @@
-using Q9Tick = Game.World.Streaming.Q9Tick;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -50,11 +49,8 @@ namespace TileLab
             borrowed.Clear();
         }
 
-        Mesh Prototype(string name,out Material mat)
+        void PrototypeGeometry(string name, Geometry g, List<Vector2> uv, out Material mat)
         {
-            Q9Tick.Begin(name); var mesh=Own(new Mesh { name=name });
-            var g=new Geometry();
-            var uv=new List<Vector2>();
             if (name.StartsWith("tree_",StringComparison.Ordinal))
             {
                 string[] fields=name.Split('_');
@@ -79,7 +75,7 @@ namespace TileLab
             else
             {
                 Require(name=="lamp_8m" || name=="sign_post");
-                mat=Surface(name,new Color(.51f,.53f,.52f)); Q9Tick.Mark("surface");
+                mat=Surface(name,new Color(.51f,.53f,.52f));
                 // WORKING_VALUE tapered galvanized posts and lamp head.
                 bool lamp=name=="lamp_8m";
                 float h=lamp ? 8 : 2.8f;
@@ -97,11 +93,16 @@ namespace TileLab
                 if (lamp) Ring(h,.055f,h+.24f,.21f,.54f);
                 foreach (var p in g.points) uv.Add(new Vector2(p.x,p.y));
             }
-            Q9Tick.Mark("geometry"); mesh.SetVertices(g.points);
+        }
+
+        Mesh UploadPrototype(string name, Geometry g, List<Vector2> uv)
+        {
+            var mesh=Own(new Mesh { name=name });
+            mesh.SetVertices(g.points);
             mesh.SetTriangles(g.indices,0);
             mesh.SetUVs(0,uv);
-            Q9Tick.Mark("upload"); mesh.RecalculateNormals(); Q9Tick.Mark("normals");
-            mesh.RecalculateTangents(); Q9Tick.Mark("tangents");
+            mesh.RecalculateNormals();
+            mesh.RecalculateTangents();
             return mesh;
         }
 
@@ -148,7 +149,11 @@ namespace TileLab
                     continue;
                 }
                 yield return null;
-                var mesh=Prototype(name,out lib.materials[offset+i]);
+                var geometry=new Geometry();
+                var uv=new List<Vector2>();
+                PrototypeGeometry(name,geometry,uv,out lib.materials[offset+i]);
+                yield return null;
+                var mesh=UploadPrototype(name,geometry,uv);
                 href[i]=1;
                 lib.prototypes[i]=new WorldInstanceSet.Prototype { name=name,lods=new[]{mesh},
                     lodEndM=new[]{1000f},materialStart=new[]{offset+i},shadowLodMask=1 }; // WORKING_VALUE
@@ -243,4 +248,3 @@ namespace TileLab
         }
     }
 }
-
