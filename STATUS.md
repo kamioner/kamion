@@ -9233,3 +9233,6 @@ Q9-16 WARUNKOWO. 133 rekordy rozliczone offline, 77 PASS budżetów. GIS 41 FAIL
 
 Q9 odbiór · Q9 10 7fb7bed991 i 14 e58abd6fd8 już w main, merge 16 6318696ce0, trzy exit=0
 Dalej: pwsh artifacts/codex-ktl-q9-odbior-s25/compile.ps1
+
+Q9 odbiór · Roslyn OK i GIS 77/77
+Dalej: pwsh artifacts/codex-ktl-q9-odbior-s25/lab.ps1
