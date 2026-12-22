@@ -409,6 +409,17 @@ namespace Game.Tests
             }
             Assert.AreEqual(stage, ReadStage());
 
+            // SaveNow can run between the physics crossing and the next GPS update.
+            var file = System.IO.Path.Combine(profile.DirectoryPath, DeliveryRecovery.FileName);
+            string before = System.IO.File.ReadAllText(file);
+            var position = truck.transform.position;
+            var other = graph.Tiles[graph.IndexOf(A)];
+            truck.transform.position = new Vector3((float)(other.anchorX - streamer.AnchorX), 0,
+                (float)(other.anchorY - streamer.AnchorY));
+            follower.SaveNow();
+            truck.transform.position = position;
+            Assert.AreEqual(before, System.IO.File.ReadAllText(file), "old leg must not capture a different tile");
+
             var replacement = New("Loaded trailer").AddComponent<TrailerBody>();
             replacement.Initialize(vehicleData, CargoPreset.Cargo24t, truck.Model.MassProps.Mass);
             replacement.enabled = false;

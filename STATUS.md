@@ -9250,3 +9250,7 @@ Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-pe
 ## codex-petla-odbior2-s25
 PlayMode 61/61, pięć ofert na grafach, zapis i porzucenie na trzech etapach bez zmiany salda. Visual QA 8 PNG High.
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-petla-odbior2-s25
+
+## codex-petla-odbior2-s25
+Zapis po przekroczeniu granicy przed GPS 3 błędy do 0, PlayMode 61/61. Potwierdzenie i anulowanie w obu skórkach.
+Następny krok: git diff 97e43c4d3f HEAD -- game/Assets/_Project/Gameplay

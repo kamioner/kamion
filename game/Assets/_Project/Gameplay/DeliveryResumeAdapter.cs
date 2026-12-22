@@ -74,8 +74,18 @@ namespace Game.Gameplay
             savedStage = flow.Current;
         }
 
+        // Physics can cross a seam before the next GPS update. Keep the last consistent
+        // checkpoint until the region and the tractor agree, including on menu exit.
+        bool InRegion(WorldStreamer ws, string region)
+        {
+            int tile = ws.Graph.IndexOf(region);
+            var position = truck.transform.position;
+            return tile >= 0 && ws.Graph.Contains(tile, ws.AnchorX + position.x, ws.AnchorY + position.z);
+        }
+
         public bool Confirm(WorldStreamer ws, string definition, string preset, int grosz, string region)
         {
+            if (!InRegion(ws, region)) return false;
             // Serialize read + Accept + first save across sessions of this company.
             using var guard = new FileStream(Path.Combine(profile.DirectoryPath, "dispatch.lock"),
                 FileMode.OpenOrCreate, FileAccess.Write, FileShare.None);
@@ -116,6 +126,7 @@ namespace Game.Gameplay
         {
             var flow = Offers.Active;
             if (flow == null || (!force && savedStage == flow.Current && terms.leg == leg)) return;
+            if (!InRegion(ws, region)) return;
             if (leg < 0 || truck.Trailer == null || truck.Data?.name != terms.tractor ||
                 truck.Trailer.Data?.name != terms.trailer || truck.Trailer.GetEntityId().ToString() != Offers.TrailerId)
                 throw new InvalidDataException("Nie można zapisać zestawu.");
