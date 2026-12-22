@@ -278,6 +278,13 @@ RAW_OK = {      # ingested graph on purpose (reason in ADR 0274 "Czytniki grafu"
     "scripts/map-audit-near.py": "one-off audit, region C (no split)",
     "scripts/export-region-catalog.py": "route_start graph_nodes are ingested ids (export-route contract)",
     "scripts/gate3-segment.py": "route_start points + ingested node ids (region putry, no split)",
+    "scripts/audit-petla-s25.py": "seam crossings + presence check + ingested ids (route_start/turn_restrictions) across the loop",
+    "tools/tilelab/inlets/check.py": "deterministic KTLS upgrade check for knyszyn-w (no carriageway_split override)",
+    "tools/tilelab/pack.py": "KTL1 export for knyszyn-w (no carriageway_split override)",
+    "tools/tilelab/quality/check.py": "deterministic KTLR upgrade check for knyszyn-w (no carriageway_split override)",
+    "tools/tilelab/seam_qa/prepare.py": "KTL/scene seam QA for knyszyn-w and podlaskie-057-111 (neither has carriageway_split)",
+    "tools/tilelab/signs/prepare.py": "deterministic detail.ktl sign upgrade for knyszyn-w (no carriageway_split override)",
+    "tools/tilelab/wires/plan.py": "wire corridor plan for knyszyn-w (no carriageway_split override)",
 }
 READ = re.compile(r"""["'/]roads\.graph\.json["']""")     # the file name as a path literal (not prose)
 

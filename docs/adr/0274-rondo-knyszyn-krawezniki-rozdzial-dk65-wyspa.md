@@ -141,3 +141,5 @@ pierścienia z pliku na r OSM 8,65 m; recenzja #169 P2-7). `test_knyszyn_route_g
 z override'u w grafie efektywnym albo próg dla krawędzi pierścienia).
 
 Czytniki szwów S25: tools/worldgen/bialystok_seams.py przebudowuje surowe krawędzie przed podziałem jezdni. scripts/export-bialystok-seams.py sprawdza jedynie obecność pliku grafu.
+
+Czytniki S25 (pętla i tilelab, graf z pliku — celowo): `scripts/audit-petla-s25.py` (audyt obecności plików, węzłów granicznych na szwach i trasowania na ID z pliku `route_start.json`/`turn_restrictions.json`; gdyby audyt miał weryfikować geometrię rozdziału wewnątrz `knyszyn`, przełączyć na `effective_graph`), `tools/tilelab/inlets/check.py`, `tools/tilelab/pack.py`, `tools/tilelab/quality/check.py`, `tools/tilelab/signs/prepare.py`, `tools/tilelab/wires/plan.py` (wszystkie wyłącznie dla `knyszyn-w` — bez override'u `carriageway_split`, deterministyczne sprawdzenia KTL względem tego samego `roads.graph.json`), `tools/tilelab/seam_qa/prepare.py` (szwy `knyszyn-w` i `podlaskie-057-111` — oba bez `carriageway_split`).

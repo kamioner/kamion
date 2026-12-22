@@ -9344,4 +9344,5 @@ Q10-01 | Zamrożone c4187a228c, offline 40/40, GIS + GUID 78/78. Odbiór Unity p
 Dalej po imporcie: scripts/cli-jobs/wgpy.cmd -m pytest -q tests/ktl/test_q10fix.py
 
 helium-gis-awarie2-s25 | Krok 1: naprawiono nieaktualne testy i fixture D67 etap 3/6 (`szew-07-08.patch`), `test_wave_preflight`, `test_rail_0217` (dk19-sokolka-09/21 zbudowane, s8-zambrow-16..18 bez `generated/`). Wynik: 7/7 PASS (`test_d67_etap6.py` 5/5 PASS, `git apply --check szew-07-08.patch` exit 0).
-Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_effective_graph_readers.py
+helium-gis-awarie2-s25 | Krok 2: przeaudytowano i sklasyfikowano 7 czytników `roads.graph.json` (`scripts/audit-petla-s25.py`, 6 plików `tools/tilelab/**`) w ADR 0274 i `test_effective_graph_readers.py` jako `RAW_OK`. Wynik: 19/19 PASS (9,45 s).
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_qa_tools_0219.py -k "podlaskie-094-159 or test_committed_prg_boundaries_and_manifest"
