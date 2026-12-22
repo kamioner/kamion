@@ -228,12 +228,12 @@ namespace Game.UI.Navigation
                 Vector2 from = g.Segment >= 1 ? Vector2.Lerp(path.Points[g.Segment - 1], path.Points[g.Segment],
                     SegT(path, g.Segment, g.RouteS)) : path.Points[0];
                 NavDraw.Route(d, path, g.Segment, from, xf, 9f, pal.RouteCasing, g.OnRoute ? pal.Route : pal.RoutePassed, W, H);
-                Vector2 fp = xf.ToScreen(path.Points[path.Count - 1]);
+                Vector2 fp = xf.ToScreen(m_Nav.DeliveryDock ?? path.Points[path.Count - 1]);
                 NavDraw.Flag(d, fp.x, fp.y, 30f, terrain.Arrow, P.TellRed);
             }
-            else if (m_Nav.HasPin)
+            else if (m_Nav.DeliveryDock.HasValue || m_Nav.HasPin)
             {
-                Vector2 pp = xf.ToScreen(m_Nav.PinOnRoad);
+                Vector2 pp = xf.ToScreen(m_Nav.DeliveryDock ?? m_Nav.PinOnRoad);
                 NavDraw.Pin(d, pp.x, pp.y, 34f, P.TellRed, pal.LimitFace, pal.ArrowEdge);
             }
             NavDraw.RestrictionMarkers(d, m_B, m_Nav, xf, 17f, 15f, W, H, top, pal);
@@ -278,10 +278,10 @@ namespace Game.UI.Navigation
         void Banner(DisplayCanvas d, in NavGuidance g, RoutePath p, float W, float laneBar, in P.Nav pal)
         {
             d.Rect(0f, 0f, W, BannerH, pal.Box);
-            if (g.Arrived)
+            if (m_Nav.DeliveryDock.HasValue || g.Arrived)
             {
                 NavDraw.ManeuverIcon(d, 54f, BannerH * 0.5f, 84f, Maneuver.Arrive, 0f, pal.BoxText, pal.Box);
-                d.Text(NavText.Arrived, 104f, 62f, 23f, pal.BoxText);
+                d.Text(m_Nav.DeliveryDock.HasValue ? NavText.DockApproach : NavText.Arrived, 104f, 62f, 23f, pal.BoxText);
                 return;
             }
             if (!g.OnRoute || g.Next < 0)

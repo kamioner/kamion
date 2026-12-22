@@ -38,7 +38,8 @@ namespace Game.Tests
                 ["landmark_suprasl_west"] = new[] { 95f, 310f, 20000f },
             };
             string name = "HeroLandmarkImportTest-" + Guid.NewGuid().ToString("N");
-            string folder = "Assets/" + name;
+            string root = "Assets/" + name;
+            string folder = root + "/Region";
             string input = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Library", name + ".json"));
             string rows = string.Join(",", expected.Keys.Select(proto => $"{{\"p\":\"{proto}\",\"e\":20,\"n\":30,\"z\":130,\"yaw\":0}}"));
             var pbr = Type.GetType("Game.World.Import.WorldPbrMaterials, Game.World.Import.Editor", true);
@@ -47,6 +48,7 @@ namespace Game.Tests
             Assert.That(AssetDatabase.CreateFolder("Assets", name), Is.Not.Empty);
             try
             {
+                AssetDatabase.CreateFolder(root, "Region");
                 AssetDatabase.CreateFolder(folder, "Materials");
                 AssetDatabase.CreateFolder(folder, "Textures");
                 File.WriteAllText(input, $"{{\"instances\":[{rows}]}}");
@@ -58,7 +60,7 @@ namespace Game.Tests
                 resultType.GetField("Dir").SetValue(result, folder);
                 ((IList)resultType.GetField("Chunks").GetValue(result)).Add(Activator.CreateInstance(chunkType));
                 var regionImporter = resultType.DeclaringType;
-                var jsonType = Type.GetType("Game.World.Import.MiniJson, Game.World.Import.Editor", true);
+                var jsonType = Type.GetType("Game.World.Import.MiniJson, Game.World", true);
                 string catalogPath = Path.Combine(Application.dataPath, "..", "..", "art-source", "world", "materials", "streetscape_materials.json");
                 var parser = jsonType.GetMethod("Parse");
                 Dictionary<string, object> ReadJson(string path) =>
@@ -155,7 +157,7 @@ namespace Game.Tests
                     File.Delete(Path.Combine(fixture, "T_parapet_runoff.png"));
                     Directory.Delete(fixture);
                 }
-                AssetDatabase.DeleteAsset(folder);
+                AssetDatabase.DeleteAsset(root);
             }
         }
 

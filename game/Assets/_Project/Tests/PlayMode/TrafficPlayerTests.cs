@@ -11,7 +11,9 @@ namespace Game.Tests
     {
         // WORKING_VALUE: synthetic lane, hitch trajectory and timings.
         const int Seed = 115;
-        const float Dt = (float)FollowingController.Tick;
+        // The project fixed step (TimeManager 0.01 s, DrivingLabBootstrap.Awake): Apply and
+        // physics.Simulate must use the same step, not the lab model tick 0.02 s (grok-zc-20).
+        static float Dt => Time.fixedDeltaTime;
         sealed class Lane : TrafficBody.IAxis
         {
             public float Project(Vector2 p) => p.y;
@@ -97,6 +99,39 @@ namespace Game.Tests
             Assert.That(car.Speed, Is.LessThan(0.001f));
             Debug.Log($"TrafficPlayerTests seed={Seed} tractorClear={tractorClear} trailerClear={trailerClear} " +
                 $"reverseSpeed={before:F3}->{after:F3} stopped={car.Speed:F3} gap={gap:F3} PASS");
+            yield return null;
+        }
+
+        // grok-zc-20: Apply used to pass FollowingController.Tick (0.02 s) to car.Apply while the
+        // session physics step is 0.01 s. A request below Acceleration * fixedDeltaTime exposes the
+        // dt in the applied force: one fixed step must reach exactly the requested speed.
+        [UnityTest]
+        public IEnumerator ApplyUsesTheSessionFixedStep()
+        {
+            scene = SceneManager.CreateScene(nameof(TrafficPlayerTests),
+                new CreateSceneParameters(LocalPhysicsMode.Physics3D));
+            var physics = scene.GetPhysicsScene();
+            var lane = new Lane();
+            var player = new TrafficPlayer(lane, -20, 20, 3.5f, 8);
+            var truck = TrafficProfiles.Truck;
+            var rig = truck.Start(new TrafficTick(1, Dt), new TrafficTick.Agent(Seed, 0, 0),
+                new Vector2(0, 100), Vector2.up); // parked far ahead: open road
+            var profile = TrafficProfiles.Car;
+            var obj = new GameObject("Follower");
+            SceneManager.MoveGameObjectToScene(obj, scene);
+            obj.transform.position = Vector3.back * 5.5f;
+            obj.AddComponent<BoxCollider>().size = new Vector3(profile.Width, profile.Height, profile.Length);
+            var body = obj.AddComponent<Rigidbody>();
+            body.useGravity = false;
+            var car = new TrafficBody(body, profile, lane);
+            const float requested = 0.015f; // < Car.Acceleration * fixedDeltaTime = 0.03
+            player.Apply(rig, car, requested);
+            physics.Simulate(Time.fixedDeltaTime);
+            Assert.That(car.Speed, Is.EqualTo(requested).Within(1e-4f),
+                $"one fixed step reaches the requested speed only when Apply uses Time.fixedDeltaTime={Time.fixedDeltaTime} " +
+                $"(with FollowingController.Tick={FollowingController.Tick} the speed would be halved)");
+            Debug.Log($"TrafficPlayerTests ApplyUsesTheSessionFixedStep fixedDt={Time.fixedDeltaTime} " +
+                $"tick={(float)FollowingController.Tick} requested={requested} speed={car.Speed:F4} PASS");
             yield return null;
         }
     }

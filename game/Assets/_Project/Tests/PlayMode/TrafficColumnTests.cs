@@ -87,7 +87,7 @@ namespace Game.Tests
                     Debug.Log($"TrafficColumnTests seed={Seed} arc={curved} tick={tick} stop={stop} " +
                         $"id=0 leader={column[0].LeaderId} gap={column[0].Gap:F4} speed={bodies[0].Speed:F4} " +
                         $"id=1 leader={column[1].LeaderId} gap={column[1].Gap:F4} headSpeed={bodies[2].Speed:F4}");
-                if (tick < end) physics.Simulate((float)FollowingController.Tick);
+                if (tick < end) physics.Simulate(Time.fixedDeltaTime); // project fixed step (grok-zc-20)
             }
             float travel = bodies[0].Station - stoppedAt;
             Assert.That(travel, Is.GreaterThan(1));

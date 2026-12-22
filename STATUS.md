@@ -1,3 +1,13 @@
+## helium-nmt-wybor-s25 · Wybór map wysokości (3 ustalenia Groka + bonus NMPT)
+
+- Potwierdzono **3/3** ustalenia Groka z `artifacts/grok-zw-20-s25/USTALENIA.tsv` na prawdziwych danych oraz wykryto **bonus P0**: `export_batch.nmt_index()` indeksował `gugik-nmpt-2025-d67-etap6` (40 arkuszy NMPT — DSM z dachami/drzewami, nie NMT!) przed `gugik-nmt-2025-d67-etap6`. W archiwum `F:\kamion-archiwum\ktl-podlasie\podlaskie-085-119.ktl` potwierdzono `NMPT-2025` (`max diff = 0,000007 m`) vs `NMT-2025` (`over_1m = 29 516`, `p95 = 19,27 m`, `max = 28,30 m`). W `podlaskie-096-098.ktl` potwierdzono `NMT-2022` vs `NMT-2025` (`over_1m = 24 417`, `p95 = 1,48 m`, `max = 3,73 m`).
+- Liczby dotkniętych kafli: `ingest.py` = **4/54** online regionów bez pinu (`bialystok-knyszynska`, `knyszyn`, `knyszyn-s`: 2022; `s8-03`: 2024; 737 ma offline index), w 5 czynnych ofertach (33 unikalne regiony) = **2/33** (`bialystok-knyszynska`, `s8-03`); `needed_sheets` = **225/225** z `extra.json` = **225/4136** KTL (w tym **7** nadal bez pliku `.asc` na dysku) i **0/33** ofert; `nmt_index` starszy rok = **16** godeł / **12/4136** KTL (w 33 ofertach: 11 ma godło z duplikatem starszego roku, ale sceny etapu 1–2 nie używają `export_batch.py`); NMPT = **40** godeł / **47/4136** KTL / **0/33** ofert. Priorytetowy reeksport KTL (`NMPT | older`) = **59/4136**; suma z `edge` = **281/4136**.
+- Związek z `codex-ktl-q10-odbior-s25`: **NIE** dla obu (`MISS podlaskie-092-091 (-536.07, -1024.68)` leży 0,68 m poza południową krawędzią kafla przez offset boczny w `Q10RoadJourney.cs`; `Missing E=761616,12 edge=1024` dotyczy geometrii `GRF1`, a `092-092`/`092-091` nie mają żadnych braków/duplikatów NMT).
+- Naprawy: `tools/worldgen/ingest.py` (`effective_nmt_pin` zachowuje pin z `sources.authored.json` lub jedynego manifestu `gugik-nmt-YYYY-<rid>.json`, dla NMT `key="akt_rok"`, domyślny `key="akt_data"` bez zmian); `tools/worldgen/ktl/export_batch.py` (`needed_sheets` po 4 krawędziach co 32 m + bisekcja do 1 m + środek; `nmt_index(preferred_year=None)` pomija `nmpt`, wybiera najnowszy rok i rzuca `ValueError` przy konflikcie); testy `tests/gis/test_nmt_wybor_s25.py`. Bez Unity, `build_world`, ponownego eksportu, zmian `ProjectSettings/` ani `HANDOVER.md`.
+- Testy: `test_nmt_wybor_s25` + `test_region_knyszyn_edges_0212` + `test_ktl_seam_q405` **35/35 PASS** (30,95 s); `test_ktl_export` + `test_budget_0221` + `test_world_v31` + `test_hero_bridge` **61/61 PASS** (22,93 s); `test_typology_0238` **34/34 PASS** (117,64 s). Razem budżetowe GIS **77/77 PASS**.
+- Dowody i lista (bez eksportu): `artifacts/helium-nmt-wybor-s25/{WYNIKI.md,reexport_list.tsv,reexport_list.json}` (worktree + główne `artifacts/`).
+- NASTĘPNY KROK dla lidera: `git merge --no-ff helium-nmt-wybor-s25`, potem pilnie ponownie wyeksportować **47 kafli `P0_KTL_NMPT_ZAMIAST_NMT`** + **12 `P1_KTL_STARSZY_ROK_NMT`** z `reexport_list.tsv` i pozyskać **7 godeł `.asc`** z `P1_KTL_EDGE_BRAK_NA_DYSKU`.
+
 ## helium-lampy-halo-s25 · Poświata lamp poza listami LOD (ZC05-A)
 
 - Sprawdzono `git log` i `potwierdzone.tsv` (ZC05-A = `POTWIERDZONE`, nikt nie naprawiał). Potwierdzono w kodzie: `TruckLampHaloBuilder.Attach` tworzy `LampHalo` jako dziecko renderera LOD0 po zapisaniu `rig.exteriorLods` (`TruckAssetBuilder.cs:1051`→`:1074`) i `rig.lods` (`TrailerAssetBuilder.cs:381`→`:431`); rigi przełączają i przekazują do `LODGroup` tylko listowane renderery, więc przy `cull` halo zostawało włączone.
@@ -9496,3 +9506,14 @@ Następny krok: Get-Content tools/worldgen/roadgraph.py
 ### codex-limity-predkosci-s25 — graf i oznakowanie
 KRTG v4 i oba grafy odświeżone. Pileckiego 226,418 m między B-33, DW671 198,657 m z kierunkami. 25 testów OK.
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-limity-predkosci-s25
+Dojazd S25. Odbiór3 w toku (b8a191eeed), brak WYNIKI. Dane rampy 07 już poprawione. Brak lokalnych GLB celu. Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-dojazd-do-doku-s25
+
+Dojazd S25. High DrivingLab przed zmianą clear i overcast, obejrzano before.jpg. Następny krok: Get-Content game/Assets/_Project/Gameplay/DeliveryDockAdapter.cs
+
+Dojazd S25. Flaga na mapach, wskazówki NavText i testy kierunku oraz ofert. Następny krok: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter NavTripTests.Dock (pod heavy)
+
+Dojazd S25. PlayMode 23/23, prześwit 07 potwierdzony na obrysach helium. GLB istnieją w raw/derived, brama 12625969946 nadal sliding_gate. Poprawiono odświeżanie mapy, dodano test celu. Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-dojazd-do-doku-s25
+
+Dojazd S25. GIS 77/77, PlayMode Win64 24/24. High clear i overcast po 59 PNG przed i po, obejrzane zestawienia. Player etap2-powrot UNVERIFIED do integracji poprawki ronda, wjazdu i bramy z odbioru3. Następny krok: Get-Content ../../../artifacts/codex-dojazd-do-doku-s25/WYNIKI.md
+Scalono main do codex-limity-predkosci-s25.
+Następny krok: Get-Content artifacts/codex-limity-predkosci-s25/world.py

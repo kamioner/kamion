@@ -113,7 +113,8 @@ namespace Game.Gameplay.Traffic
         {
             car.Sample();
             var occupied = Project(rig, car.FrontStation);
-            car.Apply((float)FollowingController.Tick, requestedSpeed,
+            // The session fixed step (0.01 s), not the lab model tick: PhysX integrates 0.01 s per FixedUpdate.
+            car.Apply(Time.fixedDeltaTime, requestedSpeed,
                 Mathf.Min(stopLine, occupied.Nearest), (float)FollowingController.Clearance);
             return occupied;
         }

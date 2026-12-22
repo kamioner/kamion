@@ -49,10 +49,15 @@ namespace Game.World.Import
             string root = region.Dir.Substring(0, region.Dir.LastIndexOf('/'));
             string dst = $"{root}/_Shared/{key}/Textures/{file}";
             string full = Path.Combine(EditorTools.ProjectRoot, dst);
-            if (!File.Exists(full) || !File.ReadAllBytes(full).SequenceEqual(bytes))
+            bool missing = !File.Exists(full);
+            bool stale = !missing && !File.ReadAllBytes(full).SequenceEqual(bytes);
+            // Interrupted import can leave the PNG without a .meta. Matching bytes must still
+            // import: otherwise GetAtPath is null and every later region that needs this file fails.
+            bool unimported = !File.Exists(full + ".meta") || AssetImporter.GetAtPath(dst) == null;
+            if (missing || stale || unimported)
             {
                 Directory.CreateDirectory(Path.GetDirectoryName(full));
-                File.WriteAllBytes(full, bytes);
+                if (missing || stale) File.WriteAllBytes(full, bytes);
                 AssetDatabase.ImportAsset(dst, ImportAssetOptions.ForceSynchronousImport);
             }
             return dst;
@@ -784,6 +789,55 @@ namespace Game.World.Import
         static readonly string[] k_LowLayers = { "road", "bridge", "markings", "paved", "plot_ground", "buildings_lod1", "furniture", "plots", "wires", "water", "banks", "rail_lod1", "rail_lod2", "rail_crossing" };   // plot_ground: ADR 0114; banks: ADR 0213; rail_*: ADR 0217 (Low GLB has no rail_lod0)
         static readonly string[] k_HighLayers = { "road", "bridge", "markings", "paved", "plot_ground", "buildings", "buildings_lod1", "furniture", "plots", "wires", "water", "banks", "rail_lod0", "rail_lod1", "rail_lod2", "rail_crossing" };   // plots: ADR 0124; rail_*: ADR 0217
 
+        // Only static WorldMeshBake output. Hash the packed data, including channel layout
+        // and material slot boundaries. Editor snapshots also work after UploadMeshData(true).
+        public static string MeshKey(Mesh mesh)
+        {
+            using var sha = SHA256.Create();
+            using var stream = new CryptoStream(Stream.Null, sha, CryptoStreamMode.Write);
+            using var writer = new BinaryWriter(stream, Encoding.UTF8, true);
+            using var snapshot = MeshUtility.AcquireReadOnlyMeshData(mesh);
+            var data = snapshot[0];
+            void BoundsKey(Bounds b)
+            {
+                var c = b.center;
+                var e = b.extents;
+                writer.Write(c.x); writer.Write(c.y); writer.Write(c.z);
+                writer.Write(e.x); writer.Write(e.y); writer.Write(e.z);
+            }
+            writer.Write(mesh.name);
+            writer.Write(mesh.vertexCount);
+            writer.Write((int)mesh.indexFormat);
+            BoundsKey(mesh.bounds);
+            var attributes = mesh.GetVertexAttributes();
+            writer.Write(attributes.Length);
+            foreach (var a in attributes)
+            {
+                writer.Write((int)a.attribute); writer.Write((int)a.format);
+                writer.Write(a.dimension); writer.Write(a.stream);
+                writer.Write(mesh.GetVertexAttributeOffset(a.attribute));
+            }
+            writer.Write(mesh.subMeshCount);
+            for (int i = 0; i < mesh.subMeshCount; i++)
+            {
+                var s = mesh.GetSubMesh(i);
+                writer.Write(s.indexStart); writer.Write(s.indexCount); writer.Write(s.baseVertex);
+                writer.Write(s.firstVertex); writer.Write(s.vertexCount); writer.Write((int)s.topology);
+                BoundsKey(s.bounds);
+            }
+            writer.Write(data.vertexBufferCount);
+            for (int i = 0; i < data.vertexBufferCount; i++)
+            {
+                var bytes = data.GetVertexData<byte>(i);
+                writer.Write(bytes.Length);
+                writer.Write(bytes.ToArray());
+            }
+            writer.Write(data.GetIndexData<byte>().ToArray());
+            writer.Flush();
+            stream.FlushFinalBlock();
+            return Convert.ToBase64String(sha.Hash).TrimEnd('=').Replace('+', '-').Replace('/', '_');
+        }
+
         static void BakeVisual(Result r, Chunk ch, GlbReader g, string tier,
             Func<string, Material> resolveMaterial, GlbReader.MeshNode extraBuildingsLod0)
         {
@@ -797,7 +851,16 @@ namespace Game.World.Import
 
             void Add(string node, Mesh mesh, Material[] mats)
             {
-                AssetDatabase.AddObjectToAsset(mesh, host);
+                // Either tier may be built first. Keep materials and budgets per tier.
+                ch.Layers.TryGetValue(tier == "High" ? "Low" : "High", out var other);
+                var candidate = other?.FirstOrDefault(l => l.Node == node)?.Mesh;
+                if (candidate != null && candidate.vertexCount == mesh.vertexCount &&
+                    MeshKey(candidate) == MeshKey(mesh))
+                {
+                    UnityEngine.Object.DestroyImmediate(mesh);
+                    mesh = candidate;
+                }
+                else AssetDatabase.AddObjectToAsset(mesh, host);
                 layers.Add(new Layer { Node = node, Mesh = mesh, Materials = mats });
                 string cat = node.StartsWith("terrain") ? "terrain" : node.StartsWith("buildings") ? "buildings" : node;
                 r.MemoryBytes.TryGetValue($"{tier}/{cat}", out long v);
