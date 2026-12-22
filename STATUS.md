@@ -9342,3 +9342,6 @@ Dalej: pwsh tests/ktl/Q10FixOffline.ps1
 
 Q10-01 | Zamrożone c4187a228c, offline 40/40, GIS + GUID 78/78. Odbiór Unity pozostaje UNVERIFIED.
 Dalej po imporcie: scripts/cli-jobs/wgpy.cmd -m pytest -q tests/ktl/test_q10fix.py
+
+Q10-03 Q10-01 exit=0 c4187a228c w HEAD przez 420d0223d0. Dwa materiały CC0 z normalnymi i gładkością.
+Następny krok — $ Get-Content game/Assets/_Project/World/Runtime/Procedural/KtlSurfaces.cs

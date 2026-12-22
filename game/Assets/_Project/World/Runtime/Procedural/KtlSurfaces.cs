@@ -14,8 +14,8 @@ namespace TileLab
         {
             var regionId=GetComponent<Game.World.WorldRegionRoot>().regionId;
             if (edges.Count==0) yield break;
-            var roadMaterial=Surface("Asphalt",new Color(.26f,.26f,.25f));
-            var gravelMaterial=Surface("Gravel",new Color(.50f,.46f,.40f));
+            var roadMaterial=Q10RoadMaterial("Asphalt");
+            var gravelMaterial=Q10RoadMaterial("Gravel");
             var pavement=new Geometry();
             var gravel=new Geometry();
             var parts=new List<ContactStrip.Part>();
@@ -202,3 +202,4 @@ namespace TileLab
         }
     }
 }
+
