@@ -9464,3 +9464,5 @@ Następny krok (lider): zlecić naprawę ZC00-B (TruckAudioController.cs — pod
 ## codex-siatki-integracja-s25
 Na 49cd6401ee z poprawką Q10 0a6ec2bcde zastosowano 6 plików game/tests z a2b74a1456..1ee388474e.
 Dalej po zajęciu heavy wykonaj pwsh scripts/import-region.ps1 -Region bialystok-industrial-c -BuildTarget Win64
+GIS 79/79 (budgets.txt).
+Dalej pod heavy pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter ImportTests po imporcie regionu.
