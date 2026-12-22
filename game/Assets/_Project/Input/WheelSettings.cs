@@ -68,6 +68,20 @@ namespace Game.Controls
             calibrations[calibrations.Length - 1] = rec;
         }
 
+        /// <summary>
+        /// ZC-25: calibration of the shared throttle/brake axis at bind time. A stored wizard calibration
+        /// (rest + both ends) wins; otherwise the profile guess is trusted only when the profile has a combined
+        /// control of its own. When the shared axis falls back to the throttle control, the -1..1 centre-0 guess
+        /// must not be applied until the shared axis is calibrated (<paramref name="combinedControlPresent"/> = false
+        /// → <paramref name="calibrated"/> = false, the caller uses plain pedal semantics instead of SplitCombined).
+        /// </summary>
+        public static AxisCalibration CombinedCalibration(WheelDeviceProfile p, WheelCalibrationRecord rec, bool combinedControlPresent, out bool calibrated)
+        {
+            if (rec != null && rec.hasCombined && rec.combined != null) { calibrated = true; return rec.combined; }
+            calibrated = combinedControlPresent && p != null && p.combined != null && p.combined.calibrated;
+            return p?.combined?.calibration ?? new AxisCalibration();
+        }
+
         /// <summary>Parses a saved JSON string; empty/corrupt input gives defaults; older schemas are migrated; values clamped.</summary>
         public static WheelSettings FromJson(string json)
         {
@@ -121,10 +135,14 @@ namespace Game.Controls
     {
         public string profileId = "";
         public bool hasSteer, hasThrottle, hasBrake, hasClutch;
+        /// <summary>ZC-25: the shared throttle/brake axis was calibrated by the wizard (rest + both ends).</summary>
+        public bool hasCombined;
         public AxisCalibration steer = new AxisCalibration();
         public AxisCalibration throttle = new AxisCalibration();
         public AxisCalibration brake = new AxisCalibration();
         public AxisCalibration clutch = new AxisCalibration();
+        /// <summary>ZC-25: calibration of the shared axis (rawCentre = both pedals released); used by SplitCombined.</summary>
+        public AxisCalibration combined = new AxisCalibration();
         /// <summary>Lock-to-lock rotation the steering axis spans as measured/entered in the wizard [deg]; 0 = profile value.</summary>
         public float deviceRangeDeg;
 
@@ -134,6 +152,7 @@ namespace Game.Controls
             (throttle ??= new AxisCalibration()).Sanitize();
             (brake ??= new AxisCalibration()).Sanitize();
             (clutch ??= new AxisCalibration()).Sanitize();
+            (combined ??= new AxisCalibration()).Sanitize();
             if (float.IsNaN(deviceRangeDeg) || deviceRangeDeg < 0f) deviceRangeDeg = 0f;
             else if (deviceRangeDeg > 0f) deviceRangeDeg = Mathf.Clamp(deviceRangeDeg, 90f, 2520f);
         }

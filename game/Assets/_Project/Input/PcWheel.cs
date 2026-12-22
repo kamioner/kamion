@@ -14,6 +14,8 @@ namespace Game.Controls
             public bool Bidirectional => travel.HasSample && travel.Max - travel.Centre > .35f && travel.Centre - travel.Min > .35f;
             public AxisCalibration Capture() => travel.Covers(.9f)
                 ? travel.ToPedal(travel.Centre, calibration.deadZoneLow, calibration.deadZoneHigh) : null;
+            /// <summary>ZC-25: this axis swept both ways from rest — store it as a combined (throttle/brake) axis calibration.</summary>
+            public AxisCalibration CaptureCombined() => travel.Covers(.9f) ? travel.ToSteering(0) : null;
             readonly AxisCalibration calibration;
             readonly bool calibrated;
             AutoPedal auto;
@@ -64,7 +66,18 @@ namespace Game.Controls
             // The user swept both pedals with feet initially off. Opposite excursions
             // on gas with no independent brake travel indicate combined mode.
             if (combined == null && throttle.Bidirectional && service == null)
+            {
                 settings.combinedAxis = true;
+                // ZC-25: store the shared-axis calibration (rest + both ends) so Bind/Sample can SplitCombined
+                // instead of mapping the throttle axis with the -1..1 centre-0 profile guess.
+                var detected = throttle.CaptureCombined();
+                if (detected != null) { record.combined = detected; record.hasCombined = true; }
+            }
+            if (combined != null && combinedTravel.Covers(.9f))
+            {
+                record.combined = combinedTravel.ToSteering(0);
+                record.hasCombined = true;
+            }
             if (combined == null && !settings.combinedAxis && gas != null) { record.throttle = gas; record.hasThrottle = true; }
             if (combined == null && service != null) { record.brake = service; record.hasBrake = true; }
             if (coupling != null) { record.clutch = coupling; record.hasClutch = true; }
@@ -72,6 +85,9 @@ namespace Game.Controls
             return true;
         }
         AxisCalibration combinedCalibration;
+        AxisCalibrator combinedTravel;
+        AutoPedal combinedAuto;
+        bool combinedCalibrated;
         bool dirty = true;
 
         public PedalPreview(WheelSettings settings, WheelProfileSet profiles)
@@ -130,9 +146,12 @@ namespace Game.Controls
                 brake = new Pedal(d, profile.brake, saved?.hasBrake == true ? saved.brake : null);
                 clutch = new Pedal(d, profile.clutch, saved?.hasClutch == true ? saved.clutch : null);
                 var gasAxis = Resolve(d, profile.throttle);
+                var combinedAxis = Resolve(d, profile.combined);
                 combined = settings.Shared(profile, gasAxis, Resolve(d, profile.brake))
-                    ? Resolve(d, profile.combined) ?? gasAxis : null;
-                combinedCalibration = profile.combined?.calibration ?? new AxisCalibration();
+                    ? combinedAxis ?? gasAxis : null;
+                combinedCalibration = WheelSettings.CombinedCalibration(profile, saved, combinedAxis != null, out combinedCalibrated);
+                combinedTravel.Reset();
+                combinedAuto = AutoPedal.Create(profile.combined?.expectedSpan ?? 1f);
                 return;
             }
         }
@@ -157,9 +176,21 @@ namespace Game.Controls
                 serviceBrake = Shape(brake.Read(sample));
                 return;
             }
-            WheelAxisMath.SplitCombined(sample(combined), combinedCalibration, out float t, out float b);
-            gas = settings.Shape(settings.swapCombined ? b : t);
-            serviceBrake = settings.Shape(settings.swapCombined ? t : b);
+            float rawCombined = sample(combined);
+            if (!combinedTravel.HasSample) combinedTravel.MarkCentre(rawCombined);
+            combinedTravel.Observe(rawCombined);
+            if (combinedCalibrated)
+            {
+                WheelAxisMath.SplitCombined(rawCombined, combinedCalibration, out float t, out float b);
+                gas = settings.Shape(settings.swapCombined ? b : t);
+                serviceBrake = settings.Shape(settings.swapCombined ? t : b);
+            }
+            else
+            {
+                // ZC-25: shared axis not calibrated yet — plain pedal preview on this axis, brake 0.
+                gas = Shape(combinedAuto.Value(rawCombined, combinedCalibration.deadZoneLow, combinedCalibration.deadZoneHigh));
+                serviceBrake = 0f;
+            }
         }
     }
 
