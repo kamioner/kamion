@@ -83,7 +83,7 @@ namespace Game.UI.Skins
         public void ShowPaid(Guid id, decimal payment, decimal balance)
         {
             Hide();
-            receipt.text = $"Pokwitowanie {id:N}\nWypłacono {payment:N2} PLN    Saldo {balance:N2} PLN";
+            receipt.text = ReceiptMoney.Line(id, payment, balance);
             receipt.style.display = close.style.display = DisplayStyle.Flex;
         }
 

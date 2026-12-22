@@ -29,4 +29,13 @@ namespace Game.UI.Skins
             return hyphen;
         }
     }
+
+    public static class ReceiptMoney
+    {
+        static readonly System.Globalization.CultureInfo Polish = System.Globalization.CultureInfo.GetCultureInfo("pl-PL");
+
+        public static string Line(System.Guid id, decimal payment, decimal balance) =>
+            "Pokwitowanie " + id.ToString("N") + "\nWypłacono " + payment.ToString("N2", Polish) +
+            " PLN    Saldo " + balance.ToString("N2", Polish) + " PLN";
+    }
 }

@@ -1,3 +1,5 @@
+using System;
+using System.Globalization;
 using Game.UI.CabDisplays;
 using Game.UI.Skins;
 using Xunit;
@@ -41,6 +43,24 @@ namespace HudRunner.Tests
             Assert.Equal("Zakład przy węźle Wiadukt", DispatchClient.Label("Zakład przy węźle Wiadukt", "zaklad-wiadukt"));
             Assert.Equal("Magazyn", DispatchClient.Label(null, "Magazyn"));
             Assert.Null(DispatchClient.Label(null, "baza-bialystok"));
+        }
+
+        [Fact]
+        public void Receipt_UsesPolishDecimalComma_EvenOnEnglishCulture()
+        {
+            var previous = CultureInfo.CurrentCulture;
+            try
+            {
+                CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("en-US");
+                var id = Guid.Parse("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+                string line = ReceiptMoney.Line(id, 243m, 1243.5m);
+                var pl = CultureInfo.GetCultureInfo("pl-PL");
+                Assert.Contains(243m.ToString("N2", pl), line);
+                Assert.Contains(1243.5m.ToString("N2", pl), line);
+                Assert.DoesNotContain("243.00", line);
+                Assert.DoesNotContain("1243.50", line);
+            }
+            finally { CultureInfo.CurrentCulture = previous; }
         }
     }
 }

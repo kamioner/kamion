@@ -1,3 +1,8 @@
+## grok-kod-hud-menu-s25 · Pokwitowanie: przecinek dziesiętny pl-PL
+
+- DeliveryReceiptView formatował kwoty bieżącą kulturą; na en-US wychodziło 243.00. ReceiptMoney przypina pl-PL. Test Receipt_UsesPolishDecimalComma. `dotnet test tools/hud-runner/Tests/HudTests.csproj` → 31 passed.
+- NASTĘPNY KROK: zapisać artifacts/grok-kod-hud-menu-s25/WYNIKI.md i skopiować do głównego artifacts
+
 ## grok-kod-hud-menu-s25 · Tablica zleceń: bez klucza katalogu jako klienta
 
 - DispatchBoard pokazywał companyId typu zaklad-wiadukt, bo OfferTerms nie jest nigdzie przypisane. Klucz katalogu nie jest już nazwą klienta; bez nazwy zostaje „brak danych”. Test Dispatch_CatalogKey. `dotnet test tools/hud-runner/Tests/HudTests.csproj` → 30 passed.
