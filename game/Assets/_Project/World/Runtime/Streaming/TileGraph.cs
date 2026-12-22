@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Game.World.Streaming
@@ -70,19 +71,26 @@ namespace Game.World.Streaming
             Portals = data.portals ?? Array.Empty<PortalData>();
             Neighbors = new int[Tiles.Length][];
             NeighborSides = new TileSide[Tiles.Length][];
+            var indexById = new Dictionary<string, int>(Tiles.Length, StringComparer.Ordinal);
+            for (int i = 0; i < Tiles.Length; i++)
+            {
+                string id = Tiles[i].id;
+                if (!string.IsNullOrEmpty(id) && !indexById.ContainsKey(id)) indexById[id] = i;
+            }
             for (int i = 0; i < Tiles.Length; i++)
             {
                 var ns = Tiles[i].neighbors ?? Array.Empty<NeighborData>();
                 int valid = 0;
-                for (int k = 0; k < ns.Length; k++) if (IndexOf(ns[k].id) >= 0 && ParseSide(ns[k].side) != TileSide.None) valid++;
+                for (int k = 0; k < ns.Length; k++)
+                    if (ns[k].id != null && indexById.ContainsKey(ns[k].id) && ParseSide(ns[k].side) != TileSide.None) valid++;
                 Neighbors[i] = new int[valid];
                 NeighborSides[i] = new TileSide[valid];
                 int w = 0;
                 for (int k = 0; k < ns.Length; k++)
                 {
-                    int j = IndexOf(ns[k].id);
+                    if (ns[k].id == null || !indexById.TryGetValue(ns[k].id, out int j)) continue;
                     var s = ParseSide(ns[k].side);
-                    if (j < 0 || s == TileSide.None) continue;
+                    if (s == TileSide.None) continue;
                     Neighbors[i][w] = j; NeighborSides[i][w] = s; w++;
                 }
             }
