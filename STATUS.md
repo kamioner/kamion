@@ -1,7 +1,7 @@
 ## grok-kod-grafika-s25 · Cache nazwy sceny przy chmurach clear
 
-- P1: `WorldAtmosphere.Push` czytało `scene.name` co klatkę przy `LP_Clear` (`clearCloudCover: 1`). `EnvironmentLighting.CloudVariantSceneName` cache'uje kanoniczną nazwę po `scene.handle`. Test offline `tests/rendering/test_clear_cloud_scene_name.py` **4 passed**. Unity / player / visual-qa: `UNVERIFIED`. Raport: `artifacts/grok-kod-grafika-s25/WYNIKI.md`.
-- NASTĘPNY KROK: `pwsh -NoProfile -Command "& 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/rendering/test_clear_cloud_scene_name.py"`
+- P1: `WorldAtmosphere.Push` czytało `scene.name` co klatkę przy `LP_Clear` (`clearCloudCover: 1`). `EnvironmentLighting.CloudVariantSceneName` cache'uje kanoniczną nazwę po `scene.handle`. Commit `a3afc61ceb`. Test offline `tests/rendering/test_clear_cloud_scene_name.py` **4 passed**. Unity / player / visual-qa: `UNVERIFIED`. Raport: `artifacts/grok-kod-grafika-s25/WYNIKI.md`.
+- NASTĘPNY KROK dla lidera: `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\grok-kod-grafika-s25\WYNIKI.md`
 
 ## grok-sterownik-ronda-s25 · Zjazd automatu na rondzie dw678-01
 
