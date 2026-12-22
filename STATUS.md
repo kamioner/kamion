@@ -1,3 +1,10 @@
+## grok-przeglad-q10-04-s25 · Niezależny przegląd wsi q10-04 i poprawek dróg
+
+- Przegląd bez zmian kodu, bez Unity i `build_world`. Replay `Q10VillageOffline` exit 0: 080-080 29/8/27320, 082-085 45/5/42092, 087-063 26/0/17118, 109-078 30/0/21048. GIS 77/77. Dojścia: 0 przecięć jezdni/żwiru, `|Q10Ground−siatka|≤0,02 mm`.
+- P1: `LabBuild.cs:125-143` nie kopiuje `Q10Village` do playera; Q8 `lab.ps1` startuje bez `-ktlVegetation`. P1: `ContactStrip` `ApplyAndDisposeWritableMeshData` nadal jeden krok, czas `UNVERIFIED`. P2: `Q10RoadJourney` szwy tylko `|y|==1024`, `Q10Field` `target 4.5`, stripping playera `UNVERIFIED`.
+- Raport: `artifacts/grok-przeglad-q10-04-s25/WYNIKI.md` (kopia w głównym artifacts).
+- NASTĘPNY KROK dla lidera: skopiować sidecary `Q10Village` do labu, potem `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter "Game.Tests.Q10VillageTests|Game.Tests.Q10RoadJourney"`.
+
 ## helium-oferty-place2-s25 · Ostatnie brakujące place ofert etapów 3–5
 
 - Aktywne oferty: `5/13 → 5/13` (żadna nie aktywowana; `surveyAccepted: false` bez zmian dla etapów 3–6). Bez Unity, `build_world`, zmian `ProjectSettings/`, `Packages/`, `.asmdef`, `HANDOVER.md`, `Data/raw/derived`.
