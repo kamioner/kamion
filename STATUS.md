@@ -9354,3 +9354,6 @@ Dalej: git diff --check bd9d38dba0 HEAD
 
 Q10-02 | Raport i dowody w artifacts/codex-ktl-q10-02-s25/WYNIKI.md. Odbiór wizualny, liczniki i czas UNVERIFIED.
 Dalej w Q10-odbior po zajęciu slotu: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Game.Tests.Q10FieldPublicationTests
+
+helium-ktl-manifest-s25 | Audyt 4136/4136 kafli F:\kamion-archiwum\ktl-podlasie (2,968 GiB, SHA-256 + CRC32 + nagłówki + reguły KtlCatalog.cs/KtlPackage.cs). 4129 generator=2 OK; dokładnie 7 bez pola generator miało header.generator_version=1 i IDX1.generator=1 (077-093, 078-120, 081-119, 086-099, 086-115, 086-116, 105-107). Kopia zapasowa manifest.json.bak-pre-helium-ktl-manifest-s25-20261222 obok (SHA-256 zgodny). Atomowo uzupełniono generator=1 z nagłówka pliku (bez wpisywania 2), lista reexport-gen1.txt + audit-summary.json + WYNIKI.md w artifacts/helium-ktl-manifest-s25/. Dodane regresje w tests/gis/test_ktl_export.py (18 passed in 3.27s). Dekompresja LZ4 4129 kafli gen=2 i testy Unity: UNVERIFIED.
+Dalej (lider): cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ktl/export_batch.py --list-file artifacts/helium-ktl-manifest-s25/reexport-gen1.txt --out F:\kamion-archiwum\ktl-podlasie
