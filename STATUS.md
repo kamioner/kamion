@@ -9491,3 +9491,5 @@ Następny krok: git show f800ee3c19
 
 DW669 publikacja. HEAD i main 005032a2d4 zawierają 7ff9cddda3 i 3b82bf4d2c. Brak 2214016b22 i 3e3c209cbe w historii main. Odbiór3 bez WYNIKI, pracuję na kopii.
 Następny krok — git diff HEAD 3e3c209cbe -- game/Assets/_Project/Gameplay/DeliveryDockAdapter.cs
+DW669. Kopia 560 plików, prywatna nakładka 541. SHA referencji 384/384 w obu wersjach. Niezgodne wejścia 3 → 0 względem 005032a2d4.
+Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles dw669-bacieczki,dw669-starosielce,dw669-paderewskiego,dw669-wiadukt
