@@ -9360,3 +9360,6 @@ Następny krok — $ scripts/cli-jobs/wgpy.cmd tests/ktl/Q10RoadProbe.py
 
 Q10-03 Porównanie z bazą 25591 do 0 przy tolerancji 0,2 mm. Słupek 0,7153 m poza poboczem, 392940 sond, 135 publikacji.
 Następny krok — $ git diff --check bd9d38dba0 HEAD
+
+Q10-03 Raport Q10-03, kod d3484280a0. Odbiór w playerze UNVERIFIED.
+Następny krok — $ git diff --check bd9d38dba0 HEAD
