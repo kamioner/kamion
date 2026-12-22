@@ -73,3 +73,12 @@ Po skanie poza chronionymi agentami scalone było aktywne zlecenie własne (prze
 ## Pozostałości poza rejestrem
 - C codex-game-triage126-s25 (483346342 B) zachowany. Niescalony, różnice względem gałęzi w HANDOVER.md, STATUS.md i scripts/cli-jobs/start-job.ps1.
 - E codex-petla-odbior2-s25 (1050266753 B) scalony, ale 8804 pliki .meta w Library/PackageCache. Zachowano katalog i alias, do czyszczenia kwalifikuje się cache poza PackageCache. Na D brak osieroconych katalogów.
+## Usunięty cache w bajtach według zlecenia
+- grok-przeglad-tekstury-s25 7778
+- mistral-backlog-stan-s25 7158
+- codex-gis-testy-s25 6671
+- codex-grajewo-build-s25 2041769482
+- codex-ktl-luki-naprawa-s25 762
+- codex-petla-odbior2-s25 56360004
+- codex-siatki-wspolne-s25 7373
+Razem 2098159228 B logicznie plus uv cache prune na C (27 plików, 27 MiB). Na E Library grajewo-build zmalało z 3493167855 do 1451405803 B, petla-odbior2 z 554797279 do 498437275 B. Pozostały PackageCache z .meta i katalogi aktywnych zleceń. Temp/obj bez wykrytych danych w skanie. W 5007 katalogach artifacts poza wyłączeniami brak cli-try*.log powyżej 50 MB. Brak ZIP do utworzenia.
