@@ -1,0 +1,40 @@
+  Trwa określanie projektów do przywrócenia...
+  Wszystkie projekty są aktualne na potrzeby przywrócenia.
+  ControlsTests -> C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\mistral-testy-offline-s25\tools\controls-runner\Tests\bin\Release\net8.0\ControlsTests.dll
+Przebieg testu dla: C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\mistral-testy-offline-s25\tools\controls-runner\Tests\bin\Release\net8.0\ControlsTests.dll (.NETCoreApp,Version=v8.0)
+Łączna liczba plików testowych dopasowanych do określonego wzorca: 1.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 8.0.34)
+[xUnit.net 00:00:00.27]   Discovering: ControlsTests
+[xUnit.net 00:00:00.52]   Discovered:  ControlsTests
+[xUnit.net 00:00:00.53]   Starting:    ControlsTests
+  Powodzenie ControlsRunner.Tests.Controls0243RunnerTests.Policy_Table [15 ms]
+  Powodzenie ControlsRunner.Tests.WheelCombinedAxisZC25Tests.StoredCombinedCalibration_WinsOverProfileGuess [13 ms]
+  Powodzenie ControlsRunner.Tests.WheelHotplugRunnerTests.SameDeviceRebind_KeepsUncalibratedCentre [10 ms]
+  Powodzenie ControlsRunner.Tests.WheelCombinedAxisZC25Tests.Record_Sanitize_KeepsCombinedFieldSafe [1 ms]
+  Powodzenie ControlsRunner.Tests.WheelCombinedAxisZC25Tests.ThrottleAxisFallback_IsNotCalibrated_UntilWizardStoresCombined [< 1 ms]
+  Powodzenie ControlsRunner.Tests.WheelCombinedAxisZC25Tests.ProfileCombinedControl_RespectsCalibratedFlag [< 1 ms]
+  Powodzenie ControlsRunner.Tests.WheelHotplugRunnerTests.HeldButtonAtBind_IsNotARisingEdge [6 ms]
+  Powodzenie ControlsRunner.Tests.WheelHotplugRunnerTests.AutoSteer_CentreSurvivesWhenNotRecreated [< 1 ms]
+  Powodzenie ControlsRunner.Tests.WheelHotplugRunnerTests.UnrelatedDevice_DoesNotDirtyALiveWheel [< 1 ms]
+  Powodzenie ControlsRunner.Tests.WheelHotplugRunnerTests.LiveWheel_IsKept_LostWheel_IsRescanned [< 1 ms]
+  Powodzenie ControlsRunner.Tests.WheelHotplugRunnerTests.SameDeviceRebind_KeepsShifterGear [20 ms]
+  Powodzenie ControlsRunner.Tests.Controls0243RunnerTests.Migration_V4_KeepsRange_WindowsOn(range: 270) [34 ms]
+  Powodzenie ControlsRunner.Tests.Controls0243RunnerTests.Migration_V4_KeepsRange_WindowsOn(range: 450) [< 1 ms]
+  Powodzenie ControlsRunner.Tests.Controls0243RunnerTests.Migration_V4_KeepsRange_WindowsOn(range: 900) [< 1 ms]
+  Powodzenie ControlsRunner.Tests.Controls0243RunnerTests.Direction_BothPresets_BothGestures [10 ms]
+  Powodzenie ControlsRunner.Tests.Controls0243RunnerTests.Windows_InsideSafeArea_OnEveryScreen [25 ms]
+  Powodzenie ControlsRunner.Tests.Controls0243RunnerTests.Defaults_Wheel270_WindowsOn_Schema6 [26 ms]
+[xUnit.net 00:00:00.86]   Finished:    ControlsTests
+  Powodzenie ControlsRunner.Tests.Controls0243RunnerTests.LayoutAndBudget_DoNotAllocate [13 ms]
+  Powodzenie ControlsRunner.Tests.Controls0243RunnerTests.Preset_SaveLoad_RoundTrip [5 ms]
+  Powodzenie ControlsRunner.Tests.Controls0243RunnerTests.LowWindows_AllSix [32 ms]
+  Powodzenie ControlsRunner.Tests.Controls0243RunnerTests.Migration_Older_Future_Legacy_Clamp [5 ms]
+  Powodzenie ControlsRunner.Tests.Controls0243RunnerTests.Migration_V5_OnlyReplacesLegacyDefaultFov(saved: 60, expected: 60) [3 ms]
+  Powodzenie ControlsRunner.Tests.Controls0243RunnerTests.Migration_V5_OnlyReplacesLegacyDefaultFov(saved: 55, expected: 70) [< 1 ms]
+  Powodzenie ControlsRunner.Tests.Controls0243RunnerTests.LowWindows_TypicalForward [1 ms]
+  Powodzenie ControlsRunner.Tests.Controls0243RunnerTests.Windows_DoNotFit_Reported [2 ms]
+
+Przebieg testu zakończony powodzeniem.
+Łączna liczba testów: 25
+     Zakończone pomyślnie: 25
+ Łączny czas: 3,3069 Sekundy
