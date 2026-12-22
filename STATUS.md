@@ -9586,3 +9586,6 @@ Następnie `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 Budżety GIS 77/77. Osobna próba diagnostyczna S25PlayerProbe poza kodem wydania
 Następnie `pwsh scripts/build-windows.ps1 -Regions bialystok-industrial-c,bialystok-maczka`
+
+Win64 próba syntetyczna potwierdzona, tick 1093 odstęp 40,30 m i wskazówka 45 m. Kod próby w artefaktach. WYNIKI.md w katalogu zadania.
+Następnie `git diff 7469a9e5c3 HEAD -- game/Assets/_Project`
