@@ -60,13 +60,18 @@ SEAM_S = 0.04
 
 def best_window(x: np.ndarray) -> float:
     """Start [s] of the WIN_S window with the steadiest 0.25 s level that is not quieter than the take (a dropout or a
-    swell inside a loop is heard as a repeat). cost = std(level) + 0.5 * max(0, median(take) - mean(window))."""
+    swell inside a loop is heard as a repeat). cost = std(level) + 0.5 * max(0, median(take) - mean(window)).
+    Every start with a full WIN_S window is a candidate (k up to len(lv)-n inclusive, GR-M), but a start without
+    WIN_S+SEAM_S behind it is rejected (loopify would cut a short loop)."""
     h = int(0.25 * FS)
     lv = np.array([10 * math.log10(np.mean(x[i:i + h] ** 2) + 1e-20) for i in range(0, len(x) - h + 1, h)])
     n = int(WIN_S / 0.25)
     ref = float(np.median(lv))
+    need = int((WIN_S + SEAM_S) * FS)   # samples loopify cuts from the start (GR-M seam guard)
     best, t0 = 1e9, 0.0
-    for k in range(0, max(1, len(lv) - n - 1)):
+    for k in range(0, max(1, len(lv) - n + 1)):
+        if k * h + need > len(x):
+            continue
         w = lv[k:k + n]
         c = float(np.std(w)) + 0.5 * max(0.0, ref - float(np.mean(w)))
         if c < best:
