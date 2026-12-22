@@ -7,3 +7,19 @@ overrides:
     paving: true
     reason: "W19 route-s1149: garby gruntu w przekroju aleja–DDR i załamanie asfaltu DDR, wskazane promieniami do GLB. Parametry wygładzania WORKING_VALUE."
     verify: "High clear / overcast, route-s1149 także w ujęciu wzdłuż DDR."
+  - id: bacieczki-palety-open-gate
+    kind: open_sliding_gate
+    osm_way: 902221148
+    osm_node: 2356666266
+    opening_epsg2180: [[774523.03, 593855.36], [774526.42, 593849.23]]
+    setback_m: 0.25
+    sources:
+      - "OSM way 902221148 barrier=fence and node 2356666266 barrier=gate"
+      - "roads.graph width 7.0 m src=bdot10k on w226930232 and w599366962"
+      - "GUGiK orthophoto 2024 0.25 m, Data/raw/derived/dw669-bacieczki/ortho_0p25m.tif"
+    reason: >-
+      Oferta dw669-palety wyjeżdża z placu przez tę bramę. Zamknięty prototyp sliding_gate
+      stoi na osi jezdni (kolizja). Ościeża to przecięcie krawędzi jezdni BDOT 7,0 m z linią płotu OSM.
+      Odsunięcie skrzydła 0,25 m jest WORKING_VALUE, jak przy kuronia3-west-open-gate.
+    confidence: medium
+    verify: "Po przebudowie kafla: brak zamkniętej bramy na osi wyjazdu; High clear/overcast."

@@ -1,3 +1,8 @@
+## grok-trasa-dw669-s25 · Bramy oferty dw669-palety otwarte w danych autorskich
+
+- P0: zamknięte `sliding_gate` na osi wyjazdu Bacieczki (`osm:node/2356666266`, jezdnia 7,0 m) i wjazdu Wiadukt (`osm:node/2292951686`, 5,0 m). Dopisane `open_sliding_gate` w obu `overrides.yaml`. Test `tests/gis/test_dw669_cargo_gates.py`: 1 passed. Budżety GIS: 77 passed. Zbudowany świat bez zmiany do przebudowy kafli. Raport: `artifacts/grok-trasa-dw669-s25/WYNIKI.md`.
+- NASTĘPNY KROK dla lidera: przebudować streetscape obu kafli i sprawdzić, że bramy nie stoją na osi; osobno znacznik ronda Małachowskiego.
+
 ## grok-trasa-dw669-s25 · Weryfikacja trasy dw669-palety
 
 - Plan KRTG 9745 m, 4 kafle, strict. Po poprawce `PointAlong` jak w C# zniknęły fałszywe SharpRight/UTurn na Zdrojowej. Pasy i maxspeed KRTG zgodne z OSM na krawędziach trasy (0 rozjazdów). Dwie zamknięte `sliding_gate` przecinają oś: `osm:node/2356666266` (wyjazd Bacieczki, jezdnia BDOT 7,0 m) i `osm:node/2292951686` (wjazd Wiadukt, 5,0 m). Rondo Małachowskiego bez `junction=roundabout` w OSM — GPS mówi Left. Prześwit tuneli: `UNVERIFIED`.
