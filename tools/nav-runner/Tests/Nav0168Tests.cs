@@ -387,6 +387,29 @@ namespace NavRunner.Tests
             Assert.False(warning.Visible(5f));
         }
 
+        [Fact]
+        public void NoReturnWarning_RegionSwitch_WhileInZone_DoesNotRepeat()
+        {
+            var g = TrapGraph();
+            var next = TrapGraph();   // the neighbouring tile's graph: same zone, a different graph instance
+            var warning = new NoReturnWarning();
+
+            Assert.True(warning.Sample(g, 4, false, 1f));   // entry fires once
+            Assert.True(warning.Visible(1f));
+            // NavigationService.SwitchRegion used to reset the struct here, so the next sample re-fired (ZC02-C).
+            warning.OnRegionSwitch(next, 5);               // new tile, edge still in the zone
+            Assert.False(warning.Sample(next, 5, false, 2f), "no repeat after the tile switch");
+            Assert.True(warning.Visible(2f), "the same visit keeps the warning visible");
+            warning.OnRegionSwitch(next, 0);                 // new tile outside the zone: the visit is over
+            Assert.False(warning.Visible(3f));
+            Assert.True(warning.Sample(next, 4, false, 4f), "re-entry after leaving fires again");
+            // an unmatched snap in the new tile keeps the last known membership
+            var w2 = new NoReturnWarning();
+            Assert.True(w2.Sample(g, 4, false, 1f));
+            w2.OnRegionSwitch(next, -1);
+            Assert.False(w2.Sample(next, 5, false, 2f));
+        }
+
         /// <summary>Same numbers as tools/worldgen/navgraph/dead_ends.py on the committed region file (ADR 0169).</summary>
         [Fact]
         public void NoReturn_Region_MatchesAudit_PlannerAndSnapAvoidIt()
