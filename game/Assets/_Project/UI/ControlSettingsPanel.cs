@@ -37,6 +37,9 @@ namespace Game.UI
         /// <summary>Opens the keyboard / pad bindings screen as a child of the given transform (ADR 0264); null = no PC input installed, row hidden.</summary>
         public static Action<Transform> OpenInputBindings;
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics() => OpenInputBindings = null;
+
         public ControlSettings Settings { get; private set; }
         Action m_OnChanged, m_OnClose, m_OnCalibrate;
         Font m_Font;

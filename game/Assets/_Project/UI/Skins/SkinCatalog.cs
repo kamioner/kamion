@@ -29,13 +29,18 @@ namespace Game.UI.Skins
             return c;
         }
 
-        public string Uss()
+        public void ValidateDimensions()
         {
             if (size <= 0 || gap < 0 || radius < 0 || speed <= 0 || gear <= 0 ||
                 !(opacity > 0 && opacity <= 1) || (font != "normal" && font != "bold"))
                 throw new FormatException("Wymiary, krój lub krycie");
-            foreach (var color in new[] { panel, ink, muted, accent, onAccent, row, button }) Parse(color);
+        }
+
+        public string Uss()
+        {
+            ValidateDimensions();
             var p = (Color32)Parse(panel);
+            Parse(ink); Parse(muted); Parse(accent); Parse(onAccent); Parse(row); Parse(button);
             string alpha = opacity.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture);
             return $".sheet {{ --panel: rgba({p.r}, {p.g}, {p.b}, {alpha}); --ink: {ink}; --muted: {muted}; " +
                 $"--accent: {accent}; --on-accent: {onAccent}; --row: {row}; --button: {button}; " +
@@ -49,10 +54,13 @@ namespace Game.UI.Skins
         public readonly Tokens Data;
         public readonly Color Panel, Ink, Muted, Accent, OnAccent, Row, Button;
         readonly Skin parent;
-        readonly StyleSheet variables, style;
+        static StyleSheet s_Board;
+        StyleSheet variables, style;
         public string Root => "Skins/" + Info.id + "/";
 
-        public Skin(Manifest info, Skin fallback)
+        public Skin(Manifest info, Skin fallback) : this(info, fallback, true) { }
+
+        internal Skin(Manifest info, Skin fallback, bool validateTemplates)
         {
             Info = info;
             parent = fallback;
@@ -60,7 +68,7 @@ namespace Game.UI.Skins
                 info.fallback != (parent?.Info.id ?? "") || info.required == null)
                 throw new FormatException("Manifest " + info.id);
             Data = JsonUtility.FromJson<Tokens>(Load<TextAsset>("tokens").text);
-            Data.Uss();
+            Data.ValidateDimensions();
             Panel = Tokens.Parse(Data.panel) * new Color(1, 1, 1, Data.opacity);
             Ink = Tokens.Parse(Data.ink);
             Muted = Tokens.Parse(Data.muted);
@@ -68,10 +76,17 @@ namespace Game.UI.Skins
             OnAccent = Tokens.Parse(Data.onAccent);
             Row = Tokens.Parse(Data.row);
             Button = Tokens.Parse(Data.button);
-            variables = Load<StyleSheet>("variables");
-            style = Load<StyleSheet>("style");
             foreach (var view in new[] { "Base", "Offers", "Hud", "Settings" })
                 if (Array.IndexOf(info.required, view) < 0) throw new FormatException(info.id + "/" + view);
+            if (validateTemplates) ValidateAssets();
+        }
+
+        internal static void ResetShared() => s_Board = null;
+
+        void ValidateAssets()
+        {
+            variables = Load<StyleSheet>("variables");
+            style = Load<StyleSheet>("style");
             Require<Label>(Fragment("Departure"), "direction");
             Require<Label>(Fragment("Journey"), "goal");
             Create("Base");
@@ -89,8 +104,11 @@ namespace Game.UI.Skins
             if (!template && parent != null) template = parent.Load<VisualTreeAsset>(view);
             if (!template) throw new FormatException(Root + view);
             var tree = template.CloneTree();
+            variables = variables ? variables : Load<StyleSheet>("variables");
+            s_Board = s_Board ? s_Board : (Resources.Load<StyleSheet>("Skins/board") ?? throw new FormatException("Skins/board"));
+            style = style ? style : Load<StyleSheet>("style");
             tree.styleSheets.Add(variables);
-            tree.styleSheets.Add(Resources.Load<StyleSheet>("Skins/board"));
+            tree.styleSheets.Add(s_Board);
             tree.styleSheets.Add(style);
             return tree;
         }
@@ -138,38 +156,44 @@ namespace Game.UI.Skins
         static List<Skin> items;
         static int index;
         public static event Action Changed;
-        public static IReadOnlyList<Skin> Items => items ??= Discover(Debug.LogWarning);
+        public static IReadOnlyList<Skin> Items => items ??= Discover(Debug.LogWarning, false);
         public static Skin Current => Items[index];
         public static int Index { get { _ = Items; return index; } }
 
-        public static List<Skin> Discover(Action<string> report)
+        public static List<Skin> Discover(Action<string> report) => Discover(report, true);
+
+        static List<Skin> Discover(Action<string> report, bool validateTemplates)
         {
             var found = new List<Skin>();
             var manifests = new List<Manifest>();
             foreach (var file in Resources.LoadAll<TextAsset>("Skins"))
             {
-                if (file.name != "skin") continue;
+                if (file.name != "skin")
+                {
+                    if (file.name != "tokens") Resources.UnloadAsset(file);
+                    continue;
+                }
                 try
                 {
                     var m = JsonUtility.FromJson<Manifest>(file.text);
-                    if (string.IsNullOrEmpty(m.id) || Resources.Load<TextAsset>("Skins/" + m.id + "/skin") != file)
-                        throw new FormatException("Katalog skórki " + m.id);
+                    if (m == null || string.IsNullOrEmpty(m.id) || Resources.Load<TextAsset>("Skins/" + m.id + "/skin") != file)
+                        throw new FormatException("Katalog skórki " + (m?.id ?? file.name));
                     manifests.Add(m);
                 }
                 catch (Exception e) { report(e.Message); }
             }
             manifests.Sort((a,b) => string.CompareOrdinal(a.id,b.id));
             var root = manifests.Find(m => m.id == "dysp") ?? throw new FormatException("Brak dysp");
-            found.Add(new Skin(root, null));
+            found.Add(new Skin(root, null, validateTemplates));
             foreach (var m in manifests)
                 if (m != root)
-                    try { found.Add(new Skin(m, found[0])); }
+                    try { found.Add(new Skin(m, found[0], validateTemplates)); }
                     catch (Exception e) { report(m.id + " " + e.Message); }
             return found;
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void Reset() { items = null; index = 0; Changed = null; }
+        static void Reset() { items = null; index = 0; Changed = null; Skin.ResetShared(); }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         static void Restore() => Select(PlayerPrefs.GetString(Key, "dysp"), false);

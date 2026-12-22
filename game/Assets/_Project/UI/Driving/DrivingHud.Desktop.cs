@@ -66,15 +66,18 @@ namespace Game.UI.Driving
 
         void ApplyStripSkin()
         {
+            if (this == null) { Skins.SkinCatalog.Changed -= ApplyStripSkin; return; }
+            if (m_DStrip == null) return;
             var skin = Skins.SkinCatalog.Current;
-            m_DStrip.GetComponent<Image>().color = skin.Panel;
+            var bg = m_DStrip.GetComponent<Image>();
+            if (bg != null) bg.color = skin.Panel;
             foreach (var t in m_DStrip.GetComponentsInChildren<Text>(true))
             {
                 bool muted = t.name.Contains("Unit") || t.name.Contains("Label") || t.name.Contains("Caption");
                 t.color = muted ? skin.Muted : skin.Ink;
             }
-            m_DSpeed.fontSize = skin.Data.speed;
-            m_DGear.fontSize = skin.Data.gear;
+            if (m_DSpeed != null) m_DSpeed.fontSize = skin.Data.speed;
+            if (m_DGear != null) m_DGear.fontSize = skin.Data.gear;
             m_DLastRet = int.MinValue;
         }
 
@@ -143,6 +146,7 @@ namespace Game.UI.Driving
                 t.gameObject.SetActive(false);
             }
             ApplyStripSkin();
+            Skins.SkinCatalog.Changed -= ApplyStripSkin;
             Skins.SkinCatalog.Changed += ApplyStripSkin;
             m_DStrip.gameObject.SetActive(false);
             m_DTell.gameObject.SetActive(false);
@@ -277,9 +281,12 @@ namespace Game.UI.Driving
             }
 
             if (!m_DesktopApplied) ApplyFormFactor(true);
-            SetRect(m_DStrip, m_D.Strip);
+            if (m_DStrip != null)
+            {
+                SetRect(m_DStrip, m_D.Strip);
+                if (m_DStrip.gameObject.activeSelf != m_D.ShowStrip) m_DStrip.gameObject.SetActive(m_D.ShowStrip);
+            }
             SetRect(m_DTell, m_D.Telltales);
-            if (m_DStrip.gameObject.activeSelf != m_D.ShowStrip) m_DStrip.gameObject.SetActive(m_D.ShowStrip);
             if (m_DExtRow.gameObject.activeSelf != m_Vis.Extended) m_DExtRow.gameObject.SetActive(m_Vis.Extended);
             ApplyBlockStyle(m_D.ShowStrip, m_D.Compact);
             SetRect((RectTransform)m_MirrorLGo.transform, m_D.MirrorLeft);

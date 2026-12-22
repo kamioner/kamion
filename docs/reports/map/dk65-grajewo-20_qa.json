@@ -1,0 +1,134 @@
+{
+ "region": "dk65-grajewo-20",
+ "bbox": [
+  729867,
+  642303,
+  731915,
+  644351
+ ],
+ "terrain": {
+  "max": 130.06,
+  "mean": 120.863,
+  "min": 116.1,
+  "missing_samples": 0,
+  "slope_deg_p50": 2.18,
+  "slope_deg_p99": 12.25,
+  "route_ground_min_max_m": [
+   119.25,
+   121.3
+  ]
+ },
+ "graph": {
+  "nodes": 29,
+  "edges": 28,
+  "length_km": 6.41,
+  "length_by_class_m": {
+   "primary": 276,
+   "service": 255,
+   "tertiary": 450,
+   "unclassified": 5427
+  },
+  "boundary_nodes": 7,
+  "weak_components": 2,
+  "largest_component_nodes": 27,
+  "small_components": [
+   [
+    "Bw442591047:1848573490-674717101:0e",
+    "Bw442591047:1848573490-674717101:0s"
+   ]
+  ],
+  "strong_largest_nodes": 27,
+  "degree_hist": {
+   "1": 15,
+   "2": 1,
+   "3": 13
+  },
+  "dangling_non_boundary_nodes": 8,
+  "zero_length_edges": [],
+  "sharp_vertices_gt100deg": [],
+  "sharp_count": 0,
+  "bridges": 0,
+  "bridge_without_layer": [],
+  "low_confidence_counts": {
+   "design_clearance_m": 28,
+   "lanes": 27,
+   "maxspeed": 27,
+   "turn:lanes": 5,
+   "surface": 2
+  },
+  "major_coverage_by_length_osm": {
+   "lanes": 0.38,
+   "maxspeed": 0.38,
+   "surface": 1.0,
+   "turn:lanes": 0.0
+  },
+  "major_length_m": 726,
+  "route_coverage_by_length_osm": {
+   "lanes": 1.0,
+   "maxspeed": 1.0,
+   "surface": 1.0,
+   "turn:lanes": 0.0
+  },
+  "route_length_m": 275.7,
+  "route_edges": 1,
+  "width_from": {
+   "bdot10k": 15
+  },
+  "bdot10k_matched_edges": 19,
+  "bdot10k_width_per_osm_lane_major_m": {
+   "p10": 4.0,
+   "p50": 4.0,
+   "p90": 4.0,
+   "n": 1
+  },
+  "width_osm_vs_bdot10k_disagree_gt2m": []
+ },
+ "buildings": {
+  "count": 104,
+  "height_source": {
+   "bdot10k_storeys": 104
+  },
+  "footprint_source": {
+   "bdot10k": 104
+  },
+  "roof_only": 0,
+  "lod1_minus_lod2_m": null,
+  "height_m": {
+   "p50": 4.5,
+   "max": 7.5
+  }
+ },
+ "alignment": {
+  "method": "see tools/worldgen/qa_report.py docstring",
+  "ortho": "wave-offline-orto-dk65-grajewo-20",
+  "edges_tested": [
+   "w442591047:1848573490-674717101",
+   "w1377904121:1858687538-1858687554"
+  ],
+  "results": [
+   {
+    "edge": "w442591047:1848573490-674717101",
+    "name": null,
+    "highway": "primary",
+    "samples": 7,
+    "offset_median_m": 8.12,
+    "offset_iqr_m": 3.75,
+    "pavement_width_median_m": 13.8,
+    "osm_lanes": 2,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.12,
+    "bdot10k_width_m": 8.0,
+    "mid": [
+     731832.2,
+     644240.8
+    ]
+   }
+  ]
+ },
+ "png_bytes": {
+  "dk65-grajewo-20_hillshade_roads.png": 320244,
+  "dk65-grajewo-20_buildings_height_source.png": 84229,
+  "dk65-grajewo-20_roads_confidence.png": 81040,
+  "dk65-grajewo-20_ortho_alignment.png": 214308
+ }
+}

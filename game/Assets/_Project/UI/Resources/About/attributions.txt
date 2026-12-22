@@ -15,12 +15,14 @@ Dane map, dróg, nazw ulic i budynków: © OpenStreetMap contributors.
 Gra zawiera informacje z bazy OpenStreetMap, udostępnione na licencji Open Database License (ODbL) 1.0.
 www.openstreetmap.org/copyright · opendatacommons.org/licenses/odbl/1-0/
 Źródło danych etapów D67: wycinek Geofabrik z 8 listopada 2026 r.
+Dodatkowe wycinki (m.in. torowisko i przejazdy linii 38, szpalery drzew): OpenStreetMap API 0.6 (ODbL 1.0).
 Baza nawigacji wydania Windows (ODbL 1.0) jest dostępna w pliku kamion-nav-odbl.zip obok Kamion.exe w paczce wydania.
 
 == Główny Urząd Geodezji i Kartografii
 Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl) — numeryczny model terenu (NMT), ortofotomapa (pomiary), Baza Danych Obiektów Topograficznych BDOT10k.
 Państwowy Rejestr Granic (PRG) posłużył do doboru danych powiatowych. Numeryczny model pokrycia terenu (NMPT) wykorzystano w pomiarach przygotowawczych.
 Modele 3D budynków LoD1 (2024) i LoD2 (2017). Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl), licencja CC BY 4.0 (creativecommons.org/licenses/by/4.0/legalcode.pl). Dane zostały przetworzone (wysokości i kształty dachów przeniesione do własnych modeli budynków).
+Siatki wysokościowe geoid2011 (PL-KRON86-NH, PL-EVRF2007-NH) z PROJ (cdn.proj.org), opracowane na podstawie danych GUGiK, licencja CC BY 4.0.
 
 == Bank Danych o Lasach
 Parametry lasów regionu Dojlidy (wysokości drzewostanów, udział gatunków, podszyt): Bank Danych o Lasach (www.bdl.lasy.gov.pl), Biuro Urządzania Lasu i Geodezji Leśnej / Państwowe Gospodarstwo Leśne Lasy Państwowe — opisy taksacyjne Nadleśnictwa Dojlidy (plan urządzenia lasu 2017–2026) i lasów gminnych (stan 2023), dane pozyskano 14.11.2026 i wykorzystano do wyznaczenia parametrów roślinności w grze.
@@ -62,7 +64,8 @@ Pozostałe modele, tekstury i dźwięki — własne, wygenerowane kodem projektu
 = Dźwięk
 
 Dźwięki silnika, pneumatyki i otoczenia: dźwięki z własnego syntezatora oraz obrobione dźwięki wygenerowane w ElevenLabs Sound Effects.
-# Wzmianka dobrowolna; Service-Specific Terms SFX UNVERIFIED (R-P1-4) — sprawdzić przed wydaniem, czy nie ma wymogu brzmienia.
+Komunikaty głosowe nawigacji GPS: wygenerowane w ElevenLabs Text to Speech (głos zaprojektowany przez Voice Design).
+# Wzmianka dobrowolna; Service-Specific Terms SFX UNVERIFIED (R-P1-4) oraz TTS / Voice Design UNVERIFIED (część audio ElevenLabs) — sprawdzić przed wydaniem, czy nie ma wymogu brzmienia.
 
 = Czcionki
 
@@ -76,10 +79,10 @@ Bitstream Vera License oraz zmiany DejaVu w domenie publicznej. Krój jest używ
 
 == Unity
 Gra stworzona w Unity.
+Wybrane shadery projektu wykorzystują szkielet z pakietu Universal Render Pipeline (copyright © 2020 Unity Technologies ApS, Unity Companion License).
 # UNVERIFIED (R-P1-3): dokładne brzmienie wymaganej informacji o Unity i ewentualnych „Third Party Notices” silnika
 # — odczytać z warunków Unity na koncie właściciela; ekran powitalny Unity jest włączony.
-# UNVERIFIED: Universal Render Pipeline (fragmenty shadera, Unity Companion License) i pozostałe pakiety w APK
-# (Burst, Collections, Mathematics, Input System, uGUI, AI Navigation) — dopisać po odczytaniu Library/PackageCache/*/LICENSE.md.
+# W-08 (2026-12-21): nagłówki LICENSE.md i Third Party Notices.md pozostałych pakietów odczytane lokalnie z Library/PackageCache (nie w repo) i dopisane w docs/LICENSES.md; pełne teksty UCL/UPDL oraz lista składników faktycznie dołączonych do zbudowanego playera nadal UNVERIFIED (R-P1-3).
 
 == glTFast
 glTFast (com.unity.cloud.gltfast 6.20.0) — Unity glTFast copyright © 2023 Unity Technologies and the Unity glTFast authors. Apache License 2.0 — pełny tekst na końcu.

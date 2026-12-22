@@ -106,6 +106,7 @@ namespace Game.Rendering
         }
 
         /// <summary>Tests / domain teardown.</summary>
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         public static void Dispose()
         {
             if (s_Go != null) { if (Application.isPlaying) Object.Destroy(s_Go); else Object.DestroyImmediate(s_Go); }

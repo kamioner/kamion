@@ -20,7 +20,7 @@
         <ui:Button name="back" text="Wróć do bazy" />
     </ui:VisualElement>
     <ui:VisualElement class="document panel">
-        <ui:VisualElement class="line"><ui:Label class="heading grow" name="kind" text="Brak kursów" /><ui:Label class="key" name="number" /></ui:VisualElement>
+        <ui:VisualElement class="line"><ui:Label class="heading grow" name="kind" text="Brak dostępnych kursów" /><ui:Label class="key" name="number" /></ui:VisualElement>
         <ui:Label class="caption" text="01   Wyjazd" /><ui:Label name="from" />
         <ui:Label class="caption" text="02   Kierunek" /><ui:Label name="to" />
         <ui:Label class="caption" text="03   Region docelowy" /><ui:Label name="end" />

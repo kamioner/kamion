@@ -161,6 +161,7 @@ namespace Game.Vehicle.Physics
                 if (FifthWheel.TryCapture(tractorState, anchorA, trailerState, anchorB))
                 {
                     CouplingArmed = false;
+                    Trailer.Brakes.ParkValveApplied = false;
                     UpdateCouplingLinks();
                 }
             }

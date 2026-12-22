@@ -1,3 +1,5 @@
+using UnityEngine;
+
 namespace Game.Core
 {
     /// <summary>Vehicle sound cues requested by UI / gameplay that have no physics source yet (ADR 0142).</summary>
@@ -17,6 +19,14 @@ namespace Game.Core
 
         /// <summary>Horn button held on the PC HUD. Kept separate so input polling does not overwrite pointer holds.</summary>
         public static bool HornHudHeld;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics()
+        {
+            s_Pending = AudioCue.None;
+            HornHeld = false;
+            HornHudHeld = false;
+        }
 
         /// <summary>True when either a driving binding or the HUD horn button is held.</summary>
         public static bool AnyHornHeld => HornHeld || HornHudHeld;

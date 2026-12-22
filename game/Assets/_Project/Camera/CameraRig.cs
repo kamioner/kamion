@@ -163,9 +163,26 @@ namespace Game.Cameras
         Vector3 m_LastTargetPos;
         const int LogCols = 12, LogRows = 200;
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics() => PoseLogPath = null;
+
         void LogPose()
         {
-            if (m_Log == null) { m_Log = new float[LogCols * LogRows]; try { System.IO.File.WriteAllText(PoseLogPath, "t_s,dt_ms,fixed_steps,head_x_mm,head_z_mm,eye_x_mm,eye_y_mm,eye_z_mm,pitch_deg,yaw_deg,roll_deg,target_move_mm\n"); } catch { PoseLogPath = null; return; } m_LastTargetPos = target.position; }
+            if (m_Log == null)
+            {
+                m_Log = new float[LogCols * LogRows];
+                try
+                {
+                    System.IO.File.WriteAllText(PoseLogPath, "t_s,dt_ms,fixed_steps,head_x_mm,head_z_mm,eye_x_mm,eye_y_mm,eye_z_mm,pitch_deg,yaw_deg,roll_deg,target_move_mm\n");
+                }
+                catch (System.Exception ex)
+                {
+                    Debug.LogWarning($"[CameraRig] Pose log header write failed ({PoseLogPath}): {ex.Message}");
+                    PoseLogPath = null;
+                    return;
+                }
+                m_LastTargetPos = target.position;
+            }
             Vector3 eye = target.InverseTransformPoint(cam.transform.position);
             Vector3 e = (Quaternion.Inverse(target.rotation) * cam.transform.rotation).eulerAngles;
             int o = m_LogN * LogCols;
@@ -188,7 +205,13 @@ namespace Game.Cameras
                 for (int c = 0; c < LogCols; c++) { if (c > 0) sb.Append(','); sb.Append(m_Log[r * LogCols + c].ToString(c == 0 ? "F3" : "F2", ci)); }
                 sb.Append('\n');
             }
-            try { System.IO.File.AppendAllText(PoseLogPath, sb.ToString()); } catch { }
+            try { System.IO.File.AppendAllText(PoseLogPath, sb.ToString()); }
+            catch (System.Exception ex)
+            {
+                // Disable further writes so a full/locked disk cannot flood the console every 200 frames.
+                Debug.LogWarning($"[CameraRig] Pose log append failed ({PoseLogPath}), disabling pose log: {ex.Message}");
+                PoseLogPath = null;
+            }
             m_LogN = 0;
         }
 

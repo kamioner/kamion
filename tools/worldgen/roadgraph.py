@@ -370,19 +370,20 @@ def attach_bdot(edges: list[dict], bdot) -> None:
         if best is None:
             continue
         r = bdot.iloc[best]
-        info = {"lokalny_id": r["LOKALNYID"], "dist_m": round(bd, 2)}
+        lid = r["LOKALNYID"]
+        info = {"lokalny_id": None if isinstance(lid, float) and math.isnan(lid) else lid, "dist_m": round(bd, 2)}
         w = r.get("SZEROKOSCNAWIERZCHNI")
         if w is not None and not (isinstance(w, float) and math.isnan(w)):
             info["width_m"] = float(w)
             if "width" not in e["attrs"]:
                 e["attrs"]["width"] = _a(float(w), "bdot10k", "medium")
         mat = r.get("MATERIALNAWIERZCHNI")
-        if mat:
+        if mat and not (isinstance(mat, float) and math.isnan(mat)):    # NaN is truthy (dk65-grajewo-22)
             info["material"] = mat
             if e["attrs"]["surface"]["src"] == "default" and mat in BDOT_SURFACE:
                 e["attrs"]["surface"] = _a(BDOT_SURFACE[mat], "bdot10k", "medium")
         cls = r.get("KLASADROGI")
-        if cls:
+        if cls and not (isinstance(cls, float) and math.isnan(cls)):   # NaN is truthy; never serialize it (dk65-grajewo-22)
             info["klasa"] = cls
         e["bdot10k"] = info
 

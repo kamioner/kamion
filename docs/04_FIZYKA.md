@@ -64,7 +64,9 @@ Każdy test: warunki (masa, nawierzchnia, nachylenie, prędkość), oczekiwana w
 14. Soak 30 min — brak dryfu energii, drgań, wzrostu błędu.
 15. Spójność kierunku sterowania we wszystkich trybach wejścia.
 
-### 6a. Liczby walidacji (runner .NET, gałąź `trailer-763-d79`, 2026-11-16; ADR 0280 §10)
+### 6a. Liczby walidacji (runner .NET, `main`, 2026-11-16; ADR 0280 §10)
+
+Pomiary wykonane 2026-11-16 na gałęzi `trailer-763-d79`, która jest scalona do `main` (sprawdzone: `git merge-base --is-ancestor origin/trailer-763-d79 main` → tak).
 
 Wyniki z `dotnet run -c Release --project tools/physics-runner/Runner -- --out <katalog>`: **141 przebiegów, 833 kontrole,
 wszystkie PASS** (naczepa: sworzeń → środek tridemu 7,63 m, D79 z korektą; poprawiona relaksacja postoju, ADR 0280 §10.3). Do tego `dotnet test` 287/287. Solver to rdzeń gry w czystym .NET (dt 0,01 s, 4 podkroki), **bez Unity/PhysX i
@@ -93,7 +95,7 @@ Masy: pusty zestaw 14,5 t / 40 t. Tam, gdzie są dwie liczby, pierwsza dotyczy p
 | 7 | `circle_r50_10kmh_comb` | offtracking 0,598 / 0,593 m | 0,4–0,8 m | D: √(R²+e²) − √(R²+e²−L²) = 0,59 m (L = 7,63 m) |
 | 7 | `rollover_r50_cog_low/high` (40 t) | pierwsze oderwanie koła przy 0,459 g / 0,339 g | 0,25–0,55 g | W (literatura 0,3–0,45 g UNVERIFIED) |
 | 8 | `lane_change_80` | przegub 0,84 / 0,81°, RA 0,992 / 0,997, bez oderwania kół | RA 0,8–1,6; ≤ 6° | W |
-| 9 | `jackknife_wet_curve_noabs` / `_retarder_noabs` (pusty) | przegub **87,44°** / 92,65° | ≥ 30° (musi być możliwy) | W; stan przed ADR 0228 / PR #113 |
+| 9 | `jackknife_wet_curve_noabs` / `_retarder_noabs` (pusty) | przegub **87,44°** / 92,65° | ≥ 30° (musi być możliwy) | W; wynik sprzed ADR 0228 / PR #113 (scalone do `main`: bf75392cd6). Kod: próg ≥ 30° WORKING_VALUE w `tests/physics/scenarios/jackknife_wet_curve_noabs.json`, scenariusz w golden `tests/golden/jackknife_wet_curve_noabs_empty.csv` |
 | 9 | `jackknife_wet_curve_abs_50/_100` | 7,67 / 4,55° (pusty), 5,16 / 5,16° (40 t) | ≤ 10° | W |
 | 10 | `reverse_grade6pct_comb` | szczyt 4,73 / 5,20 km/h (pusty / 40 t), od 8 s odpowiednio 4,00–4,27 / 3,99–4,39 km/h | szczyt ≤ 5,5 km/h, od 8 s 3,5–4,5 km/h wstecz | W (B-071, regulator runnera, zjazd po analitycznej rampie 6%) |
 | 11 | `curb_15cm_left_comb` | Fz maks. 3,25 / 2,95 × statyczne, przechył naczepy 2,79 / 3,39° | ≤ 4×; ≤ 8° | W (kontakt analityczny) |

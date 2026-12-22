@@ -37,6 +37,13 @@ namespace Game.UI.Settings
         /// <summary>Tab opened last (the screen reopens there in this session).</summary>
         static int s_LastTab;
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics()
+        {
+            OpenControlSettings = null;
+            s_LastTab = 0;
+        }
+
         /// <summary>Settings shown in the controls (not applied yet).</summary>
         public PcSettingsData Pending { get; private set; }
         /// <summary>Settings in force (= saved file).</summary>
@@ -115,7 +122,6 @@ namespace Game.UI.Settings
                     break;
                 case T.TabGameplay:
                     m_Skin.Default();
-                    m_View.Invalidate();
                     Pending.hudScale = d.hudScale; m_HudPending.Detail = h.Detail; m_HudPending.Cab = h.Cab; m_TouchPending = TouchControlsMode.Auto;
                     break;
                 case T.TabMirrors:
@@ -132,7 +138,9 @@ namespace Game.UI.Settings
         public void Apply()
         {
             if (m_DisplayPreview != null) return;
+            string skinBefore = Skins.SkinCatalog.Current.Info.id;
             m_Skin.Apply();
+            if (Skins.SkinCatalog.Current.Info.id != skinBefore) m_View?.Invalidate();
             Pending.Sanitize();
             if (PcSettingsRuntime.IsDesktopPlayer && !Pending.display.SameAs(Applied.display))
             {
@@ -443,7 +451,7 @@ namespace Game.UI.Settings
         {
             var c = m_Content;
             Header(c, T.SectionHud, ref y);
-            Stepper(c, ref y, "Skórka", () => Skins.SkinCatalog.Current.Info.title,
+            Stepper(c, ref y, "Skórka", () => m_Skin.Selected.Info.title,
                 delta => { m_Skin.Step(delta); m_View.Invalidate(); }, null);
             Stepper(c, ref y, T.HudScale, () => Pct(Pending.hudScale),
                 d => Pending.hudScale = PcSettingsData.Step(Pending.hudScale, d, PcSettingsData.HudScaleStep, PcSettingsData.HudScaleMin, PcSettingsData.HudScaleMax), null);
