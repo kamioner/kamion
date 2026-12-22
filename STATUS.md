@@ -9342,3 +9342,6 @@ Dalej: pwsh tests/ktl/Q10FixOffline.ps1
 
 Q10-01 | Zamrożone c4187a228c, offline 40/40, GIS + GUID 78/78. Odbiór Unity pozostaje UNVERIFIED.
 Dalej po imporcie: scripts/cli-jobs/wgpy.cmd -m pytest -q tests/ktl/test_q10fix.py
+
+Odbiór3 S25. HEAD = main 0133029006, odbiór2 w historii. DrivingLab High przed zmianami w artifacts/codex-petla-odbior3-s25.
+Następny krok: rg CanConfirm game/Assets/_Project/UI/Skins/DispatchBoard.cs
