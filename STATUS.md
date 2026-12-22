@@ -9417,3 +9417,6 @@ Dalej (lider): git merge --no-ff helium-las-zasieg-s25
 
 codex-zapis-kursu-naprawa-s25 — Potwierdzono punkty 2, 7, 8, 11 i 12 w kodzie, sprawdzono gałąź odbioru.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/DeliveryRecovery.cs
+
+codex-zapis-kursu-naprawa-s25 — Wycofanie przerwanego przyjęcia pod blokadą i 8 przypadków restartu.
+Następny krok: rg agreedGrosz game/Assets/_Project/Gameplay
