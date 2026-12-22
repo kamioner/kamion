@@ -1,3 +1,8 @@
+## grok-kod-hud-menu-s25 · Raport przeglądu HUD/menu/kabiny
+
+- Naprawiono 4 P1: zestaw R4, HUD R przed wrzuceniem wstecznego, klucz klienta na tablicy, przecinek pokwitowania. `dotnet test tools/hud-runner/Tests/HudTests.csproj` → 31 passed. HEAD a74315d1c2. Player/PNG/Unity: UNVERIFIED. Raport: artifacts/grok-kod-hud-menu-s25/WYNIKI.md (kopia w głównym artifacts).
+- NASTĘPNY KROK dla lidera: `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\grok-kod-hud-menu-s25\WYNIKI.md`
+
 ## grok-kod-hud-menu-s25 · Pokwitowanie: przecinek dziesiętny pl-PL
 
 - DeliveryReceiptView formatował kwoty bieżącą kulturą; na en-US wychodziło 243.00. ReceiptMoney przypina pl-PL. Test Receipt_UsesPolishDecimalComma. `dotnet test tools/hud-runner/Tests/HudTests.csproj` → 31 passed.
