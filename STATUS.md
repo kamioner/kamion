@@ -1,3 +1,12 @@
+## mistral-potwierdz-mapa-s25 · Potwierdzenie ustaleń Groka (kafle + generator) — TYLKO ODCZYT
+
+- Weryfikacja 59 wierszy P1/P2 z `artifacts/grok-{zk,zp,zw}-*-s25/USTALENIA.tsv` przeciw main @ 731fad767e (worktree == main poza 4 plikami testów Q10). Bez Unity, bez build_world, bez zmian kodu/danych.
+- Werdykty: **59 POTWIERDZONE / 0 FAŁSZYWE / 0 JUŻ NAPRAWIONE / 0 UNVERIFIED** (częściowo UNVERIFIED podaspekty zachowane w uwagach). Żaden flagowany kafel nie był ruszany dziś. Dwa commity dziś istotne: `121e194368` wprowadził rozjazd nagłówka builda (GR-I), `21f5e0663c` nie naprawił GR-H/GR-J w audit-petla.
+- Na 5 czynnych ofertach (dw669-palety, jezewo-materialy/powrot, etap2-tam/powrot) widać tylko: zk-04 r2+r3 (bialystok-kleeberga: B-33_40 z węzłów bez limitu na krawędzi; 13 living_street z ms=50 zamiast 20) i zw-00 r4 (s8-12: via="nNone"). Rangowanie w `potwierdzone.tsv`.
+- Grupy przyczyn: GR-A living_street default 50 (8 ustaleń, fix w roadgraph.py:192), GR-B tagi węzłów nie na krawędziach (4), GR-C maxspeed:backward (1), GR-D alternating (1), GR-E budynki na pasie (24, pomiary odtworzone: 1.930/0.765/0.110/0.149 m...), GR-F brak osi BDOT (5), GR-G B-33 w środku łańcucha (1), GR-H..V pojedyncze fixy w scripts/ i tools/ (15).
+- Raporty: `artifacts/mistral-potwierdz-mapa-s25/potwierdzone.tsv` (59 wierszy), `WYNIKI.md`, `ustalenia-src/`, `ustalenia-rows/`; kopia do `C:\Users\matma\Documents\Claude\kamion\artifacts\mistral-potwierdz-mapa-s25\`.
+- NASTĘPNY KROK dla lidera: `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\mistral-potwierdz-mapa-s25\WYNIKI.md` — pierwsze zlecenie to fix GR-I (check-build-scenes.py regex vs experimentalKtl), potem GR-A+GR-B w roadgraph.py z rebuildem najpierw bialystok-kleeberga.
+
 ## opus-przeglad-zapis-kursu-s25 · Przegląd zapisu, wypłaty i wznowienia kursu
 
 - Bez Unity. P1 naprawiony: wypłacony kurs bez `delivery.json` (buildy 14–20.12) dawał `Invalid` w `DeliveryRecovery.InspectCore` i blokował firmę na zawsze; teraz `Missing` (saldo zachowane), sierota po zamkniętych wpisach naprawiana pod `dispatch.lock`. Test `Petla07Tests.PaidLedgerWithoutCheckpoint` (3 przypadki, UNVERIFIED w Unity). Próba .NET 10: przed 4/7, po 9/9; regresja Codex 17/17; 8 równoległych wypłat → 1 `Paid`.
