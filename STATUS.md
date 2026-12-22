@@ -1,3 +1,8 @@
+## grok-kod-naczepa-opony-s25 · Naczepa, przegub, opony, zawieszenie
+
+- P1 poziomowania: przy jednym kole bez styku preload tylnej osi ciągnika 16837 → 12627 N / 8 s, naczepa oś 1: 8875 → 6142 N. Poprawka `WheelGroup.UpdateLevelling` wymaga styku obu kół; po niej 16837 i 8875 N bez zmian. Test `AirLevellingContactTests` przed poprawką FAIL, po niej PASS. Filtr fizyki 11/11. Cofanie 40 t w dół 12 %: 5393 obr/min; R bez gazu: sprzęgło otwarte, 7,58 m/s w 8 s — opisane, bez łatki AMT. Raport: `artifacts/grok-kod-naczepa-opony-s25/WYNIKI.md`.
+- NASTĘPNY KROK: `dotnet test tools/physics-runner/Tests/Tests.csproj -c Release --filter FullyQualifiedName~AirLevellingContactTests`
+
 ## grok-sterownik-ronda-s25 · Zjazd automatu na rondzie dw678-01
 
 - Analiza bez Unity. Zjazd `drive6` **8,196 m** na rondzie Działkowa to sterownik testowy (`PathFollower`, dojazd **22,72 km/h**, `MinLookAhead=5`): w t=571 ciągnik **22,86 m** od środka, postój **33,02 m** od środka, naczepa **48,84°** od ciągnika. GPS `NavTrip` `etap2-powrot` leży na osi pierścienia (mediana **24,97 m**, `radius_gen` **24,95**). `drive8` przy **9 km/h**: max `cross` **0,463 m**. Pozostałe ronda czynnych ofert: NavTrip strict 5/5; punkty „wewnątrz” okręgu to wiadukty, tunele albo dolna Paderewskiego. `drive9` stanął na `dw669-wiadukt` **533,72 m** od najbliższego ronda. Przejazd gracza: `UNVERIFIED`. Raport: `artifacts/grok-sterownik-ronda-s25/WYNIKI.md`.
