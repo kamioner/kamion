@@ -458,6 +458,7 @@ namespace Game.Core.Navigation
             }
             BuildManeuvers(g, path);
             path.Version++;
+            path.PlanVersion++;
             return PlanStatus.Ok;
         }
 

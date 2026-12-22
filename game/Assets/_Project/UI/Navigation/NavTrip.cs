@@ -373,6 +373,8 @@ namespace Game.UI.Navigation
         }
 
         int m_From;   // first leg composed: the current one, or the last one the truck was on while off the corridor
+        int m_ComposeCurrent = int.MinValue;
+        int m_ComposeLegVer = -1;
 
         public void ReplanRemaining(TruckLimits limits)
         {
@@ -542,10 +544,14 @@ namespace Game.UI.Navigation
             if (c == null || c.Points.Length < points || c.ManPoint.Length < edges + 4)
             {
                 int ver = c != null ? c.Version : 0;
+                int planVer = c != null ? c.PlanVersion : 0;
                 c = Combined = new RoutePath(points + points / 2, edges + edges / 2 + 8);
                 c.Version = ver + 1;
+                c.PlanVersion = planVer;
             }
+            int keepPlan = c.PlanVersion;
             c.Clear();
+            c.PlanVersion = keepPlan;   // Compose rebuilds the drawn path; it is not a new plan unless the current leg changed
             HasTimedHgv = false;
             int legs = 0;
             float cost = 0f;
@@ -594,6 +600,13 @@ namespace Game.UI.Navigation
             c.DestinationName = m_LabelName;
             c.CostSeconds = cost;
             c.Version++;
+            // Re-planning the current leg is a new route for the voice; appending later legs or switching tile is not.
+            int legVer = -1;
+            if (Current >= 0 && Legs[Current].Path != null) legVer = Legs[Current].Path.Version;
+            if (m_ComposeCurrent != int.MinValue && Current == m_ComposeCurrent && legVer != m_ComposeLegVer)
+                c.PlanVersion++;
+            m_ComposeCurrent = Current;
+            m_ComposeLegVer = legVer;
             ComposeCount++;
             return legs;
         }

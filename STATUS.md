@@ -1,3 +1,9 @@
+## grok-kod-gps-s25 · Compose nie powtarza komunikatu GPS
+
+- P1: `NavTrip.Compose` podbijał `Combined.Version`, a `NavVoiceDriver` resetował progi — po złożeniu trasy to samo zdanie padało drugi raz (diagnostyka tykocin: `spokenAgain=5`). `PlanVersion` rośnie tylko przy nowym planie; Compose przy tym samym manewrze zostawia wypowiedziane progi. Testy `Compose_DoesNotRepeatTheSameAnnouncement`, `ReplanCurrentLeg_Compose_AllowsTheAnnouncementAgain`. nav-runner compose+głos: **3 PASS**.
+- Wcześniej: P1 km-band U-turn/ostry — commit `ad9d8618ec`, **29 PASS**.
+- NASTĘPNY KROK: pasek pasów na trasie wielokafelkowej — `dotnet test tools/nav-runner/Tests/Tests.csproj -c Release --filter FullyQualifiedName~Compose_CopiesManInForCurrentLeg --nologo`
+
 ## grok-kod-gps-s25 · Głos nie kłamie „za 500 m” przy zawracaniu z 1 km
 
 - P1: B06 nie ma zdań km dla ostrego skrętu i zawracania; stary fallback mówił B05 („za pięćset metrów”) przy progu far 1000 m / 80 km/h. `PlanBand` milczy w paśmie km; sterownik nie zamyka progu przy pustym planie, więc „za pięćset metrów zawróć” pada przy 500 m. Test `KmBand_SharpAndUTurn_StaySilentRatherThanSaying500m`. nav-runner `NavVoiceTests|Nav0168Tests`: **29 PASS**.
