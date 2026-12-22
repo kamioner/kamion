@@ -5,7 +5,8 @@
 - GR-M NAPRAWIONE: `best_window` liczy k do len(lv)-n włącznie + strażnik WIN_S+SEAM_S (w próbkach); test_el_regen03 4 passed (przed: 3.5!=3.75, 0.0!=0.25).
 - GR-P NAPRAWIONE: skaner solo bierze max |alpha| ze wszystkich kół ciągnika z kontaktem i Fz>0 (jak Accumulate); test_tyre_slip_scan 63 passed (przed: solo-front 0.0/0.5 != 1).
 - GR-N NAPRAWIONE: el_fx check przed write (FAIL nie zostaje w Clips/ ani w manifeście), main() zwraca 1 przy FAIL, sys.exit(main()); test_el_fx 3 passed (przed: main()==None, FAIL WAV w manifeście).
-- NASTĘPNY KROK: fix GR-O w `tools/audio/el_prepare.py` — przy zachowaniu fx kopiować też klucze '<source_prompt_id> REGEN-02' (nowa funkcja keep_fx_prompts), potem zielony test_el_prepare.
+- GR-O NAPRAWIONE: `keep_fx_prompts` w el_prepare.py kopiuje też klucze '<ID> REGEN-02' przy zachowaniu fx; 4 pliki testów razem 72 passed.
+- NASTĘPNY KROK: pełny pakiet `tools/audio/tests` + testy budżetowe gis (test_budget_0221, test_typology_0238, test_world_v31, test_hero_bridge) zielone, potem WYNIKI.md do artifacts (worktree + main) i raport końcowy.
 
 ## mistral-potwierdz-mapa-s25 · Potwierdzenie ustaleń Groka (kafle + generator) — TYLKO ODCZYT
 
