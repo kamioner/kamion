@@ -9218,3 +9218,6 @@ Dalej: git rev-parse codex-ktl-q9-odbior-s25
 
 Q10-01 | B-04 test dwóch kolejności OnDestroy i ponownego użycia nazwy, istniejący impostor_tree_pine_0.png.
 Dalej: Get-Content "$HOME/Documents/Claude/kamion/artifacts/codex-ktl-q9-odbior-s25/cli.status" -Tail 1
+
+Q10-01 | B-05 test konstruktora i Load. export_batch.validate_export wymaga bytes i generator w każdym wpisie. Q9 4b45b36a30 started.
+Dalej: git grep -n 'manifest.json' -- tests/ktl game/Assets/_Project/Tests
