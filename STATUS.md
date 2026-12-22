@@ -9250,3 +9250,5 @@ bialystok-starosielce-zachod High 2305633 -> 2305431, Low 797855 -> 797378, drog
 Nastepnie: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-kafle-przebudowa12-s25\run.ps1 bialystok-industrial-c
 Industrial-C: blokada zapisu specyfikacji wiaduktu do generated, przekierowano spec_path poza repo.
 Następnie: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-kafle-przebudowa12-s25\run.ps1 bialystok-industrial-c
+Industrial-C: Blender wymaga wspólnego katalogu bazowego dla spec i modelu. Odtworzono wiadukt w artefaktach, 11952/5100/1568 tris. GLB w repo zgodny z SHA.
+Następnie: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-kafle-przebudowa12-s25\run.ps1 bialystok-industrial-c
