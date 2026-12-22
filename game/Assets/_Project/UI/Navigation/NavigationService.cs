@@ -204,7 +204,6 @@ namespace Game.UI.Navigation
             AnchorX -= oldToNew.x; AnchorY -= oldToNew.y;
             m_Work.Cancel();
             m_Graph = g;
-            m_NoReturn = default;
             m_StreetT = 0f;
             m_Map = NavMapData.Load(newRegionId);
             m_Planner = new RoutePlanner(g);
@@ -219,6 +218,10 @@ namespace Game.UI.Navigation
             m_Neighbours = System.Array.Empty<NavMapData>();
             InvalidateStatic();
             Sample(0f);
+            // ZC02-C: the no-return warning must not repeat when the tile changes inside the zone -
+            // re-evaluate the state against the edge snapped in the new tile instead of resetting it.
+            if (HasPosition)
+                m_NoReturn.OnRegionSwitch(m_Graph, m_Graph.Snap(Position, 30f, out _, out _, out _));
             string pinNote;
             if (m_Trip != null)
             {
