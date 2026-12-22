@@ -9242,3 +9242,5 @@ Następny krok: git merge --no-ff helium-krtg-eksport-s25 (po stronie lidera; dl
 ### codex-kafle-przebudowa12-s25
 Potwierdzone 12 kafli (13 zmian wejść geometrii) przez SHA i diff względem wersji budowy. 4 lokalne R16 zgodne, Starosielce mają zgodny plik w artefaktach szwów.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-kafle-przebudowa12-s25\nmt.py
+R16 zgodne dla 7 kafli po odtworzeniu DW676 i pobraniu Starosielc z artefaktów. Brak arkuszy dla 5 podlaskich.
+Następnie: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-kafle-przebudowa12-s25\run.ps1 bialystok-porosly
