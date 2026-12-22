@@ -1,3 +1,12 @@
+## mistral-ruch-siatka-s25 · 3 ustalenia Groka w kodzie jazdy (zc-20/zc-21)
+
+- Sprawdzone `git log` + `artifacts/`: nikt jeszcze tego nie ruszał (artifacts/mistral-ruch-siatka-s25 ma tylko task.md). Dwa wpisy o TruckAudioController faktycznie już naprawione — pominięte.
+- Potwierdzone w kodzie i zreprodukowane sondą offline (dotnet, prawdziwe pliki gry + stubsy): `artifacts/mistral-ruch-siatka-s25/probe/` — przed naprawą `OFFLINE_PROBE_FAIL failures=4` (log: `artifacts/mistral-ruch-siatka-s25/probe-prefix.log`):
+  1. `TrafficPass.cs:92-102,123-130` — gain<=0 i missing>0 w trakcie manewru ⇒ catchTime=+∞ ⇒ road/left/right=false ⇒ canReturn=false ⇒ przy travel>0 Brake na lewym pasie na stałe, rezerwacja (Owner) niezwolniona, powrotu do Idle brak. Normalny pass OK (548 ticków).
+  2. `TrafficPlayer.cs:116` (i bliźniacze `TrafficContact.cs:68`, `TrafficColumn.cs:81`) — `car.Apply((float)FollowingController.Tick=0.02, ...)` przy fizyce 0.01 s (`DrivingLabBootstrap.cs:117`, `ProjectSetup.cs:224`, `VehicleBody.cs:15`); sonda: siła 0.75 zamiast 1.5 dla żądania 0.015 m/s.
+  3. `WorldSafetyNet.cs:135-140` — OutOfBounds ⇒ `bootstrap.RecoverFromEdge` ⇒ `bootstrap.route` = route sceny startowej (`WorldSceneBuilder.cs:189`; `NavStreamFollower.Switch` go nie podmienia). Kurs: teleport na kafel startowy ⇒ `NavStreamFollower.Step` przełącza GPS (`SwitchRegion`) ⇒ strict trip z Current<0 ⇒ `InterruptCargo` (`NavigationService.cs:230-232`) — kurs może zostać przerwany. Sonda: RecoverFromEdge=1, RecoverTo=0 mimo pozy w buforze.
+- NASTĘPNY KROK: najmniejsze naprawy (TrafficPass: skończony horyzont `back` przy catchTime=+∞ i czekanie tylko przy gain>0; dt: `Time.fixedDeltaTime` na 3 call site'ach; WorldSafetyNet: przy OutOfBounds najpierw bezpieczna poza z bufora bieżącego kafla, route startu tylko jako fallback) + testy NUnit + sonda po naprawie (`cd artifacts/mistral-ruch-siatka-s25/probe && dotnet run -c Release`).
+
 ## helium-lampy-halo-s25 · Poświata lamp poza listami LOD (ZC05-A)
 
 - Sprawdzono `git log` i `potwierdzone.tsv` (ZC05-A = `POTWIERDZONE`, nikt nie naprawiał). Potwierdzono w kodzie: `TruckLampHaloBuilder.Attach` tworzy `LampHalo` jako dziecko renderera LOD0 po zapisaniu `rig.exteriorLods` (`TruckAssetBuilder.cs:1051`→`:1074`) i `rig.lods` (`TrailerAssetBuilder.cs:381`→`:431`); rigi przełączają i przekazują do `LODGroup` tylko listowane renderery, więc przy `cull` halo zostawało włączone.
