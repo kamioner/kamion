@@ -9350,3 +9350,5 @@ Q10-04 publikacja per rekord z UV, próg i dojście, diagnostyka Editor. Roslyn 
 Następny krok: scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 Q10-04 cztery zestawy GIS przez wgpy.cmd, 77/77 w 86,41 s. Dowód gis.log.
 Następny krok: Get-Content game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs
+Q10-04 test offline na 4 kaflach Q8, dwa przebiegi zgodne. 130/130 rekordów, 8+4 dojścia. Dane w probe/records.csv.
+Następny krok: pwsh tests/ktl/Q10VillageOffline.ps1
