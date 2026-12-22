@@ -74,6 +74,20 @@ namespace Game.Rendering
         static int s_HeadCount, s_ActiveSpots;
         static bool s_HeadsDirty;
         static float s_On, s_FarFloorLux = NightFloorFarClearLux;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics()
+        {
+            s_HeadSources.Clear();
+            s_Heads = System.Array.Empty<Vector3>();
+            s_Axes = System.Array.Empty<Vector4>();
+            s_HeadCount = 0;
+            s_ActiveSpots = 0;
+            s_HeadsDirty = false;
+            s_On = 0f;
+            s_FarFloorLux = NightFloorFarClearLux;
+            PoolCount = 0;
+        }
         static readonly int k_On = Shader.PropertyToID("_KamionStreetLamps"), k_LightsOn = Shader.PropertyToID("_KamionLampLights"),
             k_Emission = Shader.PropertyToID("_Emission"), k_PoolPos = Shader.PropertyToID("_KamionLampPos"),
             k_PoolCount = Shader.PropertyToID("_KamionLampCount"), k_PoolColor = Shader.PropertyToID("_KamionLampColor"),

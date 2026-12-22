@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup>
+<TargetFramework>net10.0</TargetFramework><OutputType>Exe</OutputType>
+<ImplicitUsings>enable</ImplicitUsings>
+<A>../../../artifacts/codex-ktl-q9-10-s25</A>
+<U>C:/Program Files/Unity/Hub/Editor/6000.3.28f1/Editor/Data/Managed/UnityEngine</U>
+</PropertyGroup>
+<ItemGroup>
+<Reference Include="$(A)/Game.World.dll"/>
+<Reference Include="$(A)/TileLab.dll"/>
+<Reference Include="$(U)/UnityEngine.CoreModule.dll"/>
+<Reference Include="$(U)/UnityEngine.PhysicsModule.dll"/>
+<Reference Include="$(U)/UnityEngine.ImageConversionModule.dll"/>
+</ItemGroup>
+</Project>

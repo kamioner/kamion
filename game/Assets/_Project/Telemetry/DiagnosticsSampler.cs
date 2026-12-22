@@ -84,6 +84,7 @@ namespace Game.Telemetry
         Thread m_PssThread;
         AutoResetEvent m_PssWake;
         volatile bool m_PssQuit;
+        bool m_PssWarned;
         long m_PssKbBg = -1;
 
         IPlatformServices m_Platform;
@@ -123,7 +124,8 @@ namespace Game.Telemetry
         {
             m_Platform = platform ?? new DefaultPlatformServices();
             string mode = null;
-            try { mode = m_Platform.GetLaunchArgument("diag_poll"); } catch (Exception) { }
+            try { mode = m_Platform.GetLaunchArgument("diag_poll"); }
+            catch (Exception ex) { Debug.LogWarning($"[DIAG] Failed to read launch arg 'diag_poll': {ex.Message}"); }
             Poll = mode == "main" ? PollMode.Main : mode == "off" ? PollMode.Off : PollMode.Background;
             if (Poll == PollMode.Background) StartPssThread();
             Debug.Log($"[DIAG] sensor poll mode={Poll} (diag_poll main|bg|off, ADR 0177)");
@@ -150,7 +152,15 @@ namespace Game.Telemetry
                     m_PssWake.WaitOne();
                     if (m_PssQuit) break;
                     long? v = null;
-                    try { v = m_Platform.GetProcessPssKb(); } catch (Exception) { }
+                    try { v = m_Platform.GetProcessPssKb(); }
+                    catch (Exception ex)
+                    {
+                        if (!m_PssWarned)
+                        {
+                            m_PssWarned = true;
+                            Debug.LogWarning($"[DIAG] GetProcessPssKb failed (suppressing further warnings): {ex.Message}");
+                        }
+                    }
                     Interlocked.Exchange(ref m_PssKbBg, v ?? -1);
                 }
             }

@@ -43,6 +43,22 @@ namespace Game.Rendering
         static Shader s_CanopyShader;
         static bool s_AnisoLow;
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics()
+        {
+            Shipping = false;
+            FlipKeyword = false;
+            FlipEdgeOnePass = false;
+            FlipCanopy = false;
+            FlipAniso = false;
+            s_Edges.Clear();
+            s_Foliage.Clear();
+            s_Canopy.Clear();
+            s_Aniso.Clear();
+            s_CanopyShader = null;
+            s_AnisoLow = false;
+        }
+
         public static void Apply(bool on)
         {
             Shipping = on;

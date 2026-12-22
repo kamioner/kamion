@@ -26,25 +26,53 @@ namespace Game.UI.Skins
 
     public sealed class SkinChoice
     {
+        const string DefaultId = "dysp";
         string original;
-        public bool Dirty => original != null && original != SkinCatalog.Current.Info.id;
-        public void Begin() => original = SkinCatalog.Current.Info.id;
+        string pending;
+        public string SelectedId => pending ?? SkinCatalog.Current.Info.id;
+        public Skin Selected
+        {
+            get
+            {
+                string id = SelectedId;
+                var skins = SkinCatalog.Items;
+                for (int i = 0; i < skins.Count; i++)
+                    if (skins[i].Info.id == id) return skins[i];
+                return SkinCatalog.Current;
+            }
+        }
+        public bool Dirty => original != null && original != SelectedId;
+        public void Begin()
+        {
+            original = SkinCatalog.Current.Info.id;
+            pending = null;
+        }
         public void Step(int delta)
         {
             var skins = SkinCatalog.Items;
-            int next = (SkinCatalog.Index + delta + skins.Count) % skins.Count;
+            int current = SkinCatalog.Index;
+            string id = SelectedId;
+            for (int i = 0; i < skins.Count; i++)
+                if (skins[i].Info.id == id) { current = i; break; }
+            pending = null;
+            int next = (current + delta + skins.Count) % skins.Count;
             SkinCatalog.Select(skins[next].Info.id, false);
         }
-        public void Default() => SkinCatalog.Select("dysp", false);
+        public void Default() => pending = DefaultId;
         public void Apply()
         {
-            if (!Dirty) return;
-            Begin();
-            SkinCatalog.Select(original, true);
+            if (original == null) return;
+            string target = SelectedId;
+            bool changed = original != target || target != SkinCatalog.Current.Info.id;
+            original = target;
+            pending = null;
+            if (changed) SkinCatalog.Select(target, true);
         }
         public void Cancel()
         {
-            if (Dirty) SkinCatalog.Select(original, false);
+            if (original != null && original != SkinCatalog.Current.Info.id)
+                SkinCatalog.Select(original, false);
+            pending = null;
             original = null;
         }
     }

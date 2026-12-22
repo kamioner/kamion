@@ -80,4 +80,20 @@ public class GroundAndReleaseTests
         Assert.Equal(allowed, s.Combo.Uncouple());
         Assert.Equal(!allowed, s.Combo.Coupled);
     }
+
+    [Fact]
+    public void CaptureClearsParkValveInSameStep()
+    {
+        var s = ScenarioRunner.Setup(Suites.Find("park_flat_5min_comb@laden40"), new RunOptions());
+        s.Combo.SetCoupledStatic(false);
+        Assert.False(s.Combo.Coupled);
+        Assert.True(s.Combo.Trailer.Brakes.ParkValveApplied);
+
+        s.Combo.CouplingArmed = true;
+        s.Combo.Step(0.01, s.Body.State, s.TrailerBody.State, default, s.Ground);
+
+        Assert.True(s.Combo.Coupled);
+        Assert.False(s.Combo.CouplingArmed);
+        Assert.False(s.Combo.Trailer.Brakes.ParkValveApplied);
+    }
 }

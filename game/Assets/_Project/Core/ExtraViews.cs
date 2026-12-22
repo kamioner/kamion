@@ -35,6 +35,19 @@ namespace Game.Core
         /// <summary>The tier LOD bias saved while <see cref="Swapped"/>.</summary>
         public static float BaseLodBias { get; private set; } = 1f;
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics()
+        {
+            if (s_Hooked)
+            {
+                RenderPipelineManager.beginCameraRendering -= OnBegin;
+                RenderPipelineManager.endCameraRendering -= OnEnd;
+                s_Hooked = false;
+            }
+            Swapped = false;
+            BaseLodBias = 1f;
+        }
+
         /// <summary>Subscribes the begin/end camera handlers once (called by every extra-view component on enable).</summary>
         public static void Hook()
         {

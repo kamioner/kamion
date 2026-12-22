@@ -21,6 +21,9 @@ namespace Game.Gameplay
         /// <summary>Set by the bootstrap (one line, see ADR 0264) to toggle the mirror insets; null = command ignored.</summary>
         public static System.Action ToggleMirrorInsets;
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics() => ToggleMirrorInsets = null;
+
         public DrivingLabBootstrap Bootstrap { get; private set; }
         public DrivingActions Actions { get; private set; }
         public GamepadDriverInput Pad { get; private set; }

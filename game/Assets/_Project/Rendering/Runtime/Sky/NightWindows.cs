@@ -27,6 +27,21 @@ namespace Game.Rendering
         static bool s_Bound, s_Applied;
         static float s_LastElevation, s_LastExposure, s_LastHour;
 
+#if UNITY_5_3_OR_NEWER
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics()
+        {
+            s_Bound = false;
+            s_Applied = false;
+            s_LastElevation = 0f;
+            s_LastExposure = 0f;
+            s_LastHour = 0f;
+            s_Tex = null;
+            Shares = default;
+            On = 0f;
+        }
+#endif
+
         /// <summary>After a tier change (nightWindowsOff).</summary>
         public static void Reapply() { if (s_Applied) Apply(s_LastElevation, s_LastExposure, s_LastHour); }
         static Texture2D[] s_Tex;      // held: shader globals do not keep Resources assets alive

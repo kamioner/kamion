@@ -25,6 +25,9 @@ namespace Game.Rendering
     {
         static bool s_Started;
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics() => s_Started = false;
+
         /// <summary>Called once from RenderOverrides.Parse (GameBootstrap.Awake) with the launch-argument getter.</summary>
         public static void Init(Func<string, string> arg)
         {

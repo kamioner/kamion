@@ -24,6 +24,14 @@ namespace Game.Rendering
         public static bool Enabled { get; private set; }
         public static string Diagnostics { get; private set; } = "disabled";
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics()
+        {
+            Enabled = false;
+            s_Source = null; s_Frame = s_Left = s_Right = null; s_State = null; s_Scene = -1; s_NextSearch = 0; s_Warned = null;
+            Diagnostics = "disabled";
+        }
+
         public static void Reset()
         {
             Enabled = false;

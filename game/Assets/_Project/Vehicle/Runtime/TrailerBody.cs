@@ -26,7 +26,7 @@ namespace Game.Vehicle.Runtime
         }
 
         public static string DisplayNamePl(CargoPreset p) =>
-            p == CargoPreset.Cargo24t ? "24 t ładunku" : p == CargoPreset.Gross40t ? "zestaw 40 t" : "pusta";
+            p == CargoPreset.Cargo24t ? "24 t ładunku" : p == CargoPreset.Gross40t ? "zestaw 40 t" : "pusty";
     }
 
     /// <summary>

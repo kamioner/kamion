@@ -44,14 +44,29 @@ namespace Game.Tests
                 var expected=Expected(bytes);
                 for(int pass=0;pass<2;pass++)
                 {
-                    var root=Game.World.Streaming.WorldStreamer.KtlRootFactory(id,bytes);
+                    GameObject root=null;
                     try
                     {
+                        if(pass==0) root=Game.World.Streaming.WorldStreamer.KtlRootFactory(id,bytes);
+                        else
+                        {
+                            using var stages=Game.World.Streaming.WorldStreamer.KtlStages(id,bytes);
+                            while(stages.MoveNext())
+                            {
+                                if(stages.Current) { root=stages.Current; break; }
+                                yield return null;
+                            }
+                            Assert.IsNotNull(root,id);
+                            Assert.IsFalse(root.activeSelf,id);
+                            root.SetActive(true);
+                        }
                         Texture2D map=null;
                         foreach(var renderer in root.GetComponentsInChildren<MeshRenderer>(true))
                         {
                             var m=renderer.sharedMaterial;
-                            if(m && m.name=="NMT") { map=m.mainTexture as Texture2D; break; }
+                            if(!m || m.name!="NMT") continue;
+                            if(map) Assert.AreSame(map,m.mainTexture,id);
+                            else map=m.mainTexture as Texture2D;
                         }
                         Assert.IsNotNull(map,id);
                         Assert.AreEqual("KTL cover",map.name);
