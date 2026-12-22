@@ -9345,3 +9345,6 @@ Dalej po imporcie: scripts/cli-jobs/wgpy.cmd -m pytest -q tests/ktl/test_q10fix.
 
 Q10-03 Q10-01 exit=0 c4187a228c w HEAD przez 420d0223d0. Dwa materiały CC0 z normalnymi i gładkością.
 Następny krok — $ Get-Content game/Assets/_Project/World/Runtime/Procedural/KtlSurfaces.cs
+
+Q10-03 Wspólne cięcie i collider, UV, korekta słupka PTS1. Roslyn TileLab player i editor OK.
+Następny krok — $ Get-Content game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs

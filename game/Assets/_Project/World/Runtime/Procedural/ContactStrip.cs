@@ -60,6 +60,28 @@ namespace TileLab
         public int VertexCount => vertices.Length;
         public int TriangleCount => triangles.Length / 3;
 
+        // Worker snapshot before Geometry.Publish clears each batch. Use the same
+        // diagonals, clipped triangles and apron elevations in PhysX and rendering.
+        internal ContactStrip(System.Collections.Generic.List<(Geometry mesh,bool gravel)> batches)
+        {
+            int v=0,t=0;
+            foreach(var batch in batches)
+            {
+                v=checked(v+batch.mesh.points.Count);
+                t=checked(t+batch.mesh.indices.Count);
+            }
+            vertices=new Vector3[v];
+            triangles=new int[t];
+            v=t=0;
+            foreach(var batch in batches)
+            {
+                var g=batch.mesh;
+                g.points.CopyTo(vertices,v);
+                foreach(int i in g.indices) triangles[t++]=v+i;
+                v+=g.points.Count;
+            }
+        }
+
         public ContactStrip(Part[] completed)
         {
             var parts = (Part[])completed.Clone();

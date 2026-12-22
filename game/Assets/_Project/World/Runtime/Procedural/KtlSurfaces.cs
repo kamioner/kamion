@@ -16,18 +16,16 @@ namespace TileLab
             if (edges.Count==0) yield break;
             var roadMaterial=Q10RoadMaterial("Asphalt");
             var gravelMaterial=Q10RoadMaterial("Gravel");
-            var pavement=new Geometry();
-            var gravel=new Geometry();
-            var parts=new List<ContactStrip.Part>();
-            var nodes=new Dictionary<Vector2,(int degree,float radius)>();
-            var strips=new List<(Geometry pavement,Geometry gravel)>();
+            var strips=new List<(Geometry mesh,bool gravel)>();
+            var parts=new List<(ContactStrip.Point[] profile,float start)>();
+            var nodes=new Dictionary<Vector2,(int degree,float radius,float height)>();
+            ContactStrip preparedContact=null;
             foreach(var _ in Prepare(PlanRoads)) yield return null;
+            contact=preparedContact;
             Phase="RoadMeshes";
             foreach(var strip in strips)
             {
-                Publish(strip.pavement,roadMaterial);
-                yield return null;
-                Publish(strip.gravel,gravelMaterial);
+                Publish(strip.mesh,strip.gravel ? gravelMaterial : roadMaterial);
                 yield return null;
             }
 
@@ -47,6 +45,7 @@ namespace TileLab
                     var side=new RoadJobs.Side { halfWidth=half,laneWidth=half,gravel=.75f,gravelGrade=-.05f };
                     var profiles=edge.TryGetValue("profiles_delta_cm",out var value) ? Arr(value) : null;
                     int segment=0;
+                    float chain=0;
                     Vector2 a=default;
                     for (int i=0;i<coords.Count;i++)
                     {
@@ -56,12 +55,12 @@ namespace TileLab
                         Require(Mathf.Abs(b.x)<=1024 && Mathf.Abs(b.y)<=1024);
                         if (i==0) { a=b; continue; }
                         if (a==b) continue;
-                        Note(a); Note(b);
+
                         forest.Road(a.x,a.y,b.x,b.y,half+side.gravel);
-                        void Note(Vector2 v)
+                        void Note(Vector2 v,float y)
                         {
                             nodes.TryGetValue(v,out var entry);
-                            nodes[v]=(entry.degree+1,Mathf.Max(entry.radius,half));
+                            nodes[v]=(entry.degree+1,Mathf.Max(entry.radius,half),entry.degree==0 ? y : entry.height);
                         }
                         var dir=(b-a).normalized;
                         int steps=Mathf.CeilToInt((b-a).magnitude/2);
@@ -75,8 +74,6 @@ namespace TileLab
                             steps=rows.Count-1;
                         }
                         var profile=new ContactStrip.Point[(steps+1)*5];
-                        var previous=new Vector3[5];
-                        var current=new Vector3[5];
                         for (int j=0;j<=steps;j++)
                         {
                             var v=Vector2.Lerp(a,b,j/(float)steps);
@@ -118,30 +115,79 @@ namespace TileLab
                                     q=new ContactStrip.Point(fit.e,fit.h,fit.n);
                                 }
                                 profile[j*5+k]=q;
-                                current[k]=q.Metres;
-                                if (j>0 && k>0) (k==1 || k==4 ? gravel : pavement).Quad(
-                                    previous[k-1],current[k-1],current[k],previous[k]);
                             }
-                            (previous,current)=(current,previous);
                         }
-                        if (pavement.points.Count>=4096) // WORKING_VALUE, complete segments only
-                        {
-                            strips.Add((pavement,gravel));
-                            pavement=new Geometry();
-                            gravel=new Geometry();
-                        }
-                        parts.Add(new ContactStrip.Part((ulong)parts.Count,0,profile));
+                        Note(a,profile[2].Metres.y);
+                        Note(b,profile[profile.Length-3].Metres.y);
+                        parts.Add((profile,chain));
+                        chain+=(b-a).magnitude;
                         a=b;
                     }
                     Require(profiles==null || segment==profiles.Count);
                 }
                 Require(parts.Count>0);
+                var cut=new Q10RoadCut();
+                var batch=new Geometry();
+                void Flush(bool shoulder)
+                {
+                    if(batch.points.Count==0) return;
+                    strips.Add((batch,shoulder));
+                    batch=new Geometry();
+                }
+                void Lanes(bool shoulder)
+                {
+                    for(int i=0;i<parts.Count;i++)
+                    {
+                        var (row,distance)=parts[i];
+                        for(int j=5;j<row.Length;j+=5)
+                        {
+                            var delta=row[j+2].Metres-row[j-3].Metres;
+                            float end=distance+new Vector2(delta.x,delta.z).magnitude;
+                            for(int k=0;k<4;k++)
+                            {
+                                if((k==0 || k==3)!=shoulder) continue;
+                                int at=j+k;
+                                float scale=shoulder ? 2 : 4.04f;
+                                float u=shoulder ? 0 : k-2;
+                                float width=shoulder ? (row[at+1].Metres-row[at].Metres).magnitude/scale : 1;
+                                cut.Quad(batch,i,row[at-5].Metres,row[at].Metres,row[at+1].Metres,
+                                    row[at-4].Metres,u,u+width,distance/scale,end/scale);
+                            }
+                            distance=end;
+                            if(batch.points.Count>=4096) Flush(shoulder); // WORKING_VALUE
+                        }
+                    }
+                    Flush(shoulder);
+                }
+                Lanes(false);
+                PlanJunctions();
+                Flush(false);
+                Lanes(true);
+                preparedContact=new ContactStrip(strips);
+                Q10RoadPost(regionId);
+
+                void PlanJunctions()
+                {
+                    int owner=parts.Count;
+                    foreach(var pair in nodes)
+                    {
+                        var node=pair.Value;
+                        if(node.degree<2) continue;
+                        // Fill only the uncovered sector on the outside of a bend or junction.
+                        var centre=new Vector3(pair.Key.x,node.height,pair.Key.y);
+                        Vector3 Rim(int i)
+                        {
+                            float angle=(i%16)*Mathf.PI/8; // WORKING_VALUE
+                            return centre+node.radius*new Vector3(Mathf.Cos(angle),0,Mathf.Sin(angle));
+                        }
+                        for(int k=0;k<16;k++)
+                            cut.Quad(batch,owner,centre,Rim(k+1),Rim(k),centre,0,node.radius/4.04f,0,node.radius/4.04f);
+                        owner++;
+                        if(batch.points.Count>=4096) Flush(false);
+                    }
+                }
             }
             Phase="RoadContact";
-            ContactStrip preparedContact=null;
-            foreach (var _ in Prepare(()=>preparedContact=new ContactStrip(parts.ToArray()))) yield return null;
-            contact=preparedContact;
-            yield return null;
             var contactMesh=contact.PrepareMesh();
             Require(contactMesh);
             yield return null;
@@ -149,9 +195,6 @@ namespace TileLab
             yield return null;
             contact.Attach(gameObject,Array.Empty<BoxCollider>(),Vector3.zero,0);
             yield return null;
-            Publish(pavement,roadMaterial);
-            yield return null;
-            Publish(gravel,gravelMaterial);
             if (regionId=="podlaskie-090-108")
             {
                 var lips=new Geometry();
@@ -161,45 +204,15 @@ namespace TileLab
                     lips.points.Add(new Vector3(1024,t.h,1024-t.x));
                     lips.points.Add(new Vector3(1024,t.h,1024-t.x-t.width));
                     lips.points.Add(new Vector3(1024+t.d,t.dh,1024-t.dx));
+                    for(int k=i;k<i+3;k++)
+                        lips.uvs.Add(new Vector2(lips.points[k].z,lips.points[k].x)*.5f);
                     lips.indices.Add(i);
                     lips.indices.Add(i+(t.width>0 ? 2 : 1));
                     lips.indices.Add(i+(t.width>0 ? 1 : 2));
                 }
-                foreach (var step in Solid(lips,Surface("Seam gravel",new Color(.50f,.46f,.40f)))) yield return step;
+                foreach (var step in Solid(lips,gravelMaterial)) yield return step;
             }
             yield return null;
-            Phase="Junctions";
-            var chunks=new List<Geometry>();
-            foreach(var _ in Prepare(PlanJunctions)) yield return null;
-            foreach(var chunk in chunks)
-                foreach(var step in Solid(chunk,roadMaterial)) yield return step;
-
-            void PlanJunctions()
-            {
-                var junctions=new Geometry();
-                foreach (var pair in nodes)
-                {
-                    if (pair.Value.degree<3) continue;
-                    // WORKING_VALUE junction apron for shared GRF1 nodes without contour records.
-                    var contour=new List<JunctionJobs.Edge>();
-                    JunctionJobs.Point At(int k)
-                    {
-                        float angle=k*Mathf.PI/8;
-                        var v=pair.Key+pair.Value.radius*new Vector2(Mathf.Cos(angle),Mathf.Sin(angle));
-                        return new JunctionJobs.Point { E=Mathf.RoundToInt((v.x+1024)*100),
-                            N=Mathf.RoundToInt((v.y+1024)*100), U=Mathf.RoundToInt(Height(v)*100)+1 };
-                    }
-                    for (int k=0;k<16;k++) contour.Add(new JunctionJobs.Edge { A=At(k), B=At((k+1)%16) });
-                    junctions.Junction(contour,worker:true);
-                    if (junctions.points.Count>=3072) // WORKING_VALUE
-                    {
-                        chunks.Add(junctions);
-                        junctions=new Geometry();
-                    }
-                }
-                if(junctions.points.Count>0) chunks.Add(junctions);
-            }
         }
     }
 }
-
