@@ -9518,3 +9518,4 @@ Dojazd S25. GIS 77/77, PlayMode Win64 24/24. High clear i overcast po 59 PNG prz
 Scalono main do codex-limity-predkosci-s25.
 Następny krok: Get-Content artifacts/codex-limity-predkosci-s25/world.py
 Kleeberga zbudowana w artifacts w 6572,6 s. QA 66 zgłoszeń. Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-limity-predkosci-s25
+107 testów GIS OK. Audyt 260 GLB i 16 nowych D-40. GPS 95 OK, 1 rozbieżność industrial-c. Następny krok: Get-Content artifacts/codex-limity-predkosci-s25/baseline.py
