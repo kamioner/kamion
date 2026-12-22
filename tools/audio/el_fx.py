@@ -29,6 +29,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import sys
 from pathlib import Path
 
 import matplotlib
@@ -322,7 +323,7 @@ def check(y: np.ndarray, loop: bool) -> dict:
     return r
 
 
-def main() -> None:
+def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", default=str(MAIN / "art-source" / "audio" / "elevenlabs"))
     a = ap.parse_args()
@@ -362,21 +363,24 @@ def main() -> None:
             z, clim, csoft = limit(z, loop)
             outs.append((cab_name, z, c["cab"], ctarget, clim, csoft))
         for name, z, prof, tgt, lim, soft in outs:
-            f = write(c.get("file_name", name) if prof is None else name, "sfx", z)
             chk = check(z, loop)
-            e = {"name": name, "file": f, "loop": loop, "samples": len(z), "source": c["src"], "gain_db": gain,
-                 "lufs": chk["lufs"], "source_prompt_id": c["src"].split(" (")[0], "group": "fx",
-                 "perspective": "cab" if (prof or c["persp"] == "cab") else c["persp"]}
-            if prof:
-                e["cab_filter"] = prof
-            if tgt is not None:
-                e["target_lufs"] = tgt
-            if lim:
-                e["peak_limited_db"] = lim
-            if soft:
-                e["soft_limit_db"] = soft
-            e.update({k: v for k, v in info.items()})
-            entries.append(e)
+            if chk["ok"]:
+                # GR-N: write only after a passed check — a FAIL clip is not left in Clips/ nor in the manifest
+                # (VehicleAudioImporter copies exactly the files listed in el_manifest.json)
+                f = write(c.get("file_name", name) if prof is None else name, "sfx", z)
+                e = {"name": name, "file": f, "loop": loop, "samples": len(z), "source": c["src"], "gain_db": gain,
+                     "lufs": chk["lufs"], "source_prompt_id": c["src"].split(" (")[0], "group": "fx",
+                     "perspective": "cab" if (prof or c["persp"] == "cab") else c["persp"]}
+                if prof:
+                    e["cab_filter"] = prof
+                if tgt is not None:
+                    e["target_lufs"] = tgt
+                if lim:
+                    e["peak_limited_db"] = lim
+                if soft:
+                    e["soft_limit_db"] = soft
+                e.update({k: v for k, v in info.items()})
+                entries.append(e)
             rows.append({"name": name, **chk, **info, "gain_db": gain, "target_lufs": tgt, "limited_db": lim, "soft_limit_db": soft})
             sheet.append((name, z))
             extra = (f"seam {chk['seam_jump_ratio']:.2f} hf {chk['seam_hf_spike_db']:+.1f} dB" if loop
@@ -396,17 +400,19 @@ def main() -> None:
         z = cab_filter(y, True, "mech")
         z, _, _ = limit(z, True)
         for name, w, prof in ((f"el_turbo_{part}_loop", y, None), (f"el_turbo_{part}_cab_loop", z, "mech")):
-            f = write(name, "sfx", w)
             chk = check(w, True)
-            e = {"name": name, "file": f, "loop": True, "samples": len(w), "source": srcf or f"procedural turbo2.{part}_loop",
-                 "gain_db": 0.0, "lufs": chk["lufs"], "source_prompt_id": (srcf or "PROCEDURAL").split(" (")[0], "group": "fx",
-                 "perspective": "cab" if prof else "ext"}
-            if prof:
-                e["cab_filter"] = prof
-            entries.append(e)
+            source = srcf or f"procedural turbo2.{part}_loop"
+            if chk["ok"]:  # GR-N: as above, a FAIL loop is not written nor listed for the importer
+                f = write(name, "sfx", w)
+                e = {"name": name, "file": f, "loop": True, "samples": len(w), "source": source,
+                     "gain_db": 0.0, "lufs": chk["lufs"], "source_prompt_id": (srcf or "PROCEDURAL").split(" (")[0], "group": "fx",
+                     "perspective": "cab" if prof else "ext"}
+                if prof:
+                    e["cab_filter"] = prof
+                entries.append(e)
             rows.append({"name": name, **chk})
             sheet.append((name, w))
-            report.append(f"{name:28s} <- {e['source']:30s} {chk['dur_s']:5.2f} s {chk['lufs']:6.1f} LUFS pk {chk['peak_dbfs']:5.1f} "
+            report.append(f"{name:28s} <- {source:30s} {chk['dur_s']:5.2f} s {chk['lufs']:6.1f} LUFS pk {chk['peak_dbfs']:5.1f} "
                           f"seam {chk['seam_jump_ratio']:.2f} hf {chk['seam_hf_spike_db']:+.1f} dB  {'OK' if chk['ok'] else 'FAIL'}")
     # manifest: replace the fx group, keep the engine set from el_prepare.py
     mp = OUT / "el_manifest.json"
@@ -430,6 +436,7 @@ def main() -> None:
     print("\n".join(report))
     bad = [r["name"] for r in rows if not r["ok"]]
     print(f"{len(rows)} clips, {len(bad)} FAIL {bad}")
+    return 1 if bad else 0   # GR-N: non-zero exit when any clip failed its check
 
 
 def render_sheet(items: list[tuple[str, np.ndarray]], out: Path) -> None:
@@ -452,4 +459,4 @@ def render_sheet(items: list[tuple[str, np.ndarray]], out: Path) -> None:
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
