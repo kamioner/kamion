@@ -100,7 +100,7 @@ namespace Game.Tests
             Assert.IsFalse(contact.Blocked);
             Assert.Greater(body.linearVelocity.z, 0);
             // Force a second approach against the normal braking controller.
-            for (int i = 0; i < 50 && contact.ActivePairs == 0; i++)
+            for (int i = 0; i * Dt < 50 * FollowingController.Tick && contact.ActivePairs == 0; i++)
             {
                 body.linearVelocity = Vector3.forward * 4;
                 Step();

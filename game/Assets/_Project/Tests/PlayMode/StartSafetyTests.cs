@@ -98,7 +98,7 @@ namespace Game.Tests
         }
 
         [UnityTest]
-        public IEnumerator EdgeRecovery_UsesTheClearedRouteAndItsHeading()
+        public IEnumerator EdgeRecovery_WithOnlyRecentPose_UsesTheClearedRouteAndItsHeading()
         {
             DrivingLabBootstrap boot = null; VehicleBody body = null; TrailerBody trailer = null; WorldRoute route = null;
             yield return LoadLab((b, v, t, r) => { boot = b; body = v; trailer = t; route = r; });
@@ -120,7 +120,7 @@ namespace Game.Tests
             yield return null;
 
             var backwards = Quaternion.LookRotation(-route.TangentAt(120f));
-            net.SafePoses.Record(Time.time - net.safeMinAge - 1f, route.PointAt(120f), backwards.eulerAngles.y);
+            net.SafePoses.Record(Time.time, route.PointAt(120f), backwards.eulerAngles.y);
             body.SetPose(new Vector3(-525f, 1f, -525f), backwards);
             Physics.SyncTransforms();
             Vector3 from = body.Body.position;

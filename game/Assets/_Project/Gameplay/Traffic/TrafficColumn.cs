@@ -39,7 +39,10 @@ namespace Game.Gameplay.Traffic
             controller = new FollowingController(FollowingController.Clearance, lengths);
         }
 
-        public void Step(bool stopLeader)
+        public void Step(bool stopLeader) => Step(stopLeader, Time.fixedDeltaTime);
+
+        // Manual simulations must pass the same interval to Step and PhysicsScene.Simulate.
+        public void Step(bool stopLeader, float dt)
         {
             // Index the same physics snapshot front to back. Insertion sort is linear
             // while the column keeps its order. IDs break ties at equal stations.
@@ -78,7 +81,7 @@ namespace Game.Gameplay.Traffic
             for (int i = 0; i < bodies.Length; i++)
             {
                 int id = order[i];
-                bodies[id].Apply(Time.fixedDeltaTime, (float)controller[i].Speed,
+                bodies[id].Apply(dt, (float)controller[i].Speed,
                     float.PositiveInfinity, 0); // B-334 alone controls spacing
             }
         }

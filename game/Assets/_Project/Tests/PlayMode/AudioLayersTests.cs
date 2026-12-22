@@ -20,11 +20,15 @@ namespace Game.Tests
             try
             {
                 ear.AddComponent<AudioListener>();
-                deck.transform.position = Vector3.up * 6f;
+                var origin = Vector3.up * 1000f; // Keep probe rays clear of the loaded scene.
+                ear.transform.position = origin;
+                deck.transform.position = origin + Vector3.up * 6f;
                 deck.AddComponent<BoxCollider>();
                 deck.AddComponent<Game.Vehicle.Runtime.GroundSurface>();
                 Physics.SyncTransforms();
                 var truck = root.AddComponent<TruckAudioController>();
+                truck.rig = root.AddComponent<Game.Cameras.CameraRig>();
+                truck.rig.cam = ear.AddComponent<Camera>();
                 const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.Instance |
                     System.Reflection.BindingFlags.NonPublic;
                 truck.GetType().GetField("m_Ambient", flags).SetValue(truck, root.AddComponent<AmbientAudio>());
@@ -33,10 +37,10 @@ namespace Game.Tests
                 Assert.IsNotNull(mix);
                 mix.Refresh();
                 Assert.AreEqual(UnderpassMix.MaxWet, mix.TargetWet);
-                ear.transform.position = Vector3.up * 8f;
+                ear.transform.position = origin + Vector3.up * 8f;
                 mix.Refresh();
                 Assert.Zero(mix.TargetWet);
-                ear.transform.position = Vector3.right * 5f;
+                ear.transform.position = origin + Vector3.right * 5f;
                 mix.Refresh();
                 Assert.Zero(mix.TargetWet);
             }
