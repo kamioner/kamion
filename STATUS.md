@@ -9360,3 +9360,5 @@ Q10-04 po przeglądzie Q8: jawne authored_overrides 9d72aa80 w pustej osi House0
 Następny krok: pwsh tests/ktl/Q10VillageOffline.ps1
 Q10-04 z bazy 0133029006 do karty geometria 106692 → 107578 wierzchołków. Dwa wskazane progi zwrócone do kamer Q8. Roslyn ponownie OK.
 Następny krok: git diff --check 0133029006 HEAD
+Q10-04 raport i dowody w artifacts/codex-ktl-q10-04-s25/WYNIKI.md. Kod b2d441121e, końcowe GIS 77/77. Unity, pomiary i PNG po zmianie w Q10-odbior.
+Następny krok lidera po ustawieniu KTL_PROFILE_INPUT i zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
