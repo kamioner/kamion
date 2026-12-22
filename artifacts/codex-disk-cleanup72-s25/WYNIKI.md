@@ -109,3 +109,6 @@ Rozmiary logiczne w GB (10⁹ B), bez linków i niedostępnych plików. Alias C 
 - 0.1881 GB .\artifacts\grok-zp-21-s25
 - 0.1876 GB .\artifacts\codex-odbior-g48-g50-s25
 - 0.1867 GB .\artifacts\monument2-s24
+## Usunięte katalogi
+- C:/kamion-wt/codex-grajewo-naprawa-s25 — 18 850 437 631 B. Po DryRun i sprawdzeniu is-ancestor main skrypt rmwt wyrejestrował worktree, ale Git zgłosił zbyt długą ścieżkę. Pozostałości bez .git i linków usunięto jako osierocone. Wykonano git worktree prune.
+- E:/kamion-wt/codex-petla-odbior2-s25 — 993 906 749 B. Osierocony, scalony, exit=0. Usunięto także oba aliasy. Gałęzie zachowano.
