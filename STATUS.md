@@ -9538,3 +9538,5 @@ Następny krok — git diff main codex-petla-odbior3-s25 -- Data/Regions/dw669-w
 
 ## codex-przeglad-szerokosci3-s25 — 1
 Baza 68a21252b8, kandydat 688da350fc. Czytnik traci powtarzające się wpisy bez xy. Kontrola dk65-03 pod heavy. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-przeglad-szerokosci3-s25\build.py przed
+
+### 2. Baza zakończona w 576 s, 64 fragmenty. Kopia 10 plików kandydata 688da350fc bez scalania. Następnie: git diff HEAD~1 -- tools/worldgen/roads/seam_taper.py

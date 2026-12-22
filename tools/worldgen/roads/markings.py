@@ -164,6 +164,11 @@ def lane_layout(sec, hw, dirn):
         bounds = [hw - e - k * lw for k in range(1, sec.lanes)]
         centres = [dirn * (hw - e - (i + 0.5) * lw) for i in range(sec.lanes)]
         return None, bounds, {"fwd": centres, "bwd": []}
+    if sec.lanes_fwd == 0 and sec.lanes_bwd == 0:
+        # One shared lane (lanes:both_ways=1 on a narrow L/D road, helium-przeglad-szerokosci2-s25): both
+        # directions use the carriageway middle. The generic formula gives lat_c=-hw (the left edge), which put
+        # the "centre" on the edge and emptied/inverted P-12/P-13/P-14 at the arm end "b".
+        return 0.0, [], {"fwd": [], "bwd": []}
     lat_c = -hw + e + sec.lanes_fwd * lw
     bounds = [lat_c - k * lw for k in range(1, sec.lanes_fwd)] + [lat_c + k * lw for k in range(1, sec.lanes_bwd)]
     fwd = [lat_c - (i + 0.5) * lw for i in range(sec.lanes_fwd)]
@@ -826,8 +831,12 @@ def _build_markings(buf: MeshBuf, net, juncs, ctx_points, report: dict):
                 continue
             hw = float(c.hw_at(a.s(t)))
             lat_c, _, _ = lane_layout(sec, hw, int(c.dirn[c.idx(a.s(t))]) or 1)
+            # one shared lane (lanes=1, lanes:both_ways, narrow L/D): both directions use the whole
+            # carriageway, so the transverse line spans all of it (helium-przeglad-szerokosci2-s25: with
+            # lat_c on the edge, end "b" got lo>hi — P-13 vanished, P-12 was emitted with an inverted normal)
+            shared = not sec.oneway and sec.lanes == 1 and getattr(sec, "lanes_both_ways", 0)
             # inbound part of the cross-section (chain lateral)
-            if inb == 1:
+            if inb == 1 or shared or lat_c is None:
                 lo, hi = -hw, hw
             else:
                 if a.end == "a":
@@ -835,6 +844,8 @@ def _build_markings(buf: MeshBuf, net, juncs, ctx_points, report: dict):
                 else:
                     lo, hi = -hw, lat_c
             lo, hi = lo + 0.15, hi - 0.15
+            if hi <= lo:
+                continue
             d0 = t + 0.6
             if kind == "P-14" and j.signalized:
                 # ADR 0279 P1: >= 2.0 m before the side head / >= 8.0 m before a head over the carriageway (zał. 2
@@ -899,13 +910,17 @@ def _build_markings(buf: MeshBuf, net, juncs, ctx_points, report: dict):
                     continue
                 hw = float(c.hw_at(s_mid))
                 lat_c, _, _ = lane_layout(sec, hw, dn or 1)
-                if dn != 0 or lat_c is None:
+                # one shared lane: the P-14 stripes span the whole carriageway (helium-przeglad-szerokosci2-s25)
+                shared = not sec.oneway and sec.lanes == 1 and getattr(sec, "lanes_both_ways", 0)
+                if dn != 0 or lat_c is None or shared:
                     lo, hi = -hw, hw
                 elif trav > 0:
                     lo, hi = -hw, lat_c
                 else:
                     lo, hi = lat_c, hw
                 lo, hi = lo + 0.15, hi - 0.15
+                if hi <= lo:
+                    continue
                 xl = lo
                 while xl + S.P14_LEN <= hi + 1e-6:
                     strip_cross(buf, c, s_mid, S.P14_DEPTH, xl, xl + S.P14_LEN)
@@ -1137,6 +1152,8 @@ def _turns_continue(c, sec, tl, trav, end_s, s0, s1, arm_info, secs):
 
 
 def strip_cross(buf, c, s_mid, depth, lat0, lat1, kind="P-14"):
+    if lat1 <= lat0:
+        return          # degenerate or inverted strip would only be backface-culled (helium-przeglad-szerokosci2-s25)
     s = np.array([s_mid - depth / 2, s_mid + depth / 2])
     a = _surface_pts(c, s, np.full(2, lat0))
     b = _surface_pts(c, s, np.full(2, lat1))
