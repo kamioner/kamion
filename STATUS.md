@@ -9363,3 +9363,6 @@ Następnie: pwsh artifacts/codex-tekstury-wspolne-s25/run.ps1 po
 
 [codex-tekstury-wspolne-s25] Import po zmianie OK 547,43 i 362,82 s.
 Następnie: pwsh artifacts/codex-tekstury-wspolne-s25/run.ps1 po build
+
+[codex-tekstury-wspolne-s25] 77/77 budżetów. Po migracji 553509310 B, wszystkie 105 lokalnych tekstur wskazane przez _MainTex. Synchronizacja URP Lit.
+Następnie: pwsh artifacts/codex-tekstury-wspolne-s25/run.ps1 final

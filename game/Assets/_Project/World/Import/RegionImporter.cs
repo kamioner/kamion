@@ -758,6 +758,8 @@ namespace Game.World.Import
             mat.enableInstancing = true;
             mat.SetColor("_BaseColor", new Color(linear.r, linear.g, linear.b, 1f).gamma);
             mat.SetTexture("_BaseMap", tex);
+            // URP Lit serializes this legacy alias too. A stale GUID keeps the old local PNG in the player.
+            mat.SetTexture("_MainTex", tex);
             mat.SetFloat("_Smoothness", Mathf.Clamp01(1f - rough));
             mat.SetFloat("_Metallic", metal);
             mat.SetFloat("_Cull", doubleSided ? 0f : 2f);
