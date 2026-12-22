@@ -9456,3 +9456,5 @@ codex-ktl-q10-odbior-s25 | Pierwsza próba F: bez nakładek Q9 w archive-only. E
 Dalej: scripts/cli-jobs/wgpy.cmd artifacts/codex-ktl-q10-odbior-s25/stage.py
 codex-ktl-q10-odbior-s25 | Migawka końcowa 4036/4036, 67/67 nowych, 8 innych SHA z nakładek Q9. 7d7503023fe50fd3f9054bd6d7823ca35db3098daf12d6cdc180623496f607f5.
 Dalej: pwsh artifacts/codex-ktl-q10-odbior-s25/recheck.ps1 -from 3
+codex-ktl-q10-odbior-s25 | Win64 FAIL 26 publikacji >4 ms, 0 klatek >100 ms, Ready 4×6. Po nakładkach 0/2068 >2 cm. Edit 58/69 Play 17/23. visual-qa 2×49, player 60 par, czerwone flagi lasu. Slot zwolniony.
+Dalej: scripts/cli-jobs/wgpy.cmd artifacts/codex-ktl-q10-odbior-s25/isolate.py f62c02ff14
