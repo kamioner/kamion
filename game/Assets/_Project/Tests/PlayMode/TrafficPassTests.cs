@@ -151,12 +151,12 @@ namespace Game.Tests
             S8();
             float front = 20, rigRear = 68, carSpeed = 25; // same start as the Car/Rig properties at t=0
             const float rigSpeed = 15;
-            PassVehicle CarNow => new PassVehicle(pass.LeftFraction > 0.5f ? 0 : 1,
+            PassVehicle CarNow() => new PassVehicle(pass.LeftFraction > 0.5f ? 0 : 1,
                 front - TrafficProfiles.Car.Length, front, carSpeed);
-            PassVehicle RigNow => new PassVehicle(1, rigRear, rigRear + TrafficProfiles.Truck.Length, rigSpeed);
+            PassVehicle RigNow() => new PassVehicle(1, rigRear, rigRear + TrafficProfiles.Truck.Length, rigSpeed);
             bool Step()
             {
-                bool accepted = pass.Step(1, CarNow, RigNow, default, 400, Dt);
+                bool accepted = pass.Step(1, CarNow(), RigNow(), default, 400, Dt);
                 front += carSpeed * Dt;
                 rigRear += rigSpeed * Dt;
                 scene.Step();
