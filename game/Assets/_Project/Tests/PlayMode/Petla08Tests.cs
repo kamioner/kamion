@@ -126,6 +126,13 @@ namespace Game.Tests
             var nav = NavigationService.Install(yard, truck.transform, null, yard.transform, region);
             var road = Road();
             nav.SetGraphForTest(road);
+            Deliver(0, nav, road);
+            Deliver(1, nav, road);
+        }
+
+        void Deliver(int run, NavigationService nav, RouteGraph road)
+        {
+            const string region = "bialystok-kleeberga";
             nav.SetPoseForTest(Vector2.right * 25, 90, 0);
             var job = new NavTripData { id = "out", label = "Dostawa", tiles = new[] { region },
                 goalTile = region, goalX = 1975, cargoPreset = "Cargo24t" };
@@ -147,7 +154,7 @@ namespace Game.Tests
                 var root = GameObject.Find("Dispatch").GetComponent<UIDocument>().rootVisualElement;
                 Submit(root.Q<Button>("offers"));
                 Submit(root.Q<ScrollView>("choices").contentContainer.Q<Button>());
-                Assert.IsNull(offers.Active);
+                if (run == 0) Assert.IsNull(offers.Active); else Assert.AreEqual(DeliveryFlow.Stage.Unloaded, offers.Active.Current);
                 Submit(root.Q<Button>("confirm"));
             }
 
@@ -170,7 +177,7 @@ namespace Game.Tests
             Shift(-10);
             truck.Input.ParkingBrake = false;
             Assert.IsNull(ramp.Confirm("A", dock, Box, 0, 210));
-            Assert.AreEqual(Opening, new DeliveryLedger(path).Read().Balance);
+            Assert.AreEqual(Opening + run * Agreed, new DeliveryLedger(path).Read().Balance);
             truck.Input.ParkingBrake = true;
             Assert.AreEqual(id, ramp.Confirm("A", dock, Box, 0, 211).Value.DeliveryId);
             Assert.IsNull(ramp.Confirm("A", dock, Box, 0, 212));
@@ -179,10 +186,10 @@ namespace Game.Tests
 
             var saved = new DeliveryLedger(path).Read();
             var receipt = DeliveryReceipt.Find(saved, id);
-            Assert.AreEqual(1, saved.Deliveries.Count);
+            Assert.AreEqual(run + 1, saved.Deliveries.Count);
             Assert.AreEqual(DeliveryReceipt.Status.Paid, receipt.State);
             Assert.AreEqual(Agreed, receipt.Payment);
-            Assert.AreEqual(Agreed, saved.Balance - Opening);
+            Assert.AreEqual((run + 1) * Agreed, saved.Balance - Opening);
             TestContext.WriteLine($"{id} PLN {receipt.Payment} saldo {Opening} -> {saved.Balance}");
         }
     }

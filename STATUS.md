@@ -9234,3 +9234,7 @@ Następny krok: git diff 384f102872 2895cdad30 -- game/Assets/_Project/Gameplay/
 ## codex-petla-odbior2-s25
 Przywrócono konstruktor Delivery i postęp zwykłego GPS. Porzucenie kończy zapis na księdze, bez wtórnego zapisu pozycji.
 Następny krok: dotnet test tools/loop-runner/Tests --filter FullyQualifiedName~PetlaRepairTests
+
+## codex-petla-odbior2-s25
+PlayMode 50/51 i po korekcie drogi 1/1. Dwie wypłaty w sesji, ochrona GPS, porzucenie. Loop 8/8.
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-petla-odbior2-s25

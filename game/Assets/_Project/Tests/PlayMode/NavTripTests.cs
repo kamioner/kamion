@@ -294,10 +294,12 @@ namespace Game.Tests
             Assert.IsTrue(nav.Ready);
             nav.enabled = false;
             var road = nav.Graph;
-            int bridge = System.Array.IndexOf(road.EdgeMaxHeightCm, (ushort)370);
-            Assert.GreaterOrEqual(bridge, 0);
-            var from = road.NodePos[road.EdgeFrom[bridge]];
-            var to = road.NodePos[road.EdgeTo[bridge]];
+            // The bridge in the overweight test cannot carry this loaded offer.
+            int edge = Enumerable.Range(0, road.EdgeFrom.Length)
+                .First(i => road.EdgeMaxWeightC[i] == 0 && road.EdgeMaxHeightCm[i] == 0 &&
+                    road.EdgeFlags[i] == 0 && road.EdgeLength[i] > 100 && road.EdgeStart[i + 1] - road.EdgeStart[i] == 2);
+            var from = road.NodePos[road.EdgeFrom[edge]];
+            var to = road.NodePos[road.EdgeTo[edge]];
             // The live offer scan checks the heading delta even while the map is paused.
             float heading = Mathf.Atan2(to.x - from.x, to.y - from.y) * Mathf.Rad2Deg;
             var pickup = Vector2.Lerp(from, to, 0.25f);
@@ -375,7 +377,9 @@ namespace Game.Tests
             Assert.AreEqual(NavText.CargoWrongRig, OfferText());
             // Removing an offer does not cancel the active trip. Clear it before cycling.
             Assert.AreEqual(offerId, nav.Trip.Id);
-            full.ClearRoute();
+            nav.AbandonCargo();
+            Assert.AreEqual(DeliveryFlow.Stage.Abandoned, follower.Offers.Active.Current);
+            Assert.IsNull(nav.Trip);
             yield return null;
             Assert.IsTrue(tripButton.IsInteractable());
             tripButton.onClick.Invoke();
