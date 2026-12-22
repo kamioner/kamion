@@ -1,3 +1,11 @@
+## helium-ktl-szwy-scen-s25 · WIP: wykrywanie par KTL↔scena z danych w seam.py
+
+- Zeskanowano archiwum `F:\kamion-archiwum\ktl-podlasie\` (`4136` kafli) względem `Data/raw/derived` (`83/83` zbudowane sceny z `terrain_conformed.npy` i 64 `chunk_*.glb`): **107 par** (`74` unikalne kafle KTL, `32` z ≥ 2 scenami). Przed naprawą: **93 pary (`67` kafli)** > 5 cm względem `terrain_lod2` (`92` / `66` względem `terrain_conformed`, `podlaskie-090-108` E ↔ `knyszyn-w` miał `conf=0,0049 m`, ale `lod2=0,4200 m`); `14` par ≤ 5 cm.
+- Osobno zmierzono `F:\kamion-archiwum\produkty-podlasie` (etap 3, `127` z `terrain_conformed.npy` w najnowszej rewizji): `233` pary, `173` > 5 cm (w tym `098-125 W ↔ 097-125` 30,58 m z nieaktualnej rewizji `e717b63d`, brak bieżącego commita `manifest.json`) — poza zakresem `Data/raw/derived`, do raportu bez nadpisywania.
+- Zmieniono `tools/worldgen/ktl/seam.py`: wykrywanie sąsiednich scen z `Data/raw/derived` + `REGIONS` (`built_scene_index`, `scene_locks_for_tile`), obsługa wszystkich 4 stron w `collision_rows` (`north/south/east/west`), obsługa wielu sąsiadów na kafel (`locks`). Zachowana kompatybilność wsteczna `SCENE_LOCKS` (`podlaskie-056-111` → `CONF_057`).
+- Dodano 3 testy w `tests/gis/test_ktl_seam_q405.py`: `test_scene_locks_discovered_from_data_multi_side`, `test_collision_rows_all_four_sides`, `test_real_derived_discovery_includes_086_099_and_092_106`. `pytest test_ktl_seam_q405.py test_ktl_export.py`: **27 passed in 4.23s**.
+- NASTĘPNY KROK: kopia zapasowa 67 starych kafli + `manifest.json` na `F:`, reeksport 67 kafli w 1 procesie z zapisem atomowym, weryfikacja szwów KTL↔scena i KTL↔KTL, audyt 4136/4136.
+
 ## grok-gis-decyzje-s25 · Rozstrzygnięcie RAW_OK +7 i crossings dk19-sokolka-09
 
 - `test_rail_0217`: `dk19-sokolka-09` zbudowany; pomiar `crossings: 0`, `track_km 0.559`, skip `osm:way/1410839585` (`railway=disused`, ADR 1072). Asercja `>= 0` zastąpiona dokładnymi `RAIL_CROSSINGS` dla 9 kafli (w tym `dk65-03: 0`). `test_rail_0217.py` **26 PASS** (41,72 s).
