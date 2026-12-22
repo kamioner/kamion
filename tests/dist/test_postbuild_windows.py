@@ -114,6 +114,7 @@ def test_launchers_window_and_one_per_region(tmp_path):
     k = (b / "Kamion-knyszyn.cmd").read_bytes().decode("ascii")
     # Region launchers force no screen mode (settings file / PlayerSettings: borderless full screen, Alt+Enter).
     assert 'set launch="%~dp0Kamion.exe" -scene knyszyn %*\r\n' in k
+    assert "WaitForExit(2000)" in k
     w = (b / "Kamion-okno.cmd").read_bytes().decode("ascii")
     # The windowed launcher keeps a 1600x900 starting window (resizable via PlayerSettings.resizableWindow).
     assert 'set launch="%~dp0Kamion.exe" -screen-fullscreen 0 -screen-width 1600 -screen-height 900 %*\r\n' in w

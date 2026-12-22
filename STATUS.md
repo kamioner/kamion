@@ -1,7 +1,7 @@
 ## grok-kod-paczka-s25 · Start gry i paczka Windows
 
-- P1: `Kamion-petla.cmd`, `Kamion-korytarz.cmd`, `Kamion-korytarz-d3d12.cmd` i `Kamion-petla-ktl.cmd` używają `launcher_text` (B-215). Przed zmianą brak EXE z `Łódź i żółć` wisiał 6 s bez komunikatu (`probe.json`); po zmianie exit 1 i `Brak Kamion.exe` w 0,7–1,9 s (`probe_after.json`). Testy launcherów: 15 passed poza `test_early_exit_and_live_process` (osobna usterka okna 750 ms). Bez Unity / `build_world` / `ProjectSettings/` / `HANDOVER.md`.
-- NASTĘPNY KROK: zmierzyć i poprawić okno `WaitForExit(750)` — `artifacts/grok-kod-paczka-s25/probe_wait.json` (8/10 prób > 750 ms, max 1504 ms).
+- P1: launchery pętli/korytarza/KTL używają `launcher_text`; brak EXE → exit 1 i `Brak Kamion.exe` (przed: timeout 6 s). P1: `WaitForExit` 750→2000 ms WORKING_VALUE (pomiar 10 prób: 616–1504 ms, 8/10 > 750 ms). Po poprawce `pytest` launcherów **63 passed in 33.96s**; sonda early-exit 3/3 kod 23. Raport: `artifacts/grok-kod-paczka-s25/WYNIKI.md`. Bez Unity / `build_world` / GIS / `ProjectSettings/` / `HANDOVER.md`.
+- NASTĘPNY KROK dla lidera: `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\grok-kod-paczka-s25\WYNIKI.md`
 
 ## grok-sterownik-ronda-s25 · Zjazd automatu na rondzie dw678-01
 

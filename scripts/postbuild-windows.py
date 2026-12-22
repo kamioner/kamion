@@ -283,7 +283,8 @@ def launcher_text(extra_args: str = "", windowed: bool = False) -> str:
     args = " ".join(a for a in (WINDOW_ARGS if windowed else "", extra_args) if a)
     lead = f" {args}" if args else ""
     # Keep the original argument string out of PowerShell source. Only observe
-    # early exits (750 ms WORKING_VALUE), never wait for the full game session.
+    # early exits (2000 ms WORKING_VALUE: on this PC under load a stub that exits 23
+    # took 616-1504 ms, 8/10 samples above the previous 750 ms), never wait for the full game session.
     return "\r\n".join([
         "@echo off",
         "setlocal DisableDelayedExpansion",
@@ -296,7 +297,7 @@ def launcher_text(extra_args: str = "", windowed: bool = False) -> str:
         "$info.FileName = $env:game; $info.WorkingDirectory = [Environment]::CurrentDirectory; "
         "$info.Arguments = $env:launch.Substring($env:game.Length + 3); "
         "$info.UseShellExecute = $true; $p = [Diagnostics.Process]::Start($info); "
-        'if ($p.WaitForExit(750)) { exit $p.ExitCode }; exit 0 } catch { exit 1 }"',
+        'if ($p.WaitForExit(2000)) { exit $p.ExitCode }; exit 0 } catch { exit 1 }"',
         'set "rc=%errorlevel%"',
         'if "%rc%"=="0" exit /b 0',
         'echo Gra nie wystartowala ^(kod %rc%^). 1>&2',
