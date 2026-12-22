@@ -9470,3 +9470,5 @@ Win64 ImportTests 26/26, VehicleContact 3/3, Q10 kompiluje się. XML w artifacts
 Dalej pod heavy pwsh scripts/import-region.ps1 -Region knyszyn-w -BuildTarget Win64
 Baza 49cd6401ee High clear/overcast/night dla obu kafli. Stary PNG s1278 zawiera fiolet na dalekiej linii WN, bieżąca baza bez fioletu.
 Dalej pod heavy pwsh scripts/visual-qa.ps1 -Scene World_knyszyn-w_High -Tier High -Pc -Lighting night -BuildTarget Win64 po reimporcie.
+Obejrzano zestawienia przed/po High. Win64 bez fioletu. Stary log Android X8000 _FAR_FACADE.
+Dalej pod heavy pwsh scripts/build-windows.ps1 -Regions 'knyszyn-w,tykocin' z tymczasową sondą.
