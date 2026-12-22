@@ -102,10 +102,6 @@ namespace TileLab
             }
         }
 
-        public static float HalfWidth(string highway)=>highway switch {
-            "primary" or "trunk" or "motorway" => 3.5f,
-            "service" or "track" => 1.75f, _ => 3f };
-
         // WORKING_VALUE: fade over two texels into the shared unpainted cut.
         public static float EdgeWeight(int index)
         {
@@ -113,6 +109,10 @@ namespace TileLab
             int distance=Math.Min(Math.Min(x,Side-1-x),Math.Min(y,Side-1-y));
             return Math.Min(1f,distance*.5f);
         }
+
+        public static float HalfWidth(string highway)=>highway switch {
+            "primary" or "trunk" or "motorway" => 3.5f,
+            "service" or "track" => 1.75f, _ => 3f };
 
         public void Paint(Color32[] pixels,byte[] kinds,List<object> roads)
         {

@@ -9468,3 +9468,5 @@ codex-ktl-q10-odbior-s25 | Pary 01–04 + rodzic 05/06 zakończone. Izolator pop
 Dalej: & ./artifacts/codex-ktl-q10-odbior-s25/matrix.ps1 c5,c6
 codex-ktl-q10-odbior-s25 | Karty 05/06 trzy cykle każda, wszystkie 10 prób kart i rodziców zakończone. Pokrycie pamięci przy osobnym odtwarzaniu / zwalnianiu kafli. Do sprawdzenia pełny przejazd ze streamingiem.
 Dalej: scripts/cli-jobs/wgpy.cmd -m pytest -q tests/ktl/test_q10fix.py
+codex-ktl-q10-odbior-s25 | Test GUID OK, sześć programów offline zakończonych kodem 0. EdgeWeight przeniesione przed HalfWidth, żeby nie uszkodzić ekstrakcji fragmentów w dwóch testach. Q10RoadProbe FAIL detail-4, roadprobe2.txt.
+Dalej: & ./artifacts/codex-ktl-q10-odbior-s25/full.ps1 q9,q10,p1,c1,p23,c2,c3,p4,c4,p56,c5,c6
