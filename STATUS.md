@@ -9551,3 +9551,6 @@ Dalej pod heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Fi
 
 Sterownik 14 km/h i 2.4 m/s² WORKING_VALUE, niezmieniona drive27 osiąga 110.18 m zamiast 41.73 m. Wymagany obrót pod dok. Pierwsza pętla trafiła zderzakiem w col_steel.
 Dalej pod heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter KontaktDW
+
+Pętla dock.txt, 0 HIT, Ready, aktywacja przycisku w PlayMode, wypłata 246 PLN. Nowy proces odczytał 1 wpis i 246 PLN, Unloaded.
+Dalej pod heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter KontaktDW
