@@ -1,0 +1,26 @@
+ID: grok-zk-02-s25__r04
+ZRODLO: artifacts/grok-zk-02-s25/USTALENIA.tsv wiersz 6
+
+== waga ==
+P2
+
+== plik_lub_kafel ==
+bialystok-dojlidy-kolonia / buildings.geojson + roads_qa
+
+== linia_lub_wspolrzedne ==
+781347.65/589564.21; bdot:1a244a0e-514d-4b5f-8c85-1bc23da8bd10; way 210367050 Majowa
+
+== usterka ==
+Obrys BDOT budynku gospodarczego (39,5 m²) nachodzi na wygenerowaną jezdnię way 210367050. Odległość obrysu od osi 2,025 m, szerokość jezdni QA 6,0 m (PTB2022), nachodzenie 8,84 m². W grafie width=3.0 src bdot10k.
+
+== skutek_dla_gracza ==
+Przy szerokości BDOT 3 m obrys zostaje poza jezdnią; wygenerowany pas 6 m wchodzi 0,98 m na budynek i zestaw przy krawędzi może zahaczyć.
+
+== dowod ==
+Ponowny pomiar shapely: dist 2,025 m, overlap 8,84 m². roads_qa chain c:w210367050:2204459618-2204459586 width_m 6.0. osm.csv wiersz 298: Majowa highway=residential maxspeed=30, bez width. Graf width 3.0 bdot10k.
+
+== najmniejsza_naprawa ==
+Zostawić szerokość jezdni Majowej przy śladzie BDOT 3 m albo odsunąć krawędź wygenerowanego pasa od obrysu.
+
+== pewnosc ==
+pewne

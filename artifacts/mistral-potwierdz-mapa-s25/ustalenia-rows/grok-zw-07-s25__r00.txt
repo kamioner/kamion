@@ -1,0 +1,26 @@
+ID: grok-zw-07-s25__r00
+ZRODLO: artifacts/grok-zw-07-s25/USTALENIA.tsv wiersz 2
+
+== waga ==
+P2
+
+== plik lub kafel ==
+tools/blender/truck/interior/ao_preview.py
+
+== linia lub współrzędne ==
+5, 21
+
+== usterka ==
+Skrypt QA wczytuje maskę artifacts/truck-interior/ao_coverage_2048.npy i atlas High T_Cab_AO_LOD0.png. Bieżący eksport LOD0 piecze 4096 i zapisuje ao_coverage_{res}.npy.
+
+== skutek dla gracza ==
+Puste teksle atlasu AO kabiny nie da się sprawdzić poleceniem z README; dziura w T_Cab_AO może wejść do gry niezauważona.
+
+== dowód ==
+ao_preview.py:5 i :21; a6_export.py:43 AO_RES LOD0=4096 oraz :868 zapis ao_coverage_{res}.npy; manifest High size 4096; nagłówek PNG High/T_Cab_AO_LOD0.png = 4096×4096; README truck-A6 nadal każe uruchomić ao_preview.py.
+
+== najmniejsza naprawa ==
+Wczytywać ao_coverage_4096.npy (albo rozmiar atlasu) i przerwać, gdy kształt maski ≠ atlas.
+
+== pewne/UNVERIFIED ==
+pewne

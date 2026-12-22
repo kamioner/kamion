@@ -1,0 +1,26 @@
+ID: grok-zw-01-s25__r01
+ZRODLO: artifacts/grok-zw-01-s25/USTALENIA.tsv wiersz 3
+
+== waga ==
+P2
+
+== plik lub kafel ==
+scripts/gate3_evidence.py
+
+== linia lub współrzędne ==
+99-102
+
+== usterka ==
+Nieczytelny gate3-result*.json jest pomijany przez except Exception: continue, bez ostrzeżenia o pliku.
+
+== skutek dla gracza ==
+Raport Gate 3 może dostać overall PASS przy nieznanej albo niepełnej tożsamości APK z telefonu, jeśli inny wynik się wczyta albo brak ostrzeżenia o konkretnym pliku.
+
+== dowód ==
+discover_apk_info łyka każdy wyjątek odczytu/JSON. Ostrzeżenie „no gate3-result*.json with APK info” pojawia się dopiero gdy nie zostanie żaden APK. overall zależy od checks, a ostrzeżenia APK nie są werdyktem FAIL.
+
+== najmniejsza naprawa ==
+Przy błędzie odczytu dopisać ścieżkę do warnings i ustawić FAIL kontroli phone_apk_identity, zamiast continue.
+
+== pewne/UNVERIFIED ==
+pewne

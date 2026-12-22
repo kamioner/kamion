@@ -1,0 +1,26 @@
+ID: grok-zw-07-s25__r03
+ZRODLO: artifacts/grok-zw-07-s25/USTALENIA.tsv wiersz 5
+
+== waga ==
+P2
+
+== plik lub kafel ==
+tools/blender/truck/interior/ao_cloth_block.py
+
+== linia lub współrzędne ==
+39-41, 58-64
+
+== usterka ==
+Gdy atlas High ma inny rozmiar albo brak ao_coverage_<res>.npy, LOD jest pomijany, a proces kończy się kodem 0.
+
+== skutek dla gracza ==
+Ponowne ustawienie bloku tkaniny AO może nic nie zmienić; obręcz kierownicy i zasłony zostają z czarnym AO, a operator widzi udany przebieg.
+
+== dowód ==
+ao_cloth_block.py:39-41 continue bez błędu; :58 print(json.dumps(out)); brak sys.exit przy pustym out; a6_export.py:43 i :868 wymagają maski 4096/1024/512.
+
+== najmniejsza naprawa ==
+Kończyć kodem ≠0, gdy którykolwiek LOD został pominięty albo żaden blok nie został zapisany.
+
+== pewne/UNVERIFIED ==
+pewne

@@ -1,0 +1,26 @@
+ID: grok-zw-07-s25__r04
+ZRODLO: artifacts/grok-zw-07-s25/USTALENIA.tsv wiersz 6
+
+== waga ==
+P2
+
+== plik lub kafel ==
+tools/blender/truck/interior/a6_export.py
+
+== linia lub współrzędne ==
+1475-1486
+
+== usterka ==
+--keep-leather-maps przy braku T_Cab_Leather_* nie przerywa eksportu. --keep-plastic-maps przerywa tylko gdy kept jest puste po obu globach, a komunikat mówi o leather.
+
+== skutek dla gracza ==
+Ponowny eksport bez skanów CC0 może podmienić zapisane mapy skóry/plastiku na proceduralne i wypuścić inny wygląd kabiny, mimo flagi „zachowaj mapy”.
+
+== dowód ==
+a6_export.py:1475-1479 ustawia KEEP_LEATHER i nie sprawdza kept; :1480-1486 raise tylko w gałęzi plastic i tylko if not kept, tekst „--keep-leather-maps: no T_Cab_Leather_*”; cc0_leather.py:54-55 przy skip pomija profil bez kontroli, czy mapy istnieją.
+
+== najmniejsza naprawa ==
+Dla każdej flagi keep wymagać niepustego zestawu właściwych plików i przerywać z właściwą nazwą flagi.
+
+== pewne/UNVERIFIED ==
+pewne

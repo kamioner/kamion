@@ -1,0 +1,26 @@
+ID: grok-zw-00-s25__r01
+ZRODLO: artifacts/grok-zw-00-s25/USTALENIA.tsv wiersz 3
+
+== waga ==
+P1
+
+== plik lub kafel ==
+scripts/check-build-scenes.py
+
+== linia lub współrzędne ==
+linie 54-57 i 142
+
+== usterka ==
+WINDOWS_BUILD_HEADER wymaga worldHigh=True|False zaraz przed ) scenes=. Bieżący BuildCommands.cs:211 zapisuje (development=..., worldHigh=..., experimentalKtl=...) scenes=. fullmatch w successful_windows_scenes odrzuca taki nagłówek. build12-scope.py:465 włącza strict_region_log=True przy --mode scenes --log.
+
+== skutek dla gracza ==
+Następny build Windows z tego kodu może się udać, a kontrola po buildzie z checklisty #13 zgłosi brak albo niekompletny nagłówek i zatrzyma odbiór scen. Gracz nie dostaje przez to innej drogi; bramka wydania fałszywie pada. Istniejące logi bez experimentalKtl nadal pasują do starego wzorca.
+
+== dowód ==
+game/Assets/_Project/Editor/Build/BuildCommands.cs:211; scripts/check-build-scenes.py:54-57,142; scripts/build12-scope.py:461-466; docs/owner/CHECKLISTA-IMPORT-81-BUILD-13.md:108; tests/dist/test_build12_region_scenes.py:19 nadal składa stary nagłówek; artifacts/codex-tekstury-wspolne-s25/build-win-20261222-071117.log:381 ma jeszcze stary format bez experimentalKtl. Luźny SCENES_RE w postbuild-windows.py:70 i 221 nadal wyciąga scenes= z nowego wiersza.
+
+== najmniejsza naprawa ==
+Dopuścić w WINDOWS_BUILD_HEADER opcjonalne , experimentalKtl=True|False i zaktualizować test nagłówka.
+
+== pewne/UNVERIFIED ==
+pewne

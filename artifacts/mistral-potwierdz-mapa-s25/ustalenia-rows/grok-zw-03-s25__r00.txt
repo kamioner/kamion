@@ -1,0 +1,26 @@
+ID: grok-zw-03-s25__r00
+ZRODLO: artifacts/grok-zw-03-s25/USTALENIA.tsv wiersz 2
+
+== waga ==
+P1
+
+== plik lub kafel ==
+tools/audio/el_regen03.py
+
+== linia lub współrzędne ==
+69
+
+== usterka ==
+best_window kończy pętlę na range(0, len(lv)-n-1), więc dla ujęcia 10 s i okna 6 s ostatni sprawdzany start to 3,50 s. Starty 3,75 s i 4,00 s nie wchodzą do kosztu, choć 3,75 s nadal mieści wycinek 6,04 s potrzebny do szwu 40 ms.
+
+== skutek dla gracza ==
+Pętla pisku opon w grze pochodzi z okna wybranego bez dwóch ostatnich dopuszczalnych startów. Przy ciasnym skręcie gracz może dostać mniej równy fragment nagrania.
+
+== dowód ==
+Dla 10 s / 48 kHz lv ma 40 ramek, n=24, k kończy się na 14, t0_max=3,50. Pełny zakres ramek poziomu kończy się na k=16 (4,00 s). artifacts/tyre-scrub/regen03/regen03.txt: wszystkie cztery TYRE_SQUEAL_HARD mają win 3.50 s; wybór (2) jest w el_manifest.json jako źródło el_tyre_squeal_loop. Czas 10 s: docs/owner/ELEVENLABS-REGEN-03.md. Różnica brzmienia po przesunięciu okna nie była mierzona, bo surowych WAV nie ma w art-source/audio/elevenlabs.
+
+== najmniejsza naprawa ==
+Liczyć k do len(lv)-n włącznie i odrzucać start, po którym nie zostaje WIN_S+SEAM_S.
+
+== pewne/UNVERIFIED ==
+pewne co do ucięcia zakresu; UNVERIFIED co do słyszalnej różnicy w obecnym banku

@@ -1,0 +1,26 @@
+ID: grok-zk-06-s25__r00
+ZRODLO: artifacts/grok-zk-06-s25/USTALENIA.tsv wiersz 2
+
+== waga ==
+P1
+
+== plik_lub_kafel ==
+bialystok-pieczurki / roads.graph.json
+
+== linia_lub_wspolrzedne ==
+781227.55/594711.11 node 3025251638 way 208050479; 781134.75/594729.76 node 3025309947 way 231618914; 781627.34/594698.80 node 3025386350 way 29315391
+
+== usterka ==
+Trzy węzły OSM mają hgv=no, maxgvweightrating:hgv=3.5, source=PL:sign_B-5 i wyjątek delivery. Waye Wyspiańskiego 208050479, Moniuszki 231618914 i Brzechwy 29315391 nie mają tagu hgv. Graf nie przenosi zakazu z węzła na krawędź. W całym roads.graph.json kafla nie ma klucza hgv.
+
+== skutek_dla_gracza ==
+Ciężarówka może wjechać na ulice z B-5 3,5 t. GPS czyta hgv z krawędzi, więc trasa nie omija tych odcinków. streetscape_qa osm_signs nie stawia B-5.
+
+== dowod ==
+Ponowny odczyt PBF: węzły 3025251638, 3025309947, 3025386350. drogi.csv wiersze 58, 92 i 4 bez hgv. Sonda grafu: krawędzie w208050479, w231618914, w29315391 bez hgv. build_route_graph.py stosuje hgv=no z atrybutu krawędzi.
+
+== najmniejsza_naprawa ==
+Przenieść hgv=no i maxgvweightrating:hgv=3.5 z tych trzech węzłów na właściwy kierunek odcinka i wystawić B-5.
+
+== pewnosc ==
+pewne
