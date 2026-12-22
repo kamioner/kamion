@@ -9527,3 +9527,5 @@ Zapis kursu S25. Po -perfTestResults tylko wyniki w artifacts, 3026 EditMode PAS
 Zapis kursu S25. Win64 DrivingLab cztery procesy PASS, zapis poza trasą i obie odmowy w logu, zrzuty puste. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-zapis-kursu-unity-s25 do powtórki kadrów.
 
 Zapis kursu S25. Win64 kadry reverse i outside z kamery oraz panelu obejrzane, saldo 0. Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py pod heavy.
+
+Zapis kursu S25. PlayMode 76/76 z panelami, GIS 77/77. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-zapis-kursu-unity-s25 i Win64 na kopii v1.
