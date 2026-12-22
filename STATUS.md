@@ -9435,3 +9435,6 @@ Następny krok: Get-Content game/Assets/_Project/Tests/PlayMode/Petla07Tests.cs
 
 codex-zapis-kursu-naprawa-s25 — Test stawki po wznowieniu i wskazówka dla naczepy ustawionej przodem.
 Następny krok: git diff --check 3a610a9659 HEAD
+
+codex-zapis-kursu-naprawa-s25 — Raport i dowody w artifacts, Unity czeka na exit KTL.
+Następny krok: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-ktl-q9-wydajnosc-s25/cli.status
