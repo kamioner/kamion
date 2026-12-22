@@ -15,6 +15,9 @@ namespace Game.Gameplay
         readonly VehicleBody truck;
         DeliveryRecovery.Binding terms;
         DeliveryFlow.Stage savedStage;
+        string savedRegion;
+        float nextSave;
+        public decimal? AgreedPln => terms?.grosz / 100m;
         public OfferAcceptance Offers { get; }
 
         public DeliveryResumeAdapter(CompanyProfile.Store companies, VehicleBody truck)
@@ -71,6 +74,7 @@ namespace Game.Gameplay
             }
             Offers.Restore(flow, trailer.GetEntityId().ToString(), binding.preset);
             terms = binding;
+            savedRegion = point.regionId;
             savedStage = flow.Current;
         }
 
@@ -125,9 +129,18 @@ namespace Game.Gameplay
         public void Save(WorldStreamer ws, string region, int leg, bool force)
         {
             var flow = Offers.Active;
-            if (flow == null || (!force && savedStage == flow.Current && terms.leg == leg)) return;
-            if (!InRegion(ws, region)) return;
-            if (leg < 0 || truck.Trailer == null || truck.Data?.name != terms.tractor ||
+            if (flow == null) return;
+            if (!InRegion(ws, region))
+            {
+                var pos = truck.transform.position;
+                int tile = ws.Graph.TileAt(ws.AnchorX + pos.x, ws.AnchorY + pos.z);
+                if (tile < 0 || ws.Policy.IsUnavailable(tile)) return;
+                region = ws.Graph.Tiles[tile].id;
+                leg = -1; // GPS has not switched yet.
+            }
+            if (!force && savedStage == flow.Current && savedRegion == region &&
+                terms.offRoute == (leg < 0) && (leg < 0 || terms.leg == leg) && Time.unscaledTime < nextSave) return;
+            if (truck.Trailer == null || truck.Data?.name != terms.tractor ||
                 truck.Trailer.Data?.name != terms.trailer || truck.Trailer.GetEntityId().ToString() != Offers.TrailerId)
                 throw new InvalidDataException("Nie można zapisać zestawu.");
             var origin = Origin(ws);
@@ -139,10 +152,13 @@ namespace Game.Gameplay
                 tractor = origin.Capture(truck.transform.position, truck.transform.eulerAngles.y),
                 trailer = origin.Capture(trailer.position, trailer.eulerAngles.y)
             };
-            terms.leg = leg;
+            terms.offRoute = leg < 0;
+            if (leg >= 0) terms.leg = leg;
             if (profile.Recovery.AutoSave(point, flow, terms) != Gate.Allowed)
                 throw new InvalidDataException("Odmowa nadpisania zapisu.");
             savedStage = flow.Current;
+            savedRegion = region;
+            nextSave = Time.unscaledTime + 30f; // WORKING_VALUE periodic checkpoint on the same tile.
         }
     }
 }

@@ -79,7 +79,7 @@ namespace Game.Gameplay
                 if (asset != null) accepted = JsonUtility.FromJson<NavTripsData>(asset.text)?.Find(flow.DefinitionId);
             }
             if (accepted == null || accepted.id != flow.DefinitionId || !accepted.surveyAccepted ||
-                !accepted.dockYawMeasured || accepted.AgreedPln <= 0 ||
+                !accepted.dockYawMeasured || (navigation.AgreedPln ?? accepted.AgreedPln) <= 0 ||
                 accepted.cargoPreset != navigation.Offers.CargoPreset ||
                 string.IsNullOrWhiteSpace(accepted.goalTile) || string.IsNullOrWhiteSpace(accepted.companyId) ||
                 string.IsNullOrWhiteSpace(accepted.gateId) || !(accepted.dockX > 0 && accepted.dockY > 0)) return;
@@ -89,7 +89,7 @@ namespace Game.Gameplay
             dock = new Footprint(accepted.dockX, accepted.dockY, accepted.dockYawRad,
                 accepted.dockWidthM, accepted.dockLengthM);
             settlement = new RampSettlement(profile.Ledger, navigation, truck, key,
-                accepted.companyId, accepted.AgreedPln);
+                accepted.companyId, navigation.AgreedPln ?? accepted.AgreedPln);
         }
 
         void LateUpdate()
