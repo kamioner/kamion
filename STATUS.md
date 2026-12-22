@@ -1,3 +1,9 @@
+## mistral-testy-pozorne-s25 · Audyt testów bez realnej asercji (audyt Astry pkt 17) — krok 3
+
+- FIX lampa (runnable): `tools/lamp-check/LampPhotometryTests.cs:103 DuskNumbers_ForTheAdr` — dopięte asercje (stop/tail >= MinStopToTailRatio przy każdym duskowym E; tail/stop/marker <= HueCeiling). 187/187 green. DOWÓD: mutacja `LimiterReferenceNits` (brak referencji dla TailBrake) → test pada `stop/tail 1,89 < 5` (log `proof/lamp_mutacja_referencja0.log`), revert → green.
+- FIX trasa (runnable): `tests/gis/test_g11_194.py:45 test_graph_line_endings` — dodana kontrola pozytywna (`pytest.raises` po zmianie treści grafu). 3 passed. DOWÓD: mutacja `anchor_files(verify=True)` jako no-op → test pada `DID NOT RAISE ValueError` (log `proof/pytest_g11_194_mutacja_noop_verify.log`), revert → green. Przed fixem test przechodził przy no-op.
+- NASTĘPNY KROK: fixy Unity (UNVERIFIED-run): `BusLimiterTests.cs:89` (Assert.Pass -> porównanie ze świeżym limiterem, pkt 17) i `Stage2CaptureTests.cs:181` (jackknife: assert maxArt); potem pełne suity w 1 procesie + budżetowe + WYNIKI.md.
+
 ## mistral-testy-pozorne-s25 · Audyt testów bez realnej asercji (audyt Astry pkt 17) — krok 2
 
 - FIX jazda (runnable): `tools/physics-runner/Tests/TouchSteeringTests.cs:78,90` — diagnostyki print-only dostały realne asercje (resztkowy yaw/articulation po puszczeniu kierownicy < 0.05 deg/s / deg o t=20 s; pełzanie płyty ślizgowej musi tylko zmniejszać resztkę, dla creep >= 1 deg/s < 0.05 deg).

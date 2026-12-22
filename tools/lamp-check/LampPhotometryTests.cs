@@ -98,6 +98,13 @@ namespace LampCheck
                 m_Out.WriteLine($"E {e:E1}: tail {tail:F4} ({P.LinearToSrgb8(tail)}), stop {stop:F4} ({P.LinearToSrgb8(stop)}), " +
                                 $"rear marker {marker:F4} ({P.LinearToSrgb8(marker)}), ratio {stop / tail:F2}; legacy tail " +
                                 $"{P.DisplayedMax(P.TailNits, P.TailBrake, e, 1, 1, false):F3}");
+                // ADR 0181 dusk claims, pinned (the print-only version of this test proved nothing):
+                // the limiter keeps every lamp at or under the hue ceiling, and the combined chamber keeps
+                // stop:tail >= MinStopToTailRatio at every dusk exposure (legacy limiter collapses it to ~1:1).
+                Assert.True(tail <= P.HueCeiling + 1e-9, $"E {e:E1}: tail {tail:F4} over ceiling");
+                Assert.True(stop <= P.HueCeiling + 1e-9, $"E {e:E1}: stop {stop:F4} over ceiling");
+                Assert.True(marker <= P.HueCeiling + 1e-9, $"E {e:E1}: marker {marker:F4} over ceiling");
+                Assert.True(stop / tail >= P.MinStopToTailRatio, $"E {e:E1}: stop/tail {stop / tail:F2} < {P.MinStopToTailRatio}");
             }
         }
 
