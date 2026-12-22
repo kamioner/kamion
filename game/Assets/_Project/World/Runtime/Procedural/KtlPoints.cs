@@ -21,8 +21,14 @@ namespace TileLab
             }
         }
         // Stage 3 exports nine tree variants and two street furniture prototypes.
-        static readonly Dictionary<string,(Texture2D texture,int users)> textures=new();
-        readonly List<string> borrowed=new();
+        sealed class AtlasEntry
+        {
+            public string name;
+            public Texture2D texture;
+            public int users;
+        }
+        static readonly Dictionary<string,AtlasEntry> textures=new();
+        readonly List<AtlasEntry> borrowed=new();
 
         Texture2D Atlas(string name)
         {
@@ -31,20 +37,21 @@ namespace TileLab
                 var png=File.ReadAllBytes(Path.Combine(Vegetation,"impostor_"+name+".png"));
                 var tex=new Texture2D(2,2,TextureFormat.RGBA32,true);
                 if (!tex.LoadImage(png,true)) { Release(tex); throw new InvalidDataException(name); }
-                entry=(tex,0);
+                textures[name]=entry=new AtlasEntry { name=name, texture=tex };
             }
-            borrowed.Add(name);
-            textures[name]=(entry.texture,entry.users+1);
+            borrowed.Add(entry);
+            entry.users++;
             return entry.texture;
         }
 
         void ReturnTextures()
         {
-            foreach (string key in borrowed)
+            foreach (var entry in borrowed)
             {
-                var entry=textures[key];
-                if (entry.users==1) { textures.Remove(key); Release(entry.texture); }
-                else textures[key]=(entry.texture,entry.users-1);
+                if (--entry.users!=0) continue;
+                if (textures.TryGetValue(entry.name,out var current) && ReferenceEquals(entry,current))
+                    textures.Remove(entry.name);
+                if (entry.texture) Release(entry.texture);
             }
             borrowed.Clear();
         }

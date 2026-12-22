@@ -9278,3 +9278,6 @@ Dalej: pwsh tests/ktl/Q10FixOffline.ps1
 
 Q10-01 | B-01..03 ogranicz wiersze wody i dziel ujemne współrzędne w dół
 Dalej: pwsh tests/ktl/Q10FixOffline.ps1
+
+Q10-01 | B-04 rozliczaj użytkowników konkretnej generacji atlasu
+Dalej: pwsh tests/ktl/Q10FixOffline.ps1
