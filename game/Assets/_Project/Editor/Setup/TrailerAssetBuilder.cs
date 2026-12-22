@@ -427,10 +427,16 @@ namespace Game.Editor.Setup
                     }
                 };
 
-                // ADR 0297: veiling-glare halo of the red rear lamps (tail / stop chambers, markers, rear fog).
+                // ADR 0297 / ZC05-A: veiling-glare halo of the signal lamps, registered in every exterior LOD list so Medium/Low
+                // keep halos and LODGroup culls them with the trailer.
                 int halos = TruckLampHaloBuilder.Attach(lodRenderers[0], Root + "/Meshes", TruckLampHaloBuilder.EnsureMaterial(MatDir), "Trailer",
-                    out rig.rearEmitters);
-                Debug.Log($"[TRAILER] lamp halo quads {halos}");
+                    out rig.rearEmitters, out var haloRenderers);
+                TruckLampHaloBuilder.RegisterInLods(lodRenderers, haloRenderers);
+                rig.lods = lodRenderers.Select(l => new TruckVisualRig.RendererList { renderers = l.ToArray() }).ToArray();
+                rig.forceLevel = 0;
+                rig.Apply();
+                rig.forceLevel = -1;
+                Debug.Log($"[TRAILER] lamp halo quads {halos}, renderers {haloRenderers.Length}");
 
                 foreach (var t in root.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = layer;
                 foreach (var r in root.GetComponentsInChildren<Renderer>(true)) { r.lightProbeUsage = LightProbeUsage.BlendProbes; r.reflectionProbeUsage = ReflectionProbeUsage.BlendProbes; }
