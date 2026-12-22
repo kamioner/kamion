@@ -62,3 +62,13 @@ overrides:
       Odsunięcie skrzydła 0,25 m jest WORKING_VALUE, jak przy kuronia3-west-open-gate.
     confidence: medium
     verify: "Po przebudowie kafla: brak zamkniętej bramy na osi wjazdu; High clear/overcast."
+  - id: dw669-wiadukt-magazyn-zjazd
+    kind: yard_kerb_drop
+    # EPSG:2180. Ślad północnej krawędzi z collision_curb, chunk_4_5.
+    landings_epsg2180: [[776183, 589635], [776186, 589632.5], [776190, 589631.5],
+                        [776194, 589632.5], [776198, 589633.3], [776201, 589632.6]]
+    reason: >-
+      GUGiK 2024 i wjazd przez bramę 12625969946. Próg 13 cm w poprzek
+      toru osi naczepy. Zakres i wysokość zjazdu WORKING_VALUE.
+    confidence: low
+    verify: "Przejazd z naczepą przez bramę i ustawienie w doku etap2-powrot."

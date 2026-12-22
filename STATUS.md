@@ -9544,3 +9544,6 @@ Następny krok — git diff main codex-petla-odbior3-s25 -- Data/Regions/dw669-w
 
 Plac S25. Odbiór3, log i GLB prywatne, otwór 6,813 m. WYNIKI jeszcze brak.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/DeliveryDockAdapter.cs
+
+Plac S25. GLB High, GUGiK i 5 doków. Projekt daje 0,81 m od osi śladów do wysokiego progu, obrys 0,305 m. Fizyka UNVERIFIED.
+Następny krok: Get-Content tools/worldgen/roads/pipeline.py
