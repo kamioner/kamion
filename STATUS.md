@@ -9275,3 +9275,6 @@ Dalej: Get-Content ../../../artifacts/codex-ktl-q9-odbior-s25/WYNIKI.md -Encodin
 
 Q10-01 | Q9 exit=0 03:31:18 f62c02ff14, zgodny z d2ca1eb485, werdykt NIE. Od audytu zmieniony tylko Village.cs w runtime. Obie historie STATUS zachowane.
 Dalej: pwsh tests/ktl/Q10FixOffline.ps1
+
+Q10-01 | B-01..03 ogranicz wiersze wody i dziel ujemne współrzędne w dół
+Dalej: pwsh tests/ktl/Q10FixOffline.ps1

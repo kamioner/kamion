@@ -172,10 +172,17 @@ namespace TileLab
         static Color32 Crown(Color32[] sample, int x, int y)
         {
             const int patch=6;
-            uint h=unchecked((uint)(x/patch)*73856093u ^ (uint)(y/patch)*19349663u);
+            static int Split(int value,out int offset)
+            {
+                int cell=Math.DivRem(value,patch,out offset);
+                if (offset<0) { offset+=patch; cell--; }
+                return cell;
+            }
+            int cx=Split(x,out int dx), cy=Split(y,out int dy);
+            uint h=unchecked((uint)cx*73856093u ^ (uint)cy*19349663u);
             h ^= h >> 16;
-            int u=(int)(h%Repeat)+x%patch;
-            int v=(int)((h>>8)%Repeat)+y%patch;
+            int u=(int)(h%Repeat)+dx;
+            int v=(int)((h>>8)%Repeat)+dy;
             return sample[(v%Repeat)*Repeat+u%Repeat];
         }
         // Q5-10. Profile order is increasing E (north) or N (east).
