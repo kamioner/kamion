@@ -9189,6 +9189,19 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C
 Q8 WARUNKOWO · 08/09/13/18 TAK, 10/14/16 WARUNKOWO. 60 par PNG. Bez kart NIE.
 Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-q8-odbior-s25/WYNIKI.md
 
+<<<<<<< HEAD
+## Q9 odbiór s25
+Q8 d54f9a66a8 jest przodkiem 630f4c9fdb. Kopie compile, stage, lab (PHONE_RUN), report w artifacts/codex-ktl-q9-odbior-s25. Czekam bez slotu na trzy exit=0. Następnie: git log -1 codex-ktl-q9-10-s25
+=======
+Q9-16. Q8 d54f9a66a8 w historii. KtlRoot → Buildings → Village.Plan → BuildingJobs → Solid/Publish. Kontekst pomijany po odczycie pierścieni.
+Dalej: pwsh artifacts/codex-ktl-q9-16-s25/compile.ps1
+
+Q9-16. Pomiar bazowy offline: 087-063 26/26 siatek, 109-078 30/30. Po projekcji i NMT odpowiednio 18 i 10 ID z próbą piksela. Widoczność Unity UNVERIFIED.
+Dalej: uv run --no-project --with lz4 python artifacts/codex-ktl-q9-16-s25/audit.py
+
+Q9-16. Okna gospodarcze i niski spadek modułu Utility1. Próbki szkła 10→13 i 12→16, Roslyn OK. FarmWindowsReachReadyDrivingTiles czeka na PlayMode.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ktl-q9-16-s25
+>>>>>>> codex-ktl-q9-16-s25
 Q9 plan — trzy karty 10/14/16 i odbiór. Detale pól w 14, bez ponownego otwierania 13.
 Następny krok: Get-ChildItem artifacts/codex-ktl-q9-plan-s25/*/task.md | Get-FileHash
 Q9 plan — sprawdzono 4 kopie i wpisy kolejki, odbiór ostatni. Raport WYNIKI.md.
@@ -9239,3 +9252,26 @@ Dalej: Get-Content "$HOME/Documents/Claude/kamion/artifacts/codex-ktl-q9-odbior-
 
 Q10-01 | Dodano PlayMode Q10FixJourney 3 wizyty, izolacja TileLab bez asmdef, Provider w NUnit offline. 40 prób, 31 RED / 9 PASS. Q9 4b45b36a30 started.
 Dalej: git rev-parse codex-ktl-q9-odbior-s25
+⏳ Q9 odbiór po wznowieniu: main fe882a3bb2 zawiera 10 i 14. Bez slotu czekam na 16.
+Dalej: Get-Content ../../../artifacts/codex-ktl-q9-16-s25/cli.status -Tail 1
+
+Q9 odbiór · migawka 4036/4036, 0 błędów (stage.log)
+Dalej: Get-Content ../../../artifacts/codex-ktl-q9-16-s25/cli.status -Tail 1
+⁣Q9-16 WIP. Po scaleniu main zachowano oba dzienniki. Dalej: pwsh artifacts/codex-ktl-q9-16-s25/compile.ps1
+Q9-16 WIP. Roslyn Win i Editor oraz testy skompilowane. Dalej: Get-Content artifacts/codex-ktl-q9-16-s25/run*.log -Tail 2
+Q9-16 WARUNKOWO. 133 rekordy rozliczone offline, 77 PASS budżetów. GIS 41 FAIL / 2 ERROR, taper niepełny. PNG i PlayMode UNVERIFIED. Dalej: Get-Content artifacts/codex-ktl-q9-16-s25/WYNIKI.md
+
+Q9 odbiór · Q9 10 7fb7bed991 i 14 e58abd6fd8 już w main, merge 16 6318696ce0, trzy exit=0
+Dalej: pwsh artifacts/codex-ktl-q9-odbior-s25/compile.ps1
+
+Q9 odbiór · Roslyn OK i GIS 77/77
+Dalej: pwsh artifacts/codex-ktl-q9-odbior-s25/lab.ps1
+
+Q9 odbiór · Win64 f6cc6ebf9a Edit 28 Play 17 OK, 6 publikacji ponad 4 ms, 1 klatka ponad 100 ms
+Dalej: scripts/cli-jobs/wgpy.cmd artifacts/codex-ktl-q9-odbior-s25/report.py
+
+Q9 odbiór · Q9 NIE 08, TAK 09/13/18, WARUNKOWO 10/14/16. 60 par PNG, audyt CSV, edge-4 Masonry
+Dalej: Get-Content ../../../artifacts/codex-ktl-q9-odbior-s25/WYNIKI.md -Encoding utf8
+
+Q10-01 | Q9 exit=0 03:31:18 f62c02ff14, zgodny z d2ca1eb485, werdykt NIE. Od audytu zmieniony tylko Village.cs w runtime. Obie historie STATUS zachowane.
+Dalej: pwsh tests/ktl/Q10FixOffline.ps1
