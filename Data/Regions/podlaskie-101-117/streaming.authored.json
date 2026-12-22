@@ -1,1 +1,1 @@
-{"needs_neighbour_context":true,"neighbour_context_reason":"DW671 W/E seam views require 100-117 and 102-117."}
+{"needs_neighbour_context":false,"neighbour_context_reason":"DW671 W/E seam views will require 100-117 and 102-117 (ADR 0523), but those tiles are not built yet, so this tile currently has no neighbour sharing an edge and the graph generator rejects needs_neighbour_context=true; re-enable when 100-117/102-117 land in Data/Regions."}

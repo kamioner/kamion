@@ -28,7 +28,12 @@ def test_committed_graph_is_fresh():
 
 def test_authored_neighbour_context_preserves_d95_scope():
     tiles = _graph()["tiles"]
-    assert [t["id"] for t in tiles if t["needsNeighbourContext"]] == ["knyszyn"]
+    # Exact set of tiles whose streaming.authored.json opts in (D95: knyszyn; since the Podlasie waves also the
+    # road-crossing tiles listed in their authored files). The graph must preserve the authored flag 1:1 —
+    # no tile dropped, no tile added.
+    expected = sorted(t["id"] for t in TG.load_tiles() if t["needsNeighbourContext"])
+    assert "knyszyn" in expected
+    assert [t["id"] for t in tiles if t["needsNeighbourContext"]] == expected
     assert all(type(t["needsNeighbourContext"]) is bool for t in tiles)
 
 
