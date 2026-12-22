@@ -9209,3 +9209,6 @@ Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typolo
 
 79 PASS w czterech zestawach budżetowych i test_podlasie_seams_s25, 4 PASS w nowym teście szwów. GIS 3/3, bez Unity i zapisów generated w repo.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_grajewo_corridor.py
+
+Q10-01 | def6a0d9f6 | Q9 428f6b3a2f started, brak WYNIKI. Tylko przygotowanie testów. B-09 RED brak meta.
+Dalej: scripts\cli-jobs\wgpy.cmd -m pytest -q tests/ktl/test_q10fix.py
