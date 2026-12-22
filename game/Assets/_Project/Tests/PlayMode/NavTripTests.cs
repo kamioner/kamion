@@ -304,7 +304,7 @@ namespace Game.Tests
             root.anchorX = tile.anchorX;
             root.anchorY = tile.anchorY;
             var streamer = New("Streamer").AddComponent<WorldStreamer>();
-            streamer.source = new BuildTileSource(_ => false);
+            streamer.source = new BuildTileSource(path => path.Contains(A));
             streamer.Init(graph, current, root);
 
             var truck = New("Tractor").AddComponent<VehicleBody>();
@@ -410,15 +410,20 @@ namespace Game.Tests
             Assert.AreEqual(stage, ReadStage());
 
             // SaveNow can run between the physics crossing and the next GPS update.
-            var file = System.IO.Path.Combine(profile.DirectoryPath, DeliveryRecovery.FileName);
-            string before = System.IO.File.ReadAllText(file);
+            job.agreedGrosz = 20000; // WORKING_VALUE repriced catalog
             var position = truck.transform.position;
             var other = graph.Tiles[graph.IndexOf(A)];
             truck.transform.position = new Vector3((float)(other.anchorX - streamer.AnchorX), 0,
                 (float)(other.anchorY - streamer.AnchorY));
             follower.SaveNow();
             truck.transform.position = position;
-            Assert.AreEqual(before, System.IO.File.ReadAllText(file), "old leg must not capture a different tile");
+            Assert.AreEqual(Game.Core.SaveVersionGate.Result.Allowed,
+                profile.Recovery.Inspect(profile.Id, out var detour, out _, out var terms));
+            Assert.AreEqual(A, detour.regionId);
+            Assert.IsTrue(terms.offRoute);
+            Assert.AreEqual(0, terms.leg);
+            Assert.AreEqual(10000, terms.grosz);
+            follower.SaveNow();
 
             var replacement = New("Loaded trailer").AddComponent<TrailerBody>();
             replacement.Initialize(vehicleData, CargoPreset.Cargo24t, truck.Model.MassProps.Mass);

@@ -11,6 +11,56 @@ namespace Game.Tests
 {
     public sealed class Petla07Tests
     {
+        // WORKING_VALUE synthetic terms. Reopen after marker, ledger, checkpoint and payment.
+        [TestCase(false, 0), TestCase(false, 1), TestCase(false, 2), TestCase(false, 3)]
+        [TestCase(true, 0), TestCase(true, 1), TestCase(true, 2), TestCase(true, 3)]
+        public void DispatchRestart(bool existing, int cut)
+        {
+            string root = Path.Combine(Application.temporaryCachePath, Guid.NewGuid().ToString("N"));
+            try
+            {
+                var settings = EconomySettings.Load(Path.Combine(root, "economy.json"));
+                var company = new CompanyProfile.Store(root, settings).Create("Test");
+                Guid Write(int step)
+                {
+                    if (step == 0) return Guid.Empty;
+                    var id = company.Ledger.Accept("job", 0m);
+                    if (step == 1) return id;
+                    var point = new DriveCheckpoint
+                    {
+                        version = DriveCheckpoint.CurrentVersion, regionId = "r", roadId = "job",
+                        tripId = id.ToString("N"), nextRegionId = "",
+                        trailer = new DriveCheckpoint.Member { north = -8 }
+                    };
+                    var terms = new DeliveryRecovery.Binding
+                    {
+                        profile = company.Id.ToString("N"), tractor = "a", trailer = "b",
+                        definition = "job", preset = "Cargo24t", grosz = 123
+                    };
+                    Assert.AreEqual(SaveVersionGate.Result.Allowed,
+                        company.Recovery.AutoSave(point, new DeliveryFlow(id, "job"), terms));
+                    if (step == 3) company.Ledger.ConfirmUnload(id, 1.23m);
+                    return id;
+                }
+                var previous = Write(existing ? 3 : 0);
+                File.WriteAllText(Path.Combine(company.DirectoryPath, "dispatch.active"), "");
+                var current = Write(cut);
+                for (int repeat = 0; repeat < 2; repeat++)
+                {
+                    company = new CompanyProfile.Store(root, settings).Active;
+                    var result = company.Recovery.Inspect(company.Id, out _, out var flow, out var terms);
+                    Assert.AreEqual(!existing && cut < 2 ? SaveVersionGate.Result.Missing : SaveVersionGate.Result.Allowed, result);
+                    Assert.AreEqual(cut < 2 ? previous : current, flow?.DeliveryId ?? Guid.Empty);
+                    if (flow != null) Assert.AreEqual(123, terms.grosz);
+                    if (cut == 1) Assert.AreEqual(DeliveryReceipt.Status.Abandoned,
+                        DeliveryReceipt.Find(company.Ledger.Read(), current).State);
+                    Assert.AreEqual((existing ? 1.23m : 0m) + (cut == 3 ? 1.23m : 0m), company.Balance);
+                }
+                if (cut != 2) Write(2);
+            }
+            finally { if (Directory.Exists(root)) Directory.Delete(root, true); }
+        }
+
         // WORKING_VALUE: synthetic checkpoint and price, no dependency on survey acceptance.
         [TestCase(false)]
         [TestCase(true)]
@@ -75,6 +125,28 @@ namespace Game.Tests
                 Assert.AreEqual(id, offers.Active.DeliveryId);
                 Assert.AreSame(reopened, offers.Profile);
                 Assert.AreEqual(1, reopened.Ledger.Read().Deliveries.Count);
+                if (paid) return;
+
+                // WORKING_VALUE: the catalog changed after acceptance.
+                const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.Instance |
+                    System.Reflection.BindingFlags.NonPublic;
+                typeof(NavStreamFollower).GetField("m_Resume", flags).SetValue(follower, adapter);
+                var dock = yard.AddComponent<DeliveryDockAdapter>();
+                typeof(DeliveryDockAdapter).GetField("navigation", flags).SetValue(dock, follower);
+                typeof(DeliveryDockAdapter).GetField("truck", flags).SetValue(dock, truck);
+                dock.Bind(store, new Game.UI.Navigation.NavTripData
+                {
+                    id = "job", cargoPreset = "Cargo24t", agreedGrosz = 999, surveyAccepted = true,
+                    dockYawMeasured = true, goalTile = "r", companyId = "client", gateId = "gate",
+                    dockX = 1, dockY = 1, dockWidthM = 4, dockLengthM = 17
+                });
+                var settlement = (RampSettlement)typeof(DeliveryDockAdapter).GetField("settlement", flags).GetValue(dock);
+                var area = new DockEnvelope.Footprint(1, 1, 0, 4, 17);
+                truck.Input.ParkingBrake = true;
+                gate.NextSequence(); // restored AtDock consumed sequence 1
+                var receipt = settlement.Confirm("r/client/gate", area, area, 0, 1).Value;
+                Assert.AreEqual(1.23m, receipt.Entry.Payment);
+                Assert.AreEqual(1.23m, reopened.Ledger.Read().Balance);
             }
             finally
             {

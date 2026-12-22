@@ -11,6 +11,7 @@ namespace Game.Gameplay
 {
     public sealed class DeliveryDockAdapter : MonoBehaviour
     {
+        string hint;
         NavStreamFollower navigation;
         VehicleBody truck;
         DeliveryFlow flow;
@@ -55,6 +56,7 @@ namespace Game.Gameplay
         {
             store = profiles;
             initialized = true;
+            hint = null;
             visible = false;
             view?.Hide();
             settlement = null;
@@ -79,17 +81,19 @@ namespace Game.Gameplay
                 if (asset != null) accepted = JsonUtility.FromJson<NavTripsData>(asset.text)?.Find(flow.DefinitionId);
             }
             if (accepted == null || accepted.id != flow.DefinitionId || !accepted.surveyAccepted ||
-                !accepted.dockYawMeasured || accepted.AgreedPln <= 0 ||
+                !accepted.dockYawMeasured ||
                 accepted.cargoPreset != navigation.Offers.CargoPreset ||
                 string.IsNullOrWhiteSpace(accepted.goalTile) || string.IsNullOrWhiteSpace(accepted.companyId) ||
                 string.IsNullOrWhiteSpace(accepted.gateId) || !(accepted.dockX > 0 && accepted.dockY > 0)) return;
 
+            decimal payment = navigation.AgreedPln ?? accepted.AgreedPln;
+            if (payment <= 0) return;
             region = accepted.goalTile;
             key = region + "/" + accepted.companyId + "/" + accepted.gateId;
             dock = new Footprint(accepted.dockX, accepted.dockY, accepted.dockYawRad,
                 accepted.dockWidthM, accepted.dockLengthM);
             settlement = new RampSettlement(profile.Ledger, navigation, truck, key,
-                accepted.companyId, accepted.AgreedPln);
+                accepted.companyId, payment);
         }
 
         void LateUpdate()
@@ -98,10 +102,36 @@ namespace Game.Gameplay
             if (!initialized || flow != navigation.Offers?.Active || (store != null && profile != store.Active))
                 Bind(store, null);
             if (settlement == null) return;
-            bool ready = Observe(out var box) && settlement.CanConfirm(key, dock, box, 0);
-            if (ready == visible) return;
+            if (settlement.PaidReceipt.HasValue)
+            {
+                if ((store ?? navigation.Companies)?.Active?.Id != profile.Id) return;
+                Finish(settlement.FinishPaidUnload());
+                return;
+            }
+            if (!Observe(out var box))
+            {
+                Present(false, null);
+                return;
+            }
+            bool ready = settlement.CanConfirm(key, dock, box, 0);
+            Present(ready, ready ? null : settlement.Evaluate(key, dock, box, 0) switch
+            {
+                UnloadGate.Result.OutsideEnvelope when Math.Cos(box.Yaw - dock.Yaw) <= 0 =>
+                    "Ustaw naczepę tyłem do rampy.",
+                UnloadGate.Result.OutsideEnvelope => "Ustaw całą naczepę w polu rozładunku.",
+                UnloadGate.Result.Moving => "Zatrzymaj ciągnik i naczepę.",
+                UnloadGate.Result.ParkingBrakeReleased => "Włącz hamulec postojowy.",
+                _ => "Podłącz naczepę z ładunkiem tego kursu."
+            });
+        }
+
+        void Present(bool ready, string reason)
+        {
+            if (ready == visible && hint == reason) return;
             visible = ready;
+            hint = reason;
             if (ready) (view ??= new DeliveryReceiptView(Confirm)).ShowReady();
+            else if (reason != null) (view ??= new DeliveryReceiptView(Confirm)).ShowReason(reason);
             else view?.Hide();
         }
 
@@ -127,14 +157,27 @@ namespace Game.Gameplay
                 (float)((rear + front) / 2));
             box = new Footprint(world.AnchorX + center.x, world.AnchorY + center.z,
                 Math.Atan2(forward.x, forward.z), right - left, front - rear);
-            return DockEnvelope.Fits(dock, box, 0);
+            // WORKING_VALUE: limit maneuver hints to the immediate vicinity of the dock.
+            double radius = dock.Length + box.Length;
+            double dx = dock.X - box.X, dz = dock.Z - box.Z;
+            return dx * dx + dz * dz <= radius * radius;
         }
 
         void Confirm()
         {
             if (!visible || settlement == null || Active?.Id != profile.Id || !Observe(out var box)) return;
             var result = settlement.Confirm(key, dock, box, 0, Time.timeAsDouble);
-            if (!result.HasValue) return;
+            Finish(result);
+        }
+
+        void Finish(RampSettlement.Receipt? result)
+        {
+            if (!result.HasValue)
+            {
+                if (settlement.PaidReceipt.HasValue)
+                    Present(false, "Zapłacono. Zatrzymaj zestaw z podłączoną naczepą.");
+                return;
+            }
             visible = false;
             settlement = null;
             Show(result.Value.Entry);
