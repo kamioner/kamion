@@ -1,7 +1,7 @@
 ## grok-kod-audio-s25 · PlayOneShot przy volume=0
 
-- P1: źródła one-shot w `EngineAudio.MakeSource` i `TruckAudioController.Source` miały `volume = 0`. Unity 6000.3 `PlayOneShot` skaluje `AudioSource.volume`, więc start/stop, lift-off turbo, pneumatyka, kierunkowskazy i stukot naczepy były nieme. Poprawka: pętle zostają na 0, one-shoty startują z 1. Test offline: `tests/audio/test_oneshot_source_volume.py` **5 passed**. Odsłuch / PlayMode: `UNVERIFIED` (bez Unity).
-- NASTĘPNY KROK: dokończyć przegląd pauzy/regionu i zapisać `artifacts/grok-kod-audio-s25/WYNIKI.md`.
+- P1 naprawione w `caf0131605`: źródła one-shot startują z głośnością 1, pętle zostają na 0. Test offline **5 passed**. Raport: `artifacts/grok-kod-audio-s25/WYNIKI.md`. Odsłuch / PlayMode / visual-qa: `UNVERIFIED`.
+- NASTĘPNY KROK dla lidera: `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\grok-kod-audio-s25\WYNIKI.md`
 
 ## grok-sterownik-ronda-s25 · Zjazd automatu na rondzie dw678-01
 
