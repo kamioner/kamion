@@ -9248,3 +9248,5 @@ Porosły High 1994367 -> 1994992, Low 961764 -> 961788, drogi 51 -> 46, szwy FAI
 Następnie: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-kafle-przebudowa12-s25\run.ps1 bialystok-starosielce-zachod
 bialystok-starosielce-zachod High 2305633 -> 2305431, Low 797855 -> 797378, drogi 33 -> 33, szwy FAIL 2 -> 0, HOLD=False.
 Nastepnie: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-kafle-przebudowa12-s25\run.ps1 bialystok-industrial-c
+Industrial-C: blokada zapisu specyfikacji wiaduktu do generated, przekierowano spec_path poza repo.
+Następnie: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-kafle-przebudowa12-s25\run.ps1 bialystok-industrial-c
