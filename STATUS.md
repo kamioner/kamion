@@ -9221,3 +9221,6 @@ Dalej: Get-Content "$HOME/Documents/Claude/kamion/artifacts/codex-ktl-q9-odbior-
 
 Q10-01 | B-05 test konstruktora i Load. export_batch.validate_export wymaga bytes i generator w każdym wpisie. Q9 4b45b36a30 started.
 Dalej: git grep -n 'manifest.json' -- tests/ktl game/Assets/_Project/Tests
+
+Q10-01 | Próba offline przed Q9, B-01/02/03/05 24 RED, 6 PASS w NUnit. Log artifacts/codex-ktl-q10-01-s25/before.txt.
+Dalej: pwsh tests/ktl/Q10FixOffline.ps1
