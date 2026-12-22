@@ -1,3 +1,13 @@
+## helium-przeglad-szerokosci-s25 · Przegląd zwężenia dróg BDOT (`4f3ce6b433`)
+
+- **Werdykt: POPRAWIĆ** (nie scalać w obecnej formie). Przegląd gałęzi `helium-budynki-na-jezdni-s25` (`4f3ce6b433`) bez Unity, bez pełnego `build_world`, bez zmian kodu runtime (`tools/worldgen/roads/network.py` przywrócony do `HEAD`), `ProjectSettings/`, `Packages/`, `.asmdef` ani `HANDOVER.md`.
+- **Trasy i doki 5 czynnych ofert (33 kafle, 570 unik. odcinków):** **0 zmienionych** na trasach, `route_start.json` i w promieniu `≤ 80 m` od `pickup`/`goal`/`dock` (najbliższy `118,8 m`). **13 zmienionych bocznych ramion** na węzłach tras (`unclassified` 9, `service` 3, `residential` 1 w `dw671-jezewo-01/02/03`, `dw669-bacieczki` — geometria skrzyżowań `UNVERIFIED`).
+- **Problemy do poprawy:** (1) `lanes=2` przy `w=3,50–4,79 m` (`lw=1,75–2,395 m`, sprzeczne z PTB2022 § 17; naczepa `2,55 m` wystaje `0,275–0,400 m` poza krawężnik), brak filtra na 24 anomalie `bw=2,0 m` i 2 ciche zmiany `bw=4,8 m` bez `provenance` (łącznie **1 605**, nie 1 603); (2) **`seam_taper` nie łata mieszanego wdrożenia** — symulacja `plan_pair` daje `taper=NONE` dla 50 szwów z 13 nieprzebudowanymi sąsiadami (twardy skok `0,5–2,0 m`, max **2,0 m** ×8; w `d67-full`: `dk65-02` i `bialystok-krywlany`); (3) **`test_export_is_deterministic` FAIL** (`0_0`: `7dd4a0f4…` vs `4ac69020…`, 3 288,51 s).
+- **Testy budżetowe PO zmianie (`wgpy.cmd`, osobno):** `test_budget_0221` + `test_world_v31` + `test_hero_bridge` **43 passed** (12,69 s); `test_typology_0238` **34 passed** (127,18 s).
+- **Przesunięcia osi OSM vs BDOT10k na trasach 5 ofert** (566/570 odc., 9 375 stacji co 10 m): mediana `0,44 m`, p95 `1,88 m`, p99 `2,63 m`, max `5,92 m` (`dw669-wiadukt w228792160`).
+- Raport: `artifacts/helium-przeglad-szerokosci-s25/WYNIKI.md` (worktree + główne `artifacts/`).
+- NASTĘPNY KROK dla lidera: `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\helium-przeglad-szerokosci-s25\WYNIKI.md`
+
 ## helium-lampy-halo-s25 · Poświata lamp poza listami LOD (ZC05-A)
 
 - Sprawdzono `git log` i `potwierdzone.tsv` (ZC05-A = `POTWIERDZONE`, nikt nie naprawiał). Potwierdzono w kodzie: `TruckLampHaloBuilder.Attach` tworzy `LampHalo` jako dziecko renderera LOD0 po zapisaniu `rig.exteriorLods` (`TruckAssetBuilder.cs:1051`→`:1074`) i `rig.lods` (`TrailerAssetBuilder.cs:381`→`:431`); rigi przełączają i przekazują do `LODGroup` tylko listowane renderery, więc przy `cull` halo zostawało włączone.
