@@ -9420,3 +9420,5 @@ Baza 1de3aea930. Porównano audyty, historię scaleń i punkty wejścia kursu. B
 Następnie `rg -n 'Save|Restore' game/Assets/_Project/Gameplay/DeliveryResumeAdapter.cs`
 Zweryfikowano katalog, zapisy, KTL, rozmiar i ścieżkę publikacji. Spisano ustalenia.
 Następnie `git diff --check HEAD~1 HEAD` i kontrola raportu.
+Audyt zakończony. 18 ustaleń, 5 pozytywów, 10 kroków. Bez zmian gry.
+Następnie lider może odczytać raport poleceniem `git show codex-audyt-astra-s25:artifacts/codex-audyt-astra-s25/WYNIKI.md`.

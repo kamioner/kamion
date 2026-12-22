@@ -26,3 +26,30 @@ Baza Git 1de3aea930 na codex-audyt-astra-s25. Audyt statyczny wybranych ścieże
 16. **P2 • Testowane mechaniki bez widocznego wywołania. Sprawdzone statycznie.** G/PayoutConcentration.cs:21 oraz G/MidnightSettlement.cs:6 mają użycia w Tests/EditMode/B1311Tests.cs:21 i Wave26B704Tests.cs:34,55. Wyszukanie nazw w produkcyjnych C# nie wykazało klientów poza definicjami. Nie liczyć ich jako funkcji gracza. Wstrzymać podobne zlecenia do wskazania konkretnego ekranu lub zdarzenia.
 17. **P2 • Test kanałów nie dowodzi resetu. Kod.** Tests/EditMode/BusLimiterTests.cs:83–90 kończy się Assert.Pass po wywołaniach. Wykrywa wyjątek, przepuści też pustą implementację tej ścieżki. Porównać próbki po zmianie kanałów ze świeżym limiterem i sprawdzić brak starego sygnału.
 18. **P2 • Nie mylić testów dostawcy z odczytem w grze. Kod.** World/Runtime/Procedural/KtlProvider.cs:91–113 otwiera strumień, jedyna znaleziona jawna konstrukcja poza testami to KtlContractProbes.cs:75. Windows używa W:1827–1839 i World/Runtime/Streaming/KtlPackage.cs:63–69. Testować zły manifest, anulowanie i aktywację na tej ścieżce. Wstrzymać optymalizację nieużywanego dostawcy.
+
+## Co zostało z audytów Codex i Helium • pięć rzeczy zrobionych dobrze
+
+Porównałem WYNIKI.md obu audytów oraz sześciu zleceń fix z historią i obecną implementacją. Nie potwierdziłem powrotu konkretnej usuniętej usterki. Nadal powstają mechaniki używane tylko w testach (pkt 16), mimo faktycznej archiwizacji K-02 w c7715fe899, np. przeniesienia ApiaryBackhaul.cs z meta do archive/gameplay-s25. Problemy otwarte to m.in. drugi punkt DK65, rozmiar i odbiór praw. Wyniki dawnych testów nie są wynikami tej rewizji.
+
+1. **Trwałość pieniędzy.** Po 5b04db623f G/DeliveryLedger.cs:141–146,168–175,201–205,266–285 wykrywa duplikat wypłaty, kontroluje CRC i odświeża kopię po rozliczeniu. G/DeliveryRecovery.cs:99–101 uznaje pokwitowanie za rozstrzygające. Core/Settings/UserJson.cs:114 odrzuca zduplikowany klucz, PcSettingsStore.cs:165–168 blokuje zapis.
+2. **Bezpieczeństwo fizyki.** Vehicle/Physics/CombinationModel.cs:100–127 sprawdza prędkości obu ciał i względną. Vehicle/Runtime/UnityGroundQuery.cs:86–91 ogranicza pamięć podręczną. Po 85ffcb1329 TrailerBody.cs:76 wywołuje Vehicle/Physics/TrailerModel.cs:151 po przesunięciu początku świata.
+3. **KTL sprawdza dane przed użyciem.** Po ff69e38a9c World/Runtime/Streaming/KtlReader.cs:69–80 ogranicza długość przed alokacją. W:1881–1888,1926–1934 wymaga fabryki, właściwego środka, geometrii i kolizji. Dawna atrapa nie jest ścieżką zastępczą. Zgodność całego eksportu i czasy q9 UNVERIFIED.
+4. **Infrastruktura.** Po 1ffcf48bb2 scripts/cli-jobs/start-job.ps1:21 przerywa po błędzie worktree. tools/controls-runner/Tests/UnityShim.cs:45–53 zawiera brakujące typy i interpolację. tools/nav-runner/Tests/GraphQualityTests.cs:19–29 rozdziela dawne 22 krawędzie na 17 zakazów i 5 dojazdów docelowych oraz sprawdza konkretne krawędzie. To kontrola znaczenia danych.
+5. **Rozliczalność zasobów.** Po 63640df6ba docs/LICENSES.md:260–676 zawiera rejestr. Niezależne liczenie git ls-files game/Assets dało 398 WAV/OGG, zgodnie z liczbą w rejestrze. Zgodność wszystkich skrótów UNVERIFIED. Po 007b00d06e zachowano rozbicie pomiaru #12, użyte w pkt 5–6.
+
+## Plan dla lidera • kolejność
+
+1. Zamrozić SHA, listę regionów i profil testowy. Wstrzymać nowe mechaniki bez wywołania, kolejne pełne importy oraz równoległe obciążanie maszyny podczas pomiaru (HANDOVER.md:532–534).
+2. Odtworzyć przerwanie przyjęcia i zabezpieczyć odzyskanie firmy. Sprawdzić również zmianę ceny i odmowę zdjęcia ładunku.
+3. Przygotować mały player Windows z launcherem pętli, trasą tam i z powrotem oraz jawną listą wymaganych scen.
+4. Przejechać ręcznie oba kierunki, wznowić w połowie, rozładować, sprawdzić pojedynczą wypłatę po kolejnym restarcie i przyjąć następny kurs.
+5. Porównać automat z ręcznym przejazdem dw678-01. Oddzielnie domknąć pomiar DK65 na śladach kół.
+6. Dodać przyczyny odmowy przy rampie i informację o ostatnim zapisie. Przetestować objazd, głos GPS i zmianę kanałów.
+7. Na tej samej próbce porównać tekstury lokalne i wspólne, potem siatki. Zapisać rozmiary instalacji i czas importu.
+8. Powtórzyć przejazd na wariancie KTL z potwierdzeniem źródła kafli, zimnym startem, powtórką, pomiarem klatek i kontrolą kolizji.
+9. Wybrać najmniejszy zakres spełniający 25 GB. Dopiero wtedy zlecić import #13, testy budżetowe, kontrolę High clear/overcast i pomiar rozpakowanej paczki.
+10. Przed publikacją zatwierdzić audio, dane mieszane, archiwum ODbL i informacje w grze dla dokładnych hashy paczki. Sprawdzić zawartość na czystej instalacji.
+
+## Bilans
+
+Przed i po audycie brak zmian gry, danych, konfiguracji i testów. Liczba zatwierdzonych ofert 5/13 → 5/13 (UI/Navigation/NavTrip.cs:76), plików audio 398 → 398. Zmiana wydajności i wielkości #13 UNVERIFIED. Zmienione wyłącznie STATUS.md i ten raport. Dowody historyczne A/codex-audyt-fix-pomiar-s25/metrics.json oraz A/codex-audyt-fix-dk65-s25/seam_z_310634008.log. Raport zapisano w artifacts własnego worktree ze względu na zakaz pisania poza nim.
