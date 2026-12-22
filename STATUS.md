@@ -9432,3 +9432,6 @@ Następny krok: dotnet --list-sdks
 
 codex-zapis-kursu-naprawa-s25 — Weryfikacja właściciela, ponowne sprzęgnięcie po wypłacie, 16 odczytów i migracja księgi v1–v3 w .NET.
 Następny krok: Get-Content game/Assets/_Project/Tests/PlayMode/Petla07Tests.cs
+
+codex-zapis-kursu-naprawa-s25 — Test stawki po wznowieniu i wskazówka dla naczepy ustawionej przodem.
+Następny krok: git diff --check 3a610a9659 HEAD

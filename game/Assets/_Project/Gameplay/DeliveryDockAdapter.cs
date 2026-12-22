@@ -11,6 +11,7 @@ namespace Game.Gameplay
 {
     public sealed class DeliveryDockAdapter : MonoBehaviour
     {
+        string hint;
         NavStreamFollower navigation;
         VehicleBody truck;
         DeliveryFlow flow;
@@ -20,7 +21,6 @@ namespace Game.Gameplay
         Footprint dock;
         string region, key;
         bool initialized, visible;
-        string hint;
         CompanyProfile.Store store;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -81,17 +81,19 @@ namespace Game.Gameplay
                 if (asset != null) accepted = JsonUtility.FromJson<NavTripsData>(asset.text)?.Find(flow.DefinitionId);
             }
             if (accepted == null || accepted.id != flow.DefinitionId || !accepted.surveyAccepted ||
-                !accepted.dockYawMeasured || (navigation.AgreedPln ?? accepted.AgreedPln) <= 0 ||
+                !accepted.dockYawMeasured ||
                 accepted.cargoPreset != navigation.Offers.CargoPreset ||
                 string.IsNullOrWhiteSpace(accepted.goalTile) || string.IsNullOrWhiteSpace(accepted.companyId) ||
                 string.IsNullOrWhiteSpace(accepted.gateId) || !(accepted.dockX > 0 && accepted.dockY > 0)) return;
 
+            decimal payment = navigation.AgreedPln ?? accepted.AgreedPln;
+            if (payment <= 0) return;
             region = accepted.goalTile;
             key = region + "/" + accepted.companyId + "/" + accepted.gateId;
             dock = new Footprint(accepted.dockX, accepted.dockY, accepted.dockYawRad,
                 accepted.dockWidthM, accepted.dockLengthM);
             settlement = new RampSettlement(profile.Ledger, navigation, truck, key,
-                accepted.companyId, navigation.AgreedPln ?? accepted.AgreedPln);
+                accepted.companyId, payment);
         }
 
         void LateUpdate()
@@ -114,6 +116,8 @@ namespace Game.Gameplay
             bool ready = settlement.CanConfirm(key, dock, box, 0);
             Present(ready, ready ? null : settlement.Evaluate(key, dock, box, 0) switch
             {
+                UnloadGate.Result.OutsideEnvelope when Math.Cos(box.Yaw - dock.Yaw) <= 0 =>
+                    "Ustaw naczepę tyłem do rampy.",
                 UnloadGate.Result.OutsideEnvelope => "Ustaw całą naczepę w polu rozładunku.",
                 UnloadGate.Result.Moving => "Zatrzymaj ciągnik i naczepę.",
                 UnloadGate.Result.ParkingBrakeReleased => "Włącz hamulec postojowy.",

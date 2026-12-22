@@ -125,6 +125,28 @@ namespace Game.Tests
                 Assert.AreEqual(id, offers.Active.DeliveryId);
                 Assert.AreSame(reopened, offers.Profile);
                 Assert.AreEqual(1, reopened.Ledger.Read().Deliveries.Count);
+                if (paid) return;
+
+                // WORKING_VALUE: the catalog changed after acceptance.
+                const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.Instance |
+                    System.Reflection.BindingFlags.NonPublic;
+                typeof(NavStreamFollower).GetField("m_Resume", flags).SetValue(follower, adapter);
+                var dock = yard.AddComponent<DeliveryDockAdapter>();
+                typeof(DeliveryDockAdapter).GetField("navigation", flags).SetValue(dock, follower);
+                typeof(DeliveryDockAdapter).GetField("truck", flags).SetValue(dock, truck);
+                dock.Bind(store, new Game.UI.Navigation.NavTripData
+                {
+                    id = "job", cargoPreset = "Cargo24t", agreedGrosz = 999, surveyAccepted = true,
+                    dockYawMeasured = true, goalTile = "r", companyId = "client", gateId = "gate",
+                    dockX = 1, dockY = 1, dockWidthM = 4, dockLengthM = 17
+                });
+                var settlement = (RampSettlement)typeof(DeliveryDockAdapter).GetField("settlement", flags).GetValue(dock);
+                var area = new DockEnvelope.Footprint(1, 1, 0, 4, 17);
+                truck.Input.ParkingBrake = true;
+                gate.NextSequence(); // restored AtDock consumed sequence 1
+                var receipt = settlement.Confirm("r/client/gate", area, area, 0, 1).Value;
+                Assert.AreEqual(1.23m, receipt.Entry.Payment);
+                Assert.AreEqual(1.23m, reopened.Ledger.Read().Balance);
             }
             finally
             {
