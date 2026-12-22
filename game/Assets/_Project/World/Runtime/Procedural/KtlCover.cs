@@ -141,19 +141,21 @@ namespace TileLab
         const string CanopyFile = "forest_canopy_mixed.png";
         const int Repeat = 24;
         static Color32[] canopy;
+        static Color32[] DecodeCanopy(byte[] bytes)
+        {
+            Require(bytes.Length==Repeat*Repeat*4);
+            var colors=new Color32[Repeat*Repeat];
+            for(int i=0;i<colors.Length;i++)
+                colors[i]=new Color32(bytes[4*i],bytes[4*i+1],bytes[4*i+2],255);
+            return colors;
+        }
+
         internal static Color32[] Canopy()
         {
             if (canopy != null) return canopy;
             string path=Path.Combine(Vegetation,CanopyFile);
             if (!Application.isEditor && File.Exists(path+".rgba"))
-            {
-                var bytes=File.ReadAllBytes(path+".rgba");
-                Require(bytes.Length==Repeat*Repeat*4);
-                var colors=new Color32[Repeat*Repeat];
-                for(int i=0;i<colors.Length;i++)
-                    colors[i]=new Color32(bytes[4*i],bytes[4*i+1],bytes[4*i+2],bytes[4*i+3]);
-                return canopy=colors;
-            }
+                return canopy=DecodeCanopy(File.ReadAllBytes(path+".rgba"));
             if (!File.Exists(path)) return null;
             var tex=new Texture2D(2,2,TextureFormat.RGBA32,true);
             try
@@ -255,9 +257,13 @@ namespace TileLab
                 {
                     Put(j, j);
                     Put(Side*(Side-1)+j,Side+j);
-                    if(j==0 || j==Side-1) continue;
-                    Put(j*Side,2*Side+j);
-                    Put(j*Side+Side-1,3*Side+j);
+                    // Horizontal wins only if it actually supplied a sample.
+                    bool corner=j==0 || j==Side-1;
+                    int row=j==0 ? 0 : Side;
+                    if(!corner || edge[row].a==0)
+                        Put(j*Side,2*Side+j);
+                    if(!corner || edge[row+Side-1].a==0)
+                        Put(j*Side+Side-1,3*Side+j);
                 }
             }
         }
@@ -298,14 +304,23 @@ namespace TileLab
             foreach(var go in scene.GetRootGameObjects())
                 if(go.TryGetComponent<Game.World.WorldRegionRoot>(out var root) && root.regionId==neighbourId)
                 {
-                    foreach(var _ in BindCollision(root)) {}
+                    pendingCollision?.Dispose();
+                    pendingCollision=BindCollision(root).GetEnumerator();
                     BindTerrain(root);
                     break;
                 }
         }
 
-        readonly List<(MeshRenderer renderer,Material original)> sceneLayers=new();
-        Material sceneCopy;
+        IEnumerator<Material> pendingCollision;
+        void Update()
+        {
+            if(pendingCollision==null || pendingCollision.MoveNext()) return;
+            pendingCollision.Dispose();
+            pendingCollision=null;
+        }
+
+        readonly List<(MeshRenderer renderer,Material original,Material projection)> sceneLayers=new();
+        readonly Dictionary<Material,Material> projections=new();
 
         static Vector4 EdgeProjection(bool north,bool scene) => scene
             ? (north ? new Vector4(-1,0,0,0) : new Vector4(0,-1,0,0))
@@ -316,10 +331,10 @@ namespace TileLab
         void RestoreLayers()
         {
             foreach(var layer in sceneLayers)
-                if(layer.renderer && layer.renderer.sharedMaterial==sceneCopy) layer.renderer.sharedMaterial=layer.original;
+                if(layer.renderer && layer.renderer.sharedMaterial==layer.projection) layer.renderer.sharedMaterial=layer.original;
             sceneLayers.Clear();
-            if(sceneCopy) Release(sceneCopy);
-            sceneCopy=null;
+            foreach(var copy in projections.Values) if(copy) Release(copy);
+            projections.Clear();
         }
 
         void BindTerrain(Game.World.WorldRegionRoot root)
@@ -336,20 +351,23 @@ namespace TileLab
                     !(source.HasProperty("_GroundMasks") && source.GetFloat("_GroundMasks")>.5f)) continue;
                 // Different LODs can hold distinct instances of the same ground
                 // material. Bind one projection and restore each original on unload.
-                if(!sceneCopy)
+                if(projections.Count==0)
                 {
                     seamMaterial.shader=source.shader;
                     seamMaterial.CopyPropertiesFromMaterial(source);
                     seamMaterial.SetTexture("_KtlCover",seamCover);
                     seamMaterial.SetTexture("_KtlMasks",seamMasks);
                     seamMaterial.SetVector("_KtlEdge",EdgeProjection(northEdge,false));
+                }
+                if(!projections.TryGetValue(source,out var sceneCopy))
+                {
                     sceneCopy=new Material(source);
+                    projections.Add(source,sceneCopy);
                     if(northEdge) sceneCopy.SetVector("_KtlGrade",CrossingGrade);
                     sceneCopy.SetTexture("_KtlMasks",seamMasks);
                     sceneCopy.SetVector("_KtlEdge",EdgeProjection(northEdge,true));
                 }
-                if(source.shader!=sceneCopy.shader) continue;
-                sceneLayers.Add((renderer,source));
+                sceneLayers.Add((renderer,source,sceneCopy));
                 renderer.sharedMaterial=sceneCopy;
             }
         }

@@ -42,7 +42,7 @@ namespace Game.Tests
                     source.SetFloat("_TileSize",7);
                 }
                 var group=host.AddComponent<LODGroup>();
-                var alternate=new Material(source);
+                var alternate=new Material(source) { renderQueue=2111 };
                 var levels=new LOD[4];
                 for(int l=0;l<levels.Length;l++)
                 {
@@ -91,6 +91,7 @@ namespace Game.Tests
                                 yield return null;
                                 var scene=levels[l].renderers[0].sharedMaterial;
                                 Assert.AreSame(source.shader,mat.shader);
+                                Assert.AreEqual(l==0 ? source.renderQueue : alternate.renderQueue,scene.renderQueue);
                                 Assert.AreEqual(north ? new Vector4(-723,116.08f,10,24) : Vector4.zero,
                                     scene.GetVector("_KtlGrade"));
                                 Assert.AreEqual(Vector4.zero,mat.GetVector("_KtlGrade"));

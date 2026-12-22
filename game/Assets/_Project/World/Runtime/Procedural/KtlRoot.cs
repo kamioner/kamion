@@ -83,6 +83,8 @@ namespace TileLab
         void OnDestroy()
         {
             if(neighbourId!=null) UnityEngine.SceneManagement.SceneManager.sceneLoaded-=OnRegionLoaded;
+            pendingCollision?.Dispose();
+            pendingCollision=null;
             RestoreCollision();
             RestoreLayers();
             contact?.Dispose();
@@ -165,14 +167,29 @@ namespace TileLab
                 Require(grids==1);
                 Terrain(terrain,stop);
                 stop.ThrowIfCancellationRequested();
-                cover=Section(tile,3,out faces);
-                eastCm=tile.Info.EastCm;
-                northCm=tile.Info.NorthCm;
-                using var roads=Section(tile,1,out edges);
-                axes=Arr(Json(roads,"GRF1")["edges"]);
-                Require(axes.Count==edges);
-                buildings=Section(tile,2,out houses);
-                points=Section(tile,5,out instances);
+                try
+                {
+                    cover=Section(tile,3,out faces);
+                    eastCm=tile.Info.EastCm;
+                    northCm=tile.Info.NorthCm;
+                    using var roads=Section(tile,1,out edges);
+                    axes=Arr(Json(roads,"GRF1")["edges"]);
+                    Require(axes.Count==edges);
+                    buildings=Section(tile,2,out houses);
+                    points=Section(tile,5,out instances);
+                }
+                catch
+                {
+                    ReleaseReaders();
+                    throw;
+                }
+            }
+
+            public void ReleaseReaders()
+            {
+                cover?.Dispose();
+                buildings?.Dispose();
+                points?.Dispose();
             }
 
             // Unique north-to-south nodes, including both faces of each shared border (heights.py).
@@ -262,23 +279,33 @@ namespace TileLab
         {
             using var stop=new CancellationTokenSource();
             var token=stop.Token;
+            // Resolve Unity paths on the main thread. The player bake is plain RGBA.
+            string bake=!Application.isEditor && canopy==null
+                ? Path.Combine(Vegetation,CanopyFile+".rgba") : null;
             var decode=Task.Run(()=>{
+                if(bake!=null && File.Exists(bake))
+                    Interlocked.CompareExchange(ref canopy,DecodeCanopy(File.ReadAllBytes(bake)),null);
 #if ENABLE_MONO && !UNITY_EDITOR
                 CompilePublishers();
 #endif
                 return new Prepared(id,bytes,token);
             },token);
+            bool handedOff=false;
             try
             {
                 while (!decode.IsCompleted) yield return null;
                 using var stages=PublishTile(id,decode.GetAwaiter().GetResult(),true);
+                handedOff=true;
                 while (stages.MoveNext()) yield return stages.Current;
             }
             finally
             {
                 stop.Cancel();
-                if (!decode.IsCompletedSuccessfully)
-                    _=decode.ContinueWith(t=>{ _=t.Exception; }, TaskScheduler.Default);
+                if (!handedOff)
+                    _=decode.ContinueWith(t=>{
+                        if(t.IsCompletedSuccessfully) t.Result.ReleaseReaders();
+                        else _=t.Exception;
+                    }, TaskScheduler.Default);
             }
         }
 
@@ -351,11 +378,7 @@ namespace TileLab
             }
             finally
             {
-                owner.AfterWorker(()=>{
-                    input.cover.Dispose();
-                    input.buildings.Dispose();
-                    input.points.Dispose();
-                });
+                owner.AfterWorker(input.ReleaseReaders);
                 if (!transferred)
                 {
                     owner.OnDestroy();
