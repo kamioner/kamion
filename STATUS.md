@@ -9466,3 +9466,5 @@ codex-ktl-q10-odbior-s25 | Izolowane Q10 9e4b5acf66: cztery przejazdy, 25 publik
 Dalej: & ./artifacts/codex-ktl-q10-odbior-s25/matrix.ps1 p1,c1,p23,c2,c3,p4,c4,p56,c5,c6
 codex-ktl-q10-odbior-s25 | Pary 01–04 + rodzic 05/06 zakończone. Izolator poprawiony na git diff --no-renames dla dawnej ścieżki Q10Water. Wszystkie sloty zwolnione.
 Dalej: & ./artifacts/codex-ktl-q10-odbior-s25/matrix.ps1 c5,c6
+codex-ktl-q10-odbior-s25 | Karty 05/06 trzy cykle każda, wszystkie 10 prób kart i rodziców zakończone. Pokrycie pamięci przy osobnym odtwarzaniu / zwalnianiu kafli. Do sprawdzenia pełny przejazd ze streamingiem.
+Dalej: scripts/cli-jobs/wgpy.cmd -m pytest -q tests/ktl/test_q10fix.py
