@@ -9375,3 +9375,9 @@ Dalej w Q10-odbior po zajęciu slotu: pwsh scripts/test.ps1 -Platform PlayMode -
 
 helium-ktl-manifest-s25 | Audyt 4136/4136 kafli F:\kamion-archiwum\ktl-podlasie (2,968 GiB, SHA-256 + CRC32 + nagłówki + reguły KtlCatalog.cs/KtlPackage.cs). 4129 generator=2 OK; dokładnie 7 bez pola generator miało header.generator_version=1 i IDX1.generator=1 (077-093, 078-120, 081-119, 086-099, 086-115, 086-116, 105-107). Kopia zapasowa manifest.json.bak-pre-helium-ktl-manifest-s25-20261222 obok (SHA-256 zgodny). Atomowo uzupełniono generator=1 z nagłówka pliku (bez wpisywania 2), lista reexport-gen1.txt + audit-summary.json + WYNIKI.md w artifacts/helium-ktl-manifest-s25/. Regresje tests/gis/test_ktl_export.py: 18 passed in 3.27s; testy budżetowe GIS: 77 passed in 85.24s. Dekompresja LZ4 4129 kafli gen=2 i testy Unity: UNVERIFIED.
 Dalej (lider): cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ktl/export_batch.py --list-file artifacts/helium-ktl-manifest-s25/reexport-gen1.txt --out F:\kamion-archiwum\ktl-podlasie
+
+Q10-06 | Merge main 25c827f8e4. Q10-01 exit=0 04:04:13, c4187a228c w HEAD. Skraj, podszyt i osadzenie pni w Q10Forest; offline ALL PASS, Roslyn OK, GIS 77/77. Unity/PNG/pamięć UNVERIFIED.
+Dalej: pwsh tests/ktl/Q10ForestOffline.ps1; Get-Content artifacts/grok-ktl-q10-06-s25/WYNIKI.md
+
+Q10-06 | Wypełnienie kraty Visit 4,5 m przed liczeniem skraju; kołnierz tylko przy zachowanym pniu; maska drogi. Offline ALL PASS (w tym fałszywy skraj kraty i styk), Roslyn OK, GIS 77/77 w 63.97s. Unity/PNG/pamięć UNVERIFIED.
+Dalej: git log -1 --oneline; pwsh tests/ktl/Q10ForestOffline.ps1
