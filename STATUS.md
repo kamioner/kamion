@@ -9346,3 +9346,5 @@ Q10-04 baza 0133029006. exit=0 Q10-01, c4187a228c i raport 420d0223d0 w merge 5a
 Następny krok: Get-Content game/Assets/_Project/World/Runtime/Procedural/BuildingJobs.cs
 Q10-04 generator BC1 3 × 174776 B i PTZB 2013, 40+44 dopuszczalne kombinacje budynku i wariantu. Odtworzenie: scripts/cli-jobs/wgpy.cmd tools/worldgen/ktl/Q10Village.py
 Następny krok: Get-Content game/Assets/_Project/World/Runtime/Procedural/KtlBuildings.cs
+Q10-04 publikacja per rekord z UV, próg i dojście, diagnostyka Editor. Roslyn player/editor OK.
+Następny krok: scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
