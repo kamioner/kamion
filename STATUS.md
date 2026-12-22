@@ -9535,3 +9535,6 @@ DW669. 8 szwów bez FAIL i uwag, budżety 77/77. 3bf04b4aab nadal poza main.
 Następny krok — git diff main 3bf04b4aab -- game/Assets/_Project/World/Runtime/Streaming/EdgeClosureRules.cs
 DW669. Wstrzymano publikację i player do integracji ronda i rozstrzygnięcia 38 linii różnicy Wiaduktu. SHA 560/560, wejścia 9/12 → 12/12, raport artifacts/codex-dw669-publikacja-s25/WYNIKI.md.
 Następny krok — git diff main codex-petla-odbior3-s25 -- Data/Regions/dw669-wiadukt/overrides.yaml game/Assets/_Project/World/Runtime/Streaming/EdgeClosureRules.cs
+
+## codex-przeglad-szerokosci3-s25 — 1
+Baza 68a21252b8, kandydat 688da350fc. Czytnik traci powtarzające się wpisy bez xy. Kontrola dk65-03 pod heavy. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-przeglad-szerokosci3-s25\build.py przed
