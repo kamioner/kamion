@@ -9230,3 +9230,7 @@ Następny krok: Get-Content ../../../artifacts/codex-ktl-q10-01-s25/cli.status -
 ## codex-petla-odbior2-s25
 97e43c4d3f Win64 EditMode 2969/3182, 23 błędy. PlayMode 662/760, 43 błędy i 5 nierozstrzygniętych.
 Następny krok: git diff 384f102872 2895cdad30 -- game/Assets/_Project/Gameplay/DeliveryLedger.cs
+
+## codex-petla-odbior2-s25
+Przywrócono konstruktor Delivery i postęp zwykłego GPS. Porzucenie kończy zapis na księdze, bez wtórnego zapisu pozycji.
+Następny krok: dotnet test tools/loop-runner/Tests --filter FullyQualifiedName~PetlaRepairTests

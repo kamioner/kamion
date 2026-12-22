@@ -360,7 +360,7 @@ namespace Game.UI.Navigation
             // Fall back to the original lookup for backtracking and strict cargo trips.
             if (m_From + 1 < Legs.Length && Legs[m_From + 1].RegionId == regionId)
                 Current = m_From + 1;
-            else if (m_From > 0 && Legs[m_From - 1].RegionId == regionId)
+            else if (Strict && m_From > 0 && Legs[m_From - 1].RegionId == regionId)
                 Current = m_From - 1;
             else if (m_From >= 0 && m_From < Legs.Length && Legs[m_From].RegionId == regionId)
                 Current = m_From;

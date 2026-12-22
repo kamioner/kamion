@@ -94,7 +94,7 @@ namespace Game.Gameplay
             return true;
         }
 
-        public bool Abandon(string region, int leg, long sequence, out Guid abandonedId)
+        public bool Abandon(out Guid abandonedId)
         {
             abandonedId = Guid.Empty;
             var flow = Offers.Active;
@@ -104,22 +104,10 @@ namespace Game.Gameplay
                 FileMode.OpenOrCreate, FileAccess.Write, FileShare.None);
             if (!companies.TryAbandon(profile, flow.DeliveryId, out _)) return false;
             abandonedId = flow.DeliveryId;
-            flow.TryApply(abandonedId, sequence, DeliveryFlow.Event.Abandoned);
+            // The ledger is authoritative. Inspect promotes the last valid checkpoint even after a crash.
+            // A second write here could fail after commit and prevent UI and manifest cleanup.
+            flow.TryApply(abandonedId, long.MaxValue, DeliveryFlow.Event.Abandoned);
             Offers.MarkAbandoned();
-            if (terms != null && truck.Trailer != null && WorldStreamer.Active != null)
-            {
-                var origin = Origin(WorldStreamer.Active);
-                var trailer = truck.Trailer.transform;
-                var point = new DriveCheckpoint
-                {
-                    version = DriveCheckpoint.CurrentVersion, tripId = abandonedId.ToString("N"),
-                    regionId = region, roadId = flow.DefinitionId, nextRegionId = "",
-                    tractor = origin.Capture(truck.transform.position, truck.transform.eulerAngles.y),
-                    trailer = origin.Capture(trailer.position, trailer.eulerAngles.y)
-                };
-                terms.leg = leg >= 0 ? leg : Math.Max(0, terms.leg);
-                profile.Recovery.AutoSave(point, flow, terms);
-            }
             savedStage = flow.Current;
             return true;
         }
