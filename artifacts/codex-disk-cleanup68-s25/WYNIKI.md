@@ -68,4 +68,8 @@ Wolne przed (bajty): C 214241275904, D 154573418496, E 184753459200. Rozmiary lo
 - 3493167855  E:\kamion-wt\codex-grajewo-build-s25
 - 554797279  E:\kamion-wt\codex-petla-odbior2-s25
 ## Rejestr Git
-Po skanie jedynym scalonym powiązanym worktree w sprawdzanych lokalizacjach było aktywne zlecenie własne. Brak kandydatów do rmwt. Prune bez wpisów. Nie usunięto żadnej gałęzi.
+Po skanie poza chronionymi agentami scalone było aktywne zlecenie własne (przed pierwszym commitem). Brak kandydatów do rmwt. Prune bez wpisów. Nie usunięto żadnej gałęzi.
+
+## Pozostałości poza rejestrem
+- C codex-game-triage126-s25 (483346342 B) zachowany. Niescalony, różnice względem gałęzi w HANDOVER.md, STATUS.md i scripts/cli-jobs/start-job.ps1.
+- E codex-petla-odbior2-s25 (1050266753 B) scalony, ale 8804 pliki .meta w Library/PackageCache. Zachowano katalog i alias, do czyszczenia kwalifikuje się cache poza PackageCache. Na D brak osieroconych katalogów.
