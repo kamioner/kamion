@@ -141,10 +141,11 @@ namespace Game.UI.CabDisplays
             d.Text(s.ManualMode ? T.Manual : T.Auto, cx - 128f, baseline, 70f, C(P.Grey));
             int shown = s.ShiftTarget != 0 ? s.ShiftTarget : s.Gear;
             Color32 gc = C(s.ShiftTarget != 0 ? P.Grey : P.White);
-            if (s.Selector == 'N' || shown == 0) d.Text(T.Neutral, cx - 22f, baseline, 70f, gc);
-            else if (shown < 0 || s.Selector == 'R')
+            int face = T.GearFace(s.Selector, shown, out int reverseNumber);
+            if (face == T.GearNeutral) d.Text(T.Neutral, cx - 22f, baseline, 70f, gc);
+            else if (face == T.GearReverse)
             {
-                m_B.Clear().Append(T.Reverse).Append(Mathf.Max(1, Mathf.Abs(shown)));
+                m_B.Clear().Append(T.Reverse).Append(reverseNumber);
                 d.Text(m_B, cx - 22f, baseline, 70f, gc);
             }
             else
