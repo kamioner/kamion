@@ -9476,3 +9476,7 @@ Następny krok: dotnet test tools/nav-runner/Tests/Tests.csproj
 ## codex-dzwieki-cisza-s25
 Budżety i audio 82/82, NavVoice 21/21, pomiar 18 WAV
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-dzwieki-cisza-s25
+
+## codex-dzwieki-cisza-s25
+High clear i overcast bez widocznej regresji, dowody i WYNIKI.md w artifacts/codex-dzwieki-cisza-s25
+Następny krok: git show f800ee3c19
