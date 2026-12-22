@@ -231,3 +231,35 @@ def test_gr_u_no_block_written_exits_nonzero(tmp_path, monkeypatch):
 def test_gr_u_main_guard_uses_sys_exit():
     src = (TRUCK / "interior" / "ao_cloth_block.py").read_text(encoding="utf-8")
     assert "sys.exit(main(" in src
+
+
+# ------------------------------------------------------------------ wiring (źródła skryptów bpy)
+def _src(rel):
+    return (TRUCK / rel).read_text(encoding="utf-8")
+
+
+def test_gr_q_wired_in_exterior_a6_export():
+    src = _src(Path("exterior") / "a6_export.py")
+    assert "EQ.pick_interior_glass(new)" in src
+    assert "EQ.require_glass_samples(cmp_)" in src
+    assert 'o.name.startswith("CAB_Glass")' not in src
+
+
+def test_gr_v_wired_in_interior_a6_export():
+    src = _src(Path("interior") / "a6_export.py")
+    main_src = src.split("def main():", 1)[1]
+    assert 'EQ.collect_keep_maps(out, "--keep-leather-maps"' in main_src
+    assert 'EQ.collect_keep_maps(out, "--keep-plastic-maps"' in main_src
+    assert 'raise FileNotFoundError("--keep-leather-maps' not in src
+
+
+def test_gr_t_wired_in_fit_render():
+    src = _src("fit_render.py")
+    assert "materials.clear()" not in src
+    assert src.count("EQ.swap_materials(") == 3
+
+
+def test_gr_s_wired_in_scene():
+    src = _src(Path("exterior") / "scene.py")
+    assert "bumper_y = 1.522" not in src
+    assert "EQ.front_y_max(" in src

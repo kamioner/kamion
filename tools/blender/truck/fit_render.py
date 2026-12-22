@@ -14,6 +14,7 @@ from mathutils import Vector as V
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import check_fit as CF  # noqa: E402
+import export_qa as EQ  # noqa: E402
 
 REPO = CF.REPO
 EYE = V((-0.55, 0.45, 2.50))
@@ -76,21 +77,18 @@ def main():
             o.hide_render = True
             continue
         mats = [s.material.name if s.material else "" for s in o.material_slots]
-        o.data.materials.clear()
         if o.name.startswith(("GLASS_", "MIRROR_")):
-            o.data.materials.append(m_gl if o.name.startswith("GLASS_") else m_dark)
+            EQ.swap_materials(o.data, [m_gl if o.name.startswith("GLASS_") else m_dark])   # GR-T: bez clear() bez zachowania material_index
             continue
         # keep the paint / trim split readable: Paint -> light clay, everything else dark
-        for mn in mats:
-            o.data.materials.append(m_ext if "Paint" in mn else m_dark)
+        EQ.swap_materials(o.data, [m_ext if "Paint" in mn else m_dark for mn in mats])        # GR-T
     for o in io:
         if o.type != "MESH":
             continue
         if o.name.startswith(CF.INT_SKIP):
             o.hide_render = True
             continue
-        o.data.materials.clear()
-        o.data.materials.append(m_int)
+        EQ.swap_materials(o.data, [m_int])   # GR-T
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"
     try:

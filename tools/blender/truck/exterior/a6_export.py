@@ -38,6 +38,8 @@ from mathutils.bvhtree import BVHTree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.dirname(HERE))   # tools/blender/truck (export_qa)
+import export_qa as EQ  # noqa: E402
 import geom as G  # noqa: E402
 import materials as M  # noqa: E402
 import body as B  # noqa: E402
@@ -2401,7 +2403,7 @@ def glass_interface(master, path):
         before = set(bpy.data.objects)
         bpy.ops.import_scene.fbx(filepath=ip, axis_forward="Z", axis_up="Y")
         new = [o for o in bpy.data.objects if o not in before]
-        ig = next((o for o in new if o.name.startswith("CAB_Glass")), None)
+        ig = EQ.pick_interior_glass(new)   # GR-Q: CAB_Glass_Windows — bare startswith("CAB_Glass") łapało też CAB_Glass (cluster cover, 2 trójkąty)
         cmp_ = {}
         if ig is not None:
             ivs = [ig.matrix_world @ v.co for v in ig.data.vertices]
@@ -2421,6 +2423,7 @@ def glass_interface(master, path):
             cmp_["interior_windscreen_behind_exterior_m"] = {
                 "min": round(min(offs), 4) if offs else None, "max": round(max(offs), 4) if offs else None,
                 "mean": round(sum(offs) / len(offs), 4) if offs else None, "samples": len(offs)}
+            EQ.require_glass_samples(cmp_)   # GR-Q: samples=0 (jak w glass_interface.json) = porównanie nie trafiło w szybę -> exit != 0
         mir = {}
         for o in new:
             if o.name.startswith("MIRROR_") and o.type == "MESH":

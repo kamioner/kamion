@@ -3,15 +3,20 @@ measurements, triangle stats and the driver-visibility analysis (ray casting fro
 import json
 import math
 import os
+import sys
 
 import bmesh
 import bpy
 import numpy as np
 from mathutils import Matrix, Vector
 
-import geom as G
-from geom import EYE, WB, link, set_group
-import materials as M
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.dirname(HERE))   # tools/blender/truck (export_qa)
+import export_qa as EQ  # noqa: E402
+import geom as G  # noqa: E402
+from geom import EYE, WB, link, set_group  # noqa: E402
+import materials as M  # noqa: E402
 
 
 # ---------------------------------------------------------------- render
@@ -730,7 +735,9 @@ def visibility(out_dir, az=(-110, 110), el=(-50, 30), step=0.5):
         return {"yaw_deg": [round(float(azs[cols[0]]), 1), round(float(azs[cols[-1]]), 1)],
                 "width_deg": round(len(cols) * step, 1), "height_deg": round(len(rows) * step, 1)}
     i0 = int(np.argmin(np.abs(azs - 0)))
-    bumper_y = 1.522
+    lower_pts = [o.matrix_world @ Vector(c) for o in truck_objects() if o.get("group") == "lower"
+                 for c in o.evaluated_get(dg).bound_box]
+    bumper_y = EQ.front_y_max(lower_pts)   # GR-S: mierzone czoło zderzaka z bryły lower (była stała 1.522; face_y daje ~1.417)
     res = {
         "eye_point_m": list(EYE),
         "ground_visible_from_m_ahead_of_bumper_straight_ahead": round(float(ground_d[i0] - (bumper_y - EYE.y)), 2),
