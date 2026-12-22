@@ -231,6 +231,12 @@ def test_crossed_billboard_covers_both_yaw_directions():
     validate_crossed_billboard([[-1, 0, 0], [1, 0, 0], [1, 2, 0], [-1, 2, 0],
                                [0, 0, -1], [0, 0, 1], [0, 2, 1], [0, 2, -1]],
                               [0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7])
+    # Positive control: a card whose second plane faces the same yaw must be rejected. Without this,
+    # a no-op validator would let this test pass vacuously.
+    with pytest.raises(ValueError, match="perpendicular"):
+        validate_crossed_billboard([[-1, 0, 0], [1, 0, 0], [1, 2, 0], [-1, 2, 0],
+                                   [-1, 0, 0.01], [1, 0, 0.01], [1, 2, 0.01], [-1, 2, 0.01]],
+                                  [0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7])
 
 
 def test_simplified_billboard_cannot_float_above_ground():

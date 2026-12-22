@@ -1,3 +1,10 @@
+## mistral-testy-pozorne-s25 · Audyt testów bez realnej asercji (audyt Astry pkt 17) — krok 4
+
+- FIX świat/vegetacja (runnable): `tests/gis/test_fab_processor.py:230 test_crossed_billboard_covers_both_yaw_directions` — dodana kontrola pozytywna (karta z równoległymi płaszczyznami musi zostać odrzucona). 29 passed. DOWÓD: mutacja walidatora do no-op → `DID NOT RAISE ValueError` (log `proof/pytest_fab_mutacja_noop_validator.log`), revert → green.
+- FIX Unity (kod testu zmieniony, uruchomienie UNVERIFIED — bez Unity w tym środowisku): `BusLimiterTests.cs:89` — `Assert.Pass()` zastąpione porównaniem próbek po zmianie kanałów ze świeżym limiterem (bit-exact) + asserty ignored 9ch/null + statystyki (pkt 17 audytu); `Stage2CaptureTests.cs:181` (jackknife) i `:211` (R50) — asserty maxArt w zakresie (1°, 110°) i prędkość/articulation na R50.
+- Zmienione tylko testy; kod produkcyjny bez zmian (wszystkie mutacje dowodowe zrevertowane, `git diff` pokazuje tylko pliki testowe).
+- NASTĘPNY KROK: pełne suity w 1 procesie — `dotnet test tools/physics-runner/PhysicsRunner.sln -c Release`, `dotnet test tools/lamp-check/LampCheck.csproj -c Release`, `dotnet test tools/nav-runner/NavRunner.sln -c Release`, `dotnet test tools/loop-runner/Tests/LoopTests.csproj -c Release` oraz pytest: budżetowe `tests/gis/test_budget_0221.py test_typology_0238.py test_world_v31.py test_hero_bridge.py` + `tests/gis/test_g11_194.py tests/gis/test_fab_processor.py tests/audio` w jednym procesie; potem WYNIKI.md.
+
 ## mistral-testy-pozorne-s25 · Audyt testów bez realnej asercji (audyt Astry pkt 17) — krok 3
 
 - FIX lampa (runnable): `tools/lamp-check/LampPhotometryTests.cs:103 DuskNumbers_ForTheAdr` — dopięte asercje (stop/tail >= MinStopToTailRatio przy każdym duskowym E; tail/stop/marker <= HueCeiling). 187/187 green. DOWÓD: mutacja `LimiterReferenceNits` (brak referencji dla TailBrake) → test pada `stop/tail 1,89 < 5` (log `proof/lamp_mutacja_referencja0.log`), revert → green.
