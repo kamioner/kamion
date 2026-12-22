@@ -1,4 +1,9 @@
-"""Offline loop audit. Run from repo root with wgpy.cmd scripts/audit-petla-s25.py OUTPUT."""
+"""Offline loop audit. Run from repo root with wgpy.cmd scripts/audit-petla-s25.py OUTPUT.
+
+Walks graph geometry and topology of the generated loop, including knyszyn (four carriageway_split
+overrides, ADR 0274). Loads pipeline.effective_graph so node ids, lengths and edge axes match the
+built network; route_start.json / turn_restrictions.json keep ingested OSM ids and are translated.
+"""
 import csv
 import json
 import sys
@@ -6,6 +11,11 @@ from pathlib import Path
 
 import networkx as nx
 from PIL import Image, ImageDraw, ImageFont
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools" / "worldgen"))
+from roads import carriageway_split as CS  # noqa: E402
+from roads import pipeline as PL  # noqa: E402
 
 out = Path(sys.argv[1])
 out.mkdir(parents=True, exist_ok=True)
@@ -41,6 +51,7 @@ graphs = {}
 nodes = {}
 roads = []
 raw = {}
+aliases = {}
 for i in ids:
     t = tiles[i]
     path = data / i / "roads.graph.json"
@@ -50,7 +61,11 @@ for i in ids:
     if not path.exists():
         print("missing", i)
         continue
-    d = read(path)
+    stale = []
+    d = PL.effective_graph(i, stale=stale)
+    if stale:
+        print("WARNING: stale carriageway_split", i, stale)
+    aliases[i] = CS.node_aliases(d)
     xy = {n["id"]: (n["x"], n["y"]) for n in d["nodes"]}
     def key(n):
         return str(xy[n]) if n.startswith("Bw") else n
@@ -98,7 +113,9 @@ def route(chain):
         if k:
             for n in crossings(chain[k-1], i):
                 g.add_edge((k-1, n), (k, n), length=0)
-    for n in read(data / chain[0] / "route_start.json")["graph_nodes"][:1]:
+    start_ids = read(data / chain[0] / "route_start.json")["graph_nodes"][:1]
+    start_ids = [aliases[chain[0]].get(n, n) for n in start_ids]
+    for n in start_ids:
         g.add_edge("start", (0,n), length=0)
         g.add_edge((len(chain)-1,n), "end", length=0)
     paths = nx.single_source_dijkstra_path_length(g, "start", weight="length")
@@ -128,7 +145,9 @@ for name, chain in [("tam",loop), ("powrot",loop[::-1])]:
             continue
         f = data / x[0] / "turn_restrictions.json"
         for r in read(f)["restrictions"] if f.exists() else []:
-            if x[4] == r["from_way"] and x[2] == "n"+str(r["via_node"]) and ((y[4] == r["to_way"]) != r["restriction"].startswith("only")):
+            via = "n" + str(r["via_node"])
+            via_ids = {via, aliases[x[0]].get(via, via)}
+            if x[4] == r["from_way"] and x[2] in via_ids and ((y[4] == r["to_way"]) != r["restriction"].startswith("only")):
                 print("restriction", x, y, r["id"])
 
 
