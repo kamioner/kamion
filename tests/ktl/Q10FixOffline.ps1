@@ -89,8 +89,15 @@ $points=Get-Content "$root/Procedural/KtlPoints.cs" -Raw
 (Get-Content "$work/Doubles.cs" -Raw).Replace('class Mesh {','partial class Mesh {').Replace(
  'class GameObject','partial class GameObject').Replace('class Material {}','class Material { public string name; }') | Set-Content "$work/Doubles.cs"
 
+Copy-Item tests/ktl/Q10FixWorker.cs $work
+$worker=Get-Content "$root/Procedural/KtlRoot.cs" -Raw
+('namespace TileLab { public partial class KtlRoot {'+
+ (Select-Fragment $worker 'bool streaming;' 'static IEnumerator<GameObject> PublishTile')+
+ '}}') | Set-Content "$work/Worker.cs"
+
 dotnet test "$work/Q10Fix.csproj" --logger 'console;verbosity=normal'
 exit $LASTEXITCODE
+
 
 
 
