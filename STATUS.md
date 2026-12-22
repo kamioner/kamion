@@ -1,3 +1,8 @@
+## opus-przeglad-zapis-kursu-s25 · Przegląd zapisu, wypłaty i wznowienia kursu
+
+- Bez Unity. P1 naprawiony: wypłacony kurs bez `delivery.json` (buildy 14–20.12) dawał `Invalid` w `DeliveryRecovery.InspectCore` i blokował firmę na zawsze; teraz `Missing` (saldo zachowane), sierota po zamkniętych wpisach naprawiana pod `dispatch.lock`. Test `Petla07Tests.PaidLedgerWithoutCheckpoint` (3 przypadki, UNVERIFIED w Unity). Próba .NET 10: przed 4/7, po 9/9; regresja Codex 17/17; 8 równoległych wypłat → 1 `Paid`.
+- Tylko raport: F2 stara księga v1 w katalogu głównym wyłącza kursy (na tym PC 132 oczekujące wpisy, brak UI wyboru firmy), F3 stary oczekujący kurs bez znacznika, F4 dwie instancje gry, F5–F10. Raport: `artifacts/opus-przeglad-zapis-kursu-s25/WYNIKI.md`.
+- NASTĘPNY KROK dla lidera: `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter "Petla07Tests;NavTripTests;Wave16RampSettlementTests;DeliveryLedgerTests"` (po `unity-slot.ps1 -Acquire`), potem decyzja F2/F3/F4.
 ## grok-sterownik-ronda-s25 · Zjazd automatu na rondzie dw678-01
 
 - Analiza bez Unity. Zjazd `drive6` **8,196 m** na rondzie Działkowa to sterownik testowy (`PathFollower`, dojazd **22,72 km/h**, `MinLookAhead=5`): w t=571 ciągnik **22,86 m** od środka, postój **33,02 m** od środka, naczepa **48,84°** od ciągnika. GPS `NavTrip` `etap2-powrot` leży na osi pierścienia (mediana **24,97 m**, `radius_gen` **24,95**). `drive8` przy **9 km/h**: max `cross` **0,463 m**. Pozostałe ronda czynnych ofert: NavTrip strict 5/5; punkty „wewnątrz” okręgu to wiadukty, tunele albo dolna Paderewskiego. `drive9` stanął na `dw669-wiadukt` **533,72 m** od najbliższego ronda. Przejazd gracza: `UNVERIFIED`. Raport: `artifacts/grok-sterownik-ronda-s25/WYNIKI.md`.

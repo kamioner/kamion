@@ -61,6 +61,31 @@ namespace Game.Tests
             finally { if (Directory.Exists(root)) Directory.Delete(root, true); }
         }
 
+        // WORKING_VALUE amounts. A paid delivery without delivery.json (pre-checkpoint save or failed
+        // first checkpoint) leaves nothing open and must not lock the company.
+        [TestCase(false, false), TestCase(true, false), TestCase(true, true)]
+        public void PaidLedgerWithoutCheckpoint(bool marker, bool orphan)
+        {
+            string root = Path.Combine(Application.temporaryCachePath, Guid.NewGuid().ToString("N"));
+            try
+            {
+                var settings = EconomySettings.Load(Path.Combine(root, "economy.json"));
+                var company = new CompanyProfile.Store(root, settings).Create("Test");
+                var paid = company.Ledger.Accept("job", 0m);
+                Assert.AreEqual(DeliveryLedger.Result.Paid, company.Ledger.ConfirmUnload(paid, 1.23m));
+                if (marker) File.WriteAllText(Path.Combine(company.DirectoryPath, "dispatch.active"), "");
+                var pending = orphan ? company.Ledger.Accept("job", 0m) : Guid.Empty;
+                company = new CompanyProfile.Store(root, settings).Active;
+                Assert.AreEqual(SaveVersionGate.Result.Missing,
+                    company.Recovery.Inspect(company.Id, out _, out var flow, out _));
+                Assert.IsNull(flow);
+                if (orphan) Assert.AreEqual(DeliveryReceipt.Status.Abandoned,
+                    DeliveryReceipt.Find(company.Ledger.Read(), pending).State);
+                Assert.AreEqual(1.23m, company.Balance);
+            }
+            finally { if (Directory.Exists(root)) Directory.Delete(root, true); }
+        }
+
         // WORKING_VALUE: synthetic checkpoint and price, no dependency on survey acceptance.
         [TestCase(false)]
         [TestCase(true)]

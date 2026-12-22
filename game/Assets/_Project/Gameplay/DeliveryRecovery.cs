@@ -177,15 +177,16 @@ namespace Game.Gameplay
             try { snapshot = ledger.Read(); }
             catch (FileNotFoundException) { return exists ? Result.Invalid : Result.Missing; }
             var entries = snapshot.Deliveries;
-            // Abandoned dispatches may have crashed before ever owning a checkpoint.
+            // Abandoned dispatches may have crashed before ever owning a checkpoint. Paid entries
+            // without one come from builds before the checkpoint (12-14..12-20) and leave nothing open.
             int last = entries.Count - 1;
             if (!exists)
             {
-                while (last >= 0 && entries[last].IsAbandoned) last--;
+                while (last >= 0 && (entries[last].IsAbandoned || entries[last].Payment.HasValue)) last--;
                 if (last < 0) return Result.Missing;
-                if (!repair || last != entries.Count - 1 || entries[last].Payment.HasValue) return Result.Invalid;
+                if (!repair || last != entries.Count - 1) return Result.Invalid;
                 for (int i = 0; i < last; i++)
-                    if (!entries[i].IsAbandoned) return Result.Invalid;
+                    if (!entries[i].IsAbandoned && !entries[i].Payment.HasValue) return Result.Invalid;
                 return ledger.Abandon(entries[last].Id) == DeliveryLedger.Result.Abandoned
                     ? Result.Missing : Result.Invalid;
             }
