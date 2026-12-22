@@ -9571,3 +9571,6 @@ Następnie `pwsh scripts/build-windows.ps1 -Regions bialystok-maczka`
 
 Win64 High build 76b083d7b1, 0 błędów, 9 ostrzeżeń, 1228076906 B
 Następnie `Get-ChildItem artifacts/win -Recurse -Filter Kamion.exe`
+
+Player clear przy s=2200 minął rozwidlenie, streaming Low bez WorldC_High_Tile
+Następnie `pwsh scripts/build-windows.ps1 -Regions bialystok-industrial-c,bialystok-maczka`
