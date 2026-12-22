@@ -9450,3 +9450,6 @@ Następny krok po zajęciu heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\
 
 Bacieczki eksport prywatny 64 GLB High/Low. Bramy na osi 1 → 0. Pozostałe 4 oferty bez trafień. 77 passed, 3 szwy bez FAIL.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd art-source/world/materials/_src/build_all.py --tier High
+
+Bacieczki visual-qa High clear/overcast przed i po obejrzane, skrzydło po prawej. Drugi build w646816248 zakończony, gałąź be45d04e82 bez bramy. Wynik C/L/R 0/0/0 do porównania.
+Następny krok po zajęciu heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-bramy-dw669-s25/build.py dw669-wiadukt
