@@ -82,14 +82,6 @@ CURVE_WIDEN_SEAM_SKIP_M = 40.0
 # PTB2022 § 17 ust. 3 – single-lane carriageway: < two lanes but >= 3.50 m.
 SINGLE_LANE_MIN = 3.50
 SINGLE_LANE_DEFAULT = 4.00          # WORKING_VALUE (between 3.50 and 2 x lane)
-# BDOT10k SZEROKOSCNAWIERZCHNI below this is a data anomaly (a footpath or yard aisle measured as a road), never a
-# carriageway width: network.edge_section rejects it and falls back to the class standard (24 edges bw=2,0 m,
-# helium-przeglad-szerokosci-s25 wada 2).
-BDOT_WIDTH_MIN_M = 2.50
-# Per-lane floor of the ADR 0301 BDOT10k branch in network.edge_section: a two-lane carriageway needs at least
-# 2 x this (+ edge strips). A narrower measured two-way L/D carriageway is a single-lane road (PTB2022 §17 ust.3),
-# not two sub-floor lanes (helium-przeglad-szerokosci-s25 wada 1: lanes=2 at 3,50-4,79 m).
-BDOT_PER_LANE_MIN_M = 2.40
 # Widths of lanes are measured between line axes ([ZNAKI-Z2] pkt 2.2.1).
 
 # Edge strip (opaska) between the outer lane line axis and the kerb face. PTB2022 § 23 ust. 7-8: opaska

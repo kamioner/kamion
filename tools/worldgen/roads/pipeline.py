@@ -96,7 +96,7 @@ def _authored_paved_polygon(override, origin):
                    [np.asarray(h, float) - offset for h in override.get("holes_epsg2180", [])])
 
 
-def build_network(region_id: str, graph: dict | None = None, seam_taper: bool = True, seam_built: bool = False):
+def build_network(region_id: str, graph: dict | None = None, seam_taper: bool = True):
     """The road network with its final centre lines and widths (before sides, junctions and heights): graph +
     overrides + width tapers + fork alignment + width transitions towards the neighbouring tiles (ADR 0275). Shared by build() and scripts/export-route.py, so the start route
     is laid on the lanes the generator builds, not on the raw OSM axes (ADR 0076)."""
@@ -112,22 +112,13 @@ def build_network(region_id: str, graph: dict | None = None, seam_taper: bool = 
     Nw.abreast_forks(net, stats["fork_abreast"])    # lane gain / drop merges laid side by side (ADR 0076)
     # ADR 0275: a road whose authored width differs across a tile seam gets half of an S-curve on each side (the
     # neighbours' graph + overrides are read from Data/Regions, their nominal section computed with this code)
-    # seam_built (wada 3, helium-przeglad-szerokosci-s25): True tylko przy przebudowie CZĘŚCI kafli — wtedy sąsiad
-    # spoza fali trzyma swój zbudowany GLB i trzeba do niego dojechać przejściem (roads_qa.json). Przy pełnej fali
-    # (wszystkie kafle bieżącym kodem) zostaje False: obie strony liczą nominal i szew wychodzi symetryczny (ADR 0275).
-    net.seam_tapers = ST.plan_region(net, region_id, use_built=seam_built) if seam_taper else []
+    net.seam_tapers = ST.plan_region(net, region_id) if seam_taper else []
     stats["seam_tapers"] = ST.apply_widths(net, net.seam_tapers)
-    # wada 3 (helium-przeglad-szerokosci-s25): record the BUILT width at every seam end, so a neighbour rebuilt
-    # later tapers towards this build instead of a nominal recomputed with different code
-    stats["seam_ends"] = ST.built_ends(net) if seam_taper else []
-    # helium-przeglad-szerokosci2-s25: hash of the inputs that produced seam_ends, so a reader can reject a stale
-    # roads_qa.json instead of tapering towards widths built from different graph/overrides
-    stats["seam_ends_input_hash"] = ST.seam_inputs_hash(rdir) if seam_taper else None
     return net, graph, overrides, stats
 
 
 def build(region_id: str, built_up: bool = True, hf: P.Heightfield | None = None, side_edit=None,
-          collision: bool = True, seam_built: bool = False) -> World:
+          collision: bool = True) -> World:
     """collision=False skips the coarse collision ribbons / patches (layer 'collision' only): pass 1 of build_world
     reads only the road / bridge layers (ADR 0281 K1a)."""
     region = load_region(region_id)
@@ -135,7 +126,7 @@ def build(region_id: str, built_up: bool = True, hf: P.Heightfield | None = None
     rdir = REGIONS / region_id
     ctx = json.loads((rdir / "generated" / "osm_context.json").read_text(encoding="utf-8"))
     terrain_meta = json.loads((rdir / "terrain.json").read_text(encoding="utf-8"))
-    net, graph, overrides, net_stats = build_network(region_id, seam_built=seam_built)
+    net, graph, overrides, net_stats = build_network(region_id)
     net.region_id = region_id
     net.authored = overrides                         # painted_zone etc. read by the marking stage (ADR 0093)
     from shapely.geometry import LineString as _LS
