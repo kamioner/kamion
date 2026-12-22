@@ -38,7 +38,13 @@ def test_generic_places_pass(text):
 # Branded destinations found in the tracked route graphs (s21): the filter drops them on the next build_world.
 # bialystok-maczka: OSM `destination=...;Orlen` on a service road into a fuel station (not in BRAND-SWEEP-S20,
 # region ingested after the sweep).
-KNOWN_BRANDED = {("bialystok-maczka", "Orlen")}
+# podlaskie-064-098: OSM way 290131887 `destination=Stacja BP`.
+# podlaskie-066-085: OSM way 532023915 `destination=Orlen Bistro`.
+KNOWN_BRANDED = {
+    ("bialystok-maczka", "Orlen"),
+    ("podlaskie-064-098", "Stacja BP"),
+    ("podlaskie-066-085", "Orlen Bistro"),
+}
 
 
 def _graph_destinations():
