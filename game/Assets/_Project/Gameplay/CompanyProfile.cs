@@ -88,7 +88,7 @@ namespace Game.Gameplay
                         throw new InvalidDataException("Expected a v1 ledger.");
                 }
 
-                if (migrate) new DeliveryLedger(legacy).Read();
+                if (migrate) DeliveryLedger.ReadFile(legacy);
 
                 // Publish the selection only after the ledger is ready. A retry uses the same folder.
                 if (!File.Exists(journal))
@@ -99,15 +99,11 @@ namespace Game.Gameplay
                     if (existing != directory) throw new InvalidDataException("Unexpected company.");
                 Directory.CreateDirectory(directory);
                 File.WriteAllText(Path.Combine(directory, NameFile), "Moja firma");
-                if (migrate)
-                {
-                    string archive = Path.Combine(directory, "deliveries.v1.original");
-                    if (!File.Exists(archive)) File.Move(legacy, archive);
-                }
                 var source = Path.Combine(directory, "deliveries.v1.original");
+                if (migrate) File.Move(legacy, source);
                 if (File.Exists(source))
                 {
-                    var snapshot = new DeliveryLedger(source).Read();
+                    var snapshot = DeliveryLedger.ReadFile(source);
                     bool keep = snapshot.Balance != 0m;
                     foreach (var item in snapshot.Deliveries) keep |= item.Payment.HasValue;
                     if (keep)

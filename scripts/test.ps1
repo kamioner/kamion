@@ -27,7 +27,9 @@ $failed = 0
 foreach ($p in $platforms) {
     $xml = Join-Path $resultsDir "$($p.ToLower())-$ts.xml"
     $log = Join-Path $LogsDir "test-$($p.ToLower())-$ts.log"
-    $unityArgs = @('-runTests', '-testPlatform', $p, '-testResults', $xml)
+    # Performance Testing otherwise writes a second TestResults.xml under the player's LocalLow.
+    $perf = [IO.Path]::ChangeExtension($xml, 'performance.json')
+    $unityArgs = @('-runTests', '-testPlatform', $p, '-testResults', $xml, '-perfTestResults', $perf)
     if ($Filter) { $unityArgs += @('-testFilter', $Filter) }
     # -runTests quits by itself; -quit would abort before tests run.
     $code = Invoke-UnityBatch -LogFile $log -Arguments $unityArgs -NoQuit -BuildTarget $BuildTarget

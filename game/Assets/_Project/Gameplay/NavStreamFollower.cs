@@ -250,11 +250,9 @@ namespace Game.Gameplay
         {
             try
             {
-                Companies ??= new CompanyProfile.Store();
-                Companies.ResolveForDispatch();
+                EnsureDispatch();
                 if (Companies.Active != null)
                 {
-                    EnsureDispatch();
                     if (m_Resume.Read(out m_Point, out m_Restoring, out m_Binding))
                     {
                         if (m_Restoring.Current != DeliveryFlow.Stage.Unloaded &&

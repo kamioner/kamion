@@ -192,7 +192,7 @@ namespace Game.Gameplay
             }
         }
 
-        static Snapshot ReadFile(string file)
+        internal static Snapshot ReadFile(string file)
         {
             using var stream = File.OpenRead(file);
             if (stream.Length < 24 || stream.Length > MaxBytes)

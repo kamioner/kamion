@@ -9519,3 +9519,5 @@ Zapis kursu S25. PlayMode Win64 74/74. Następnie pwsh scripts/test.ps1 -Platfor
 Zapis kursu S25. TrailerAssetBuilder.BuildBatch OK. Następnie pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 pod heavy.
 
 Zapis kursu S25. EditMode 3026 PASS, 197 skipped, 0 błędów. PlayMode 74/74. Następnie pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64 -Tier High pod heavy.
+
+Zapis S25. QA DrivingLab 8 PNG obejrzane. CargoCatalogTests 1/1. Unity zapisywało drugą kopię TestResults.xml w LocalLow, dodano -perfTestResults. Księga bez zmian SHA256. Następnie pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Petla07Tests pod heavy.
