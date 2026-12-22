@@ -9209,3 +9209,13 @@ Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typolo
 
 79 PASS w czterech zestawach budżetowych i test_podlasie_seams_s25, 4 PASS w nowym teście szwów. GIS 3/3, bez Unity i zapisów generated w repo.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_grajewo_corridor.py
+Q10-02 | Analiza publikacji NMT. Baza def6a0d9f6, Q10-01 bez cli.status i WYNIKI.md. Q9-odbior exit=1. Zgłoszono wznowienie.
+Następny krok: Get-Content game/Assets/_Project/Tests/PlayMode/KtlFieldPlayTests.cs
+Q10-02 | Wzorzec offline UV i próbek PNG dla osi E/N po zmianie początku, 2049 punktów na brzeg. Bez wykonania shadera.
+Następny krok: Get-Content ../../../artifacts/codex-ktl-q10-01-s25/cli.status -Tail 1
+Q10-02 | Niezależny wzorzec z pozycji absolutnej wykrył błąd zaokrąglenia UV. Modulo przed dzieleniem daje dokładną zgodność na danych testowych.
+Następny krok: git rev-parse codex-ktl-q10-01-s25
+Q10-02 | Przygotowano test PlayMode publikacji etapowej, projekcji Q9 i zwalniania NMT po nawrocie. Wykonanie w odbiorze UNVERIFIED.
+Następny krok: git rev-parse codex-ktl-q10-01-s25
+Q10-02 | 01:49:24 Q10-01 nadal bez statusu i raportu. Raport częściowy w artifacts/codex-ktl-q10-02-s25. Blokada zgłoszona.
+Następny krok: Get-Content ../../../artifacts/codex-ktl-q10-01-s25/cli.status -Tail 1; Get-Content ../../../artifacts/codex-ktl-q10-01-s25/WYNIKI.md; git rev-parse codex-ktl-q10-01-s25
