@@ -9541,3 +9541,6 @@ Następny krok — git diff main codex-petla-odbior3-s25 -- Data/Regions/dw669-w
 - Poprawka C# (commit `113976f7bd`): `RouteTracker.CurrentLimit` i `NavLayout.SpeedLimit` ograniczone do `RoutePlanner.MaxTruckKmh` (80 km/h; surowy `RoutePath.Limit` zachowany) + test `DisplayedSpeedLimit_CapsS8AtTruckLimit_KeepsLowerAndZero` w `NavTruckLimitsTests.cs`.
 - Testy GIS: budżety `43/43`, `test_typology_0238` `34/34`, znaki/maxspeed/cache/trasy `103/103`, pozostałe graf/nav/znaki `349 passed, 1 skipped, 6 failed` (wszystkie 6 to pre-existing `podlaskie-101-117` w `tile_graph.py:269`). Raport: `artifacts/helium-przeglad-znaki-s25/WYNIKI.md`.
 - Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter NavTruckLimitsTests` (po scaleniu `113976f7bd` przez lidera; osobno naprawić `mistral-znaki-oferty-s25` i `tile_graph.py:269`).
+
+Plac S25. Odbiór3, log i GLB prywatne, otwór 6,813 m. WYNIKI jeszcze brak.
+Następny krok: Get-Content game/Assets/_Project/Gameplay/DeliveryDockAdapter.cs
