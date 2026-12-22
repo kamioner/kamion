@@ -1,6 +1,6 @@
 ## grok-maly-build-s25 · Plan małego buildu jednej trasy
 
-- Analiza bez Unity/`build_world`/pytest. Kursy `etap2-tam`/`etap2-powrot` jadą po 7 kaflach; oferta etapu 2 wymaga 14 (`dw669-wiadukt` + `dw678-01..13`). Konfiguracja: `Data/build_regions.etap2-trasa.json`. Start tylko z `-stream 1`. Zakres w `acaf171fba`, STATUS w `1580acaa91`. Raport: `artifacts/grok-maly-build-s25/WYNIKI.md` (skopiowany też do głównego `artifacts/`).
+- Analiza bez Unity/`build_world`/pytest. Kursy `etap2-tam`/`etap2-powrot` jadą po 7 kaflach; oferta etapu 2 wymaga 14 (`dw669-wiadukt` + `dw678-01..13`). Konfiguracja: `Data/build_regions.etap2-trasa.json`. Start tylko z `-stream 1`. Zakres w `acaf171fba`, HEAD `071ea4cc39`. Raport: `artifacts/grok-maly-build-s25/WYNIKI.md` (kopia w głównym `artifacts/`).
 - NASTĘPNY KROK dla lidera: `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\grok-maly-build-s25\WYNIKI.md`
 
 ## grok-sterownik-ronda-s25 · Zjazd automatu na rondzie dw678-01
