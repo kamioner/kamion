@@ -9496,3 +9496,5 @@ Dojazd S25. High DrivingLab przed zmianą clear i overcast, obejrzano before.jpg
 Dojazd S25. Flaga na mapach, wskazówki NavText i testy kierunku oraz ofert. Następny krok: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter NavTripTests.Dock (pod heavy)
 
 Dojazd S25. PlayMode 23/23, prześwit 07 potwierdzony na obrysach helium. GLB istnieją w raw/derived, brama 12625969946 nadal sliding_gate. Poprawiono odświeżanie mapy, dodano test celu. Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-dojazd-do-doku-s25
+
+Dojazd S25. GIS 77/77, PlayMode Win64 24/24. High clear i overcast po 59 PNG przed i po, obejrzane zestawienia. Player etap2-powrot UNVERIFIED do integracji poprawki ronda, wjazdu i bramy z odbioru3. Następny krok: Get-Content ../../../artifacts/codex-dojazd-do-doku-s25/WYNIKI.md
