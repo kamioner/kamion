@@ -31,6 +31,32 @@ namespace Game.World.Import
     public static class RegionImporter
     {
         public const string GeneratedRoot = "Assets/_Generated/World";
+
+        // Keep the filename for name-based shader and audit rules. Incompatible import
+        // settings must never mutate a texture referenced by a previously imported region.
+        internal static string SharedTexture(Result region, string source, string file, string settings)
+        {
+            byte[] bytes = File.ReadAllBytes(source);
+            string key;
+            using (var hash = SHA256.Create())
+            {
+                byte[] prefix = Encoding.UTF8.GetBytes(settings + "\0");
+                hash.TransformBlock(prefix, 0, prefix.Length, null, 0);
+                hash.ComputeHash(bytes);
+                key = BitConverter.ToString(hash.Hash).Replace("-", "").ToLowerInvariant();
+            }
+            string root = region.Dir.Substring(0, region.Dir.LastIndexOf('/'));
+            string dst = $"{root}/_Shared/{key}/Textures/{file}";
+            string full = Path.Combine(EditorTools.ProjectRoot, dst);
+            if (!File.Exists(full) || !File.ReadAllBytes(full).SequenceEqual(bytes))
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(full));
+                File.WriteAllBytes(full, bytes);
+                AssetDatabase.ImportAsset(dst, ImportAssetOptions.ForceSynchronousImport);
+            }
+            return dst;
+        }
+
         public static readonly string[] Tiers = { "Low", "High" };
 
         public static void ImportBatch()
@@ -87,6 +113,7 @@ namespace Game.World.Import
 
         public sealed class Result
         {
+            internal readonly List<Texture> PbrTextures = new List<Texture>();
             public string Region;
             public string Dir;
             public double AnchorX, AnchorY, AnchorZ;

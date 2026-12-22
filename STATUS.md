@@ -9354,3 +9354,6 @@ Następnie: pwsh artifacts/codex-tekstury-wspolne-s25/run.ps1 przed build
 
 [codex-tekstury-wspolne-s25] Baza data.unity3d 664424012 B, QA clear i overcast. Próba 405 par PNG zgodnych także wg meta.
 Następnie: pwsh artifacts/codex-tekstury-wspolne-s25/run.ps1 proba build
+
+[codex-tekstury-wspolne-s25] Próba 542386481 B (-122037531 B). Wspólny import wg SHA-256 ustawień i danych, test konfliktu.
+Następnie: pwsh scripts/test.ps1 -Platform EditMode -Filter TreeImpostorImportTests -BuildTarget Win64
