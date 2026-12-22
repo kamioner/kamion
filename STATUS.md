@@ -1,3 +1,13 @@
+## helium-oferty-place2-s25 · Ostatnie brakujące place ofert etapów 3–5
+
+- Aktywne oferty: `5/13 → 5/13` (żadna nie aktywowana; `surveyAccepted: false` bez zmian dla etapów 3–6). Bez Unity, `build_world`, zmian `ProjectSettings/`, `Packages/`, `.asmdef`, `HANDOVER.md`, `Data/raw/derived`.
+- Przeskanowano OSM + BDOT10k (poprawne kolumny `FUNKCJAOGOLNABUDYNKU`/`PRZEWAZAJACAFUNKCJABUDYNKU`) + wyrenderowano i obejrzano **14 wycinków ortofoto GUGiK 0,25 m/px** (`ortho/01..14_*.jpg`, pokrycie `1.0`).
+- **Etap 5 (`dk8-korycin-10`, `w1246216306`):** wykryto na orto 2024-05-28 (`N-34-95-C-c-4-4`), że „brama W” `(772560, 616218)` z `helium-place-ofert-s25` jest **zablokowana stosem drewna**! Zaktualizowano `cargo_trips.authored.json` i `tests/gis/test_b209_dock.py` (`STRIPS[STORE]`) na rzeczywistą otwartą główną bramę NW **`(772580.0, 616258.0)`** (`3,98 m` od osi asfaltowej `w151082706`, `3,96 m` w KRTG; ~10 m szerokości). A* strict `11,5 t`: **PASS 8/8 (`11 654,53 m`, `relaxed=0`)** w obie strony (koniec `StartOffRoad`!).
+- **Etap 4 (`dw676-suprasl-02` → `04`):** `dw676-suprasl-01` ma strefę `PTZB 35 440 m²` z 3 naczepami, ale `ul. Wysockiego` nie łączy się z DW676 wewnątrz kafla `01` (`NoPath`). Przeniesiono początek z odrzuconego `02` (`surface=ground` + `SameCut 0,125 m`) na obiekt handlowo-magazynowy **`dw676-suprasl-04` (`w1123871319`, magazyn `968,7 m²`)**, brama przy dedykowanym pasie zjazdowym **`(784100.0, 599464.0)`** (`23,58 m` w KRTG; skorygowano stary pkt `(784058, 599444)` na trawniku SW). A* strict `11,5 t`: **PASS 4/4 (`5 867,87 m` / `5 868,18 m`, `relaxed=0`)**.
+- **Etap 3 (`dk65-grajewo-04`):** potwierdzono brak hali magazynowej na `04` (`405 m²` = gosp. rolne z belami, stacja bez hali) i `05..13` (`07` = biurowiec + dworzec). Najbliższy tartak na trasie: `dk65-grajewo-14` `(735280, 636145)` (`route.bytes=True`, diag. `10,0 t`: PASS 6/6 `6 741,08 m`). **Bez zmiany w JSON** z powodu `maxaxleload=10` na całej DK65 (FAIL strict `11,5 t`).
+- Testy: `nav-runner` **212/212 PASS** (2 s); `pytest` (`test_b209_dock`, `test_budget_0221`, `test_hero_bridge`, `test_world_v31`) **46/46 PASS** (4,41 s); `test_typology_0238.py` = `UNVERIFIED` (czas > 10 s, zakaz zadań w tle). Dowody w `artifacts/helium-oferty-place2-s25/` (worktree + główne repo).
+- NASTĘPNY KROK dla lidera: `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\helium-oferty-place2-s25\WYNIKI.md`
+
 ## helium-oferty-place-s25 · Podłączenie potwierdzonych placów do nieaktywnych ofert
 
 - Aktywne oferty: `5/13 → 5/13` (wszystkie etapy 3–6 pozostają `surveyAccepted: false`; brak kafli w `region_catalog.json`: `0/23`, `0/8`, `0/17`, `0/28`). Bez Unity, `build_world`, zmian `ProjectSettings/`, `Packages/`, `.asmdef`, `HANDOVER.md` ani osłabiania walidatora.
