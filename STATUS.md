@@ -9342,3 +9342,6 @@ Dalej: pwsh tests/ktl/Q10FixOffline.ps1
 
 Q10-01 | Zamrożone c4187a228c, offline 40/40, GIS + GUID 78/78. Odbiór Unity pozostaje UNVERIFIED.
 Dalej po imporcie: scripts/cli-jobs/wgpy.cmd -m pytest -q tests/ktl/test_q10fix.py
+
+[codex-tekstury-wspolne-s25] #12 wg raportu 47,813 GiB tekstur. Sprawdzono trzy ścieżki importu i FBX. Brak PNG PBR.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd art-source/world/materials/_src/build_all.py
