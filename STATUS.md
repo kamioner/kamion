@@ -9426,3 +9426,6 @@ Następny krok: Get-Content game/Assets/_Project/Gameplay/RampSettlement.cs
 
 codex-zapis-kursu-naprawa-s25 — Automatyczne ponowienie rozładunku po wypłacie, wskazówki na rampie i test odmowy.
 Następny krok: git diff --check HEAD~3 HEAD
+
+codex-zapis-kursu-naprawa-s25 — Budżety GIS 77 testów zaliczonych w 136,95 s.
+Następny krok: dotnet --list-sdks
