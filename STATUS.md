@@ -4,7 +4,8 @@
 - Zrobione: GR-I - `WINDOWS_BUILD_HEADER` w `scripts/check-build-scenes.py` dopuszcza opcjonalne `, experimentalKtl=True|False` (stary naglowek nadal przechodzi); testy w test_build_hygiene.py + test_build12_region_scenes.py zielone (bez poprawki 6 failed). Uwaga: `test_real_catalog_resolves_and_covers_region_data` pada tez na bazie (s8-zambrow-23 poza katalogiem) - poza zakresem.
 - Zrobione: GR-K - `Height` w gate3-segment.py przyjmuje offset_m/scale_m_per_unit, oba wywolania czytaja `Data/Regions/<id>/terrain.json`; testy zielone (bez poprawki 2 failed), 85 passed w test_map_audit_cameras.py + test_gate3_segment.py.
 - Zrobione: GR-L - nieczytelny gate3-result*.json -> warning + `unreadable_results` + FAIL `phone_apk_identity` w gate3_evidence.py (nowa `apk_identity_check`); testy w tests/gate3/test_gate3_meta.py zielone (bez poprawki 6 failed).
-- NASTĘPNY KROK: ZC02-C - `NoReturnWarning.OnRegionSwitch` + wywolanie w `NavigationService.SwitchRegion` (zamiast `m_NoReturn = default`) + test w `tools/nav-runner/Tests/Nav0168Tests.cs`; build/test: `dotnet test tools/nav-runner/NavRunner.sln -c Release --filter Nav0168`
+- Zrobione: ZC02-C - `NoReturnWarning.OnRegionSwitch` + wywolanie w `SwitchRegion` (bez resetu stanu); nav-runner 219/219, Nav0168 15/15. Unity nieuruchamiane (NavigationService.cs poza nav-runnerem - tylko w Unity).
+- NASTĘPNY KROK: pelna weryfikacja pytest: `cmd //c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_audit_petla_s25.py tests/gis/test_effective_graph_readers.py tests/dist/test_build_hygiene.py tests/dist/test_build12_region_scenes.py tests/scripts/test_map_audit_cameras.py tests/scripts/test_gate3_segment.py tests/gate3/ tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
 
 ## mistral-potwierdz-mapa-s25 · Potwierdzenie ustaleń Groka (kafle + generator) — TYLKO ODCZYT
 
