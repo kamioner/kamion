@@ -79,3 +79,33 @@ Dowody w C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-q10-03-s25. 
 - Przykład 092-091. V renderera 202160 → 161510, F 101080 → 122454. Przy kopii CPU i GPU, pozycja 12, normalna 12, tangent 16, UV 8, indeks 4 B, różnica 96ΔV + 24ΔF = −3389424 B. Kontakt z 5 × 13699 do 161510 wierzchołków, 12ΔV + 12ΔF = +1372668 B na kopię danych, osobno tablice managed, Mesh i cook PhysX. Pominięcie dawnych nakładek zawyża przyrost.
 - Tymczasowe maski 40 B na trójkąt w blokach po 2048, listy komórek 4 B na indeks plus pojemność i słowniki. Partie przed publikacją 20V + 12F B bez pojemności list. Łączna alokacja managed planowania w teście 092-091 wyniosła 22774952 B z bazą. Nie wyznacza szczytu różnicowego. Dodatkowe bufory, jednoczesne kafle i instancje do pomiaru w playerze. Limit 12582912 B i wspólne 4 ms publikacji na klatkę UNVERIFIED.
 - Lider w Q10-odbior uruchamia PlayMode Q10RoadJourney z KTL_INPUT, sprawdza raycast MeshCollider wlotów, szwy, trzy wizyty 092-089 i liczniki po wyładowaniu. Asercje liveMeshes=0, liveMaterials=0, do czterech unikalnych map między wizytami. Faktyczne liczniki i brak wzrostu zasobów UNVERIFIED. Sprawdzić również cienkie trójkąty po cook, przebicia NMT, ślady i brak pasów. Powtórzyć w playerze Q8 photos/080-080-road, 109-078-margin, 090-108-seam, 092-092-seam, seams/detail-2..6 i edge-2 w High clear i overcast bez zmiany FOV ani kadru.
+
+# Zapis kursu w Unity • codex-zapis-kursu-unity-s25
+
+Baza po git merge main (fast-forward) 1493d85596. Kod po zmianach f02eb6c89e. Unity 6000.3.28f1 Win64.
+
+## Wynik
+
+F2. Pierwsze otwarcie dyspozycji tworzy domyślną firmę także bez wcześniejszego Store.Create. Oryginał v1 przechodzi do katalogu firmy jako deliveries.v1.original. Profil pojawia się w active.txt po przygotowaniu księgi. Pusty profil po migracji miał 0 oczekujących zamiast 132, saldo 0 PLN i pozwolił przyjąć kurs. Test syntetyczny z wypłatą zachował 17 PLN (5 + 12, WORKING_VALUE), porzucił jeden oczekujący wpis. Nie wybieramy firmy za gracza przy utracie wyboru istniejących profili.
+
+F3. Bez checkpointu, jego kopii i znacznika naprawa odczytuje księgę ponownie pod dispatch.lock. Test z dwoma oczekującymi wpisami wykazał blokadę przy zajętym pliku, potem porzucenie obu bez zmiany salda. Przy znaczniku obowiązuje ostrożniejsza reguła pojedynczego osieroconego kursu.
+
+## Pomiary i dowody
+
+- PlayMode przed i po 74/74 dla Petla07Tests, NavTripTests, Wave16RampSettlementTests, DeliveryLedgerTests. Razem z Petla03Tests 76/76, 0 pominiętych. tests/playmode-20261222-191118.xml i panels.jpg. KAMION_D105_CAPTURE włącza eksport. Obie skórki mają nazwę kursu i polski format wypłaty. Przy rozliczeniu pierwszeństwo ma kwota z checkpointu.
+- Pełny EditMode początkowo 3017 PASS, 7 błędów, 198 pominiętych. Końcowo 3026 PASS, 0 błędów, 197 pominiętych, 0 nierozstrzygniętych na 3223. tests/editmode-20261222-184706.xml, w tym LocalLegacyCopy. Pominiętych nie zaliczam do PASS. Poprawiono testy typu MiniJson, tekstu BDOT, zwalniania atlasu, synchronizacji bufora audio i nasycenia głębokości wody. TrailerAssetBuilder.BuildBatch odbudował lokalny prefab z komponentem cienia.
+- GIS 77/77 w 86,27 s, gis.log. NavRunner CargoCatalogTests 1/1, nav.log.
+- DrivingLab visual-qa High clear i overcast, po dwie kamery przed i po, łącznie 8 PNG. Obejrzano qa.jpg, panels.jpg i kadry playera. W wariancie przed przywrócono czasowo adapter, trzy pliki UI i Petla03Tests z bazy. Kamery kontrolne pokazują HUD i plac, panel odmowy sprawdzono oddzielnie.
+- Player testowy Win64 DrivingLab, źródła próby probe.cs i build.cs w artefaktach. Kod próby włączony tylko na czas budowy, pominięto zmianę numeru wersji Android w BuildInfoWriter. Test bez plików w player/trace.txt, na kopii v1 w driving/trace.txt. hashes.txt zawiera kolejno SHA-256 kopii, archiwum po migracji i oryginału, wszystkie identyczne. Oryginał 4908 bajtów. Księgi gracza nie dołączono do raportu.
+- Cztery procesy na kopii. Wymuszone zakończenie po Accept przed checkpointem, ponowne przyjęcie, wymuszone zakończenie po pierwszym checkpoincie, wznowienie i zapis poza trasą, następnie odtworzenie etapu Driving. ID 81b9448e-375b-4eb4-b24e-63afc3cd7878 i 24300 gr zachowane. DW669 Bacieczki → bialystok-antoniuk, offRoute=true, leg=0. Kontrolowane pozycje przez SetPose i kotwicę sceny, prawdziwy TileGraph, DeliveryResumeAdapter, TrailerPickup i DeliveryDockAdapter. Panel UI Toolkit wyrenderowany na obrazie kamery testowej. driving/reverse.png oraz driving/outside.png pokazują obie odmowy, saldo po próbach 0 PLN.
+- UNVERIFIED pozostają ręczny przejazd w pełnym wydaniu z mapą, wybór kursu przez kliknięcie, streaming i fizyczne manewry na docelowym placu. Próba diagnostyczna wywołuje adaptery bezpośrednio.
+
+## Izolacja
+
+Naruszenie izolacji w pierwszych czterech przebiegach Unity. Pomimo osobnego KAMION_DATA_DIR i -testResults pakiet Performance Testing nadpisywał istniejący LocalLow/woogitsugames/Kamion/TestResults.xml. Poprzedniej zawartości nie odtworzono. Nie usuwano pliku. Dodano -perfTestResults w scripts/test.ps1. W kolejnych logach 184233, 184706 i 191118 wpisy Saving results wskazują wyłącznie artifacts. Używać scripts/test.ps1, przy bezpośrednim -runTests przekazywać oba parametry. Tryb uruchamiany ręcznie z GUI edytora UNVERIFIED. Dane gry skierowano do osobnego katalogu. Pliki .meta utworzone przez import pozostawiono nieśledzone.
+
+## Zakres i werdykt dla lidera
+
+Wykaz zmian w pliki.txt. Główne pliki to CompanyProfile, DeliveryLedger, DeliveryRecovery, NavStreamFollower, GameDataPath, DeliveryDockAdapter, DispatchBoard, DispatchLabels i DeliveryReceiptView. Z odbior3 do 86a4d7307b przeniesiono również zmiany bramy DW669, obsługi granic kafli i powiązane testy. Nie kopiowano niezależnych zmian ruchu z tamtego main. Bez zmian ProjectSettings, Packages, asmdef i HANDOVER. Bez pushu.
+
+Nie scalać codex-petla-fix-01-s25. Z czterech plików dwa to raporty, masa 38500 kg jest już w katalogu dw669-palety, a test CargoCatalogTests.cs jest identyczny z wersją w odbior3 i został włączony. Stare założenie o braku akceptacji jest nieaktualne. Zachować obecne surveyAccepted, bramę, pomiar i cenę. Następny krok lidera to odbiór na pełnym buildzie z wydzielonym KAMION_DATA_DIR, sprawdzenie fizycznego zjazdu na Antoniuk i dojazdu do rampy po restarcie.
