@@ -1,3 +1,8 @@
+## grok-woda-szew-s25 · Naprawa szwu wody i porcjowania ContactStrip
+
+- Scalono `helium-ktl-q10-05-s25` (`a98cc78d52`) do gałęzi `grok-woda-szew-s25` (baza main `d81ba5a668`). Kod q10-05 (`Q10Water`, `KtlWater`, testy, `Q10WaterOffline.ps1`) jest w worktree. Bez Unity / `build_world` / `ProjectSettings/` / `HANDOVER.md`.
+- NASTĘPNY KROK: P1-1 — brzeg z danych sąsiada w `Prepare` (wątek roboczy), test szwu `092-090`/`092-091` i jeziora `121-090` z |Δ|≤0,05 m: `pwsh tests/ktl/Q10WaterOffline.ps1`
+
 ## grok-gis-decyzje-s25 · Rozstrzygnięcie RAW_OK +7 i crossings dk19-sokolka-09
 
 - `test_rail_0217`: `dk19-sokolka-09` zbudowany; pomiar `crossings: 0`, `track_km 0.559`, skip `osm:way/1410839585` (`railway=disused`, ADR 1072). Asercja `>= 0` zastąpiona dokładnymi `RAIL_CROSSINGS` dla 9 kafli (w tym `dk65-03: 0`). `test_rail_0217.py` **26 PASS** (41,72 s).
