@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Plain .NET 8 check of the streaming selection of WorldSkyVisibility (ZC-29 / grok-zc-29-s25): with additive
+    tile streaming several region roots are enabled at once, but the shader has a single GI rect, so only the
+    tile under the camera (in the cab: the vehicle's tile) may push the globals, and OnDisable of the active tile
+    must hand them over to a remaining tile instead of zeroing. Sources compiled straight from the Unity project
+    (pattern of tools/hud-runner, ADR 0243); UnityShim.cs stands in for the UnityEngine / Game.Rendering types used.
+    The Unity EditMode suite (WorldSkyBakeTests) stays the reference; this runner exists because cloud sessions
+    have no Unity. Run: dotnet test tools/sky-tile-runner/Tests/SkyTileTests.csproj
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>SkyTileRunner.Tests</RootNamespace>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RollForward>Major</RollForward>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="../../../game/Assets/_Project/Rendering/Runtime/Sky/WorldSkyVisibility.cs" LinkBase="Sky" />
+    <Compile Include="*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+</Project>
