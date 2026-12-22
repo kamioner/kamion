@@ -9542,3 +9542,5 @@ Baza 68a21252b8, kandydat 688da350fc. Czytnik traci powtarzające się wpisy bez
 ### 2. Baza zakończona w 576 s, 64 fragmenty. Kopia 10 plików kandydata 688da350fc bez scalania. Następnie: git diff HEAD~1 -- tools/worldgen/roads/seam_taper.py
 
 ### 3. Dopasowanie starego QA po łańcuchu i końcu. 111 OK, 1 błędne założenie testu o braku wpisu S8. Potwierdzono 6 m pod c:w1193553837, skorygowano oczekiwanie. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-przeglad-szerokosci3-s25\build.py po (heavy)
+
+### 4. dk65-03 po 508,1 s. SHA-256 identyczne 256/257 (131 GLB), różnica tylko roads_qa.json. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-przeglad-szerokosci3-s25\audit.py
