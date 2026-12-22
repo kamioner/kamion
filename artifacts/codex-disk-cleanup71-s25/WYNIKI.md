@@ -120,3 +120,9 @@ Rozmiary logiczne w bajtach. Pomiar bieżący pomija łącza i zakresy chronione
 - C mistral-ruch-siatka-s25 · 6298253150
 - C mistral-testy-pozorne-s25 · 6318481508
 - C opus-dziury-s8-s25 · 6295787608
+
+## Katalogi bez rejestracji Git
+
+- C codex-game-triage126-s25 · 483346342 B, niescalony 50264e17dd.
+- E codex-dziury-naprawa-s25 · 4959669390 B przed porządkami, lokalny render.ps1 i pliki Assets.
+- E codex-petla-odbior2-s25 · 993906749 B przed porządkami, scalony. Usunięcie odrzucone przez kontrolę wykonania (blocked by policy). Wszystkie trzy pozostawiono.
