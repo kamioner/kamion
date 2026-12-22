@@ -9360,3 +9360,6 @@ Następny krok: uv run --no-project python artifacts/codex-petla-odbior3-s25/dis
 
 Odbiór3. Import Low dla katalogu etapu 2, logi regionów w artifacts/codex-petla-odbior3-s25.
 Następny krok: rg QualifyOffers game/Assets/_Project/UI/Navigation/NavTrip.cs
+
+Odbiór3. Gracz Win64 dw678-06 zatrzymał się dwukrotnie ok. 1158 m na rondzie. Para grafu istnieje, przeszkoda tylko po jednej stronie. Filtr EdgeClosureImportTests 8/8.
+Następny krok: pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter EdgeClosureImportTests

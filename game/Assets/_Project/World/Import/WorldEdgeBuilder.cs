@@ -94,6 +94,7 @@ namespace Game.World.Import
 
             var exits = ReadExits(GraphPath(r.Region), r.AnchorX, r.AnchorY, min, max);
             var planned = PlanClosures(exits);
+            boundary.graphCuts = planned.ToArray();
             var raw = new List<WorldBoundary.Closure>();
             var stubs = new List<(Vector3 start, Vector2 dir, float width)>();
             for (int k = 0; k < exits.Count; k++)

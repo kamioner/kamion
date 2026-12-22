@@ -1555,7 +1555,7 @@ namespace Game.World.Streaming
                     {
                         if (Graph.NeighborSides[tile][k] != t.closureSide[i]) continue;
                         var boundary = m_Tiles[neighbours[k]].boundary;
-                        if (boundary == null || !EdgeClosureRules.PairedCut(t.boundary.closures, row, boundary.closures)) continue;
+                        if (boundary == null || !EdgeClosureRules.PairedCut(t.boundary.closures, row, boundary.Cuts, t.boundary.Cuts)) continue;
                         if (other >= 0) { other = -1; break; }
                         other = neighbours[k];
                     }
