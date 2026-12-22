@@ -36,6 +36,13 @@ namespace TileLab
         public const int TuftCols = 8, TuftCol = 0;
         public const float TuftRoadPadM = 0.7f;
 
+        // Shorter cull ranges than trees (tree_* = 600 m mobile / 600-1500 m PC + HLOD horizon).
+        // WORKING_VALUE: keep Q10-06 undergrowth cards inside the near/individual-tree zone.
+        public const float TreeRefCullM = 600f;
+        public const float ShrubCullM = 120f;
+        public const float TuftCullM = 55f;
+        public const float BarkCullM = 55f;
+
         public static uint Mix(uint h)
         {
             unchecked

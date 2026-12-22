@@ -214,6 +214,7 @@ namespace TileLab
             int accepted=0;
             yield return null;
             Matrix4x4[] output=null;
+            Q10ForestHlodMath.Layout hlodLayout=null;
             Phase="Forest";
             foreach (var _ in Prepare(Collect)) yield return null;
             void Collect()
@@ -223,25 +224,42 @@ namespace TileLab
                     if (water.ExcludesTree(x,z)) return;
                     canopy.Add(new Q10Canopy(x,z,seed,yaw));
                 });
-                Q10ForestCollect(canopy,batches,ref accepted,n,href);
+                Q10ForestCollect(canopy,batches,ref accepted,n,href,out hlodLayout);
                 output=new Matrix4x4[matrices.Count+accepted];
                 matrices.CopyTo(output);
                 int next=matrices.Count;
                 foreach (var pair in batches)
                 {
-                    int k=pair.Key/2;
-                    // Separate namespace from the signed PTS1 furniture cells.
-                    runs.Add(new PointRenderer.PointRun(65536+k/n,k%n,pair.Value.Count,null,(pair.Key&1)!=0));
                     pair.Value.CopyTo(output,next);
                     next+=pair.Value.Count;
                 }
             }
             if (output.Length==0) yield break;
             yield return null;
+            WorldInstanceSet hlodCanopy=null;
+            if (hlodLayout!=null && hlodLayout.Cells.Count>0)
+            {
+                Phase="ForestHlod";
+                foreach (var _ in Q10ForestHlodBuildSteps(lib,hlodLayout,c=>hlodCanopy=c))
+                    yield return null;
+            }
+            foreach (var pair in batches)
+            {
+                int k=pair.Key/4;
+                bool high=((pair.Key>>1)&1)!=0;
+                bool member=(pair.Key&1)!=0;
+                int cell=k/n;
+                int proto=k%n;
+                string forestId=hlodCanopy!=null && member && hlodLayout.ActiveCellSet.Contains(cell)
+                    ? Q10ForestHlodMath.CellId(cell) : null;
+                // Separate namespace from the signed PTS1 furniture cells.
+                runs.Add(new PointRenderer.PointRun(65536+cell,proto,pair.Value.Count,forestId,high));
+            }
+            yield return null;
             Phase="Instances";
             WorldInstanceSet set=null;
             int slice=0;
-            foreach (var _ in PointRenderer.BuildSlices(lib,runs,output,value=>set=Own(value)))
+            foreach (var _ in PointRenderer.BuildSlices(lib,runs,output,value=>set=Own(value),hlodCanopy))
                 if (++slice%4==0) yield return null; // WORKING_VALUE
             gameObject.AddComponent<WorldInstances>().set=set;
         }

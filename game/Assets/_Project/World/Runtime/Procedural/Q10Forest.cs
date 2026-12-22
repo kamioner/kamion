@@ -254,17 +254,17 @@ namespace TileLab
             var collar = Q10ForestCollar();
             lib.prototypes[n + Q10ForestShrubSlot] = new WorldInstanceSet.Prototype
             {
-                name = "tree_shrub_q10", lods = new[] { shrub }, lodEndM = new[] { 300f },
+                name = "tree_shrub_q10", lods = new[] { shrub }, lodEndM = new[] { Q10ForestMath.ShrubCullM },
                 materialStart = new[] { mat0 + Q10ForestShrubSlot }, shadowLodMask = 1
             };
             lib.prototypes[n + Q10ForestTuftSlot] = new WorldInstanceSet.Prototype
             {
-                name = "tree_floor_q10", lods = new[] { tuft }, lodEndM = new[] { 90f },
+                name = "tree_floor_q10", lods = new[] { tuft }, lodEndM = new[] { Q10ForestMath.TuftCullM },
                 materialStart = new[] { mat0 + Q10ForestTuftSlot }, shadowLodMask = 0
             };
             lib.prototypes[n + Q10ForestBarkSlot] = new WorldInstanceSet.Prototype
             {
-                name = "tree_q10_bark", lods = new[] { collar }, lodEndM = new[] { 90f },
+                name = "tree_q10_bark", lods = new[] { collar }, lodEndM = new[] { Q10ForestMath.BarkCullM },
                 materialStart = new[] { mat0 + Q10ForestBarkSlot }, shadowLodMask = 0
             };
             href[n + Q10ForestShrubSlot] = Q10ForestMath.ShrubHeightM;
@@ -360,19 +360,23 @@ namespace TileLab
             Mathf.Abs(x) > 1023.5f || Mathf.Abs(z) > 1023.5f;
 
         void Q10ForestCollect(List<Q10Canopy> canopy, SortedDictionary<int, List<Matrix4x4>> batches,
-            ref int accepted, int protoCount, float[] href)
+            ref int accepted, int protoCount, float[] href, out Q10ForestHlodMath.Layout hlodLayout)
         {
 #if UNITY_EDITOR || UNITY_INCLUDE_TESTS
             Q10ForestRecords.Clear();
 #endif
             Q10ForestCanopy = Q10ForestShrubs = Q10ForestTufts = Q10ForestBark = 0;
             var occupied = new bool[Q10ForestMath.Side * Q10ForestMath.Side];
+            var forestRaw = new bool[Q10ForestMath.Side * Q10ForestMath.Side];
             foreach (var tree in canopy)
             {
                 int tx = Q10ForestMath.Texel(tree.X), tz = Q10ForestMath.Texel(tree.Z);
                 if ((uint)tx < Q10ForestMath.Side && (uint)tz < Q10ForestMath.Side)
                     occupied[tz * Q10ForestMath.Side + tx] = true;
             }
+            for (int tz = 0; tz < Q10ForestMath.Side; tz++)
+            for (int tx = 0; tx < Q10ForestMath.Side; tx++)
+                forestRaw[tz * Q10ForestMath.Side + tx] = forest.IsForest(Q10ForestMath.LocalOdd(tx), Q10ForestMath.LocalOdd(tz));
             Q10ForestMath.FillSpacing(occupied);
             var road = new bool[Q10ForestMath.Side * Q10ForestMath.Side];
             var verge = new bool[Q10ForestMath.Side * Q10ForestMath.Side];
@@ -383,10 +387,51 @@ namespace TileLab
 
             int originE = forestEast * 2, originN = forestNorth * 2;
             int added = accepted;
+            int cellCount = Q10ForestHlodMath.CellsPerAxis * Q10ForestHlodMath.CellsPerAxis;
+            var hlodTrees = new int[cellCount];
+            var hlodHeightSum = new float[cellCount];
+
+            // Pre-pass: classify interior forest candidates per 64 m cell so only cells with >= MinTrees
+            // become HLOD cells; roadside/edge trees stay individual (ADR 0015).
+            var treeEdge = new int[canopy.Count];
+            var treeNearRoad = new bool[canopy.Count];
+            var treeKeep = new bool[canopy.Count];
+            var treeGround = new float[canopy.Count];
+            var treeEmbed = new float[canopy.Count];
+            var treeScaleArr = new float[canopy.Count];
+            var treeForestMember = new bool[canopy.Count];
+            for (int idx = 0; idx < canopy.Count; idx++)
+            {
+                var tree = canopy[idx];
+                int tx = Q10ForestMath.Texel(tree.X), tz = Q10ForestMath.Texel(tree.Z);
+                int edge = Q10ForestMath.MarginWithRoadM(occupied, road, tx, tz);
+                uint hash = Q10ForestMath.Hash(forestEast + tx, forestNorth + tz, 1);
+                bool nearRoad = Q10ForestMaskHit(verge, tree.X, tree.Z);
+                float slope = Q10ForestSlope(tree.X, tree.Z);
+                float ground = TrunkHeight(tree.X, tree.Z);
+                float embed = Q10ForestMath.EmbedM(slope);
+                bool keep = Q10ForestMath.KeepCanopy(edge, hash);
+                float treeScale = tree.Seed.Height / href[tree.Seed.Prototype] * Q10ForestMath.HeightScale(edge, hash);
+                treeEdge[idx] = edge;
+                treeNearRoad[idx] = nearRoad;
+                treeKeep[idx] = keep;
+                treeGround[idx] = ground;
+                treeEmbed[idx] = embed;
+                treeScaleArr[idx] = treeScale;
+                if (keep && edge > Q10ForestMath.EdgeFarM && !nearRoad)
+                {
+                    int cell = (tree.Z + 1024) / 64 * 32 + (tree.X + 1024) / 64;
+                    hlodTrees[cell]++;
+                    hlodHeightSum[cell] += tree.Seed.Height * Q10ForestMath.HeightScale(edge, hash);
+                    treeForestMember[idx] = true;
+                }
+            }
+            hlodLayout = Q10ForestHlodMath.BuildLayout(forestRaw, hlodTrees, hlodHeightSum, TrunkHeight);
+
             void Add(int proto, int x, int z, float y, float yaw, float scale, bool high, string layer)
             {
                 int cell = (z + 1024) / 64 * 32 + (x + 1024) / 64;
-                int key = (cell * protoCount + proto) * 2 + (high ? 1 : 0);
+                int key = ((cell * protoCount + proto) * 2 + (high ? 1 : 0)) * 2;
                 if (!batches.TryGetValue(key, out var batch)) batches[key] = batch = new List<Matrix4x4>();
                 batch.Add(Matrix4x4.TRS(new Vector3(x, y, z), Quaternion.Euler(0, yaw, 0), Vector3.one * scale));
                 added++;
@@ -397,22 +442,22 @@ namespace TileLab
 #endif
             }
 
-            foreach (var tree in canopy)
+            for (int idx = 0; idx < canopy.Count; idx++)
             {
+                var tree = canopy[idx];
                 int tx = Q10ForestMath.Texel(tree.X), tz = Q10ForestMath.Texel(tree.Z);
-                int edge = Q10ForestMath.MarginWithRoadM(occupied, road, tx, tz);
-                uint hash = Q10ForestMath.Hash(forestEast + tx, forestNorth + tz, 1);
-                bool nearRoad = Q10ForestMaskHit(verge, tree.X, tree.Z);
-                float slope = Q10ForestSlope(tree.X, tree.Z);
-                float ground = TrunkHeight(tree.X, tree.Z);
-                float embed = Q10ForestMath.EmbedM(slope);
-                bool keep = Q10ForestMath.KeepCanopy(edge, hash);
-                float treeScale = tree.Seed.Height / href[tree.Seed.Prototype] * Q10ForestMath.HeightScale(edge, hash);
+                int edge = treeEdge[idx];
+                bool nearRoad = treeNearRoad[idx];
+                bool keep = treeKeep[idx];
+                float ground = treeGround[idx];
+                float embed = treeEmbed[idx];
+                float treeScale = treeScaleArr[idx];
 
                 if (keep)
                 {
                     int cell = (tree.Z + 1024) / 64 * 32 + (tree.X + 1024) / 64;
-                    int key = (cell * protoCount + tree.Seed.Prototype) * 2 + (tree.Seed.High ? 1 : 0);
+                    bool member = treeForestMember[idx] && hlodLayout.ActiveCellSet.Contains(cell);
+                    int key = ((cell * protoCount + tree.Seed.Prototype) * 2 + (tree.Seed.High ? 1 : 0)) * 2 + (member ? 1 : 0);
                     if (!batches.TryGetValue(key, out var batch)) batches[key] = batch = new List<Matrix4x4>();
                     batch.Add(Matrix4x4.TRS(new Vector3(tree.X, ground - embed, tree.Z),
                         Quaternion.Euler(0, tree.Yaw, tree.Seed.Lean), Vector3.one * treeScale));

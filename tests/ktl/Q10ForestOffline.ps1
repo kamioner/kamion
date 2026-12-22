@@ -3,6 +3,7 @@ $root = 'game/Assets/_Project/World/Runtime/Procedural'
 $work = 'artifacts/grok-ktl-q10-06-s25/probe'
 New-Item -ItemType Directory -Force $work | Out-Null
 Copy-Item "$root/Q10ForestMath.cs" $work
+Copy-Item "$root/Q10ForestHlodMath.cs" $work
 Copy-Item tests/ktl/Q10ForestOffline.cs $work
 @"
 <Project Sdk="Microsoft.NET.Sdk">
