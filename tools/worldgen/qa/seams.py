@@ -551,6 +551,14 @@ def _compare_rows(a: Crossing, b: Crossing, tol: float):
         else:
             d = None
             st = "OK" if _cat(va) == _cat(vb) else "FAIL"
+            if st == "FAIL" and k == "pasy × szer. pasa [m]" and _width_taper_lane_2_1(a, va, b, vb):
+                # a width transition on the seam (ADR 0275) may change the lane count with it (two lanes at
+                # 5,0 m narrowing to one shared lane at 4,0 m — single-lane rule, PTB2022 §17 ust.3); the
+                # carriageway itself stays continuous (the S-curve bridges the widths), so this row is a
+                # transition, not a seam failure. Narrowed (helium-przeglad-szerokosci2-s25): only a taper that
+                # really moves the carriageway edge and a 2<->1 lane change — not a bare axis offset, not an
+                # implausible drop like 4->1.
+                st = "PRZEJŚCIE"
         rows.append({"param": k, "left": va, "right": vb, "delta": d, "status": st, "source": src})
     ta, tb = a.geo.get("taper"), b.geo.get("taper")
     if ta or tb:
@@ -588,6 +596,25 @@ def _nmt_year(src: str):
 def _cat(v):
     """Category for comparison: the override id of a broken span is provenance, not the type."""
     return v.split(" (")[0] if isinstance(v, str) and v.startswith("przerywana") else v
+
+
+def _lane_count(v):
+    """Lane count of a `pasy × szer. pasa [m]` cell ("2 × 3,10" -> 2), None when unparseable."""
+    try:
+        return int(str(v).split("×")[0].strip())
+    except (ValueError, IndexError):
+        return None
+
+
+def _width_taper_lane_2_1(a: Crossing, va, b: Crossing, vb) -> bool:
+    """True only for a seam taper that really changes the carriageway width (the S-curve moves the edge:
+    width_seam != width_own) AND a 2<->1 lane-count change. A taper with only axis_offset_m (width_seam ==
+    width_own) or a lane drop like 4->1 stays FAIL (helium-przeglad-szerokosci2-s25)."""
+    tp = a.geo.get("taper") or b.geo.get("taper")
+    if tp is None or abs(float(tp.get("width_seam", 0.0)) - float(tp.get("width_own", 0.0))) < 0.005:
+        return False
+    la, lb = _lane_count(va), _lane_count(vb)
+    return la is not None and lb is not None and sorted((la, lb)) == [1, 2]
 
 
 def run(tiles: list[str] | None = None, overrides_ref: str | None = None, tol: float = TOL_M,

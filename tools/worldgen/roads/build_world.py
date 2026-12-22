@@ -1020,10 +1020,10 @@ def _rail_plan(w, region_id):
                    overrides=pipeline.load_overrides(region_id))
 
 
-def build_road_geometry(region_id: str, log):
+def build_road_geometry(region_id: str, log, seam_built: bool = False):
     """Run both road passes and clip seam geometry before exporting generated files."""
     # pass 1: geometry with the raw NMT -> bridge decks -> remove deck-contaminated NMT under them
-    w0 = pipeline.build(region_id, collision=False)     # ADR 0281 K1a: pass 1 never reads the collision layer
+    w0 = pipeline.build(region_id, collision=False, seam_built=seam_built)     # ADR 0281 K1a: pass 1 never reads the collision layer
     deck_parts = [p for p in w0.buf.parts if p.layer == "bridge" and not p.src.endswith(":parapet")]
     for p in deck_parts:
         p.footprint = True
@@ -1056,7 +1056,7 @@ def build_road_geometry(region_id: str, log):
             rail_attach.update(RA.attach(net, rail0))
             log("rail crossings attached:", rail_attach)
         return n_drops
-    w = pipeline.build(region_id, hf=hf, side_edit=_plot_side_edit)
+    w = pipeline.build(region_id, hf=hf, side_edit=_plot_side_edit, seam_built=seam_built)
     w.plot_plan = plot_plan
     log(f"kerb drops applied: {w.stats.get('side_edit')}")
     w.stats["nmt_replaced_under_decks"] = int(bad.sum())
@@ -1082,10 +1082,10 @@ def build_road_geometry(region_id: str, log):
 
 
 def build(region_id: str, out_root: Path | None = None, verbose=True, route_graph: bool = True,
-          refresh_restrictions: bool = False):
+          refresh_restrictions: bool = False, seam_built: bool = False):
     t0 = time.time()
     log = (lambda *a: print(f"[world {time.time() - t0:6.1f}s]", *a)) if verbose else (lambda *a: None)
-    w, rail0, rail_attach, mk_report = build_road_geometry(region_id, log)
+    w, rail0, rail_attach, mk_report = build_road_geometry(region_id, log, seam_built=seam_built)
     thick = S.BRIDGE_DECK_THICKNESS + S.BRIDGE_KERB_H
     from streetscape import rail as RL
     # terrain conform (roads + paved areas) + streetscape (buildings, yards, furniture, vegetation)
@@ -1858,6 +1858,8 @@ def qa_report(w, mk_report, mask):
             "fork_tapers": w.stats.get("fork_tapers", []),
             "fork_abreast": w.stats.get("fork_abreast", []),
             "seam_tapers": w.stats.get("seam_tapers", []),             # ADR 0275
+            "seam_ends": w.stats.get("seam_ends", []),                 # wada 3: built hw at every seam end (ST.built_ends)
+            "seam_ends_input_hash": w.stats.get("seam_ends_input_hash"),  # helium-przeglad-szerokosci2-s25: stale check
             "seam_shoulders": w.stats.get("seam_shoulders", {}),
             "sides_on_carriageway_culled": w.stats.get("sides_on_carriageway_culled", {}),
             # review s23 D18 P1: `built` / `notes` of every compact roundabout (ADR 0218 5c, 0274) - a silent failure of
@@ -1892,6 +1894,10 @@ def main():
                     help="skip the GPS routing-graph rebuild (KRTG, ADR 0150) after the road export")
     ap.add_argument("--refresh-restrictions", action="store_true",
                     help="refresh Data/Regions/<id>/turn_restrictions.json from OSM PBF before building KRTG")
+    ap.add_argument("--built-seams", action="store_true",
+                    help="partial rebuild: taper seam ends towards the neighbours' LAST BUILD width "
+                         "(generated/roads_qa.json) instead of the nominal of the current code — wada 3 of "
+                         "helium-przeglad-szerokosci-s25. Do NOT use for a full wave (all tiles rebuilt together).")
     a = ap.parse_args()
     if a.check_route:
         try:
@@ -1931,7 +1937,8 @@ def main():
         CY.write(a.region, CY.extract(reg))
         if a.context_only:
             return
-    build(a.region, route_graph=not a.no_route_graph, refresh_restrictions=a.refresh_restrictions)
+    build(a.region, route_graph=not a.no_route_graph, refresh_restrictions=a.refresh_restrictions,
+          seam_built=a.built_seams)
 
 
 if __name__ == "__main__":

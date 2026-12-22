@@ -35,8 +35,10 @@ shoulders. RATIO / MIN_LEN_M / MAX_LEN_M are ESTIMATED.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
+import warnings
 from contextlib import contextmanager
 from contextvars import ContextVar
 from functools import lru_cache
@@ -130,6 +132,8 @@ class End:
     edge_line_spacing: float | None = None
     authored_spacing: bool = False
     measured_lanes: MeasuredLanes | None = None
+    hw_src: str = "nominal"   # "built:..." when hw comes from the neighbour's LAST BUILD (roads_qa.json), not from
+                              # the current code (helium-przeglad-szerokosci-s25 wada 3)
 
     def on_seam(self, se) -> bool:
         """Tile membership uses the graph cut, even if lateral placement moved the axis off its plane."""
@@ -138,6 +142,150 @@ class End:
 
 def _osm_way(edge_id: str) -> int:
     return int(edge_id.split(":")[0].lstrip("w"))
+
+
+def _chain_osm_way(chain: str) -> int:
+    """OSM way of a chain id `c:w<way>:<node>-<node>`."""
+    parts = chain.split(":")
+    head = parts[1] if parts[0] == "c" else parts[0]
+    return int(head.lstrip("w"))
+
+
+# --------------------------------------------------------------------------------------------- built neighbour width (wada 3)
+def built_ends(net: Nw.Network) -> list[dict]:
+    """Seam ends of a tile AS BUILT (call AFTER apply_widths): the carriageway half-width the GLB actually has at
+    every boundary chain end. pipeline.build_network records them into stats["seam_ends"] and build_world writes
+    them to generated/roads_qa.json (summary.seam_ends), so a neighbour rebuilt later can taper towards THIS
+    build's width instead of recomputing the nominal with its own - possibly different - code
+    (helium-przeglad-szerokosci-s25 wada 3: hard 0.5-2.0 m steps on 50 seams against not-yet-rebuilt neighbours)."""
+    o = np.asarray(net.origin, float)
+    out = []
+    for c in net.chains:
+        if c.closed or c.roundabout or c.meta.get("absorbed") or len(c.line.s) < 2:
+            continue
+        for e, node in ((0, c.node_a), (-1, c.node_b)):
+            nd = net.nodes.get(node) or {}
+            if not nd.get("boundary") or nd.get("deg") != 1:
+                continue
+            sec = net.sec_list[int(c.sec_idx[e])]
+            pg = c.line.p[e] + o
+            out.append({"chain": c.id, "end": "a" if e == 0 else "b", "osm_way": _osm_way(sec.edge_id),
+                        "xy": [round(float(pg[0]), 3), round(float(pg[1]), 3)],
+                        "hw_m": round(float(c.hw[e]), 4), "width_m": round(2 * float(c.hw[e]), 4),
+                        "lanes": int(sec.lanes)})
+    out.sort(key=lambda r: (r["chain"], r["end"]))
+    return out
+
+
+def seam_inputs_hash(d: Path) -> str:
+    """sha256 (16 hex chars) of the tile inputs that decide the built seam widths: roads.graph.json plus the
+    override files (the same set as _load_overrides). pipeline.build_network records it in roads_qa.json next to
+    summary.seam_ends, so a reader can tell that the file is stale against the current graph/overrides
+    (helium-przeglad-szerokosci2-s25: a stale roads_qa.json used to be trusted blindly)."""
+    h = hashlib.sha256()
+    for p in [d / "roads.graph.json", *_override_files(d)]:
+        if p.is_file():
+            h.update(p.name.encode("utf-8"))
+            h.update(p.read_bytes())
+    return h.hexdigest()[:16]
+
+
+def built_hw_from_qa(d: Path, verify: bool = False, *, ends=None) -> dict:
+    """{osm_way: [(xy | None, hw_m, src)]} of a tile's LAST BUILD, read from Data/Regions/<id>/generated/roads_qa.json
+    (data in git, like the neighbour's graph and generated/osm_context.json). New builds carry summary.seam_ends
+    (ST.built_ends, exact hw at the cut). Older builds only have the applied seam tapers (width_seam = the width the
+    GLB has at the cut) and, failing those, the per-chain section widths. Empty dict = the tile was never built.
+    verify=True (production path via neighbour_ends): a roads_qa.json whose summary.seam_ends_input_hash does not
+    match the tile's current input files is stale — its built widths are ignored (nominal fallback) with a warning.
+    An unreadable/corrupt file also falls back to {} instead of crashing (helium-przeglad-szerokosci2-s25)."""
+    p = d / "generated" / "roads_qa.json"
+    if not p.is_file():
+        return {}
+    try:
+        qa = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:            # ValueError covers json.JSONDecodeError
+        warnings.warn(f"built_hw_from_qa: {p} unreadable ({exc}); neighbour treated as never built (nominal)")
+        return {}
+    try:
+        return _read_built_widths(qa, d, p, verify, ends)
+    except (AttributeError, TypeError, ValueError, KeyError, IndexError, OverflowError) as exc:
+        warnings.warn(f"built_hw_from_qa: {p} invalid ({exc}); using nominal widths")
+        return {}
+
+
+def _read_built_widths(qa, d, p, verify, ends):
+    summ = qa.get("summary") or {}
+    if verify and summ.get("seam_ends"):
+        recorded = summ.get("seam_ends_input_hash")
+        if recorded is not None and recorded != seam_inputs_hash(d):
+            warnings.warn(f"built_hw_from_qa: {p} stale (seam_ends_input_hash {recorded} != current inputs); "
+                          "built widths ignored, neighbour planned with the nominal of the current code")
+            return {}
+    out: dict[int, list] = {}
+    for r in summ.get("seam_ends") or []:
+        xy = r.get("xy")
+        out.setdefault(int(r["osm_way"]), []).append(
+            ((float(xy[0]), float(xy[1])) if xy else None, float(r["hw_m"]), "built:seam_ends"))
+    # Legacy reports have no coordinates. In production match the actual chain AND end,
+    # including chains spanning several ways. Never reuse a taper at the opposite cut.
+    by_end = {(t["chain"], t["end"]): t["width_seam"]
+              for t in summ.get("seam_tapers") or [] if t.get("width_seam") is not None}
+    if ends is not None:
+        chains = {ch["id"]: ch.get("width_m") or [] for ch in qa.get("chains") or []}
+        exact = set(out)
+        for e in ends:
+            if e.osm_way in exact:
+                continue
+            width = by_end.get((e.chain, "a" if e.end == 0 else "b"))
+            src = "built:seam_tapers"
+            if width is None:
+                widths = set(chains.get(e.chain, []))
+                if len(widths) != 1:
+                    continue
+                width, src = widths.pop(), "built:chains"
+            out.setdefault(e.osm_way, []).append((e.xy, float(width) / 2, src))
+        return out
+    exact = set(out)
+    for t in summ.get("seam_tapers") or []:
+        if t.get("width_seam") is None or not str(t.get("chain", "")).startswith("c:w"):
+            continue
+        way = _chain_osm_way(t["chain"])
+        if way not in exact:
+            out.setdefault(way, []).append((None, float(t["width_seam"]) / 2.0, "built:seam_tapers"))
+    exact = set(out)
+    for ch in qa.get("chains") or []:                           # per way: only where neither has a record
+        ws = sorted({float(w) for w in ch.get("width_m") or []})
+        if len(ws) == 1 and str(ch.get("id", "")).startswith("c:w"):
+            way = _chain_osm_way(ch["id"])
+            if way not in exact:
+                out.setdefault(way, []).append((None, ws[0] / 2.0, "built:chains"))
+    return out
+
+
+def _apply_built_hw(es: list[End], built: dict) -> list[End]:
+    """Replace the nominal hw of ends that have a recorded built width (same OSM way; nearest xy when known)."""
+    import dataclasses
+    out = []
+    for x in es:
+        recs = built.get(x.osm_way)
+        if not recs or any(not math.isfinite(r[1]) or r[1] <= 0 for r in recs):
+            out.append(x)
+            continue
+        with_xy = [r for r in recs if r[0] is not None]
+        if with_xy:
+            xy, hw, src = min(with_xy, key=lambda r: math.hypot(r[0][0] - x.xy[0], r[0][1] - x.xy[1]))
+            if math.hypot((xy[0] - x.xy[0]), (xy[1] - x.xy[1])) > 5.0:
+                out.append(x)
+                continue
+        else:
+            if len({round(float(r[1]), 6) for r in recs}) > 1:
+                # one osm_way, several chains with different built widths and no xy to tell them apart
+                # (helium-przeglad-szerokosci2-s25: blindly taking recs[0] tapered towards the wrong chain)
+                out.append(x)
+                continue
+            _, hw, src = recs[0]
+        out.append(dataclasses.replace(x, hw=hw, hw_src=src))
+    return out
 
 
 def nominal_shoulder(sec, rev: bool) -> dict:
@@ -216,12 +364,15 @@ class Taper:
     axis_offset: float = 0.0          # seams-w10: distance of the two nominal axis ends (the same in both tiles)
     edge_line_spacing: float | None = None
     d94: bool = False
+    other_src: str = "nominal"    # wada 3: "built:..." when hw_other is the neighbour's LAST BUILD width
 
     def report(self) -> dict:
         r = {"chain": self.chain, "end": "a" if self.end == 0 else "b", "neighbour": self.neighbour,
              "length_m": round(self.length, 2), "in_tile_m": round(self.length / 2, 2), "step_m": round(self.step_m, 3),
              "width_own": round(2 * self.hw_own, 3), "width_other": round(2 * self.hw_other, 3),
              "width_seam": round(2 * self.hw_seam, 3)}
+        if self.other_src != "nominal":
+            r["width_other_src"] = self.other_src
         if self.axis_offset:
             r["axis_offset_m"] = round(self.axis_offset, 3)
         if self.edge_line_spacing is not None:
@@ -336,7 +487,14 @@ def plan_pair(e: End, x: End, neighbour: str | None = None) -> Taper | None:
         shift = (0.5 * vx, 0.5 * vy)
         step += offset               # both carriageway edges move with the axis: upper bound of the edge step
     d94 = _d94_target(e, x, same)
-    hw_seam = 0.5 * (e.hw + x.hw) if blend_hw else e.hw
+    if not blend_hw:
+        hw_seam = e.hw
+    elif x.hw_src.startswith("built:"):
+        # helium-przeglad-szerokosci2-s25: against a neighbour's LAST BUILD the whole S-curve must end at the
+        # built width — the old GLB does not move, so the mean would leave half the step (0,875–1,125 m) on the seam
+        hw_seam = x.hw
+    else:
+        hw_seam = 0.5 * (e.hw + x.hw)
     limit = min(e.length, x.length)
     if d94 is not None:
         hw_seam, xy, limit = d94
@@ -350,7 +508,7 @@ def plan_pair(e: End, x: End, neighbour: str | None = None) -> Taper | None:
     return Taper(chain=e.chain, end=e.end, length=float(length), hw_own=e.hw, hw_other=x.hw,
                  hw_seam=hw_seam, shoulder=sh, neighbour=neighbour,
                  other_chain=x.chain, step_m=float(step), skipped=skipped, shift_seam=shift, axis_offset=float(offset),
-                 edge_line_spacing=spacing, d94=d94 is not None)
+                 edge_line_spacing=spacing, d94=d94 is not None, other_src=x.hw_src)
 
 
 def plan(own: list[End], others: dict) -> list[Taper]:
@@ -440,9 +598,13 @@ def _load_overrides(d: Path) -> list:
     return out
 
 
-def neighbour_ends(region_id: str, own: list[End], regions: Path | None = None) -> dict:
+def neighbour_ends(region_id: str, own: list[End], regions: Path | None = None, use_built: bool = False) -> dict:
     """{neighbour id: [End, ...]} on the shared edges. A neighbour is loaded only when this tile has a chain end on
-    the shared edge."""
+    the shared edge. use_built (wada 3 of helium-przeglad-szerokosci-s25): when True, a neighbour that was already
+    built (generated/roads_qa.json in git) contributes the width of its LAST BUILD at the seam, not the nominal the
+    current code would compute — a partial rebuild then tapers towards the GLB that is actually in the world
+    instead of leaving a hard step. Pass use_built=False when the whole wave, neighbours included, is rebuilt with
+    the current code (then nominal == what the neighbours will build)."""
     regions = regions or REGIONS
     out = {}
     for nb, se in neighbours(region_id, regions):
@@ -452,16 +614,20 @@ def neighbour_ends(region_id: str, own: list[End], regions: Path | None = None) 
         reg = yaml.safe_load((d / "region.yaml").read_text(encoding="utf-8"))
         graph = json.loads((d / "roads.graph.json").read_text(encoding="utf-8"))
         net = plain_network(graph, (reg["origin"]["x"], reg["origin"]["y"]), _load_overrides(d))
-        out[nb] = [e for e in ends(net) if e.on_seam(se)]
+        es = [e for e in ends(net) if e.on_seam(se)]
+        if use_built:
+            es = _apply_built_hw(es, built_hw_from_qa(d, verify=True, ends=es))
+        out[nb] = es
     return out
 
 
-def plan_region(net: Nw.Network, region_id: str, regions: Path | None = None) -> list[Taper]:
-    """Transitions of a tile against the neighbours' data. Call on the network BEFORE apply_widths."""
+def plan_region(net: Nw.Network, region_id: str, regions: Path | None = None, use_built: bool = False) -> list[Taper]:
+    """Transitions of a tile against the neighbours' data (built width when they were already built — wada 3).
+    Call on the network BEFORE apply_widths."""
     own = ends(net)
     if not own:
         return []
-    return plan(own, neighbour_ends(region_id, own, regions))
+    return plan(own, neighbour_ends(region_id, own, regions, use_built))
 
 
 # --------------------------------------------------------------------------------------------- apply
@@ -721,9 +887,10 @@ def _side_source_paths(d: Path):
 
 
 def seam_source_files(d: Path):
-    """Files read when reconstructing a neighbour's seam geometry."""
+    """Files read when reconstructing a neighbour's seam geometry (incl. its last build, wada 3)."""
     return (d / "region.yaml", d / "roads.graph.json", *_override_files(d),
-            *(path for path in _side_source_paths(d) if path.is_file()))
+            *(path for path in _side_source_paths(d) if path.is_file()),
+            *([d / "generated" / "roads_qa.json"] if (d / "generated" / "roads_qa.json").is_file() else []))
 
 
 def _region_files(d: Path):

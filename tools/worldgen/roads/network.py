@@ -230,27 +230,56 @@ def edge_section(e: dict) -> EdgeSection:
         lw = 4.5 if hw.endswith("_link") else S.SINGLE_LANE_DEFAULT
         wsrc = "PTB2022 §17 ust.3 (>=3.50) + WORKING_VALUE"
         if bw:
-            lw = min(max(bw, S.SINGLE_LANE_MIN), 5.5)
-            wsrc = "bdot10k (clamped 3.50-5.50)"
+            if bw < S.BDOT_WIDTH_MIN_M:
+                # wada 2 (helium-przeglad-szerokosci-s25): anomalia BDOT10k (ścieżka/dziedziniec) odrzucona
+                prov["width_rejected"] = {"bdot_width": bw,
+                                           "reason": f"BDOT10k anomaly < {S.BDOT_WIDTH_MIN_M:.2f} m, single-lane default"}
+            else:
+                lw = min(max(bw, S.SINGLE_LANE_MIN), 5.5)
+                wsrc = "bdot10k (clamped 3.50-5.50)"
+                if abs(lw - (4.5 if hw.endswith("_link") else S.SINGLE_LANE_DEFAULT)) > 1e-9:
+                    prov["bdot10k_applied"] = {"bdot_width": bw, "applied_lane_w": round(lw, 3)}
     else:
         lw = std
-        if bw and cls == "D":
+        if bw and cls == "D" and bw >= 2 * std:
             # ADR 0306: BDOT10k width of service ways / living streets is the whole paved strip (parking bays, yard
             # fronts) - consecutive edges of one way came out 5.5 / 6.5 m and lane paths through their junctions ran into
             # kerbs (tile C, road_consistency lane_blind_end next to the start route). Class standard instead.
+            # Narrow BDOT10k carriageways (< 2 * std) are kept below (GR-E: do not inflate 3.0-4.5 m to 5.0-5.5 m).
             prov["width_ignored"] = {"bdot_width": bw, "reason": "class D, ADR 0306"}
             bw = None
         if bw:
             per = (bw - 2 * edge) / lanes
-            if 2.4 <= per <= 4.75:
+            if S.BDOT_PER_LANE_MIN_M <= per <= 4.75:
                 # ADR 0301: BDOT10k under-reads one-way A / S / GP carriageways (orthophoto, DK8): it may widen a lane up
                 # to the widest value of PTB2022 § 17 ust. 1, but not narrow it below the class standard there
                 lw = min(max(per, S.bdot_lane_floor(cls, oneway)), S.LANE_WIDTH_MAX[cls])
                 wsrc = "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
                 if lw > per:
                     prov["bdot_floor_growth_m"] = round((lw - per) * lanes, 3)   # ADR 0306: grows away from the median
+                if abs(lw - std) > 1e-9:
+                    # helium-przeglad-szerokosci-s25 wada 4: no applied BDOT10k width without provenance — the two
+                    # silent service changes (5,0 -> 4,8 m at bw=4,8 m) went through here with lw == per.
+                    prov["bdot10k_applied"] = {"bdot_width": bw, "applied_lane_w": round(lw, 3)}
+            elif (cls in ("L", "D") and not oneway and lanes == 2 and edge == 0.0
+                  and (a.get("lanes") or {}).get("src") == "default"
+                  and (a.get("width") or {}).get("src") == "bdot10k"
+                  and S.BDOT_WIDTH_MIN_M <= bw < 2 * S.BDOT_PER_LANE_MIN_M):
+                # GR-E + PTB2022 §17: two lanes need >= 2 x BDOT_PER_LANE_MIN_M (4,80 m at edge 0) — the per-lane floor
+                # of the ADR 0301 branch above. A narrower measured carriageway (3,50-4,79 m) is a SINGLE-LANE road
+                # (§17 ust.3, >= 3,50 m), not two 1,75-2,39 m lanes (helium-przeglad-szerokosci-s25 wada 1).
+                # BDOT10k below BDOT_WIDTH_MIN_M never reaches here — anomalies are rejected in the else (wada 2).
+                clamped_w = max(bw, S.SINGLE_LANE_MIN)
+                lanes, fwd, bwd, shared = 1, 0, 0, 1      # two-way single lane: both directions share it
+                edge = 0.0
+                lw = clamped_w
+                wsrc = "bdot10k narrow L/D, single lane (PTB2022 §17 ust.3 >=3.50 m, GR-E)"
+                prov["bdot_narrow_ld"] = {"bdot_width": bw, "applied_width": round(clamped_w, 3), "lanes": 1}
             else:
-                prov["width_rejected"] = {"bdot_width": bw, "per_lane": round(per, 2)}
+                rej = {"bdot_width": bw, "per_lane": round(per, 2)}
+                if bw < S.BDOT_WIDTH_MIN_M:
+                    rej["reason"] = f"BDOT10k anomaly < {S.BDOT_WIDTH_MIN_M:.2f} m, class standard (GR-E review wada 2)"
+                prov["width_rejected"] = rej
     width = lanes * lw + 2 * edge
     surf = _v(a, "surface", "asphalt")
     tl = _v(a, "turn:lanes")
