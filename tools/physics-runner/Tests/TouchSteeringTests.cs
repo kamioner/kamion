@@ -66,7 +66,9 @@ namespace PhysicsRunner.Tests
             Assert.Equal(0, a.WheelLift);
         }
 
-        /// <summary>Diagnostic (prints only): yaw rate and articulation left after the released flick, per combination.</summary>
+        /// <summary>Diagnostic with pins: yaw rate and articulation left after the released flick must settle to ~0
+        /// for every combination (measured 2026-12: |yaw| &lt; 0.005 deg/s, |artic| &lt; 0.015 deg at t=8 s, ~0 at t=20 s;
+        /// a broken self-centering leaves a standing residual, e.g. plate friction creep forced to 0 leaves 0.40 deg).</summary>
         [Fact]
         public void Replay35_ResidualYawAfterRelease_Diagnostic()
         {
@@ -75,13 +77,20 @@ namespace PhysicsRunner.Tests
                 var sc = TouchEvidence.Replay(35, -1, combo); sc.duration = 20;
                 var tr = TouchEvidence.Run(sc);
                 int n = tr.T.Count;
-                _out.WriteLine($"{combo}: t=8 s yaw {tr.YawRateDps[n * 8 / 20]:F3} deg/s artic {tr.Artic[n * 8 / 20]:F3}; t=20 s yaw {tr.YawRateDps[n - 1]:F3} deg/s artic {tr.Artic[n - 1]:F3} road wheel {tr.RoadWheelDeg[n - 1]:F4}");
+                double yaw8 = tr.YawRateDps[n * 8 / 20], artic8 = tr.Artic[n * 8 / 20];
+                double yaw20 = tr.YawRateDps[n - 1], artic20 = tr.Artic[n - 1];
+                _out.WriteLine($"{combo}: t=8 s yaw {yaw8:F3} deg/s artic {artic8:F3}; t=20 s yaw {yaw20:F3} deg/s artic {artic20:F3} road wheel {tr.RoadWheelDeg[n - 1]:F4}");
+                Assert.True(Math.Abs(yaw8) < 0.5, $"{combo}: residual yaw at t=8 s {yaw8:F3} deg/s");
+                Assert.True(Math.Abs(artic8) < 0.5, $"{combo}: residual articulation at t=8 s {artic8:F3} deg");
+                Assert.True(Math.Abs(yaw20) < 0.05, $"{combo}: yaw not settled by t=20 s: {yaw20:F3} deg/s");
+                Assert.True(Math.Abs(artic20) < 0.05, $"{combo}: articulation not settled by t=20 s: {artic20:F3} deg");
             }
         }
 
         [Fact]
         public void Residual_PlateFrictionSweep_Diagnostic()
         {
+            double first = double.NaN;
             foreach (double mu in new[] { 0.0, 0.25, 0.5, 1.0, 2.0, 4.0 })
             {
                 var sc = TouchEvidence.Replay(35, -1, "laden40"); sc.duration = 20;
@@ -89,7 +98,18 @@ namespace PhysicsRunner.Tests
                 // write into the shared cache while other test classes ran combination scenarios in parallel.
                 var tr = TouchEvidence.Run(sc, s => s.Combo.FifthWheel.Def.plateFrictionCreepRateDegS = mu);
                 int n = tr.T.Count;
-                _out.WriteLine($"creep {mu} deg/s: t=5 artic {tr.Artic[n / 4]:F3} yaw {tr.YawRateDps[n / 4]:F3}; t=10 artic {tr.Artic[n / 2]:F3} yaw {tr.YawRateDps[n / 2]:F3}; t=20 artic {tr.Artic[n - 1]:F3} yaw {tr.YawRateDps[n - 1]:F3}");
+                double artic5 = tr.Artic[n / 4], yaw5 = tr.YawRateDps[n / 4];
+                double artic20 = tr.Artic[n - 1], yaw20 = tr.YawRateDps[n - 1];
+                _out.WriteLine($"creep {mu} deg/s: t=5 artic {artic5:F3} yaw {yaw5:F3}; t=20 artic {artic20:F3} yaw {yaw20:F3}");
+                // Measured 2026-12: |artic(20 s)| 0.401 at creep 0 -> 0.001 at creep 0.25; higher plate friction creep
+                // can only shrink the standing residual. If the creep rate is ignored, every row equals the creep-0 row.
+                if (double.IsNaN(first)) first = Math.Abs(artic20);
+                else Assert.True(Math.Abs(artic20) <= first + 1e-6, $"creep {mu}: residual {artic20:F3} grew over creep 0 ({first:F3})");
+                if (mu >= 1.0)
+                {
+                    Assert.True(Math.Abs(artic20) < 0.05, $"creep {mu}: articulation not settled by t=20 s: {artic20:F3} deg");
+                    Assert.True(Math.Abs(yaw20) < 0.05, $"creep {mu}: yaw not settled by t=20 s: {yaw20:F3} deg/s");
+                }
             }
         }
 

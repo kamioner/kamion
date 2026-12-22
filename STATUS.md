@@ -1,3 +1,9 @@
+## mistral-testy-pozorne-s25 · Audyt testów bez realnej asercji (audyt Astry pkt 17) — krok 2
+
+- FIX jazda (runnable): `tools/physics-runner/Tests/TouchSteeringTests.cs:78,90` — diagnostyki print-only dostały realne asercje (resztkowy yaw/articulation po puszczeniu kierownicy < 0.05 deg/s / deg o t=20 s; pełzanie płyty ślizgowej musi tylko zmniejszać resztkę, dla creep >= 1 deg/s < 0.05 deg).
+- DOWÓD próbą z celowym błędem: tymczasowo `creep = 0` w `FifthWheel.cs:242` → oba testy PADAJĄ (2 failed, log `artifacts/.../proof/touchsteering_mutacja_creep0.log`); po `git checkout` revert → 6/6 green (`touchsteering_po_revercie.log`). Kod produkcyjny bez zmian (diff = tylko plik testu).
+- NASTĘPNY KROK: fix `LampPhotometryTests.cs:103` (dotnet) i `tests/gis/test_g11_194.py:45` (pytest) + dowody mutacją; potem `BusLimiterTests.cs:89` i `Stage2CaptureTests.cs:181` (Unity — UNVERIFIED), pełne suity w 1 procesie + budżetowe.
+
 ## mistral-testy-pozorne-s25 · Audyt testów bez realnej asercji (audyt Astry pkt 17)
 
 - Skan `game/Assets/_Project/Tests`, `tools/**/Tests`, `tests/**` (heurystyka per-metoda + ręczna weryfikacja każdego trafienia). Tabela potwierdzonych słabych testów: `artifacts/mistral-testy-pozorne-s25/audit/TABELA.md` (14 pozycji NO_ASSERT/ONLY_PASS + lista skipów ukrywających brak danych).
