@@ -9556,3 +9556,6 @@ Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-main-u
 
 Maczka High OK 64 chunki, 32 w korytarzu
 Następnie `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64`
+
+PlayMode po imporcie 736 OK, 11 błędów, 2 nierozstrzygnięte, 50 pominiętych
+Następnie `git diff bddb2cca80 HEAD -- game/Assets/_Project/Gameplay/Traffic`
