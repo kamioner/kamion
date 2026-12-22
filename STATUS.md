@@ -9342,3 +9342,5 @@ Dalej: pwsh tests/ktl/Q10FixOffline.ps1
 
 Q10-01 | Zamrożone c4187a228c, offline 40/40, GIS + GUID 78/78. Odbiór Unity pozostaje UNVERIFIED.
 Dalej po imporcie: scripts/cli-jobs/wgpy.cmd -m pytest -q tests/ktl/test_q10fix.py
+Q10-04 baza 0133029006. exit=0 Q10-01, c4187a228c i raport 420d0223d0 w merge 5a6e5cb164. CC0 potwierdzone w LICENSES.
+Następny krok: Get-Content game/Assets/_Project/World/Runtime/Procedural/BuildingJobs.cs
