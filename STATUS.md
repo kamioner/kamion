@@ -9218,3 +9218,4 @@ Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typolo
 79 PASS w czterech zestawach budżetowych i test_podlasie_seams_s25, 4 PASS w nowym teście szwów. GIS 3/3, bez Unity i zapisów generated w repo.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_grajewo_corridor.py
 ⁣Q9-16 WIP. Po scaleniu main zachowano oba dzienniki. Dalej: pwsh artifacts/codex-ktl-q9-16-s25/compile.ps1
+Q9-16 WIP. Roslyn Win i Editor oraz testy skompilowane. Dalej: Get-Content artifacts/codex-ktl-q9-16-s25/run*.log -Tail 2
