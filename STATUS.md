@@ -9553,3 +9553,6 @@ Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-main-u
 
 WorldC Low+High OK 64 chunki, 41 w korytarzu, cofnięto EditorBuildSettings
 Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-main-unity-s25`
+
+Maczka High OK 64 chunki, 32 w korytarzu
+Następnie `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64`
