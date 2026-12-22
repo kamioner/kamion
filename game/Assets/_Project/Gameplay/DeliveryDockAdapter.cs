@@ -125,9 +125,9 @@ namespace Game.Gameplay
             double distance = Math.Sqrt(dx * dx + dz * dz);
             // WORKING_VALUE: retain the original close manoeuvre range even without GPS.
             bool close = distance <= dock.Length + box.Length;
-            if (nav && nav.Trip != null && nav.Trip.Id == flow.DefinitionId &&
-                nav.Trip.Current + 1 == nav.Trip.Legs.Length && nav.Guidance.Arrived)
-                approaching = true;
+            if (nav && nav.Trip != null)
+                approaching |= ReachedDeliveryGoal(flow.DefinitionId, nav.Trip.Id,
+                    nav.Trip.Current + 1 == nav.Trip.Legs.Length, nav.Guidance.Arrived);
             if (!approaching && !close)
             {
                 ClearDock();
@@ -158,6 +158,9 @@ namespace Game.Gameplay
             lastCorrection = correction;
             Present(false, NavText.DockHint(gateId, hour, metres, correction));
         }
+
+        public static bool ReachedDeliveryGoal(string delivery, string route, bool finalLeg, bool arrived) =>
+            arrived && finalLeg && delivery == route;
 
         public static int ClockHour(double dx, double dz, Vector3 forward)
         {
@@ -215,7 +218,7 @@ namespace Game.Gameplay
 
         void Finish(RampSettlement.Receipt? result)
         {
-            ClearDock();
+            if (result.HasValue || settlement.PaidReceipt.HasValue) ClearDock();
             if (!result.HasValue)
             {
                 if (settlement.PaidReceipt.HasValue)

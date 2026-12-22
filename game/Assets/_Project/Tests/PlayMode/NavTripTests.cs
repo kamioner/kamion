@@ -36,6 +36,16 @@ namespace Game.Tests
         }
 
         [Test]
+        public void DockOnlyAtAcceptedDestination()
+        {
+            const string job = "etap2-powrot";
+            Assert.IsFalse(DeliveryDockAdapter.ReachedDeliveryGoal(job, job, false, true));
+            Assert.IsFalse(DeliveryDockAdapter.ReachedDeliveryGoal(job, job, true, false));
+            Assert.IsFalse(DeliveryDockAdapter.ReachedDeliveryGoal(job, "etap2-tam", true, true));
+            Assert.IsTrue(DeliveryDockAdapter.ReachedDeliveryGoal(job, job, true, true));
+        }
+
+        [Test]
         public void DockTargets()
         {
             var trips = JsonUtility.FromJson<NavTripsData>(Resources.Load<TextAsset>("Nav/cargo_trips.authored").text);
