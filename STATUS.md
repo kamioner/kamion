@@ -1,3 +1,8 @@
+## grok-kod-wejscie-s25 · HID: obce urządzenie nie przebindowuje kierownicy
+
+- P1: `OnDeviceChange` ustawiał dirty przy każdym urządzeniu; `FindDevice` robił `Release`+`Bind`, reset `AutoSteer`/`AutoPedal` i nowe `ButtonEdges`. Podpięcie pada w jeździe mogło przesunąć środek niekalibrowanej kierownicy i puścić impuls przytrzymanej łopatki. Profile w `wheel_profiles.json` mają `calibrated: false`. Poprawka: dirty tylko dla bieżącego koła albo joysticka gdy brak wiązania; żywe wiązanie zostaje; ten sam device+profil zachowuje auto-osie; przyciski przytrzymane przy Bind nie dają zbocza. `dotnet test tools/controls-runner/Tests/ControlsTests.csproj` **20/20**. Unity/player/`UNVERIFIED`.
+- NASTĘPNY KROK: dokończyć przegląd pada, klawiatury, fokusu i martwych stref; potem `dotnet test tools/controls-runner/Tests/ControlsTests.csproj`.
+
 ## grok-sterownik-ronda-s25 · Zjazd automatu na rondzie dw678-01
 
 - Analiza bez Unity. Zjazd `drive6` **8,196 m** na rondzie Działkowa to sterownik testowy (`PathFollower`, dojazd **22,72 km/h**, `MinLookAhead=5`): w t=571 ciągnik **22,86 m** od środka, postój **33,02 m** od środka, naczepa **48,84°** od ciągnika. GPS `NavTrip` `etap2-powrot` leży na osi pierścienia (mediana **24,97 m**, `radius_gen` **24,95**). `drive8` przy **9 km/h**: max `cross` **0,463 m**. Pozostałe ronda czynnych ofert: NavTrip strict 5/5; punkty „wewnątrz” okręgu to wiadukty, tunele albo dolna Paderewskiego. `drive9` stanął na `dw669-wiadukt` **533,72 m** od najbliższego ronda. Przejazd gracza: `UNVERIFIED`. Raport: `artifacts/grok-sterownik-ronda-s25/WYNIKI.md`.
