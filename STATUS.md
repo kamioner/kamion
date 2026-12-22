@@ -9450,3 +9450,5 @@ codex-ktl-q10-odbior-s25 | Migawka Q9 z bieżącego F: 4036/4036, 67/67 nowych, 
 Dalej: pwsh artifacts/codex-ktl-q10-odbior-s25/compile.ps1
 codex-ktl-q10-odbior-s25 | Roslyn player/editor i testy Q10 OK po poprawkach kompilacji wody i dróg. N1–4, N5 etapowanie kolizji, N6, N8–9, testy narożnika, miedzy i LOD. N5 czas i N7 transform do weryfikacji.
 Dalej: scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+codex-ktl-q10-odbior-s25 | GIS cztery budżety 77/77 (65,71 s), budgets.txt. KTL tylko lab.
+Dalej: pwsh artifacts/codex-ktl-q10-odbior-s25/lab.ps1
