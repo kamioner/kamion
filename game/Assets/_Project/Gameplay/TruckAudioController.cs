@@ -386,7 +386,9 @@ namespace Game.Gameplay
             s.playOnAwake = false;
             s.loop = loop;
             s.clip = clip;
-            s.volume = 0f;
+            // Loops start silent and fade in Set. PlayOneShot scales AudioSource.volume (Unity 6000.3),
+            // so a one-shot source left at 0 would mute pneumatics, indicators and trailer rattle.
+            s.volume = loop ? 0f : 1f;
             s.priority = priority;
             s.dopplerLevel = 0f;
             s.rolloffMode = AudioRolloffMode.Logarithmic;

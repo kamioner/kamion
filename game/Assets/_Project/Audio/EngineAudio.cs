@@ -224,7 +224,9 @@ namespace TruckSim.Audio
             s.playOnAwake = false;
             s.loop = loop;
             s.clip = clip;
-            s.volume = 0f;
+            // Loops start silent and fade in Tick. PlayOneShot scales AudioSource.volume (Unity 6000.3),
+            // so a one-shot source left at 0 would mute start/stop and turbo lift-off.
+            s.volume = loop ? 0f : 1f;
             s.priority = 32;
             s.spatialBlend = spatial;
             s.dopplerLevel = 0f;
