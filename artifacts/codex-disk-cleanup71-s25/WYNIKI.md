@@ -126,3 +126,21 @@ Rozmiary logiczne w bajtach. Pomiar bieżący pomija łącza i zakresy chronione
 - C codex-game-triage126-s25 · 483346342 B, niescalony 50264e17dd.
 - E codex-dziury-naprawa-s25 · 4959669390 B przed porządkami, lokalny render.ps1 i pliki Assets.
 - E codex-petla-odbior2-s25 · 993906749 B przed porządkami, scalony. Usunięcie odrzucone przez kontrolę wykonania (blocked by policy). Wszystkie trzy pozostawiono.
+
+## Cache
+
+uv cache prune usunął 3658 plików (165,7 MiB). Usunięte katalogi ignorowane przez Git po próbie ograniczonej do wskazanych ścieżek.
+
+- helium-budynki-na-jezdni-s25 · .pytest_cache
+- helium-dzialki-szybkosc-s25 · .pytest_cache
+- helium-ktl-reeksport59-s25 · .pytest_cache
+- mistral-potwierdz-mapa2-s25 · .pytest_cache
+- mistral-testy-offline-s25 · .pytest_cache
+- opus-przeglad-dzialki-s25 · .pytest_cache
+- codex-siatki-pomiar-s25 · game/Library
+- codex-siatki-pomiar-s25 · .pytest_cache
+- codex-grajewo-build-s25 · game/Library
+- codex-ktl-q9-wydajnosc-s25 · game/Library
+- codex-ktl-q9-wydajnosc-s25 · .pytest_cache
+
+Brak kandydatów Temp, obj i __pycache__ w zakończonych zarejestrowanych worktree. Bez ingerencji w staging artefaktów. Kontrola logów cli-try*.log w katalogach zleceń nie wykazała plików ponad 50 MB.
