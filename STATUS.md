@@ -9345,3 +9345,6 @@ Dalej po imporcie: scripts/cli-jobs/wgpy.cmd -m pytest -q tests/ktl/test_q10fix.
 
 Odbiór3 S25. HEAD = main 0133029006, odbiór2 w historii. DrivingLab High przed zmianami w artifacts/codex-petla-odbior3-s25.
 Następny krok: rg CanConfirm game/Assets/_Project/UI/Skins/DispatchBoard.cs
+
+Odbiór3. Układ listy wg wysokości dokumentu, blokada przy aktywnym ładunku, etykieta pokwitowania i test kadrów.
+Następny krok: pwsh scripts/test.ps1 -Platform PlayMode -Filter Petla03
