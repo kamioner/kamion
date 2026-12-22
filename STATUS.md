@@ -9464,3 +9464,5 @@ codex-ktl-q10-odbior-s25 | Powtórzone Q9 f62c02ff14 Win64 w izolacji. 4×6 Read
 Dalej: & ./artifacts/codex-ktl-q10-odbior-s25/matrix.ps1 q10
 codex-ktl-q10-odbior-s25 | Izolowane Q10 9e4b5acf66: cztery przejazdy, 25 publikacji >4 ms, max 19,3218 ms. 60+10 ujęć, Win64 editor 98, trzy nawroty, Asphalt URP/Lit. Slot zwolniony.
 Dalej: & ./artifacts/codex-ktl-q10-odbior-s25/matrix.ps1 p1,c1,p23,c2,c3,p4,c4,p56,c5,c6
+codex-ktl-q10-odbior-s25 | Pary 01–04 + rodzic 05/06 zakończone. Izolator poprawiony na git diff --no-renames dla dawnej ścieżki Q10Water. Wszystkie sloty zwolnione.
+Dalej: & ./artifacts/codex-ktl-q10-odbior-s25/matrix.ps1 c5,c6
