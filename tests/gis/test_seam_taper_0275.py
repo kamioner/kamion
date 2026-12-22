@@ -382,7 +382,8 @@ REGIONS = sorted(p.name for p in ST.REGIONS.iterdir() if (p / "roads.graph.json"
 def built():
     if not REGIONS:
         pytest.skip("region data missing")
-    return {r: pipeline.build_network(r) for r in REGIONS}
+    with ST.region_snapshot(ST.REGIONS):
+        yield {r: pipeline.build_network(r) for r in REGIONS}
 
 
 def test_real_every_seam_road_has_one_width(built):
