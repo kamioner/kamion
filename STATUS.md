@@ -9342,3 +9342,7 @@ Dalej: pwsh tests/ktl/Q10FixOffline.ps1
 
 Q10-01 | Zamrożone c4187a228c, offline 40/40, GIS + GUID 78/78. Odbiór Unity pozostaje UNVERIFIED.
 Dalej po imporcie: scripts/cli-jobs/wgpy.cmd -m pytest -q tests/ktl/test_q10fix.py
+
+helium-katalog-build13-s25 | Tylko analiza (bez zmian katalogu, ProjectSettings, HANDOVER, bez Unity/build_world). Ustalono pochodzenie `region_catalog.json` (81 regions + 25 candidates; 670 QA - 106 = 564; 781 route_start - 106 = 675), inwentarz 791 Data/Regions i 83 `main/Data/raw/derived` (81 z katalogu + tylko `dk8-korycin-02` 558,5 MiB i `dk8-korycin-16` 583,9 MiB; w `codex-grajewo-build-s25` 3 zaimportowane bez QA/rtB: 20, 22, 23). Kontrole: `derived()` 765 PASS / 16 FAIL (wszystkie `podlaskie-*`); `drv+qa+qa_legacy_pass` poza katalogiem = 497 (576 bez filtra `qa_legacy`); 37 kafli ofert 3–6 ma 37/37 `*_route.bytes`, 36/37 QA (brak `dk65-grajewo-09`), 30/37 `qa_legacy_pass`, 2/37 `tile_graph`, 0/37 `derived`.
+Warianty `data.unity3d` z `_Shared` (LZ4HC 0,5612 `WORKING_VALUE`/`UNVERIFIED`): W1 minimalny 81 = ~14,89 GB (bez `_Shared` ~43,24 GB), W2a trasy ofert 3–6 (118) = ~19,83 GB (bez łączników), W2b oferty 3–6 + 18 łączników (136) = ~22,24 GB, W2c pełne etapy 3–6 (150) = ~24,11 GB, W3a/W3b wszystkie gotowe (578/657) = ~84,71 / ~95,95 GB (3,4–3,8× D74). Raport: `artifacts/helium-katalog-build13-s25/WYNIKI.md`.
+Następny krok: git merge --no-ff helium-katalog-build13-s25 (po stronie lidera; wdrożyć `_Shared` z `helium-rozmiar-buildu-s25`, wybrać W1 lub W2b i rozdzielić testy GIS-only od katalogu buildu).
