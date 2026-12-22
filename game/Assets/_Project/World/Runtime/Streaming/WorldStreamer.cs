@@ -11,6 +11,25 @@ using Debug = UnityEngine.Debug;
 
 namespace Game.World.Streaming
 {
+    internal static class Q9Tick
+    {
+        static readonly List<(int frame,string tile,string phase,long ticks)> rows=new(8192);
+        static long start;
+        static string id;
+        public static void Begin(string name){ id=name; start=Stopwatch.GetTimestamp(); }
+        public static void Mark(string phase){
+            rows.Add((Time.frameCount,id,phase,Stopwatch.GetTimestamp()-start));
+            start=Stopwatch.GetTimestamp();
+        }
+        public static void Save(){
+            var args=System.Environment.GetCommandLineArgs();
+            int i=System.Array.IndexOf(args,"-review");
+            if(i<0 || rows.Count==0)return;
+            using var f=new StreamWriter(Path.Combine(args[i+1],"profile.csv"),true);
+            foreach(var r in rows)f.WriteLine(System.FormattableString.Invariant($"{r.frame},{r.tile},{r.phase},{r.ticks*1000.0/Stopwatch.Frequency:F5}"));
+            rows.Clear();
+        }
+    }
     /// <summary>
     /// Additive streaming of neighbouring region tiles while driving (ADR 0235). The start scene (World_&lt;id&gt; with the
     /// truck, camera and lighting) is the base; neighbours come as tile scenes (World_&lt;id&gt;_Tile: region root + start
@@ -516,9 +535,9 @@ namespace Game.World.Streaming
             for (int i = 0; i < m_Tiles.Length; i++)
                 if (i != startTile && createRegion == null && !source.IsAvailable(graph.Tiles[i].id, contentTier) && !KtlTileAvailable(graph.Tiles[i].id)) Policy.SetUnavailable(i);
             Policy.SetPinned(startTile);
-            Place(t);
+            Place(t); Q9Tick.Mark("place");
 
-            PushFarRects();
+            PushFarRects(); Q9Tick.Mark("far");
         }
 
         /// <summary>Route links to continue the autopilot with (Init loads the shipped ones; tests replace them after Init).</summary>
@@ -547,16 +566,16 @@ namespace Game.World.Streaming
             var t = m_Tiles[i];
             t.scene = root.gameObject.scene;
             Register(t, root, FindStartRoute(t.scene));
-            Place(t);
+            Place(t); Q9Tick.Mark("place");
             foreach (var chunk in t.chunks) chunk.SetActive(true);
             t.nextChunk = t.chunks.Length;
             if (t.cooker != null) t.cooker.Cook();
-            if (t.instances != null) t.instances.enabled = true;
-            Physics.SyncTransforms();
+            if (t.instances != null) t.instances.enabled = true; Q9Tick.Mark("instances");
+            Physics.SyncTransforms(); Q9Tick.Mark("sync");
             Policy.SetUnavailable(i, false);
             Policy.SetState(i, TileState.Ready);
-            RefreshEdgesAround(i);
-            if (t.edgeRoot != null) t.edgeRoot.SetActive(true);
+            RefreshEdgesAround(i); Q9Tick.Mark("edges");
+            if (t.edgeRoot != null) t.edgeRoot.SetActive(true); Q9Tick.Mark("edgeRoot");
         }
 
         void OnEnable()
@@ -569,7 +588,7 @@ namespace Game.World.Streaming
         void OnDisable()
         {
             Application.backgroundLoadingPriority = m_PrevPriority;
-            if (Active == this) Active = null;
+            Q9Tick.Save(); if (Active == this) Active = null;
         }
 
         Transform FindStartRoute(Scene scene)
@@ -1029,7 +1048,7 @@ namespace Game.World.Streaming
                 return;
             }
             // A reloaded start region now owns an additive scene, too.
-            t.fromStartScene = false;
+            t.fromStartScene = false; Q9Tick.Mark("setup");
             t.scene = scene;
             WorldRegionRoot root = null;
             Transform route = null;
@@ -1051,11 +1070,11 @@ namespace Game.World.Streaming
             t.attempt?.Sample(TraceMs, 1, activating: true);
             Register(t, root, route);
             if (t.edgeRoot != null) t.edgeRoot.SetActive(false);
-            Place(t);   // before the first render of the new scene
+            Place(t); Q9Tick.Mark("place");   // before the first render of the new scene
             t.activateStart = Time.realtimeSinceStartup;
             if (t.cooker != null) t.cooker.BeginCook();
             Policy.SetState(t.index, TileState.Activating);
-            PushFarRects();   // ADR 0354: its chunks start to show - neighbours' far field leaves its rectangle
+            PushFarRects(); Q9Tick.Mark("far");   // ADR 0354: its chunks start to show - neighbours' far field leaves its rectangle
         }
 
         void ProgressActivation()
@@ -1066,13 +1085,13 @@ namespace Game.World.Streaming
                 var t = m_Tiles[i];
                 if (t.ktl && !Publication.Available) return;
                 if (t.ktl && t.ktlRegisteredFrame == Time.frameCount) continue;
-                using var charge = t.ktl ? Publication.Measure() : default;
+                using var charge = t.ktl ? Publication.Measure() : default; Q9Tick.Begin(Graph.Tiles[i].id);
                 if (t.ktl && t.ktlActivateRoot)
                 {
                     t.ktlActivateRoot = false;
-                    t.root.gameObject.SetActive(true);
+                    t.root.gameObject.SetActive(true); Q9Tick.Mark("root");
                     if (t.cooker != null) t.cooker.BeginCook();
-                    PushFarRects();
+                    PushFarRects(); Q9Tick.Mark("far");
                     return;
                 }
                 m_Clock.Restart();
@@ -1081,7 +1100,7 @@ namespace Game.World.Streaming
                 {
                     if (allowChunk != null && !allowChunk(Graph.Tiles[i].id, t.nextChunk)) return;
                     var c = t.chunks[t.nextChunk++];
-                    if (c != null) c.SetActive(true);
+                    if (c != null) c.SetActive(true); Q9Tick.Mark("chunk");
                     if (t.ktl || m_Clock.Elapsed.TotalMilliseconds >= activationBudgetMs) break;
                 }
                 if (t.ktl && !Publication.Available) return;
@@ -1096,12 +1115,12 @@ namespace Game.World.Streaming
                 }
                 if (t.ktl && !t.ktlValidated)
                 {
-                    Physics.SyncTransforms();
+                    Physics.SyncTransforms(); Q9Tick.Mark("sync");
                     t.ktlValidated = true;
                     return;
                 }
-                if (t.instances != null) t.instances.enabled = true;
-                Physics.SyncTransforms();
+                if (t.instances != null) t.instances.enabled = true; Q9Tick.Mark("instances");
+                Physics.SyncTransforms(); Q9Tick.Mark("sync");
                 Policy.SetState(i, TileState.Ready);
                 if (t.ktl) KtlReadyTime?.Invoke(Graph.Tiles[i].id, (Time.realtimeSinceStartupAsDouble-t.loadStart)*1000);
                 t.owner?.Finish(t.read, TileRetryGate.Outcome.Success);
@@ -1111,8 +1130,8 @@ namespace Game.World.Streaming
                 FinishTrace(t, LoadPhaseTrace.Outcome.Ready, dist);
                 Debug.Log(string.Format(CultureInfo.InvariantCulture, "[STREAM] ready {0}: load {1:F0} ms, activation {2:F0} ms ({3} chunks), vehicle {4:F0} m from the tile, resident {5} tiles / {6:F0} MB (ESTIMATED)",
                     t.sceneName, LastLoadMs, LastActivationMs, t.chunks.Length, dist, Policy.ResidentCount(), Policy.ResidentMemoryMB()));
-                RefreshEdgesAround(i);
-                if (t.edgeRoot != null) t.edgeRoot.SetActive(true);
+                Q9Tick.Mark("ready"); RefreshEdgesAround(i); Q9Tick.Mark("edges");
+                if (t.edgeRoot != null) t.edgeRoot.SetActive(true); Q9Tick.Mark("edgeRoot");
                 return;
             }
         }
@@ -1132,7 +1151,7 @@ namespace Game.World.Streaming
                 if (t.root != null) Destroy(t.root.gameObject);
                 if (t.route != null) Destroy(t.route.gameObject);
                 Clear(t);
-                PushFarRects();   // ADR 0354: root gone - the neighbours' far field takes the spot back
+                PushFarRects(); Q9Tick.Mark("far");   // ADR 0354: root gone - the neighbours' far field takes the spot back
                 Policy.SetState(i, TileState.Unloaded);
                 m_UnloadAssetsPending = true;
                 Debug.Log($"[STREAM] unload start region {Graph.Tiles[i].id} (root destroyed)");
@@ -1146,7 +1165,7 @@ namespace Game.World.Streaming
                 t.ktl = false;
                 t.ktlFailed = false;
                 Clear(t);
-                PushFarRects();
+                PushFarRects(); Q9Tick.Mark("far");
                 Policy.SetState(i, TileState.Unloaded);
                 t.ReleaseRead();
                 m_UnloadAssetsPending = true;
@@ -1154,7 +1173,7 @@ namespace Game.World.Streaming
                 return;
             }
             Clear(t);
-            PushFarRects();
+            PushFarRects(); Q9Tick.Mark("far");
             t.op = t.scene.IsValid() && t.scene.isLoaded ? SceneManager.UnloadSceneAsync(t.scene) : null;
             if (t.op == null) { Policy.SetState(i, TileState.Unloaded); t.ReleaseRead(); ReleaseLease(t); }
             Debug.Log($"[STREAM] unload {t.sceneName}");
@@ -1248,8 +1267,8 @@ namespace Game.World.Streaming
                 }
             }
             for (int i = 0; i < m_Tiles.Length; i++) if (m_Tiles[i].root != null) Place(m_Tiles[i]);
-            PushFarRects();   // ADR 0354: the rectangles are in Unity world space
-            Physics.SyncTransforms();
+            PushFarRects(); Q9Tick.Mark("far");   // ADR 0354: the rectangles are in Unity world space
+            Physics.SyncTransforms(); Q9Tick.Mark("sync");
             m_SafePoses?.Offset(offset);   // the safety net's buffer (TryInstallFromLaunch); the net does not listen itself
             FloatingOrigin.Notify(offset);
             RebaseCount++;
@@ -1293,8 +1312,8 @@ namespace Game.World.Streaming
                 else if (c.name == "WorldEdge") edge = c;
             }
             t.chunks = chunks.ToArray();
-            t.nextChunk = 0;
-            CollectEdge(t, edge);
+            t.nextChunk = 0; Q9Tick.Mark("children");
+            CollectEdge(t, edge); Q9Tick.Mark("collect");
         }
 
         void BindClosures(Tile t)
@@ -1379,7 +1398,7 @@ namespace Game.World.Streaming
         {
             t.edgeRoot = null;
             t.root = null; t.route = null; t.routeComp = null; t.boundary = null; t.cooker = null; t.instances = null;
-            t.chunks = System.Array.Empty<GameObject>(); t.nextChunk = 0;
+            t.chunks = System.Array.Empty<GameObject>(); t.nextChunk = 0; Q9Tick.Mark("children");
             t.closures = System.Array.Empty<GameObject>(); t.groups = System.Array.Empty<GameObject>();
             t.farSectors = System.Array.Empty<GameObject>(); t.apronPieces = System.Array.Empty<GameObject>(); t.apronWhole = null;
             t.farLocal = System.Array.Empty<Vector4>();
@@ -1404,7 +1423,7 @@ namespace Game.World.Streaming
             RefreshEdges(tile, -1);
             var nb = Graph.Neighbors[tile];
             for (int k = 0; k < nb.Length; k++) RefreshEdges(nb[k], -1);
-            PushFarRects();
+            PushFarRects(); Q9Tick.Mark("far");
         }
 
         // ------------------------------------------------------------------ far-field ring (ADR 0354)
@@ -1872,7 +1891,7 @@ namespace Game.World.Streaming
                     return;
                 }
                 LastLoadMs = (Time.realtimeSinceStartup - t.loadStart) * 1000f;
-                OnKtlReady(t, go);
+                Q9Tick.Begin(Graph.Tiles[i].id); OnKtlReady(t, go); Q9Tick.Mark("log");
             }
         }
 
@@ -1894,7 +1913,7 @@ namespace Game.World.Streaming
                       System.Math.Abs(built.anchorY - target.anchorY) <= .005)))
                     throw new InvalidDataException("KTL region or centre differs from tile graph");
                 if (!CompleteKtl(go))
-                    throw new System.InvalidOperationException("Incomplete KTL geometry or collision");
+                    throw new System.InvalidOperationException("Incomplete KTL geometry or collision"); Q9Tick.Mark("complete");
             }
             catch (System.Exception ex)
             {
@@ -1916,11 +1935,11 @@ namespace Game.World.Streaming
                 boundary.minEN = new Vector2((float)(d.xmin - d.anchorX), (float)(d.ymin - d.anchorY));
                 boundary.maxEN = new Vector2((float)(d.xmax - d.anchorX), (float)(d.ymax - d.anchorY));
             }
-            t.fromStartScene = false;
+            t.fromStartScene = false; Q9Tick.Mark("setup");
             t.scene = default;
-            Register(t, root, null);
+            Register(t, root, null); Q9Tick.Mark("register");
             if (t.edgeRoot != null) t.edgeRoot.SetActive(false);
-            Place(t);
+            Place(t); Q9Tick.Mark("place");
             // Register, activate the root and activate children in separate frames.
             t.ktlRegisteredFrame = Time.frameCount;
             t.ktlActivateRoot = true;
@@ -1932,7 +1951,7 @@ namespace Game.World.Streaming
 
         void OnDestroy()
         {
-            if (Active == this) Active = null;
+            Q9Tick.Save(); if (Active == this) Active = null;
             if (Active == null) Shader.SetGlobalFloat(k_FarRectCount, 0f);   // ADR 0354: no stale clip in Boot
             RemoveOriginListener();
             var tiles = m_Tiles;
@@ -2006,3 +2025,4 @@ namespace Game.World.Streaming
         }
     }
 }
+

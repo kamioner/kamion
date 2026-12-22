@@ -1,3 +1,4 @@
+using Q9Tick = Game.World.Streaming.Q9Tick;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -51,7 +52,7 @@ namespace TileLab
 
         Mesh Prototype(string name,out Material mat)
         {
-            var mesh=Own(new Mesh { name=name });
+            Q9Tick.Begin(name); var mesh=Own(new Mesh { name=name });
             var g=new Geometry();
             var uv=new List<Vector2>();
             if (name.StartsWith("tree_",StringComparison.Ordinal))
@@ -78,7 +79,7 @@ namespace TileLab
             else
             {
                 Require(name=="lamp_8m" || name=="sign_post");
-                mat=Surface(name,new Color(.51f,.53f,.52f));
+                mat=Surface(name,new Color(.51f,.53f,.52f)); Q9Tick.Mark("surface");
                 // WORKING_VALUE tapered galvanized posts and lamp head.
                 bool lamp=name=="lamp_8m";
                 float h=lamp ? 8 : 2.8f;
@@ -96,11 +97,11 @@ namespace TileLab
                 if (lamp) Ring(h,.055f,h+.24f,.21f,.54f);
                 foreach (var p in g.points) uv.Add(new Vector2(p.x,p.y));
             }
-            mesh.SetVertices(g.points);
+            Q9Tick.Mark("geometry"); mesh.SetVertices(g.points);
             mesh.SetTriangles(g.indices,0);
             mesh.SetUVs(0,uv);
-            mesh.RecalculateNormals();
-            mesh.RecalculateTangents();
+            Q9Tick.Mark("upload"); mesh.RecalculateNormals(); Q9Tick.Mark("normals");
+            mesh.RecalculateTangents(); Q9Tick.Mark("tangents");
             return mesh;
         }
 
@@ -242,3 +243,4 @@ namespace TileLab
         }
     }
 }
+

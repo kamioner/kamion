@@ -9240,3 +9240,4 @@ Wyniki: eksport game/Assets exit 0 (294 pliki, 7 680 332 B, pominięto 72 197 ob
 Następny krok: git merge --no-ff helium-krtg-eksport-s25 (po stronie lidera; dla częściowych buildów osobno rozstrzygnąć pakowanie Resources/CabDisplay/Nav vs expected_regions w package-windows.py).
 
 codex-ktl-q9-wydajnosc-s25 WIP 1. Sprawdzono bazę q9 i raporty. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-ktl-q9-wydajnosc-s25/stage.py
+codex-ktl-q9-wydajnosc-s25 WIP 2. Migawka 4036/4036, tymczasowe znaczniki. Dalej: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-q9-wydajnosc-s25/lab.ps1
