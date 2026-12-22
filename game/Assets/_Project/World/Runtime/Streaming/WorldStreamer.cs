@@ -464,11 +464,16 @@ namespace Game.World.Streaming
         long m_Trip;
         static long TraceMs => (long)(Time.realtimeSinceStartupAsDouble * 1000);
 
-        static void FinishTrace(Tile tile, LoadPhaseTrace.Outcome outcome, float? distance = null)
+        LoadPhaseTrace.Attempt pendingReadyLog;
+
+        void FinishTrace(Tile tile, LoadPhaseTrace.Outcome outcome, float? distance = null)
         {
             if (tile.attempt == null) return;
             tile.attempt.Finish(TraceMs, outcome, distance);
-            Debug.Log(tile.attempt.ToString());
+            // Activation completes at most one tile per Update. Keep the actual Ready timestamp,
+            // but charge the first-use cost of trace formatting to the next publication frame.
+            if (tile.ktl && outcome == LoadPhaseTrace.Outcome.Ready) pendingReadyLog = tile.attempt;
+            else Debug.Log(tile.attempt.ToString());
             tile.attempt = null;
         }
 
@@ -569,6 +574,7 @@ namespace Game.World.Streaming
         void OnDisable()
         {
             Application.backgroundLoadingPriority = m_PrevPriority;
+            if (pendingReadyLog != null) FlushReadyLog();
             if (Active == this) Active = null;
         }
 
@@ -587,6 +593,10 @@ namespace Game.World.Streaming
             LogUpdateGap();
             ProgressLoads();
             Publication.Begin(Time.frameCount);
+            if (pendingReadyLog != null)
+            {
+                using (Publication.Measure()) FlushReadyLog();
+            }
             ProgressKtlLoads();
             ProgressActivation();
             ProgressUnloads();
@@ -597,6 +607,12 @@ namespace Game.World.Streaming
                 m_NextDecide = Time.unscaledTime + decideIntervalS;
                 Decide();
             }
+        }
+
+        void FlushReadyLog()
+        {
+            Debug.Log(pendingReadyLog.ToString());
+            pendingReadyLog = null;
         }
 
         void LogUpdateGap()
@@ -1948,6 +1964,7 @@ namespace Game.World.Streaming
 
         void OnDestroy()
         {
+            if (pendingReadyLog != null) FlushReadyLog();
             if (Active == this) Active = null;
             if (Active == null) Shader.SetGlobalFloat(k_FarRectCount, 0f);   // ADR 0354: no stale clip in Boot
             RemoveOriginListener();
