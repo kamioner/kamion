@@ -9245,3 +9245,4 @@ Grajewo S25 | Dwa authored_overrides, QA dróg ze streetscape_sources 23 113/12,
 Grajewo S25 | lanes_follow_width i promienie WORKING_VALUE, QA 23: 105/4. Wycofano nieskuteczny promień 22. Następnie Get-Content artifacts/codex-grajewo-naprawa-s25/hits23.txt
 Grajewo S25 | Pełna siatka dróg 23 bez instancji, 101/0 i brak nieaktualnych overrides. Następnie Get-Content tools/worldgen/roads/build_world.py -Tail 30
 Grajewo S25 | build_world 20,22,23 w izolacji 192/192 High. Trasa 0/0/0, ogółem 0/3/102. Trzy uskoki yard_asphalt. Następnie pwsh scripts/cab-lod0.ps1
+Grajewo S25 | Import 192/192, High 28 PNG + 22 z sąsiadem, szew GLB 10/10. 20 i 22 wymagają sąsiada. Następnie Get-Content artifacts/codex-grajewo-naprawa-s25/qa/Data/Regions/dk65-grajewo-23/generated/terrain_walls_qa.json
