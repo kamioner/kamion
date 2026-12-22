@@ -5,7 +5,8 @@
 - Zrobione: GR-K - `Height` w gate3-segment.py przyjmuje offset_m/scale_m_per_unit, oba wywolania czytaja `Data/Regions/<id>/terrain.json`; testy zielone (bez poprawki 2 failed), 85 passed w test_map_audit_cameras.py + test_gate3_segment.py.
 - Zrobione: GR-L - nieczytelny gate3-result*.json -> warning + `unreadable_results` + FAIL `phone_apk_identity` w gate3_evidence.py (nowa `apk_identity_check`); testy w tests/gate3/test_gate3_meta.py zielone (bez poprawki 6 failed).
 - Zrobione: ZC02-C - `NoReturnWarning.OnRegionSwitch` + wywolanie w `SwitchRegion` (bez resetu stanu); nav-runner 219/219, Nav0168 15/15. Unity nieuruchamiane (NavigationService.cs poza nav-runnerem - tylko w Unity).
-- NASTĘPNY KROK: pelna weryfikacja pytest: `cmd //c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_audit_petla_s25.py tests/gis/test_effective_graph_readers.py tests/dist/test_build_hygiene.py tests/dist/test_build12_region_scenes.py tests/scripts/test_map_audit_cameras.py tests/scripts/test_gate3_segment.py tests/gate3/ tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+- Zrobione: pelna weryfikacja zielona - pytest: 160+1 pre-existing fail (katalog, pada na bazie), map_audit+gate3_segment 85, tests/gate3 644 passed/6 skipped, ktl_launcher+postbuild 46, package_windows 162, budzety GIS 77 passed; nav-runner 219/219; e2e audit-petla exit 0, 0 trafien zakazow. Raport: `artifacts/mistral-naprawy-narzedzi-s25/WYNIKI.md` (worktree + kopia w main `artifacts/`).
+- NASTĘPNY KROK dla lidera: scalenie `mistral-naprawy-narzedzi-s25` do main (HEAD affcfe808b); dalej z kolejki potwierdzen: GR-A+GR-B w roadgraph.py + rebuild bialystok-kleeberga, potem build #13 (check-build-scenes.py juz akceptuje experimentalKtl).
 
 ## mistral-potwierdz-mapa-s25 · Potwierdzenie ustaleń Groka (kafle + generator) — TYLKO ODCZYT
 
