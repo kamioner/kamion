@@ -9523,3 +9523,5 @@ Zapis kursu S25. EditMode 3026 PASS, 197 skipped, 0 błędów. PlayMode 74/74. N
 Zapis S25. QA DrivingLab 8 PNG obejrzane. CargoCatalogTests 1/1. Unity zapisywało drugą kopię TestResults.xml w LocalLow, dodano -perfTestResults. Księga bez zmian SHA256. Następnie pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Petla07Tests pod heavy.
 
 Zapis kursu S25. Po -perfTestResults tylko wyniki w artifacts, 3026 EditMode PASS i 75 PlayMode PASS z Petla03. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-zapis-kursu-unity-s25 do budowy playera.
+
+Zapis kursu S25. Win64 DrivingLab cztery procesy PASS, zapis poza trasą i obie odmowy w logu, zrzuty puste. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-zapis-kursu-unity-s25 do powtórki kadrów.
