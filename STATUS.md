@@ -9514,3 +9514,5 @@ DW669. Kopia 560 plików, prywatna nakładka 541. SHA referencji 384/384 w obu w
 Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles dw669-bacieczki,dw669-starosielce,dw669-paderewskiego,dw669-wiadukt
 DW669. Włączono main 1493d85596, odbiór3 nadal bez raportu. Test na kopii.
 Następny krok — cmd /c ../../../scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/seams.py --tiles dw669-bacieczki,dw669-starosielce,dw669-paderewskiego,dw669-wiadukt
+DW669. 8 szwów bez FAIL i uwag, budżety 77/77. 3bf04b4aab nadal poza main.
+Następny krok — git diff main 3bf04b4aab -- game/Assets/_Project/World/Runtime/Streaming/EdgeClosureRules.cs
