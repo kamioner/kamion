@@ -325,7 +325,7 @@ namespace Game.Tests
             Assert.IsNull(create.Invoke(null,new[]{result,(object)"plate_back",def,dir+"/M_back.mat"}));
             string meta = File.ReadAllText(Path.GetFullPath(Path.Combine(root,"../art-source/world/props/props_meta.json")));
             var expected = new HashSet<string>();
-            var json = importer.Assembly.GetType("Game.World.Import.MiniJson",true);
+            var json = typeof(Game.World.Import.MiniJson);
             var parsed = (Dictionary<string,object>)json.GetMethod("Parse").Invoke(null,new object[]{meta});
             var prototypes = (Dictionary<string,object>)parsed["prototypes"];
             foreach (var proto in prototypes.Values)

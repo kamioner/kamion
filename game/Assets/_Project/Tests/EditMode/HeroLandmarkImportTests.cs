@@ -58,7 +58,7 @@ namespace Game.Tests
                 resultType.GetField("Dir").SetValue(result, folder);
                 ((IList)resultType.GetField("Chunks").GetValue(result)).Add(Activator.CreateInstance(chunkType));
                 var regionImporter = resultType.DeclaringType;
-                var jsonType = Type.GetType("Game.World.Import.MiniJson, Game.World.Import.Editor", true);
+                var jsonType = typeof(Game.World.Import.MiniJson);
                 string catalogPath = Path.Combine(Application.dataPath, "..", "..", "art-source", "world", "materials", "streetscape_materials.json");
                 var parser = jsonType.GetMethod("Parse");
                 Dictionary<string, object> ReadJson(string path) =>

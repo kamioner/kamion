@@ -9348,3 +9348,6 @@ Następny krok: rg CanConfirm game/Assets/_Project/UI/Skins/DispatchBoard.cs
 
 Odbiór3. Układ listy wg wysokości dokumentu, blokada przy aktywnym ładunku, etykieta pokwitowania i test kadrów.
 Następny krok: pwsh scripts/test.ps1 -Platform PlayMode -Filter Petla03
+
+Odbiór3. Filtr PlayMode 4/6, UI obejrzane, poprawione odwołania MiniJson i Enqueue.
+Następny krok: pwsh scripts/test.ps1 -Platform EditMode -Filter 'AssemblyFlagCovers|ImportedHeroLandmarks'
