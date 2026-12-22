@@ -1,3 +1,8 @@
+## grok-kod-gps-s25 · Głos nie kłamie „za 500 m” przy zawracaniu z 1 km
+
+- P1: B06 nie ma zdań km dla ostrego skrętu i zawracania; stary fallback mówił B05 („za pięćset metrów”) przy progu far 1000 m / 80 km/h. `PlanBand` milczy w paśmie km; sterownik nie zamyka progu przy pustym planie, więc „za pięćset metrów zawróć” pada przy 500 m. Test `KmBand_SharpAndUTurn_StaySilentRatherThanSaying500m`. nav-runner `NavVoiceTests|Nav0168Tests`: **29 PASS**.
+- NASTĘPNY KROK: powtórka komunikatu po `NavTrip.Compose` — `dotnet test tools/nav-runner/Tests/Tests.csproj -c Release --filter FullyQualifiedName~Compose_DoesNotRepeat --nologo`
+
 ## grok-sterownik-ronda-s25 · Zjazd automatu na rondzie dw678-01
 
 - Analiza bez Unity. Zjazd `drive6` **8,196 m** na rondzie Działkowa to sterownik testowy (`PathFollower`, dojazd **22,72 km/h**, `MinLookAhead=5`): w t=571 ciągnik **22,86 m** od środka, postój **33,02 m** od środka, naczepa **48,84°** od ciągnika. GPS `NavTrip` `etap2-powrot` leży na osi pierścienia (mediana **24,97 m**, `radius_gen` **24,95**). `drive8` przy **9 km/h**: max `cross` **0,463 m**. Pozostałe ronda czynnych ofert: NavTrip strict 5/5; punkty „wewnątrz” okręgu to wiadukty, tunele albo dolna Paderewskiego. `drive9` stanął na `dw669-wiadukt` **533,72 m** od najbliższego ronda. Przejazd gracza: `UNVERIFIED`. Raport: `artifacts/grok-sterownik-ronda-s25/WYNIKI.md`.

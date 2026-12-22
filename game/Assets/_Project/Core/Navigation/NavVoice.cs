@@ -207,7 +207,10 @@ namespace Game.Core.Navigation
                 if (blk == 6)
                 {
                     idx = ManIndexKm(m, band == 0);
-                    if (idx == 0) { blk = 5; idx = ManIndex(m); }   // no km variant (sharp / U-turn): fall back to the 500 m block
+                    // B06 has no 1 km / 2 km sentence for sharp turns or U-turns. Falling back to B05
+                    // would say "za pięćset metrów" while the truck is still about a kilometre away
+                    // (far tier at 80 km/h). Stay silent until the 500 m band, which has those clips.
+                    if (idx == 0 && m != Maneuver.Continue) return 0;
                 }
                 else idx = ManIndex(m);
                 if (m == Maneuver.Continue) { buf[n++] = new VoiceClip(10, 5); }
@@ -368,8 +371,11 @@ namespace Game.Core.Navigation
             if (gd.Next > m_Man) { m_Man = gd.Next; m_Said = TierNone; }
             int tier = TierFor(gd.NextM, speedMs);
             if (tier <= m_Said) return 0;                                   // already said (or farther tier): no repeats
-            m_Said = tier;
             int n = NavVoice.PlanBand(g, p, ref gd, BandForTier(tier, gd.NextM), m_Buf);
+            // Empty plan (Arrive before "now", sharp / U-turn in a km band with no clip): leave the tier open so the
+            // next band that has a sentence can still speak. Marking it said would skip "za pięćset metrów zawróć".
+            if (n == 0) return 0;
+            m_Said = tier;
             int enq = 0;
             for (int i = 0; i < n; i++) if (q.Enqueue(m_Buf[i])) enq++;
             return enq;
