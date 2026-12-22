@@ -9357,3 +9357,6 @@ Dalej w Q10-odbior po zajęciu slotu: pwsh scripts/test.ps1 -Platform PlayMode -
 
 helium-q10-poprawki-0203-s25 | P0 warianty URP/Lit: dodano Q10RoadAsphalt.mat i Q10RoadGravel.mat w Streaming/Resources (_NORMALMAP, _SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A, URP/Lit 933532a4fcc9baf4fa0491de14d08ed7), Q10RoadMaterial.cs klonuje szablon z Resources i wymaga słów kluczowych (build/stripping playera UNVERIFIED).
 Dalej: edycja ContactStrip.cs i KtlSurfaces.cs (porcjowanie PrepareMeshStages w budżecie 4 ms).
+
+helium-q10-poprawki-0203-s25 | P1 ContactStrip.PrepareMeshStages: podzielono przygotowanie siatki kontaktu na porcje (Mesh.AllocateWritableMeshData, VertexChunk=8192, IndexChunk=16384, bounds inline, DontRecalculateBounds|DontValidateIndices, bezpieczny Dispose przy przerwaniu); KtlSurfaces.Roads iteruje porcje w streamingu (rzeczywiste ms w playerze UNVERIFIED).
+Dalej: poprawka właściciela w KtlSurfaces.Lanes/PlanJunctions (Q10RoadCut) i podłogi NMT w Q10RoadGrade.

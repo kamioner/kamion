@@ -221,6 +221,8 @@ namespace TileLab
                 }
             }
             Phase="RoadContact";
+            if (streaming)
+                foreach (var _ in contact.PrepareMeshStages()) yield return null;
             var contactMesh=contact.PrepareMesh();
             Require(contactMesh);
             yield return null;
