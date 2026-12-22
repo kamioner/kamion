@@ -158,7 +158,8 @@ namespace Game.Gameplay
             var result = InspectCore(profile, out point, out flow, out terms, false);
             if (result != Result.Invalid) return result;
             var directory = Path.GetDirectoryName(path);
-            if (!File.Exists(Path.Combine(directory, "dispatch.active"))) return result;
+            if (!Guid.TryParse(Path.GetFileName(directory), out var owner) || owner != profile ||
+                !File.Exists(Path.Combine(directory, "dispatch.active"))) return result;
             // Never undo a writer between Accept and its first checkpoint. Re-read under its lock.
             using var guard = new FileStream(Path.Combine(directory, "dispatch.lock"),
                 FileMode.OpenOrCreate, FileAccess.Write, FileShare.None);

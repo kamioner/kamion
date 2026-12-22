@@ -9429,3 +9429,6 @@ Następny krok: git diff --check HEAD~3 HEAD
 
 codex-zapis-kursu-naprawa-s25 — Budżety GIS 77 testów zaliczonych w 136,95 s.
 Następny krok: dotnet --list-sdks
+
+codex-zapis-kursu-naprawa-s25 — Weryfikacja właściciela, ponowne sprzęgnięcie po wypłacie, 16 odczytów i migracja księgi v1–v3 w .NET.
+Następny krok: Get-Content game/Assets/_Project/Tests/PlayMode/Petla07Tests.cs

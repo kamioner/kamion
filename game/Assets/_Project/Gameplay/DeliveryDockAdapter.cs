@@ -102,7 +102,7 @@ namespace Game.Gameplay
             if (settlement == null) return;
             if (settlement.PaidReceipt.HasValue)
             {
-                if (Active?.Id != profile.Id) return;
+                if ((store ?? navigation.Companies)?.Active?.Id != profile.Id) return;
                 Finish(settlement.FinishPaidUnload());
                 return;
             }
