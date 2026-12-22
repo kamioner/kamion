@@ -9345,3 +9345,6 @@ Dalej po imporcie: scripts/cli-jobs/wgpy.cmd -m pytest -q tests/ktl/test_q10fix.
 
 Q10-02 | Wznowienie. HEAD = main bd9d38dba0, merge 5a6e5cb164 obejmuje 420d0223d0 i kod c4187a228c. Q9 i Q10-01 exit=0. Alfa specjalnych przejść scen zostaje dla Q9.
 Dalej: rg 'SetWeights|CoverMaterial' game/Assets/_Project/World/Runtime/Procedural/KtlCover.cs
+
+Q10-02 | Publikacja NMT z RGB Q9, kodami upraw i miedzy oraz materiałem Resources/Q10Field. Specjalne przejścia scen bez zmian.
+Dalej: pwsh ../../../artifacts/codex-ktl-q10-02-s25/Q10FieldCompile.ps1
