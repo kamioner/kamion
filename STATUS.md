@@ -1,3 +1,11 @@
+## helium-przeglad-q9-kod-s25 · Niezależny przegląd kodu fali q9 (q9-10, q9-14, q9-16)
+
+- Przeczytano `CLAUDE.md`, `docs/owner/AGENT-RULES.md`, `docs/06_GRAFIKA_ANTI_AI_SLOP.md`, `docs/ktl-q10/01.md` (`B-01..B-09`) oraz raporty `codex-ktl-q10-plan-s25`, `codex-ktl-q9-10-s25`, `codex-ktl-q9-14-s25` i `task.md` z `codex-ktl-q9-16-s25`.
+- Przejrzano pełne diffy i kontekst kodu: `q9-10` (`bc4d8ac958`), `q9-14` (`2cedc849af`) oraz tylko odczyt gałęzi `codex-ktl-q9-16-s25` (`d794425e64`, plus porównanie `before.csv` vs `after.csv`: `133` wiersze, `64` zmienione, `emitted` bez zmian, `zero_area_roof` `11 → 11`).
+- Znaleziono **10 nowych** problemów/luk (`Q9-N1..Q9-N10`, bez duplikowania `B-01..B-09`), w tym 1 wysoki (`KtlCover.cs:311-340` — współdzielona `sceneCopy` i pomijanie drugiego shadera LOD w `BindTerrain`), 4 średnie (`Q9-N2..Q9-N5`) i 5 niskich (`Q9-N6..Q9-N10`). Wszystkie niewykonane w silniku oznaczone `UNVERIFIED`.
+- Bez zmian kodu runtime, Unity, `build_world`, `ProjectSettings/`, `HANDOVER.md`, `Data/raw/derived` ani plików na `F:`. Raport zapisany w `artifacts/helium-przeglad-q9-kod-s25/WYNIKI.md` (worktree + główne repo).
+- NASTĘPNY KROK dla lidera: `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\helium-przeglad-q9-kod-s25\WYNIKI.md`
+
 ## helium-petla-naprawa-s25 · Naprawa blokad grywalnej pętli przed buildem #13
 
 - Baza: `384f102872` (gałąź `helium-petla-naprawa-s25`), bez Unity / `build_world`, bez zmian w `ProjectSettings/`, `Packages/`, `.asmdef`, KTL, `HANDOVER.md` ani `cargo_trips.authored.json`.
