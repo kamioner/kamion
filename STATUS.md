@@ -9574,3 +9574,6 @@ Następnie `Get-ChildItem artifacts/win -Recurse -Filter Kamion.exe`
 
 Player clear przy s=2200 minął rozwidlenie, streaming Low bez WorldC_High_Tile
 Następnie `pwsh scripts/build-windows.ps1 -Regions bialystok-industrial-c,bialystok-maczka`
+
+Win64 High 1278101129 B, 0 błędów, 9 ostrzeżeń. Maczka rebase 2048 m w 7,42 ms. Obejrzano sun i cloud
+Następnie `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64`
