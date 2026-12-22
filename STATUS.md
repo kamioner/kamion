@@ -9577,3 +9577,6 @@ Następnie `pwsh scripts/build-windows.ps1 -Regions bialystok-industrial-c,bialy
 
 Win64 High 1278101129 B, 0 błędów, 9 ostrzeżeń. Maczka rebase 2048 m w 7,42 ms. Obejrzano sun i cloud
 Następnie `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64`
+
+PlayMode final 743 OK, 4 błędy KTL i Q10, 2 nierozstrzygnięte, 50 pominiętych
+Następnie `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
