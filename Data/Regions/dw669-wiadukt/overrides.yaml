@@ -32,3 +32,16 @@ overrides:
     confidence: low
     verify: Przejazd z naczepą przez w646816248 w obu wariantach świata po regeneracji.
     set: {curb_radius: 2.0}
+  - id: dw669-wiadukt-magazyn-brama
+    kind: open_sliding_gate
+    osm_way: 646816263
+    osm_node: 12625969946
+    # Słupki z końców collision_fence w chunk_4_5 Low, współrzędne EPSG:2180.
+    opening_epsg2180: [[776192.71, 589632.51], [776195.40, 589626.25]]
+    setback_m: 0.35
+    sources: ["OSM way 646816263, node 12625969946", "dw669-wiadukt Low, chunk_4_5"]
+    reason: >-
+      Wjazd do magazynu etap2-powrot. Zamknięte skrzydło przecina przejazd.
+      Pozycja otwarta po południowej stronie i odsunięcie to WORKING_VALUE.
+    confidence: medium
+    verify: Przejazd fizycznego zestawu w obu kierunkach po imporcie regionu.
