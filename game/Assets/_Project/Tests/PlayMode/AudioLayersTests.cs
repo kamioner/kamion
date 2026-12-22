@@ -11,6 +11,33 @@ namespace Game.Tests
     /// <summary>Audio-layers pass: parameter mapping (pure maths) and wiring in the driving lab.</summary>
     public sealed class AudioLayersTests
     {
+        [TestCase(typeof(EngineAudio), "MakeSource")]
+        [TestCase(typeof(TruckAudioController), "Source")]
+        public void OneShotVolume(System.Type type, string factory)
+        {
+            var root = new GameObject("Audio probe");
+            var clip = AudioClip.Create("probe", 4800, 1, 48000, false);
+            try
+            {
+                var owner = root.AddComponent(type);
+                var method = type.GetMethod(factory, System.Reflection.BindingFlags.Instance |
+                    System.Reflection.BindingFlags.NonPublic);
+                AudioSource Create(bool loop) => (AudioSource)method.Invoke(owner, type == typeof(EngineAudio)
+                    ? new object[] { "probe", null, loop, 0f }
+                    : new object[] { "probe", null, loop, Vector3.zero, 64 });
+                Assert.AreEqual(0f, Create(true).volume);
+                var source = Create(false);
+                source.PlayOneShot(clip, 0.55f);
+                Debug.Log($"{type.Name} one-shot volume={source.volume}, scale=0.55");
+                Assert.AreEqual(1f, source.volume);
+            }
+            finally
+            {
+                Object.DestroyImmediate(root);
+                Object.DestroyImmediate(clip);
+            }
+        }
+
         [Test]
         public void Squeal_IsSilentBelowOnsetAndFullWellAboveIt()
         {

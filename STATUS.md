@@ -9460,3 +9460,7 @@ Dalej (lider): decyzja ws. fragmentu audyt-k02, potem zamkniecie 28 gałęzi (ko
 ### mistral-potwierdz-kod-s25
 Weryfikacja read-only 13 ustaleń P1/P2 z artifacts/grok-zc-{00,02,05,07,08}-s25/USTALENIA.tsv vs main 731fad767e (pliki blob-identyczne z HEAD 7957d6f9cf). Werdykty: 8 POTWIERDZONE, 5 JUŻ NAPRAWIONE dziś (caf0131605 audio one-shot volume — grupa G1 z 3 ustaleń, test 5 passed; ad9d8618ec + ba4d83347c nav GPS przez merge 7f7b65f905), 0 FAŁSZYWE. Potwierdzone uszeregowane: 1) ZC00-B BindUnderpasses niewołane (P1, widoczne na 5 czynnych ofertach — dw669-wiadukt na trasie etap2), 2) ZC02-C reset m_NoReturn przy SwitchRegion (free-drive), 3) ZC05-A halo poza LOD (widok gracza UNVERIFIED), 4-8) ZC07-A..E tylko Editor/QA (SceneStats forceRenderingOff, VisualQaRunner kwoff, TruckPaintRound include+CreateDirectory, TierCostProfiler brak finally). Bez Unity/build_world/zmian kodu. Raport: artifacts/mistral-potwierdz-kod-s25/potwierdzone.tsv + WYNIKI.md (skopiowane też do C:\Users\matma\Documents\Claude\kamion\artifacts\mistral-potwierdz-kod-s25\).
 Następny krok (lider): zlecić naprawę ZC00-B (TruckAudioController.cs — podpiąć BindUnderpasses + odświeżanie przy SwitchRegion), potem kolejka P2; scalić gałąź: `git merge --no-ff mistral-potwierdz-kod-s25`.
+
+## codex-dzwieki-cisza-s25
+caf0131605 już w HEAD, dodano dwie próby PlayMode
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-dzwieki-cisza-s25
