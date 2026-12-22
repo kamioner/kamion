@@ -611,7 +611,17 @@ def streaming_building_exclusion(ox: float, oy: float) -> tuple[shapely.Geometry
         # so even a footprint near a cap/join cannot enter the promised 400 m.
         segments = 16
         radius = STREAMING_ROUTE_CLEARANCE_M / math.cos(math.pi / (4 * segments))
-        parts.append(line.buffer(radius, quad_segs=segments))
+        buffered = line.buffer(radius, quad_segs=segments)
+        # GEOS offset-curve buffering can leave tiny spurious interior holes strictly inside
+        # the clearance radius on dense routes (e.g. podlaskie-105-153, podlaskie-066-096).
+        if buffered.geom_type == "Polygon" and buffered.interiors:
+            kept_holes = [
+                ring for ring in buffered.interiors
+                if max(line.distance(Point(c)) for c in ring.coords) >= STREAMING_ROUTE_CLEARANCE_M
+            ]
+            if len(kept_holes) != len(buffered.interiors):
+                buffered = Polygon(buffered.exterior, kept_holes)
+        parts.append(buffered)
         inputs[route_path.relative_to(REPO).as_posix()] = _sha256(route_path)
     exclusion = shapely.union_all(parts)
     shapely.prepare(exclusion)

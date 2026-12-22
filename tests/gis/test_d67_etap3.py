@@ -102,6 +102,9 @@ def test_local_procurement():
     local_sheets = set()
     for pattern in ("gugik-nmt-*.json", "gugik-orto-*-rgb-0p25-*.json"):
         for path in (DATA / "SourceManifests").glob(pattern):
+            # KTL raw ASC/XYZ manifests use a different schema without 1:5000 sheet godlo/akt_rok.
+            if path.name.startswith("gugik-nmt-ktl-"):
+                continue
             manifest = json.loads(path.read_text("utf8"))
             for entry in manifest["files"]:
                 local_sheets.add((manifest["product"], entry["godlo"], entry["akt_rok"]))

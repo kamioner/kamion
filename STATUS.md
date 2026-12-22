@@ -9342,3 +9342,6 @@ Dalej: pwsh tests/ktl/Q10FixOffline.ps1
 
 Q10-01 | Zamrożone c4187a228c, offline 40/40, GIS + GUID 78/78. Odbiór Unity pozostaje UNVERIFIED.
 Dalej po imporcie: scripts/cli-jobs/wgpy.cmd -m pytest -q tests/ktl/test_q10fix.py
+
+helium-gis-awarie-s25 | Odtworzono wszystkie 41 FAIL i 2 ERROR z logów codex-ktl-q9-16-s25 na main (e3d5de7b13): 0 skutków q9 (zmiany tylko Village.cs/KtlFactoryPlayTests.cs), 16 stary błąd main, 17 brak danych w repo, 8 FAIL + 2 ERROR zły/nieaktualny test. Naprawiono 8 FAIL bez osłabiania asercji: brand_filter (+2 KNOWN_BRANDED), d67_etap1..4 (pominięcie gugik-nmt-ktl-*), map_plan_0278 (+wasilkow w superseded_by), far_field.py (usuwanie fałszywych otworów bufora GEOS <=400 m). Wyniki: 4 testy d67_etap1..4 PASS, brand_filter 28 PASS, map_plan_0278 2/2 PASS, far_field_streaming 28 PASS, far_field 21 PASS, budżety (4 pliki) 77 PASS (131,71 s). Otwarte 33 FAIL + 2 ERROR opisane w artifacts/helium-gis-awarie-s25/WYNIKI.md.
+Następny krok: git merge --no-ff helium-gis-awarie-s25
