@@ -9226,3 +9226,7 @@ Q10-02 | Przygotowano test PlayMode publikacji etapowej, projekcji Q9 i zwalnian
 Następny krok: git rev-parse codex-ktl-q10-01-s25
 Q10-02 | 01:49:24 Q10-01 nadal bez statusu i raportu. Raport częściowy w artifacts/codex-ktl-q10-02-s25. Blokada zgłoszona.
 Następny krok: Get-Content ../../../artifacts/codex-ktl-q10-01-s25/cli.status -Tail 1; Get-Content ../../../artifacts/codex-ktl-q10-01-s25/WYNIKI.md; git rev-parse codex-ktl-q10-01-s25
+
+## codex-petla-odbior2-s25
+97e43c4d3f Win64 EditMode 2969/3182, 23 błędy. PlayMode 662/760, 43 błędy i 5 nierozstrzygniętych.
+Następny krok: git diff 384f102872 2895cdad30 -- game/Assets/_Project/Gameplay/DeliveryLedger.cs
