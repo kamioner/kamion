@@ -9466,3 +9466,5 @@ Na 49cd6401ee z poprawką Q10 0a6ec2bcde zastosowano 6 plików game/tests z a2b7
 Dalej po zajęciu heavy wykonaj pwsh scripts/import-region.ps1 -Region bialystok-industrial-c -BuildTarget Win64
 GIS 79/79 (budgets.txt).
 Dalej pod heavy pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter ImportTests po imporcie regionu.
+Win64 ImportTests 26/26, VehicleContact 3/3, Q10 kompiluje się. XML w artifacts/codex-siatki-integracja-s25.
+Dalej pod heavy pwsh scripts/import-region.ps1 -Region knyszyn-w -BuildTarget Win64
