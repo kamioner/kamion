@@ -1,42 +1,65 @@
 # Checklista pełnego importu 81 regionów i buildu Windows #13
 
-Stan na `main=dc5dff1d9f` (2026-12-22). Procedura złożona wyłącznie z istniejących skryptów i raportów:
+Stan na `main=bc76fda498` (2026-12-22 08:20 UTC). Procedura złożona wyłącznie z istniejących skryptów i raportów:
 `docs/owner/BUILD-12.md`, `artifacts/regen-wave-18-s25/reimport-all.ps1` + `reimport-worker.ps1` + `common.ps1`,
 `scripts/build12-scope.py`, `scripts/build-12.ps1`, `scripts/import-region.ps1`, `scripts/build-windows.ps1`,
 `artifacts/build11-s25/README.md` + `measure.ps1`, `artifacts/build11-s25`, `build12-s25`,
-`codex-tekstury-wspolne-s25`, `codex-kafle-przebudowa12-s25`, `helium-rozmiar-buildu-s25`, `helium-katalog-build13-s25`.
+`codex-tekstury-wspolne-s25`, `codex-kafle-przebudowa12-s25`, `helium-rozmiar-buildu-s25`, `helium-katalog-build13-s25`,
+`helium-rozmiar-dalej-s25`, `codex-siatki-wspolne-s25`, `codex-siatki-pomiar-s25`.
 Każda komenda i parametr sprawdzona w kodzie (źródła w nawiasach). **Nic w tym zadaniu nie uruchomiono.**
 `UNVERIFIED` = niepotwierdzone wykonaniem, `WORKING_VALUE` = wartość robocza z raportu.
 
-Zakres 81 = `artifacts/regen-wave-18-s25/queue-full.csv` (54 kafle, wymusza to `common.ps1:18`) +
+Zakres 81 = `artifacts/regen-wave-18-s25/queue-full.csv` (54 kafle, wymusza to `common.ps1:15-16`) +
 `Data/Plans/d67-etap1/queue.csv` (14) + `Data/Plans/d67-etap2/queue.csv` (13); razem 81 kafli etapów 1+2,
 324 sceny regionów (po 4 na region: `World_<id>.unity`, `_Tile`, `_High`, `_High_Tile` — `reimport-files.ps1:15-25`)
 plus Boot i DrivingLab (`build12-scope.py` `STARTUP_SCENES`). Wariant 68 kafli = sam etap 1 (`--stage 1`).
 
 ## 0. Warunki startu (wszystkie muszą być zielone przed pierwszym Unity)
 
-1. **Baza main z `_Shared`:** scalić najpierw gałąź `codex-tekstury-wspolne-s25` (`a754e4f067`, poza main na
-   `dc5dff1d9f` — sprawdzone `git merge-base --is-ancestor`). Bez `_Shared` build 81 kafli ma
-   `data.unity3d` ≈ 43,24 GB > limit D74 25 GB (`helium-katalog-build13-s25/WYNIKI.md:87,124`); z `_Shared`
-   szacunek 14,89 GB (`WORKING_VALUE`, kompresja LZ4HC 0,5612 `UNVERIFIED`).
-2. **Worktree budujący na dysku E:** `pwsh scripts/new-agent-worktree.ps1 -Name <nazwa> -Base <releaseSha> -Drive E [-NoLibrary]`
+1. **Baza main z `_Shared` — JUŻ W MAIN:** gałąź `codex-tekstury-wspolne-s25` (`a754e4f067`) jest scalona do main
+   jako merge `45cde7b477` (sprawdzone `git branch --contains a754e4f067` → `main` na `bc76fda498`; kod `_Shared`
+   w `WorldPbrMaterials.cs:22`, `RegionImporter.cs:50`). Bez `_Shared` build 81 kafli ma `data.unity3d` ≈ 43,24 GB
+   > limit D74 25 GB (`helium-katalog-build13-s25/WYNIKI.md:87,124`).
+2. **Bramka rozmiaru — aktualne szacunki (`WORKING_VALUE`/`UNVERIFIED`):** z `_Shared` 81 kafli to ok. **23,18 GB**
+   (`codex-tekstury-wspolne-s25/WYNIKI.md:28` — ostrożny przelicznik reszty 0,8738 `UNVERIFIED`; stary szacunek
+   14,89 GB przy kompresji LZ4HC 0,5612 był niepotwierdzony i go nie używamy). 136 kafli (W2b = 81 + 55 rural):
+   **30,55–34,66 GB** (`helium-rozmiar-dalej-s25/WYNIKI.md:16,63-64`: wariant A1 0,8738 → 34,66 GB, hybryda
+   23,18 + 55×0,5612 → 30,55 GB; `codex-siatki-wspolne-s25/WYNIKI.md` szacunek wspólnych siatek: 81 → 22,28–23,18 GB,
+   136 → 33,14–34,66 GB). Oba warianty 136 kafli są powyżej limitu D74 25 GB, a 81 kafli (23,18 GB) jest blisko
+   limitu — prawdziwy współczynnik kompresji poznamy dopiero po pełnym buildzie Win64 81 kafli.
+3. **Bramka siatek — pełny import dopiero po werdykcie `codex-siatki-pomiar-s25`:** gałąź `codex-siatki-wspolne-s25`
+   jest jeszcze poza main (nie w `git branch --contains` main); zlecenie pomiarowe ma tylko
+   `artifacts/codex-siatki-pomiar-s25/task.md` — brak `WYNIKI.md`, werdykt `UNVERIFIED`. Zakres werdyktu wg task.md:
+   EditMode + import knyszyn-w i tykocin + build Win64 + porównanie `data.unity3d` z 541 971 289 B + kadry
+   przed/po + kolizje w playerze. Pełny import 81 regionów startuje dopiero po PASS tego werdyktu.
+4. **Nie kasować `World/_Shared` razem z regionem:** `_Shared` leży obok katalogów kafli w
+   `game/Assets/_Generated/World/` (gitignored) i ma przeżyć reimport każdego regionu — `Publish-TileImport`
+   (`reimport-files.ps1:97-135`) czyści tylko wnętrze `World/<tile>` i rzuca „Ścieżka poza katalogiem docelowym
+   kafla”, gdy coś wskazuje poza nie. Ręczne czyszczenie globu `World/*` SKASUJE `_Shared` — wtedy wszystkie
+   regiony tracą wspólne tekstury/siatki i trzeba robić pełny reimport. „Zachować _Shared razem ze scenami i meta”
+   (`codex-tekstury-wspolne-s25/WYNIKI.md:30`; `codex-siatki-wspolne-s25/WYNIKI.md` cc1bfd3743).
+5. **EditMode TreeImpostorImportTests przed importem:** test jest w main od `45cde7b477`
+   (`game/Assets/_Project/Tests/EditMode/TreeImpostorImportTests.cs`); komenda (parametr sprawdzony:
+   `test.ps1:14` `[string]$Filter`, `test.ps1:31` → `-testFilter`):
+   `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter TreeImpostorImportTests` → exit 0.
+6. **Worktree budujący na dysku E:** `pwsh scripts/new-agent-worktree.ps1 -Name <nazwa> -Base <releaseSha> -Drive E [-NoLibrary]`
    (`BUILD-12.md` §2: reimport mierzy wolumin z litery ścieżki — pracować z fizycznej ścieżki `E:/kamion-wt/<nazwa>`).
    **Pułapka kodu:** `reimport-all.ps1 -Build12Stage 2` wymaga, żeby gałąź worktree nazywała się dokładnie
    `build12-s25` (`common.ps1` `Initialize-WaveRuntime` sprawdza `git branch --show-current -cne $waveName`,
    a `reimport-all.ps1:16-19` ustawia `$waveName='build12-s25'`). Dla worktree `build13-s25` ten check FAILuje —
    lider musi albo nazwać gałąź `build12-s25`, albo zlecić drobną parametryzację nazwy. `UNVERIFIED` po zmianie nazwy.
-3. **`Data/raw/derived` = junction do main** (`common.ps1` `Initialize-WaveRuntime` to wymusza; pomiar dziś:
+7. **`Data/raw/derived` = junction do main** (`common.ps1` `Initialize-WaveRuntime:47-51` to wymusza; pomiar dziś:
    ~55 GB, 95 wpisów w tym `cache`). Nie pisać do `Data/raw/derived` ani `Data/Regions/*/generated`.
-4. `pwsh scripts/doctor.ps1` → exit 0.
-5. `pwsh scripts/cab-lod0.ps1 -Require` → exit 0 (FBX `art-source/truck/interior/export/SM_CabInterior_LOD0.fbx`;
+8. `pwsh scripts/doctor.ps1` → exit 0.
+9. `pwsh scripts/cab-lod0.ps1 -Require` → exit 0 (FBX `art-source/truck/interior/export/SM_CabInterior_LOD0.fbx`;
    brak = `pwsh scripts/cab-lod0.ps1 -Build`, ~9 min Blender 4.2).
-6. Brak locka `artifacts/locks/PHONE_RUN` w main; jeśli jest — pętla `while (Test-Path ...) { Start-Sleep 60 }`
+10. Brak locka `artifacts/locks/PHONE_RUN` w main; jeśli jest — pętla `while (Test-Path ...) { Start-Sleep 60 }`
    (`BUILD-12.md` §2; slot pool `unity` też się na nim blokuje, `unity-slot.ps1`).
-7. Czysty git w worktree (`reimport-all.ps1` wymaga czystego snapshotu), Unity zamknięty
+11. Czysty git w worktree (`reimport-all.ps1` wymaga czystego snapshotu), Unity zamknięty
    (`Assert-UnityClosed`; jeden proces Unity na katalog — `env.ps1` `Invoke-UnityBatch`).
-8. Testy budżetowe zielone, **w 1 procesie** (bez `-n`, trwa pomiar wydajności), cwd = worktree:
+12. Testy budżetowe zielone, **w 1 procesie** (bez `-n`, trwa pomiar wydajności), cwd = worktree:
    `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
-9. Zakres i wejścia reimportu (read-only, bez Unity):
+13. Zakres i wejścia reimportu (read-only, bez Unity):
    `uv run --no-project python -B scripts/build12-scope.py --stage 2 --mode reimport` → exit 0, JSON z
    `regionIds` (81), `regionsFile=Data/build_regions.d67-etap2.json`, `regionsArgument=<tokeny etap1>`;
    tryb `reimport` sprawdza też `Data/Regions/<id>/route_start.json` i chunki GLB w `Data/raw/derived/<id>/world`.
@@ -55,6 +78,9 @@ pwsh scripts/unity-slot.ps1 -Release -Pool heavy -Owner <nazwa>-truck
 # git checkout -- game/ProjectSettings/QualitySettings.asset
 # potwierdź game/Assets/_Generated/Truck/Tractor4x2_TRAKT.prefab(.meta) i Trailer/Trailer_Curtainsider_Art.prefab(.meta)
 
+# (1b) EditMode TreeImpostorImportTests PRZED importem (bramka z punktu 0.5, test w main od 45cde7b477):
+pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter TreeImpostorImportTests   # -> exit 0
+
 # (2) Reimport 81 regionów Win64 Low+High — NAJPIERW dry-run obu wariantów, potem jeden na pierwszym planie:
 pwsh -NoProfile -File artifacts/regen-wave-18-s25/reimport-all.ps1 -Build12Stage 2 -Lanes 1 -WhatIf
 pwsh -NoProfile -File artifacts/regen-wave-18-s25/reimport-all.ps1 -Build12Stage 2 -Lanes 2 -WhatIf
@@ -71,7 +97,8 @@ uv run --no-project python scripts/check-build-scenes.py --regions '<spec z krok
 git status --porcelain -- game/ProjectSettings game/Packages ':(glob)**/*.asmdef'   # ma być pusto
 
 # (4) Build Windows x64 (bez -WorldLow, -Development, -RegionsAllowMissing):
-pwsh scripts/build-12.ps1 -Stage 2
+# UWAGA: bez -Build build-12.ps1 robi TYLKO preflight scen i wychodzi (build-12.ps1:19-21) — -Build jest wymagane:
+pwsh scripts/build-12.ps1 -Stage 2 -Build
 # równoważnie ręcznie (to samo robi build-12.ps1):
 #   pwsh scripts/build-windows.ps1 -Slot -SlotOwner <nazwa>-player -RegionsFile Data/build_regions.d67-etap2.json -Regions '<regionsArgument z kroku 0>'
 # wynik: artifacts/win/kamion-<ver>-<sha>-regions/Kamion.exe + build.json + build-id.json (contentHash, ADR 0276)
@@ -80,7 +107,8 @@ pwsh scripts/build-12.ps1 -Stage 2
 # (5) Kontrole po buildzie:
 uv run --no-project python -B scripts/build12-scope.py --stage 2 --mode scenes --log artifacts/logs/build-win-<ts>.log
 uv run --no-project python scripts/package-windows.py artifacts/win/kamion-<ver>-<sha>-regions --dry-run
-# rozmiar data.unity3d vs limit D74 25 GB (odczyt z build.json / BuildReport; z _Shared spodziewane ~14,9 GB WORKING_VALUE)
+# rozmiar data.unity3d vs limit D74 25 GB (odczyt z build.json / BuildReport; z _Shared spodziewane ~23,18 GB
+# WORKING_VALUE wg codex-tekstury-wspolne-s25/WYNIKI.md:28 — stary szacunek 14,89 GB odrzucony jako UNVERIFIED)
 
 # (6) Testy EditMode w checkoucie Win64 (bez powrotnego reimportu, ADR 0261):
 pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64     # -> artifacts/tests/*.xml
@@ -145,8 +173,13 @@ kafli, których derived jeszcze nie ma (poza zakresem 81 — wszystkie 81 mają 
   `m_Name: col_yard_asphalt`; `groundBaseDepth` w `Instances.asset` gdy `plant-bases.json` > 0 (`reimport-worker.ps1`).
 - Po reimporcie: `reimport.complete`; `build12-scope.py --stage 2 --mode scenes`; czysty `game/ProjectSettings`,
   `game/Packages`, asmdef; cofnij `QualitySettings.asset` / `M_Sky.mat` jeśli Unity ruszył (`common.ps1:94-113`).
+  **Kontrola `_Shared`:** `Test-Path game/Assets/_Generated/World/_Shared` musi być zielone przed i po reimporcie
+  (i po każdym ręcznym czyszczeniu `World/`) — `_Shared` nie jest częścią żadnego regionu i nie może zniknąć
+  razem z kaflem (punkt 0.4).
 - Po buildzie: `BUILD_RESULT: Succeeded`; postbuild (ADR 0276) exit 5 = brak `build-id.json`; launcher per region;
-  `check-build-scenes.py --require-tiles --require-high`; rozmiar `data.unity3d` ≤ 25 GB (D74).
+  `check-build-scenes.py --require-tiles --require-high`; rozmiar `data.unity3d` ≤ 25 GB (D74) — szacunek dla 81 kafli
+  z `_Shared` to 23,18 GB `WORKING_VALUE` (`codex-tekstury-wspolne-s25/WYNIKI.md:28`), blisko limitu, więc pomiar
+  z buildu jest decydujący.
 - Player: run exit 0, brak `Exception|Crash!!!|NullReference`, zrzut PNG; pomiar exit 0 = w budżecie.
 
 ## 5. Kryteria przerwania (abort)
@@ -157,10 +190,15 @@ kafli, których derived jeszcze nie ma (poza zakresem 81 — wszystkie 81 mają 
 3. Zmiana wejść w trakcie (hash biblioteki/tekstur/wejścia kafla) → „Ponów reimport” — zatrzymaj, ustabilizuj wejścia.
 4. `Assert-ReimportSpace` (za mało miejsca + rezerwa 40 GiB) → zwolnij dysk (`cleanup-disk.ps1`), ponów.
 5. Planowany stop: utwórz pusty plik `STOP` w `artifacts/regen-wave-18-s25/` worktree — worker rzuca
-   „STOP przed kolejnym importem” przed kolejnym kaflem (`reimport-worker.ps1:36`).
+   „STOP przed kolejnym importem” przed kolejnym kaflem (`reimport-worker.ps1:37`).
 6. Kafel gorszy niż przed (budżet / VQA przed-po) → wstrzymaj i opisz (reguła z `codex-kafle-przebudowa12-s25/task.md`).
 7. Build: exit ≠ 0 lub brak `BUILD_RESULT: Succeeded` → nie publikować; run playera exit 4 → nie pakować;
    `data.unity3d` > 25 GB → bloker wydania D74.
+8. Brak/werdykt `codex-siatki-pomiar-s25` (brak `artifacts/codex-siatki-pomiar-s25/WYNIKI.md` lub werdykt ≠ PASS)
+   → NIE startować pełnego importu 81 regionów (punkt 0.3). To samo przy nieudanym
+   `test.ps1 -Filter TreeImpostorImportTests` (punkt 0.5).
+9. `_Shared` zniknęło z `game/Assets/_Generated/World/` (np. po ręcznym czyszczeniu globu `World/*`) → przerwij,
+   przywróć `_Shared` (pełny reimport lub kopia z main) zanim kolejny kafel się opublikuje (punkt 0.4).
 
 ## 6. Czasy (WORKING_VALUE, z raportów — nie zmierzone dla #13)
 
@@ -172,14 +210,21 @@ kafli, których derived jeszcze nie ma (poza zakresem 81 — wszystkie 81 mają 
 
 ## 7. Niesprawdzone / do decyzji lidera (UNVERIFIED)
 
-- Scalenie `_Shared` (`a754e4f067`) do main — na `dc5dff1d9f` go nie ma (sprawdzone `git merge-base`).
-- Nazwa gałęzi worktree vs hardkodowane `build12-s25` w `reimport-all.ps1`/`common.ps1` (punkt 0.2).
-- Szacunek `data.unity3d` 14,89 GB z `_Shared` (kompresja LZ4HC 0,5612 `UNVERIFIED`); mieszany build
+- ~~Scalenie `_Shared` (`a754e4f067`) do main~~ — ZROBIONE: merge `45cde7b477` w main `bc76fda498` (sprawdzone
+  `git branch --contains a754e4f067`).
+- Werdykt `codex-siatki-pomiar-s25` — brak `artifacts/codex-siatki-pomiar-s25/WYNIKI.md`, gałąź
+  `codex-siatki-wspolne-s25` poza main; pełny import 81 czeka na PASS (punkt 0.3).
+- Nazwa gałęzi worktree vs hardkodowane `build12-s25` w `reimport-all.ps1`/`common.ps1` (punkt 0.6; ten sam check
+  w `build-12.ps1:29`).
+- Szacunek `data.unity3d` z `_Shared`: **23,18 GB dla 81 kafli** (`codex-tekstury-wspolne-s25/WYNIKI.md:28`,
+  przelicznik reszty 0,8738 `UNVERIFIED`) i **30,55–34,66 GB dla 136 kafli** (`helium-rozmiar-dalej-s25/WYNIKI.md:16,63-64`;
+  `codex-siatki-wspolne-s25/WYNIKI.md`: 22,28–23,18 / 33,14–34,66 GB) — stary 14,89 GB (LZ4HC 0,5612) odrzucony.
+  Prawdziwy współczynnik kompresji zmierzymy dopiero w pełnym buildzie Win64 81 kafli. Mieszany build
   starych/nowych regionów i przejazd przez granicę po migracji (`codex-tekstury-wspolne-s25/WYNIKI.md`).
 - Konflikt nazwy `E-2_27981.png` (różne SHA w `dw669-starosielce`) — `_Shared` izoluje po SHA-256, import w Unity
   `UNVERIFIED` (`helium-rozmiar-buildu-s25/WYNIKI.md` §2b).
 
 Źródła: `docs/owner/BUILD-12.md`; `artifacts/regen-wave-18-s25/{common,reimport-all,reimport-worker,reimport-files,reimport-worktrees}.ps1`;
 `scripts/{build12-scope.py,build-12.ps1,import-region.ps1,build-windows.ps1,unity-slot.ps1,env.ps1,test.ps1,visual-qa.ps1,cab-lod0.ps1,check-build-scenes.py,package-windows.py,cleanup-disk.ps1,doctor.ps1}`;
-`artifacts/build11-s25/{README.md,measure.ps1}`; `artifacts/{codex-tekstury-wspolne-s25,codex-kafle-przebudowa12-s25,helium-rozmiar-buildu-s25,helium-katalog-build13-s25}/WYNIKI.md`;
+`artifacts/build11-s25/{README.md,measure.ps1}`; `artifacts/{codex-tekstury-wspolne-s25,codex-kafle-przebudowa12-s25,helium-rozmiar-buildu-s25,helium-katalog-build13-s25,helium-rozmiar-dalej-s25,codex-siatki-wspolne-s25}/WYNIKI.md` + `artifacts/codex-siatki-pomiar-s25/task.md`;
 ADR 0011, 0012, 0022, 0229, 0260, 0261, 0266, 0271, 0276.
