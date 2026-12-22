@@ -107,7 +107,11 @@ namespace Game.Tests
             var c8 = Q10Water.EncodeColor(8.0);
             Assert.AreEqual(0, c0.r);
             Assert.Less(c0.g, c4.g);
-            Assert.Less(c4.g, c8.g);
+            // Depth reaches MaxDepthM before 4 m. Shore distance still grows to 8 m.
+            Assert.Less(Q10Water.EncodeColor(2.0).g, c4.g);
+            Assert.AreEqual(c4.g, c8.g);
+            Assert.AreEqual(System.Math.Round(255 * Q10Water.MaxDepthM / Q10Water.DepthScaleM), c8.g);
+            Assert.Less(c4.r, c8.r);
             Assert.AreEqual(255, c8.r);
             Assert.AreEqual(Q10Water.NeutralFlow, c0.b);
             Assert.AreEqual(Q10Water.NeutralFlow, c0.a);

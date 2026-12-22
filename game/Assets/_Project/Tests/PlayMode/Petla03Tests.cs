@@ -22,14 +22,16 @@ namespace Game.Tests.PlayMode
                 foreach (var skin in new[] { "dysp", "list" })
                 {
                     SkinCatalog.Select(skin, false);
-                    // WORKING_VALUE — synthetic offer and receipt for visual QA.
+                    var catalog = JsonUtility.FromJson<Game.UI.Navigation.NavTripsData>(
+                        Resources.Load<TextAsset>("Nav/cargo_trips.authored").text);
+                    var job = catalog.Find("dw669-palety");
                     var model = new DispatchModel();
-                    var ids = new[] { "job" };
-                    model.ReadOffer = _ => new DispatchModel.Offer("Magazyn", "Rampa A", "Palety", 100m);
-                    model.Sync(ids, ids, null, null, _ => { });
+                    var ids = new[] { job.id };
+                    model.ReadOffer = _ => new DispatchModel.Offer(job.companyId, job.goalTile, "Palety", job.AgreedPln);
+                    model.Sync(ids, new[] { job.label }, null, null, _ => { });
                     int calls = 0;
                     using (var board = new DispatchBoard(model, () => { }, abandon: () => calls++,
-                        activeCargo: () => calls == 0 ? "active" : null))
+                        activeCargo: () => calls == 0 ? "jezewo-materialy" : null))
                     {
                         board.ShowOffers();
                         var doc = GameObject.Find("Dispatch").GetComponent<UIDocument>();
@@ -38,6 +40,8 @@ namespace Game.Tests.PlayMode
                         var root = doc.rootVisualElement;
                         Submit(root.Q<Button>("abandon"));
                         yield return Capture(doc, "abandon");
+                        Assert.IsFalse(root.Q<Button>("confirm").enabledSelf);
+                        Assert.LessOrEqual(root.Q<Button>("back").worldBound.yMax, root.Q<Label>("kind").worldBound.yMin);
                         Submit(root.Q<Button>("abandon-cancel"));
                         Assert.Zero(calls);
                         Submit(root.Q<Button>("abandon"));
@@ -50,12 +54,21 @@ namespace Game.Tests.PlayMode
                     view.ShowReady();
                     var receipt = GameObject.Find("Rozładunek").GetComponent<UIDocument>();
                     yield return Capture(receipt, "ready");
-                    view.ShowPaid(System.Guid.NewGuid(), 100m, 420m);
+                    // WORKING_VALUE profile balance.
+                    view.ShowPaid(System.Guid.NewGuid(), job.AgreedPln, 420m, job.label);
+                    StringAssert.Contains(job.label, view.Root.Q<Label>("receipt").text);
                     yield return Capture(receipt, "paid");
 
                     IEnumerator Capture(UIDocument doc, string stage)
                     {
                         var panel = doc.panelSettings;
+                        var path = System.IO.Path.Combine(output, "truck-34.png");
+                        var background = new Texture2D(2, 2);
+                        if (System.IO.File.Exists(path))
+                        {
+                            background.LoadImage(System.IO.File.ReadAllBytes(path));
+                            doc.rootVisualElement.style.backgroundImage = background;
+                        }
                         var target = new RenderTexture(1920, 1080, 24);
                         var pixels = new Texture2D(target.width, target.height, TextureFormat.RGBA32, false);
                         try
@@ -76,6 +89,8 @@ namespace Game.Tests.PlayMode
                         finally
                         {
                             panel.targetTexture = null;
+                            doc.rootVisualElement.style.backgroundImage = StyleKeyword.Null;
+                            Object.Destroy(background);
                             Object.Destroy(pixels);
                             Object.Destroy(target);
                         }

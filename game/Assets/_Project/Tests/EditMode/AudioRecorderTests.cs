@@ -205,10 +205,15 @@ namespace Game.Tests
             for (int b = 0; b < 200; b++)
             {
                 for (int i = 0; i < block.Length; i++) block[i] = (i % 4) switch { 0 => 0.25f, 1 => 1.5f, 2 => -2f, _ => 0f };
+                // Wait for the consumer on busy editors without dropping a single sample.
+                Assert.IsTrue(SpinWait.SpinUntil(() => ring.Capacity - ring.Available >= block.Length,
+                    TimeSpan.FromSeconds(5))); // WORKING_VALUE timeout
                 Assert.IsTrue(ring.Write(block, 0, block.Length));
-                if ((b & 15) == 0) Thread.Sleep(10);
             }
+            bool periodic = SpinWait.SpinUntil(() => Volatile.Read(ref checkpoints) > 0,
+                TimeSpan.FromSeconds(5)); // WORKING_VALUE timeout
             w.Stop();
+            Assert.IsTrue(periodic);
             Assert.Greater(checkpoints, 1);
             var (h, all) = ReadShared(path);
             Assert.AreEqual(1, U16(h, 20));
