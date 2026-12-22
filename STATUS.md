@@ -9244,3 +9244,5 @@ Potwierdzone 12 kafli (13 zmian wejść geometrii) przez SHA i diff względem we
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-kafle-przebudowa12-s25\nmt.py
 R16 zgodne dla 7 kafli po odtworzeniu DW676 i pobraniu Starosielc z artefaktów. Brak arkuszy dla 5 podlaskich.
 Następnie: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-kafle-przebudowa12-s25\run.ps1 bialystok-porosly
+Porosły High 1994367 -> 1994992, Low 961764 -> 961788, drogi 51 -> 46, szwy FAIL 1 -> 0. Wynik izolowany, para w toku.
+Następnie: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-kafle-przebudowa12-s25\run.ps1 bialystok-starosielce-zachod
