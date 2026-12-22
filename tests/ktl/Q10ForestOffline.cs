@@ -119,6 +119,57 @@ static class Q10ForestOffline
         Check(!Q10ForestMath.IsPineName("tree_birch_0"), "birch_0 rejected for pine collar");
         Check(!Q10ForestMath.IsPineName("tree_spruce_2"), "spruce_2 rejected for pine collar");
 
+        // 6. Shorter ranges than trees for Q10-06 shrubs, tufts, and bark collars.
+        Check(Q10ForestMath.ShrubCullM < Q10ForestMath.TreeRefCullM,
+            "shrub cull shorter than tree cull: " + Q10ForestMath.ShrubCullM);
+        Check(Q10ForestMath.TuftCullM < Q10ForestMath.ShrubCullM,
+            "tuft cull shorter than shrub cull: " + Q10ForestMath.TuftCullM);
+        Check(Q10ForestMath.BarkCullM < Q10ForestMath.ShrubCullM,
+            "bark collar cull shorter than shrub cull: " + Q10ForestMath.BarkCullM);
+
+        // 7. KTL distant forest HLOD math (cells 64 m, groups 512 m, group strips interior cell walls).
+        var hlodForest = new bool[Q10ForestHlodMath.SideTexels * Q10ForestHlodMath.SideTexels];
+        // Fill a 2x2 block of 64 m cells (128x128 m) inside chunk 0_0 (cells (2,2), (3,2), (2,3), (3,3)).
+        for (int z = 64; z < 128; z++)
+        for (int x = 64; x < 128; x++)
+            hlodForest[z * Q10ForestHlodMath.SideTexels + x] = true;
+        var hlodTrees = new int[Q10ForestHlodMath.CellsPerAxis * Q10ForestHlodMath.CellsPerAxis];
+        var hlodHSum = new float[hlodTrees.Length];
+        int[] blockCells = { 2 * 32 + 2, 2 * 32 + 3, 3 * 32 + 2, 3 * 32 + 3 };
+        foreach (int c in blockCells) { hlodTrees[c] = 20; hlodHSum[c] = 20 * 16f; }
+        // Below MinTrees cell must stay excluded.
+        int sparseCell = 5 * 32 + 5;
+        hlodTrees[sparseCell] = Q10ForestHlodMath.MinTrees - 1;
+        hlodHSum[sparseCell] = hlodTrees[sparseCell] * 16f;
+        var layout = Q10ForestHlodMath.BuildLayout(hlodForest, hlodTrees, hlodHSum, (e, n) => 120f);
+        Check(layout.Cells.Count == 4, "hlod builds 4 active cells, got " + layout.Cells.Count);
+        Check(layout.Groups.Count == 1, "hlod merges 2x2 cells into 1 chunk group, got " + layout.Groups.Count);
+        Check(!layout.ActiveCellSet.Contains(sparseCell), "sparse cell below MinTrees excluded");
+        Check(layout.TotalTreesReplaced == 80, "total trees replaced matches sum, got " + layout.TotalTreesReplaced);
+        Check(layout.CanopyTris == 4 * 16 * 2, "canopy tris = 4 cells * 16 quads * 2, got " + layout.CanopyTris);
+        Check(layout.InnerWallTris > 0, "per-cell mesh keeps inner cell-border walls, got " + layout.InnerWallTris);
+        Check(layout.GroupWallTris == layout.OuterWallTris,
+            "chunk group strips interior cell walls: group=" + layout.GroupWallTris + " outer=" + layout.OuterWallTris);
+        Check(layout.GroupWallTris < layout.OuterWallTris + layout.InnerWallTris,
+            "chunk group has fewer wall tris than sum of cells");
+        // Verify wall UV V stays within [0, EdgeVMain] (no inverted mantle skirt).
+        bool uvOk = true;
+        foreach (var g in layout.Groups)
+            foreach (int vi in g.Data.WallTris)
+            {
+                float v = g.Data.Uvs[vi * 2 + 1];
+                if (v < -1e-5f || v > Q10ForestHlodMath.EdgeVMain + 1e-5f) { uvOk = false; break; }
+            }
+        Check(uvOk, "hlod wall UVs stay inside main strip [0, 0.75]");
+        // Verify canopy normals point +Y and ClampOdd returns odd coordinates in [-1023, 1023].
+        bool normOk = true;
+        foreach (var c in layout.Cells)
+            foreach (int vi in c.Data.CanopyTris)
+                if (c.Data.Normals[vi * 3 + 1] < 0.999f) { normOk = false; break; }
+        Check(normOk, "hlod canopy normals point +Y");
+        Check((Q10ForestHlodMath.ClampOdd(-2000f) & 1) != 0 && Q10ForestHlodMath.ClampOdd(-2000f) == -1023, "ClampOdd min");
+        Check((Q10ForestHlodMath.ClampOdd(2000f) & 1) != 0 && Q10ForestHlodMath.ClampOdd(2000f) == 1023, "ClampOdd max");
+
         Console.WriteLine(fails == 0 ? "ALL PASS" : "FAILS " + fails);
         return fails == 0 ? 0 : 1;
     }

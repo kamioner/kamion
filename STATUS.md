@@ -9387,3 +9387,6 @@ Dalej (lider): git merge --no-ff helium-przeglad-las-s25
 
 helium-las-zasieg-s25 | Scalono helium-przeglad-las-s25 (ef496f9f5c). Podlaczono HLOD dalekiego lasu (Q10ForestHlodMath + Q10ForestHlod: komorki 64 m + grupy 512 m bez niewidocznych scian wewnetrznych, forest_canopy_mixed / forest_edge_mixed) do KtlPoints/PointRenderer bez dotykania podzialu PointPrototypes z codex-ktl-q9-wydajnosc-s25 (merge-tree KtlPoints.cs bez konfliktu). Skrocono zasiegi kart Q10-06 (shrub 300->120 m, tuft/bark 90->55 m). Lagodne przejscie w WorldInstances (HlodOverlapStride 32 m + TreeThinStride tail 25%, 0 GC).
 Dalej: pwsh tests/ktl/Q10ForestOffline.ps1
+
+helium-las-zasieg-s25 | Rozszerzono tests/ktl/Q10ForestOffline.cs o testy krotszych zasiegow Q10-06 i Q10ForestHlodMath: 51/51 ALL PASS. Roslyn compile OK dla player/editor (Game.Core, Game.Rendering, Game.World, TileLab) oraz PlayMode/EditMode (zero nowych ostrzezen).
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
