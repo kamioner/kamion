@@ -104,6 +104,17 @@ namespace Game.Gameplay
                 if (result == DeliveryLedger.Result.Paid) afterPayment?.Invoke(PaidReceipt.Value);
             }
 
+            return FinishPaidUnload();
+        }
+
+        // Payment is final. Retry only the physical release, with the original manifest checks.
+        internal Receipt? FinishPaidUnload()
+        {
+            if (!PaidReceipt.HasValue || navigation.Offers?.Active != flow ||
+                flow.Current != DeliveryFlow.Stage.AtDock) return null;
+            var offers = navigation.Offers;
+            var id = flow.DeliveryId;
+            pickup.Observe(offers);
             if (!manifest.TryUnload(id)) return null;
             flow.TryApply(id, pickup.NextSequence(), DeliveryFlow.Event.UnloadConfirmed);
             pickup.Observe(offers);

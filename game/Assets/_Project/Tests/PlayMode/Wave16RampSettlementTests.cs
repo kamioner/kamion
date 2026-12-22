@@ -160,6 +160,19 @@ namespace Game.Tests
         }
 
         [Test]
+        public void MovingAfterPaymentDefersReleaseWithoutSecondPayment()
+        {
+            Assert.IsNull(settlement.Confirm("A", dock, Box, 0, 30, _ => trailer.Body.angularVelocity = Vector3.up));
+            Assert.AreEqual(id, adapter.LoadedId);
+            Assert.AreEqual(142.75m, ledger.Read().Balance);
+            trailer.Body.angularVelocity = Vector3.zero;
+            var receipt = settlement.Confirm("A", dock, Box, 0, 40, _ => Assert.Fail()).Value;
+            Assert.AreEqual(42.75m, receipt.Entry.Payment);
+            Assert.AreEqual(Guid.Empty, adapter.LoadedId);
+            Assert.AreEqual(142.75m, ledger.Read().Balance);
+        }
+
+        [Test]
         public void InterruptedAfterDurablePaymentBeforeRelease()
         {
             Assert.Throws<IOException>(() => settlement.Confirm("A", dock, Box, 0, 30, receipt =>

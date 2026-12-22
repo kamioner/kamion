@@ -9423,3 +9423,6 @@ Następny krok: rg agreedGrosz game/Assets/_Project/Gameplay
 
 codex-zapis-kursu-naprawa-s25 — Zapis rzeczywistego kafla i ostatniego odcinka, rozliczenie według przyjętej stawki.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/RampSettlement.cs
+
+codex-zapis-kursu-naprawa-s25 — Automatyczne ponowienie rozładunku po wypłacie, wskazówki na rampie i test odmowy.
+Następny krok: git diff --check HEAD~3 HEAD
