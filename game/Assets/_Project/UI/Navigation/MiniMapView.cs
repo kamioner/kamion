@@ -207,7 +207,7 @@ namespace Game.UI.Navigation
             var path = m_Nav.Path;
             bool route = g.HasRoute;
             // Lane bar under the banner when the next manoeuvre has lane data with turn directions.
-            float laneBar = route && g.OnRoute && !g.Arrived && g.Next >= 0 && g.NextLaneCount > 0 && g.NextLanesAllowed != 0 ? LaneBarH : 0f;
+            float laneBar = route && g.OnRoute && !g.Arrived && g.Next >= 0 && g.NextLaneCount > 0 && g.NextLanesAllowed != 0 && g.NextLaneSrc >= 0 ? LaneBarH : 0f;
             var restr = m_Nav.Restriction;                      // ADR 0307: limit below the combination within 500 m
             float restrH = restr.Active ? RestrH : 0f;
             bool noReturn = m_Nav.ShowNoReturnWarning;
