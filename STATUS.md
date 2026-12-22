@@ -9430,3 +9430,6 @@ Następnie lider może odczytać raport poleceniem `git show codex-audyt-astra-s
 
 S25 DW669. Odtworzono brak asfaltu C 17 m, R 19 m. 229345c757 to lokalne promienie, potrzebna ochrona łączników w generatorze.
 Następny krok: Get-Content tools/worldgen/roads/junctions.py | Select-Object -Skip 448 -First 109
+
+DW669. Trójkąt dwóch łączników service z drogą główną zachowany w generatorze. n6076046100 w klastrze 3 → 1.
+Następny krok po zajęciu heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-dziury-naprawa-s25/build.py dw669-wiadukt
