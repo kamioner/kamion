@@ -3,7 +3,7 @@ $root='game/Assets/_Project/World/Runtime'
 $p="$root/Procedural"
 $d='artifacts/codex-ktl-q10-03-s25/probe'
 New-Item -ItemType Directory -Force $d | Out-Null
-foreach($file in 'MiniJson','Streaming/KtlCatalog','Streaming/KtlReader','Procedural/SceneContact','Procedural/Q10RoadPost','Procedural/Q10RoadCut'){
+foreach($file in 'MiniJson','Streaming/KtlCatalog','Streaming/KtlReader','Procedural/SceneContact','Procedural/Q10RoadPost','Procedural/Q10RoadCut','Procedural/Q10RoadGrade'){
     Copy-Item "$root/$file.cs" $d
 }
 function Get-RoadFragment($file,$from,$until) {
@@ -101,4 +101,5 @@ $(Get-RoadFragment KtlSurfaces 'void PlanRoads()' 'Phase="RoadContact"')
 "@ | Set-Content "$d/Program.cs"
 dotnet run --project "$d/Q10Road.csproj" -c Release -- 092-089 080-080 109-078 090-108 092-092 092-091 092-090 092-088 092-087
 exit $LASTEXITCODE
+
 

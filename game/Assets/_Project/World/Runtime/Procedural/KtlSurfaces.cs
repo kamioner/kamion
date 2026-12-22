@@ -14,8 +14,9 @@ namespace TileLab
         {
             var regionId=GetComponent<Game.World.WorldRegionRoot>().regionId;
             if (edges.Count==0) yield break;
-            var roadMaterial=Q10RoadMaterial("Asphalt");
-            var gravelMaterial=Q10RoadMaterial("Gravel");
+            Material roadMaterial=null,gravelMaterial=null;
+            foreach(var _ in Q10RoadMaterial("Asphalt",m=>roadMaterial=m)) yield return null;
+            foreach(var _ in Q10RoadMaterial("Gravel",m=>gravelMaterial=m)) yield return null;
             var strips=new List<(Geometry mesh,bool gravel)>();
             var parts=new List<(ContactStrip.Point[] profile,float start,bool flat)>();
             var nodes=new Dictionary<Vector2,List<(ContactStrip.Point[] row,int centre,int sign)>>();
@@ -55,7 +56,6 @@ namespace TileLab
                         Require(Mathf.Abs(b.x)<=1024 && Mathf.Abs(b.y)<=1024);
                         if (i==0) { a=b; continue; }
                         if (a==b) continue;
-
                         forest.Road(a.x,a.y,b.x,b.y,half+side.gravel);
                         var dir=(b-a).normalized;
                         int steps=Mathf.CeilToInt((b-a).magnitude/2);
@@ -127,6 +127,13 @@ namespace TileLab
                     Require(profiles==null || segment==profiles.Count);
                 }
                 Require(parts.Count>0);
+                // Legacy GRF1 arms sample different axes. Intersections of their
+                // offset edges need one elevation even across very short cuts.
+                var grade=new Q10RoadGrade();
+                bool legacy=!edges.Exists(item=>Obj(item).ContainsKey("profiles_delta_cm"));
+                if(legacy)
+                    foreach(var pair in nodes)
+                        if(pair.Value.Count>=3) grade.Add(pair.Key,Height);
                 var cut=new Q10RoadCut();
                 var batch=new Geometry();
                 void Flush(bool shoulder)
@@ -170,6 +177,8 @@ namespace TileLab
                 Lanes(true);
                 PlanJunctions(true);
                 Flush(true);
+                if(legacy)
+                    foreach(var strip in strips) grade.Apply(strip.mesh.points);
                 preparedContact=new ContactStrip(strips);
                 Q10RoadPost(regionId);
 

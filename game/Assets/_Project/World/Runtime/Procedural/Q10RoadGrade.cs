@@ -1,0 +1,52 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace TileLab
+{
+    sealed class Q10RoadGrade
+    {
+        // WORKING_VALUE local NMT tangent plane over the crossing and shoulder,
+        // blended to the original profile over the following 3 m.
+        const float Radius=5.5f, Blend=3, Cell=16;
+        readonly Dictionary<(int,int),List<(Vector2 centre,float y,float dx,float dz)>> cells=new();
+
+        static int Index(float metres)=>Mathf.FloorToInt(metres/Cell);
+
+        public void Add(Vector2 p,Func<Vector2,float> height)
+        {
+            float Slope(float x,float z)=>
+                (height(new Vector2(p.x+x,p.y+z))-height(new Vector2(p.x-x,p.y-z)))/(2*Radius);
+            var plane=(p,height(p)+.08f,Slope(Radius,0),Slope(0,Radius));
+            for(int i=Index(p.x-Radius-Blend);i<=Index(p.x+Radius+Blend);i++)
+            for(int j=Index(p.y-Radius-Blend);j<=Index(p.y+Radius+Blend);j++)
+            {
+                if(!cells.TryGetValue((i,j),out var list))
+                    cells[(i,j)]=list=new List<(Vector2,float,float,float)>();
+                list.Add(plane);
+            }
+        }
+
+        public void Apply(List<Vector3> points)
+        {
+            for(int i=0;i<points.Count;i++)
+            {
+                var p=points[i];
+                if(!cells.TryGetValue((Index(p.x),Index(p.z)),out var planes)) continue;
+                float sum=0,weights=0,amount=0;
+                foreach(var plane in planes)
+                {
+                    float x=p.x-plane.centre.x,z=p.z-plane.centre.y;
+                    float w=Mathf.Clamp((Radius+Blend-new Vector2(x,z).magnitude)/Blend,0,1);
+                    amount=Mathf.Max(amount,w);
+                    sum+=w*(plane.y+plane.dx*x+plane.dz*z);
+                    weights+=w;
+                }
+                if(weights==0) continue;
+                float border=1024-Mathf.Max(Mathf.Abs(p.x),Mathf.Abs(p.z));
+                points[i]=new Vector3(p.x,Mathf.Lerp(p.y,sum/weights,amount*Mathf.Clamp((border-2)/2,0,1)),p.z);
+            }
+        }
+    }
+}
+
