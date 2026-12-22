@@ -78,7 +78,19 @@ $unity=(Select-Fragment $offline 'public class Object' 'partial class Probe').Re
 ($doubles.Substring(0,$doubles.IndexOf('public class Object'))+$unity+
  'namespace UnityEngine { '+$doubles.Substring($doubles.IndexOf('public class Material'))) | Set-Content "$work/Doubles.cs"
 
+Copy-Item tests/ktl/Q10FixPublication.cs $work
+$env:Q10FIX_VEGETATION=(Resolve-Path art-source/world/vegetation).Path
+$geo=Get-Content "$root/Procedural/TileGeometry.cs" -Raw
+$points=Get-Content "$root/Procedural/KtlPoints.cs" -Raw
+("using UnityEngine; namespace TileLab { public partial class KtlRoot {"+
+ (Select-Fragment $points '// Stage 3 exports' 'Mesh Prototype')+"}"+
+ (Select-Fragment $geo 'sealed class Geometry' 'public void House')+
+ $geo.Substring($geo.IndexOf('public void Publish(Transform'))) | Set-Content "$work/Publish.cs"
+(Get-Content "$work/Doubles.cs" -Raw).Replace('class Mesh {','partial class Mesh {').Replace(
+ 'class GameObject','partial class GameObject').Replace('class Material {}','class Material { public string name; }') | Set-Content "$work/Doubles.cs"
+
 dotnet test "$work/Q10Fix.csproj" --logger 'console;verbosity=normal'
 exit $LASTEXITCODE
+
 
 

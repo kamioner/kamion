@@ -9230,3 +9230,6 @@ Dalej: git rev-parse codex-ktl-q9-odbior-s25
 
 Q10-01 | Q10FixStream offline 26 RED / 8 PASS łącznie. B-06a,b RED, 4 ms i B-06c PASS. Stan grafu, collider i powiadomienia symulowane.
 Dalej: pwsh tests/ktl/Q10FixOffline.ps1
+
+Q10-01 | Próba Atlas/ReturnTextures i Geometry.Publish na atrapach Unity. 29 RED / 8 PASS, pełne testy Mesh oraz OnDestroy przygotowane do odbioru.
+Dalej: pwsh tests/ktl/Q10FixOffline.ps1
