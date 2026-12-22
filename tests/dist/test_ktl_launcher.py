@@ -45,10 +45,13 @@ def _make_build(root: Path, log_text: str) -> tuple[Path, Path]:
 
 def test_normal_loop_launcher_unchanged():
     assert pb.LOOP_LAUNCHER == "Kamion-petla.cmd"
-    assert pb.LOOP_BYTES == b'@echo off\r\nstart "" "%~dp0Kamion.exe" -scene bialystok-industrial-c -stream 1 %*\r\n'
+    assert pb.LOOP_BYTES == pb.launcher_text(pb.LOOP_ARGS).encode("ascii")
+    assert b"-scene bialystok-industrial-c -stream 1 %*" in pb.LOOP_BYTES
     assert b"-ktl" not in pb.LOOP_BYTES
+    assert b"Brak Kamion.exe" in pb.LOOP_BYTES
     assert pb.KTL_TEST_LAUNCHER == "Kamion-petla-ktl.cmd"
-    assert pb.KTL_TEST_BYTES == b'@echo off\r\nstart "" "%~dp0Kamion.exe" -scene bialystok-industrial-c -stream 1 -ktl 1 %*\r\n'
+    assert pb.KTL_TEST_BYTES == pb.launcher_text(pb.KTL_TEST_ARGS).encode("ascii")
+    assert b"-ktl 1" in pb.KTL_TEST_BYTES
 
 
 @pytest.mark.parametrize("ktl_mode", ["none", "log-false", "log-true", "cli-flag"])

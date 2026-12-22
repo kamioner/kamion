@@ -117,9 +117,10 @@ def test_corridor_needs_the_neighbour_tile_scene(tmp_path):
 
 def test_d3d12_launchers_exact_text(tmp_path):
     pb.write_launchers(tmp_path, ["knyszyn-s", "knyszyn"], tiles=["knyszyn-s"])
-    assert (tmp_path / "Kamion-d3d12.cmd").read_bytes() == b'@echo off\r\nstart "" "%~dp0Kamion.exe" -force-d3d12 %*\r\n'
-    assert (tmp_path / "Kamion-korytarz-d3d12.cmd").read_bytes() == (
-        b'@echo off\r\nstart "" "%~dp0Kamion.exe" -scene knyszyn -stream 1 -force-d3d12 %*\r\n')
+    assert (tmp_path / "Kamion-d3d12.cmd").read_bytes() == pb.launcher_text(pb.D3D12_ARG).encode("ascii")
+    assert (tmp_path / "Kamion-korytarz-d3d12.cmd").read_bytes() == pb.corridor_d3d12_text().encode("ascii")
+    assert b"-force-d3d12" in (tmp_path / "Kamion-korytarz-d3d12.cmd").read_bytes()
+    assert b"Brak Kamion.exe" in (tmp_path / "Kamion-korytarz.cmd").read_bytes()
     # the D3D12 opt-in forces no screen mode (StartupDisplayPolicy: only -screen-* / -window-mode / -popupwindow do)
     for n in ("Kamion-d3d12.cmd", "Kamion-korytarz-d3d12.cmd"):
         t = (tmp_path / n).read_text(encoding="ascii")

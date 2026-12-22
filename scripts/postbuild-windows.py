@@ -63,7 +63,7 @@ WINDOW_LAUNCHER = "Kamion-okno.cmd"
 # Written only when knyszyn and its corridor neighbour knyszyn-s are in the build.
 CORRIDOR_LAUNCHER = "Kamion-korytarz.cmd"
 CORRIDOR_NEEDS = ("knyszyn", "knyszyn-s")
-CORRIDOR_TEXT = '@echo off\r\nstart "" "%~dp0Kamion.exe" -scene knyszyn -stream 1 %*\r\n'
+CORRIDOR_ARGS = "-scene knyszyn -stream 1"
 EXCLUDED_DIR_GLOBS = ("*_DoNotShip", "*_ButDontShipItWithYourGame")
 EXCLUDED_FILE_GLOBS = ("*.pdb",)
 REGION_ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")   # catalog ids; anything else never reaches a .cmd line
@@ -84,10 +84,10 @@ CORRIDOR_D3D12_LAUNCHER = "Kamion-korytarz-d3d12.cmd"
 CORRIDOR_LAUNCHERS = (CORRIDOR_LAUNCHER, CORRIDOR_D3D12_LAUNCHER)
 # Launcher names that a region id must never overwrite (a region "okno" / "korytarz" / "d3d12" would clash).
 LOOP_LAUNCHER = "Kamion-petla.cmd"
-LOOP_BYTES = b'@echo off\r\nstart "" "%~dp0Kamion.exe" -scene bialystok-industrial-c -stream 1 %*\r\n'
+LOOP_ARGS = "-scene bialystok-industrial-c -stream 1"
 LOOP_MANIFEST = Path(__file__).resolve().parents[1] / "Data/build_regions.petla.json"
 KTL_TEST_LAUNCHER = "Kamion-petla-ktl.cmd"
-KTL_TEST_BYTES = b'@echo off\r\nstart "" "%~dp0Kamion.exe" -scene bialystok-industrial-c -stream 1 -ktl 1 %*\r\n'
+KTL_TEST_ARGS = "-scene bialystok-industrial-c -stream 1 -ktl 1"
 KTL_BUILD_RE = re.compile(r"\[BUILD\] Windows x64 .*?\bexperimentalKtl=(?P<flag>true|false)\b", re.IGNORECASE)
 RESERVED_LAUNCHERS = (WINDOW_LAUNCHER, D3D12_LAUNCHER, LOOP_LAUNCHER, KTL_TEST_LAUNCHER, *CORRIDOR_LAUNCHERS)
 
@@ -310,6 +310,14 @@ def launcher_text(extra_args: str = "", windowed: bool = False) -> str:
         "exit /b %rc%",
         "",
     ])
+
+
+# Same missing-EXE / early-exit handling as the window and region launchers (B-215).
+# Assigned after launcher_text so a double-click with a missing Kamion.exe prints a Polish
+# message instead of a blocking Windows "start" dialog.
+LOOP_BYTES = launcher_text(LOOP_ARGS).encode("ascii")
+KTL_TEST_BYTES = launcher_text(KTL_TEST_ARGS).encode("ascii")
+CORRIDOR_TEXT = launcher_text(CORRIDOR_ARGS)
 
 
 def launcher_name(region_id: str) -> str:

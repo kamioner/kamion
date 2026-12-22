@@ -1,3 +1,8 @@
+## grok-kod-paczka-s25 · Start gry i paczka Windows
+
+- P1: `Kamion-petla.cmd`, `Kamion-korytarz.cmd`, `Kamion-korytarz-d3d12.cmd` i `Kamion-petla-ktl.cmd` używają `launcher_text` (B-215). Przed zmianą brak EXE z `Łódź i żółć` wisiał 6 s bez komunikatu (`probe.json`); po zmianie exit 1 i `Brak Kamion.exe` w 0,7–1,9 s (`probe_after.json`). Testy launcherów: 15 passed poza `test_early_exit_and_live_process` (osobna usterka okna 750 ms). Bez Unity / `build_world` / `ProjectSettings/` / `HANDOVER.md`.
+- NASTĘPNY KROK: zmierzyć i poprawić okno `WaitForExit(750)` — `artifacts/grok-kod-paczka-s25/probe_wait.json` (8/10 prób > 750 ms, max 1504 ms).
+
 ## grok-sterownik-ronda-s25 · Zjazd automatu na rondzie dw678-01
 
 - Analiza bez Unity. Zjazd `drive6` **8,196 m** na rondzie Działkowa to sterownik testowy (`PathFollower`, dojazd **22,72 km/h**, `MinLookAhead=5`): w t=571 ciągnik **22,86 m** od środka, postój **33,02 m** od środka, naczepa **48,84°** od ciągnika. GPS `NavTrip` `etap2-powrot` leży na osi pierścienia (mediana **24,97 m**, `radius_gen` **24,95**). `drive8` przy **9 km/h**: max `cross` **0,463 m**. Pozostałe ronda czynnych ofert: NavTrip strict 5/5; punkty „wewnątrz” okręgu to wiadukty, tunele albo dolna Paderewskiego. `drive9` stanął na `dw669-wiadukt` **533,72 m** od najbliższego ronda. Przejazd gracza: `UNVERIFIED`. Raport: `artifacts/grok-sterownik-ronda-s25/WYNIKI.md`.
