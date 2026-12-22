@@ -166,6 +166,7 @@ namespace Game.Gameplay
             StepChoices();
             SyncPlan(WorldStreamer.Active, nav != null ? nav.Trip : null, nav != null && nav.TripPlanning,
                 nav != null ? nav.Guidance : default, nav != null ? nav.SpeedMs : 0);
+            SyncCargoState();
             SaveDelivery(WorldStreamer.Active, false);
             m_T -= Time.unscaledDeltaTime;
             if (m_T > 0f) return;
@@ -217,10 +218,21 @@ namespace Game.Gameplay
             if (m_Restoring != null) FinishResume(ws);
         }
 
-        void ResumeError(System.Exception error)
+        void SyncCargoState()
+        {
+            if (nav == null) return;
+            var active = Offers?.Active;
+            bool ongoing = active != null && active.Current != DeliveryFlow.Stage.Unloaded &&
+                active.Current != DeliveryFlow.Stage.Abandoned;
+            nav.ActiveCargoId = ongoing ? active.DefinitionId : null;
+        }
+
+        void ResumeError(System.Exception error, string hint = null)
         {
             m_Restoring = null;
-            m_ResumeError = "Nie można kontynuować kursu. Sprawdź zapis firmy i zestaw.";
+            m_ResumeError = string.IsNullOrEmpty(hint)
+                ? "Nie można kontynuować kursu. Sprawdź zapis firmy i zestaw."
+                : hint;
             nav.CargoOfferStatus = m_ResumeError;
             Debug.LogWarning("[NAV] " + error.Message);
         }
@@ -243,7 +255,8 @@ namespace Game.Gameplay
                     EnsureDispatch();
                     if (m_Resume.Read(out m_Point, out m_Restoring, out m_Binding))
                     {
-                        if (m_Restoring.Current != DeliveryFlow.Stage.Unloaded)
+                        if (m_Restoring.Current != DeliveryFlow.Stage.Unloaded &&
+                            m_Restoring.Current != DeliveryFlow.Stage.Abandoned)
                         {
                             var job = m_Jobs?.Find(m_Binding.definition);
                             if (job?.tiles == null || job.tiles.Length <= m_Binding.leg ||
@@ -272,11 +285,18 @@ namespace Game.Gameplay
         {
             try
             {
-                bool paid = m_Restoring.Current == DeliveryFlow.Stage.Unloaded;
+                bool paid = m_Restoring.Current == DeliveryFlow.Stage.Unloaded ||
+                    m_Restoring.Current == DeliveryFlow.Stage.Abandoned;
                 int tile = ws.Graph.IndexOf(m_Point.regionId);
                 if (CoupledTrailerId() == null || (!paid && ws.FrameOf(tile) == null))
                 {
                     if (Time.unscaledTime < m_WaitUntil) return;
+                    if (!paid && ws.FrameOf(tile) == null && !string.IsNullOrEmpty(m_Point.regionId))
+                    {
+                        string hint = $"Zapisany kurs znajduje się w regionie „{m_Point.regionId}”. Uruchom ten region.";
+                        ResumeError(new System.IO.InvalidDataException("Brak regionu " + m_Point.regionId), hint);
+                        return;
+                    }
                     throw new System.IO.InvalidDataException("Brak zestawu lub regionu.");
                 }
                 if (!paid && nav.regionId != m_Point.regionId && !Switch(ws, ws.Graph.IndexOf(nav.regionId), tile))
@@ -298,17 +318,24 @@ namespace Game.Gameplay
             catch (System.Exception ex) { ResumeError(ex); }
         }
 
+        public void SaveNow() => SaveDelivery(WorldStreamer.Active, true);
+
         void OnApplicationQuit() => SaveDelivery(WorldStreamer.Active, true);
 
         void SaveDelivery(WorldStreamer ws, bool force)
         {
-            if (ws == null || nav == null || m_ResumeError != null || m_Restoring != null || m_CargoTrip == null) return;
+            if (ws == null || nav == null || m_ResumeError != null || m_Restoring != null || m_CargoTrip == null ||
+                Offers?.Active == null) return;
             try
             {
                 if (m_CargoTrip.Current < 0 || m_CargoTrip.Legs[m_CargoTrip.Current].RegionId != nav.regionId)
                     m_CargoTrip.SetCurrent(nav.regionId);
+                // P1-1: leaving the corridor clears nav.m_Trip; skip saving until the truck re-enters a corridor tile
+                // instead of throwing and poisoning m_ResumeError for the rest of the session.
+                if (m_CargoTrip.Current < 0) return;
                 m_Resume.Save(ws, nav.regionId, m_CargoTrip.Current, force);
-                if (Offers.Active.Current == DeliveryFlow.Stage.Unloaded) m_CargoTrip = null;
+                var stage = Offers.Active.Current;
+                if (stage == DeliveryFlow.Stage.Unloaded || stage == DeliveryFlow.Stage.Abandoned) m_CargoTrip = null;
             }
             catch (System.Exception ex) { ResumeError(ex); }
         }
@@ -323,6 +350,8 @@ namespace Game.Gameplay
             if (jobs != null) m_Jobs = JsonUtility.FromJson<NavTripsData>(jobs.text);
             nav.RefreshTripChoices = () => RefreshChoices(ws);
             nav.StopTripChoiceRefresh = StopChoices;
+            nav.RestoreCargoRoute = () => RestoreCargoRoute(ws);
+            nav.AbandonCargo = () => AbandonActiveCargo(ws);
             SetOrdinaryChoices();
             nav.RequestTrip = id =>
             {
@@ -463,10 +492,41 @@ namespace Game.Gameplay
             return tile >= 0 && !ws.Policy.IsUnavailable(tile);
         }
 
+        void RestoreCargoRoute(WorldStreamer ws)
+        {
+            if (ws == null || m_CargoTrip == null || Offers?.Active == null) return;
+            var stage = Offers.Active.Current;
+            if (stage == DeliveryFlow.Stage.Unloaded || stage == DeliveryFlow.Stage.Abandoned) return;
+            int cur = ws.Graph.IndexOf(nav.regionId);
+            if (cur < 0) return;
+            m_CargoTrip.SetCurrent(nav.regionId);
+            nav.StartTrip(m_CargoTrip, ws.Graph.Tiles[cur].anchorX, ws.Graph.Tiles[cur].anchorY, remember: false);
+            ClearPlan();
+        }
+
+        void AbandonActiveCargo(WorldStreamer ws)
+        {
+            if (m_Resume == null || Offers?.Active == null) return;
+            long seq = TryGetComponent(out TrailerPickup pickup) ? pickup.NextSequence() : 0;
+            int leg = m_CargoTrip != null ? m_CargoTrip.Current : 0;
+            try
+            {
+                if (!m_Resume.Abandon(nav.regionId, leg, seq, out var abandonedId)) return;
+                if (TryGetComponent(out ManifestLoad manifest)) manifest.ClearAbandoned(abandonedId);
+                m_CargoTrip = null;
+                m_ResumeError = null;
+                nav.ActiveCargoId = null;
+                nav.EndTrip(false);
+                ClearPlan();
+                nav.CargoOfferStatus = NavText.CargoAbandoned;
+            }
+            catch (System.Exception ex) { ResumeError(ex); }
+        }
+
         bool CanStartJob(WorldStreamer ws, NavTripData job)
         {
             if (!nav.HasPosition || !m_Jobs.DeliveryAvailable(job, nav.regionId, id => IsCargoTileAvailable(ws, id))) return false;
-            if (CoupledPreset() != job.cargoPreset) return false;
+            if (!NavTripsData.CanLoadOfferPreset(CoupledPreset(), job.cargoPreset)) return false;
             int current = ws.Graph.IndexOf(nav.regionId);
             if (current < 0) return false;
             var tile = ws.Graph.Tiles[current];
@@ -478,7 +538,13 @@ namespace Game.Gameplay
             if (!CanStartJob(ws, job)) return null;
             var trip = CreateTrip(ws, job, true);
             trip.SetCurrent(nav.regionId);
-            trip.Truck = nav.CurrentTruckLimits();
+            var limits = nav.CurrentTruckLimits();
+            if (job.grossKg > 0)
+            {
+                int loadedCt = Mathf.CeilToInt(job.grossKg / 10f);
+                if (loadedCt > limits.WeightCt) limits.WeightCt = (ushort)Mathf.Min(loadedCt, 65535);
+            }
+            trip.Truck = limits;
             return trip;
         }
 

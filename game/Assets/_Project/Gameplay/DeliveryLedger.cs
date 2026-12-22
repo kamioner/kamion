@@ -8,7 +8,7 @@ namespace Game.Gameplay
     /// <summary>One local file per profile. Call on delivery events, never on GPS updates.</summary>
     public sealed class DeliveryLedger
     {
-        public enum Result { Paid, AlreadyPaid, UnknownDelivery }
+        public enum Result { Paid, AlreadyPaid, UnknownDelivery, Abandoned }
 
         public sealed class Delivery
         {
@@ -16,12 +16,15 @@ namespace Game.Gameplay
             public string DefinitionId { get; }
             // The optional payment is also the settlement marker, including for a zero payment.
             public decimal? Payment { get; }
+            // True only for entries abandoned without payment or penalty.
+            public bool IsAbandoned { get; }
 
-            internal Delivery(Guid id, string definitionId, decimal? payment)
+            internal Delivery(Guid id, string definitionId, decimal? payment, bool abandoned = false)
             {
                 Id = id;
                 DefinitionId = definitionId;
                 Payment = payment;
+                IsAbandoned = abandoned;
             }
         }
 
@@ -38,7 +41,7 @@ namespace Game.Gameplay
             }
         }
 
-        const int Version = 2;
+        const int Version = 2, AbandonedVersion = 3;
         // WORKING_VALUE: resource limits, including legacy imports.
         const int MaxEntries = 100000, MaxBytes = 32 * 1024 * 1024, MaxNameBytes = 4096;
 
@@ -131,6 +134,7 @@ namespace Game.Gameplay
             int index = state.Entries.FindIndex(item => item.Id == deliveryId);
             if (index < 0) return Result.UnknownDelivery;
             var delivery = state.Entries[index];
+            if (delivery.IsAbandoned) return Result.UnknownDelivery;
             if (delivery.Payment.HasValue) return Result.AlreadyPaid;
 
             state.Balance += payment;
@@ -138,6 +142,23 @@ namespace Game.Gameplay
             state.Entries.Add(new Delivery(deliveryId, delivery.DefinitionId, payment));
             Save(state, true, settlement: true);
             return Result.Paid;
+        }
+
+        /// <summary>Marks a pending delivery as abandoned with no payment and no penalty.</summary>
+        public Result Abandon(Guid deliveryId)
+        {
+            using var guard = LockProfile();
+            var state = Load();
+            int index = state.Entries.FindIndex(item => item.Id == deliveryId);
+            if (index < 0) return Result.UnknownDelivery;
+            var delivery = state.Entries[index];
+            if (delivery.Payment.HasValue) return Result.AlreadyPaid;
+            if (delivery.IsAbandoned) return Result.Abandoned;
+
+            state.Entries.RemoveAt(index);
+            state.Entries.Add(new Delivery(deliveryId, delivery.DefinitionId, null, abandoned: true));
+            Save(state, true, settlement: true);
+            return Result.Abandoned;
         }
 
         // Replay in settlement order so reopening uses the same decimal arithmetic.
@@ -174,7 +195,7 @@ namespace Game.Gameplay
             var stream = reader.BaseStream;
             int version = reader.ReadInt32();
             long end = stream.Length;
-            if (version == Version)
+            if (version == Version || version == AbandonedVersion)
             {
                 end -= sizeof(uint);
                 if (Checksum(stream, end) != reader.ReadUInt32())
@@ -199,10 +220,11 @@ namespace Game.Gameplay
                     throw new InvalidDataException("Invalid definition length.");
                 string definition = StrictUtf8.GetString(reader.ReadBytes(size));
                 byte paid = reader.ReadByte();
-                if (paid > 1 || !ids.Add(id) || string.IsNullOrWhiteSpace(definition))
+                if (paid > (version == AbandonedVersion ? 2 : 1) || !ids.Add(id) || string.IsNullOrWhiteSpace(definition))
                     throw new InvalidDataException("Invalid delivery.");
+                bool abandoned = paid == 2;
                 decimal? amount = paid == 1 ? reader.ReadDecimal() : (decimal?)null;
-                state.Entries.Add(new Delivery(id, definition, amount));
+                state.Entries.Add(new Delivery(id, definition, amount, abandoned));
                 state.Balance += amount.GetValueOrDefault();
             }
             if (stream.Position != end)
@@ -218,7 +240,8 @@ namespace Game.Gameplay
             using (var writer = new BinaryWriter(stream, new UTF8Encoding(false, true)))
             {
                 serializationCount++;
-                writer.Write(Version);
+                bool hasAbandoned = state.Entries.Exists(item => item.IsAbandoned);
+                writer.Write(hasAbandoned ? AbandonedVersion : Version);
                 writer.Write(state.OpeningBalance);
                 writer.Write(state.Entries.Count);
                 long contentStart = stream.Position;
@@ -227,8 +250,12 @@ namespace Game.Gameplay
                 {
                     writer.Write(delivery.Id.ToByteArray());
                     writer.Write(delivery.DefinitionId);
-                    writer.Write(delivery.Payment.HasValue);
-                    if (delivery.Payment.HasValue) writer.Write(delivery.Payment.Value);
+                    if (delivery.IsAbandoned) writer.Write((byte)2);
+                    else
+                    {
+                        writer.Write(delivery.Payment.HasValue);
+                        if (delivery.Payment.HasValue) writer.Write(delivery.Payment.Value);
+                    }
                 }
                 contentBytes += stream.Position - contentStart;
                 writer.Flush();

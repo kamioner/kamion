@@ -192,7 +192,7 @@ namespace Game.Gameplay
                 IsGyroMode = () => m_SteerMode == SteerMode.Gyro,
                 ToggleSteeringMode = () => SetSteerMode((SteerMode)(((int)m_SteerMode + 1) % 3)),
                 OpenSettings = OpenControlSettings,
-                ResetVehicle = () => Spawn(m_Spawn),
+                ResetVehicle = () => Spawn(ActiveManifestSpawn()),
                 OpenMenu = ReturnToMenu,
                 StatusLine = () => Time.unscaledTime < m_StatusUntil ? m_Status : (Autopilot.Enabled || RouteDriver.Enabled || StraightRunActive ? "AUTOPILOT (pomiar)" : ""),
                 Spawn = i => Spawn((LabSpawn)i, persist: true),
@@ -394,9 +394,18 @@ namespace Game.Gameplay
             m_Hud?.RefreshNow();
         }
 
+        LabSpawn ActiveManifestSpawn()
+        {
+            if (TryGetComponent(out ManifestLoad manifest) && manifest.TryGetLoadedPreset(out var preset))
+                return preset == CargoPreset.Gross40t ? LabSpawn.Gross40t :
+                    preset == CargoPreset.Cargo24t ? LabSpawn.Cargo24t : m_Spawn;
+            return m_Spawn;
+        }
+
         /// <summary>HUD "Menu" and the Android back key: back to the start menu (Boot scene) without restarting the app.</summary>
         public void ReturnToMenu()
         {
+            if (TryGetComponent(out NavStreamFollower follower)) follower.SaveNow();
             m_InputLog.Event(Time.unscaledTime, "menu-return");
             m_InputLog.Flush(Time.unscaledTime);
             SceneManager.LoadScene("Boot");
@@ -775,7 +784,7 @@ namespace Game.Gameplay
         /// </summary>
         public void RecoverTo(Vector3 groundPos, Quaternion heading, string message)
         {
-            SpawnAt(m_Spawn, groundPos, heading);
+            SpawnAt(ActiveManifestSpawn(), groundPos, heading);
             m_Rig.ResetView();
             Touch.ThrottleRaw = 0f;
             Touch.BrakeRaw = 0f;
@@ -809,7 +818,7 @@ namespace Game.Gameplay
         /// <summary>Recovery when no safe pose is known yet: the scene spawn (route start or spawn point).</summary>
         public void RecoverToSpawn(string message)
         {
-            Spawn(m_Spawn);
+            Spawn(ActiveManifestSpawn());
             m_Rig.ResetView();
             ShowStatus(message, 6f);
             m_InputLog.Event(Time.unscaledTime, "safety-reset");

@@ -217,5 +217,74 @@ namespace NavRunner.Tests
                 Assert.Equal(secondVisitIndex, trip.Current);
             }
         }
+
+        [Fact]
+        public void DefaultStartAndEmptyTrailerQualifyAllAcceptedOffers()
+        {
+            var catalog = LoadCatalog();
+            var accepted = catalog.trips.Where(t => t.surveyAccepted).ToList();
+            var eligible = new List<NavTripData>();
+
+            foreach (var job in accepted)
+            {
+                // Default spawn Cargo24t must see Gross40t (jezewo-materialy) as well as Cargo24t jobs.
+                string statusDefault = catalog.QualifyOffers(HasRouteGraph, true, job.tiles[0], job.pickupX, job.pickupY, "Cargo24t", eligible);
+                Assert.True(eligible.Contains(job), $"{job.id} missing on Cargo24t (status={statusDefault})");
+
+                // After unloading (Empty), player must still be able to accept any of the 5 offers.
+                string statusEmpty = catalog.QualifyOffers(HasRouteGraph, true, job.tiles[0], job.pickupX, job.pickupY, "Empty", eligible);
+                Assert.True(eligible.Contains(job), $"{job.id} missing on Empty (status={statusEmpty})");
+
+                // Without a coupled trailer (null), offers must be rejected with CargoWrongRig.
+                string statusSolo = catalog.QualifyOffers(HasRouteGraph, true, job.tiles[0], job.pickupX, job.pickupY, null, eligible);
+                Assert.Empty(eligible);
+                Assert.Equal("CargoWrongRig", statusSolo);
+            }
+
+            // A non-loadable preset (e.g. synthetic Empty offer) still rejects Cargo24t.
+            Assert.False(NavTripsData.CanLoadOfferPreset("Cargo24t", "Empty"));
+            Assert.True(NavTripsData.CanLoadOfferPreset("Empty", "Gross40t"));
+            Assert.True(NavTripsData.CanLoadOfferPreset("Cargo24t", "Gross40t"));
+        }
+
+        [Theory]
+        [InlineData("jezewo-materialy")]
+        [InlineData("jezewo-powrot")]
+        [InlineData("etap2-tam")]
+        [InlineData("etap2-powrot")]
+        public void ValidDeliveryTermsAppliesToNonDw669Offers(string id)
+        {
+            var eligible = new List<NavTripData>();
+            void CheckRejected(Action<NavTripData> mutate, string reason)
+            {
+                var copy = LoadCatalog();
+                var target = copy.Find(id);
+                mutate(target);
+                copy.QualifyOffers(HasRouteGraph, true, target.tiles[0], target.pickupX, target.pickupY, target.cargoPreset, eligible);
+                Assert.DoesNotContain(target, eligible);
+            }
+
+            CheckRejected(j => j.companyId = "", "empty companyId");
+            CheckRejected(j => j.agreedGrosz = 0, "zero price");
+            CheckRejected(j => j.grossKg = j.maxGrossKg + 1, "overweight");
+            CheckRejected(j => j.dockYawMeasured = false, "unmeasured dock yaw");
+        }
+
+        [Fact]
+        public void StrictTripOffCorridorAndReentryPreservesRepeatedS8TileVisit()
+        {
+            var catalog = LoadCatalog();
+            var anchors = LoadAnchors();
+            var job = catalog.Find("jezewo-materialy");
+            Assert.NotNull(job);
+            var trip = new NavTrip(job, t => anchors.TryGetValue(t, out var a) ? (true, a.ax, a.ay) : (false, 0d, 0d), strict: true);
+            for (int i = 0; i <= 19; i++) trip.SetCurrent(job.tiles[i]);
+            Assert.Equal(19, trip.Current);
+            trip.SetCurrent("off-corridor-tile");
+            Assert.Equal(-1, trip.Current);
+            // Returning directly to the repeated tile must keep visit 19, not jump back to 17.
+            trip.SetCurrent("s8-11");
+            Assert.Equal(19, trip.Current);
+        }
     }
 }

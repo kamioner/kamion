@@ -97,7 +97,8 @@ namespace Game.Gameplay
             var receipt = DeliveryReceipt.Find(snapshot, id);
             if (receipt.State == DeliveryReceipt.Status.UnknownDelivery) return null;
             if (receipt.State == DeliveryReceipt.Status.Paid) stage = Stage.Unloaded;
-            else if (stage == Stage.Unloaded) return null;
+            else if (receipt.State == DeliveryReceipt.Status.Abandoned) stage = Stage.Abandoned;
+            else if (stage == Stage.Unloaded || stage == Stage.Abandoned) return null;
             foreach (var item in snapshot.Deliveries)
                 if (item.Id == id) return item;
             return null;
@@ -128,12 +129,17 @@ namespace Game.Gameplay
             if (entry == null || (saved != null && saved.definition != entry.DefinitionId)) return Result.Invalid;
 
             var restored = new DeliveryFlow(entry.Id, entry.DefinitionId);
-            if (stage != Stage.AwaitingCoupling)
-                restored.TryApply(entry.Id, 0, DeliveryFlow.Event.Coupled);
-            if (stage == Stage.AtDock || stage == Stage.Unloaded)
-                restored.TryApply(entry.Id, 1, DeliveryFlow.Event.DockReached);
-            if (stage == Stage.Unloaded)
-                restored.TryApply(entry.Id, 2, DeliveryFlow.Event.UnloadConfirmed);
+            if (stage == Stage.Abandoned)
+                restored.TryApply(entry.Id, 0, DeliveryFlow.Event.Abandoned);
+            else
+            {
+                if (stage != Stage.AwaitingCoupling)
+                    restored.TryApply(entry.Id, 0, DeliveryFlow.Event.Coupled);
+                if (stage == Stage.AtDock || stage == Stage.Unloaded)
+                    restored.TryApply(entry.Id, 1, DeliveryFlow.Event.DockReached);
+                if (stage == Stage.Unloaded)
+                    restored.TryApply(entry.Id, 2, DeliveryFlow.Event.UnloadConfirmed);
+            }
             if (restored.Current != stage) return Result.Invalid;
             binding = saved;
             checkpoint = point;
@@ -160,7 +166,7 @@ namespace Game.Gameplay
             if (binding == null || !Guid.TryParse(binding.profile, out var owner) || owner != profile ||
                 entries.Count == 0 || entries[entries.Count - 1].Id != trip.DeliveryId) return Result.Invalid;
             foreach (var row in entries)
-                if (!row.Payment.HasValue && row.Id != trip.DeliveryId) return Result.Invalid;
+                if (!row.Payment.HasValue && !row.IsAbandoned && row.Id != trip.DeliveryId) return Result.Invalid;
             point = saved;
             flow = trip;
             terms = binding;

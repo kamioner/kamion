@@ -87,16 +87,21 @@ namespace Game.UI.Skins
         readonly Texture map;
         readonly Station station;
         readonly Func<string, (string client, decimal? paymentPln)> terms;
+        readonly Action abandon;
+        readonly Func<string> activeCargo;
         readonly PanelSettings panel;
         readonly UIDocument document;
-        bool offers;
+        bool offers, confirmingAbandon;
 
         public DispatchBoard(DispatchModel data, Action back, Texture map = null, Navigation.NavigationService nav = null,
-            Func<string, (string client, decimal? paymentPln)> terms = null)
+            Func<string, (string client, decimal? paymentPln)> terms = null,
+            Action abandon = null, Func<string> activeCargo = null)
         {
             model = data;
             this.map = map;
             this.terms = terms;
+            this.abandon = abandon;
+            this.activeCargo = activeCargo;
             if (nav)
             {
                 station = new Station(nav);
@@ -152,9 +157,11 @@ namespace Game.UI.Skins
             var job = station.Job(id);
             if (job == null) return null;
             var quote = terms?.Invoke(id);
+            var client = quote?.client ?? job.companyId;
+            var payment = quote?.paymentPln ?? (job.agreedGrosz > 0 ? (decimal?)job.AgreedPln : null);
             var freight = Enum.TryParse<Game.Vehicle.Runtime.CargoPreset>(job.cargoPreset, out var preset)
                 ? Game.Vehicle.Runtime.CargoPresets.DisplayNamePl(preset) : job.cargoPreset;
-            return new DispatchModel.Offer(quote?.client, Station.Place(job.goalTile), freight, quote?.paymentPln);
+            return new DispatchModel.Offer(client, Station.Place(job.goalTile), freight, payment);
         }
 
         void Detail(VisualElement view, int index)
@@ -182,8 +189,10 @@ namespace Game.UI.Skins
             root.Add(view);
             BindStation(view);
             view.Q<Label>("status").text = model.Status;
+            BindAbandon(view);
             view.Q<Button>("back").clicked += () =>
             {
+                confirmingAbandon = false;
                 if (!offers) close();
                 else { offers = false; Refresh(); }
             };
@@ -248,6 +257,47 @@ namespace Game.UI.Skins
             }
             if (model.Ids.Length == 0) choices.Add(new Label("Brak dostępnych kursów"));
             (selected ?? choices.Q<Button>() ?? view.Q<Button>("back")).Focus();
+        }
+
+        void BindAbandon(VisualElement view)
+        {
+            if (abandon == null || string.IsNullOrEmpty(activeCargo?.Invoke()))
+            {
+                confirmingAbandon = false;
+                return;
+            }
+            var status = view.Q<Label>("status");
+            var host = status?.parent;
+            if (host == null) return;
+            var row = new VisualElement { name = "abandon-row" };
+            row.style.flexDirection = FlexDirection.Row;
+            var action = new Button { name = "abandon", text = confirmingAbandon ? "Potwierdź porzucenie" : "Porzuć kurs" };
+            action.clicked += () =>
+            {
+                if (!confirmingAbandon)
+                {
+                    confirmingAbandon = true;
+                    status.text = "Porzucić aktywny kurs? Brak zapłaty i bez kary.";
+                    Refresh();
+                    return;
+                }
+                confirmingAbandon = false;
+                abandon();
+                Refresh();
+            };
+            row.Add(action);
+            if (confirmingAbandon)
+            {
+                status.text = "Porzucić aktywny kurs? Brak zapłaty i bez kary.";
+                var cancel = new Button { name = "abandon-cancel", text = "Anuluj" };
+                cancel.clicked += () =>
+                {
+                    confirmingAbandon = false;
+                    Refresh();
+                };
+                row.Add(cancel);
+            }
+            host.Insert(host.IndexOf(status) + 1, row);
         }
     }
 }
