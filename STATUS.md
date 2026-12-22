@@ -9228,3 +9228,4 @@ Q10-02 | 01:49:24 Q10-01 nadal bez statusu i raportu. Raport częściowy w artif
 Następny krok: Get-Content ../../../artifacts/codex-ktl-q10-01-s25/cli.status -Tail 1; Get-Content ../../../artifacts/codex-ktl-q10-01-s25/WYNIKI.md; git rev-parse codex-ktl-q10-01-s25
 
 GIS S25 — 4 procesy, kontrola nodeid, lokalny lz4. Scalono main po wznowieniu. Dalej: Get-Content artifacts/gis/202*/?.log -Tail 35
+GIS S25 — pomiar 3840 s setup + 3651 s call. Indeks bbox dla całej fixture. Dalej: pwsh scripts/pytest-gis-parallel.ps1
