@@ -46,6 +46,7 @@ namespace Game.Editor.VisualQA
             const string result="col.rgb = col.rgb * (1.0 - Fc) + env * Fc + direct;";
             if (!source.Contains(result)) throw new InvalidOperationException("Coat radiance expression changed; inspect actual shader before ablation");
             source=source.Replace("Shader \"Kamion/Truck Exterior\"","Shader \"Hidden/Kamion/TruckPaintDiagnostic_"+mode+"\"")
+                .Replace("\"KamionLampPools.hlsl\"","\"Assets/_Project/Rendering/Shaders/KamionLampPools.hlsl\"")
                 .Replace("\"KamionVehicleEnv.hlsl\"","\"Assets/_Project/Rendering/Shaders/KamionVehicleEnv.hlsl\"")
                 .Replace("\"KamionToeParity.hlsl\"","\"Assets/_Project/Rendering/Shaders/KamionToeParity.hlsl\"");
             if(mode=="radiance-off") source=source.Replace(result,"col.rgb = col.rgb * (1.0 - Fc);");
@@ -93,7 +94,8 @@ namespace Game.Editor.VisualQA
             if(!source.Contains(output))throw new InvalidOperationException("Glass output changed");
             source=source.Replace(output,"return half4("+fields+","+(mode=="near-radiance-off"?"alpha":"1")+");");
             string path="Assets/_Generated/TruckPaintProbe/GlassDiagnostic_"+mode+".shader";
-            File.WriteAllText(Path.Combine(EditorTools.ProjectRoot,path),source);
+            string full=Path.Combine(EditorTools.ProjectRoot,path);
+            Directory.CreateDirectory(Path.GetDirectoryName(full)); File.WriteAllText(full,source);
             AssetDatabase.ImportAsset(path,ImportAssetOptions.ForceSynchronousImport|ImportAssetOptions.ForceUpdate);
             var shader=AssetDatabase.LoadAssetAtPath<Shader>(path);
             if(shader==null||ShaderUtil.ShaderHasError(shader))throw new InvalidOperationException("Glass diagnostic compile failed");
