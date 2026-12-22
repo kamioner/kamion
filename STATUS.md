@@ -9446,3 +9446,5 @@ helium-dziury-kolizji-s25 | GOTOWE. Przebadano 5 czynnych ofert (107,1 km, dojaz
 Dalej (lider): `git merge --no-ff helium-dziury-kolizji-s25`
 codex-ktl-q10-odbior-s25 | 15/15 exit=0, raporty i przodkowie main oraz abcb74a0ab. Q9 f62c02ff14 NIE. Kolejno 7 merge --no-ff już w HEAD. Dowód gate.csv.
 Dalej: scripts/cli-jobs/wgpy.cmd artifacts/codex-ktl-q10-odbior-s25/stage.py
+codex-ktl-q10-odbior-s25 | Migawka Q9 z bieżącego F: 4036/4036, 67/67 nowych, 0 błędów. SHA256 2d5dbbe8fa857088789f3f5de87ce2afa9f7eaa6c23436a1728e389181d1c1b9. Własne kopie skryptów Q9.
+Dalej: pwsh artifacts/codex-ktl-q10-odbior-s25/compile.ps1
