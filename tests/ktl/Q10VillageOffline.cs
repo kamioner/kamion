@@ -1,4 +1,5 @@
 using UnityEngine;
+using static Game.World.Import.MiniJson;
 namespace Unity.Jobs { public interface IJob {} }
 namespace Unity.Burst { class BurstCompileAttribute:Attribute {} }
 namespace Unity.Collections {
@@ -103,7 +104,12 @@ namespace TileLab {
         T Own<T>(T obj)=>obj;
         IEnumerable<int> Prepare(Action action){action(); yield break;}
         Material Surface(string label,Color c)=>new(){name=label,color=c};
-        void Publish(Geometry part,Material mat)=>part.Publish(transform,mat,false);
+        int uvBytes;
+        void Publish(Geometry part,Material mat)
+        {
+            uvBytes+=part.uvs.Capacity*8;
+            part.Publish(transform,mat,false);
+        }
         IEnumerable<GameObject> Solid(Geometry part,Material mat){Publish(part,mat);yield return null;}
 
         static void Main(string[] args)
@@ -143,6 +149,52 @@ namespace TileLab {
                 result.Add($"{id},{row},{obj.name},{tex.name}");
                 if(f[3]=="True") paths++;
             }
+            var paving=gos.SingleOrDefault(g=>g.name=="Q10VillagePaving");
+            if(paths>0)
+            {
+                var points=paving.Get<MeshFilter>().sharedMesh.vertices;
+                Require(points.Length==paths*64);
+                var sills=gos.Where(g=>g.Get<MeshRenderer>().sharedMaterial.mainTexture?.name=="red_brick")
+                    .SelectMany(g=>g.Get<MeshFilter>().sharedMesh.vertices).ToArray();
+                for(int i=0;i<points.Length;i+=64)
+                {
+                    for(int j=0;j<2;j++)
+                    {
+                        var v=points[i+j];
+                        Require(sills.Any(s=>Math.Abs(s.x-v.x)<.001f && Math.Abs(s.z-v.z)<.001f &&
+                            Math.Abs(s.y-v.y)<.001f));
+                    }
+                    for(int j=i;j<i+60;j+=12)
+                    {
+                        if(j>i) Require(points[j]==points[j-9] && points[j+1]==points[j-10]);
+                        for(int k=0;k<4;k++)
+                        {
+                            var v=points[j+k];
+                            var p=new Vector2(v.x,v.z);
+                            float gap=v.y-Q10Ground(p);
+                            Require(gap>=-.011f && gap<.21f);
+                            // Independent axis clearance with the maximum KTL half width.
+                            foreach(var item in heights.axes)
+                            {
+                                Vector2? prev=null;
+                                foreach(var pair in Arr(Obj(item)["coords_cm4"]))
+                                {
+                                    var xy=Arr(pair);
+                                    var b=new Vector2((float)Num(xy[0])/25-1024,(float)Num(xy[1])/25-1024);
+                                    if(prev is Vector2 a && a!=b)
+                                    {
+                                        var d=b-a;
+                                        float t=Math.Clamp(Vector2.Dot(p-a,d)/d.sqrMagnitude,0,1);
+                                        Require((p-(a+d*t)).magnitude>3.5f+.41f);
+                                    }
+                                    prev=b;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            Console.WriteLine($"wall UV capacity {uvBytes} bytes");
             int vertices=gos.Sum(g=>g.Get<MeshFilter>().sharedMesh.vertices.Length);
             Console.WriteLine($"{id} owners={Q10VillageOwners} paths={paths} vertices={vertices}");
             if(id.EndsWith("080-080") || id.EndsWith("082-085")) Require(paths>0);

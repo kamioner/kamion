@@ -9354,3 +9354,5 @@ Q10-04 test offline na 4 kaflach Q8, dwa przebiegi zgodne. 130/130 rekordów, 8+
 Następny krok: pwsh tests/ktl/Q10VillageOffline.ps1
 Q10-04 próbki TerrainJobs.Patch zamiast wysokości biliniowej, UV wnęk i szczytów. Replay 130/130, dojścia 8+5.
 Następny krok: pwsh tests/ktl/Q10VillageOffline.ps1
+Q10-04 EditMode Q10VillageTests dla odbioru, Roslyn OK. Replay sprawdza wnęki, ciągłość, grunt, osie dróg i pojemność UV. 13/13 dojść.
+Następny krok: pwsh tests/ktl/Q10VillageOffline.ps1
