@@ -9472,3 +9472,5 @@ Baza 49cd6401ee High clear/overcast/night dla obu kafli. Stary PNG s1278 zawiera
 Dalej pod heavy pwsh scripts/visual-qa.ps1 -Scene World_knyszyn-w_High -Tier High -Pc -Lighting night -BuildTarget Win64 po reimporcie.
 Obejrzano zestawienia przed/po High. Win64 bez fioletu. Stary log Android X8000 _FAR_FACADE.
 Dalej pod heavy pwsh scripts/build-windows.ps1 -Regions 'knyszyn-w,tykocin' z tymczasową sondą.
+Tykocin High Win64 z sondą, kontakt 4,480863 m/s, pierwszy impuls 17624,74 Ns. Przywrócono VehicleBody.cs.
+Dalej pod heavy pwsh scripts/visual-qa.ps1 -Scene World_knyszyn-w_High -Tier High -Pc -BuildTarget Android -Lighting night -Cameras route-s1278
