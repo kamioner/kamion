@@ -9252,3 +9252,5 @@ Industrial-C: blokada zapisu specyfikacji wiaduktu do generated, przekierowano s
 Następnie: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-kafle-przebudowa12-s25\run.ps1 bialystok-industrial-c
 Industrial-C: Blender wymaga wspólnego katalogu bazowego dla spec i modelu. Odtworzono wiadukt w artefaktach, 11952/5100/1568 tris. GLB w repo zgodny z SHA.
 Następnie: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-kafle-przebudowa12-s25\run.ps1 bialystok-industrial-c
+bialystok-industrial-c High 1997300 -> 1998717, Low 948349 -> 949672, drogi 49 -> 46, szwy FAIL 0 -> 0, HOLD=False.
+Nastepnie: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-kafle-przebudowa12-s25\run.ps1 bialystok-bojary
