@@ -9508,3 +9508,7 @@ Dojazd S25. Flaga na mapach, wskazówki NavText i testy kierunku oraz ofert. Nas
 Dojazd S25. PlayMode 23/23, prześwit 07 potwierdzony na obrysach helium. GLB istnieją w raw/derived, brama 12625969946 nadal sliding_gate. Poprawiono odświeżanie mapy, dodano test celu. Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-dojazd-do-doku-s25
 
 Dojazd S25. GIS 77/77, PlayMode Win64 24/24. High clear i overcast po 59 PNG przed i po, obejrzane zestawienia. Player etap2-powrot UNVERIFIED do integracji poprawki ronda, wjazdu i bramy z odbioru3. Następny krok: Get-Content ../../../artifacts/codex-dojazd-do-doku-s25/WYNIKI.md
+
+### mistral-potwierdz-mapa2-s25 (2026-12-22, partia 2)
+Wczytano kontekst (CLAUDE.md, AGENT-RULES, docs/06). Zebrano 126 wierszy P0/P1 z grok-zk-{20..28}, grok-zp-{20..28}, grok-zw-{19..27} (żaden nie był w potwierdzone.tsv partii 1 — zakresy się nie pokrywają). Ustalono 5 czynnych ofert (cargo_trips.authored.json surveyAccepted=true): dw669-palety (kafle dw669-bacieczki/starosielce/paderewskiego/wiadukt), jezewo-materialy, jezewo-powrot (m.in. dk8-s8-jeroniki), etap2-tam/powrot (dw669-wiadukt + dw678-01..06). Z katalogu: dk65-monki-02/04/07, dk8-korycin-01, dk8-wasilkow-02/03, dk8-s8-jeroniki są w d67-full; dk8-korycin-02..18, dw670-01 i wszystkie podlaskie-* POZA katalogiem (dane w repo, nie w buildzie).
+Następny krok: skrypt weryfikacyjny na danych (route_start odbicia, budynki vs korytarz, strumienie, luki BDOT, SHA manifest, narzędzia QA) → `uv run --no-project python <scratchpad>/verify.py`.
