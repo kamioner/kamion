@@ -9456,3 +9456,6 @@ Następny krok po zajęciu heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\
 
 Wiadukt eksport prywatny z bramą i poprawką w646816248. High 886 MiB, Low 333 MiB, 64 fragmenty.
 Następny krok po zajęciu heavy: pwsh artifacts/codex-bramy-dw669-s25/render.ps1 dw669-wiadukt before
+
+DW669. Obie bramy na osi 2 → 0, kolizje 0 → 0 w 81 przekrojach. W646816248 C 17 → 0 m. Osiem PNG obejrzanych, raport i eksporty w artifacts/codex-bramy-dw669-s25.
+Następny krok lidera: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bramy-dw669-s25\WYNIKI.md
