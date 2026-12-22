@@ -9229,3 +9229,4 @@ Następny krok: Get-Content ../../../artifacts/codex-ktl-q10-01-s25/cli.status -
 
 GIS S25 — 4 procesy, kontrola nodeid, lokalny lz4. Scalono main po wznowieniu. Dalej: Get-Content artifacts/gis/202*/?.log -Tail 35
 GIS S25 — pomiar 3840 s setup + 3651 s call. Indeks bbox dla całej fixture. Dalej: pwsh scripts/pytest-gis-parallel.ps1
+GIS S25 — 45 testów D67/PRG zielonych, usunięta luka w buforze tras (1 passed), sklasyfikowano 7 czytników ADR 0274. Kontrola setup. Dalej: pwsh scripts/pytest-gis-parallel.ps1

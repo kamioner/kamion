@@ -26,9 +26,14 @@ def route(rid):
     return json.loads((DATA / "Regions" / rid / "route_endpoints.json").read_text("utf8"))
 
 
-def test_derive_uses_authored_route(monkeypatch, capsys):
+def test_derive_uses_authored_route(monkeypatch, capsys, tmp_path):
     rid = "dk65-grajewo-01"
     monkeypatch.setattr(sys, "argv", ["regions.py", "--derive", rid])
+    # Exercise planning before the first export, even for already shipped tiles.
+    target = tmp_path / "Data/Regions" / rid / "route_endpoints.json"
+    target.parent.mkdir(parents=True)
+    target.write_bytes((DATA / "Regions" / rid / target.name).read_bytes())
+    monkeypatch.setattr(regions, "__file__", str(tmp_path / "tools/worldgen/regions.py"))
     regions.main()
     endpoints = route(rid)
     xs, ys = zip(endpoints["start_epsg2180"], *endpoints.get("via_epsg2180", []), endpoints["end_epsg2180"])
@@ -61,7 +66,13 @@ def test_northbound_chain():
         assert tuple(spec["bbox"][k] for k in ("xmin","ymin","xmax","ymax")) == b.bbox
         assert (spec["origin"]["x"], spec["origin"]["y"]) == b.origin
         assert (spec["teryt_powiat"], *spec.get("teryt_powiat_extra", [])) == b.powiaty
-        assert spec["definition_only"] and not spec["products"]
+        if (folder / "roads.graph.json").exists():
+            assert not spec.get("definition_only", False)
+            assert set(spec["products"]) >= {"roads.graph.json", "terrain.json", "buildings.geojson", "ortho.json"}
+            for product, path in spec["products"].items():
+                assert ROOT / path == folder / product and (ROOT / path).is_file()
+        else:
+            assert spec["definition_only"] and not spec["products"]
     assert box(*REGIONS[ids[-1]].bbox).contains(Point(route(ids[-1])["end_epsg2180"]))
 
 
@@ -104,6 +115,12 @@ def test_local_procurement():
         for path in (DATA / "SourceManifests").glob(pattern):
             manifest = json.loads(path.read_text("utf8"))
             for entry in manifest["files"]:
+                # KTL raster exports are not sheet inventories and cannot prove coverage.
+                if path.stem in {"gugik-nmt-ktl-s25", "gugik-nmt-ktl-xyz-s25"}:
+                    assert manifest["id"] == path.stem and manifest["product"] == "NMT"
+                    assert entry["size_bytes"] > 0 and len(entry["sha256"]) == 64
+                    assert "godlo" not in entry and "local_path" in entry
+                    continue
                 local_sheets.add((manifest["product"], entry["godlo"], entry["akt_rok"]))
     for sheet in sheets:
         for year in sheet["lata_lokalne"].split():

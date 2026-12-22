@@ -226,6 +226,13 @@ EFFECTIVE = {   # walk graph geometry / topology next to the generated network -
     "tools/worldgen/roads/pipeline.py", "tools/worldgen/streetscape/water_banks.py", "tools/worldgen/validate/common.py",
 }
 RAW_OK = {      # ingested graph on purpose (reason in ADR 0274 "Czytniki grafu")
+    "scripts/audit-petla-s25.py": "audit of raw border ids and route_start.graph_nodes",
+    "tools/tilelab/pack.py": "KTL source graph for knyszyn-w (no split)",
+    "tools/tilelab/inlets/check.py": "KTL inlet edge ids for knyszyn-w (no split)",
+    "tools/tilelab/quality/check.py": "KTL source edges for knyszyn-w (no split)",
+    "tools/tilelab/wires/plan.py": "KTL road corridors for knyszyn-w (no split)",
+    "tools/tilelab/signs/prepare.py": "KTL signage for knyszyn-w (no split)",
+    "tools/tilelab/seam_qa/prepare.py": "KTL knyszyn-w and podlaskie-057-111 (no split)",
     "tools/worldgen/roads/seam_taper.py": "neighbour ends at the shared tile edge (ADR 0275): a split never sits on a seam",
     "tools/worldgen/roads/seam_p2a.py": "neighbour P-2a approaches at the shared tile edge (seams-fix-s23, ADR 0289): the same plain network as seam_taper",
     "tools/worldgen/qa/seams.py": "seam QA of neighbour tiles: boundary ends, ids unchanged",

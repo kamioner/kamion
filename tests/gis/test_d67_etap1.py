@@ -129,6 +129,12 @@ def test_stage_source_coverage():
         for path in manifests.glob(pattern):
             source = read_json(path)
             for entry in source["files"]:
+                # KTL raster exports are not sheet inventories and cannot prove coverage.
+                if path.stem in {"gugik-nmt-ktl-s25", "gugik-nmt-ktl-xyz-s25"}:
+                    assert source["id"] == path.stem and source["product"] == "NMT"
+                    assert entry["size_bytes"] > 0 and len(entry["sha256"]) == 64
+                    assert "godlo" not in entry and "local_path" in entry
+                    continue
                 if entry.get("size_bytes") and len(entry["sha256"]) == 64:
                     indexed.add((source["product"], entry["godlo"], entry["akt_rok"]))
     with (PLAN / "arkusze.csv").open(encoding="utf-8") as f:
