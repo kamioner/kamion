@@ -9453,3 +9453,6 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 Bacieczki visual-qa High clear/overcast przed i po obejrzane, skrzydło po prawej. Drugi build w646816248 zakończony, gałąź be45d04e82 bez bramy. Wynik C/L/R 0/0/0 do porównania.
 Następny krok po zajęciu heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-bramy-dw669-s25/build.py dw669-wiadukt
+
+Wiadukt eksport prywatny z bramą i poprawką w646816248. High 886 MiB, Low 333 MiB, 64 fragmenty.
+Następny krok po zajęciu heavy: pwsh artifacts/codex-bramy-dw669-s25/render.ps1 dw669-wiadukt before
