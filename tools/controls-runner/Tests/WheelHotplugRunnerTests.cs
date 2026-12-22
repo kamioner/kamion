@@ -48,6 +48,29 @@ namespace ControlsRunner.Tests
         }
 
         [Fact]
+        public void SameDeviceRebind_KeepsShifterGear()
+        {
+            Assert.True(WheelBindPolicy.ReuseShifter(sameDevice: true, sameProfile: true));
+            Assert.False(WheelBindPolicy.ReuseShifter(sameDevice: false, sameProfile: true));
+            Assert.False(WheelBindPolicy.ReuseShifter(sameDevice: true, sameProfile: false));
+
+            // Mirrors HidWheelDriverInput.Bind: the shifter resets only when the device or profile actually changes.
+            var shifter = new HShifterMapper();
+            var intent = new DriverIntent();
+            shifter.Update(0.02f, 3, false, ref intent);   // lever into forward gate 3
+            Assert.Equal(3, shifter.EngagedGear);
+            intent.ClearCommands();
+            if (!WheelBindPolicy.ReuseShifter(true, true)) shifter.Reset();   // same wheel re-bound (settings closed)
+            Assert.Equal(3, shifter.EngagedGear);
+            shifter.Update(0.02f, 3, false, ref intent);   // lever still in gate 3 → no new command, no Drive re-request
+            Assert.Equal(0, intent.ShiftDelta);
+            Assert.Equal(SelectorRequest.None, intent.Selector);
+            // A different device or profile rebind resets exactly as before.
+            if (!WheelBindPolicy.ReuseShifter(false, true)) shifter.Reset();
+            Assert.Equal(0, shifter.EngagedGear);
+        }
+
+        [Fact]
         public void HeldButtonAtBind_IsNotARisingEdge()
         {
             var e = new ButtonEdges(2);

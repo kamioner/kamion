@@ -1,3 +1,12 @@
+## mistral-kierownica-s25 · Kierownica traci ustawienie po podłączeniu innego urządzenia (grok-zc-23 P1)
+
+- Sprawdzenie przed pracą: fix zdarzeń urządzeń już istnieje w gałęzi — commit `94c837e476` („obce urządzenie nie przebindowuje kierownicy HID”, `WheelBindPolicy.MarksDirty/KeepCurrent/ReuseAutoAxes` + priming `ButtonEdges` w `Bind` + `WheelHotplugRunnerTests`). Potwierdzono w kodzie: `OnDeviceChange` nie rusza żywej kierownicy przy obcym urządzeniu, `FindDevice` trzyma wiązanie gdy `Connected`, prawdziwe odłączenie (`!Device.added`) nadal robi Release+rescan.
+- Domknięta pozostała luka z P1: `Bind` resetował `Shifter` bezwarunkowo — po zamknięciu ustawień (`PcWheel.Load → Rebind`) dźwignia H w biegu dostawała `EngagedGear=0`. Teraz `WheelBindPolicy.ReuseShifter(sameDevice, sameProfile)` — ten sam Mixer+profil = bez `Shifter.Reset()` (`HidWheelDriverInput.cs` Bind, `WheelAxis.cs` polityka). Auto-axes i zbocza już przeżywały rebind.
+- Test bez Unity: `WheelHotplugRunnerTests.SameDeviceRebind_KeepsShifterGear` (+ 4 istniejące). `dotnet test tools/controls-runner/Tests/ControlsTests.csproj`: **21/21 zielone**; bez naprawy (stara semantyka polityki w kopii scratch): **4 FAIL / 17 pass** — logi `artifacts/mistral-kierownica-s25/dotnet-test-{GREEN,RED-bez-naprawy}.log`. Budżety GIS: `77 passed in 96.95s` (4 pliki). Składnia `HidWheelDriverInput.cs` sprawdzona przez csc (same błędy semantyczne co przed zmianą, brak składniowych).
+- UNVERIFIED: testy EditMode w Unity (`PcWheelInputTests`), zachowanie na fizycznej kierownicy, `SampleBlocked` po `Rebind` (osobny P2 z zc-23, poza zakresem).
+- Odrzucone (z grok-zc-22, NIE wdrażać): zmiana układu `DIEFFECT` w `DirectInputWheel.cs` — `lpEnvelope` istnieje i na x64 struktura ma 80 bajtów, obecny układ jest dobry.
+- NASTĘPNY KROK: `git add -A && git commit -m "wip(kierownica): rebind tego samego urządzenia nie resetuje H-shiftera"`; dla lidera — merge gałęzi, potem w Unity ze slotem heavy: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter PcWheelInputTests`.
+
 ## helium-lampy-halo-s25 · Poświata lamp poza listami LOD (ZC05-A)
 
 - Sprawdzono `git log` i `potwierdzone.tsv` (ZC05-A = `POTWIERDZONE`, nikt nie naprawiał). Potwierdzono w kodzie: `TruckLampHaloBuilder.Attach` tworzy `LampHalo` jako dziecko renderera LOD0 po zapisaniu `rig.exteriorLods` (`TruckAssetBuilder.cs:1051`→`:1074`) i `rig.lods` (`TrailerAssetBuilder.cs:381`→`:431`); rigi przełączają i przekazują do `LODGroup` tylko listowane renderery, więc przy `cull` halo zostawało włączone.
