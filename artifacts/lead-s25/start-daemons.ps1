@@ -5,7 +5,7 @@ $d = @(
  @("mistral","runner-alt.sh","TOOL=mistral QNAME=mistral MAXALT=5 MAXTILES=8"),
  @("helium","runner-alt.sh","TOOL=neon QNAME=helium MODEL=gemini-helium-high MAXALT=6 MAXTILES=8"),
  @("opus","runner-alt.sh","TOOL=neon QNAME=opus MODEL=claude-opus-5-5-medium MAXALT=1 MAXTILES=1"),
- @("grok","runner-alt.sh","TOOL=grok QNAME=grok MAXALT=5 MAXTILES=8"),
+ @("grok","runner-grok.sh","TOOL=grok QNAME=grok MAXALT=5 MAXTILES=8"),
  @("automerge","auto-merge.sh",""), @("diskguard","disk-guard.sh",""), @("hddguard","hdd-guard.sh",""),
  @("failwt","failwt-requeue.sh",""), @("spendcap","spendcap-requeue.sh",""), @("orphan","orphan-requeue.sh","")
 )
