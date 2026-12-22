@@ -269,7 +269,9 @@ namespace TileLab
                 Require(parts.Count>0);
             }
             Phase="RoadContact";
-            foreach (var _ in Prepare(()=>contact=new ContactStrip(parts.ToArray()))) yield return null;
+            ContactStrip preparedContact=null;
+            foreach (var _ in Prepare(()=>preparedContact=new ContactStrip(parts.ToArray()))) yield return null;
+            contact=preparedContact;
             yield return null;
             var contactMesh=contact.PrepareMesh();
             Require(contactMesh);

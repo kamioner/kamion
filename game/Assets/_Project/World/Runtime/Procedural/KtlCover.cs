@@ -377,7 +377,12 @@ namespace TileLab
                 Phase="CoverCopy";
                 map.SetPixelData(pixels,0);
             }
-            finally { if (pixels!=null) System.Buffers.ArrayPool<Color32>.Shared.Return(pixels); }
+            finally
+            {
+                AfterWorker(()=>{
+                    if (pixels!=null) System.Buffers.ArrayPool<Color32>.Shared.Return(pixels);
+                });
+            }
             yield return null;
             Phase="CoverApply";
             map.Apply(true,true);

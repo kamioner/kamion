@@ -9287,3 +9287,6 @@ Dalej: pwsh tests/ktl/Q10FixOffline.ps1
 
 Q10-01 | B-06 odśwież sąsiadów po Clear i wykorzystaj wolny budżet
 Dalej: pwsh tests/ktl/Q10FixOffline.ps1
+
+Q10-01 | B-07 odrocz zwrot bufora i czytników do końca pracy bez blokowania Dispose
+Dalej: pwsh tests/ktl/Q10FixOffline.ps1
