@@ -1,4 +1,5 @@
 using Game.UI.CabDisplays;
+using Game.UI.Skins;
 using Xunit;
 
 namespace HudRunner.Tests
@@ -29,6 +30,17 @@ namespace HudRunner.Tests
         public void Hud_ReverseFace_WaitsUntilGearboxIsInReverse(char selector, int gear, bool reverse)
         {
             Assert.Equal(reverse, CabDisplayText.HudShowsReverse(selector, gear));
+        }
+
+        [Fact]
+        public void Dispatch_CatalogKey_IsNotShownAsClientName()
+        {
+            Assert.True(DispatchClient.IsCatalogKey("zaklad-wiadukt"));
+            Assert.True(DispatchClient.IsCatalogKey("plac-tykocin"));
+            Assert.Null(DispatchClient.Label(null, "zaklad-wiadukt"));
+            Assert.Equal("Zakład przy węźle Wiadukt", DispatchClient.Label("Zakład przy węźle Wiadukt", "zaklad-wiadukt"));
+            Assert.Equal("Magazyn", DispatchClient.Label(null, "Magazyn"));
+            Assert.Null(DispatchClient.Label(null, "baza-bialystok"));
         }
     }
 }

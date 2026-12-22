@@ -1,3 +1,8 @@
+## grok-kod-hud-menu-s25 · Tablica zleceń: bez klucza katalogu jako klienta
+
+- DispatchBoard pokazywał companyId typu zaklad-wiadukt, bo OfferTerms nie jest nigdzie przypisane. Klucz katalogu nie jest już nazwą klienta; bez nazwy zostaje „brak danych”. Test Dispatch_CatalogKey. `dotnet test tools/hud-runner/Tests/HudTests.csproj` → 30 passed.
+- NASTĘPNY KROK: przypiąć pokwitowanie do pl-PL i commit, potem `dotnet test tools/hud-runner/Tests/HudTests.csproj`
+
 ## grok-kod-hud-menu-s25 · HUD: R dopiero po wrzuceniu wstecznego
 
 - DrivingHud.GearLabel pokazywał R od razu po wyborze wstecznego, choć AMT trzyma bieg do prędkości marszu. Teraz R tylko gdy bieg <= 0. Test Hud_ReverseFace. `dotnet test tools/hud-runner/Tests/HudTests.csproj` → 29 passed.
