@@ -1,3 +1,15 @@
+## grok-trasa-jezewo-powrot-s25 · audyt trasy oferty zakończony
+
+- Planer offline 24/24 odcinki, długość pickup→goal **38193,8 m**. Most Narwi `96942026` jest **659,55 m** od trasy. Pickup snap **0,892 m**, cel **0,166 m**, dok **34,33 m**. Bez zmian danych autorskich.
+- P1 w KRTG (nie w ofercie): maxspeed OSM≠KRTG na way `183639804` (30/120), `1151531636` (60/120), `301702381`/`242987882`/`606396470`/`173956079` (50/70); pasy na `242987882`, `173956079`, `268473388`. Naprawa = regeneracja `*_route.bytes`. Przejazd playera: `UNVERIFIED`.
+- Raport: `artifacts/grok-trasa-jezewo-powrot-s25/WYNIKI.md`. NASTĘPNY KROK dla lidera: `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\grok-trasa-jezewo-powrot-s25\WYNIKI.md`
+
+## grok-trasa-jezewo-powrot-s25 · start audytu trasy oferty
+
+- Przeczytano CLAUDE.md, AGENT-RULES, docs/06, audyt Astra. Oferta jezewo-powrot: tykocin → bialystok-industrial-c, 21 kafli, pickup (751398, 599640), dok se-dock-07 (778636.14, 595733.74). Bez Unity / build_world.
+- NASTĘPNY KROK: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/grok-trasa-jezewo-powrot-s25/audit_route.py
+
+
 ## grok-sterownik-ronda-s25 · Zjazd automatu na rondzie dw678-01
 
 - Analiza bez Unity. Zjazd `drive6` **8,196 m** na rondzie Działkowa to sterownik testowy (`PathFollower`, dojazd **22,72 km/h**, `MinLookAhead=5`): w t=571 ciągnik **22,86 m** od środka, postój **33,02 m** od środka, naczepa **48,84°** od ciągnika. GPS `NavTrip` `etap2-powrot` leży na osi pierścienia (mediana **24,97 m**, `radius_gen` **24,95**). `drive8` przy **9 km/h**: max `cross` **0,463 m**. Pozostałe ronda czynnych ofert: NavTrip strict 5/5; punkty „wewnątrz” okręgu to wiadukty, tunele albo dolna Paderewskiego. `drive9` stanął na `dw669-wiadukt` **533,72 m** od najbliższego ronda. Przejazd gracza: `UNVERIFIED`. Raport: `artifacts/grok-sterownik-ronda-s25/WYNIKI.md`.
