@@ -9512,3 +9512,5 @@ Dojazd S25. GIS 77/77, PlayMode Win64 24/24. High clear i overcast po 59 PNG prz
 Zapis kursu S25. F2 i F3, archiwizacja v1 i porzucanie pod blokadą, testy przed uruchomieniem. Następnie git diff HEAD...codex-petla-odbior3-s25 -- game/Assets/_Project/UI
 
 Zapis kursu S25. Izolacja danych i integracja odbioru z ceną zapisaną i etykietą. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-zapis-kursu-unity-s25
+
+Zapis kursu S25. PlayMode Win64 74/74. Następnie pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 pod heavy z KAMION_TEST_LEGACY i KAMION_DATA_DIR.
