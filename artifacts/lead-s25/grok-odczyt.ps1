@@ -1,6 +1,6 @@
 # Właściciel 22.12: Grok ma mieć pracę non stop do 16:18, także gdy lider nie działa.
 # Zadania tylko do odczytu z grok-zapas.txt we WSPÓLNYM worktree (bez commitów), razem z kolejką queue-grok do 18 naraz.
-$R='C:\Users\matma\Documents\Claude\kamion'; $L="$R\artifacts\lead-s25"; $wt='E:\kamion-wt\grok-odczyt'
+$R='C:\Users\matma\Documents\Claude\kamion'; $L="$R\artifacts\lead-s25"; $wt='C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\grok-przeglad-tekstury-s25'
 $end=[datetime]'2026-12-22T16:18:00'; $zap="$L\grok-zapas.txt"; $log="$L\queue-runner.log"
 $lim='429|rate.?limit|quota|usage limit|spend cap|insufficient|exceeded|too many requests'
 function Write-L($m){ try{ Add-Content $log "$(Get-Date -Format HH:mm:ss) grok-odczyt: $m" }catch{} }
@@ -11,8 +11,8 @@ while((Get-Date) -lt $end){
     $tail=(Get-Content "$o\cli.log" -Tail 25 -EA Ignore) -join "`n"
     if((-not (Test-Path "$o\WYNIKI.md")) -and $tail -match $lim){ Add-Content $zap $n; $pause=(Get-Date).AddMinutes(10); Set-Content "$o\grok.status" "limit $(Get-Date -Format s)"; Write-L "limit ($n), wraca do zapasu, przerwa 10 min" }
     else { $done++; Set-Content "$o\grok.status" "exit=$code $(Get-Date -Format s)" } } }
-  $alt=@(Get-Content "$L\alt-grok-jobs.txt" -EA Ignore | Where-Object {$_}).Count
-  if((Get-Date) -gt $pause -and ($run.Count+$alt) -lt 18){
+  $al=@(Get-Content "$L\alt-grok-jobs.txt" -EA Ignore | Where-Object {$_}); $alt=@($al | Where-Object { (Get-Content "$R\artifacts\$_\cli.status" -Tail 1 -EA Ignore) -like "started*" }).Count; $max=if($al.Count -gt $alt){14}else{18}
+  if((Get-Date) -gt $pause -and ($run.Count+$alt) -lt $max){
     $q=@(Get-Content $zap | Where-Object {$_})
     if($q.Count){ $empty=$false; $n=$q[0]; Set-Content $zap ($q | Select-Object -Skip 1); $o="$R\artifacts\$n"
       if((Test-Path "$o\task.md") -and -not (Test-Path "$o\WYNIKI.md")){
