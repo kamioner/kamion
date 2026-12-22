@@ -7,7 +7,7 @@ while($n -lt 5 -and (Get-Content "$R\codex-ktl-q9-wydajnosc-s25\cli.status" -Tai
   if(-not $wait -or ($all | Where-Object Name -in 'Unity.exe','Kamion.exe')){ continue }
   $csv=Get-ChildItem "$R\codex-ktl-q9-wydajnosc-s25\*\cpu.csv" | Sort-Object LastWriteTime -Descending | Select-Object -First 1
   $t=@(Get-Content $csv -Tail 15); if($t.Count -lt 15 -or ($t | Where-Object { $_ -notmatch ',before,' })){ continue }
-  $ids=@(($all | Where-Object { $_.Name -eq 'python.exe' -and $_.CommandLine -match 'build_world|inspect_tile|przebudowa12-s25[/\\]build\.py' }).ProcessId)
+  $ids=@(($all | Where-Object { $_.Name -eq 'python.exe' -and $_.CommandLine -match 'build_world|inspect_tile|artifacts[/\\]codex-(?!ktl-q9)[\w-]+-s25[/\\][^"]*\.py' }).ProcessId)
   if(-not $ids){ continue }
   $j=$ids -join ','; $n++; Add-Content $log "$(Get-Date -Format 'HH:mm:ss') auto: okno $n dla $j"
   Start-Process pwsh -WindowStyle Hidden -ArgumentList '-NoProfile','-Command',"& '$s' -Ids $j -Minutes 14 -ResumeOnly"
