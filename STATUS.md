@@ -9545,3 +9545,4 @@ Dojazd S25. GIS 77/77, PlayMode Win64 24/24. High clear i overcast po 59 PNG prz
 Odbiór3. Integracja main, zachowane obie bramy i format PLN.
 Następny krok: dotnet test tools/nav-runner/Tests --filter CargoCatalogTests
 Odbiór3. Masa już w main. Przeniesiony test CargoCatalogTests 1/1. Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-petla-odbior3-s25
+Odbiór3. Prywatne GLB DW669 wygenerowane, manifest far-field zablokowany poza katalogiem. Naprawa składni TrafficPassTests. Następny krok: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter GainLostMidPass
