@@ -74,14 +74,18 @@ def graph_and_route(region_id, rdir):
 
 
 def load_height(region):
+    """R16 heightmap of the region, decoded with THIS region's terrain.json encoding
+    (GR-K: gate3-segment.Height hardcoded region C's offset/scale, so every other region got wrong heights)."""
     import importlib.util
     spec = importlib.util.spec_from_file_location("g3s", REPO / "scripts" / "gate3-segment.py")
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
     bbox = [region["bbox"][k] for k in ("xmin", "ymin", "xmax", "ymax")]
+    enc = json.loads((REPO / "Data" / "Regions" / region["id"] / "terrain.json").read_text(encoding="utf-8"))["encoding"]
+    offset, scale = float(enc["offset_m"]), float(enc["scale_m_per_unit"])
     for base in (REPO, MAIN):
         p = base / "Data/raw/derived" / region["id"] / "heightmap_2049.r16"
         if p.exists():
-            return m.Height(str(p), bbox)
+            return m.Height(str(p), bbox, offset_m=offset, scale_m_per_unit=scale)
     raise SystemExit("heightmap_2049.r16 not found")
 
 
