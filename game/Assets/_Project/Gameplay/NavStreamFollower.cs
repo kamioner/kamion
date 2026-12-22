@@ -251,6 +251,7 @@ namespace Game.Gameplay
             try
             {
                 Companies ??= new CompanyProfile.Store();
+                Companies.ResolveForDispatch();
                 if (Companies.Active != null)
                 {
                     EnsureDispatch();

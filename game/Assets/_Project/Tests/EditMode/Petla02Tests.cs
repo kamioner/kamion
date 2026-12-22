@@ -50,6 +50,71 @@ namespace Game.Tests.EditMode
             Assert.IsEmpty(b.ReadDeliveries().Deliveries);
         }
 
+        [TestCase(false)]
+        [TestCase(true)]
+        public void LegacyV1ArchivesOriginalAndAllowsDispatch(bool paid)
+        {
+            var path = Path.Combine(root, "deliveries.bin");
+            using (var w = new BinaryWriter(File.Create(path)))
+            {
+                w.Write(1);
+                w.Write(paid ? 5m : 0m);
+                w.Write(2);
+                for (int i = 0; i < 2; i++)
+                {
+                    w.Write(Guid.NewGuid().ToByteArray());
+                    w.Write("job");
+                    w.Write(paid && i == 0);
+                    if (paid && i == 0) w.Write(12m);
+                }
+            }
+            CheckMigration(path, paid, 2);
+        }
+
+        [Test]
+        public void LocalLegacyCopy()
+        {
+            var sample = Environment.GetEnvironmentVariable("KAMION_TEST_LEGACY");
+            if (string.IsNullOrEmpty(sample)) Assert.Ignore("Local fixture unavailable");
+            var path = Path.Combine(root, "deliveries.bin");
+            File.Copy(sample, path);
+            CheckMigration(path, false, 132);
+        }
+
+        void CheckMigration(string path, bool paid, int count)
+        {
+            var bytes = File.ReadAllBytes(path);
+            var prior = new DeliveryLedger(path).Read();
+            Assert.AreEqual(count, prior.Deliveries.Count);
+            Assert.AreEqual(paid ? 1 : count, prior.Deliveries.Count(x => !x.Payment.HasValue));
+            var company = Open().ResolveForDispatch();
+            CollectionAssert.AreEqual(bytes, File.ReadAllBytes(Path.Combine(company.DirectoryPath, "deliveries.v1.original")));
+            Assert.IsFalse(File.Exists(path));
+            var store = Open();
+            Assert.AreEqual(company.Id, store.Active.Id);
+            Assert.AreEqual(paid ? 17m : 0m, company.Balance);
+            var entries = company.ReadDeliveries().Deliveries;
+            Assert.AreEqual(paid ? count : 0, entries.Count);
+            Assert.IsTrue(entries.All(x => x.IsAbandoned || x.Payment.HasValue));
+            var offers = new OfferAcceptance(store, 0m);
+            offers.Begin("T");
+            Assert.IsTrue(offers.TryConfirm("job", "T", "Cargo24t"));
+        }
+
+        [Test]
+        public void UnmarkedPendingWithoutCheckpointRequiresDispatchLock()
+        {
+            var company = Open().ResolveForDispatch();
+            company.Ledger.Accept("a", 9m);
+            company.Ledger.Accept("b", 0m);
+            using (File.Create(Path.Combine(company.DirectoryPath, "dispatch.lock")))
+                Assert.Throws<IOException>(() => company.Recovery.Inspect(company.Id, out _, out _, out _));
+            Assert.AreEqual(Game.Core.SaveVersionGate.Result.Missing,
+                company.Recovery.Inspect(company.Id, out _, out _, out _));
+            Assert.IsTrue(company.ReadDeliveries().Deliveries.All(x => x.IsAbandoned));
+            Assert.AreEqual(9m, company.Balance);
+        }
+
         [TestCase("deliveries.bin")]
         [TestCase("deliveries.bin.bak")]
         public void LegacyWithoutSelectionIsNeverAssigned(string file)
