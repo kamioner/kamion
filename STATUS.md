@@ -1,7 +1,8 @@
 ## grok-kod-wejscie-s25 · HID: obce urządzenie nie przebindowuje kierownicy
 
 - P1: `OnDeviceChange` ustawiał dirty przy każdym urządzeniu; `FindDevice` robił `Release`+`Bind`, reset `AutoSteer`/`AutoPedal` i nowe `ButtonEdges`. Podpięcie pada w jeździe mogło przesunąć środek niekalibrowanej kierownicy i puścić impuls przytrzymanej łopatki. Profile w `wheel_profiles.json` mają `calibrated: false`. Poprawka: dirty tylko dla bieżącego koła albo joysticka gdy brak wiązania; żywe wiązanie zostaje; ten sam device+profil zachowuje auto-osie; przyciski przytrzymane przy Bind nie dają zbocza. `dotnet test tools/controls-runner/Tests/ControlsTests.csproj` **20/20**. Unity/player/`UNVERIFIED`.
-- NASTĘPNY KROK: dokończyć przegląd pada, klawiatury, fokusu i martwych stref; potem `dotnet test tools/controls-runner/Tests/ControlsTests.csproj`.
+- Przegląd pada/klawiatury/fokusu: odłączenie pada zeruje gaz/hamulec; reszta P2/UNVERIFIED w raporcie. Unity/player/GIS/`UNVERIFIED`. Raport: `artifacts/grok-kod-wejscie-s25/WYNIKI.md`.
+- NASTĘPNY KROK dla lidera: `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\grok-kod-wejscie-s25\WYNIKI.md`
 
 ## grok-sterownik-ronda-s25 · Zjazd automatu na rondzie dw678-01
 
