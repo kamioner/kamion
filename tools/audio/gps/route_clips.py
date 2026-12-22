@@ -533,7 +533,7 @@ def route_required_clips(trip: dict, cache: dict[str, Krtg] | None = None) -> tu
     rings = sorted({m["ring"] for m in mans_all if m["ring"]})
     report = {
         "id": trip["id"], "legs": legs_info,
-        "length_m": round(sum(l["length_m"] for l in legs_info), 1),
+        "length_m": round(sum(leg["length_m"] for leg in legs_info), 1),
         "maneuvers": len(mans_all),
         "required_clips": sorted(f"GPS_B{b:02d}_{i:02d}" for b, i in req),
         "street_names": names,

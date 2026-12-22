@@ -9422,3 +9422,11 @@ Dalej (lider): git merge --no-ff helium-las-zasieg-s25
 - Wynik: bank 100/100 klipów (manifest = 100 WAV-ów na dysku, SHA-256 zgodne); wymagane na trasach 40–60 klipów/ofertę; **braków w banku: 0** dla wszystkich 5 ofert. Raport: `artifacts/mistral-bank-glosu-s25/route_clips_report.json`. Równość tras offline z planerem w grze: UNVERIFIED. Nazwy ulic/rond na trasach bez klipu w packu (GPS milczy z założenia, nie brak banku): w raporcie (`names_without_pack_clip`).
 - Testy: `tests/audio/test_gps_voice_routes.py + test_gps_voice_bindings.py` = 10 passed (3,18 s, 1 proces, wgpy.cmd).
 - NASTĘPNY KROK: pole przeglądu audio w `scripts/package-windows.py` (`verify_release_review`: `audioReviewed` + `audioBankSha256`, domyślnie niezatwierdzone → blokada `--release` kodem 3) + `scripts/prepare-odbl-review.py` + testy `tests/dist/test_package_windows.py` + docs/12 §5; potem pełne testy w 1 procesie, WYNIKI.md, commit.
+
+## mistral-bank-glosu-s25 · krok 2: jawne pole przeglądu audio w kontroli paczki (audyt pkt 3)
+
+- `scripts/package-windows.py`: nowe `audio_bank_sha256()` (SHA-256 `gps_manifest.json`) i pola wymagane w `verify_release_review`: `audioReviewed: true` + `audioBankSha256` — brak/false blokuje `--release` kodem 3 (domyślnie niezatwierdzone). Praw nie rozstrzygamy. Tekst błędu: „release review does not confirm all conditions for this build, ZIP and audio bank”.
+- `scripts/prepare-odbl-review.py`: szkic odbioru dostaje `audioReviewed: false` + `audioBankSha256` (wersja banku).
+- Testy: `tests/dist/test_package_windows.py` — nowy `test_b533_release_requires_explicit_audio_review` (brak pól audio → 3), flagi/hashy rozszerzone o `audioReviewed`/`audioBankSha256`, fixtures i draft b400 zaktualizowane. docs/12 §5: bullet o `audioReviewed`.
+- Wynik: pełna walidacja w 1 procesie (wgpy.cmd): `tests/audio/test_gps_voice_routes.py + test_gps_voice_bindings.py + tests/dist/test_package_windows.py + test_budget_0221 + test_typology_0238 + test_world_v31 + test_hero_bridge` = **249 passed in 161,77 s, exit 0** (log: `artifacts/mistral-bank-glosu-s25/pytest_full.log`). Ruff: czyste na zmienionych plikach (13 pre-existing w test_package_windows.py są w HEAD).
+- NASTĘPNY KROK: WYNIKI.md do `artifacts/mistral-bank-glosu-s25/` (worktree) + kopia do głównego `artifacts/mistral-bank-glosu-s25/`, końcowy commit.
