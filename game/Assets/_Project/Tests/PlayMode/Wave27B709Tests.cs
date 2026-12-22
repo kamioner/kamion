@@ -83,7 +83,7 @@ namespace Game.Tests.PlayMode
             for (int tick = 0; tick <= End; tick++)
             {
                 // Step samples the completed physics tick before scheduling new forces.
-                column.Step(stop && tick >= Brake && tick < Release);
+                column.Step(stop && tick >= Brake && tick < Release, (float)FollowingController.Tick);
                 for (int i = 0; i < Count; i++)
                 {
                     var obs = column[i];

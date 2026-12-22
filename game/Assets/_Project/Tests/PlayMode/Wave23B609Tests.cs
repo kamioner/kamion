@@ -63,7 +63,7 @@ namespace Game.Tests
             var column = new TrafficColumn(lane, bodies);
             for (int tick = 0; tick <= End; tick++)
             {
-                column.Step(brake && tick >= Brake);
+                column.Step(brake && tick >= Brake, (float)FollowingController.Tick);
                 // Both observations refer to the snapshot before force integration.
                 for (int id = 0; id <= Head; id++)
                 {

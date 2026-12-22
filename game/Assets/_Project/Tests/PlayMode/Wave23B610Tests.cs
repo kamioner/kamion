@@ -123,7 +123,7 @@ namespace Game.Tests
                 bool stop = measure && (series ? elapsed < 5 * Pulse && elapsed / Pulse % 2 == 0 : elapsed < 3 * Pulse);
                 if (stop) commands++;
                 float previous = bodies[2].Speed;
-                column.Step(stop);
+                column.Step(stop, (float)FollowingController.Tick);
                 Assert.That(column[2].LeaderId, Is.EqualTo(-1));
                 Assert.That(Math.Min(column[0].Gap, column[1].Gap), Is.Positive);
                 physics.Simulate((float)Dt);

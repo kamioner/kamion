@@ -9559,3 +9559,6 @@ Następnie `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64`
 
 PlayMode po imporcie 736 OK, 11 błędów, 2 nierozstrzygnięte, 50 pominiętych
 Następnie `git diff bddb2cca80 HEAD -- game/Assets/_Project/Gameplay/Traffic`
+
+Podzbiór na 4 plikach z bddb2cca80 24 OK + 1 audio, po poprawkach 25 OK i 3 pominięte
+Następnie `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64`

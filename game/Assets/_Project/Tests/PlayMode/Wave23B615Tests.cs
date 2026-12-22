@@ -106,7 +106,7 @@ namespace Game.Tests
                     while (remainder >= UnitsPerTick)
                     {
                         remainder -= UnitsPerTick;
-                        column.Step(tick >= Brake && tick < Release);
+                        column.Step(tick >= Brake && tick < Release, (float)FollowingController.Tick);
                         physics.Simulate((float)FollowingController.Tick);
                         for (int id = 0; id < bodies.Length; id++)
                         {
