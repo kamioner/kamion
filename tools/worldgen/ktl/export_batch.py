@@ -13,6 +13,7 @@ import hashlib
 import functools
 import json
 import math
+import re
 import sys
 import time
 from pathlib import Path
@@ -76,7 +77,52 @@ def library_digest() -> bytes:
     return hashlib.sha256(f"ktl-library-{LIBRARY_VERSION}".encode()).digest()
 
 
-def _index_asc(found, folder: Path, recursive_one=False):
+_NMT_YEAR_RE = re.compile(r"(20\d{2})")
+_EDGE_SAMPLE_STEP_M = 32
+
+
+def _nmt_year_of(path: Path) -> int | None:
+    m = _NMT_YEAR_RE.search(path.parent.name)
+    return int(m.group(1)) if m else None
+
+
+def _file_sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _select_nmt_candidate(godlo: str, candidates: list[Path], preferred_year: int | None = None) -> Path:
+    """Pick one NMT file per godlo by explicit year; reject conflicting files in the winning year."""
+    unique = sorted({p for p in candidates}, key=str)
+    if len(unique) == 1:
+        return unique[0]
+    tagged = [(_nmt_year_of(p), p) for p in unique]
+    if preferred_year is not None:
+        pinned = [p for y, p in tagged if y == preferred_year]
+        pool = pinned if pinned else unique
+    else:
+        known = [y for y, _ in tagged if y is not None]
+        if known:
+            latest = max(known)
+            pool = [p for y, p in tagged if y == latest]
+        else:
+            pool = unique
+    if len(pool) == 1:
+        return pool[0]
+    # Multiple files share the winning year: accept identical copies, reject real conflicts.
+    sizes = {p.stat().st_size for p in pool}
+    names = {p.name for p in pool}
+    if len(sizes) > 1 or len(names) > 1:
+        digests = {_file_sha256(p) for p in pool}
+        if len(digests) > 1:
+            raise ValueError(f"Conflicting NMT files for {godlo}: {[str(p) for p in pool]}")
+    return pool[0]
+
+
+def _index_asc(found: dict[str, list[Path]], folder: Path, recursive_one=False):
     if not folder.is_dir():
         return
     patterns = ["*.asc"]
@@ -84,20 +130,28 @@ def _index_asc(found, folder: Path, recursive_one=False):
         patterns.append("*/*.asc")
     for pattern in patterns:
         for path in folder.glob(pattern):
+            # Exclude NMPT (DSM with buildings/trees) — only terrain NMT belongs in this index.
+            if "nmpt" in path.parent.name.lower():
+                continue
             parts = path.stem.split("_", 2)
             godlo = parts[2] if len(parts) == 3 else path.stem
-            found.setdefault(godlo, path)
+            found.setdefault(godlo, []).append(path)
 
 
-def nmt_index():
+def nmt_index(preferred_year: int | None = None):
     global _NMT
-    if _NMT is not None:
+    if preferred_year is None and _NMT is not None:
         return _NMT
-    found = {}
-    _index_asc(found, RAW_GUGIK, recursive_one=True)
+    candidates: dict[str, list[Path]] = {}
+    _index_asc(candidates, RAW_GUGIK, recursive_one=True)
     for root in EXTRA_NMT_ROOTS:
-        _index_asc(found, root, recursive_one=True)
-    _NMT = found
+        _index_asc(candidates, root, recursive_one=True)
+    found = {
+        godlo: _select_nmt_candidate(godlo, paths, preferred_year=preferred_year)
+        for godlo, paths in sorted(candidates.items())
+    }
+    if preferred_year is None:
+        _NMT = found
     return found
 
 
@@ -108,12 +162,47 @@ def powiat_boundaries():
     return _POWIATY
 
 
+def _edge_segment_sheets(need: set[str], ax: float, ay: float, bx: float, by: float) -> None:
+    length = int(round(max(abs(bx - ax), abs(by - ay))))
+    if length <= 0:
+        need.add(nmt_sheet(ax, ay))
+        return
+    ks = list(range(0, length, _EDGE_SAMPLE_STEP_M))
+    if ks[-1] != length:
+        ks.append(length)
+    prev_k = ks[0]
+    prev_s = nmt_sheet(ax, ay)
+    need.add(prev_s)
+    for k in ks[1:]:
+        t = k / length
+        cur_s = nmt_sheet(ax + (bx - ax) * t, ay + (by - ay) * t)
+        need.add(cur_s)
+        if cur_s != prev_s and k - prev_k > 1:
+            # Binary search every transition down to 1 m nodes (handles narrow edge slivers).
+            stack = [(prev_k, prev_s, k, cur_s)]
+            while stack:
+                ka, sa, kb, sb = stack.pop()
+                if kb - ka <= 1:
+                    continue
+                km = (ka + kb) // 2
+                tm = km / length
+                sm = nmt_sheet(ax + (bx - ax) * tm, ay + (by - ay) * tm)
+                need.add(sm)
+                if sm != sa:
+                    stack.append((ka, sa, km, sm))
+                if sm != sb:
+                    stack.append((km, sm, kb, sb))
+        prev_k, prev_s = k, cur_s
+
+
 def needed_sheets(bbox):
     x0, y0, x1, y1 = bbox
-    need = set()
-    for x in (x0 + 1.0, (x0 + x1) / 2, x1 - 1.0):
-        for y in (y0 + 1.0, (y0 + y1) / 2, y1 - 1.0):
-            need.add(nmt_sheet(x, y))
+    need: set[str] = set()
+    _edge_segment_sheets(need, x0, y0, x1, y0)
+    _edge_segment_sheets(need, x0, y1, x1, y1)
+    _edge_segment_sheets(need, x0, y0, x0, y1)
+    _edge_segment_sheets(need, x1, y0, x1, y1)
+    need.add(nmt_sheet((x0 + x1) / 2, (y0 + y1) / 2))
     return need
 
 

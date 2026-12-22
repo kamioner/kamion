@@ -52,6 +52,7 @@ namespace Game.UI.Navigation
         /// <summary>ADR 0302: EPSG:2180 origin of the current region frame (streaming; 0 without). Set by
         /// <see cref="StartTrip"/>, moved by every <see cref="SwitchRegion"/> (old origin - oldToNew).</summary>
         public double AnchorX, AnchorY;
+        public Vector2? DeliveryDock { get; set; }
         /// <summary>ADR 0302: multi-tile trip (route over several streamed tiles) or null.</summary>
         public NavTrip Trip => m_Trip;
         public bool TripPlanning => m_TripPlanning;
@@ -201,6 +202,7 @@ namespace Game.UI.Navigation
             if (g == null) return false;
             bool hadPin = HasPin && m_Trip == null;
             Vector2 pin = Pin + oldToNew;
+            DeliveryDock += oldToNew;
             AnchorX -= oldToNew.x; AnchorY -= oldToNew.y;
             m_Work.Cancel();
             m_Graph = g;
