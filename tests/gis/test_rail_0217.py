@@ -15,7 +15,9 @@ from conftest import REPO
 REGIONS_DIR = REPO / "Data" / "Regions"
 ENABLED = ["dk65-01", "dk65-02", "dk65-03", "dk65-04", "dw671-tykocin-01"]   # ADR 0217 + 0223: line 38 tiles
 DK65_NORTH_ENABLED = {"dk65-grajewo-07", "dk65-grajewo-08"}
-PLANNED_RAIL = {"dk19-sokolka-09", "dk19-sokolka-21", "s8-zambrow-16", "s8-zambrow-17", "s8-zambrow-18"}
+BUILT_RAIL_RECENT = {"dk19-sokolka-09", "dk19-sokolka-21"}
+UNBUILT_RAIL = {"s8-zambrow-16", "s8-zambrow-17", "s8-zambrow-18"}
+PLANNED_RAIL = BUILT_RAIL_RECENT | UNBUILT_RAIL
 FORBIDDEN = ("knyszyn", "knyszyn-s", "knyszyn-w", "bialystok-knyszynska", "dk65-06", "dk65-07", "dk65-08",
              "dk65-09", "dk65-10", "dk65-11")
 RAIL_ON_0223 = ("dk65-01", "dk65-02", "dk65-03", "dk65-04", "dw671-tykocin-01")
@@ -35,8 +37,11 @@ def test_stage_is_opt_in():
         ry = yaml.safe_load((d / "region.yaml").read_text(encoding="utf-8"))
         if rid in on:
             assert RL.enabled(ry)
-            if rid in PLANNED_RAIL:
-                assert ry["definition_only"] and ry["rail"] == {"enabled": True}
+            if rid in UNBUILT_RAIL:
+                # Region built (build_region), world not yet generated (no generated/world_manifest.json or rail_sources.json).
+                assert not ry.get("definition_only")
+                assert ry["rail"]["sources"] == f"Data/Regions/{rid}/generated/rail_sources.json"
+                assert not (d / "generated" / "world_manifest.json").exists()
                 continue
             assert ry["rail"]["sources"] == f"Data/Regions/{rid}/generated/rail_sources.json"
             if ry.get("definition_only"):
@@ -44,7 +49,7 @@ def test_stage_is_opt_in():
                 continue
             assert (d / "generated" / "rail_sources.json").exists()
             man = json.loads((d / "generated" / "world_manifest.json").read_text(encoding="utf-8"))
-            assert set(RL.RAIL_MATERIALS) <= set(man["materials"]) and man["rail"]["crossings"] >= (0 if rid == "dk65-03" else 1)
+            assert set(RL.RAIL_MATERIALS) <= set(man["materials"]) and man["rail"]["crossings"] >= (0 if rid in ("dk65-03", "dk19-sokolka-09") else 1)
             assert all(k in man["nodes"] for k in RL.LAYERS)
             continue
         assert "rail" not in ry and not RL.enabled(ry)
