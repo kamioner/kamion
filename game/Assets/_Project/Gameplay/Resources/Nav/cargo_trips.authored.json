@@ -802,7 +802,7 @@
           "y": 642303.0
         }
       ],
-      "_note": "UNVERIFIED: Podpięto wyłącznie rekomendowany #1 (WYSOKA) koniec północny dk65-grajewo-19: w815070875 (732864.0, 642426.0; snap 14,75 m do DK65; BDOT warsztat 491 m2 + hala 325 m2). Koniec dk65-grajewo-04 (n5249550306) bez zmiany współrzędnych (ŚREDNIA-NISKA, brak hali). A* strict TruckLimits.Default (38,5 t, 11,5 t/oś): FAIL dk65-grajewo-09 (NoPath, maxaxleload=10 na 414 odc. DK65); diag. 10 t/oś: PASS 16/16 (22 279,67 m, snap 0,99/14,75 m). Kafle w grze: 0/23 region_catalog, 0/23 tile_graph, 16/23 route.bytes. Dok/yaw/nośność/oznakowanie/próba fizyczna UNVERIFIED."
+      "_note": "UNVERIFIED: Podpięto wyłącznie rekomendowany #1 (WYSOKA) koniec północny dk65-grajewo-19: w815070875 (732864.0, 642426.0; snap 14,675 m do DK65; BDOT warsztat 491 m2 + hala 325 m2). Koniec dk65-grajewo-04 (n5249550306) bez zmiany współrzędnych (ŚREDNIA-NISKA, brak hali). A* strict TruckLimits.Default (38,5 t, 11,5 t/oś) po ADR 0303: PASS 16/16 (22 279,674 m) przy diagnostycznym pickup stacji (746526, 626442); katalog nadal bez pickupX/Y. Kafle w grze: 0/23 region_catalog, 0/23 tile_graph, 23/23 route.bytes. Brak pól ValidDeliveryTerms. Dok/yaw/nośność/oznakowanie/próba fizyczna UNVERIFIED."
     },
     {
       "id": "etap3-powrot",
@@ -940,7 +940,7 @@
           "y": 626657.324
         }
       ],
-      "_note": "UNVERIFIED: Podpięto wyłącznie rekomendowany #1 (WYSOKA) start północny dk65-grajewo-19: w815070875 (732864.0, 642426.0; snap 14,75 m do DK65; BDOT warsztat 491 m2 + hala 325 m2). Cel dk65-grajewo-04 (n5249550306) bez zmiany współrzędnych (ŚREDNIA-NISKA, brak hali). A* strict TruckLimits.Default (38,5 t, 11,5 t/oś): FAIL dk65-grajewo-19 (NoPath, maxaxleload=10 na 414 odc. DK65); diag. 10 t/oś: PASS 16/16 (22 279,66 m, snap 14,75/0,99 m). Kafle w grze: 0/23 region_catalog, 0/23 tile_graph, 16/23 route.bytes. Dok/yaw/nośność/oznakowanie/próba fizyczna UNVERIFIED."
+      "_note": "UNVERIFIED: Podpięto wyłącznie rekomendowany #1 (WYSOKA) start północny dk65-grajewo-19: w815070875 (732864.0, 642426.0; snap 14,675 m do DK65; BDOT warsztat 491 m2 + hala 325 m2). Cel dk65-grajewo-04 (n5249550306) bez zmiany współrzędnych (ŚREDNIA-NISKA, brak hali). A* strict TruckLimits.Default (38,5 t, 11,5 t/oś) po ADR 0303: PASS 16/16 (22 279,658 m) przy diagnostycznym celu stacji (746526, 626442); katalog nadal bez goalX/Y. Kafle w grze: 0/23 region_catalog, 0/23 tile_graph, 23/23 route.bytes. Brak pól ValidDeliveryTerms. Dok/yaw/nośność/oznakowanie/próba fizyczna UNVERIFIED."
     },
     {
       "id": "etap4-tam",
@@ -984,7 +984,7 @@
           "y": 601343.0
         }
       ],
-      "_note": "UNVERIFIED: Przeniesiono początek z odrzuconego dw676-suprasl-02 (brak czystego placu, surface=ground, SameCut 02->03 0,125 m) na obiekt handlowo-magazynowy dw676-suprasl-04 (w1123871319, BDOT magazyn 968,7 m2 + PTZB 2828 m2, nazwa fikcyjna; brama przy utwardzonym zjeździe z DW676: 784100, 599464, orto N-34-107-B-c-3-3 2024-05-26). Koniec dw676-suprasl-07: w200039686 (788760, 602464). A* strict TruckLimits.Default (38,5 t, 11,5 t/oś): PASS 4/4 (5 867,87 m, snap 23,58/16,78 m, relaxed=0). Nieaktywne: kafle 0/8 region_catalog, 3/8 tile_graph, 7/8 route.bytes; nowy pas zjazdowy na orto 2024 nie jest jeszcze w roads.graph.json; n3039326453 hgv=no, dok/yaw/nośność/oznakowanie/próba fizyczna UNVERIFIED."
+      "_note": "UNVERIFIED: Przeniesiono początek z odrzuconego dw676-suprasl-02 (brak czystego placu, surface=ground, SameCut 02->03 0,125 m) na obiekt handlowo-magazynowy dw676-suprasl-04 (w1123871319, BDOT magazyn 968,7 m2 + PTZB 2828 m2, nazwa fikcyjna; brama przy utwardzonym zjeździe z DW676: 784100, 599464, orto N-34-107-B-c-3-3 2024-05-26). Koniec dw676-suprasl-07: w200039686 (788760, 602464). A* strict TruckLimits.Default (38,5 t, 11,5 t/oś): PASS 4/4 (snap 23,916/16,779 m do roads.graph). Nieaktywne: kafle 0/8 region_catalog, 3/8 tile_graph, 8/8 route.bytes; w 80 m od bramy 04 brak krawędzi zjazdu w roads.graph (najbliższa DW676 w672186800); n3039326453 hgv=no + B-5 na ul. Uśmiechu (kafel 02, poza kursem 04..07), KRTG nie koduje zakazu z węzła; brak pól ValidDeliveryTerms; dok/yaw/nośność/oznakowanie/próba fizyczna UNVERIFIED."
     },
     {
       "id": "etap4-powrot",
@@ -1028,7 +1028,7 @@
           "y": 600123.6759308511
         }
       ],
-      "_note": "UNVERIFIED: Start dw676-suprasl-07: w200039686 (788760, 602464). Przeniesiono cel z odrzuconego dw676-suprasl-02 na obiekt handlowo-magazynowy dw676-suprasl-04 (w1123871319, BDOT magazyn 968,7 m2 + PTZB 2828 m2, nazwa fikcyjna; brama przy utwardzonym zjeździe z DW676: 784100, 599464, orto N-34-107-B-c-3-3 2024-05-26). A* strict TruckLimits.Default (38,5 t, 11,5 t/oś): PASS 4/4 (5 868,18 m, snap 16,78/23,58 m, relaxed=0). Nieaktywne: kafle 0/8 region_catalog, 3/8 tile_graph, 7/8 route.bytes; nowy pas zjazdowy na orto 2024 nie jest jeszcze w roads.graph.json; n3039326453 hgv=no, dok/yaw/nośność/oznakowanie/próba fizyczna UNVERIFIED."
+      "_note": "UNVERIFIED: Start dw676-suprasl-07: w200039686 (788760, 602464). Przeniesiono cel z odrzuconego dw676-suprasl-02 na obiekt handlowo-magazynowy dw676-suprasl-04 (w1123871319, BDOT magazyn 968,7 m2 + PTZB 2828 m2, nazwa fikcyjna; brama przy utwardzonym zjeździe z DW676: 784100, 599464, orto N-34-107-B-c-3-3 2024-05-26). A* strict TruckLimits.Default (38,5 t, 11,5 t/oś): PASS 4/4 (snap 16,779/23,916 m do roads.graph). Nieaktywne: kafle 0/8 region_catalog, 3/8 tile_graph, 8/8 route.bytes; w 80 m od bramy 04 brak krawędzi zjazdu w roads.graph; n3039326453 hgv=no + B-5 na ul. Uśmiechu (kafel 02, poza kursem 04..07); brak pól ValidDeliveryTerms; dok/yaw/nośność/oznakowanie/próba fizyczna UNVERIFIED."
     },
     {
       "id": "etap5-tam",

@@ -5,6 +5,8 @@
 - OSM PBF: 86 ways DK65 `maxaxleload=10`, wszystkie `source:maxaxleload` = rozporządzenie 2017, `highway=primary`, `ref=65`, brak `traffic_sign`. Dopisano 78 brakujących ways do `Data/Overrides/osm_tag_fixes.yaml` (ADR 0303) i test `test_grajewo_route_graphs_have_no_10t_axle_limit`. `surveyAccepted` bez zmian.
 - Przebudowano `*_route.bytes`: `dk65-grajewo-01..03`, `09..23`, `dw676-suprasl-08`. Pomiar KRTG: `axle<11,5 t` = 0 na wszystkich 23+8 kaflach; `dk65-grajewo-23` ma 32 krawędzie `11,5 t`. Katalog scen: etap3 `0/23`, etap4 `0/8` regions / `3/8` tile_graph. Snap: etap4 pickup `23,916 m` do DW676 (brak zjazdu w grafie w 80 m), cel `16,779 m` Brzozówka `4,0 m`; etap3-19 `14,675 m` DK65. `surveyAccepted` bez zmian.
 - NASTĘPNY KROK: lookup OSM `n3039326453`, testy `test_tag_fixes_0303.py` + `CargoOffersValidationTests`, raport `WYNIKI.md`.
+- KRTG po przebudowie: `axle<11,5 t` = 0 na 23+8 kaflach. A* strict etap3 (diag. stacja `746526, 626442`): PASS `22 279,674` / `22 279,658 m`. Etap4 PASS 4/4. `n3039326453` = B-5 na ul. Uśmiechu, kafel `dw676-suprasl-02`, KRTG `no_truck=false`. Testy: tag_fixes 5/5, CargoOffers 17/17, budżety GIS 77/77. `surveyAccepted` nadal false. Raport: `artifacts/grok-oferty-3-4-s25/WYNIKI.md`.
+- NASTĘPNY KROK dla lidera: `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\grok-oferty-3-4-s25\WYNIKI.md`
 
 ## grok-sterownik-ronda-s25 · Zjazd automatu na rondzie dw678-01
 

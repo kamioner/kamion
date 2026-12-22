@@ -310,6 +310,40 @@ namespace NavRunner.Tests
         }
 
         [Theory]
+        [InlineData("etap3-tam")]
+        [InlineData("etap3-powrot")]
+        public void Etap3Dk65ContinuityPassesStrictAStarButStayUnaccepted(string id)
+        {
+            // Catalog still has no pickup/goal on dk65-grajewo-04 (yard unfit). Diagnostic
+            // uses the measured station snap from helium-place-ofert-s25: (746526, 626442).
+            const double stationX = 746526.0, stationY = 626442.0;
+            var job = LoadCatalog().trips.Single(t => t.id == id);
+            var anchors = LoadAnchors();
+            Assert.False(job.surveyAccepted);
+            if (job.pickupX <= 0 || job.pickupY <= 0) { job.pickupX = stationX; job.pickupY = stationY; }
+            if (job.goalX <= 0 || job.goalY <= 0) { job.goalX = stationX; job.goalY = stationY; }
+            Assert.True(job.pickupX > 0 && job.pickupY > 0 && job.goalX > 0 && job.goalY > 0);
+            Assert.Equal(16, job.tiles.Length);
+
+            var a0 = anchors[job.tiles[0]];
+            var start = new Vector2((float)(job.pickupX - a0.ax), (float)(job.pickupY - a0.ay));
+            var trip = new NavTrip(job, tile => (true, anchors[tile].ax, anchors[tile].ay), strict: true);
+            Assert.False(trip.Failed, trip.FailReason);
+            var limits = TruckLimits.Default;
+            limits.WeightCt = 3850;
+            trip.Truck = limits;
+            trip.SetCurrent(job.tiles[0]);
+            bool done = false;
+            for (int i = 0; i < job.tiles.Length + 2 && !done; i++)
+                done = trip.StepPlan(start, float.NaN);
+            Assert.True(done && !trip.Failed, trip.FailReason);
+            Assert.Equal(job.tiles.Length, trip.Compose(a0.ax, a0.ay));
+            Assert.Equal(0, trip.RelaxedCount);
+            _out.WriteLine($"{id}: {trip.Combined.Length:F3} m");
+            Assert.InRange(trip.Combined.Length, 22000.0, 22600.0);
+        }
+
+        [Theory]
         [InlineData("etap4-tam")]
         [InlineData("etap4-powrot")]
         public void Etap4ConnectedGates04To07PassStrictAStarButStayUnaccepted(string id)

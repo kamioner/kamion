@@ -49,3 +49,15 @@ def test_grajewo_route_graphs_have_no_10t_axle_limit():
         tab = brg.build(g, (0.0, 0.0), [])
         low = [e["id"] for e in tab["edges"] if 0 < e["maxaxleload_c"] < 1150]
         assert not low, (t, low[:5])
+
+
+def test_committed_grajewo_and_suprasl_route_bytes_have_no_10t_axle_limit():
+    """Game GPS reads committed *_route.bytes; etap 3/4 tiles must not keep the stale 10 t axle tag."""
+    nav = os.path.join(REPO, "game/Assets/_Project/UI/Resources/CabDisplay/Nav")
+    tiles = [f"dk65-grajewo-{i:02d}" for i in range(1, 24)] + [f"dw676-suprasl-{i:02d}" for i in range(1, 9)]
+    for t in tiles:
+        path = os.path.join(nav, t + "_route.bytes")
+        assert os.path.isfile(path), t
+        tab = brg.parse(open(path, "rb").read())
+        low = [i for i, e in enumerate(tab["edges"]) if 0 < e["maxaxleload_c"] < 1150]
+        assert not low, (t, low[:5])
