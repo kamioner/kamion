@@ -9363,3 +9363,6 @@ Następny krok: rg QualifyOffers game/Assets/_Project/UI/Navigation/NavTrip.cs
 
 Odbiór3. Gracz Win64 dw678-06 zatrzymał się dwukrotnie ok. 1158 m na rondzie. Para grafu istnieje, przeszkoda tylko po jednej stronie. Filtr EdgeClosureImportTests 8/8.
 Następny krok: pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter EdgeClosureImportTests
+
+Odbiór3. Gracz po poprawce przekroczył 6 granic, restart na etapie 3/6. Dojazd w646816248 z luką. Lokalny override 2 m WORKING_VALUE, model w pamięci 24,53 m ciągłej osi.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-petla-odbior3-s25/private.py
