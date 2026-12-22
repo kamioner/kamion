@@ -9204,6 +9204,19 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C
 Q8 WARUNKOWO · 08/09/13/18 TAK, 10/14/16 WARUNKOWO. 60 par PNG. Bez kart NIE.
 Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-q8-odbior-s25/WYNIKI.md
 
+<<<<<<< HEAD
+## Q9 odbiór s25
+Q8 d54f9a66a8 jest przodkiem 630f4c9fdb. Kopie compile, stage, lab (PHONE_RUN), report w artifacts/codex-ktl-q9-odbior-s25. Czekam bez slotu na trzy exit=0. Następnie: git log -1 codex-ktl-q9-10-s25
+=======
+Q9-16. Q8 d54f9a66a8 w historii. KtlRoot → Buildings → Village.Plan → BuildingJobs → Solid/Publish. Kontekst pomijany po odczycie pierścieni.
+Dalej: pwsh artifacts/codex-ktl-q9-16-s25/compile.ps1
+
+Q9-16. Pomiar bazowy offline: 087-063 26/26 siatek, 109-078 30/30. Po projekcji i NMT odpowiednio 18 i 10 ID z próbą piksela. Widoczność Unity UNVERIFIED.
+Dalej: uv run --no-project --with lz4 python artifacts/codex-ktl-q9-16-s25/audit.py
+
+Q9-16. Okna gospodarcze i niski spadek modułu Utility1. Próbki szkła 10→13 i 12→16, Roslyn OK. FarmWindowsReachReadyDrivingTiles czeka na PlayMode.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ktl-q9-16-s25
+>>>>>>> codex-ktl-q9-16-s25
 Q9 plan — trzy karty 10/14/16 i odbiór. Detale pól w 14, bez ponownego otwierania 13.
 Następny krok: Get-ChildItem artifacts/codex-ktl-q9-plan-s25/*/task.md | Get-FileHash
 Q9 plan — sprawdzono 4 kopie i wpisy kolejki, odbiór ostatni. Raport WYNIKI.md.
@@ -9224,6 +9237,80 @@ Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typolo
 
 79 PASS w czterech zestawach budżetowych i test_podlasie_seams_s25, 4 PASS w nowym teście szwów. GIS 3/3, bez Unity i zapisów generated w repo.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_grajewo_corridor.py
+
+Q10-01 | def6a0d9f6 | Q9 428f6b3a2f started, brak WYNIKI. Tylko przygotowanie testów. B-09 RED brak meta.
+Dalej: scripts\cli-jobs\wgpy.cmd -m pytest -q tests/ktl/test_q10fix.py
+
+Q10-01 | Przygotowano Q10FixBounds B-01..03 (Build, Visit, Rasterize), wykonanie offline przed poprawkami.
+Dalej: git rev-parse codex-ktl-q9-odbior-s25
+
+Q10-01 | B-04 test dwóch kolejności OnDestroy i ponownego użycia nazwy, istniejący impostor_tree_pine_0.png.
+Dalej: Get-Content "$HOME/Documents/Claude/kamion/artifacts/codex-ktl-q9-odbior-s25/cli.status" -Tail 1
+
+Q10-01 | B-05 test konstruktora i Load. export_batch.validate_export wymaga bytes i generator w każdym wpisie. Q9 4b45b36a30 started.
+Dalej: git grep -n 'manifest.json' -- tests/ktl game/Assets/_Project/Tests
+
+Q10-01 | Próba offline przed Q9, B-01/02/03/05 24 RED, 6 PASS w NUnit. Log artifacts/codex-ktl-q10-01-s25/before.txt.
+Dalej: pwsh tests/ktl/Q10FixOffline.ps1
+
+Q10-01 | B-08 test rzeczywistych AddStrip i Quad na tej samej Geometry oraz odczytu Mesh w odbiorze.
+Dalej: git rev-parse codex-ktl-q9-odbior-s25
+
+Q10-01 | Q10FixStream offline 26 RED / 8 PASS łącznie. B-06a,b RED, 4 ms i B-06c PASS. Stan grafu, collider i powiadomienia symulowane.
+Dalej: pwsh tests/ktl/Q10FixOffline.ps1
+
+Q10-01 | Próba Atlas/ReturnTextures i Geometry.Publish na atrapach Unity. 29 RED / 8 PASS, pełne testy Mesh oraz OnDestroy przygotowane do odbioru.
+Dalej: pwsh tests/ktl/Q10FixOffline.ps1
+
+Q10-01 | B-07 Prepare → ObserveKtlRead, dwa timeouty na sygnale. NUnit przed Q9 31 RED / 8 PASS, osobno B-09 RED.
+Dalej: Get-Content "$HOME/Documents/Claude/kamion/artifacts/codex-ktl-q9-odbior-s25/cli.status" -Tail 1
+
+Q10-01 | Dodano PlayMode Q10FixJourney 3 wizyty, izolacja TileLab bez asmdef, Provider w NUnit offline. 40 prób, 31 RED / 9 PASS. Q9 4b45b36a30 started.
+Dalej: git rev-parse codex-ktl-q9-odbior-s25
+⏳ Q9 odbiór po wznowieniu: main fe882a3bb2 zawiera 10 i 14. Bez slotu czekam na 16.
+Dalej: Get-Content ../../../artifacts/codex-ktl-q9-16-s25/cli.status -Tail 1
+
+Q9 odbiór · migawka 4036/4036, 0 błędów (stage.log)
+Dalej: Get-Content ../../../artifacts/codex-ktl-q9-16-s25/cli.status -Tail 1
+⁣Q9-16 WIP. Po scaleniu main zachowano oba dzienniki. Dalej: pwsh artifacts/codex-ktl-q9-16-s25/compile.ps1
+Q9-16 WIP. Roslyn Win i Editor oraz testy skompilowane. Dalej: Get-Content artifacts/codex-ktl-q9-16-s25/run*.log -Tail 2
+Q9-16 WARUNKOWO. 133 rekordy rozliczone offline, 77 PASS budżetów. GIS 41 FAIL / 2 ERROR, taper niepełny. PNG i PlayMode UNVERIFIED. Dalej: Get-Content artifacts/codex-ktl-q9-16-s25/WYNIKI.md
+
+Q9 odbiór · Q9 10 7fb7bed991 i 14 e58abd6fd8 już w main, merge 16 6318696ce0, trzy exit=0
+Dalej: pwsh artifacts/codex-ktl-q9-odbior-s25/compile.ps1
+
+Q9 odbiór · Roslyn OK i GIS 77/77
+Dalej: pwsh artifacts/codex-ktl-q9-odbior-s25/lab.ps1
+
+Q9 odbiór · Win64 f6cc6ebf9a Edit 28 Play 17 OK, 6 publikacji ponad 4 ms, 1 klatka ponad 100 ms
+Dalej: scripts/cli-jobs/wgpy.cmd artifacts/codex-ktl-q9-odbior-s25/report.py
+
+Q9 odbiór · Q9 NIE 08, TAK 09/13/18, WARUNKOWO 10/14/16. 60 par PNG, audyt CSV, edge-4 Masonry
+Dalej: Get-Content ../../../artifacts/codex-ktl-q9-odbior-s25/WYNIKI.md -Encoding utf8
+
+Q10-01 | Q9 exit=0 03:31:18 f62c02ff14, zgodny z d2ca1eb485, werdykt NIE. Od audytu zmieniony tylko Village.cs w runtime. Obie historie STATUS zachowane.
+Dalej: pwsh tests/ktl/Q10FixOffline.ps1
+
+Q10-01 | B-01..03 ogranicz wiersze wody i dziel ujemne współrzędne w dół
+Dalej: pwsh tests/ktl/Q10FixOffline.ps1
+
+Q10-01 | B-04 rozliczaj użytkowników konkretnej generacji atlasu
+Dalej: pwsh tests/ktl/Q10FixOffline.ps1
+
+Q10-01 | B-05 sprawdź hex i wymagane pola manifestu przed odczytem
+Dalej: pwsh tests/ktl/Q10FixOffline.ps1
+
+Q10-01 | B-06 odśwież sąsiadów po Clear i wykorzystaj wolny budżet
+Dalej: pwsh tests/ktl/Q10FixOffline.ps1
+
+Q10-01 | B-07 odrocz zwrot bufora i czytników do końca pracy bez blokowania Dispose
+Dalej: pwsh tests/ktl/Q10FixOffline.ps1
+
+Q10-01 | B-08 publikuj pełne kanały i czyść je razem z pozycjami
+Dalej: pwsh tests/ktl/Q10FixOffline.ps1
+
+Q10-01 | B-09 zapisz dziesięć stabilnych identyfikatorów skryptów
+Dalej: pwsh tests/ktl/Q10FixOffline.ps1
 Q10-02 | Analiza publikacji NMT. Baza def6a0d9f6, Q10-01 bez cli.status i WYNIKI.md. Q9-odbior exit=1. Zgłoszono wznowienie.
 Następny krok: Get-Content game/Assets/_Project/Tests/PlayMode/KtlFieldPlayTests.cs
 Q10-02 | Wzorzec offline UV i próbek PNG dla osi E/N po zmianie początku, 2049 punktów na brzeg. Bez wykonania shadera.
@@ -9238,3 +9325,12 @@ Następny krok: Get-Content ../../../artifacts/codex-ktl-q10-01-s25/cli.status -
 helium-krtg-eksport-s25 | Stan main c778d07eed: 81 KNAV v2 + 145 KRTG (134x v2, 11x v3) = 64 niesparowane _route.bytes (15 bez .meta). export-odbl-derivative.py padał (exit 1, unmatched regions), BuildCommands.SaveNavigationAssets nie rzuca błędu lecz kopiuje wszystkie spakowane .bytes (UNVERIFIED bez Unity). Dogenerowano 64 brakujące KNAV v2 (3,65 MB, tools/ui/build_nav_map.py) + 64 .meta (unikalne GUID) i dodano test regresji test_repo_nav_assets_have_complete_knav_krtg_pairs_and_collect w tests/dist/test_export_odbl_derivative.py. Bez osłabiania kontroli licencji.
 Wyniki: eksport game/Assets exit 0 (294 pliki, 7 680 332 B, pominięto 72 197 obrysów BDOT10k); test_export_odbl_derivative 42 passed; test_package_windows (odbl/b322/b531/b533/build12) 33 passed; budżety GIS 7+34+36 = 77 passed. docs/owner/nowe-drogi.png jest już w docs/LICENSES.md:44 (audit.py: covered), ale bez podanej licencji — nie zgadywano.
 Następny krok: git merge --no-ff helium-krtg-eksport-s25 (po stronie lidera; dla częściowych buildów osobno rozstrzygnąć pakowanie Resources/CabDisplay/Nav vs expected_regions w package-windows.py).
+
+Q10-01 | Merge main, zachowano oba dzienniki. Q9 f62c02ff14 exit=0, wynik NIE, tylko lab.
+Dalej: pwsh artifacts/codex-ktl-q10-01-s25/Q10FixCompile.ps1
+
+Q10-01 | Buildings przeniesione 1:1, kompilacja offline OK.
+Dalej: pwsh tests/ktl/Q10FixOffline.ps1
+
+Q10-01 | Zamrożone c4187a228c, offline 40/40, GIS + GUID 78/78. Odbiór Unity pozostaje UNVERIFIED.
+Dalej po imporcie: scripts/cli-jobs/wgpy.cmd -m pytest -q tests/ktl/test_q10fix.py

@@ -67,8 +67,9 @@ namespace TileLab
             Candidates=Accepted=0;
             if (all.Count==0 || ForestPixels==0) return;
             static int First(int bin) => (int)Math.Ceiling((bin*9d-2)/4);
-            for (int b=north*4/9;b<=(north+1023)*4/9+1;b++)
-            for (int a=east*4/9;a<=(east+1023)*4/9+1;a++)
+            static int Start(int texel) => (int)Math.Floor(texel*4d/9);
+            for (int b=Start(north);b<=(north+1023)*4/9+1;b++)
+            for (int a=Start(east);a<=(east+1023)*4/9+1;a++)
             {
                 uint h=Mix(unchecked((uint)a*0x9e3779b9^(uint)b));
                 int x=First(a)+(int)(h% (First(a+1)-First(a)))-east;

@@ -129,14 +129,12 @@ namespace TileLab
         {
             CheckThread();
             if (string.IsNullOrEmpty(id)) throw new ArgumentException(nameof(id));
-            if (librarySha256 == null || librarySha256.Length != 64)
+            if (!KtlCatalog.IsHash(librarySha256))
                 throw new ArgumentException(nameof(librarySha256));
             // export_batch.library_digest identifies the version, not the archive contents.
-            if (tileLibraryId == null || tileLibraryId.Length != 64)
+            if (!KtlCatalog.IsHash(tileLibraryId))
                 throw new ArgumentException(nameof(tileLibraryId));
-            var expected = new byte[32];
-            for (int i = 0; i < expected.Length; i++)
-                expected[i] = Convert.ToByte(tileLibraryId.Substring(2 * i, 2), 16);
+            var expected = KtlCatalog.Hash(tileLibraryId);
             string hash = librarySha256.ToLowerInvariant();
             if (!libraries.TryGetValue(hash, out var lib) || lib.Data.IsFaulted || lib.Users == 0)
             {

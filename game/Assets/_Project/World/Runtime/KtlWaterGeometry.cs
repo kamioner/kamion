@@ -219,7 +219,9 @@ namespace TileLab
                 int lo=(int)Math.Min(a.y,Math.Min(b.y,c.y));
                 int hi=(int)Math.Max(a.y,Math.Max(b.y,c.y));
                 double west=Math.Min(a.x,Math.Min(b.x,c.x)), east=Math.Max(a.x,Math.Max(b.x,c.x));
-                for (int j=lo/200;j<=(hi-1)/200;j++)
+                int first=Math.Max(0,lo/200), last=Math.Min(rows.Length-1,(hi-1)/200);
+                if (hi<=0 || first>last) continue;
+                for (int j=first;j<=last;j++)
                 {
                     if (rows[j]==null) continue;
                     foreach (var s in rows[j])

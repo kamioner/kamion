@@ -284,17 +284,27 @@ namespace TileLab
         internal static string Phase;
         bool streaming;
 
-        // Readers and pooled buffers belong to the enclosing iterator. Join on
-        // early disposal before returning them, including cancellation during load.
+        // Publication is sequential per root. Only managed inputs may outlive it.
+        Task worker;
+
+        void AfterWorker(Action release)
+        {
+            var pending=worker;
+            if (pending==null) { release(); return; }
+            _=pending.ContinueWith(done=>{
+                _=done.Exception;
+                release();
+            },TaskScheduler.Default);
+        }
+
         IEnumerable<int> Prepare(Action work)
         {
             if (!streaming) { work(); yield break; }
-            var pending=Task.Run(work);
-            try
-            {
-                while (!pending.IsCompleted) yield return 0;
-            }
-            finally { pending.GetAwaiter().GetResult(); }
+            worker=Task.Run(work);
+            while (!worker.IsCompleted) yield return 0;
+            var completed=worker;
+            worker=null;
+            completed.GetAwaiter().GetResult();
         }
 
         static IEnumerator<GameObject> PublishTile(string id,Prepared input,bool staged)
@@ -339,9 +349,11 @@ namespace TileLab
             }
             finally
             {
-                input.cover.Dispose();
-                input.buildings.Dispose();
-                input.points.Dispose();
+                owner.AfterWorker(()=>{
+                    input.cover.Dispose();
+                    input.buildings.Dispose();
+                    input.points.Dispose();
+                });
                 if (!transferred)
                 {
                     owner.OnDestroy();
