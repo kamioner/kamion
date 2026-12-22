@@ -9430,3 +9430,9 @@ Dalej (lider): git merge --no-ff helium-las-zasieg-s25
 - Testy: `tests/dist/test_package_windows.py` — nowy `test_b533_release_requires_explicit_audio_review` (brak pól audio → 3), flagi/hashy rozszerzone o `audioReviewed`/`audioBankSha256`, fixtures i draft b400 zaktualizowane. docs/12 §5: bullet o `audioReviewed`.
 - Wynik: pełna walidacja w 1 procesie (wgpy.cmd): `tests/audio/test_gps_voice_routes.py + test_gps_voice_bindings.py + tests/dist/test_package_windows.py + test_budget_0221 + test_typology_0238 + test_world_v31 + test_hero_bridge` = **249 passed in 161,77 s, exit 0** (log: `artifacts/mistral-bank-glosu-s25/pytest_full.log`). Ruff: czyste na zmienionych plikach (13 pre-existing w test_package_windows.py są w HEAD).
 - NASTĘPNY KROK: WYNIKI.md do `artifacts/mistral-bank-glosu-s25/` (worktree) + kopia do głównego `artifacts/mistral-bank-glosu-s25/`, końcowy commit.
+
+## mistral-bank-glosu-s25 · ZAKOŃCZONE
+
+- WYNIKI.md: `artifacts/mistral-bank-glosu-s25/WYNIKI.md` (worktree) + kopia w głównym `C:\Users\matma\Documents\Claude\kamion\artifacts\mistral-bank-glosu-s25\` (razem z `route_clips_report.json`, `pytest_full.log`).
+- Wynik: braki klipów na trasach 5 zaakceptowanych ofert (oba kierunki przez pary tam/powrot): **0**; bank 100/100. Kontrola paczki wymaga `audioReviewed` + `audioBankSha256` (domyślnie niezatwierdzone → exit 3). Testy 1 proces: 249 passed, exit 0.
+- NASTĘPNY KROK dla lidera: `git merge mistral-bank-glosu-s25` (HEAD `e31333b2ae` + ten commit); przed publikacją właściciel ustawia `audioReviewed: true` w odbiorze dla banku `9a1d4299…77beb`.
