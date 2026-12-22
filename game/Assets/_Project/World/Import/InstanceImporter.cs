@@ -285,6 +285,31 @@ namespace Game.World.Import
             return Arr(Obj(Parse(File.ReadAllText(file))).Get("instances"));
         }
 
+        // Immutable across regions. A changed library or ground extension gets a new asset.
+        internal static Mesh SharedPrototype(string regionDir, Mesh baked)
+        {
+            string root = regionDir.Substring(0, regionDir.LastIndexOf('/'));
+            string folder = root + "/_Shared/Prototypes";
+            if (!AssetDatabase.IsValidFolder(folder))
+            {
+                if (!AssetDatabase.IsValidFolder(root + "/_Shared"))
+                    AssetDatabase.CreateFolder(root, "_Shared");
+                AssetDatabase.CreateFolder(root + "/_Shared", "Prototypes");
+            }
+            string path = $"{folder}/{RegionImporter.MeshKey(baked)}.asset";
+            var existing = AssetDatabase.LoadAssetAtPath<Mesh>(path);
+            if (existing != null)
+            {
+                UnityEngine.Object.DestroyImmediate(baked);
+                return existing;
+            }
+            if (File.Exists(Path.Combine(EditorTools.ProjectRoot, path)))
+                throw new InvalidDataException($"Unreadable shared prototype: {path}");
+            AssetDatabase.CreateAsset(baked, path);
+            if (!AssetDatabase.Contains(baked)) throw new IOException($"Cannot create {path}");
+            return baked;
+        }
+
         public static WorldInstanceSet Build(RegionImporter.Result r, List<string> instanceFiles, out Colliders colliders)
         {
             string art = Path.Combine(EditorTools.RepoRoot, "art-source", "world");
@@ -377,7 +402,7 @@ namespace Game.World.Import
                     var mesh = WorldMeshBake.Compact(meshName, prims, new WorldMeshBake.Options { Uv0 = uv, Uv1 = uv1 });
                     // ADR 0136: tree impostor quad -> tight band polygon around the views' alpha (~1/3 of the fragments).
                     if (impostor) ImpostorTrimBake.Apply(mesh, n, materials[starts[starts.Count - 1]], baseDepth);
-                    AssetDatabase.AddObjectToAsset(mesh, set);
+                    mesh = SharedPrototype(r.Dir, mesh);
                     bytes += WorldMeshBake.GpuBytes(mesh);
                     lods.Add(mesh);
                 }
@@ -432,7 +457,7 @@ namespace Game.World.Import
                 float cullM = vehicleOwner ? WorldInstances.VehicleCullM : Policy(vehicle, 3).Item1.Last();
                 if (protoIndex.TryGetValue(id, out int ci)) return ci;
                 var mesh = WorldMeshBake.Compact(id, cn.Primitives, new WorldMeshBake.Options());
-                AssetDatabase.AddObjectToAsset(mesh, set);
+                mesh = SharedPrototype(r.Dir, mesh);
                 bytes += WorldMeshBake.GpuBytes(mesh);
                 var cp = new WorldInstanceSet.Prototype
                 {
