@@ -58,6 +58,18 @@ namespace TileLab
             return data;
         }
 
+        public int Count => tiles.Count;
+
+        public string[] TileIds(int max = 16)
+        {
+            var ids = new string[tiles.Count];
+            tiles.Keys.CopyTo(ids, 0);
+            Array.Sort(ids, StringComparer.Ordinal);
+            if (max > 0 && ids.Length > max)
+                Array.Resize(ref ids, max);
+            return ids;
+        }
+
         public bool Contains(string id) => tiles.ContainsKey(id);
 
         public byte[] Read(string id, string path, CancellationToken token)
