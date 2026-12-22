@@ -9568,3 +9568,6 @@ Następnie `pwsh scripts/build-windows.ps1 -Regions bialystok-maczka`
 
 Build wymaga też sceny bazowej Maczki. Powtórny import Low+High OK
 Następnie `pwsh scripts/build-windows.ps1 -Regions bialystok-maczka`
+
+Win64 High build 76b083d7b1, 0 błędów, 9 ostrzeżeń, 1228076906 B
+Następnie `Get-ChildItem artifacts/win -Recurse -Filter Kamion.exe`
