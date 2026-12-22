@@ -122,21 +122,13 @@ def test_queue_and_seams():
             assert on_boundary(xy, REGIONS[a].bbox) and on_boundary(xy, REGIONS[b].bbox)
 
 
-def test_stage_source_coverage():
+def test_stage_source_coverage(sheet_manifests):
     manifests = DATA / "SourceManifests"
     indexed = set()
-    for pattern in ("gugik-nmt-*.json", "gugik-orto-*-rgb-0p25-*.json"):
-        for path in manifests.glob(pattern):
-            source = read_json(path)
-            for entry in source["files"]:
-                # KTL raster exports are not sheet inventories and cannot prove coverage.
-                if path.stem in {"gugik-nmt-ktl-s25", "gugik-nmt-ktl-xyz-s25"}:
-                    assert source["id"] == path.stem and source["product"] == "NMT"
-                    assert entry["size_bytes"] > 0 and len(entry["sha256"]) == 64
-                    assert "godlo" not in entry and "local_path" in entry
-                    continue
-                if entry.get("size_bytes") and len(entry["sha256"]) == 64:
-                    indexed.add((source["product"], entry["godlo"], entry["akt_rok"]))
+    for source in sheet_manifests:
+        for entry in source["files"]:
+            if entry.get("size_bytes") and len(entry["sha256"]) == 64:
+                indexed.add((source["product"], entry["godlo"], entry["akt_rok"]))
     with (PLAN / "arkusze.csv").open(encoding="utf-8") as f:
         for row in csv.DictReader(f):
             assert row["status"] == "LOKALNIE"

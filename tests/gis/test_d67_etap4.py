@@ -133,7 +133,7 @@ def test_queue_and_seams():
 
 
 
-def test_acquisition_list_covers_each_tile():
+def test_acquisition_list_covers_each_tile(sheet_manifests):
     def rows(name):
         with (PLAN / name).open(encoding="utf-8", newline="") as stream:
             return list(csv.DictReader(stream))
@@ -151,19 +151,10 @@ def test_acquisition_list_covers_each_tile():
 
     local_years = {}
     manifests = DATA / "SourceManifests"
-    for pattern in ("gugik-nmt-*.json", "gugik-orto-*-rgb-0p25-*.json"):
-        for path in manifests.glob(pattern):
-            manifest = read_json(path)
-            for entry in manifest["files"]:
-                # KTL raster exports are not sheet inventories and cannot prove coverage.
-                if path.stem in {"gugik-nmt-ktl-s25", "gugik-nmt-ktl-xyz-s25"}:
-                    assert manifest["id"] == path.stem and manifest["product"] == "NMT"
-                    assert entry["size_bytes"] > 0 and len(entry["sha256"]) == 64
-                    assert "godlo" not in entry and "local_path" in entry
-                    continue
-                key = manifest["product"], entry["godlo"]
-                local_years.setdefault(key, set()).add(entry["akt_rok"])
-
+    for manifest in sheet_manifests:
+        for entry in manifest["files"]:
+            key = manifest["product"], entry["godlo"]
+            local_years.setdefault(key, set()).add(entry["akt_rok"])
     for sheet in sheets:
         assert sheet["status"] == "LOKALNIE"
         years = set(sheet["lata_lokalne"].split())

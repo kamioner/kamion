@@ -49,7 +49,13 @@ def test_region_contract_and_data():
         data = yaml.safe_load((folder/"region.yaml").read_text("utf8"))
         bounds = tuple(data["bbox"][k] for k in ("xmin","ymin","xmax","ymax"))
         assert bounds == REGIONS[rid].bbox
-        assert data["definition_only"]
+        if (folder / "roads.graph.json").exists():
+            assert not data.get("definition_only", False)
+            assert {"roads.graph.json", "terrain.json", "buildings.geojson", "ortho.json"} <= data["products"].keys()
+            for product, path in data["products"].items():
+                assert ROOT / path == folder / product and (ROOT / path).is_file()
+        else:
+            assert data["definition_only"]
         endpoints = json.loads((folder/"route_endpoints.json").read_text("utf8"))
         assert endpoints["description"] == data["title"]
         visit = next(v for v in rows("przejazd.csv") if v["region"]==rid)

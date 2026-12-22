@@ -107,21 +107,13 @@ def test_corner_routes_are_streaming_only():
     assert marked == {f"dk65-grajewo-{i:02d}" for i in (6, 11, 13, 22)}
 
 
-def test_local_procurement():
+def test_local_procurement(sheet_manifests):
     sheets = rows("arkusze.csv")
     assert all(r["status"] == "LOKALNIE" and r["lata_lokalne"] for r in sheets)
     local_sheets = set()
-    for pattern in ("gugik-nmt-*.json", "gugik-orto-*-rgb-0p25-*.json"):
-        for path in (DATA / "SourceManifests").glob(pattern):
-            manifest = json.loads(path.read_text("utf8"))
-            for entry in manifest["files"]:
-                # KTL raster exports are not sheet inventories and cannot prove coverage.
-                if path.stem in {"gugik-nmt-ktl-s25", "gugik-nmt-ktl-xyz-s25"}:
-                    assert manifest["id"] == path.stem and manifest["product"] == "NMT"
-                    assert entry["size_bytes"] > 0 and len(entry["sha256"]) == 64
-                    assert "godlo" not in entry and "local_path" in entry
-                    continue
-                local_sheets.add((manifest["product"], entry["godlo"], entry["akt_rok"]))
+    for manifest in sheet_manifests:
+        for entry in manifest["files"]:
+            local_sheets.add((manifest["product"], entry["godlo"], entry["akt_rok"]))
     for sheet in sheets:
         for year in sheet["lata_lokalne"].split():
             assert (sheet["produkt"], sheet["godło_1_5000"], year) in local_sheets

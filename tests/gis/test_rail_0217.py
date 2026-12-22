@@ -35,7 +35,7 @@ def test_stage_is_opt_in():
         ry = yaml.safe_load((d / "region.yaml").read_text(encoding="utf-8"))
         if rid in on:
             assert RL.enabled(ry)
-            if rid in PLANNED_RAIL:
+            if rid in PLANNED_RAIL and not (d / "roads.graph.json").exists():
                 assert ry["definition_only"] and ry["rail"] == {"enabled": True}
                 continue
             assert ry["rail"]["sources"] == f"Data/Regions/{rid}/generated/rail_sources.json"

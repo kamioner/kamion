@@ -228,3 +228,21 @@ def gis_cross_sections(request):
         yield
     finally:
         S.GAMEPLAY_LANE_WIDEN_M = value
+
+
+@pytest.fixture(scope="session")
+def sheet_manifests():
+    """Only indexed sheets prove plan coverage. Validate the separate KTL raster schema too."""
+    inventories = []
+    for pattern in ("gugik-nmt-*.json", "gugik-orto-*-rgb-0p25-*.json"):
+        for path in (REPO / "Data/SourceManifests").glob(pattern):
+            manifest = json.loads(path.read_text(encoding="utf8"))
+            if path.stem in {"gugik-nmt-ktl-s25", "gugik-nmt-ktl-xyz-s25"}:
+                assert manifest["id"] == path.stem and manifest["product"] == "NMT"
+                assert manifest["files"]
+                for entry in manifest["files"]:
+                    assert entry["size_bytes"] > 0 and len(entry["sha256"]) == 64
+                    assert "godlo" not in entry and "local_path" in entry
+            else:
+                inventories.append(manifest)
+    return inventories
