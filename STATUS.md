@@ -1,3 +1,9 @@
+## grok-przeglad-woda-wsie-s25 · Przegląd wody q10-05 i poprawek wsi q10-04
+
+- Przeczytano `CLAUDE.md`, `docs/owner/AGENT-RULES.md`, `docs/06`, karty `docs/ktl-q10/04.md` i `05.md`, raporty `helium-ktl-q10-05-s25` i `helium-q10-04-poprawki-s25`. Kod autora: `a98cc78d52` (woda) i `cc782e22ca` (wsie); w HEAD `6bc57750e2` tych commitów nie ma. Obejrzano bazę Q8: `121-090`, `121-090-road`, `seams/edge-2` High clear/overcast — jednolita niebieska tafla.
+- Shader `WorldWater.shader` czyta `COLOR` + `TEXCOORD0`, bez `NORMAL`. `Kamion/World Water` brak w `Kamion.variants.txt` zwykłego buildu. Lab kopiuje roślinność w `LabBuild.BuildScenes`; `BuildCommands -experimentalKtl` nie kopiuje `KTLVegetation`.
+- Bez Unity / `build_world` / `ProjectSettings/` / `HANDOVER.md`. NASTĘPNY KROK: niezależny replay offline wody i dostawy `Q10Village` z gałęzi autora, potem budżety GIS w 1 procesie.
+
 ## grok-gis-decyzje-s25 · Rozstrzygnięcie RAW_OK +7 i crossings dk19-sokolka-09
 
 - `test_rail_0217`: `dk19-sokolka-09` zbudowany; pomiar `crossings: 0`, `track_km 0.559`, skip `osm:way/1410839585` (`railway=disused`, ADR 1072). Asercja `>= 0` zastąpiona dokładnymi `RAIL_CROSSINGS` dla 9 kafli (w tym `dk65-03: 0`). `test_rail_0217.py` **26 PASS** (41,72 s).
