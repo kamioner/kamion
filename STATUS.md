@@ -9546,3 +9546,5 @@ Baza 68a21252b8, kandydat 688da350fc. Czytnik traci powtarzające się wpisy bez
 ### 4. dk65-03 po 508,1 s. SHA-256 identyczne 256/257 (131 GLB), różnica tylko roads_qa.json. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-przeglad-szerokosci3-s25\audit.py
 
 ### 5. 790 kafli, 13213 zmian, 582 krawędzie na trasach bez zmian. Dowody audit.py i kafle.tsv z sąsiadami w tej samej fali. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_narrow_ld_poprawki_s25.py
+
+### 6. 112/112 testów po poprawce. Oba wcześniejsze zadania Unity aktywne. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-przeglad-szerokosci3-s25\ty.py ty-przed (heavy)
