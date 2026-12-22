@@ -98,7 +98,7 @@ namespace TileLab {
         Prepared heights;
         int baseCm;
         string Phase;
-        string Vegetation=>"art-source/world/vegetation";
+        string Vegetation="art-source/world/vegetation";
         Transform transform=new(null);
         float Height(Vector2 p)=>heights.Height(p);
         T Own<T>(T obj)=>obj;
@@ -112,20 +112,74 @@ namespace TileLab {
         }
         IEnumerable<GameObject> Solid(Geometry part,Material mat){Publish(part,mat);yield return null;}
 
+        static void Expect<T>(Action action,string label) where T:Exception
+        {
+            try { action(); }
+            catch(T) { Console.WriteLine($"PASS negative: {label} ({typeof(T).Name})"); return; }
+            throw new Exception($"Expected {typeof(T).Name}: {label}");
+        }
+
+        static void TestDelivery(string tileId,byte[] tileBytes)
+        {
+            const string src="art-source/world/vegetation";
+            string temp=Path.Combine(Path.GetTempPath(),"q10village-delivery-"+Guid.NewGuid().ToString("N"));
+            try
+            {
+                string dest=Path.Combine(temp,"StreamingAssets","KTLVegetation");
+                CopyQ10Village(src,dest);
+                foreach(string scan in Q10VillageScans)
+                {
+                    string file=Path.Combine(dest,Q10VillageDir,scan+".bc1");
+                    Require(new FileInfo(file).Length==Q10VillageScanBytes);
+                }
+                Require(new FileInfo(Path.Combine(dest,Q10VillageDir,Q10VillageEntries)).Length>0);
+                Console.WriteLine("PASS positive: CopyQ10Village + ValidateQ10Village");
+
+                Expect<DirectoryNotFoundException>(()=>ValidateQ10Village(Path.Combine(temp,"missing")),"missing dir");
+
+                string bad=Path.Combine(temp,"bad");
+                CopyQ10Village(src,bad);
+                string badDir=Path.Combine(bad,Q10VillageDir);
+                File.WriteAllText(Path.Combine(badDir,Q10VillageEntries),"");
+                Expect<InvalidDataException>(()=>ValidateQ10Village(bad),"empty entries.csv");
+
+                File.Delete(Path.Combine(badDir,Q10VillageEntries));
+                Expect<FileNotFoundException>(()=>ValidateQ10Village(bad),"missing entries.csv");
+                Expect<FileNotFoundException>(()=>new KtlRoot{Vegetation=bad}.Run(tileId,tileBytes),"Buildings missing entries.csv");
+
+                File.Copy(Path.Combine(src,Q10VillageDir,Q10VillageEntries),Path.Combine(badDir,Q10VillageEntries),true);
+                string brick=Path.Combine(badDir,"red_brick.bc1");
+                File.WriteAllBytes(brick,new byte[Q10VillageScanBytes-1]);
+                Expect<InvalidDataException>(()=>ValidateQ10Village(bad),"truncated bc1");
+                Expect<InvalidDataException>(()=>new KtlRoot{Vegetation=bad}.Run(tileId,tileBytes),"Buildings truncated bc1");
+
+                File.Delete(brick);
+                Expect<FileNotFoundException>(()=>ValidateQ10Village(bad),"missing bc1");
+                Expect<FileNotFoundException>(()=>new KtlRoot{Vegetation=bad}.Run(tileId,tileBytes),"Buildings missing bc1");
+            }
+            finally
+            {
+                if(Directory.Exists(temp)) Directory.Delete(temp,true);
+            }
+        }
+
         static void Main(string[] args)
         {
             using var log=new StreamWriter(Path.Combine(args[0],"records.csv"));
             log.WriteLine("tile,id,part,slot,path,child,vertex,object,texture");
+            byte[] deliveryTile=null;
             foreach(string tile in new[]{"080-080","082-085","087-063","109-078"})
             {
                 string id="podlaskie-"+tile;
                 string dir=tile is "080-080" or "109-078" ? "../../../artifacts/codex-ktl-q7-18-s25/final" : "F:/kamion-archiwum/ktl-podlasie";
                 byte[] bytes=File.ReadAllBytes(Path.Combine(dir,id+".ktl"));
+                if(tile=="080-080") deliveryTile=bytes;
                 var first=new KtlRoot().Run(id,bytes);
                 var second=new KtlRoot().Run(id,bytes);
                 if(!first.SequenceEqual(second)) throw new Exception("return");
                 foreach(var row in second) log.WriteLine(row);
             }
+            TestDelivery("podlaskie-080-080",deliveryTile);
         }
         List<string> Run(string id,byte[] bytes)
         {

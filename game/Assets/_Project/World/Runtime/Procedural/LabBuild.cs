@@ -117,6 +117,7 @@ namespace TileLab
 
         static void BuildScenes(string output,string[] scenes)
         {
+            KtlRoot.ValidateQ10Village(KtlRoot.Vegetation);
             var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions {
                 scenes=scenes, locationPathName=output+"Probe.exe", target=BuildTarget.StandaloneWindows64,
                 extraScriptingDefines=new[] { "KAMION_EXPERIMENTAL_KTL" },
@@ -141,6 +142,7 @@ namespace TileLab
                 string name=$"impostor_tree_{species}_{i}.png";
                 File.Copy(Path.Combine(KtlRoot.Vegetation,name),dest+name,true);
             }
+            KtlRoot.CopyQ10Village(KtlRoot.Vegetation,dest);
         }
     }
 }

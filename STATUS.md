@@ -1,3 +1,13 @@
+## helium-q10-04-poprawki-s25 · Naprawa dostawy Q10Village (P1.1) + analiza uskoków 086-099
+
+- Potwierdzono wszystkie 5 punktów przeglądu `grok-przeglad-q10-04-s25` w `main`. Bez Unity, `build_world`, zmian `ProjectSettings/`, `Packages/`, `.asmdef`, `HANDOVER.md`, wody ani lasu.
+- **P1.1 naprawiony:** `Q10Village.cs` (`ValidateQ10Village`, `CopyQ10Village`, stałe `entries.csv` / `174776` B) podłączony do `LabBuild.BuildScenes` (walidacja przed `BuildPlayer` + kopia do `Probe_Data/StreamingAssets/KTLVegetation/Q10Village/` po buildzie); w `KtlBuildings.cs` cichy fallback zastąpiony jawnym `FileNotFoundException` / `InvalidDataException` dla `count > 0` i brakujących/złych `.bc1`.
+- **P1.2 (`ContactStrip`) bez pozorowanej poprawki:** `ApplyAndDisposeWritableMeshData` i `MeshCollider.sharedMesh` są atomowe w Unity API, a `Q10RoadJourney.cs:119,132` i `KtlFactoryPlayTests.cs:647` wymagają jednego `MeshCollider` `"KTL contact"` na `root`; P2 (3–5) opisane w `WYNIKI.md`.
+- **Analiza `podlaskie-086-099`:** surowy NMT identyczny z `heightmap_2049.r16` obu scen (`max|KTL−r16| = 0,00024 m` E / `0,00023 m` S); uskok wynika z *road conforming* i braku w `SCENE_LOCKS`. `E ↔ dw671-jezewo-01`: **TAK, 3 drogi asfaltowe `DRIVABLE`** (`w586474667`, `w99624277`, `w289468518`, `KTL−conf` do `0,4484 m`, `KTL−LOD2` do `0,554 m`; `road_collision` blisko surowego NMT). `S ↔ s8-12`: brak drogi przelotowej (`w371708321` ślepa gruntówka 2,23 m na S, ale `road_carriage` i `conf`/`LOD2` obniżone do `0,6659 m` / `0,647 m`); uwaga na konwencję `z` dla `side="north"` w `seam.collision_rows` (`chunk_*_0.glb` `z=+1024`).
+- Testy: `Q10VillageOffline.ps1` **4/4 kafle + 9/9 testów dostawy PASS**; Roslyn `compile.ps1` (`player`/`editor`/`PlayMode`/`EditMode`) **OK**; budżetowe GIS **77 passed (73,70 s)**. Unity / visual-qa / `Publication.Ms` / Android GLES: `UNVERIFIED`.
+- Raport i dowody: `C:\Users\matma\Documents\Claude\kamion\artifacts\helium-q10-04-poprawki-s25\WYNIKI.md`.
+- NASTĘPNY KROK dla lidera: `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\helium-q10-04-poprawki-s25\WYNIKI.md`
+
 ## grok-gis-decyzje-s25 · Rozstrzygnięcie RAW_OK +7 i crossings dk19-sokolka-09
 
 - `test_rail_0217`: `dk19-sokolka-09` zbudowany; pomiar `crossings: 0`, `track_km 0.559`, skip `osm:way/1410839585` (`railway=disused`, ADR 1072). Asercja `>= 0` zastąpiona dokładnymi `RAIL_CROSSINGS` dla 9 kafli (w tym `dk65-03: 0`). `test_rail_0217.py` **26 PASS** (41,72 s).
