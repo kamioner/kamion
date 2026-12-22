@@ -273,7 +273,8 @@ namespace Game.Controls
             m_Brake = Axis(d, p.brake); m_BrakeCal = Pick(p.brake, rec != null && rec.hasBrake ? rec.brake : null, out m_BrakeCalibrated);
             m_Clutch = Axis(d, p.clutch); m_ClutchCal = Pick(p.clutch, rec != null && rec.hasClutch ? rec.clutch : null, out m_ClutchCalibrated);
             m_Combined = Settings.Shared(p, m_Throttle, m_Brake) ? Axis(d, p.combined) ?? m_Throttle : null; m_CombinedCal = p.combined?.calibration ?? new AxisCalibration();
-            bool reuseAuto = WheelBindPolicy.ReuseAutoAxes(d == m_AutoDevice, p.id == m_AutoProfileId, m_AutoSteer.HasCentre);
+            bool sameDevice = d == m_AutoDevice, sameProfile = p.id == m_AutoProfileId;
+            bool reuseAuto = WheelBindPolicy.ReuseAutoAxes(sameDevice, sameProfile, m_AutoSteer.HasCentre);
             if (!reuseAuto)
             {
                 m_AutoSteer = AutoSteer.Create(p.steer.expectedSpan);
@@ -290,7 +291,8 @@ namespace Game.Controls
             m_Reverse = Button(d, p.shifterReverse);
             m_RangeHeld = Button(d, p.shifterRange);
             Shifter.GatesPerRange = Math.Max(1, g);
-            Shifter.Reset();
+            // Same device + profile re-bound (e.g. after the settings panel closes): keep the engaged gear.
+            if (!WheelBindPolicy.ReuseShifter(sameDevice, sameProfile)) Shifter.Reset();
             m_PaddleUp = Button(d, p.paddleUp);
             m_PaddleDown = Button(d, p.paddleDown);
             int nb = p.buttons?.Length ?? 0;
