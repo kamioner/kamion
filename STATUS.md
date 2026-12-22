@@ -1,3 +1,8 @@
+## mistral-naprawy-narzedzi-s25 · Drobne potwierdzone naprawy skryptow i GPS (GR-H/J, GR-I, GR-K/L, ZC02-C)
+
+- Zrobione: GR-H + GR-J w `scripts/audit-petla-s25.py` (commit 0d01898070). `add_directed()` zostawia krotsza z rownoleglych krawedzi (ADR 0303, jak `roadgraph.to_digraph`); `restriction_hits()` matchuje zakazy via-way po sekwencji from_way, via_ways..., to_way (stare `"nNone"` nigdy nie pasowalo) i node-via jak wczesniej; trafienie zakazu = exit 1. Skrypt w `main()` - import nie wykonuje audytu. Test `tests/gis/test_audit_petla_s25.py`: 8 passed, bez poprawki 8 failed.
+- NASTĘPNY KROK: GR-I w `scripts/check-build-scenes.py` (regex WINDOWS_BUILD_HEADER bez `experimentalKtl`) + testy w `tests/dist/test_build_hygiene.py` i `tests/dist/test_build12_region_scenes.py`: `cmd //c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/dist/test_build_hygiene.py tests/dist/test_build12_region_scenes.py`
+
 ## mistral-potwierdz-mapa-s25 · Potwierdzenie ustaleń Groka (kafle + generator) — TYLKO ODCZYT
 
 - Weryfikacja 59 wierszy P1/P2 z `artifacts/grok-{zk,zp,zw}-*-s25/USTALENIA.tsv` przeciw main @ 731fad767e (worktree == main poza 4 plikami testów Q10). Bez Unity, bez build_world, bez zmian kodu/danych.
