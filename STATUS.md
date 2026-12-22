@@ -1,5 +1,10 @@
 ## grok-martwy-kod-s25 · Kod używany tylko w testach
 
+- Poprawiony spis bez Unity: 216 pewnych plików / 14 716 linii poza Tests i Editor, których kod gry, scena, prefab ani zasób nie woła; 23 niepewne / 3 216 linii. Gameplay: 146 pewnych, 3 niepewne, 50 żywych z 199. Pierwszy wynik 206/13 923 pomijał m.in. `PaidClients`, `MenuModel` i modele M04/M08/M09 przez wspólne nazwy `Page`/`Model`/`Client`. Nic nie usunięto. Raport: artifacts/grok-martwy-kod-s25/WYNIKI.md.
+- NASTĘPNY KROK dla lidera: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/grok-martwy-kod-s25/WYNIKI.md
+
+## grok-martwy-kod-s25 · Kod używany tylko w testach (pierwszy przebieg)
+
 - Spis bez Unity: 206 pewnych plików / 13 923 linie poza Tests i Editor, których kod gry, scena, prefab ani zasób nie woła; 19 niepewnych / 2 791 linii. Gameplay: 142 martwe z 199, żywe 54. Nic nie usunięto. Raport: artifacts/grok-martwy-kod-s25/WYNIKI.md.
 - NASTĘPNY KROK dla lidera: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/grok-martwy-kod-s25/WYNIKI.md
 
