@@ -55,12 +55,15 @@ partial class Probe : UnityEngine.Object
     {
         public IEnumerator<GameObject> ktlStages;
         public bool ktl, ktlFailed;
+        public string ktlFailureReason;
+        public int ktlTransientAttempts;
+        public float ktlRetryAt;
         public int index = 0;
         public float loadStart;
         public Task<byte[]> ktlRead;
         public CancellationTokenSource ktlCancel;
     }
-    enum TileState { Loading }
+    enum TileState { Unloaded, Loading, Ready }
     static class Policy
     {
         public static TileState StateOf(int i) => TileState.Loading;
@@ -76,7 +79,7 @@ partial class Probe : UnityEngine.Object
     Tile[] m_Tiles = { new Tile() };
     int Activated, Missing, LoadCount;
     float LastLoadMs;
-    void MarkMissing(int i) => Missing++;
+    void MarkMissing(int i, bool transient = false, bool keepAvailable = false) => Missing++;
 
     static void Check(bool ok)
     {

@@ -273,6 +273,8 @@ def build_scenes(info: dict, warnings: list[str], logged_scenes: list[str] | Non
 
 def launcher_ships(rel: Path, build_dir: Path, scenes: list[str] | None) -> bool:
     """The loop needs all four scene variants, which the Low-only metadata fallback cannot supply."""
+    if rel.name.casefold() == postbuild.KTL_TEST_LAUNCHER.casefold():
+        return False
     if rel.name.casefold() == postbuild.LOOP_LAUNCHER.casefold():
         return postbuild.loop_ready(scenes) and (build_dir / rel).read_bytes() == postbuild.LOOP_BYTES
     if any(rel.name.lower() == name.lower() for name in postbuild.CORRIDOR_LAUNCHERS):

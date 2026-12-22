@@ -86,7 +86,10 @@ CORRIDOR_LAUNCHERS = (CORRIDOR_LAUNCHER, CORRIDOR_D3D12_LAUNCHER)
 LOOP_LAUNCHER = "Kamion-petla.cmd"
 LOOP_BYTES = b'@echo off\r\nstart "" "%~dp0Kamion.exe" -scene bialystok-industrial-c -stream 1 %*\r\n'
 LOOP_MANIFEST = Path(__file__).resolve().parents[1] / "Data/build_regions.petla.json"
-RESERVED_LAUNCHERS = (WINDOW_LAUNCHER, D3D12_LAUNCHER, LOOP_LAUNCHER, *CORRIDOR_LAUNCHERS)
+KTL_TEST_LAUNCHER = "Kamion-petla-ktl.cmd"
+KTL_TEST_BYTES = b'@echo off\r\nstart "" "%~dp0Kamion.exe" -scene bialystok-industrial-c -stream 1 -ktl 1 %*\r\n'
+KTL_BUILD_RE = re.compile(r"\[BUILD\] Windows x64 .*?\bexperimentalKtl=(?P<flag>true|false)\b", re.IGNORECASE)
+RESERVED_LAUNCHERS = (WINDOW_LAUNCHER, D3D12_LAUNCHER, LOOP_LAUNCHER, KTL_TEST_LAUNCHER, *CORRIDOR_LAUNCHERS)
 
 
 class PostBuildError(Exception):
@@ -220,6 +223,11 @@ def scenes_from_log(log_text: str) -> list[str]:
     if not found:
         raise PostBuildError("no '[BUILD] Windows x64 ... scenes=[...]' line in the build log")
     return [s.strip() for s in found[-1].split(",") if s.strip()]
+
+
+def experimental_ktl_from_log(log_text: str) -> bool:
+    found = KTL_BUILD_RE.findall(log_text)
+    return bool(found) and found[-1].lower() == "true"
 
 
 def regions_from_log(log_text: str) -> list[str]:
@@ -368,6 +376,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("build_dir", type=Path)
     ap.add_argument("--log", type=Path, help="Unity build log (updates region launchers); without it the region scope is unknown")
     ap.add_argument("--git-sha", help="git sha of the build (written to build-id.json)")
+    ap.add_argument("--experimental-ktl", action="store_true",
+                    help=f"emit separate test launcher {KTL_TEST_LAUNCHER} when loop scenes are present")
     ap.add_argument("--check", action="store_true", help="recompute and compare with build-id.json; write nothing")
     ap.add_argument("--check-manifest", action="store_true", help=f"also verify the saved {MANIFEST} (requires --check)")
     a = ap.parse_args(argv)
@@ -395,9 +405,11 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps({"ok": ok, "contentHash": now["contentHash"], "recorded": doc["contentHash"],
                               "gitSha": doc.get("gitSha"), "mismatches": mismatches}))
             return 0 if ok else 1
-        # Clear the managed shortcut even if reading or parsing the new log fails.
+        # Clear the managed shortcuts even if reading or parsing the new log fails.
         (b / LOOP_LAUNCHER).unlink(missing_ok=True)
+        (b / KTL_TEST_LAUNCHER).unlink(missing_ok=True)
         scenes = []
+        log_text = ""
         if a.log is not None:
             log_text = a.log.read_text(encoding="utf-8", errors="replace")
             try:
@@ -408,11 +420,15 @@ def main(argv: list[str] | None = None) -> int:
                 raise PostBuildError(f"{a.log}: empty scene list in the build log")
         regions = regions_from_scenes(scenes)
         tiles = tile_regions_from_scenes(scenes)
+        ktl_build = a.experimental_ktl or (experimental_ktl_from_log(log_text) if a.log is not None else False)
         doc = write_build_id(b, data_manifest(b), a.git_sha)
         written, skipped = write_launchers(b, regions if a.log is not None else None, tiles)
         if loop_ready(scenes):
             (b / LOOP_LAUNCHER).write_bytes(LOOP_BYTES)
             written.append(LOOP_LAUNCHER)
+            if ktl_build:
+                (b / KTL_TEST_LAUNCHER).write_bytes(KTL_TEST_BYTES)
+                written.append(KTL_TEST_LAUNCHER)
         if a.log is None:
             print("WARNING: scene scope is unknown without --log; region and corridor launchers left untouched",
                   file=sys.stderr)
@@ -420,7 +436,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"WARNING: {CORRIDOR_LAUNCHER} not written - tile scene of {', '.join(CORRIDOR_TILES)} not in the build "
                   "(reimport with scripts/import-region.ps1, ADR 0235)", file=sys.stderr)
         print(json.dumps({**doc, "regionIds": regions, "tileRegionIds": tiles, "launchers": written,
-                          "skippedRegionIds": skipped}))
+                          "skippedRegionIds": skipped, "experimentalKtl": ktl_build}))
         return 0
     except (PostBuildError, OSError) as e:
         print(f"ERROR: {e}", file=sys.stderr)
