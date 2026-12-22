@@ -9236,3 +9236,6 @@ Dalej: pwsh artifacts/codex-ktl-q9-odbior-s25/compile.ps1
 
 Q9 odbiór · Roslyn OK i GIS 77/77
 Dalej: pwsh artifacts/codex-ktl-q9-odbior-s25/lab.ps1
+
+Q9 odbiór · Win64 f6cc6ebf9a Edit 28 Play 17 OK, 6 publikacji ponad 4 ms, 1 klatka ponad 100 ms
+Dalej: scripts/cli-jobs/wgpy.cmd artifacts/codex-ktl-q9-odbior-s25/report.py
