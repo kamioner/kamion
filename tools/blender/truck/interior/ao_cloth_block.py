@@ -32,12 +32,14 @@ def block(res, size):
 
 def main(tex_dir, cov_dir):
     out = {}
+    skipped = []
     for lod, res in AO_RES.items():
         hi = tex_dir / "High" / f"T_Cab_AO_LOD{lod}.png"
         a = np.asarray(Image.open(hi).convert("L"), dtype=np.float64) / 255.0
         cov_p = cov_dir / f"ao_coverage_{res}.npy"
         if a.shape[0] != res or not cov_p.exists():
             print(f"LOD{lod}: skipped (High atlas {a.shape[0]} px, coverage {cov_p.name} {'found' if cov_p.exists() else 'missing'})")
+            skipped.append(lod)
             continue
         cov = np.load(cov_p) > 0
         r0, r1, c0 = block(res, res)
@@ -56,9 +58,16 @@ def main(tex_dir, cov_dir):
             Image.fromarray(px, "RGB").convert(mode).save(p, optimize=True)
             print(f"LOD{lod} {t} {s}px: cloth block rows {r0}-{r1} cols {c0}-{s} -> {v}/255")
     print(json.dumps(out))
+    if skipped or not out:
+        # GR-U: a silently skipped LOD (or no block written at all) used to exit 0 and could leave the
+        # old median (near-black) cloth block in the exported AO atlas that ships to the game
+        print(f"ao_cloth_block: FAIL — {len(skipped)} of {len(AO_RES)} LOD(s) skipped {skipped}, "
+              f"{len(out)} written", file=sys.stderr)
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
     tex = Path(sys.argv[1])
     cov = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(__file__).resolve().parents[4] / "artifacts" / "truck-interior"
-    main(tex, cov)
+    sys.exit(main(tex, cov))
