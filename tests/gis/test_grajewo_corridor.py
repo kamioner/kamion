@@ -49,3 +49,16 @@ def test_grajewo_turns_follow_chain_direction():
         assert (sec.turn_fwd if forward else sec.turn_bwd) == turns
         assert (sec.lanes_fwd if forward else sec.lanes_bwd) == len(turns)
         assert (sec.turn_bwd if forward else sec.turn_fwd) is None
+
+
+def test_yard_batter_keeps_cross_slope_on_short_edges():
+    import numpy as np
+    from streetscape.paved import _yard_offsets
+
+    ring = np.array([[0, 0], [20, 0], [20, 1], [0, 1], [0, 0]], dtype=float)
+    for points in (ring, ring[::-1]):
+        offsets = _yard_offsets(points)
+        np.testing.assert_allclose(offsets[0], offsets[-1])
+        for i, span in enumerate(np.diff(points, axis=0)):
+            normal = np.array([span[1], -span[0]]) / np.linalg.norm(span)
+            np.testing.assert_allclose(offsets[i:i + 2] @ normal, 1)

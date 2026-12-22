@@ -102,3 +102,7 @@ overrides:
     reason: Kontynuacja poszerzenia przy prawym krawężniku za skrętem z w174136676. Powrót do jednego pasa z opaską.
     sources: [OSM-w245292910, road_consistency_qa]
     confidence: WORKING_VALUE
+  - id: grajewo-place-krawedzie
+    kind: yard_batter
+    sources: ["osm:way/261433204:0", "osm:way/1034573920:0", "osm:way/889058552:0"]
+    reason: Utrzymaj nachylenie skarpy na krótkich bokach placów i zamknij narożniki pierścieni. W terrain_walls_qa przed poprawką trzy uskoki 0,308–0,348 m.
