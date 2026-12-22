@@ -9215,3 +9215,5 @@ Q10-02 | Wzorzec offline UV i próbek PNG dla osi E/N po zmianie początku, 2049
 Następny krok: Get-Content ../../../artifacts/codex-ktl-q10-01-s25/cli.status -Tail 1
 Q10-02 | Niezależny wzorzec z pozycji absolutnej wykrył błąd zaokrąglenia UV. Modulo przed dzieleniem daje dokładną zgodność na danych testowych.
 Następny krok: git rev-parse codex-ktl-q10-01-s25
+Q10-02 | Przygotowano test PlayMode publikacji etapowej, projekcji Q9 i zwalniania NMT po nawrocie. Wykonanie w odbiorze UNVERIFIED.
+Następny krok: git rev-parse codex-ktl-q10-01-s25
