@@ -9427,3 +9427,9 @@ Zweryfikowano katalog, zapisy, KTL, rozmiar i ścieżkę publikacji. Spisano ust
 Następnie `git diff --check HEAD~1 HEAD` i kontrola raportu.
 Audyt zakończony. 18 ustaleń, 5 pozytywów, 10 kroków. Bez zmian gry.
 Następnie lider może odczytać raport poleceniem `git show codex-audyt-astra-s25:artifacts/codex-audyt-astra-s25/WYNIKI.md`.
+
+### helium-dziury-kolizji-s25
+Baza 4b7fafc649. Dodano szybką kontrolę offline `tests/gis/route_asphalt.py` (próbkowanie co 1 m osi GPS `C`, śladów kół `L/R` oraz naczepy `TL/TR` po `road_collision`/`terrain_lod2` przez `shapely.STRtree`, z wykrywaniem dziur w asfalcie i detrendowanych uskoków).
+Dowód w646816248 (`dw669-wiadukt`): wykryto przerwę C=17,0 m (L=16,0 m, R=19,0 m; s=4..22 m), spadek -0,426 m / próg +0,788 m, werdykt `TAK`; dodatkowo na tym samym klastrze 3 skrzyżowań (`n6076046100/101/145`) znaleziono `w967906969` i `w646816246` (wyjazd `etap2-tam`).
+Pozostałe 8 ofert (`etap3..6`): 0 zbudowanych `world/chunk_*.low.glb` -> `UNVERIFIED` (`etap3-tam/powrot` dodatkowo brak `pickupX/Y` lub `goalX/Y` na `dk65-grajewo-04`).
+Następnie: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_route_corridor.py` (po dodaniu testu i zakończeniu skanów ofert oraz 83 kafli).
