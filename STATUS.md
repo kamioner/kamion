@@ -1,4 +1,12 @@
+## grok-gis-decyzje-s25 · Rozstrzygnięcie RAW_OK +7 i crossings dk19-sokolka-09
+
+- `test_rail_0217`: `dk19-sokolka-09` zbudowany; pomiar `crossings: 0`, `track_km 0.559`, skip `osm:way/1410839585` (`railway=disused`, ADR 1072). Asercja `>= 0` zastąpiona dokładnymi `RAIL_CROSSINGS` dla 9 kafli (w tym `dk65-03: 0`). `test_rail_0217.py` **26 PASS** (41,72 s).
+- `RAW_OK` +7: tilelab (6) zostaje — `knyszyn-w` / `podlaskie-057-111` bez `carriageway_split`, plik = graf efektywny. `scripts/audit-petla-s25.py` **poprawiony**: pętla zawiera `knyszyn` (4 splity, 12 krawędzi, max Δ 32,0 m) → `effective_graph`. Audyt exit 0, tam 81974,882 m, węzły `n4898926854s`. `test_effective_graph_readers.py` **21 PASS** (25,81 s). Budżetowe **77 PASS**.
+- Bez Unity / `build_world` / `ProjectSettings/` / `HANDOVER.md`. Pełny `tests/gis` = `UNVERIFIED`. Raport: `artifacts/grok-gis-decyzje-s25/WYNIKI.md`.
+- NASTĘPNY KROK dla lidera: `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\grok-gis-decyzje-s25\WYNIKI.md`
+
 ## helium-oferty-place2-s25 · Ostatnie brakujące place ofert etapów 3–5
+
 
 - Aktywne oferty: `5/13 → 5/13` (żadna nie aktywowana; `surveyAccepted: false` bez zmian dla etapów 3–6). Bez Unity, `build_world`, zmian `ProjectSettings/`, `Packages/`, `.asmdef`, `HANDOVER.md`, `Data/raw/derived`.
 - Przeskanowano OSM + BDOT10k (poprawne kolumny `FUNKCJAOGOLNABUDYNKU`/`PRZEWAZAJACAFUNKCJABUDYNKU`) + wyrenderowano i obejrzano **14 wycinków ortofoto GUGiK 0,25 m/px** (`ortho/01..14_*.jpg`, pokrycie `1.0`).
