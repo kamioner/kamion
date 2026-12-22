@@ -9214,3 +9214,6 @@ Q10 384f102872 • Q9-odbior exit=1 (limit), brak WYNIKI. Zweryfikowane B-01..09
 Następnie: Get-Content docs/ktl-q10/01.md
 
 Q10 • pięć zakresów wizualnych po 01, GIS 77 passed w 78,05 s. NASTĘPNY KROK: Get-ChildItem docs/ktl-q10
+
+Q10 • 7/7 kart w artifacts, dopisano do queue.txt, odbiór ostatni. Raport artifacts/codex-ktl-q10-plan-s25/WYNIKI.md. Q9 nadal exit=1.
+NASTĘPNY KROK lidera: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-ktl-q9-odbior-s25/cli.status' -Tail 1
