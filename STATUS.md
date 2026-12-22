@@ -9517,3 +9517,5 @@ Zapis kursu S25. PlayMode Win64 74/74. Następnie pwsh scripts/test.ps1 -Platfor
 \nZapis S25. EditMode 3017/3222, 198 skipped, 7 błędów. Kopia 132 PASS. Integracja odbior3 i korekta testów audio oraz wody. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-zapis-kursu-unity-s25 i TrailerAssetBuilder.BuildBatch
 
 Zapis kursu S25. TrailerAssetBuilder.BuildBatch OK. Następnie pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 pod heavy.
+
+Zapis kursu S25. EditMode 3026 PASS, 197 skipped, 0 błędów. PlayMode 74/74. Następnie pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64 -Tier High pod heavy.
