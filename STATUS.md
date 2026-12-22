@@ -9357,3 +9357,6 @@ Następny krok: pwsh scripts/test.ps1 -Filter 'WorldC_LaneClearance|ForestSceneL
 
 Odbiór3. Filtry Win64 PlayMode 5/5 po izolacji WorldC, nazwy kursów ze źródła, odległości zapisane w dist.txt.
 Następny krok: uv run --no-project python artifacts/codex-petla-odbior3-s25/dist.py
+
+Odbiór3. Import Low dla katalogu etapu 2, logi regionów w artifacts/codex-petla-odbior3-s25.
+Następny krok: rg QualifyOffers game/Assets/_Project/UI/Navigation/NavTrip.cs
