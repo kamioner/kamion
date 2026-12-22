@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
 $root = 'game/Assets/_Project/World/Runtime'
-$d = 'artifacts/helium-ktl-q10-05-s25/offline'
+$d = 'artifacts/grok-woda-szew-s25/offline'
 New-Item -ItemType Directory -Force $d | Out-Null
 
 foreach ($file in 'MiniJson', 'Streaming/KtlCatalog', 'Streaming/KtlReader', 'KtlWaterGeometry', 'Procedural/Q10Water') {
@@ -201,7 +201,113 @@ static class Program {
         Check(Math.Abs(rIdx.TotalLengthM - 128.0) < 0.2, $"river shore len {rIdx.TotalLengthM:F2} != 128");
         Check(Math.Abs(rIdx.ShoreDistanceM(-916, -952) - 8.0) < 0.05, "16m river centre should be 8 m from both banks");
         Check(Math.Abs(rIdx.ShoreDistanceM(-920, -952) - 4.0) < 0.05, "4 m inside river bank");
-        Console.WriteLine($"PASS synthetic: lakeSegs={lakeIdx.SegmentCount} len={lakeIdx.TotalLengthM:F1}m riverSegs={rIdx.SegmentCount} len={rIdx.TotalLengthM:F1}m");
+
+        var south = new KtlWater();
+        south.BeginFace(); Ring(south, 24000, 50000, 2000, 1200); south.EndFace();
+        var north = new KtlWater();
+        north.BeginFace(); Ring(north, 24000, 0, 2000, 20); north.EndFace();
+        var southOnly = Q10Water.BuildShoreIndex(south);
+        var northOnly = Q10Water.BuildShoreIndex(north);
+        var southJoined = Q10Water.BuildShoreIndexWithNeighbors(south, new[] { (north, 0, 1) });
+        var northJoined = Q10Water.BuildShoreIndexWithNeighbors(north, new[] { (south, 0, -1) });
+        double maxLocal = 0, maxJoined = 0;
+        for (int i = 0; i <= 20; i++) {
+            double x = -64.0 + i * 4.0;
+            maxLocal = Math.Max(maxLocal, Math.Abs(southOnly.ShoreDistanceM(x, 1024) - northOnly.ShoreDistanceM(x, -1024)));
+            maxJoined = Math.Max(maxJoined, Math.Abs(southJoined.ShoreDistanceM(x, 1024) - northJoined.ShoreDistanceM(x, -1024)));
+        }
+        Check(maxLocal > 0.05, $"synthetic seam local delta {maxLocal:F3} should exceed 0.05 m");
+        Check(maxJoined <= 0.05, $"synthetic seam joined delta {maxJoined:F3} > 0.05 m");
+        Console.WriteLine($"PASS synthetic: lakeSegs={lakeIdx.SegmentCount} len={lakeIdx.TotalLengthM:F1}m riverSegs={rIdx.SegmentCount} len={rIdx.TotalLengthM:F1}m seamLocal={maxLocal:F3}m seamJoined={maxJoined:F3}m");
+    }
+
+    static KtlWater LoadTileWater(string dir, string full) {
+        string path = Path.Combine(dir, full + ".ktl");
+        if (!File.Exists(path)) return null;
+        return Q10Water.LoadWater(File.ReadAllBytes(path));
+    }
+
+    static List<(KtlWater water, int dCol, int dRow)> LoadNeighbors(string dir, string full) {
+        var list = new List<(KtlWater water, int dCol, int dRow)>();
+        for (int dRow = -1; dRow <= 1; dRow++)
+        for (int dCol = -1; dCol <= 1; dCol++) {
+            if (dCol == 0 && dRow == 0) continue;
+            if (!Q10Water.TryNeighborId(full, dCol, dRow, out string nid)) continue;
+            var water = LoadTileWater(dir, nid);
+            if (water != null && !water.Empty) list.Add((water, dCol, dRow));
+        }
+        return list;
+    }
+
+    static void TestSeamPair(string dir, string southId, string northId) {
+        string a = "podlaskie-" + southId, b = "podlaskie-" + northId;
+        var waterA = LoadTileWater(dir, a);
+        var waterB = LoadTileWater(dir, b);
+        if (waterA == null || waterB == null) { Console.WriteLine($"SKIP seam {a}/{b} (missing)"); return; }
+        var localA = Q10Water.BuildShoreIndex(waterA);
+        var localB = Q10Water.BuildShoreIndex(waterB);
+        var joinedA = Q10Water.BuildShoreIndexWithNeighbors(waterA, LoadNeighbors(dir, a));
+        var joinedB = Q10Water.BuildShoreIndexWithNeighbors(waterB, LoadNeighbors(dir, b));
+        int wet = 0, localBad = 0, joinedBad = 0;
+        double maxLocal = 0, maxJoined = 0;
+        for (int e = 0; e <= 51200; e += 50) {
+            double bankA = waterA.BankFraction(e, 51200);
+            double bankB = waterB.BankFraction(e, 0);
+            if (bankA <= 0 && bankB <= 0) continue;
+            wet++;
+            double x = e / 25.0 - 1024.0;
+            double dLocal = Math.Abs(localA.ShoreDistanceM(x, 1024) - localB.ShoreDistanceM(x, -1024));
+            double dJoined = Math.Abs(joinedA.ShoreDistanceM(x, 1024) - joinedB.ShoreDistanceM(x, -1024));
+            if (dLocal > maxLocal) maxLocal = dLocal;
+            if (dJoined > maxJoined) maxJoined = dJoined;
+            if (dLocal > 0.05) localBad++;
+            if (dJoined > 0.05) joinedBad++;
+        }
+        Console.WriteLine($"SEAM {a}^{b} wet={wet} localMax={maxLocal:F3}m localBad={localBad} joinedMax={maxJoined:F3}m joinedBad={joinedBad}");
+        Check(wet > 0, $"{a}/{b}: expected wet seam samples");
+        Check(maxJoined <= 0.05 && joinedBad == 0, $"{a}/{b}: joined shore delta {maxJoined:F3} m");
+    }
+
+    static void TestLakeSeams(string dir, string id) {
+        TestSeamPair(dir, id, NextRow(id, 1));
+        TestSeamPair(dir, PrevRow(id, 1), id);
+        TestEastWest(dir, id, NextCol(id, 1));
+        TestEastWest(dir, PrevCol(id, 1), id);
+    }
+
+    static string NextRow(string id, int d) {
+        var p = id.Split('-');
+        return p[0] + "-" + (int.Parse(p[1]) + d).ToString("D3");
+    }
+    static string PrevRow(string id, int d) => NextRow(id, -d);
+    static string NextCol(string id, int d) {
+        var p = id.Split('-');
+        return (int.Parse(p[0]) + d).ToString("D3") + "-" + p[1];
+    }
+    static string PrevCol(string id, int d) => NextCol(id, -d);
+
+    static void TestEastWest(string dir, string westId, string eastId) {
+        string a = "podlaskie-" + westId, b = "podlaskie-" + eastId;
+        var waterA = LoadTileWater(dir, a);
+        var waterB = LoadTileWater(dir, b);
+        if (waterA == null || waterB == null) { Console.WriteLine($"SKIP seam {a}/{b} (missing)"); return; }
+        var joinedA = Q10Water.BuildShoreIndexWithNeighbors(waterA, LoadNeighbors(dir, a));
+        var joinedB = Q10Water.BuildShoreIndexWithNeighbors(waterB, LoadNeighbors(dir, b));
+        int wet = 0, joinedBad = 0;
+        double maxJoined = 0;
+        for (int n = 0; n <= 51200; n += 50) {
+            double bankA = waterA.BankFraction(51200, n);
+            double bankB = waterB.BankFraction(0, n);
+            if (bankA <= 0 && bankB <= 0) continue;
+            wet++;
+            double z = n / 25.0 - 1024.0;
+            double dJoined = Math.Abs(joinedA.ShoreDistanceM(1024, z) - joinedB.ShoreDistanceM(-1024, z));
+            if (dJoined > maxJoined) maxJoined = dJoined;
+            if (dJoined > 0.05) joinedBad++;
+        }
+        Console.WriteLine($"SEAM {a}|{b} wet={wet} joinedMax={maxJoined:F3}m joinedBad={joinedBad}");
+        if (wet == 0) { Console.WriteLine($"NOTE {a}/{b}: dry seam"); return; }
+        Check(maxJoined <= 0.05 && joinedBad == 0, $"{a}/{b}: joined shore delta {maxJoined:F3} m");
     }
 
     static void TestRealTile(string dir, string id) {
@@ -315,6 +421,8 @@ static class Program {
         TestSynthetic();
         string ktlDir = Environment.GetEnvironmentVariable("KTL_INPUT") ?? @"F:\kamion-archiwum\ktl-podlasie";
         foreach (var id in args) TestRealTile(ktlDir, id);
+        TestSeamPair(ktlDir, "092-090", "092-091");
+        TestLakeSeams(ktlDir, "121-090");
         Console.WriteLine("ALL Q10Water offline checks PASSED");
     }
 }

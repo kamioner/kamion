@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using Game.World.Streaming;
 using UnityEngine;
 
 namespace TileLab
@@ -29,7 +30,7 @@ namespace TileLab
                 water.Build(vertices,triangles,points,indices);
                 if (indices.Count>0)
                 {
-                    if (q10Shore==null) q10Shore=Q10Water.BuildShoreIndex(water);
+                    if (q10Shore==null) q10Shore=BuildSeamShoreIndex();
                     Q10Water.FillAttributes(points,q10Shore,uvs,colors);
                 }
             }))
@@ -54,6 +55,47 @@ namespace TileLab
             var renderer=go.AddComponent<MeshRenderer>();
             renderer.sharedMaterial=waterMaterial;
             renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+        }
+
+        // Neighbour KTL reads stay inside Prepare (Task.Run while streaming).
+        Q10Water.ShoreIndex BuildSeamShoreIndex()
+        {
+            var neighbors=new List<(KtlWater water,int dCol,int dRow)>(8);
+            for (int dRow=-1; dRow<=1; dRow++)
+            for (int dCol=-1; dCol<=1; dCol++)
+            {
+                if (dCol==0 && dRow==0) continue;
+                if (!Q10Water.TryNeighborId(tileId,dCol,dRow,out string nid)) continue;
+                byte[] bytes=TryReadNeighborTile(nid);
+                if (bytes==null) continue;
+                try
+                {
+                    var neighbor=Q10Water.LoadWater(bytes);
+                    if (!neighbor.Empty) neighbors.Add((neighbor,dCol,dRow));
+                }
+                catch (Exception)
+                {
+                    // A broken neighbour must not block this tile; the seam stays local.
+                }
+            }
+            return Q10Water.BuildShoreIndexWithNeighbors(water,neighbors);
+        }
+
+        static byte[] TryReadNeighborTile(string id)
+        {
+            if (WorldStreamer.TryReadKtl(id,out var bytes) && bytes!=null) return bytes;
+            string dir=Environment.GetEnvironmentVariable("KTL_INPUT");
+            if (string.IsNullOrEmpty(dir)) return null;
+            string path=Path.Combine(dir,id+".ktl");
+            if (!File.Exists(path)) return null;
+            try
+            {
+                return KtlReader.ReadTile(path,KtlCatalog.Hash(KtlCatalog.Library),default);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
         }
     }
 }

@@ -157,7 +157,33 @@ namespace TileLab
 
         public static ShoreIndex BuildShoreIndex(KtlWater water)
         {
-            if (water == null || water.Empty) return ShoreIndex.Empty;
+            var segments = new List<ShoreSegment>();
+            CollectShoreSegments(water, segments, 0.0, 0.0);
+            return segments.Count == 0 ? ShoreIndex.Empty : new ShoreIndex(segments);
+        }
+
+        // Both tiles of a seam must see the same true shores within ShoreRangeM.
+        // Neighbour rings stay in the neighbour tile; CollectShoreSegments shifts them
+        // into this tile's local frame. Missing neighbours leave the local index unchanged.
+        public static ShoreIndex BuildShoreIndexWithNeighbors(
+            KtlWater water, IReadOnlyList<(KtlWater water, int dCol, int dRow)> neighbors)
+        {
+            var segments = new List<ShoreSegment>();
+            CollectShoreSegments(water, segments, 0.0, 0.0);
+            if (neighbors != null)
+            {
+                for (int i = 0; i < neighbors.Count; i++)
+                {
+                    var n = neighbors[i];
+                    CollectShoreSegments(n.water, segments, n.dCol * TileSizeM, n.dRow * TileSizeM);
+                }
+            }
+            return segments.Count == 0 ? ShoreIndex.Empty : new ShoreIndex(segments);
+        }
+
+        public static void CollectShoreSegments(KtlWater water, List<ShoreSegment> dest, double offsetX, double offsetZ)
+        {
+            if (water == null || water.Empty || dest == null) return;
 
             // Coarse flat grid over [-1024, +1024]^2: KtlWater.Build clips identically in XZ
             // regardless of elevation or terrain tessellation, giving all true shoreline edges
@@ -190,12 +216,86 @@ namespace TileLab
             var verts = new List<Vector3>();
             var idxs = new List<int>();
             water.Build(ground, tris, verts, idxs);
-            return BuildShoreIndexFromMesh(water, verts, idxs);
+            CollectShoreSegmentsFromMesh(water, verts, idxs, dest, offsetX, offsetZ);
         }
 
         public static ShoreIndex BuildShoreIndexFromMesh(KtlWater water, List<Vector3> verts, List<int> idxs)
         {
-            if (water == null || water.Empty || idxs.Count == 0) return ShoreIndex.Empty;
+            var segments = new List<ShoreSegment>();
+            CollectShoreSegmentsFromMesh(water, verts, idxs, segments, 0.0, 0.0);
+            return segments.Count == 0 ? ShoreIndex.Empty : new ShoreIndex(segments);
+        }
+
+        public static KtlWater LoadWater(byte[] bytes)
+        {
+            if (bytes == null || bytes.Length == 0) throw new InvalidDataException("Empty KTL tile");
+            var tile = new KtlReader.Tile(bytes, 2, 1, KtlCatalog.Hash(KtlCatalog.Library));
+            BinaryReader cover = null;
+            int faces = 0;
+            for (int i = 0; i < tile.Info.SectionCount; i++)
+            {
+                var section = tile[i];
+                if (section.Type != 3) continue;
+                var raw = new byte[section.RawBytes];
+                tile.Read(i, raw);
+                cover = new BinaryReader(new MemoryStream(raw));
+                faces = section.Count;
+                break;
+            }
+            if (cover == null) throw new InvalidDataException("Missing KTL section 3");
+            using (cover)
+            {
+                if (cover.ReadUInt32() != (uint)faces)
+                    throw new InvalidDataException("KTL cover header");
+                var water = new KtlWater();
+                for (int f = 0; f < faces; f++)
+                {
+                    cover.ReadUInt64();
+                    byte kind = cover.ReadByte();
+                    cover.ReadByte();
+                    cover.ReadUInt16();
+                    int rings = cover.ReadInt32();
+                    if (kind == 5) water.BeginFace();
+                    for (int ri = 0; ri < rings; ri++)
+                    {
+                        int n = cover.ReadInt32();
+                        int fx = cover.ReadUInt16(), fy = cover.ReadUInt16();
+                        int x = fx, y = fy;
+                        for (int k = 1; k <= n; k++)
+                        {
+                            int u = k < n ? cover.ReadUInt16() : fx;
+                            int v = k < n ? cover.ReadUInt16() : fy;
+                            if (kind == 5) water.Edge(x, y, u, v);
+                            x = u; y = v;
+                        }
+                    }
+                    if (kind == 5) water.EndFace();
+                }
+                return water;
+            }
+        }
+
+        public static bool TryNeighborId(string id, int dCol, int dRow, out string neighbor)
+        {
+            neighbor = null;
+            if (string.IsNullOrEmpty(id) || (dCol == 0 && dRow == 0)) return false;
+            int dash = id.LastIndexOf('-');
+            if (dash <= 0) return false;
+            int dash2 = id.LastIndexOf('-', dash - 1);
+            if (dash2 < 0) return false;
+            if (!int.TryParse(id.Substring(dash2 + 1, dash - dash2 - 1), out int col)) return false;
+            if (!int.TryParse(id.Substring(dash + 1), out int row)) return false;
+            int nc = col + dCol, nr = row + dRow;
+            if (nc < 0 || nr < 0 || nc > 999 || nr > 999) return false;
+            neighbor = id.Substring(0, dash2 + 1) + nc.ToString("D3") + "-" + nr.ToString("D3");
+            return true;
+        }
+
+        static void CollectShoreSegmentsFromMesh(
+            KtlWater water, List<Vector3> verts, List<int> idxs, List<ShoreSegment> segments,
+            double offsetX, double offsetZ)
+        {
+            if (water == null || water.Empty || idxs == null || idxs.Count == 0 || segments == null) return;
 
             var edgeCounts = new Dictionary<ulong, int>(idxs.Count);
             var quantized = new uint[verts.Count];
@@ -225,7 +325,6 @@ namespace TileLab
                 CountEdge(c, a);
             }
 
-            var segments = new List<ShoreSegment>();
             foreach (var pair in edgeCounts)
             {
                 if (pair.Value != 1) continue;
@@ -240,14 +339,23 @@ namespace TileLab
                     continue;
 
                 if (!IsTrueShoreEdge(water, ax, az, bx, bz)) continue;
-                segments.Add(new ShoreSegment(
-                    ax / UnitsPerMetre - TileHalfSizeM,
-                    az / UnitsPerMetre - TileHalfSizeM,
-                    bx / UnitsPerMetre - TileHalfSizeM,
-                    bz / UnitsPerMetre - TileHalfSizeM));
+                var segment = new ShoreSegment(
+                    ax / UnitsPerMetre - TileHalfSizeM + offsetX,
+                    az / UnitsPerMetre - TileHalfSizeM + offsetZ,
+                    bx / UnitsPerMetre - TileHalfSizeM + offsetX,
+                    bz / UnitsPerMetre - TileHalfSizeM + offsetZ);
+                if ((offsetX != 0.0 || offsetZ != 0.0) && !TouchesTileHalo(segment)) continue;
+                segments.Add(segment);
             }
+        }
 
-            return new ShoreIndex(segments);
+        static bool TouchesTileHalo(ShoreSegment segment)
+        {
+            double halo = ShoreRangeM;
+            double minX = Math.Min(segment.Ax, segment.Bx), maxX = Math.Max(segment.Ax, segment.Bx);
+            double minZ = Math.Min(segment.Az, segment.Bz), maxZ = Math.Max(segment.Az, segment.Bz);
+            return maxX >= -TileHalfSizeM - halo && minX <= TileHalfSizeM + halo
+                && maxZ >= -TileHalfSizeM - halo && minZ <= TileHalfSizeM + halo;
         }
 
         static bool IsTrueShoreEdge(KtlWater water, int ax, int az, int bx, int bz)

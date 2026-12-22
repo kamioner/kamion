@@ -29,6 +29,7 @@ namespace TileLab
 
         readonly List<UnityEngine.Object> owned = new();
         ContactStrip contact;
+        string tileId;
         int baseCm;
         Prepared heights;
         // TerrainJobs.Writer.Patch uses triangles, including fans along 8/2 m seams.
@@ -319,6 +320,7 @@ namespace TileLab
                 root.regionId=id;
                 root.anchorX=input.east;
                 root.anchorY=input.north;
+                owner.tileId=id;
                 owner.baseCm=input.baseCm;
                 root.anchorZ=input.baseCm/100d;
                 owner.streaming=staged;

@@ -230,7 +230,11 @@ namespace TileLab
             yield return null;
             foreach (var step in Cook(contactMesh)) yield return step;
             yield return null;
-            contact.Attach(gameObject,Array.Empty<BoxCollider>(),Vector3.zero,0);
+            if (streaming)
+                foreach (var _ in contact.AttachStages(gameObject,Array.Empty<BoxCollider>(),Vector3.zero,0))
+                    yield return null;
+            else
+                contact.Attach(gameObject,Array.Empty<BoxCollider>(),Vector3.zero,0);
             yield return null;
             if (regionId=="podlaskie-090-108")
             {
