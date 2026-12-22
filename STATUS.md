@@ -1,3 +1,11 @@
+## mistral-ktl-luki-s25 · Przyczyna braku .ktl dla 100 kafli planu etapu 3 (tylko odczyt)
+
+- Przeczytano `CLAUDE.md`, `docs/owner/AGENT-RULES.md`, `docs/06_GRAFIKA_ANTI_AI_SLOP.md`, ADR 0203/0546/0960. Bez Unity/build_world; nic nie eksportowano/pobierano; F: tylko odczyt.
+- Przeanalizowano 104 kafle (100 luk z `ktl-gaps.csv` + 066-100 + 068-116 + 115-072/073): replika `export_batch.availability` (4315 arkuszy NMT w indeksie), stan dysku F: i `manifest.json`, `extended.csv` (nodata), przeparsowane logi 173 kart `codex-ktl-*-s25`, replikacja `footprints.export` per kafel na BDOT 2002/2005/2011.
+- Wynik (`artifacts/mistral-ktl-luki-s25/przyczyny-luki-ktl.csv`, pogrupowany): `BLAD_EKSPORTU` 22 (ValueError `invalid quantized footprint` z `footprints.py` na zdegenerowanych budynkach BDOT 2005; 6 kafli nadal RAISE: 112-086, 112-087, 114-084, 116-081, 116-083, 123-087), `BLAD_EKSPORTU_PARTII` 78 (karta eksport2-038 padła na 115-074 przed dotarciem do nich; dane teraz kompletne), `BRAK_DANYCH` 1 (066-100: poza planem etapu 3 jako region etapu 1/2 + niepobrany arkusz N-34-105-A-c-4-2), `BRAK_MANIFESTU_PLANU` 1 (068-116, dane READY), `BRAK_MANIFESTU` 2 (115-072/073 na dysku, brak wpisu w manifest.json — karta padła przed publish), `POZA_GRANICA_WOJEWODZTWA` 0 (udział województwa = 1.0 dla wszystkich luk).
+- Listy naprawcze: `luki-do-eksportu.txt` (94 kafle gotowe teraz), `luki-blad-footprints.txt` (6). Komendy naprawy per kafel w CSV; raport w `artifacts/mistral-ktl-luki-s25/WYNIKI.md`.
+- NASTĘPNY KROK: lider decyduje naprawę `tools/worldgen/ktl/footprints.py` (zdegenerowane pierścienie), potem `cmd //c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ktl/export_batch.py --list-file artifacts/mistral-ktl-luki-s25/luki-do-eksportu.txt --out F:/kamion-archiwum/ktl-podlasie` (cwd=worktree) + re-export `--tiles podlaskie-115-072,podlaskie-115-073` + `--validate`; pobrać arkusz N-34-105-A-c-4-2 dla 066-100.
+
 ## helium-petla-naprawa-s25 · Naprawa blokad grywalnej pętli przed buildem #13
 
 - Baza: `384f102872` (gałąź `helium-petla-naprawa-s25`), bez Unity / `build_world`, bez zmian w `ProjectSettings/`, `Packages/`, `.asmdef`, KTL, `HANDOVER.md` ani `cargo_trips.authored.json`.
