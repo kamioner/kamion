@@ -5,7 +5,9 @@
 - `scripts/test-offline.ps1` NIE istnieje w main (są `test.ps1`, `pytest-gis-parallel.ps1`) — do pominięcia.
 - NASTĘPNY KROK: edycja `game/Assets/_Project/Rendering/Runtime/Sky/WorldSkyVisibility.cs` (push tylko z kafla pod kamerą/pojazdem, handover w OnDisable), potem offline runner dotnet z testem.
 - ZC-29 naprawione w `52969daad4`: statyczny rejestr `s_Enabled`; `OnBeginRendering` pushuje tylko z kafla, którego rect zawiera fokus (pierwsza aktywna kamera, fallback `Camera.main`); `OnDisable` przy `Active == this` oddaje globale pozostałemu kaflowi (`PickActive` + `Push`) zamiast zerować — zeruje tylko gdy nic nie zostało. Koszt klatki: 1 push + skan read-only zamiast N pushy. Bez zmian w shaderze.
-- NASTĘPNY KROK: `dotnet test tools/rendering/sky-tile-runner/Tests/SkyTileTests.csproj` (nowy runner z UnityShim kompilującym prawdziwy WorldSkyVisibility.cs; testy: późniejszy kafel nie nadpisuje mapy, handover przy OnDisable, wyzerowanie przy ostatnim kaflu, przejście kamery przez szew).
+- Zrobione: sky-tile-runner **6/6 PASS** (`665ab44f22`, projekt w `tools/sky-tile-runner/Tests/`), na kodzie sprzed naprawy **5/6 FAIL** (zweryfikowane osobnym projektem, usuniętym po sprawdzeniu); hud-runner **31/31 PASS**; budżetowe GIS `test_budget_0221+test_world_v31+test_hero_bridge+test_typology_0238` = **77/77 PASS** (114,61 s). `scripts/test-offline.ps1` nie ma w main. `git diff main -- game/ProjectSettings game/Packages` = pusto.
+- Raport: `artifacts/mistral-niebo-licznik-s25/WYNIKI.md` (+ logi: sky-tile-runner.log, hud-runner.log, pytest-budget.log), skopiowane też do głównego `artifacts/mistral-niebo-licznik-s25/`.
+- NASTĘPNY KROK dla lidera: `git merge --no-ff mistral-niebo-licznik-s25`, potem Unity (slot heavy): EditMode/PlayMode + visual-qa na `-stream 1` przed/po — obraz w grze UNVERIFIED (zakaz Unity w tym zadaniu).
 
 ## helium-nmt-wybor-s25 · Wybór map wysokości (3 ustalenia Groka + bonus NMPT)
 
