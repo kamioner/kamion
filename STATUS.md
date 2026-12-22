@@ -9515,3 +9515,5 @@ Zapis kursu S25. Izolacja danych i integracja odbioru z ceną zapisaną i etykie
 
 Zapis kursu S25. PlayMode Win64 74/74. Następnie pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 pod heavy z KAMION_TEST_LEGACY i KAMION_DATA_DIR.
 \nZapis S25. EditMode 3017/3222, 198 skipped, 7 błędów. Kopia 132 PASS. Integracja odbior3 i korekta testów audio oraz wody. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-zapis-kursu-unity-s25 i TrailerAssetBuilder.BuildBatch
+
+Zapis kursu S25. TrailerAssetBuilder.BuildBatch OK. Następnie pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 pod heavy.
