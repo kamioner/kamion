@@ -83,11 +83,30 @@ namespace TileLab
             List<Vector2> points,List<int> firstRows,List<BuildingJobs.Row> rows,
             List<BuildingJobs.Opening> cells, Geometry paving)
         {
+            int extra=int.Parse(entry[8]);
             for(int i=0;i<ring.Count;i++)
             {
+                if(extra>=0 && extra!=i) continue;
                 int row=firstRows[ring.First+i];
                 if(row<0) continue;
                 var plan=rows[row];
+                // authored_overrides: fill only an empty door bay between existing
+                // windows. Commit the new row only after all ground checks pass.
+                if(extra>=0)
+                {
+                    if(plan.OpeningCount!=2 || house.Trim==0) return false;
+                    var first=cells[plan.FirstOpening];
+                    var last=cells[plan.FirstOpening+1];
+                    float start=(first.Left+first.Width+last.Left-1)*.5f;
+                    if(first.Material!=2 || last.Material!=2 || start<first.Left+first.Width+.2f ||
+                       start+1.2f>last.Left || (house.Eave-house.Floor)/house.Floors<2.15f) return false;
+                    plan.FirstOpening=cells.Count;
+                    plan.OpeningCount=3;
+                    cells.Add(first);
+                    cells.Add(new BuildingJobs.Opening { Left=start, Width=1, Height=2.15f,
+                        Sill=house.Floor-house.Ground, Material=3 });
+                    cells.Add(last);
+                }
                 for(int j=0;j<plan.OpeningCount;j++)
                 {
                     var cell=cells[plan.FirstOpening+j];
@@ -125,6 +144,7 @@ namespace TileLab
                         paving.Quad(v,r,r-down,v-down);
                     }
                     paving.Quad(left[5],right[5],right[5]-down,left[5]-down);
+                    if(extra>=0) rows[row]=plan;
                     return true;
                 }
             }

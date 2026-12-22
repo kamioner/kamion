@@ -31,6 +31,9 @@ for name in ("painted_plaster_wall", "red_brick", "raw_plank_wall"):
 modules = Path("game/Assets/_Project/World/Runtime/Procedural/VillageModules.cs").read_text()
 groups = re.findall(r"// House\d(.*?)\},", modules, re.S)
 assert len(groups) == 4
+# WORKING_VALUE: the unused House0 doorway bay on the south facade.
+# BDOT documents the footprint and residential zone, not individual entrances.
+authored_overrides = {"9d72aa80-3578-11ef-a4e0-480fcf3c9bd7": 1}
 with (out / "entries.csv").open("w", newline="", encoding="utf8") as file:
     writer = csv.writer(file, lineterminator="\n")
     for ij in [(80, 80), (82, 85)]:
@@ -50,7 +53,7 @@ with (out / "entries.csv").open("w", newline="", encoding="utf8") as file:
                 points = np.array(_ring(orient(poly).exterior, (0, 0))) / 25
                 edges = np.roll(points, -1, axis=0) - points
                 lengths = np.linalg.norm(edges, axis=1)
-                k = lengths.argmax()
+                k = authored_overrides.get(row.LOKALNYID, lengths.argmax())
                 length = lengths[k]
                 if length < 2:
                     continue
@@ -75,6 +78,7 @@ with (out / "entries.csv").open("w", newline="", encoding="utf8") as file:
                     if poly.intersects(LineString([door+normal*.08, door+normal*2]).buffer(.6, cap_style="flat")):
                         continue
                     writer.writerow([row.LOKALNYID, part, variant, zone.LOKALNYID,
-                                     *np.rint(door*100).astype(int), *np.rint(axis*10000).astype(int)])
+                                     *np.rint(door*100).astype(int), *np.rint(axis*10000).astype(int),
+                                     authored_overrides.get(row.LOKALNYID, -1)])
                     count += 1
         print(ij, len(homes), count)

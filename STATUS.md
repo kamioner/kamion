@@ -9356,3 +9356,5 @@ Q10-04 próbki TerrainJobs.Patch zamiast wysokości biliniowej, UV wnęk i szczy
 Następny krok: pwsh tests/ktl/Q10VillageOffline.ps1
 Q10-04 EditMode Q10VillageTests dla odbioru, Roslyn OK. Replay sprawdza wnęki, ciągłość, grunt, osie dróg i pojemność UV. 13/13 dojść.
 Następny krok: pwsh tests/ktl/Q10VillageOffline.ps1
+Q10-04 po przeglądzie Q8: jawne authored_overrides 9d72aa80 w pustej osi House0, wejście od drogi bez usunięcia wnęk Q9. Replay 8+5.
+Następny krok: pwsh tests/ktl/Q10VillageOffline.ps1
