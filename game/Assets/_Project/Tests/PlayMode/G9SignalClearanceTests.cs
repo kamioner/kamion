@@ -147,19 +147,25 @@ namespace Game.Tests
             return false;
         }
 
+        Scene loadedWorld;
+
+        [UnityTearDown]
+        public IEnumerator UnloadWorld()
+        {
+            if (loadedWorld.IsValid() && loadedWorld.isLoaded)
+                yield return SceneManager.UnloadSceneAsync(loadedWorld);
+        }
+
         [UnityTest]
         public IEnumerator WorldC_LaneClearance()
         {
-            if (Application.CanStreamedLevelBeLoaded(GameBootstrap.WorldCSceneName))
-                SceneManager.LoadScene(GameBootstrap.WorldCSceneName, LoadSceneMode.Single);
-#if UNITY_EDITOR
-            else if (System.IO.File.Exists("Assets/_Generated/World/bialystok-industrial-c/WorldC.unity"))
-                yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(
-                    "Assets/_Generated/World/bialystok-industrial-c/WorldC.unity",
-                    new LoadSceneParameters(LoadSceneMode.Single));
-#endif
-            else
+            const string scenePath = "Assets/_Generated/World/bialystok-industrial-c/WorldC.unity";
+            if (!System.IO.File.Exists(scenePath))
                 Assert.Inconclusive("UNVERIFIED B-008: brak importu WorldC.");
+            yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(
+                scenePath, new LoadSceneParameters(LoadSceneMode.Additive));
+            loadedWorld = SceneManager.GetSceneByPath(scenePath);
+            Assert.IsTrue(loadedWorld.isLoaded);
             yield return null;
             yield return null;
             Physics.SyncTransforms();
@@ -168,9 +174,11 @@ namespace Game.Tests
             var cache = new Dictionary<Mesh, IEnumerable<Vector3>>();
             foreach (var route in routes)
             {
+                if (route.gameObject.scene != loadedWorld) continue;
                 var path = route.WorldPoints();
                 foreach (var world in Object.FindObjectsByType<WorldInstances>(FindObjectsSortMode.None))
                 {
+                    if (world.gameObject.scene != loadedWorld) continue;
                     var set = world.set;
                     if (!set) continue;
                     foreach (var run in set.runs)

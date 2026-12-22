@@ -9354,3 +9354,6 @@ Następny krok: pwsh scripts/test.ps1 -Platform EditMode -Filter 'AssemblyFlagCo
 
 Odbiór3. Import DW678, Knyszyn, WorldC i BakeTrees. Edytor ładuje WorldC też spoza listy buildu.
 Następny krok: pwsh scripts/test.ps1 -Filter 'WorldC_LaneClearance|ForestSceneLodsKeep|RepeatedTurnarounds|KtlWheelSeam|AssemblyFlagCovers|ImportedHeroLandmarks'
+
+Odbiór3. Filtry Win64 PlayMode 5/5 po izolacji WorldC, nazwy kursów ze źródła, odległości zapisane w dist.txt.
+Następny krok: uv run --no-project python artifacts/codex-petla-odbior3-s25/dist.py
