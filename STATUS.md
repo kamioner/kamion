@@ -9266,3 +9266,5 @@ podlaskie-103-151 High 1085430 -> 1085430, Low 328411 -> 328411, drogi 2 -> 2, s
 Nastepnie: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-kafle-przebudowa12-s25\run.ps1 podlaskie-103-152
 podlaskie-103-152 High 2058645 -> 2058645, Low 844912 -> 844912, drogi 52 -> 51, szwy FAIL 1 -> 0, HOLD=False.
 Nastepnie: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-kafle-przebudowa12-s25\run.ps1 podlaskie-106-093
+podlaskie-106-093 High 1550583 -> 1550486, Low 501294 -> 501290, drogi 12 -> 11, szwy FAIL 0 -> 0, HOLD=False.
+Nastepnie: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-kafle-przebudowa12-s25\run.ps1 dw676-suprasl-01
