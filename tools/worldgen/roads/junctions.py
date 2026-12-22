@@ -445,6 +445,7 @@ def build_junctions(net, ctx_points=None) -> list[Junction]:
     # into the neighbouring junction along that road (see MINOR_TEE_*); it stays its own T with its own patch
     keep_notes = []
     keep_apart = _keep_apart(net, jn, ends, keep_notes)
+    triangles = _service_triangles(net, jn, ends)
 
     # iterative clustering
     for _it in range(8):
@@ -468,6 +469,8 @@ def build_junctions(net, ctx_points=None) -> list[Junction]:
                 if c.length < ta + tb + 1.0:
                     ga = [n for n in jn if find(n) == find(c.node_a)]
                     gb = [n for n in jn if find(n) == find(c.node_b)]
+                    if any(triangles.get(n, set()).intersection(gb) for n in ga):
+                        continue
                     if _service_tees_fit(net, c, (ga, gb), ends):
                         continue
                     if (c.node_a in keep_apart or c.node_b in keep_apart) and c.length >= MINOR_TEE_MIN_M \
@@ -553,6 +556,39 @@ def build_junctions(net, ctx_points=None) -> list[Junction]:
     for j in juncs:
         j.boundary = patch_boundary(j)
     return juncs
+
+
+def _service_triangles(net, jn, ends):
+    """Keep the two legs of a service access and the road between them.
+
+    A single patch fitted to the three outgoing arms can miss entire legs.
+    Protect node pairs even against transitive merges through another node.
+    """
+    neighbours = {}
+    for n in jn:
+        if len(ends[n]) != 3:
+            continue
+        arms = {c.node_b if side == "a" else c.node_a: c for c, side in ends[n]}
+        if len(arms) == 3 and n not in arms and not any(
+                c.roundabout or any(net.sec_list[int(i)].compact is not None for i in np.unique(c.sec_idx))
+                for c in arms.values()):
+            neighbours[n] = arms
+    protected = {}
+    for n, arms in neighbours.items():
+        legs = [m for m, c in arms.items() if m in neighbours and _road_highway(net, c) == "service"]
+        for a in legs:
+            for b in legs:
+                if a >= b or b not in neighbours[a]:
+                    continue
+                edges = (arms[a], arms[b], neighbours[a][b])
+                # Same two-width clearance as _service_tees_fit, measured on the triangle.
+                need = 4.0 * max(float(c.hw.max()) for c in edges)
+                if all(np.linalg.norm(np.subtract(net.nodes[c.node_a]["xy"], net.nodes[c.node_b]["xy"]))
+                       >= need for c in edges):
+                    for x, y in ((a, b), (a, n), (b, n)):
+                        protected.setdefault(x, set()).add(y)
+                        protected.setdefault(y, set()).add(x)
+    return protected
 
 
 def _service_tees_fit(net, link, groups, ends):
