@@ -9550,3 +9550,5 @@ Baza 68a21252b8, kandydat 688da350fc. Czytnik traci powtarzające się wpisy bez
 ### 6. 112/112 testów po poprawce. Oba wcześniejsze zadania Unity aktywne. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-przeglad-szerokosci3-s25\ty.py ty-przed (heavy)
 
 ### 7. Tykocin pełne budowy 929,6 / 1031,5 s. lane_blind_end 5→15, na trasie 1→2, kerb w630270670→w99623311. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd art-source/world/materials/_src/build_all.py (prywatny projekt pod heavy)
+
+### 8. GLB High: w99623311, 3 obrysy BDOT 25,11→0 m². Materiały High 1750 s bez opcjonalnej fotografii. Następnie po pętli i main-unity pod heavy: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-przeglad-szerokosci3-s25\render.ps1 ty-przed
