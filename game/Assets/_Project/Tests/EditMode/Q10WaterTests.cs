@@ -161,5 +161,38 @@ namespace Game.Tests
                 Assert.AreEqual(expected, cB[i]);
             }
         }
+
+        [Test]
+        public void NeighborTilesShare identicalShoreOnSeam()
+        {
+            // Pond clipped by the north border of the south tile and the south border of the north tile.
+            var south = new KtlWater();
+            south.BeginFace();
+            Ring(south, 24000, 50000, 2000, 1200);
+            south.EndFace();
+
+            var north = new KtlWater();
+            north.BeginFace();
+            Ring(north, 24000, 0, 2000, 20);
+            north.EndFace();
+
+            var southOnly = Q10Water.BuildShoreIndex(south);
+            var northOnly = Q10Water.BuildShoreIndex(north);
+            var southJoined = Q10Water.BuildShoreIndexWithNeighbors(south, new[] { (north, 0, 1) });
+            var northJoined = Q10Water.BuildShoreIndexWithNeighbors(north, new[] { (south, 0, -1) });
+
+            double maxLocal = 0.0, maxJoined = 0.0;
+            for (int i = 0; i <= 20; i++)
+            {
+                double x = -64.0 + i * 4.0; // 24000..26000 units → local -64..16
+                double localDelta = Math.Abs(southOnly.ShoreDistanceM(x, 1024.0) - northOnly.ShoreDistanceM(x, -1024.0));
+                double joinedDelta = Math.Abs(southJoined.ShoreDistanceM(x, 1024.0) - northJoined.ShoreDistanceM(x, -1024.0));
+                if (localDelta > maxLocal) maxLocal = localDelta;
+                if (joinedDelta > maxJoined) maxJoined = joinedDelta;
+                Assert.LessOrEqual(joinedDelta, 0.05, $"seam x={x}: joined shore delta {joinedDelta}");
+            }
+            Assert.Greater(maxLocal, 0.05, "synthetic seam must reproduce a local-only mismatch");
+            Assert.LessOrEqual(maxJoined, 0.05);
+        }
     }
 }

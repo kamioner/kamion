@@ -114,5 +114,52 @@ namespace Game.Tests
             }
             if (!anyFound) Assert.Ignore("Set KTL_INPUT to stage 3 KTL archive");
         }
+
+        [UnityTest]
+        public IEnumerator NeighborTilesShareShoreMaskOnSeam()
+        {
+            string southPath = KtlPath("podlaskie-092-090");
+            string northPath = KtlPath("podlaskie-092-091");
+            string lakePath = KtlPath("podlaskie-121-090");
+            if (!File.Exists(southPath) || !File.Exists(northPath) || !File.Exists(lakePath))
+                Assert.Ignore("Set KTL_INPUT to stage 3 KTL archive");
+
+            var south = Q10Water.LoadWater(File.ReadAllBytes(southPath));
+            var north = Q10Water.LoadWater(File.ReadAllBytes(northPath));
+            var southIdx = Q10Water.BuildShoreIndexWithNeighbors(south, LoadPlayNeighbors("podlaskie-092-090"));
+            var northIdx = Q10Water.BuildShoreIndexWithNeighbors(north, LoadPlayNeighbors("podlaskie-092-091"));
+            double maxRiver = 0.0;
+            int wet = 0;
+            for (int e = 0; e <= 51200; e += 50)
+            {
+                if (south.BankFraction(e, 51200) <= 0 && north.BankFraction(e, 0) <= 0) continue;
+                wet++;
+                double x = e / 25.0 - 1024.0;
+                maxRiver = Math.Max(maxRiver, Math.Abs(southIdx.ShoreDistanceM(x, 1024.0) - northIdx.ShoreDistanceM(x, -1024.0)));
+            }
+            Assert.Greater(wet, 0);
+            Assert.LessOrEqual(maxRiver, 0.05, $"092-090/092-091 seam shore delta {maxRiver}");
+
+            var lake = Q10Water.LoadWater(File.ReadAllBytes(lakePath));
+            var lakeIdx = Q10Water.BuildShoreIndexWithNeighbors(lake, LoadPlayNeighbors("podlaskie-121-090"));
+            Assert.Greater(lakeIdx.SegmentCount, 0);
+            yield return null;
+        }
+
+        static List<(KtlWater water, int dCol, int dRow)> LoadPlayNeighbors(string id)
+        {
+            var list = new List<(KtlWater water, int dCol, int dRow)>();
+            for (int dRow = -1; dRow <= 1; dRow++)
+            for (int dCol = -1; dCol <= 1; dCol++)
+            {
+                if (dCol == 0 && dRow == 0) continue;
+                if (!Q10Water.TryNeighborId(id, dCol, dRow, out string nid)) continue;
+                string path = KtlPath(nid);
+                if (!File.Exists(path)) continue;
+                var water = Q10Water.LoadWater(File.ReadAllBytes(path));
+                if (!water.Empty) list.Add((water, dCol, dRow));
+            }
+            return list;
+        }
     }
 }

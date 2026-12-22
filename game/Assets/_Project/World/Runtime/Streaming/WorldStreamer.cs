@@ -1727,6 +1727,36 @@ namespace Game.World.Streaming
             }
         }
 
+        // Worker-safe neighbour read for Q10 water shores. Missing files return false.
+        public static bool TryReadKtl(string id, out byte[] bytes)
+        {
+            bytes = null;
+            if (string.IsNullOrEmpty(id)) return false;
+            try
+            {
+#if UNITY_STANDALONE_WIN && KAMION_EXPERIMENTAL_KTL && !UNITY_EDITOR
+                if (s_KtlPackage == null)
+                {
+                    try { s_KtlPackage = TileLab.KtlPackage.Open(KtlDirectory()); }
+                    catch (System.Exception) { return false; }
+                }
+                if (s_KtlPackage == null || !s_KtlPackage.Contains(id)) return false;
+                bytes = s_KtlPackage.Read(id, Path.Combine(KtlDirectory(), id + ".ktl"), default);
+                return bytes != null;
+#else
+                var cat = Catalog;
+                if (cat == null || !cat.Contains(id)) return false;
+                bytes = cat.Read(id, KtlExpectedLibrarySha256, default);
+                return bytes != null;
+#endif
+            }
+            catch (System.Exception)
+            {
+                bytes = null;
+                return false;
+            }
+        }
+
         public static bool KtlTileAvailable(string region) =>
             KtlEnabled && !string.IsNullOrEmpty(region) &&
 #if UNITY_STANDALONE_WIN && KAMION_EXPERIMENTAL_KTL && !UNITY_EDITOR

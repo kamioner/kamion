@@ -1,7 +1,8 @@
 ## grok-woda-szew-s25 · Naprawa szwu wody i porcjowania ContactStrip
 
 - Scalono `helium-ktl-q10-05-s25` (`a98cc78d52`) do gałęzi `grok-woda-szew-s25` (baza main `d81ba5a668`). Kod q10-05 (`Q10Water`, `KtlWater`, testy, `Q10WaterOffline.ps1`) jest w worktree. Bez Unity / `build_world` / `ProjectSettings/` / `HANDOVER.md`.
-- NASTĘPNY KROK: P1-1 — brzeg z danych sąsiada w `Prepare` (wątek roboczy), test szwu `092-090`/`092-091` i jeziora `121-090` z |Δ|≤0,05 m: `pwsh tests/ktl/Q10WaterOffline.ps1`
+- P1-1: `BuildShoreIndexWithNeighbors` dokłada brzegi 8 sąsiadów w `Prepare`. Offline: szew `092-090`/`092-091` localMax **2,160 m** → joinedMax **0,000 m**; jezioro `121-090` N localMax **1,887 m** → **0,000 m**; pozostałe styki jeziora **0,000 m**. Syntetyka 7,200 → 0,000 m. `Q10WaterOffline.ps1` PASS. Player/PNG `UNVERIFIED`.
+- NASTĘPNY KROK: P1-2 — podziel `ContactStrip` (`PrepareMeshStages`/`AttachStages`) i zmierz największą porcję C# offline.
 
 ## grok-gis-decyzje-s25 · Rozstrzygnięcie RAW_OK +7 i crossings dk19-sokolka-09
 
