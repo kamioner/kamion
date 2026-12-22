@@ -9414,3 +9414,11 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 helium-las-zasieg-s25 | Pomiary offline (109-078, 121-090, 092-092 + 101-139): HLOD zastepuje 49.1%/71.3%/84.8%/98.5% drzew, +0 instancji, siatki 1x 0.34/1.35/1.95/6.84 MiB (grupy bez scian wewn.: 2138/8166/11288/36864 tr.), tekstury wspoldzielone 4.67 MiB. Wariant tanszy 32 m + UploadMeshData(true) opisany (101-139: 2.32 MiB VRAM). GIS pytest 77/77 w 89.12s (1 proces). Raport: artifacts/helium-las-zasieg-s25/WYNIKI.md. Unity/GTX 1070/visual-qa UNVERIFIED.
 Dalej (lider): git merge --no-ff helium-las-zasieg-s25
+
+### codex-audyt-astra-s25
+Baza 1de3aea930. Porównano audyty, historię scaleń i punkty wejścia kursu. Bez uruchamiania gry.
+Następnie `rg -n 'Save|Restore' game/Assets/_Project/Gameplay/DeliveryResumeAdapter.cs`
+Zweryfikowano katalog, zapisy, KTL, rozmiar i ścieżkę publikacji. Spisano ustalenia.
+Następnie `git diff --check HEAD~1 HEAD` i kontrola raportu.
+Audyt zakończony. 18 ustaleń, 5 pozytywów, 10 kroków. Bez zmian gry.
+Następnie lider może odczytać raport poleceniem `git show codex-audyt-astra-s25:artifacts/codex-audyt-astra-s25/WYNIKI.md`.
