@@ -144,6 +144,8 @@ namespace TileLab
                 }
                 void Lanes(bool shoulder)
                 {
+                    // Disjoint owner spaces across asphalt lanes, asphalt junctions, gravel lanes and gravel junctions.
+                    int ownerBase=shoulder ? parts.Count+nodes.Count : 0;
                     for(int i=0;i<parts.Count;i++)
                     {
                         var (row,distance,flat)=parts[i];
@@ -162,7 +164,7 @@ namespace TileLab
                                 float scale=shoulder ? 2 : 4.04f;
                                 float u=shoulder ? 0 : k-2;
                                 float width=shoulder ? .75f/scale : span;
-                                cut.Quad(batch,i,row[at-5].Metres,row[at].Metres,row[at+span].Metres,
+                                cut.Quad(batch,ownerBase+i,row[at-5].Metres,row[at].Metres,row[at+span].Metres,
                                     row[at-5+span].Metres,u,u+width,distance/scale,end/scale);
                             }
                             distance=end;
@@ -178,13 +180,13 @@ namespace TileLab
                 PlanJunctions(true);
                 Flush(true);
                 if(legacy)
-                    foreach(var strip in strips) grade.Apply(strip.mesh.points);
+                    foreach(var strip in strips) grade.Apply(strip.mesh.points,Height);
                 preparedContact=new ContactStrip(strips);
                 Q10RoadPost(regionId);
 
                 void PlanJunctions(bool shoulder)
                 {
-                    int owner=shoulder ? parts.Count+nodes.Count : parts.Count;
+                    int owner=shoulder ? 2*parts.Count+nodes.Count : parts.Count;
                     foreach(var node in nodes.Values)
                     {
                         if(node.Count<2) continue;

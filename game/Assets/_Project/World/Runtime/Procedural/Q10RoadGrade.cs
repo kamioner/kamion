@@ -15,8 +15,13 @@ namespace TileLab
 
         public void Add(Vector2 p,Func<Vector2,float> height)
         {
-            float Slope(float x,float z)=>
-                (height(new Vector2(p.x+x,p.y+z))-height(new Vector2(p.x-x,p.y-z)))/(2*Radius);
+            float Slope(float x,float z)
+            {
+                float x0=Mathf.Clamp(p.x-x,-1024,1024), z0=Mathf.Clamp(p.y-z,-1024,1024);
+                float x1=Mathf.Clamp(p.x+x,-1024,1024), z1=Mathf.Clamp(p.y+z,-1024,1024);
+                float span=Mathf.Abs(x1-x0)+Mathf.Abs(z1-z0);
+                return span>0 ? (height(new Vector2(x1,z1))-height(new Vector2(x0,z0)))/span : 0;
+            }
             var plane=(p,height(p)+.08f,Slope(Radius,0),Slope(0,Radius));
             for(int i=Index(p.x-Radius-Blend);i<=Index(p.x+Radius+Blend);i++)
             for(int j=Index(p.y-Radius-Blend);j<=Index(p.y+Radius+Blend);j++)
@@ -27,7 +32,7 @@ namespace TileLab
             }
         }
 
-        public void Apply(List<Vector3> points)
+        public void Apply(List<Vector3> points,Func<Vector2,float> height)
         {
             for(int i=0;i<points.Count;i++)
             {
@@ -44,7 +49,8 @@ namespace TileLab
                 }
                 if(weights==0) continue;
                 float border=1024-Mathf.Max(Mathf.Abs(p.x),Mathf.Abs(p.z));
-                points[i]=new Vector3(p.x,Mathf.Lerp(p.y,sum/weights,amount*Mathf.Clamp((border-2)/2,0,1)),p.z);
+                float target=Mathf.Max(sum/weights,height(new Vector2(p.x,p.z)));
+                points[i]=new Vector3(p.x,Mathf.Lerp(p.y,target,amount*Mathf.Clamp((border-2)/2,0,1)),p.z);
             }
         }
     }
