@@ -1,3 +1,8 @@
+## grok-kod-gps-s25 · Raport GPS / trasy / głos
+
+- Trzy P1 naprawione: km-band U-turn/ostry (`ad9d8618ec`), powtórka po Compose (`ba4d83347c`), pusty pasek pasów (`056cb7ef66`). nav-runner **34 PASS**. Tykocin: `spokenAgain` 5→0, `ManIn>=0` 0→3. Player / visual-qa: `UNVERIFIED`. Raport: `artifacts/grok-kod-gps-s25/WYNIKI.md`.
+- NASTĘPNY KROK dla lidera: `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\grok-kod-gps-s25\WYNIKI.md`
+
 ## grok-kod-gps-s25 · Pasek pasów na trasie wielokafelkowej
 
 - P1: `Compose` zerował `ManIn` (`-1`), a kopiowało liczbę pasów — HUD rezerwował pusty pasek. Bieżący odcinek zachowuje `ManIn`; dalsze kafle zostają `-1`. MiniMap wymaga `NextLaneSrc >= 0`; `LaneBar` sprawdza zakres krawędzi. Test `Compose_CopiesManInForCurrentLeg`. nav-runner trip+compose: **5 PASS**. HUD w playerze: `UNVERIFIED` (bez Unity).
