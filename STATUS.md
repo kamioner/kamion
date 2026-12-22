@@ -9544,3 +9544,6 @@ Następnie `pwsh scripts/build-lab.ps1 -BuildTarget Win64`
 
 Po regeneracji naczepy i poprawkach EditMode 3025 OK, 198 pominiętych, 0 błędów
 Następnie `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64`
+
+PlayMode przed importem 700 OK, 43 błędy, 5 nierozstrzygniętych, 51 pominiętych
+Następnie `pwsh scripts/build-lab.ps1 -BuildTarget Win64`
