@@ -10,6 +10,9 @@ namespace TileLab
     public sealed partial class KtlRoot
     {
         public readonly List<string> Q10ForestRecords = new();
+#if UNITY_EDITOR || UNITY_INCLUDE_TESTS
+        public int Q10ForestCandidates;
+#endif
         public int Q10ForestCanopy, Q10ForestShrubs, Q10ForestTufts, Q10ForestBark;
 
         const int Q10ForestShrubSlot = 0, Q10ForestTuftSlot = 1, Q10ForestBarkSlot = 2;
@@ -364,6 +367,9 @@ namespace TileLab
         {
 #if UNITY_EDITOR || UNITY_INCLUDE_TESTS
             Q10ForestRecords.Clear();
+#endif
+#if UNITY_EDITOR || UNITY_INCLUDE_TESTS
+            Q10ForestCandidates = canopy.Count;
 #endif
             Q10ForestCanopy = Q10ForestShrubs = Q10ForestTufts = Q10ForestBark = 0;
             var occupied = new bool[Q10ForestMath.Side * Q10ForestMath.Side];

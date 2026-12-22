@@ -38,6 +38,8 @@ namespace Game.Tests.PlayMode
                         Submit(doc.rootVisualElement.Q<ScrollView>("choices").Q<Button>());
                         yield return Capture(doc, "offer");
                         var root = doc.rootVisualElement;
+                        Assert.IsFalse(root.Q<Button>("confirm").enabledSelf);
+                        Assert.LessOrEqual(root.Q<Button>("back").worldBound.yMax, root.Q<Label>("kind").worldBound.yMin);
                         Submit(root.Q<Button>("abandon"));
                         yield return Capture(doc, "abandon");
                         Assert.IsFalse(root.Q<Button>("confirm").enabledSelf);
