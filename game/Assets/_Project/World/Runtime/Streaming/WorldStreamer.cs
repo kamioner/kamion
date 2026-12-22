@@ -475,7 +475,11 @@ namespace Game.World.Streaming
             tile.attempt.Finish(TraceMs, outcome, distance);
             // Activation completes at most one tile per Update. Keep the actual Ready timestamp,
             // but charge the first-use cost of trace formatting to the next publication frame.
-            if (tile.ktl && outcome == LoadPhaseTrace.Outcome.Ready) pendingReadyLog = tile.attempt;
+            if (tile.ktl && outcome == LoadPhaseTrace.Outcome.Ready)
+            {
+                if (pendingReadyLog != null) FlushReadyLog();
+                pendingReadyLog = tile.attempt;
+            }
             else Debug.Log(tile.attempt.ToString());
             tile.attempt = null;
         }
@@ -1100,9 +1104,11 @@ namespace Game.World.Streaming
                     RegisterKtl(t);
                     return;
                 }
+                if (t.chunks == null) return;
                 if (t.ktl && t.ktlActivateRoot)
                 {
                     t.ktlActivateRoot = false;
+                    if (t.root == null) return;
                     t.root.gameObject.SetActive(true);
                     if (t.cooker != null) t.cooker.BeginCook();
                     PushFarRects();
@@ -1428,6 +1434,7 @@ namespace Game.World.Streaming
             t.closures = System.Array.Empty<GameObject>(); t.groups = System.Array.Empty<GameObject>();
             t.farSectors = System.Array.Empty<GameObject>(); t.apronPieces = System.Array.Empty<GameObject>(); t.apronWhole = null;
             t.farLocal = System.Array.Empty<Vector4>();
+            t.ktlRegister = false; t.ktlActivateRoot = false; t.ktlValidated = false; t.ktlRegisteredFrame = 0;
             ReleaseFarClones(t);
             t.openSides = TileSide.None; t.readyCorners = 0; t.coveredSides = TileSide.None;
         }
@@ -1512,6 +1519,8 @@ namespace Game.World.Streaming
                 var t = m_Tiles[i];
                 var st = Policy.StateOf(i);
                 if (t.root == null || (st != TileState.Ready && st != TileState.Activating)) continue;
+                // q9: OnKtlReady owns the root one frame before Register/Place; skip the unplaced rect.
+                if (t.ktl && t.ktlRegister) continue;
                 if (n == FarRing.MaxRects)
                 {
                     if (!m_FarRectsWarned) { m_FarRectsWarned = true; Debug.LogWarning($"[STREAM] far ring: more than {FarRing.MaxRects} loaded tiles - the rest overlap the far field"); }
@@ -1565,6 +1574,9 @@ namespace Game.World.Streaming
         {
             var t = m_Tiles[tile];
             if (t.root == null) return;
+            // q9 keeps t.root across the Register frame boundary so unload can ReleaseKtl.
+            // CollectEdge has not run yet, so closures/groups are still null.
+            if (t.closures == null || t.groups == null) return;
             // open: seams (closures) - both tiles Ready. covered / corners: sides and corners where a Ready tile stands,
             // whatever the state of THIS tile (ADR 0308): the apron and the far-field sectors of a tile that is still
             // activating were all drawn, so the forest mounds / curtains of its far field stood in the tile the truck
@@ -2062,6 +2074,11 @@ namespace Game.World.Streaming
         void RegisterKtl(Tile t)
         {
             var root = t.root;
+            if (root == null)
+            {
+                FailKtl(t, new System.InvalidOperationException("KTL root missing before register"));
+                return;
+            }
             var go = root.gameObject;
             string region = Graph.Tiles[t.index].id;
             var d = Graph.Tiles[t.index];
