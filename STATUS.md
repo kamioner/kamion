@@ -1,3 +1,8 @@
+## grok-trasa-dw669-s25 · Weryfikacja trasy dw669-palety
+
+- Plan KRTG 9745 m, 4 kafle, strict. Po poprawce `PointAlong` jak w C# zniknęły fałszywe SharpRight/UTurn na Zdrojowej. Pasy i maxspeed KRTG zgodne z OSM na krawędziach trasy (0 rozjazdów). Dwie zamknięte `sliding_gate` przecinają oś: `osm:node/2356666266` (wyjazd Bacieczki, jezdnia BDOT 7,0 m) i `osm:node/2292951686` (wjazd Wiadukt, 5,0 m). Rondo Małachowskiego bez `junction=roundabout` w OSM — GPS mówi Left. Prześwit tuneli: `UNVERIFIED`.
+- NASTĘPNY KROK: dopisać `open_sliding_gate` w `overrides.yaml` obu kafli i test offline.
+
 ## grok-trasa-dw669-s25 · Start audytu trasy oferty dw669-palety
 
 - Przeczytano `CLAUDE.md`, `docs/owner/AGENT-RULES.md`, `docs/06`, ADR 0360. Gałąź `grok-trasa-dw669-s25` (`4af22dc601`), drzewo czyste. Oferta: Bacieczki `(774415, 593804)` → Wiadukt `(775545, 589636)`, 4 kafle. Bez Unity / `build_world` / pełnego pytest.
