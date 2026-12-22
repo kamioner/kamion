@@ -18,6 +18,7 @@ namespace Game.Core.Navigation
         /// <summary>The manoeuvre after the next when it follows closely ("then ..."), -1 otherwise.</summary>
         public int Then;
         public ushort CurrentName;
+        /// <summary>Displayed speed limit [km/h] capped at <see cref="RoutePlanner.MaxTruckKmh"/> (80); 0 = untagged.</summary>
         public byte CurrentLimit;
         /// <summary>ETA of the remaining route [s] (OSM speed limits + the PL truck profile, NavEta); 0 when unknown.</summary>
         public float RemainingSeconds;
@@ -99,7 +100,9 @@ namespace Game.Core.Navigation
                 EtaComputations++;
             }
             g.RemainingSeconds = m_Eta;
-            g.CurrentName = p.Name[seg - 1]; g.CurrentLimit = p.Limit[seg - 1];
+            byte rawLimit = p.Limit[seg - 1];
+            g.CurrentName = p.Name[seg - 1];
+            g.CurrentLimit = rawLimit > 0 ? (byte)Mathf.Min(rawLimit, (int)RoutePlanner.MaxTruckKmh) : (byte)0;
 
             Vector2 segDir = (p.Points[seg] - p.Points[seg - 1]);
             float sl = segDir.magnitude;

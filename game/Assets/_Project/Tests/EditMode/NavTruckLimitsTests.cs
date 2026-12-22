@@ -239,5 +239,44 @@ namespace Game.Tests
                 Assert.IsTrue(RoutePlanner.EdgeAllowed(g, p.Directed[i] >> 1, false) || p.Directed[i] >> 1 == sb >> 1 || p.Directed[i] >> 1 == sa >> 1,
                     "planned route uses only edges allowed for the truck");
         }
+
+        [Test]
+        public void DisplayedSpeedLimit_CapsS8AtTruckLimit_KeepsLowerAndZero()
+        {
+            var g = new RouteGraph { Version = 2 };
+            g.NodePos = new[] { new Vector2(0, 0), new Vector2(100, 0), new Vector2(200, 0), new Vector2(300, 0), new Vector2(400, 0) };
+            g.NodeFlags = new byte[5];
+            g.EdgeFrom = new[] { 0, 1, 2, 3 };
+            g.EdgeTo = new[] { 1, 2, 3, 4 };
+            g.EdgeLength = new[] { 100f, 100f, 100f, 100f };
+            g.EdgeClass = new byte[] { 3, 2, 1, 1 };
+            g.EdgeFlags = new byte[4];
+            g.EdgeName = new ushort[4];
+            g.EdgeMaxSpeed = new byte[] { 120, 70, 50, 0 };
+            g.EdgeMaxSpeedOsm = new[] { true, true, true, false };
+            g.EdgeStart = new[] { 0, 2, 4, 6, 8 };
+            g.Points = new[] { g.NodePos[0], g.NodePos[1], g.NodePos[1], g.NodePos[2], g.NodePos[2], g.NodePos[3], g.NodePos[3], g.NodePos[4] };
+            g.Names = new[] { "" };
+            g.BuildAdjacency();
+
+            var planner = new RoutePlanner(g);
+            var path = RoutePath.For(g);
+            Assert.AreEqual(PlanStatus.Ok, planner.Plan(new Vector2(5, 0), 90f, new Vector2(395, 0), path));
+            Assert.AreEqual(120, path.Limit[0], "raw OSM limit stays on RoutePath for NavEta/audit");
+
+            var tracker = new RouteTracker();
+            NavGuidance guide = default;
+            tracker.Update(path, new Vector2(50, 0), 90f, 20f, 0.1f, ref guide);
+            Assert.AreEqual((byte)RoutePlanner.MaxTruckKmh, guide.CurrentLimit, "S8 120 must display as 80 for the truck");
+
+            tracker.Update(path, new Vector2(150, 0), 90f, 18f, 0.1f, ref guide);
+            Assert.AreEqual(70, guide.CurrentLimit);
+
+            tracker.Update(path, new Vector2(250, 0), 90f, 12f, 0.1f, ref guide);
+            Assert.AreEqual(50, guide.CurrentLimit);
+
+            tracker.Update(path, new Vector2(350, 0), 90f, 10f, 0.1f, ref guide);
+            Assert.AreEqual(0, guide.CurrentLimit, "untagged edge stays hidden (0)");
+        }
     }
 }

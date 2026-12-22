@@ -492,6 +492,7 @@ namespace Game.UI.CabDisplays
             if (!onRoute) return;
             int lim = m_Map.RouteLimit[RouteIndex];
             if (lim <= 0) return;
+            lim = Mathf.Min(lim, (int)Game.Core.Navigation.RoutePlanner.MaxTruckKmh);
             // Generic round limit sign (white disc, red ring, black numerals) at the lower left of the map.
             const float cx = 70f, cy = MapH - 70f;
             d.Disc(cx, cy, 44f, pal.LimitFace);
