@@ -9342,3 +9342,6 @@ Dalej: pwsh tests/ktl/Q10FixOffline.ps1
 
 Q10-01 | Zamrożone c4187a228c, offline 40/40, GIS + GUID 78/78. Odbiór Unity pozostaje UNVERIFIED.
 Dalej po imporcie: scripts/cli-jobs/wgpy.cmd -m pytest -q tests/ktl/test_q10fix.py
+
+Q10-02 | Wznowienie. HEAD = main bd9d38dba0, merge 5a6e5cb164 obejmuje 420d0223d0 i kod c4187a228c. Q9 i Q10-01 exit=0. Alfa specjalnych przejść scen zostaje dla Q9.
+Dalej: rg 'SetWeights|CoverMaterial' game/Assets/_Project/World/Runtime/Procedural/KtlCover.cs
