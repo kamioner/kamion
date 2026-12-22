@@ -1,3 +1,9 @@
+## mistral-stare-manifesty-s25 · Które kafle mają wejścia zmienione po budowie (audyt 788, tylko odczyt)
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06 oraz raport `artifacts/mistral-audyt-788-kafli-s25/WYNIKI.md` (37 niezgodnych ścieżek inputów w 29 regionach: roads.graph.json 11, overrides.yaml 19, terrain.json 5, region.yaml 2). Bez Unity/build_world, bez zapisu do Data i ProjectSettings.
+- Krok 2. Skrypt `artifacts/mistral-stare-manifesty-s25/analyze_inputs.py`: dla każdej ścieżki hash z manifestu (sources_sha256 / build_manifest) → znaleziono wersję build jako input w najnowszym commicie, w którym manifest zapisał ten hash (36/37; dk19-sokolka-15/region.yaml w toku). Zapisano wersje build do `artifacts/mistral-stare-manifesty-s25/build_versions/`, unified diffy do `diffs/`, semantyczny diff do `analysis_report.json`.
+- Następny krok: `uv run --no-project --with pyyaml python artifacts/mistral-stare-manifesty-s25/classify.py` — klasyfikacja zmian geometria vs metadane i listy kafli do przebudowy / bezpiecznych.
+
 ## helium-petla-naprawa-s25 · Naprawa blokad grywalnej pętli przed buildem #13
 
 - Baza: `384f102872` (gałąź `helium-petla-naprawa-s25`), bez Unity / `build_world`, bez zmian w `ProjectSettings/`, `Packages/`, `.asmdef`, KTL, `HANDOVER.md` ani `cargo_trips.authored.json`.
