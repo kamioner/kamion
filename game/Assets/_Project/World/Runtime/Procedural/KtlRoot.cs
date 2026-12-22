@@ -83,6 +83,8 @@ namespace TileLab
         void OnDestroy()
         {
             if(neighbourId!=null) UnityEngine.SceneManagement.SceneManager.sceneLoaded-=OnRegionLoaded;
+            pendingCollision?.Dispose();
+            pendingCollision=null;
             RestoreCollision();
             RestoreLayers();
             contact?.Dispose();
@@ -165,14 +167,29 @@ namespace TileLab
                 Require(grids==1);
                 Terrain(terrain,stop);
                 stop.ThrowIfCancellationRequested();
-                cover=Section(tile,3,out faces);
-                eastCm=tile.Info.EastCm;
-                northCm=tile.Info.NorthCm;
-                using var roads=Section(tile,1,out edges);
-                axes=Arr(Json(roads,"GRF1")["edges"]);
-                Require(axes.Count==edges);
-                buildings=Section(tile,2,out houses);
-                points=Section(tile,5,out instances);
+                try
+                {
+                    cover=Section(tile,3,out faces);
+                    eastCm=tile.Info.EastCm;
+                    northCm=tile.Info.NorthCm;
+                    using var roads=Section(tile,1,out edges);
+                    axes=Arr(Json(roads,"GRF1")["edges"]);
+                    Require(axes.Count==edges);
+                    buildings=Section(tile,2,out houses);
+                    points=Section(tile,5,out instances);
+                }
+                catch
+                {
+                    ReleaseReaders();
+                    throw;
+                }
+            }
+
+            public void ReleaseReaders()
+            {
+                cover?.Dispose();
+                buildings?.Dispose();
+                points?.Dispose();
             }
 
             // Unique north-to-south nodes, including both faces of each shared border (heights.py).
@@ -351,11 +368,7 @@ namespace TileLab
             }
             finally
             {
-                owner.AfterWorker(()=>{
-                    input.cover.Dispose();
-                    input.buildings.Dispose();
-                    input.points.Dispose();
-                });
+                owner.AfterWorker(input.ReleaseReaders);
                 if (!transferred)
                 {
                     owner.OnDestroy();

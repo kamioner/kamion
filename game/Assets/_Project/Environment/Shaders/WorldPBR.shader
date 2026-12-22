@@ -173,6 +173,21 @@ Shader "Kamion/World PBR"
 
         // The lab collider already uses this authored profile (KtlRoot.Grade).
         // Scene render meshes are GPU-only. Apply it in all three passes.
+        // Gradient of the same height blend as KtlScenePosition, including
+        // the derivative of smoothstep inside the transition.
+        float3 KtlSceneNormal(float3 p, float3 n)
+        {
+            if (_KtlGrade.w <= 0 || n.y <= 0) return n;
+            float2 q = p.xz - float2(_KtlGrade.x, -1024.0);
+            float d = max(abs(q.x), abs(q.y));
+            if (d >= _KtlGrade.w) return n;
+            float width = _KtlGrade.w - _KtlGrade.z;
+            float t = saturate((d - _KtlGrade.z) / width);
+            float2 axis = abs(q.x) >= abs(q.y) ? float2(sign(q.x),0) : float2(0,sign(q.y));
+            n.xz = n.xz * (t*t*(3-2*t)) - n.y * (p.y-_KtlGrade.y) * axis * (6*t*(1-t)/width);
+            return normalize(n);
+        }
+
         float3 KtlScenePosition(float3 p)
         {
             if (_KtlGrade.w > 0)
@@ -310,7 +325,7 @@ Shader "Kamion/World PBR"
                 VertexPositionInputs p = GetVertexPositionInputs(KtlScenePosition(v.positionOS.xyz));
                 o.positionCS = p.positionCS;
                 o.positionWS = p.positionWS;
-                o.normalWS = TransformObjectToWorldNormal(v.normalOS);
+                o.normalWS = TransformObjectToWorldNormal(KtlSceneNormal(v.positionOS.xyz, v.normalOS));
                 o.fogFactor = KamionFogTau(p.positionWS, p.positionCS.w);
                 o.masks = v.color;
                 o.uv = float4(v.uv0, v.uv1);
@@ -2044,7 +2059,7 @@ Shader "Kamion/World PBR"
                 UNITY_SETUP_INSTANCE_ID(v);
                 V o;
                 float3 pw = TransformObjectToWorld(KtlScenePosition(v.positionOS.xyz));
-                float3 nw = TransformObjectToWorldNormal(v.normalOS);
+                float3 nw = TransformObjectToWorldNormal(KtlSceneNormal(v.positionOS.xyz, v.normalOS));
             #if _CASTING_PUNCTUAL_LIGHT_SHADOW
                 float3 ld = normalize(_LightPosition - pw);
             #else

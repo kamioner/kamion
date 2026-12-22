@@ -9448,3 +9448,5 @@ codex-ktl-q10-odbior-s25 | 15/15 exit=0, raporty i przodkowie main oraz abcb74a0
 Dalej: scripts/cli-jobs/wgpy.cmd artifacts/codex-ktl-q10-odbior-s25/stage.py
 codex-ktl-q10-odbior-s25 | Migawka Q9 z bieżącego F: 4036/4036, 67/67 nowych, 0 błędów. SHA256 2d5dbbe8fa857088789f3f5de87ce2afa9f7eaa6c23436a1728e389181d1c1b9. Własne kopie skryptów Q9.
 Dalej: pwsh artifacts/codex-ktl-q10-odbior-s25/compile.ps1
+codex-ktl-q10-odbior-s25 | Roslyn player/editor i testy Q10 OK po poprawkach kompilacji wody i dróg. N1–4, N5 etapowanie kolizji, N6, N8–9, testy narożnika, miedzy i LOD. N5 czas i N7 transform do weryfikacji.
+Dalej: scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py

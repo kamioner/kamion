@@ -9,6 +9,30 @@ namespace Game.Tests
     public sealed class KtlFactoryTests
     {
         [Test]
+        public void MarginFadesSymmetricallyIntoAllCuts()
+        {
+            var method=Type.GetType("TileLab.KtlMargins, TileLab",true).GetMethod("EdgeWeight");
+            for(int i=0;i<3;i++)
+                foreach(var index in new[]{1024*12+i,1024*13-1-i,1024*i+12,1024*(1023-i)+12})
+                    Assert.AreEqual(i*.5f,method.Invoke(null,new object[]{index}));
+        }
+
+        [Test]
+        public void VerticalCornerFillsOnlyMissingHorizontalSamples()
+        {
+            var type=Type.GetType("TileLab.KtlRoot+CoverBorder, TileLab",true);
+            var border=Activator.CreateInstance(type,true);
+            var edge=(UnityEngine.Color32[])type.GetField("edge",System.Reflection.BindingFlags.NonPublic |
+                System.Reflection.BindingFlags.Instance).GetValue(border);
+            var pixels=new UnityEngine.Color32[1024*1024];
+            edge[2048]=new UnityEngine.Color32(1,2,3,255);
+            edge[3072]=edge[2048];
+            edge[1023]=new UnityEngine.Color32(4,5,6,255);
+            type.GetMethod("Publish").Invoke(border,new object[]{pixels});
+            Assert.AreEqual(edge[2048],pixels[0]);
+            Assert.AreEqual(edge[1023],pixels[1023]);
+        }
+        [Test]
         public void GroundWeightsAreBoundedAndMonotone()
         {
             Assert.AreEqual(1f,KtlProbeMethods.Call<float>("SceneWeight",-1));

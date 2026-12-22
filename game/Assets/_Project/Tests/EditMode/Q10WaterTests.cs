@@ -163,7 +163,7 @@ namespace Game.Tests
         }
 
         [Test]
-        public void NeighborTilesShare identicalShoreOnSeam()
+        public void NeighborTilesShareIdenticalShoreOnSeam()
         {
             // Pond clipped by the north border of the south tile and the south border of the north tile.
             var south = new KtlWater();
