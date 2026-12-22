@@ -55,7 +55,17 @@ def _quantized_ring(ring):
 def _repair_snapped(snapped, orig_area, expected_holes):
     """Repair only micro-slivers/spikes introduced by 4 cm grid quantization."""
     fixed = snapped.buffer(0)
-    if fixed.is_empty or fixed.geom_type != "Polygon" or len(fixed.interiors) != expected_holes:
+    if fixed.is_empty:
+        return None
+    reason = "buffer0"
+    if fixed.geom_type == "MultiPolygon":
+        parts = sorted(fixed.geoms, key=lambda g: g.area, reverse=True)
+        dropped = sum(p.area for p in parts[1:])
+        if orig_area <= 0 or dropped / orig_area >= 0.01:
+            return None
+        fixed = parts[0]
+        reason = "pinched_multipolygon"
+    if fixed.geom_type != "Polygon" or len(fixed.interiors) != expected_holes:
         return None
     if orig_area <= 0 or abs(fixed.area - orig_area) / orig_area >= 0.01:
         return None
@@ -69,7 +79,7 @@ def _repair_snapped(snapped, orig_area, expected_holes):
             or len(repaired.interiors) != expected_holes
             or abs(repaired.area - orig_area) / orig_area >= 0.01):
         return None
-    return rings, repaired
+    return rings, repaired, reason
 
 
 def _encode(key, props, rings, context, base_cm):
@@ -94,12 +104,28 @@ def _encode(key, props, rings, context, base_cm):
     return data, wide
 
 
-def export(features, bbox, base_cm):
+def _record_rejection(rejected, key, owner, reason, before_m2, props):
+    if rejected is None:
+        raise ValueError(f"{reason} {key}")
+    rejected.append(dict(
+        id=key[0],
+        part=key[1],
+        owner=owner,
+        reason=reason,
+        before_m2=before_m2,
+        footprint_source=props.get("footprint_source"),
+        height_source=props.get("height_source"),
+    ))
+
+
+def export(features, bbox, base_cm, rejected=None):
     """Return (raw bytes, audit rows). Count only owners in area totals.
 
     Grid origins must be aligned to 4 cm for identical world samples.
     Ownership uses the original bounding box midpoint. Keep crossing shapes
-    whole for context. Reject damaged topology instead of filling courtyards.
+    whole for context. Repair only <1% spike/sliver artifacts from 4 cm
+    quantization; when ``rejected`` is a list, record unrecoverable records
+    there instead of raising so one damaged footprint cannot abort a batch.
     """
     west, south, east, north = bbox
     tile = box(*bbox)
@@ -111,37 +137,50 @@ def export(features, bbox, base_cm):
     seen = set()
     for feature in sorted(features, key=lambda f: str(f["id"])):
         props = feature["properties"]
+        fid = str(feature["id"])
         geom = shape(feature["geometry"])
         if geom.geom_type not in ("Polygon", "MultiPolygon") or geom.is_empty:
-            raise ValueError(feature["id"])
+            _record_rejection(rejected, (fid, 0), None, "invalid geometry",
+                              float(getattr(geom, "area", 0.0)), props)
+            continue
         for part, poly in enumerate(getattr(geom, "geoms", (geom,))):
-            key = (str(feature["id"]), part)
-            if key in seen or not poly.is_valid:
-                raise ValueError(f"duplicate or invalid footprint {key}")
-            seen.add(key)
+            key = (fid, part)
             a, b, c, d = poly.bounds
             owner = west <= (a + c) / 2 < east and south <= (b + d) / 2 < north
+            if key in seen:
+                _record_rejection(rejected, key, owner, "duplicate footprint", poly.area, props)
+                continue
+            seen.add(key)
+            if not poly.is_valid:
+                _record_rejection(rejected, key, owner, "invalid footprint", poly.area, props)
+                continue
             if not owner and not tile.intersects(poly):
                 continue
             poly = orient(poly, sign=1)
             rings = [_ring(r, sw) for r in (poly.exterior, *poly.interiors)]
             if any(len(r) < 3 for r in rings):
-                raise ValueError(f"collapsed ring {key}")
+                _record_rejection(rejected, key, owner, "collapsed ring", poly.area, props)
+                continue
             snapped = Polygon(rings[0], rings[1:])
+            repaired_reason = None
             if (not snapped.is_valid or not snapped.exterior.is_ccw
                     or any(r.is_ccw for r in snapped.interiors)):
                 repaired = _repair_snapped(snapped, poly.area * 625, len(poly.interiors))
                 if repaired is None:
-                    raise ValueError(f"invalid quantized footprint {key}")
-                rings, snapped = repaired
+                    _record_rejection(rejected, key, owner, "invalid quantized footprint", poly.area, props)
+                    continue
+                rings, snapped, repaired_reason = repaired
             record, wide = _encode(key, props, rings, not owner, base_cm)
             data.extend(record)
-            audit.append(dict(id=key[0], part=part, owner=owner, wide=wide,
-                              holes=len(rings)-1, before_m2=poly.area,
-                              after_m2=snapped.area / 625, size=len(record),
-                              footprint_source=props.get("footprint_source"),
-                              height_source=props.get("height_source"),
-                              fallback_height=props.get("height_source") not in LOD_SOURCES,
-                              missing=[k for k in (*HEIGHTS, "roof_type_lod2")
-                                       if _missing(props, k)]))
+            row = dict(id=key[0], part=part, owner=owner, wide=wide,
+                       holes=len(rings)-1, before_m2=poly.area,
+                       after_m2=snapped.area / 625, size=len(record),
+                       footprint_source=props.get("footprint_source"),
+                       height_source=props.get("height_source"),
+                       fallback_height=props.get("height_source") not in LOD_SOURCES,
+                       missing=[k for k in (*HEIGHTS, "roof_type_lod2")
+                                if _missing(props, k)])
+            if repaired_reason is not None:
+                row["repaired"] = repaired_reason
+            audit.append(row)
     return pack("<I", len(audit)) + data, audit

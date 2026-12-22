@@ -420,7 +420,18 @@ def export_tile(tile: str, gap_fill=None) -> tuple[bytes, dict]:
         allowed = country.buffer(200)
         roads = [dict(rec, geometry=rec["geometry"].intersection(allowed)) for rec in roads]
     graph_raw, graph_n = seam.pack_graph(roads, bbox)
-    house_raw, house_audit = footprints.export(building_features(buildings, bbox), bbox, base_cm)
+    rejected_buildings = []
+    house_raw, house_audit = footprints.export(
+        building_features(buildings, bbox), bbox, base_cm, rejected=rejected_buildings
+    )
+    repaired_buildings = [
+        {k: row[k] for k in ("id", "part", "owner", "repaired", "before_m2", "after_m2")}
+        for row in house_audit if "repaired" in row
+    ]
+    for row in repaired_buildings:
+        print(f"REPAIRED {tile} {json.dumps(row, ensure_ascii=False)}", flush=True)
+    for row in rejected_buildings:
+        print(f"REJECTED {tile} {json.dumps(row, ensure_ascii=False)}", flush=True)
     cover_raw, cover_n = parcels.pack_parcels(bbox, cover_masks(bbox, grass, forest, water))
     fine = road_fine(bbox, roads)
     sw_cm = (int(round(bbox[0] * 100)), int(round(bbox[1] * 100)))
@@ -439,6 +450,10 @@ def export_tile(tile: str, gap_fill=None) -> tuple[bytes, dict]:
         "points": len(point_rows),
         "nmt_bytes": len(nmt_raw),
     }
+    if repaired_buildings:
+        counts["repaired_buildings"] = len(repaired_buildings)
+    if rejected_buildings:
+        counts["rejected_buildings"] = len(rejected_buildings)
     if seam_report:
         counts["seam"] = seam_report
     index_raw, index_n = pack_index(tile, bbox, info, counts)
@@ -474,6 +489,10 @@ def export_tile(tile: str, gap_fill=None) -> tuple[bytes, dict]:
         "base_cm": base_cm,
         "generator": GENERATOR_VERSION,
     }
+    if repaired_buildings:
+        report["repaired_buildings"] = repaired_buildings
+    if rejected_buildings:
+        report["rejected_buildings"] = rejected_buildings
     if gap_fill:
         report["nmt_fill"] = repairs
     return blob, report
@@ -541,11 +560,19 @@ def write_manifest(out: Path, reports: list[dict]):
 def publish(out, reports):
     # Same lock as retry_s25.py on the shared Windows archive.
     with (out / ".ktl2-manifest.lock").open("a+b") as lock:
+        locked = False
         if sys.platform == "win32":
             import msvcrt
             lock.seek(0)
             msvcrt.locking(lock.fileno(), msvcrt.LK_LOCK, 1)
-        write_manifest(out, reports)
+            locked = True
+        try:
+            write_manifest(out, reports)
+        finally:
+            if locked:
+                import msvcrt
+                lock.seek(0)
+                msvcrt.locking(lock.fileno(), msvcrt.LK_UNLCK, 1)
 
 
 def ready_tiles(limit=None):
@@ -568,6 +595,7 @@ def main(argv=None):
     parser.add_argument("--tiles")
     parser.add_argument("--list-file", type=Path)
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    parser.add_argument("--skip-existing", action="store_true", help="never overwrite existing <tile>.ktl files")
     parser.add_argument("--fill-gaps", action="store_true", help="ADR 0960 + marked regional S25 interpolation")
     parser.add_argument("--prg", type=Path, help="PRG A00 EPSG:2180")
     args = parser.parse_args(argv)
@@ -618,6 +646,9 @@ def main(argv=None):
     ready_boxes = []
     pending = []
     for tile in tiles:
+        if args.skip_existing and (args.out / f"{tile}.ktl").exists():
+            print(f"SKIP_EXISTING {tile}", flush=True)
+            continue
         info = availability(tile, True) if args.fill_gaps else availability(tile)
         if not info["ready"]:
             blocked.append(info)
@@ -632,35 +663,38 @@ def main(argv=None):
             from ktl.gaps import GapFill
             gap_fill = GapFill(args.prg, nmt_index(), (RAW_GUGIK, *EXTRA_NMT_ROOTS))
             gap_fill.index_osm(layers)
-    for tile in pending:
-        started = time.perf_counter()
-        try:
-            blob, report = export_tile(tile, gap_fill) if gap_fill else export_tile(tile)
-        except (ValueError, RuntimeError, FileNotFoundError) as exc:
-            if not gap_fill:
-                raise
-            blocked.append({"tile": tile, "reasons": [str(exc)]})
-            print(f"BLOCKED {tile} {exc}", flush=True)
-            continue
-        target = args.out / f"{tile}.ktl"
-        tmp = target.with_suffix(".ktl.tmp")
-        tmp.write_bytes(blob)
-        tmp.replace(target)
-        report["seconds"] = round(time.perf_counter() - started, 3)
-        reports.append(report)
-        print(f"OK {tile} {report['bytes']} B {report['sha256']} {report['seconds']} s", flush=True)
-        if gap_fill and len(reports) % 20 == 0:
-            publish(args.out, reports[-20:])
-    if gap_fill:
-        if len(reports) % 20:
-            publish(args.out, reports[len(reports)//20*20:])
-        if reports:
-            from ktl.gaps import stitch
-            changed = stitch(args.out, reports)
-            if changed:
-                publish(args.out, changed)
-    elif reports:
-        publish(args.out, reports)
+    published = 0
+    try:
+        for tile in pending:
+            if args.skip_existing and (args.out / f"{tile}.ktl").exists():
+                print(f"SKIP_EXISTING {tile}", flush=True)
+                continue
+            started = time.perf_counter()
+            try:
+                blob, report = export_tile(tile, gap_fill) if gap_fill else export_tile(tile)
+            except (ValueError, RuntimeError, FileNotFoundError) as exc:
+                blocked.append({"tile": tile, "reasons": [str(exc)]})
+                print(f"BLOCKED {tile} {exc}", flush=True)
+                continue
+            target = args.out / f"{tile}.ktl"
+            tmp = target.with_suffix(".ktl.tmp")
+            tmp.write_bytes(blob)
+            tmp.replace(target)
+            report["seconds"] = round(time.perf_counter() - started, 3)
+            reports.append(report)
+            print(f"OK {tile} {report['bytes']} B {report['sha256']} {report['seconds']} s", flush=True)
+            if len(reports) - published >= 20:
+                publish(args.out, reports[published:])
+                published = len(reports)
+    finally:
+        if len(reports) > published:
+            publish(args.out, reports[published:])
+            published = len(reports)
+    if gap_fill and reports:
+        from ktl.gaps import stitch
+        changed = stitch(args.out, reports)
+        if changed:
+            publish(args.out, changed)
     errors = validate_export(args.out, args.out / "manifest.json", tiles) if reports else []
     summary = {
         "exported": len(reports),

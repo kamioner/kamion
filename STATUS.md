@@ -1,3 +1,11 @@
+## helium-ktl-luki-naprawa-s25 · Domknięcie 100 brakujących plików .ktl etapu 3
+
+- WIP krok 1–2: Potwierdzono stan archiwum `F:\kamion-archiwum\ktl-podlasie`: **4036 `.ktl` na dysku**, **4034 wpisy w `manifest.json`**, brakujące w manifeście dokładnie `podlaskie-115-072` i `podlaskie-115-073` (oba przechodzą `schema.decode`, `gen=2`, `lib=1`, `IDX1` spójne); 100 luk nie ma ani na dysku, ani w manifeście (`nodata=0` dla wszystkich 100, **6 kafli wymaga dodatkowych arkuszy z `extra.json`**: `113-086`, `115-085`, `115-103`, `115-112`, `116-096`, `116-110`).
+- Potwierdzono 7 niepowodzeń `footprints.export` na 6 kaflach z `luki-blad-footprints.txt`: **1 realny budynek 238,39 m²** (`podlaskie-112-086`, `b448c83b-...`, iglica szer. ~1 cm → `MultiPolygon` `238,024 + 0,1104 m²` po kwantyzacji 4 cm) + **6 mikro-szczelin `0,0019–0,0677 m²`** (`collapsed ring` / `invalid quantized footprint`).
+- Naprawiono u źródła `tools/worldgen/ktl/footprints.py` (naprawa `pinched_multipolygon` przy < 1% odrzuconych części; opcjonalna lista `rejected` z pełnym raportem zamiast przerywania partii, tryb ścisły nadal podnosi `ValueError`), `tools/worldgen/ktl/export_batch.py` (raportowanie `REPAIRED`/`REJECTED` do logu i manifestu, `continue` zamiast `raise` dla błędu jednego kafla, okresowy `publish` z `finally`, `--skip-existing`, zwalnianie locka w `finally`).
+- Testy: `test_ktl2.py` + `test_ktl_footprints.py` → **5 passed in 1.07s**.
+- Następny krok: wyeksportować 100 brakujących kafli (z `extra.json` i `--skip-existing`) do `F:\kamion-archiwum\ktl-podlasie`, dopisać `115-072`/`115-073` do `manifest.json` bez nadpisywania plików, zweryfikować `schema.decode` + manifest + testy budżetowe GIS.
+
 ## helium-przeglad-q9-kod-s25 · Niezależny przegląd kodu fali q9 (q9-10, q9-14, q9-16)
 
 - Przeczytano `CLAUDE.md`, `docs/owner/AGENT-RULES.md`, `docs/06_GRAFIKA_ANTI_AI_SLOP.md`, `docs/ktl-q10/01.md` (`B-01..B-09`) oraz raporty `codex-ktl-q10-plan-s25`, `codex-ktl-q9-10-s25`, `codex-ktl-q9-14-s25` i `task.md` z `codex-ktl-q9-16-s25`.
