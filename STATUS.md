@@ -9260,3 +9260,5 @@ Bojary HOLD: poza trasą w244216847 i w1091322731 na zachodnim brzegu. R16 zgodn
 Następnie: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-kafle-przebudowa12-s25\run.ps1 podlaskie-093-056
 podlaskie-093-056 High 2021997 -> 2021993, Low 473315 -> 473315, drogi 0 -> 0, szwy FAIL 1 -> 0, HOLD=False.
 Nastepnie: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-kafle-przebudowa12-s25\run.ps1 podlaskie-093-057
+podlaskie-093-057 High 2011797 -> 2011760, Low 415399 -> 415518, drogi 0 -> 0, szwy FAIL 1 -> 0, HOLD=False.
+Nastepnie: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-kafle-przebudowa12-s25\run.ps1 podlaskie-103-151
