@@ -9436,3 +9436,6 @@ Następny krok po zajęciu heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\
 
 Prywatny build DW669. route_asphalt 26 stacji, C/L/R 17/16/19 → 0/0/0 m, szwy ramion PASS. Budżety i regresja 81 PASS. Grok wykluczył pozostałe luki osi.
 Następny krok: Get-Content scripts/import-region.ps1 | Select-Object -Skip 48 -First 65
+
+High clear/overcast przed i po obejrzane. Trzy boki C/L/R bez luk, uskoki 27 → 0. Unity QA w izolacji bez trzech wadliwych testów Q10. Pełny przejazd UNVERIFIED.
+Następny krok lidera po zajęciu heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tests/gis/route_asphalt.py --proof-w646816248 (po integracji Helium i regeneracji DW669).
