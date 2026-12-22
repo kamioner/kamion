@@ -150,9 +150,16 @@ namespace Game.Tests
         [UnityTest]
         public IEnumerator WorldC_LaneClearance()
         {
-            if (!Application.CanStreamedLevelBeLoaded(GameBootstrap.WorldCSceneName))
+            if (Application.CanStreamedLevelBeLoaded(GameBootstrap.WorldCSceneName))
+                SceneManager.LoadScene(GameBootstrap.WorldCSceneName, LoadSceneMode.Single);
+#if UNITY_EDITOR
+            else if (System.IO.File.Exists("Assets/_Generated/World/bialystok-industrial-c/WorldC.unity"))
+                yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(
+                    "Assets/_Generated/World/bialystok-industrial-c/WorldC.unity",
+                    new LoadSceneParameters(LoadSceneMode.Single));
+#endif
+            else
                 Assert.Inconclusive("UNVERIFIED B-008: brak importu WorldC.");
-            SceneManager.LoadScene(GameBootstrap.WorldCSceneName, LoadSceneMode.Single);
             yield return null;
             yield return null;
             Physics.SyncTransforms();
