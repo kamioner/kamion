@@ -9464,3 +9464,7 @@ Następny krok (lider): zlecić naprawę ZC00-B (TruckAudioController.cs — pod
 ## codex-dzwieki-cisza-s25
 caf0131605 już w HEAD, dodano dwie próby PlayMode
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-dzwieki-cisza-s25
+
+## codex-dzwieki-cisza-s25
+PlayMode przed 0/2, oba volume=0, High 2 PNG. Przywrócono caf0131605
+Następny krok: rg BindUnderpasses game/Assets/_Project
