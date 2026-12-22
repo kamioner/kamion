@@ -9545,3 +9545,6 @@ Następny krok — git diff main codex-petla-odbior3-s25 -- Data/Regions/dw669-w
 ## codex-kontakt-plac-s25 — weryfikacja
 Win64 kompilacja OK, Petla03/06 z eksportem 4/4, budżety 77/77.
 Dalej: git apply --check C:\Users\matma\Documents\Claude\kamion\artifacts\codex-petla-odbior3-s25\replay.diff
+
+DW669 import 64 Low+High, 0 różnic SHA. PlayMode z profil23 i drive27 odtwarza postój (254.686,-444.674), brak HIT, poślizg lewego napędu 0.9997.
+Dalej pod heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter KontaktDW
