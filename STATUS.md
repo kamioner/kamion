@@ -9565,3 +9565,6 @@ Następnie `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64`
 
 QA WorldC High clear i overcast 138 par, 35 identycznych SHA, podgląd qa.png
 Następnie `pwsh scripts/build-windows.ps1 -Regions bialystok-maczka`
+
+Build wymaga też sceny bazowej Maczki. Powtórny import Low+High OK
+Następnie `pwsh scripts/build-windows.ps1 -Regions bialystok-maczka`
