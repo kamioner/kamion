@@ -94,13 +94,20 @@ namespace Game.UI.Navigation
                 packaged = true;
                 if (!positioned || !job.AtPickup(region, x, y)) continue;
                 atPickup = true;
-                if (preset == job.cargoPreset) eligible.Add(job);
+                if (CanLoadOfferPreset(preset, job.cargoPreset)) eligible.Add(job);
             }
             if (!packaged) return NavText.CargoAbsent;
             if (!positioned) return NavText.CargoWaiting;
             if (!atPickup) return NavText.CargoOutside;
             return eligible.Count == 0 ? NavText.CargoWrongRig : NavText.CargoOfferSearch;
         }
+
+        /// <summary>Coupled standard trailers (Empty/Cargo24t/Gross40t) can be loaded/reloaded at pickup for loadable offers.</summary>
+        public static bool CanLoadOfferPreset(string currentPreset, string requiredPreset) =>
+            !string.IsNullOrEmpty(currentPreset) &&
+            (currentPreset == requiredPreset ||
+             ((requiredPreset == "Cargo24t" || requiredPreset == "Gross40t") &&
+              (currentPreset == "Empty" || currentPreset == "Cargo24t" || currentPreset == "Gross40t")));
     }
 
     [Serializable]
@@ -130,11 +137,11 @@ namespace Game.UI.Navigation
         static bool Positive(double value) => value > 0 && !double.IsInfinity(value);
 
         // DeliveryAvailable checks scene coverage. Require settlement and manoeuvre
-        // data at offer scan time, preserving older catalog entries without these fields.
+        // data at offer scan time for every delivery offer.
         internal bool ValidDeliveryTerms()
         {
-            if (!string.Equals(id, "dw669-palety", StringComparison.OrdinalIgnoreCase)) return true;
-            return cargoPreset == "Cargo24t" && grossKg > 24000 && grossKg <= maxGrossKg &&
+            return (cargoPreset == "Cargo24t" || cargoPreset == "Gross40t") &&
+                grossKg > 24000 && grossKg <= maxGrossKg &&
                 agreedGrosz > 0 && !string.IsNullOrWhiteSpace(companyId) && !string.IsNullOrWhiteSpace(gateId) &&
                 Positive(pickupX) && Positive(pickupY) && Positive(pickupRadiusM) &&
                 Positive(goalX) && Positive(goalY) && Positive(dockX) && Positive(dockY) &&
@@ -353,6 +360,10 @@ namespace Game.UI.Navigation
             // Fall back to the original lookup for backtracking and strict cargo trips.
             if (m_From + 1 < Legs.Length && Legs[m_From + 1].RegionId == regionId)
                 Current = m_From + 1;
+            else if (m_From > 0 && Legs[m_From - 1].RegionId == regionId)
+                Current = m_From - 1;
+            else if (m_From >= 0 && m_From < Legs.Length && Legs[m_From].RegionId == regionId)
+                Current = m_From;
             else
             {
                 Current = Strict ? -1 : IndexOf(regionId, m_From);

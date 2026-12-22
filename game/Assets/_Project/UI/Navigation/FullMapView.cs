@@ -105,7 +105,8 @@ namespace Game.UI.Navigation
             SyncDispatch();
             m_Dispatch.Select(null);
             DrawMap(Skins.SkinCatalog.Current);
-            m_Board = new Skins.DispatchBoard(m_Dispatch, ReturnToMap, m_Canvas?.Texture, m_Nav, OfferTerms);
+            m_Board = new Skins.DispatchBoard(m_Dispatch, ReturnToMap, m_Canvas?.Texture, m_Nav, OfferTerms,
+                m_Nav.AbandonCargo, () => m_Nav.ActiveCargoId);
             GetComponent<GraphicRaycaster>().enabled = false;
             m_UiCanvas.enabled = false;
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
@@ -549,7 +550,8 @@ namespace Game.UI.Navigation
             k |= m_Nav.Path != null && m_Nav.Path.HasRoute ? 2 : 0;
             k |= (int)m_Nav.LastStatus << 2;
             return k ^ (m_Nav.Path != null ? m_Nav.Path.Version << 8 : 0) ^ (m_Nav.Pin.GetHashCode() << 3) ^
-                (m_Nav.TripNotice?.GetHashCode() ?? 0) ^ (m_Nav.CargoOfferStatus?.GetHashCode() ?? 0);
+                (m_Nav.TripNotice?.GetHashCode() ?? 0) ^ (m_Nav.CargoOfferStatus?.GetHashCode() ?? 0) ^
+                (m_Nav.ActiveCargoId?.GetHashCode() ?? 0);
         }
 
         /// <summary>Bottom panel text and buttons for the current state; panel width fits the safe area.</summary>
@@ -608,6 +610,19 @@ namespace Game.UI.Navigation
                 else if (st == PlanStatus.AlreadyThere) sub = NavText.AlreadyThere;
                 pl = NavText.PlanRoute; m_PrimaryAction = PlanRoute;
                 sl = NavText.ClearPin; m_SecondaryAction = ClearRoute;
+            }
+            bool activeCargoRoute = !string.IsNullOrEmpty(m_Nav.ActiveCargoId) && m_Nav.RestoreCargoRoute != null &&
+                (m_Nav.Trip == null || !m_Nav.Trip.Strict);
+            if (activeCargoRoute)
+            {
+                if (pl == null) { pl = NavText.RestoreCargoRoute; m_PrimaryAction = () => { m_Nav.RestoreCargoRoute?.Invoke(); m_StateKey = int.MinValue; m_Dirty = true; }; }
+                else if (sl == null) { sl = NavText.RestoreCargoRoute; m_SecondaryAction = () => { m_Nav.RestoreCargoRoute?.Invoke(); m_StateKey = int.MinValue; m_Dirty = true; }; }
+            }
+            else if (m_Nav.Trip != null && m_Nav.Trip.Strict && m_SecondaryAction == ClearRoute)
+            {
+                // Do not let "Clear route" wipe the active delivery GPS line and strand the job (P0-2).
+                sl = null;
+                m_SecondaryAction = null;
             }
             m_Title.text = title;
             if (m_ShowTripProgress) RefreshTripProgress(force: true);

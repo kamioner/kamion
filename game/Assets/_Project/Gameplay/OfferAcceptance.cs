@@ -42,9 +42,9 @@ namespace Game.Gameplay
             Cancel();
             Profile = store?.Active;
             Active = flow;
-            bool paid = flow.Current == DeliveryFlow.Stage.Unloaded;
-            TrailerId = paid ? null : trailerId;
-            CargoPreset = paid ? null : preset;
+            bool done = flow.Current == DeliveryFlow.Stage.Unloaded || flow.Current == DeliveryFlow.Stage.Abandoned;
+            TrailerId = done ? null : trailerId;
+            CargoPreset = done ? null : preset;
         }
 
         public void Cancel() => pendingTrailerId = null;
@@ -53,7 +53,7 @@ namespace Game.Gameplay
         {
             if (string.IsNullOrWhiteSpace(pendingTrailerId) || pendingTrailerId != trailerId ||
                 string.IsNullOrWhiteSpace(definitionId) || string.IsNullOrWhiteSpace(cargoPreset) ||
-                (Active != null && Active.Current != DeliveryFlow.Stage.Unloaded))
+                (Active != null && Active.Current != DeliveryFlow.Stage.Unloaded && Active.Current != DeliveryFlow.Stage.Abandoned))
                 return false;
 
             // Keep the attempt available if the profile is temporarily locked.
@@ -69,6 +69,13 @@ namespace Game.Gameplay
             TrailerId = trailerId;
             CargoPreset = cargoPreset;
             return true;
+        }
+
+        public void MarkAbandoned()
+        {
+            Cancel();
+            TrailerId = null;
+            CargoPreset = null;
         }
     }
 }

@@ -312,7 +312,10 @@ namespace Game.Tests
             follower.Step(streamer);
             var job = new NavTripData
             {
-                id = offerId, label = "Przewóz testowy", agreedGrosz = 10000, surveyAccepted = true, cargoPreset = CargoPreset.Empty.ToString(),
+                id = offerId, label = "Przewóz testowy", agreedGrosz = 10000, surveyAccepted = true, cargoPreset = CargoPreset.Cargo24t.ToString(),
+                companyId = "test-company", gateId = "1", grossKg = 38500, maxGrossKg = 40000,
+                dockX = tile.anchorX + goal.x, dockY = tile.anchorY + goal.y,
+                dockWidthM = 4.0, dockLengthM = 17.0, dockYawMeasured = true,
                 tiles = new[] { region }, goalTile = region, pickupRadiusM = 5,
                 pickupX = tile.anchorX + pickup.x, pickupY = tile.anchorY + pickup.y,
                 goalX = tile.anchorX + goal.x, goalY = tile.anchorY + goal.y,
@@ -364,8 +367,9 @@ namespace Game.Tests
             replacement.Initialize(vehicleData, CargoPreset.Cargo24t, truck.Model.MassProps.Mass);
             replacement.enabled = false;
             replacement.Body.isKinematic = true;
-            truck.ConnectTrailer(replacement, true);
-            Assert.IsTrue(truck.Coupled);
+            // Standard coupled trailers can reload at pickup (P0-1); an uncoupled tractor is rejected.
+            truck.ConnectTrailer(replacement, false);
+            Assert.IsFalse(truck.Coupled);
             full.Open();
             CollectionAssert.AreEqual(ordinary, nav.TripIds);
             Assert.AreEqual(NavText.CargoWrongRig, OfferText());

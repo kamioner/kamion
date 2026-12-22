@@ -11,7 +11,7 @@ namespace Game.Gameplay
             if (snapshot == null) throw new ArgumentNullException(nameof(snapshot));
 
             return snapshot.Deliveries
-                .Where(delivery => !delivery.Payment.HasValue)
+                .Where(delivery => !delivery.Payment.HasValue && !delivery.IsAbandoned)
                 .ToLookup(delivery => delivery.DefinitionId, delivery => delivery.Id, StringComparer.Ordinal);
         }
     }

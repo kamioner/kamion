@@ -21,6 +21,16 @@ namespace Game.Core
         /// <summary>Number of shifts since the process started (diagnostics, tests).</summary>
         public static int ShiftCount { get; private set; }
 
+#if UNITY_5_3_OR_NEWER
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics()
+        {
+            Moved = null;
+            TotalOffset = Vector3.zero;
+            ShiftCount = 0;
+        }
+#endif
+
         /// <summary>Called by the shifter after it moved the scene; never call it without moving the scene.</summary>
         public static void Notify(Vector3 offset)
         {

@@ -52,7 +52,7 @@ namespace Game.Gameplay
             static bool HasPending(CompanyProfile profile)
             {
                 foreach (var delivery in profile.ReadDeliveries().Deliveries)
-                    if (!delivery.Payment.HasValue) return true;
+                    if (!delivery.Payment.HasValue && !delivery.IsAbandoned) return true;
                 return false;
             }
 
@@ -88,6 +88,19 @@ namespace Game.Gameplay
                 // Persist the guard first. After a crash the ledger decides whether it still applies.
                 File.WriteAllText(DispatchMarker(scanned), string.Empty);
                 id = Accept(definitionId, opening).DeliveryId;
+                return true;
+            }
+
+            internal bool TryAbandon(CompanyProfile profile, Guid deliveryId, out DeliveryLedger.Result result)
+            {
+                result = DeliveryLedger.Result.UnknownDelivery;
+                if (profile == null || profile != Active ||
+                    File.ReadAllText(Selection) != profile.Id.ToString("N"))
+                    return false;
+                result = profile.Ledger.Abandon(deliveryId);
+                if (result != DeliveryLedger.Result.Abandoned) return false;
+                var marker = DispatchMarker(profile);
+                if (File.Exists(marker) && !HasPending(profile)) File.Delete(marker);
                 return true;
             }
 

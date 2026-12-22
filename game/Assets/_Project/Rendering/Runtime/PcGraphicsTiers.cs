@@ -62,6 +62,17 @@ namespace Game.Rendering
         /// <summary>Raised after a PC tier was applied (desktop / preview only).</summary>
         public static event Action<PcTier> Changed;
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics()
+        {
+            // Keep s_EditorRestore intact so RestoreEditorState() can still revert editor preview edits.
+            Changed = null;
+            s_HasCurrent = false;
+            s_Current = PcTier.High;
+            s_ArgOff = -1;
+            s_Assets.Clear();
+        }
+
         public static PcTierSettings Settings(PcTier tier) => PcTierTable.Get(tier);
 
         /// <summary>First-launch tier for this hardware (pure; ADR 0269 §detekcja).</summary>

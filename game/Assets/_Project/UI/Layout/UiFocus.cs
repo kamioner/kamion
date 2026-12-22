@@ -117,6 +117,9 @@ namespace Game.UI.Layout
         struct Owner { public Component Root; public GameObject First; }
         static readonly List<Owner> s_Owners = new List<Owner>(4);
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics() => s_Owners.Clear();
+
         /// <summary>A menu / panel opened: it owns the pad / keyboard focus until <see cref="Pop"/>.</summary>
         public static void Push(Component root, GameObject first, bool select)
         {

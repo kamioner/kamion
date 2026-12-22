@@ -1,7 +1,7 @@
 overrides:
   - id: dk19-07-f964-roof
     target: {building: "bdot:2C9A9AB3-F964-0F0D-E053-CA2BA8C04DCD"}
-    sources: ["BDOT10k 2002", "LoD2 2017", "ADR 1070"]
+    sources: ["BDOT10k 2002", "LoD2 2017", "ADR 1074"]
     reason: >-
       WORKING_VALUE. Dach wieloskrzydłowy powoduje GEOS TopologyException
       w roofs._domains przy lokalnym X -920.3224, Z -982.2299.

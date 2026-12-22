@@ -5,8 +5,8 @@ namespace Game.Gameplay
     /// <summary>One instance per acceptance. Use the GUID returned by DeliveryLedger.Accept.</summary>
     public sealed class DeliveryFlow
     {
-        public enum Stage { AwaitingCoupling, Driving, AtDock, Unloaded }
-        public enum Event { Coupled, Detached, DockReached, UnloadConfirmed }
+        public enum Stage { AwaitingCoupling, Driving, AtDock, Unloaded, Abandoned }
+        public enum Event { Coupled, Detached, DockReached, UnloadConfirmed, Abandoned }
 
         public Guid DeliveryId { get; }
         public string DefinitionId { get; }
@@ -57,7 +57,7 @@ namespace Game.Gameplay
 
         bool TryObserve(Guid deliveryId, long sequence)
         {
-            if (deliveryId != DeliveryId || sequence <= lastSequence || Current == Stage.Unloaded)
+            if (deliveryId != DeliveryId || sequence <= lastSequence || Current == Stage.Unloaded || Current == Stage.Abandoned)
                 return false;
 
             // Consume even premature observations so replay cannot unlock a later stage.
@@ -80,6 +80,9 @@ namespace Game.Gameplay
                     return true;
                 case Event.UnloadConfirmed when Current == Stage.AtDock:
                     Current = Stage.Unloaded;
+                    return true;
+                case Event.Abandoned when Current != Stage.Unloaded && Current != Stage.Abandoned:
+                    Current = Stage.Abandoned;
                     return true;
                 default:
                     return false;

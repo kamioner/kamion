@@ -1,3 +1,17 @@
+## helium-petla-naprawa-s25 · Naprawa blokad grywalnej pętli przed buildem #13
+
+- Baza: `384f102872` (gałąź `helium-petla-naprawa-s25`), bez Unity / `build_world`, bez zmian w `ProjectSettings/`, `Packages/`, `.asmdef`, KTL, `HANDOVER.md` ani `cargo_trips.authored.json`.
+- Naprawiono P0-1 (`CanLoadOfferPreset` w `NavTrip.cs` + `NavStreamFollower.cs`, planowanie na masie załadowanej `job.grossKg`), P0-2 (`DeliveryLedger.Abandon` v3 tylko przy porzuconych wierszach, v1/v2 zgodne wstecz, `DeliveryReceipt.Status.Abandoned`, `DeliveryFlow.Stage.Abandoned`, `DeliveryRecovery`, `PendingByRoute`, `FuelExposureOpen`, `CompanyProfile.TryAbandon`, `OfferAcceptance.MarkAbandoned`, `ManifestLoad.ClearAbandoned`, `DeliveryResumeAdapter.Abandon`, 2-krokowe potwierdzenie „Porzuć kurs” w `DispatchBoard`, blokada destrukcyjnego „Wyczyść trasę” i przycisk „Wróć do trasy kursu” w `FullMapView`), P1-1 (`if (m_CargoTrip.Current < 0) return;` w `SaveDelivery` + zachowanie `m_From` w `NavTrip.SetCurrent`), P1-2 (`ActiveManifestSpawn()` w `DrivingLabBootstrap`), P1-3 (`DeliveryResumeAdapter.Restore` odpina sprzęg przy rozpiętym zapisie > 0,5 m; `ReturnToMenu()` wywołuje `SaveNow()`; podpowiedź regionu w `FinishResume`), P1-4 (fallback `job.companyId` / `job.AgreedPln` w `DispatchBoard.ReadOffer`), P1-5 (`ValidDeliveryTerms()` dla wszystkich ofert `Cargo24t|Gross40t` + aktualizacja `NavTripTests.cs`).
+- Testy: `LoopTests` **49/49 PASS** (42 + 7 nowych w `PetlaRepairTests.cs`), `NavRunner.Tests` **208/208 PASS** (200 + 8 nowych w `CargoOffersValidationTests.cs`), `test_build_nav_trips.py` **12/12 PASS**, `test_budget_0221.py` **7/7 PASS**, `test_hero_bridge.py` **15/15 PASS**, `test_typology_0238.py` **34/34 PASS** (71,47 s). Unity EditMode/PlayMode i player Win64 = `UNVERIFIED` (zakaz Unity w zadaniu).
+- Następny krok dla lidera: scalić gałąź `helium-petla-naprawa-s25`, uruchomić testy EditMode/PlayMode (w tym zaktualizowany `NavTripTests.CargoMapUsesTheStartTileAndRechecksPickupOnSelection`) i wykonać checklistę ręczną w buildzie #13 z `artifacts/helium-petla-naprawa-s25/WYNIKI.md`.
+
+## helium-ocena-obrazow-ktl-s25 · Krytyczna ocena wizualna etapu 3 (KTL Q8)
+
+- Krok 1. Przeczytano `CLAUDE.md`, `docs/owner/AGENT-RULES.md`, `docs/06_GRAFIKA_ANTI_AI_SLOP.md` i `artifacts/codex-audyt-helium-s25/WYNIKI.md`. Gałąź `helium-ocena-obrazow-ktl-s25` (`d3dbf97f6c`, czyste drzewo, bez zmian w kodzie i bez Unity/`build_world`).
+- Krok 2. Obejrzano **66/66 PNG** z `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-q8-odbior-s25` (6 arkuszy zbiorczych + 36 `photos/` + 24 `seams/`, warianty `clear` i `overcast`). Werdykt bramki `docs/06` §5: **FAIL**.
+- Krok 3. Zweryfikowano przyczyny w kodzie worktree (`KtlCover.cs`, `KtlRoot.cs`, `KtlSurfaces.cs`, `KtlWater.cs`, `KtlMargins.cs`, `KtlForest.cs`, `KtlPoints.cs`, `Village.cs`, `VillageModules.cs`, `JunctionJobs.cs`, `WorldInstances.cs`, `parcels.py`) i `git diff d54f9a66a8..HEAD` (Q9-10 `bc4d8ac958` i Q9-14 `2cedc849af` scalone jako offline/wizualnie `UNVERIFIED`, Q9-16 w toku). Zapisano `WYNIKI.md` (TOP 12 najgorszych rzeczy) w worktree i w `C:\Users\matma\Documents\Claude\kamion\artifacts\helium-ocena-obrazow-ktl-s25\WYNIKI.md`.
+- NASTĘPNY KROK dla lidera: `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\helium-ocena-obrazow-ktl-s25\WYNIKI.md` (oraz przeprowadzić odbiór wizualny `codex-ktl-q9-odbior-s25` i otworzyć karty dla skośnych pasm `090-108`/`092-092`, geometrii skrzyżowań `detail-4`, materiałów PBR pól/dróg/wsi/wody oraz HLOD koron lasu).
+
 ## codex-ktl-eksport2-031-s25 · Eksport KTL2 partia 031 (eksport2, wznowienie BLOCKED)
 
 - Krok 2 (eksport — sukces). `retry.py --list-file …\tiles.txt --out F:\kamion-archiwum\ktl-podlasie` (wgpy.cmd, cwd=worktree): **EXIT 0**, `608,57 s`, **91 OK / 8 BLOCKED**, 0 błędów, stderr pusty. Bajty OK: min 376 449 (`podlaskie-105-084`), max 1 473 607 (`podlaskie-105-127`), suma 70 560 547 B, śr. 775 390,6 B, **0 > 2 MB**. BLOCKED bez pustych .ktl: `105-156`, `105-157`, `106-057…062` (nodata + brak NMT dla 105-157/106-057/106-058). Manifest: schema=2, generator=2, library=1, 3452 kafle, wszystkie 91 nasze z zgodnym SHA-256 (sprawdzone też bitowo vs dysk).
@@ -9186,4 +9200,31 @@ Q9 plan — trzy karty 10/14/16 i odbiór. Detale pól w 14, bez ponownego otwie
 Następny krok: Get-ChildItem artifacts/codex-ktl-q9-plan-s25/*/task.md | Get-FileHash
 Q9 plan — sprawdzono 4 kopie i wpisy kolejki, odbiór ostatni. Raport WYNIKI.md.
 Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-q9-odbior-s25\WYNIKI.md
-GIS S25 — 4 procesy, kontrola nodeid, lokalny lz4 po błędzie kolekcji. Dalej uruchom pwsh scripts/pytest-gis-parallel.ps1
+
+## codex-grajewo-3kafle-s25
+Odzyskano GIS i QA 22/23 z fb3799fd7b i 86d8d2e71a oraz ochronę BDOT przed NaN. 20 bez commitów, 22 merge-skip, 23 deadline.
+Dalej: wgpy.cmd tools/worldgen/build_region.py --region dk65-grajewo-20 --offline-index --output-root artifacts/g20
+
+20 po build_region offline w artifacts/g20, 29 węzłów, 28 krawędzi i 104 budynki.
+Dalej: wgpy.cmd scripts/export-route.py --region dk65-grajewo-20
+
+Eksport tras 20 i 23 zakończony, odpowiednio 138 i 1288 punktów.
+Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+Szwy 19–23 zgodne dla 21 przecięć, 4 par tras oraz 4 × 2049 próbek NMT. Dowód w seams.log.
+Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+79 PASS w czterech zestawach budżetowych i test_podlasie_seams_s25, 4 PASS w nowym teście szwów. GIS 3/3, bez Unity i zapisów generated w repo.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_grajewo_corridor.py
+Q10-02 | Analiza publikacji NMT. Baza def6a0d9f6, Q10-01 bez cli.status i WYNIKI.md. Q9-odbior exit=1. Zgłoszono wznowienie.
+Następny krok: Get-Content game/Assets/_Project/Tests/PlayMode/KtlFieldPlayTests.cs
+Q10-02 | Wzorzec offline UV i próbek PNG dla osi E/N po zmianie początku, 2049 punktów na brzeg. Bez wykonania shadera.
+Następny krok: Get-Content ../../../artifacts/codex-ktl-q10-01-s25/cli.status -Tail 1
+Q10-02 | Niezależny wzorzec z pozycji absolutnej wykrył błąd zaokrąglenia UV. Modulo przed dzieleniem daje dokładną zgodność na danych testowych.
+Następny krok: git rev-parse codex-ktl-q10-01-s25
+Q10-02 | Przygotowano test PlayMode publikacji etapowej, projekcji Q9 i zwalniania NMT po nawrocie. Wykonanie w odbiorze UNVERIFIED.
+Następny krok: git rev-parse codex-ktl-q10-01-s25
+Q10-02 | 01:49:24 Q10-01 nadal bez statusu i raportu. Raport częściowy w artifacts/codex-ktl-q10-02-s25. Blokada zgłoszona.
+Następny krok: Get-Content ../../../artifacts/codex-ktl-q10-01-s25/cli.status -Tail 1; Get-Content ../../../artifacts/codex-ktl-q10-01-s25/WYNIKI.md; git rev-parse codex-ktl-q10-01-s25
+
+GIS S25 — 4 procesy, kontrola nodeid, lokalny lz4. Scalono main po wznowieniu. Dalej: Get-Content artifacts/gis/202*/?.log -Tail 35

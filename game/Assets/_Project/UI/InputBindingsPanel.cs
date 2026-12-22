@@ -53,6 +53,9 @@ namespace Game.UI
         bool m_OwnsActions;
         static int s_PadCancelFrame = -1;
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics() => s_PadCancelFrame = -1;
+
         // Input System completes the rebind before the driving scene polls Start in Update.
         public static bool ConsumedPadStart => s_PadCancelFrame == Time.frameCount;
         readonly List<Action> m_Refresh = new List<Action>();
