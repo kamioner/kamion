@@ -11,7 +11,7 @@ using Debug = UnityEngine.Debug;
 
 namespace Game.World.Streaming
 {
-    internal static class Q9Tick
+    public static class Q9Tick
     {
         static readonly List<(int frame,string tile,string phase,long ticks)> rows=new(8192);
         static long start;
@@ -2025,4 +2025,5 @@ namespace Game.World.Streaming
         }
     }
 }
+
 
