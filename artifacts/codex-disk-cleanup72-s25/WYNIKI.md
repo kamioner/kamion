@@ -1,0 +1,332 @@
+# Porządki 22.12.2026 • codex-disk-cleanup72-s25
+Rozmiary logiczne w GB (10⁹ B), bez linków i niedostępnych plików. Alias C liczony pod fizycznym adresem. Pomiar w trakcie pracy innych zleceń. Wyłączone chronione artefakty build11, build12, record i redo-runner. Na D brak kamion-archive i kamion-backup.
+## Wolne przed
+- C 183827578880 B
+- D 156848963584 B
+- E 150343245824 B
+## D — do 30 największych
+- 11.2811 GB D:\kamion-wt\codex-ktl-odbior-unity-s25
+- 10.2017 GB D:\kamion-wt\codex-siatki-pomiar-s25
+- 9.3958 GB D:\kamion-wt\codex-ktl-q5-19-s25
+- 7.3731 GB D:\kamion-wt\tile-podlaskie-067-106-r2-s25
+- 7.332 GB D:\kamion-wt\tile-podlaskie-079-085-r2-s25
+- 7.1762 GB D:\kamion-wt\tile-podlaskie-063-107-r2-s25
+- 6.1296 GB D:\kamion-wt\codex-ktl-eksport-001-s25
+- 6.0781 GB D:\kamion-wt\codex-g91-b6703-s25
+- 5.8152 GB D:\kamion-wt\codex-g56-b3201-s25
+- 4.754 GB D:\kamion-wt\codex-post12-integ4-s25
+- 4.7464 GB D:\kamion-wt\codex-post12-integ3-s25
+## C — do 30 największych
+- 67.4166 GB .\.claude\worktrees\win-build
+- 18.8504 GB C:\kamion-wt\codex-grajewo-naprawa-s25
+- 13.3189 GB C:\kamion-wt\codex-main-unity-s25
+- 11.8239 GB .\.claude\worktrees\agent-a492e5af856a32ed3
+- 10.318 GB .\.claude\worktrees\mistral-runnery-net-s25
+- 9.36 GB C:\kamion-wt\codex-zapis-kursu-unity-s25
+- 8.6044 GB C:\kamion-wt\codex-ktl-q11-las-szwy-s25
+- 8.4841 GB .\.claude\worktrees\agent-a1e9a7a0a869fb425
+- 8.0255 GB C:\kamion-wt\tile-podlaskie-062-099-s25
+- 7.9653 GB .\.claude\worktrees\tile-podlaskie-090-138-s25
+- 7.7534 GB C:\kamion-wt\tile-podlaskie-088-151-s25
+- 7.6332 GB C:\kamion-wt\tile-podlaskie-062-099-r2-s25
+- 7.5382 GB C:\kamion-wt\tile-podlaskie-068-116-s25
+- 7.3853 GB .\.claude\worktrees\tile-dk65-grajewo-22-s25
+- 6.8945 GB .\.claude\worktrees\tile-dk65-grajewo-23-s25
+- 6.7366 GB C:\kamion-wt\codex-petla-fix-01-s25
+- 6.2989 GB .\.claude\worktrees\mistral-znaki-oferty-s25
+- 6.2985 GB .\.claude\worktrees\mistral-szerokosc-poprawki2-s25
+- 6.298 GB C:\kamion-wt\codex-kafle-przebudowa12-s25
+- 6.2977 GB .\.claude\worktrees\mistral-szerokosc-poprawki-s25
+- 6.2973 GB .\.claude\worktrees\helium-dzialki-szybkosc-s25
+- 6.2973 GB .\.claude\worktrees\helium-budynki-na-jezdni-s25
+- 6.2972 GB .\.claude\worktrees\opus-przeglad-dzialki-s25
+- 6.2962 GB .\.claude\worktrees\mistral-stare-galezie-s25
+- 6.2961 GB .\.claude\worktrees\grok-przeglad-tekstury-s25
+- 6.2847 GB .\.claude\worktrees\mistral-backlog-stan-s25
+- 6.2438 GB .\.claude\worktrees\codex-ktl-eksport-036-s25
+- 6.2438 GB .\.claude\worktrees\codex-ktl-eksport-040-s25
+- 6.2437 GB .\.claude\worktrees\codex-ktl-eksport-039-s25
+- 6.2437 GB .\.claude\worktrees\codex-ktl-eksport-038-s25
+## E — do 30 największych
+- 203.8359 GB E:\kamion-wt\build12-s25
+- 29.0003 GB E:\kamion-wt\codex-petla-odbior3-s25
+- 13.5148 GB E:\kamion-wt\codex-grajewo-build-s25
+- 12.2718 GB E:\kamion-wt\codex-ktl-q12-obraz-s25
+- 11.1886 GB E:\kamion-wt\codex-ktl-q9-wydajnosc-s25
+- 10.2413 GB E:\kamion-wt\codex-ktl-q13-player-s25
+- 7.8965 GB E:\kamion-wt\tile-podlaskie-089-153-s25
+- 7.7449 GB E:\kamion-wt\tile-podlaskie-091-136-s25
+- 6.3145 GB E:\kamion-wt\codex-siatki-wspolne-s25
+- 6.2981 GB E:\kamion-wt\codex-przeglad-szerokosci3-s25
+- 6.298 GB E:\kamion-wt\codex-disk-cleanup72-s25
+- 6.2803 GB E:\kamion-wt\codex-ktl-luki-naprawa-s25
+- 6.2254 GB E:\kamion-wt\codex-ktl-eksport-027-s25
+- 5.992 GB E:\kamion-wt\codex-g71-b4703-s25
+- 4.9597 GB E:\kamion-wt\codex-dziury-naprawa-s25
+- 4.9493 GB E:\kamion-wt\codex-g11-polskie-nazwy-s25
+- 2.0158 GB E:\kamion-wt\grok-odczyt
+- 0.9939 GB E:\kamion-wt\codex-petla-odbior2-s25
+## Library — do 30 największych
+- 48.9421 GB E:\kamion-wt\build12-s25
+- 18.8309 GB .\.claude\worktrees\win-build
+- 5.736 GB E:\kamion-wt\codex-petla-odbior3-s25
+- 3.5236 GB C:\kamion-wt\codex-main-unity-s25
+- 3.503 GB E:\kamion-wt\codex-ktl-q12-obraz-s25
+- 2.9148 GB E:\kamion-wt\codex-ktl-q13-player-s25
+- 2.8783 GB .\.claude\worktrees\agent-a492e5af856a32ed3
+- 2.7122 GB C:\kamion-wt\codex-zapis-kursu-unity-s25
+- 2.2871 GB C:\kamion-wt\codex-ktl-q11-las-szwy-s25
+- 0.581 GB .\.claude\worktrees\agent-a1e9a7a0a869fb425
+- 0.4984 GB E:\kamion-wt\codex-petla-odbior2-s25
+## artifacts — do 30 największych
+- 11.7143 GB .\artifacts\codex-kafle-przebudowa12-s25
+- 4.9348 GB .\artifacts\codex-dw669-publikacja-s25
+- 2.8805 GB .\artifacts\codex-siatki-integracja-s25
+- 2.4289 GB .\artifacts\codex-bramy-dw669-s25
+- 1.8253 GB .\artifacts\codex-limity-predkosci-s25
+- 1.075 GB .\artifacts\codex-tekstury-wspolne-s25
+- 0.979 GB .\artifacts\tile-podlaskie-115-077-s25
+- 0.9039 GB .\artifacts\codex-ktl-q10-odbior-s25
+- 0.7568 GB .\artifacts\codex-ktl-q5-02-s25
+- 0.7552 GB .\artifacts\codex-dojazd-do-doku-s25
+- 0.7237 GB .\artifacts\codex-siatki-pomiar-s25
+- 0.7155 GB .\artifacts\codex-przeglad-szerokosci3-s25
+- 0.6467 GB .\artifacts\tile-podlaskie-097-122-r2-s25
+- 0.495 GB .\artifacts\tile-podlaskie-072-101-s25
+- 0.4788 GB .\artifacts\tile-podlaskie-086-136-s25
+- 0.3666 GB .\artifacts\codex-ktl-q4-05-s25
+- 0.3543 GB .\artifacts\lead-s25
+- 0.3141 GB .\artifacts\codex-grajewo-naprawa-s25
+- 0.2087 GB .\artifacts\codex-truck-merge-s25
+- 0.2064 GB .\artifacts\neon-paving-s24-out
+- 0.2063 GB .\artifacts\fields2-s24
+- 0.203 GB .\artifacts\codex-odbior-g39-g41-s25
+- 0.1985 GB .\artifacts\neon-farfield-s24
+- 0.1978 GB .\artifacts\codex-b268-s25
+- 0.1957 GB .\artifacts\codex-odbior-g45-g47-s25
+- 0.1925 GB .\artifacts\codex-b975-s25
+- 0.1888 GB .\artifacts\codex-odbior-g42-g44-s25
+- 0.1881 GB .\artifacts\grok-zp-21-s25
+- 0.1876 GB .\artifacts\codex-odbior-g48-g50-s25
+- 0.1867 GB .\artifacts\monument2-s24
+## Usunięte katalogi
+- C:/kamion-wt/codex-grajewo-naprawa-s25 — 18 850 437 631 B. Po DryRun i sprawdzeniu is-ancestor main skrypt rmwt wyrejestrował worktree, ale Git zgłosił zbyt długą ścieżkę. Pozostałości bez .git i linków usunięto jako osierocone. Wykonano git worktree prune.
+- E:/kamion-wt/codex-petla-odbior2-s25 — 993 906 749 B. Osierocony, scalony, exit=0. Usunięto także oba aliasy. Gałęzie zachowano.
+## Usunięty cache w bajtach
+- 7158 E:\kamion-wt\codex-ktl-q12-obraz-s25\.pytest_cache
+- 3503042922 E:\kamion-wt\codex-ktl-q12-obraz-s25\game\Library
+- 12488 C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\mistral-szerokosc-poprawki-s25\.pytest_cache
+- 18085 C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\mistral-szerokosc-poprawki2-s25\tests\gis\__pycache__
+- 62873 C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\mistral-szerokosc-poprawki2-s25\tools\worldgen\qa\__pycache__
+- 345681 C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\mistral-szerokosc-poprawki2-s25\tools\worldgen\roads\__pycache__
+- 753128 C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\mistral-znaki-oferty-s25\.pytest_cache
+- 7158 C:\kamion-wt\codex-ktl-q11-las-szwy-s25\.pytest_cache
+- 2287088144 C:\kamion-wt\codex-ktl-q11-las-szwy-s25\game\Library
+- 7158 C:\kamion-wt\codex-zapis-kursu-unity-s25\.pytest_cache
+- 2712159806 C:\kamion-wt\codex-zapis-kursu-unity-s25\game\Library
+uv cache prune nie znalazł zbędnych wpisów. Brak cli-try*.log powyżej 50 MiB w skanowanych katalogach.
+## Bilans w GB na 2026-12-22 22:34:28
+Dysk | Przed | Po | Zmiana wolnego | Usunięte logicznie
+---|---:|---:|---:|---:
+C | 183.82757888 | 187.06384896 | 3.23627008 | 23.850892152
+D | 156.848963584 | 156.848963584 | 0 | 0
+E | 150.343245824 | 143.455092736 | -6.888153088 | 4.496956829
+Zmiana wolnego miejsca obejmuje równoległe zapisy i usunięcia. Rozmiary logiczne nie mierzą alokacji na dysku.
+## Do decyzji lidera
+- Zachowano scalone codex-zapis-kursu-unity-s25 i codex-ktl-q9-wydajnosc-s25 z nieśledzonymi .meta oraz mistral-stare-galezie-s25 z lokalnymi skryptami .vibe-scratch. Sprawdzić te pliki przed usunięciem.
+- Pozostawiono osierocone codex-game-triage126-s25 (0,483 GB, niescalona gałąź) i codex-dziury-naprawa-s25 (4,960 GB, brak gałęzi, lokalne wyniki QA). Zweryfikować odbiór. Chronione kafle pozostają.
+- Na D największy kandydat po integracji to codex-ktl-odbior-unity-s25 (11,281 GB). Bez zmian w projekcie gry. Nie uruchamiano Unity, visual-qa ani testów GIS.
+## Lokalne gałęzie niescalone względem d93a1dade5 z końcowym exit — 192
+Kody niezerowe wymagają sprawdzenia przed integracją.
+- codex-b092-s25 exit=0
+- codex-b092fix-s25 exit=0
+- codex-b103-s25 exit=0
+- codex-b106-s25 exit=0
+- codex-b113-s25 exit=0
+- codex-b113fix-s25 exit=0
+- codex-b116-s25 exit=0
+- codex-b116fix-s25 exit=0
+- codex-b131-s25 exit=0
+- codex-b134-s25 exit=0
+- codex-b135-s25 exit=0
+- codex-b135fix-s25 exit=0
+- codex-b136-s25 exit=0
+- codex-b136fix-s25 exit=0
+- codex-b137-s25 exit=0
+- codex-b137fix-s25 exit=0
+- codex-b138-s25 exit=0
+- codex-b139-s25 exit=0
+- codex-b141-s25 exit=0
+- codex-b142-s25 exit=0
+- codex-b144-s25 exit=0
+- codex-b146-s25 exit=0
+- codex-b147-s25 exit=0
+- codex-b152-s25 exit=0
+- codex-b153-s25 exit=0
+- codex-b154-s25 exit=0
+- codex-b155-s25 exit=0
+- codex-b155fix-s25 exit=0
+- codex-b156-s25 exit=0
+- codex-b156fix-s25 exit=0
+- codex-b157-s25 exit=0
+- codex-b157fix-s25 exit=0
+- codex-b158-s25 exit=0
+- codex-b158fix-s25 exit=0
+- codex-b162-s25 exit=0
+- codex-b163-s25 exit=0
+- codex-b165-s25 exit=0
+- codex-b165fix-s25 exit=0
+- codex-b167-s25 exit=0
+- codex-b168-s25 exit=0
+- codex-b169-s25 exit=0
+- codex-b169fix-s25 exit=0
+- codex-b170-s25 exit=0
+- codex-b171-s25 exit=0
+- codex-b171fix-s25 exit=0
+- codex-b172-s25 exit=0
+- codex-b173-s25 exit=0
+- codex-b174-s25 exit=0
+- codex-b175-s25 exit=0
+- codex-b176-s25 exit=0
+- codex-b177-s25 exit=0
+- codex-b181-s25 exit=0
+- codex-b186-s25 exit=0
+- codex-b188-s25 exit=0
+- codex-b189-s25 exit=0
+- codex-b189fix-s25 exit=0
+- codex-b190-s25 exit=0
+- codex-b191-s25 exit=0
+- codex-b192-s25 exit=0
+- codex-b193-s25 exit=0
+- codex-b194-s25 exit=0
+- codex-b195-s25 exit=0
+- codex-b195fix-s25 exit=0
+- codex-b196-s25 exit=0
+- codex-b197-s25 exit=0
+- codex-b198-s25 exit=0
+- codex-b199-s25 exit=0
+- codex-b199fix-s25 exit=0
+- codex-b200-s25 exit=0
+- codex-b201-s25 exit=0
+- codex-b206-s25 exit=0
+- codex-b207-s25 exit=0
+- codex-b208-s25 exit=0
+- codex-b209-s25 exit=0
+- codex-b210-s25 exit=0
+- codex-b211-s25 exit=0
+- codex-b212-s25 exit=0
+- codex-b213-s25 exit=0
+- codex-b229-s25 exit=0
+- codex-b231-s25 exit=0
+- codex-b234-s25 exit=0
+- codex-b239-s25 exit=0
+- codex-b240-s25 exit=0
+- codex-b241-s25 exit=0
+- codex-b243-s25 exit=0
+- codex-b246-s25 exit=0
+- codex-b247-s25 exit=0
+- codex-b249-s25 exit=0
+- codex-b250-s25 exit=0
+- codex-b252-s25 exit=0
+- codex-b254-s25 exit=0
+- codex-b255-s25 exit=0
+- codex-b256-s25 exit=0
+- codex-b257-s25 exit=0
+- codex-b258-s25 exit=0
+- codex-b259-s25 exit=0
+- codex-b260-s25 exit=0
+- codex-b261-s25 exit=0
+- codex-b262-s25 exit=0
+- codex-b263-s25 exit=0
+- codex-b264-s25 exit=0
+- codex-b266-s25 exit=0
+- codex-b267-s25 exit=0
+- codex-b268-s25 exit=0
+- codex-b269-s25 exit=0
+- codex-b270-s25 exit=0
+- codex-b271-s25 exit=0
+- codex-b272-s25 exit=0
+- codex-b455-s25 exit=0
+- codex-b549-s25 exit=0
+- codex-b551-s25 exit=0
+- codex-b556-s25 exit=0
+- codex-etap3-plan-s25 exit=0
+- codex-g11-polskie-nazwy-s25 exit=0
+- codex-g121-b9712-s25 exit=0
+- codex-g50-b2609-s25 exit=0
+- codex-g51-b2701-s25 exit=0
+- codex-g51-b2702-s25 exit=0
+- codex-g51-b2715-s25 exit=0
+- codex-g54-b3001-s25 exit=0
+- codex-g56-b3201-s25 exit=0
+- codex-g56-b3207-s25 exit=0
+- codex-g56-b3210-s25 exit=0
+- codex-g56-b3214-s25 exit=0
+- codex-g63-b3903-s25 exit=0
+- codex-g63-b3907-s25 exit=0
+- codex-g70-b4614-s25 exit=0
+- codex-g71-b4703-s25 exit=0
+- codex-g80-b5601-s25 exit=0
+- codex-g91-b6703-s25 exit=0
+- codex-game-triage126-s25 exit=0
+- codex-grajewo-build-s25 exit=0
+- codex-ktl-eksport-001-s25 exit=0
+- codex-ktl-eksport-002-s25 exit=0
+- codex-ktl-eksport-004-s25 exit=0
+- codex-ktl-eksport-007-s25 exit=0
+- codex-ktl-eksport-008-s25 exit=0
+- codex-ktl-eksport-010-s25 exit=0
+- codex-ktl-eksport-012-s25 exit=0
+- codex-ktl-eksport-014-s25 exit=0
+- codex-ktl-eksport-016-s25 exit=0
+- codex-ktl-eksport-018-s25 exit=0
+- codex-ktl-eksport-020-s25 exit=0
+- codex-ktl-eksport-027-s25 exit=0
+- codex-ktl-eksport-030-s25 exit=0
+- codex-ktl-eksport-031-s25 exit=0
+- codex-ktl-eksport-032-s25 exit=0
+- codex-ktl-eksport-033-s25 exit=0
+- codex-ktl-eksport-034-s25 exit=0
+- codex-ktl-eksport-035-s25 exit=0
+- codex-ktl-eksport-036-s25 exit=0
+- codex-ktl-eksport-037-s25 exit=0
+- codex-ktl-eksport-038-s25 exit=0
+- codex-ktl-eksport-039-s25 exit=0
+- codex-ktl-eksport-040-s25 exit=0
+- codex-ktl-eksport-042-s25 exit=0
+- codex-ktl-luki-naprawa-s25 exit=1
+- codex-ktl-odbior-unity-s25 exit=0
+- codex-ktl-q11-las-szwy-s25 exit=0
+- codex-ktl-q12-obraz-s25 exit=0
+- codex-ktl-q5-19-s25 exit=0
+- codex-petla-fix-01-s25 exit=0
+- codex-post12-integ-s25 exit=0
+- codex-post12-integ2-s25 exit=0
+- codex-post12-integ3-s25 exit=0
+- codex-post12-integ4-s25 exit=0
+- codex-siatki-pomiar-s25 exit=0
+- codex-siatki-wspolne-s25 exit=0
+- grok-przeglad-tekstury-s25 exit=0
+- helium-budynki-na-jezdni-s25 exit=0
+- helium-dzialki-szybkosc-s25 exit=0
+- mistral-backlog-stan-s25 exit=0
+- mistral-review-integration2-s25 exit=0
+- mistral-review-w20-vqa-s25 exit=0
+- mistral-runnery-net-s25 exit=0
+- mistral-szerokosc-poprawki-s25 exit=0
+- mistral-szerokosc-poprawki2-s25 exit=0
+- mistral-znaki-oferty-s25 exit=3
+- opus-przeglad-dzialki-s25 exit=3
+- tile-dk65-grajewo-22-s25 exit=0
+- tile-dk65-grajewo-23-s25 exit=3
+- tile-podlaskie-062-099-r2-s25 exit=0
+- tile-podlaskie-062-099-s25 exit=0
+- tile-podlaskie-063-107-r2-s25 exit=0
+- tile-podlaskie-067-106-r2-s25 exit=0
+- tile-podlaskie-069-118-s25 exit=0
+- tile-podlaskie-079-085-r2-s25 exit=0
+- tile-podlaskie-088-151-s25 exit=0
+- tile-podlaskie-089-153-s25 exit=0
+- tile-podlaskie-090-138-s25 exit=0
+- tile-podlaskie-091-136-s25 exit=0
+- tile-podlaskie-104-151-r2-s25 exit=0
