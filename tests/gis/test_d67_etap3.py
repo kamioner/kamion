@@ -28,12 +28,29 @@ def route(rid):
 
 def test_derive_uses_authored_route(monkeypatch, capsys):
     rid = "dk65-grajewo-01"
+    region = REGIONS[rid]
+    exported_path = DATA / "Regions" / rid / "route_start.json"
     monkeypatch.setattr(sys, "argv", ["regions.py", "--derive", rid])
+
+    if exported_path.is_file():
+        regions.main()
+        out = capsys.readouterr().out
+        exported = json.loads(exported_path.read_text("utf8"))
+        pts = [(region.origin[0] + e, region.origin[1] + n) for e, n in exported["points_en"]]
+        xs, ys = zip(*pts)
+        bounds = [round(v, 1) for v in (min(xs), min(ys), max(xs), max(ys))]
+        assert "route source: exported route_start.json" in out
+        assert f"route bounds {bounds}" in out
+
+    real_is_file = Path.is_file
+    monkeypatch.setattr(Path, "is_file", lambda self: False if self == exported_path else real_is_file(self))
     regions.main()
+    out = capsys.readouterr().out
     endpoints = route(rid)
     xs, ys = zip(endpoints["start_epsg2180"], *endpoints.get("via_epsg2180", []), endpoints["end_epsg2180"])
     bounds = [round(v, 1) for v in (min(xs), min(ys), max(xs), max(ys))]
-    assert f"route bounds {bounds}" in capsys.readouterr().out
+    assert "route source: authored EPSG:2180 points" in out
+    assert f"route bounds {bounds}" in out
 
 
 def test_northbound_chain():
@@ -61,7 +78,8 @@ def test_northbound_chain():
         assert tuple(spec["bbox"][k] for k in ("xmin","ymin","xmax","ymax")) == b.bbox
         assert (spec["origin"]["x"], spec["origin"]["y"]) == b.origin
         assert (spec["teryt_powiat"], *spec.get("teryt_powiat_extra", [])) == b.powiaty
-        assert spec["definition_only"] and not spec["products"]
+        assert not spec.get("definition_only") and spec.get("products")
+        assert (folder / "roads.graph.json").is_file()
     assert box(*REGIONS[ids[-1]].bbox).contains(Point(route(ids[-1])["end_epsg2180"]))
 
 
