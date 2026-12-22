@@ -94,7 +94,12 @@ namespace Game.Gameplay.Traffic
             float back = State == Phase.MovingRight ? travel :
                 State == Phase.SignalRight ? Notice - timer + travel : Notice + Shift;
             bool returning = State == Phase.SignalRight || State == Phase.MovingRight;
-            float horizon = returning ? back : Mathf.Max(leave, catchTime) + back;
+            // gain <= 0 with missing > 0 makes catchTime infinite: the car can no longer catch
+            // the rig, so judge the return by the finite back horizon instead of failing every
+            // clearance check at +inf (the maneuver then braked on the left lane forever).
+            float horizon = returning || float.IsPositiveInfinity(catchTime)
+                ? back
+                : Mathf.Max(leave, catchTime) + back;
             float end = car.Front + car.Speed * horizon + Gap;
             bool road = valid && end <= knownEnd && Through(0, end) && Through(1, end);
             bool left = road && Free(car, others, 0, horizon);
@@ -134,7 +139,7 @@ namespace Game.Gameplay.Traffic
                     if (travel >= Shift) State = Phase.Passing;
                     return true;
                 }
-                else if (missing > 0) return true;
+                else if (missing > 0 && gain > 0) return true; // gain <= 0: can never catch up, evaluate the return now
                 if (!canReturn) { Brake = true; return true; }
                 State = Phase.SignalRight;
                 timer = 0;
