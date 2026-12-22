@@ -88,7 +88,7 @@ namespace Game.Tests
             var pixels=new Color32[1024*1024];
             var sample=new Color32[24*24];
             for(int i=0;i<sample.Length;i++) sample[i]=new Color32((byte)(i%24),(byte)(i/24),0,255);
-            var method=typeof(KtlRoot).GetMethod("Rasterize",BindingFlags.Static|BindingFlags.NonPublic);
+            var method=System.Type.GetType("TileLab.KtlRoot, TileLab",true).GetMethod("Rasterize",BindingFlags.Static|BindingFlags.NonPublic);
             var steps=(IEnumerable<Material>)method.Invoke(null,new object[]{reader,1,x*200L,y*200L,
                 pixels,null,false,new KtlWater(),true,null,new KtlForest(),sample});
             foreach(var step in steps) {}

@@ -15,11 +15,11 @@ namespace Game.Tests
             var a=new GameObject("Q10Fix A");
             var b=new GameObject("Q10Fix B");
             const BindingFlags local=BindingFlags.Instance|BindingFlags.NonPublic;
-            var cache=(IDictionary)typeof(KtlRoot).GetField("textures",
+            var cache=(IDictionary)System.Type.GetType("TileLab.KtlRoot, TileLab",true).GetField("textures",
                 BindingFlags.NonPublic|BindingFlags.Static).GetValue(null);
             const string name="tree_pine_0";
-            Texture2D Borrow(GameObject go)=>(Texture2D)typeof(KtlRoot).GetMethod("Atlas",local)
-                .Invoke(go.AddComponent<KtlRoot>(),new object[]{name});
+            Texture2D Borrow(GameObject go)=>(Texture2D)System.Type.GetType("TileLab.KtlRoot, TileLab",true).GetMethod("Atlas",local)
+                .Invoke(go.AddComponent(System.Type.GetType("TileLab.KtlRoot, TileLab",true)),new object[]{name});
             try
             {
                 Assert.IsFalse(cache.Contains(name));

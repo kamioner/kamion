@@ -46,7 +46,7 @@ namespace TileLab {
 @"
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>TileLab</AssemblyName><TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseSharedCompilation>false</UseSharedCompilation>
     <NuGetAudit>false</NuGetAudit>
@@ -89,6 +89,7 @@ $points=Get-Content "$root/Procedural/KtlPoints.cs" -Raw
 (Get-Content "$work/Doubles.cs" -Raw).Replace('class Mesh {','partial class Mesh {').Replace(
  'class GameObject','partial class GameObject').Replace('class Material {}','class Material { public string name; }') | Set-Content "$work/Doubles.cs"
 
+Copy-Item tests/ktl/Q10FixProvider.cs $work
 Copy-Item tests/ktl/Q10FixWorker.cs $work
 $worker=Get-Content "$root/Procedural/KtlRoot.cs" -Raw
 ('namespace TileLab { public partial class KtlRoot {'+
@@ -97,7 +98,3 @@ $worker=Get-Content "$root/Procedural/KtlRoot.cs" -Raw
 
 dotnet test "$work/Q10Fix.csproj" --logger 'console;verbosity=normal'
 exit $LASTEXITCODE
-
-
-
-

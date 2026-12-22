@@ -12,7 +12,7 @@ namespace Game.Tests
         [Test]
         public void StripThenPositionOnlyQuad()
         {
-            var type=typeof(KtlRoot).Assembly.GetType("TileLab.Geometry",true);
+            var type=System.Type.GetType("TileLab.KtlRoot, TileLab",true).Assembly.GetType("TileLab.Geometry",true);
             var geometry=Activator.CreateInstance(type,true);
             var root=new GameObject("Q10Fix");
             var material=new Material(Shader.Find("Universal Render Pipeline/Lit"));

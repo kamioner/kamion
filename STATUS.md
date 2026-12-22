@@ -9236,3 +9236,6 @@ Dalej: pwsh tests/ktl/Q10FixOffline.ps1
 
 Q10-01 | B-07 Prepare → ObserveKtlRead, dwa timeouty na sygnale. NUnit przed Q9 31 RED / 8 PASS, osobno B-09 RED.
 Dalej: Get-Content "$HOME/Documents/Claude/kamion/artifacts/codex-ktl-q9-odbior-s25/cli.status" -Tail 1
+
+Q10-01 | Dodano PlayMode Q10FixJourney 3 wizyty, izolacja TileLab bez asmdef, Provider w NUnit offline. 40 prób, 31 RED / 9 PASS. Q9 4b45b36a30 started.
+Dalej: git rev-parse codex-ktl-q9-odbior-s25
