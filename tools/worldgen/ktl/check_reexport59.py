@@ -229,9 +229,10 @@ def cmd_verify():
         old_entry = old_manifest["tiles"].get(tile, {})
 
         # Verify source SHA matches what export_batch puts in manifest
+        src_nmt = new_entry["nmt_fill"] if "nmt_fill" in new_entry else sheets_names
         expected_src = hashlib.sha256(json.dumps({
             "tile": tile, "bbox": bb, "powiaty": list(batch.tile_powiaty(bb)),
-            "nmt": sheets_names,
+            "nmt": src_nmt,
             "generator": batch.GENERATOR_VERSION,
         }, sort_keys=True).encode()).digest()
 
@@ -239,6 +240,8 @@ def cmd_verify():
             "tile": tile,
             "category": cat,
             "sha_ok": (new_sha == new_entry.get("sha256")) and (h_new.source_sha256 == expected_src),
+            "used_fill_gaps": "nmt_fill" in new_entry,
+            "fill_counts": json.dumps(new_entry["nmt_fill"]["counts"]) if "nmt_fill" in new_entry else "",
             "old_sha_match_manifest": old_sha == old_entry.get("sha256"),
             "new_bytes": new_path.stat().st_size,
             "old_bytes": old_path.stat().st_size,
