@@ -9238,3 +9238,7 @@ Następny krok: dotnet test tools/loop-runner/Tests --filter FullyQualifiedName~
 ## codex-petla-odbior2-s25
 PlayMode 50/51 i po korekcie drogi 1/1. Dwie wypłaty w sesji, ochrona GPS, porzucenie. Loop 8/8.
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-petla-odbior2-s25
+
+## codex-petla-odbior2-s25
+DrivingLab po regeneracji 3/3, Gross40t po RecoverToSpawn, Boot i dwa kursy testowe.
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-petla-odbior2-s25
