@@ -9562,3 +9562,6 @@ Następnie `git diff bddb2cca80 HEAD -- game/Assets/_Project/Gameplay/Traffic`
 
 Podzbiór na 4 plikach z bddb2cca80 24 OK + 1 audio, po poprawkach 25 OK i 3 pominięte
 Następnie `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64`
+
+QA WorldC High clear i overcast 138 par, 35 identycznych SHA, podgląd qa.png
+Następnie `pwsh scripts/build-windows.ps1 -Regions bialystok-maczka`
