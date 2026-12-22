@@ -9213,3 +9213,6 @@ Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typolo
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_grajewo_corridor.py
 ⏳ Q9 odbiór po wznowieniu: main fe882a3bb2 zawiera 10 i 14. Bez slotu czekam na 16.
 Dalej: Get-Content ../../../artifacts/codex-ktl-q9-16-s25/cli.status -Tail 1
+
+Q9 odbiór · migawka 4036/4036, 0 błędów (stage.log)
+Dalej: Get-Content ../../../artifacts/codex-ktl-q9-16-s25/cli.status -Tail 1
