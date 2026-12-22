@@ -9548,3 +9548,6 @@ Następny krok — git diff main codex-petla-odbior3-s25 -- Data/Regions/dw669-w
 - Znalezione: (1) konstruktor `TileGraph` był O(N²) (`0,468 → 14,126 ms`, 30,2× wolniej) — naprawione lokalnym `Dictionary<string, int>` (`14,126 → 0,722 ms`, 19,6× szybciej) + `TileGraphScaleTests.cs` (`spawn-runner`: 63/63 → 65/65 PASS); (2) w dziedzicznym `-farRing off` (domyślnie wyłączony, ADR 0354) `FarSectorMayShow` ukryje 24 sektory (na `d67`: `dk65-05/06` E); (3) `CargoCatalogValidator.cs` brak na `HEAD` i `mistral-graf-101-117-s25` (UNVERIFIED); (4) `WYNIKI.md` mistrala mówi „92 korytarze”, faktycznie jest **104**.
 - Testy: `scripts/test-offline.ps1` → `controls-runner` 25/25 PASS, `nav-runner` 219/220 (1 pre-existing `NavTruckLimitsTests.Parse_V1AndV2_BackwardCompatible`); `test_tile_graph_0235.py` na `HEAD` → 6 failed, 14 passed (`podlaskie-101-117`). Raport: `artifacts/helium-graf-786-s25/WYNIKI.md`.
 - Następny krok: `git merge --no-ff mistral-graf-101-117-s25; git merge --no-ff helium-graf-786-s25` (bez pusha; potem opcjonalnie EditMode w Unity).
+
+## codex-znaki-pobocze-s25 · baza źródeł i testów helium 41534f38d5 bez merge
+Dalej: rg 'osm_signs|junction_signs' tools/worldgen

@@ -6,8 +6,9 @@ the numbers used for E boards are in sign_norms.py with their table / point, ADR
   osm          node `traffic_sign=PL:<code>[;PL:<code>]` (values like `PL:B-33[40]`, `PL:A-7,B-33[50]`,
                `PL:B-1`), facing from `direction` / `traffic_sign:direction` (`forward` / `backward` along the nearest
                chain, or degrees clockwise from north = the direction the traffic travels); `highway=give_way` / `stop`
-               nodes with a `direction` that the junction rule did not cover (> 25 m from a junction centre) get A-7 /
-               B-20. Codes without a face of our own are reported (`unknown`), never invented.
+               nodes - with or without a `direction`, also at equal arm ranks - get A-7 / B-20 unless the junction
+               rule already signed that junction (roundabout entries, signed minor arms); `hgv=no` nodes get B-5.
+               Codes without a face of our own are reported (`unknown`), never invented.
   roundabout   every entry: A-7 + C-12 (junction_signs, unchanged) and C-9 on the splitter island when the entry is
                a separate one-way carriageway; every exit to a public road: an E-2a style board facing the ring
                traffic with the destinations of the exit (OSM `destination`, else route shields + street name).
@@ -101,21 +102,79 @@ def _bearing_dir(deg):
     return np.array([math.sin(a), math.cos(a)])
 
 
+GIVE_WAY_MAX_LAT_M = 1.5       # OSM give_way/stop nodes lie on the road centreline; wider skips path / missing / offset ways
+GIVE_WAY_MIN_JUNC_M = 2.0      # below this distance to a junction centre, direction inferred from the junction is noise
+GIVE_WAY_MAX_JUNC_M = 30.0     # beyond this distance, a no-direction give_way/stop is not clearly bound to a junction
+GIVE_WAY_JUNC_RATIO = 2.0      # nearest junction must be >= 2x nearer than the second nearest when direction is missing
+GIVE_WAY_JUNC_ALIGN = 0.7      # |cos| between road tangent and vector toward the nearest junction
+DUP_SIGN_DIST_M = 25.0         # radius for duplicate A-7 / B-20 check on the same approach
+DUP_SIGN_COS_ANGLE = math.cos(math.radians(40.0))  # only skip when facing roughly the same direction (< 40 deg)
+
+
+def _nearest_centreline_chain(net, p, maxd=15.0):
+    """Chain within maxd of p whose centreline is closest to p (smallest |lat|)."""
+    best = None
+    for c in net.chains:
+        lo, hi = c.line.p.min(0) - maxd, c.line.p.max(0) + maxd
+        if not (lo[0] <= p[0] <= hi[0] and lo[1] <= p[1] <= hi[1]):
+            continue
+        s, lat = c.line.project(np.asarray(p, float))
+        d = abs(lat) - float(c.hw_at(s))
+        if d < maxd and (best is None or abs(lat) < abs(best[3])):
+            best = (d, c, s, lat)
+    return best
+
+
+def _on_other_carriageway(net, self_chain, p, pad=0.05):
+    """True when p falls inside the carriageway ribbon of any chain other than self_chain."""
+    for c_o in net.chains:
+        if c_o is self_chain:
+            continue
+        hw_max = float(np.max(c_o.hw)) + pad
+        lo, hi = c_o.line.p.min(0) - hw_max, c_o.line.p.max(0) + hw_max
+        if not (lo[0] <= p[0] <= hi[0] and lo[1] <= p[1] <= hi[1]):
+            continue
+        s_o, lat_o = c_o.line.project(p)
+        if 0.0 <= s_o <= c_o.length and abs(lat_o) < float(c_o.hw_at(s_o)) + pad:
+            return True
+    return False
+
+
+def _face_from_yaw(yaw):
+    return np.array([-math.sin(float(yaw)), math.cos(float(yaw))], float)
+
+
 def osm_signs(pl, net, src, origin, juncs, report, codes):
     """Signs mapped in OSM (nodes). Returns nothing; report["osm_signs"] = counts."""
-    rep = {"placed": {}, "unknown": {}, "skipped_far": 0, "give_way_stop": 0}
+    rep = {
+        "placed": {}, "unknown": {},
+        "skipped_far": 0, "skipped_uncertain": 0, "skipped_carriageway": 0,
+        "give_way_stop": 0, "hgv_no": 0, "dup_skipped": 0,
+    }
     centres = [j.center if j.center is not None else np.mean([net.nodes[n]["xy"] for n in j.nodes], axis=0)
                for j in juncs]
     for nd in src["osm"]["nodes"]:
         t = nd["tags"]
         hw = t.get("highway")
+        is_gw = hw in ("give_way", "stop")
+        q = np.asarray(nd["geometry"]["coordinates"], float) - origin
         plates = parse_traffic_sign(t.get("traffic_sign"), t)
-        if not plates and hw in ("give_way", "stop") and t.get("direction") in ("forward", "backward"):
-            q = np.asarray(nd["geometry"]["coordinates"], float) - origin
-            if any(np.hypot(*(q - c)) < 25.0 for c in centres):
-                continue                      # junction_signs already signs it (A-7 / B-20 on the minor arm)
+        if not plates and is_gw:
+            # A-7 / B-20 also without a `direction` tag and at equal arm ranks (GR-STOP) - but not where
+            # junction_signs already placed one (roundabout entries, signed minor arms).
+            signed = any(np.hypot(*(q - c)) < 25.0
+                         and (j.roundabout or j.signalized or getattr(j, "minor_signs", None))
+                         for j, c in zip(juncs, centres))
+            if signed:
+                continue                  # junction_signs already signs it (A-7 / B-20 on the minor arm)
             plates = ["A-7" if hw == "give_way" else "B-20"]
             rep["give_way_stop"] += 1
+        if t.get("hgv") == "no" and "B-5" not in plates:
+            # restriction node: B-5 (OSM source:maxgvweightrating:hgv=PL:sign_B-5) - also stacked on a
+            # give_way/stop node carrying both tags (helium B4). The "dostawa" supplementary plate from
+            # maxgvweightrating:hgv:conditional has no face in the generator yet - reported, UNVERIFIED.
+            plates = plates + ["B-5"]
+            rep["hgv_no"] += 1
         if not plates:
             continue
         known = [c for c in plates if SG.is_known(c)]
@@ -127,34 +186,104 @@ def osm_signs(pl, net, src, origin, juncs, report, codes):
                                                               "tag": VALUE_CODES[c]})
         if not known:
             continue
-        q = np.asarray(nd["geometry"]["coordinates"], float) - origin
-        hit = FU.nearest_chain(net, q, 15.0)
-        if not hit:
-            rep["skipped_far"] += 1
-            continue
+        if is_gw:
+            # Pick the chain whose centreline passes through the node (smallest |lat|), never snapping
+            # a missing service driveway, path or shifted link onto an adjacent road by rank.
+            hit = _nearest_centreline_chain(net, q, 15.0)
+            if not hit:
+                rep["skipped_far"] += 1
+                continue
+            if abs(hit[3]) > GIVE_WAY_MAX_LAT_M:
+                rep["skipped_uncertain"] += 1
+                continue
+        else:
+            hit = FU.nearest_chain(net, q, 15.0)
+            if not hit:
+                rep["skipped_far"] += 1
+                continue
         _, c, s, lat = hit
         tang, _ = c.line.frame(s)
+        sec = c.section(float(np.clip(s, 0.5, c.length - 0.5)), net.sec_list)
+        c_dirn = int(c.dirn[c.idx(s)])
+        # Chain construction and oneway=-1 normalization can each reverse the OSM way
+        # (same rule as furniture.speed_signs).
+        rev_arr = (c.meta or {}).get("rev")
+        reversed_way = (bool(rev_arr[c.idx(s)]) if rev_arr is not None else False) != bool(
+            getattr(sec, "source_reversed", False)
+        )
         d = t.get("traffic_sign:direction") or t.get("direction")
+        ds = str(d) if d is not None else ""
+        both_fb = "forward" in ds and "backward" in ds
+        if both_fb:
+            if c_dirn != 0:
+                travel = tang * c_dirn
+                d = None                       # oneway resolves forward;backward cleanly
+            else:
+                d = "forward"                  # both faces exist in OSM; forward one is placed (rest UNVERIFIED)
         if d in ("forward", "backward"):
-            travel = tang * (1 if d == "forward" else -1)
+            travel = tang * (1 if (d == "forward") != reversed_way else -1)
+            if is_gw and c_dirn != 0 and float(np.dot(travel, tang * c_dirn)) < 0:
+                rep["skipped_uncertain"] += 1
+                continue                       # direction conflicts with oneway: do not place facing wrong way
         elif d is not None and re.fullmatch(r"-?\d+(\.\d+)?", str(d)):
             travel = _bearing_dir(d)
-        else:                                  # no direction: right-hand traffic on the side the node is mapped on
+            if is_gw and c_dirn != 0 and float(np.dot(travel, tang * c_dirn)) < 0:
+                rep["skipped_uncertain"] += 1
+                continue
+        elif both_fb and c_dirn != 0:
+            pass                               # travel already set to tang * c_dirn above
+        elif is_gw:
+            if c_dirn != 0:
+                travel = tang * c_dirn         # oneway road uniquely determines approach direction
+            elif centres:
+                # Two-way road without direction: accept only when one junction lies unambiguously ahead
+                # along the road axis (2..30 m, >= 2x nearer than the 2nd junction, |cos| >= 0.7).
+                jd = sorted(((float(np.hypot(*(q - cc))), cc) for cc in centres), key=lambda x: x[0])
+                d0, near = jd[0]
+                d1 = jd[1][0] if len(jd) > 1 else math.inf
+                vj = near - q
+                align = abs(float(np.dot(vj, tang))) / d0 if d0 > 1e-6 else 0.0
+                if not (GIVE_WAY_MIN_JUNC_M <= d0 <= GIVE_WAY_MAX_JUNC_M) or d1 < GIVE_WAY_JUNC_RATIO * d0 or align < GIVE_WAY_JUNC_ALIGN:
+                    rep["skipped_uncertain"] += 1
+                    continue
+                travel = tang if float(np.dot(vj, tang)) >= 0 else -tang
+            else:
+                rep["skipped_uncertain"] += 1
+                continue
+        else:                                  # no direction (non-give_way): right-hand traffic on mapped side
             travel = tang if lat < 0 else -tang
         dn = 1 if np.dot(travel, tang) >= 0 else -1
         side_sgn = -1.0 * dn                    # right of travel
         kind, h, w, ext = FU.side_surface_offset(c, "R" if dn > 0 else "L", s)
         off = float(c.hw_at(s)) + (S.KERB_TOP_W + S.SIGN_LATERAL if kind != RURAL else ext + 0.5)
         p = c.line.offset_point(s, side_sgn * off)
+        if is_gw and _on_other_carriageway(net, c, p):
+            rep["skipped_carriageway"] += 1
+            continue
+        # No second A-7 / B-20 within 25 m facing roughly the same approach (< 40 deg); opposite or
+        # perpendicular approaches at the same junction keep their own signs.
+        if any(cd in ("A-7", "B-20") for cd in known):
+            face = -travel
+            face_n = float(np.hypot(*face))
+            face_u = face / face_n if face_n > 1e-6 else face
+            dup = any(
+                it["p"] in ("plate_A-7", "plate_B-20")
+                and np.hypot(it["e"] - p[0], it["n"] - p[1]) <= DUP_SIGN_DIST_M
+                and float(np.dot(face_u, _face_from_yaw(it["yaw"]))) >= DUP_SIGN_COS_ANGLE
+                for it in pl.items
+            )
+            if dup:
+                rep["dup_skipped"] += 1
+                continue
         if pl.near("sign", p, 1.5):
             continue
-        road_cls = c.section(float(np.clip(s, 0.5, c.length - 0.5)), net.sec_list).cls
+        road_cls = sec.cls
         for cd in FU.sign_assembly(pl, p, -travel, known, f"osm:node/{nd['osm_node']}", sidewalk=w > 0.5, road_cls=road_cls):
             codes.add(cd)
             rep["placed"][cd] = rep["placed"].get(cd, 0) + 1
         pl.pts.setdefault("sign", []).append((p[0], p[1]))
         if known == ["D-42"] and str(t.get("traffic_sign", "")).strip() == "city_limit" and d in ("forward", "backward") \
-                and int(c.dirn[c.idx(s)]) == 0:
+                and c_dirn == 0:
             # Z1 pkt 5.2.49: D-43 on the right of the opposite direction, in the same cross-section as the D-42
             kind2, _h2, w2, ext2 = FU.side_surface_offset(c, "L" if dn > 0 else "R", s)
             off2 = float(c.hw_at(s)) + (S.KERB_TOP_W + S.SIGN_LATERAL if kind2 != RURAL else ext2 + 0.5)
