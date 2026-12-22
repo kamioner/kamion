@@ -581,20 +581,26 @@ namespace Game.World
                 if (dNear > far) continue;
                 float dFar = FarDistance(b, cp);
                 Last.VisibleCells++;
-                // Forest HLOD (ADR 0015): beyond the tier's switch distance the cell mesh replaces its forest trees.
+                // Forest HLOD (ADR 0015): beyond the tier's switch distance the cell mesh replaces its forest trees,
+                // overlapping with a deterministic spatial thin-out across HlodFadeBandM instead of a hard 1-frame pop.
                 bool hlod = false;
+                int hlodForestStride = 1;
                 if (cell.hlod > 0 && trees && m_HlodSwitch > 0f && set.hlods != null && cell.hlod <= set.hlods.Length)
                 {
                     var h = set.hlods[cell.hlod - 1];
                     bool groupDrawn = h.group >= 0 && h.group < ng && m_GroupFar[h.group];
                     hlod = groupDrawn || dNear > m_HlodSwitch;
-                    if (hlod) Last.HlodCells++;
+                    if (hlod)
+                    {
+                        Last.HlodCells++;
+                        hlodForestStride = HlodOverlapStride(dNear, m_HlodSwitch, HlodFadeBandM);
+                    }
                     if (hlod && !groupDrawn && (m_HlodCull <= 0f || dNear < m_HlodCull)) DrawMesh(h.mesh, h.materialStart, b);
                 }
                 for (int ri = cell.runStart; ri < cell.runStart + cell.runCount; ri++)
                 {
                     var run = runs[ri];
-                    if (hlod && run.forest) continue;
+                    if (hlod && run.forest && hlodForestStride == 0) continue;
                     if (run.highOnly && !m_HighOnly) continue;   // ADR 0132 p. 17: garden trees are not drawn on Low
                     var p = protos[run.prototype];
                     var ends = m_Ends[run.prototype];
@@ -612,12 +618,15 @@ namespace Game.World
                     if (vehicle && RenderOverrides.AbVehicleLodScale != 1f) { ls *= RenderOverrides.AbVehicleLodScale; l0 *= RenderOverrides.AbVehicleLodScale; }
                     int ln = LodAt(ends, dNear, ls, cs, l0, cap), lf = LodAt(ends, dFar, ls, cs, l0, cap);
                     bool thinnable = m_Thin[run.prototype];
-                    int stride = thinnable ? ThinStride(dNear, scale) : 1;
+                    float cull = thinnable && ends.Length > 0 ? Mathf.Min(ends[ends.Length - 1] * cs, cap) : 0f;
+                    int runHlodStride = hlod && run.forest ? hlodForestStride : 1;
+                    int stride = thinnable ? Math.Max(ThinStride(dNear, scale, cull), runHlodStride) : runHlodStride;
+                    int strideFar = thinnable ? Math.Max(ThinStride(dFar, scale, cull), runHlodStride) : runHlodStride;
                     // crown-lod-s24: inside the LOD1 -> impostor band both LODs are drawn (per instance).
                     float fe = fade && run.prototype < m_FadeEnd.Length ? m_FadeEnd[run.prototype] * ls : 0f, fs = fe * (1f - TreeFadeBand);
                     bool band = fe > 0f && dFar > fs && dNear < fe;
                     int lastLod = p.lods.Length - 1;
-                    if (!band && ln == lf && (stride == ThinStride(dFar, scale) || !thinnable))
+                    if (!band && ln == lf && (stride == strideFar || !thinnable))
                     {
                         if (ln < 0) continue;
                         if (stride == 1) Append(run.prototype, ln, mats, run.start, run.count, b);
@@ -630,7 +639,8 @@ namespace Game.World
                         var m = mats[i];
                         float dx = m.m03 - cp.x, dy = m.m13 - cp.y, dz = m.m23 - cp.z;
                         float d = Mathf.Sqrt(dx * dx + dy * dy + dz * dz);
-                        if (thinnable && (i & (ThinStride(d, scale) - 1)) != 0) continue;
+                        int instStride = thinnable ? Math.Max(ThinStride(d, scale, cull), runHlodStride) : runHlodStride;
+                        if (instStride > 1 && (i & (instStride - 1)) != 0) continue;
                         int l = LodAt(ends, d, ls, cs, l0, cap);
                         if (l >= 0) Append(run.prototype, l, mats, i, 1, b);
                         if (band && l == lastLod - 1 && d > fs) Append(run.prototype, lastLod, mats, i, 1, b);
@@ -650,13 +660,38 @@ namespace Game.World
         /// </summary>
         public float thinStartM = 90f;
 
-        int ThinStride(float d, float scale)
+        /// <summary>Smooth overlap band (m) past forestHlodM: interior forest trees thin out over the HLOD
+        /// instead of disappearing in one frame. WORKING_VALUE.</summary>
+        public const float HlodFadeBandM = 32f;
+
+        /// <summary>Power-of-2 thinning stride for forest trees overlapping an active HLOD inside
+        /// [switchM, switchM + bandM]; returns 0 past the band (HLOD drawn alone).</summary>
+        public static int HlodOverlapStride(float dNear, float switchM, float bandM = HlodFadeBandM)
         {
-            float s = m_ThinStart * scale * RenderOverrides.AbTreeThinScale;
+            if (dNear <= switchM) return 1;
+            if (bandM <= 0f || dNear >= switchM + bandM) return 0;
+            float t = (dNear - switchM) / bandM;
+            return t < 0.33f ? 2 : t < 0.66f ? 4 : 8;
+        }
+
+        /// <summary>Power-of-2 thinning stride for individual trees, with an outer tail fade over the last
+        /// 25 % before <paramref name="cullM"/> so roadside/isolated trees have no hard circular cutoff.</summary>
+        public static int TreeThinStride(float d, float thinStartM, float scale, float thinScale, float cullM)
+        {
+            float s = thinStartM * scale * thinScale;
             // v3.4 kept the strides: a later start (1.5x, +25 % instances in the DK8 view) did not fit the A16 Low budget
             // with certainty (editor timing noise > the gain; ADR 0023). The forest edge reads dense through the HLOD.
-            return d < s ? 1 : d < 2.5f * s ? 2 : 4;
+            int baseStride = d < s ? 1 : d < 2.5f * s ? 2 : 4;
+            if (cullM <= 0f || float.IsInfinity(cullM)) return baseStride;
+            float fadeStart = cullM * 0.75f;
+            if (d <= fadeStart) return baseStride;
+            float t = (d - fadeStart) / (cullM - fadeStart);
+            int tail = t < 0.35f ? 8 : t < 0.70f ? 16 : 32;
+            return tail > baseStride ? tail : baseStride;
         }
+
+        int ThinStride(float d, float scale, float cull = 0f) =>
+            TreeThinStride(d, m_ThinStart, scale, RenderOverrides.AbTreeThinScale, cull);
 
         [Tooltip("Upper limit of the LOD-bias factor for tree card LODs (LOD0/LOD1). Device measurement 2026-11-09, DK8 forest " +
                  "QA camera: A16 Low (bias 0.5) 30 FPS, Medium (0.8) 10-14 FPS, S24+ High (1.5) 14-15 FPS - overdraw of alpha-" +
