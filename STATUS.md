@@ -9390,3 +9390,6 @@ Dalej: pwsh tests/ktl/Q10ForestOffline.ps1
 
 helium-las-zasieg-s25 | Rozszerzono tests/ktl/Q10ForestOffline.cs o testy krotszych zasiegow Q10-06 i Q10ForestHlodMath: 51/51 ALL PASS. Roslyn compile OK dla player/editor (Game.Core, Game.Rendering, Game.World, TileLab) oraz PlayMode/EditMode (zero nowych ostrzezen).
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+helium-las-zasieg-s25 | Pomiary offline (109-078, 121-090, 092-092 + 101-139): HLOD zastepuje 49.1%/71.3%/84.8%/98.5% drzew, +0 instancji, siatki 1x 0.34/1.35/1.95/6.84 MiB (grupy bez scian wewn.: 2138/8166/11288/36864 tr.), tekstury wspoldzielone 4.67 MiB. Wariant tanszy 32 m + UploadMeshData(true) opisany (101-139: 2.32 MiB VRAM). GIS pytest 77/77 w 89.12s (1 proces). Raport: artifacts/helium-las-zasieg-s25/WYNIKI.md. Unity/GTX 1070/visual-qa UNVERIFIED.
+Dalej (lider): git merge --no-ff helium-las-zasieg-s25
