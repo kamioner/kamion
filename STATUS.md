@@ -9348,3 +9348,5 @@ Q10-04 generator BC1 3 × 174776 B i PTZB 2013, 40+44 dopuszczalne kombinacje bu
 Następny krok: Get-Content game/Assets/_Project/World/Runtime/Procedural/KtlBuildings.cs
 Q10-04 publikacja per rekord z UV, próg i dojście, diagnostyka Editor. Roslyn player/editor OK.
 Następny krok: scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+Q10-04 cztery zestawy GIS przez wgpy.cmd, 77/77 w 86,41 s. Dowód gis.log.
+Następny krok: Get-Content game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs
