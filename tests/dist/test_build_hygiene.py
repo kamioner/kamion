@@ -377,6 +377,23 @@ def test_scene_check_against_a_build_log(tmp_path, capsys, development):
     assert len(old["log"]["missingInLog"]) == 2                            # tiles imported after the build
 
 
+@pytest.mark.parametrize("ktl", [None, "True", "False"], ids=["old-header", "ktl-true", "ktl-false"])
+def test_windows_build_header_accepts_optional_experimental_ktl(ktl):
+    """GR-I: since 121e194368 BuildCommands.cs also logs experimentalKtl=...; old logs without it still pass."""
+    flag = "" if ktl is None else f", experimentalKtl={ktl}"
+    header = ("[BUILD] Windows x64 \u2192 C:/k/Kamion.exe (development=False, worldHigh=True"
+              + flag + ") scenes=[Assets/_Project/Core/Scenes/Boot.unity]")
+    match = cbs.WINDOWS_BUILD_HEADER.fullmatch(header)
+    assert match is not None and match["development"] == "False"
+    assert (match["experimentalKtl"] if ktl else None) == ktl
+    assert cbs.successful_windows_scenes(header + "\n" + SUCCESS) == ["Assets/_Project/Core/Scenes/Boot.unity"]
+    # malformed variants stay rejected
+    assert cbs.WINDOWS_BUILD_HEADER.fullmatch(header.replace("worldHigh=True", "worldHigh=true")) is None
+    if ktl is not None:
+        assert cbs.WINDOWS_BUILD_HEADER.fullmatch(header.replace("experimentalKtl=", "ktl=")) is None
+    assert cbs.WINDOWS_BUILD_HEADER.fullmatch(header.replace(") scenes=", " scenes=")) is None
+
+
 def test_scene_check_cli_exit_codes(tmp_path, capsys):
     proj = fake_project(tmp_path / "game", region_scenes("a-1", False))
     cat = fake_catalog(tmp_path, ["a-1"], ["a-1"])
