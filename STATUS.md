@@ -9348,3 +9348,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 [codex-tekstury-wspolne-s25] PBR wygenerowane w 1455 s, pominięto brakujące zdjęcie asfaltu. Slot heavy zajęty.
 Następnie: pwsh artifacts/codex-tekstury-wspolne-s25/run.ps1 przed
+
+[codex-tekstury-wspolne-s25] Import Low+High OK, knyszyn-w 1076 s z inicjalizacją i tykocin 418 s.
+Następnie: pwsh artifacts/codex-tekstury-wspolne-s25/run.ps1 przed build
