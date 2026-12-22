@@ -9290,3 +9290,6 @@ Dalej: pwsh tests/ktl/Q10FixOffline.ps1
 
 Q10-01 | B-07 odrocz zwrot bufora i czytników do końca pracy bez blokowania Dispose
 Dalej: pwsh tests/ktl/Q10FixOffline.ps1
+
+Q10-01 | B-08 publikuj pełne kanały i czyść je razem z pozycjami
+Dalej: pwsh tests/ktl/Q10FixOffline.ps1

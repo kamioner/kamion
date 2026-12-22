@@ -698,11 +698,17 @@ namespace TileLab
             var mesh = new Mesh { indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };
             mesh.SetVertices(points);
             mesh.SetTriangles(indices,0);
-            mesh.RecalculateNormals();
-            var uv = new Vector2[points.Count];
-            for (int i=0; i<points.Count; i++)
-                uv[i] = new Vector2(points[i].x+points[i].y,points[i].z+points[i].y)*0.2f;
-            mesh.uv = uv;
+            if (normals.Count==points.Count) mesh.SetNormals(normals);
+            else mesh.RecalculateNormals();
+            if (colors.Count==points.Count) mesh.SetColors(colors);
+            if (uvs.Count==points.Count) mesh.SetUVs(0,uvs);
+            else
+            {
+                var uv = new Vector2[points.Count];
+                for (int i=0; i<points.Count; i++)
+                    uv[i] = new Vector2(points[i].x+points[i].y,points[i].z+points[i].y)*0.2f;
+                mesh.uv = uv;
+            }
             mesh.RecalculateTangents();
             var go = new GameObject(material.name);
             go.transform.SetParent(root,false);
@@ -711,6 +717,9 @@ namespace TileLab
             if (solid) go.AddComponent<MeshCollider>().sharedMesh = mesh;
             points.Clear();
             indices.Clear();
+            normals.Clear();
+            uvs.Clear();
+            colors.Clear();
         }
     }
 }
