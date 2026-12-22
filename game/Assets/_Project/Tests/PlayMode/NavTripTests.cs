@@ -264,8 +264,36 @@ namespace Game.Tests
             Assert.IsFalse(trip.Legs[0].Relaxed);
         }
 
+        [TestCase("dw669-palety")]
+        [TestCase("jezewo-materialy")]
+        [TestCase("jezewo-powrot")]
+        [TestCase("etap2-tam")]
+        [TestCase("etap2-powrot")]
+        public void SurveyedOfferPlansFromEmptyTrailerAtLoadedWeight(string id)
+        {
+            var graph = Graph();
+            var data = JsonUtility.FromJson<NavTripsData>(Resources.Load<TextAsset>("Nav/cargo_trips.authored").text);
+            var job = data.Find(id);
+            var eligible = new List<NavTripData>();
+            // Graph availability only. Packaged scenes are checked separately in the player.
+            data.QualifyOffers(tile => graph.IndexOf(tile) >= 0, true, job.tiles[0],
+                job.pickupX, job.pickupY, "Empty", eligible);
+            CollectionAssert.Contains(eligible, job);
+            var start = graph.Tiles[graph.IndexOf(job.tiles[0])];
+            var position = new Vector2((float)(job.pickupX - start.anchorX), (float)(job.pickupY - start.anchorY));
+            var trip = new NavTrip(job, tile => Anchor(graph, tile), strict: true);
+            trip.SetCurrent(job.tiles[0]);
+            trip.Truck.WeightCt = (ushort)Mathf.CeilToInt(job.grossKg / 10f);
+            for (int i = 0; i < job.tiles.Length + 2 && !trip.PlanDone; i++)
+                trip.StepPlan(position, float.NaN);
+            Assert.IsFalse(trip.Failed, trip.FailReason);
+            Assert.IsTrue(trip.PlanDone);
+        }
+
         [UnityTest]
-        public IEnumerator CargoMapUsesTheStartTileAndRechecksPickupOnSelection()
+        public IEnumerator CargoMapUsesTheStartTileAndRechecksPickupOnSelection(
+            [Values(DeliveryFlow.Stage.AwaitingCoupling, DeliveryFlow.Stage.Driving, DeliveryFlow.Stage.AtDock)]
+            DeliveryFlow.Stage stage)
         {
             const string region = "tykocin", offerId = "test-cargo-at-spawn";
             var graph = Graph();
@@ -365,6 +393,22 @@ namespace Game.Tests
             var ordinary = NavTripsData.LoadDefault().trips.Select(t => t.id).ToArray();
             full.Close();
 
+            var flow = follower.Offers.Active;
+            if (stage != DeliveryFlow.Stage.AwaitingCoupling)
+                Assert.IsTrue(flow.TryApply(flow.DeliveryId, 1, DeliveryFlow.Event.Coupled));
+            if (stage == DeliveryFlow.Stage.AtDock)
+                Assert.IsTrue(flow.TryApply(flow.DeliveryId, 2, DeliveryFlow.Event.DockReached));
+            follower.SaveNow();
+            var profile = follower.Companies.Active;
+            DeliveryFlow.Stage ReadStage()
+            {
+                Assert.AreEqual(Game.Core.SaveVersionGate.Result.Allowed,
+                    profile.Recovery.Inspect(profile.Id, out _, out var restored, out _));
+                Assert.AreEqual(flow.DeliveryId, restored.DeliveryId);
+                return restored.Current;
+            }
+            Assert.AreEqual(stage, ReadStage());
+
             var replacement = New("Loaded trailer").AddComponent<TrailerBody>();
             replacement.Initialize(vehicleData, CargoPreset.Cargo24t, truck.Model.MassProps.Mass);
             replacement.enabled = false;
@@ -377,7 +421,10 @@ namespace Game.Tests
             Assert.AreEqual(NavText.CargoWrongRig, OfferText());
             // Removing an offer does not cancel the active trip. Clear it before cycling.
             Assert.AreEqual(offerId, nav.Trip.Id);
+            var balance = profile.Ledger.Read().Balance;
             nav.AbandonCargo();
+            Assert.AreEqual(DeliveryFlow.Stage.Abandoned, ReadStage());
+            Assert.AreEqual(balance, profile.Ledger.Read().Balance);
             Assert.AreEqual(DeliveryFlow.Stage.Abandoned, follower.Offers.Active.Current);
             Assert.IsNull(nav.Trip);
             yield return null;

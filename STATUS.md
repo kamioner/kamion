@@ -9246,3 +9246,7 @@ Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-pe
 ## codex-petla-odbior2-s25
 Po pełnym EditMode 3018/3182 i PlayMode 707/761 skorygowano dane B221. Powtórka pętli 54/54.
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-petla-odbior2-s25
+
+## codex-petla-odbior2-s25
+PlayMode 61/61, pięć ofert na grafach, zapis i porzucenie na trzech etapach bez zmiany salda. Visual QA 8 PNG High.
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-petla-odbior2-s25
