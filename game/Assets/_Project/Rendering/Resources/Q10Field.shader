@@ -14,6 +14,28 @@ Shader "TileLab/Q10Field"
     SubShader
     {
         Tags { "RenderType"="Opaque" "RenderPipeline"="UniversalPipeline" }
+
+        HLSLINCLUDE
+        #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+        #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/CommonMaterial.hlsl"
+        #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/SurfaceInput.hlsl"
+        #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DBuffer.hlsl"
+        #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/DebugMipmapStreamingMacros.hlsl"
+
+        // Single shared UnityPerMaterial layout across all passes (SRP Batcher compatible).
+        CBUFFER_START(UnityPerMaterial)
+        float4 _BaseMap_ST;
+        float4 _BaseMap_TexelSize;
+        float4 _Q10Phase;
+        float4 _Q10Rows;
+        half4 _BaseColor;
+        half _Smoothness;
+        half _Metallic;
+        half _Surface;
+        UNITY_TEXTURE_STREAMING_DEBUG_VARS;
+        CBUFFER_END
+        ENDHLSL
+
         Pass
         {
             Name "ForwardLit"
@@ -27,12 +49,10 @@ Shader "TileLab/Q10Field"
             #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
             #pragma multi_compile_fragment _ _SHADOWS_SOFT
             #pragma multi_compile_fog
-            #include "Packages/com.unity.render-pipelines.universal/Shaders/LitInput.hlsl"
             #include "Assets/_Project/Environment/Shaders/KamionFieldMosaic.hlsl"
 
             TEXTURE2D(_Q10Grass); SAMPLER(sampler_Q10Grass);
             TEXTURE2D(_Q10Macro); SAMPLER(sampler_Q10Macro);
-            float4 _Q10Phase, _Q10Rows;
 
             // Integer projections repeat across the 2048 m phase reduction.
             // WORKING_VALUE: furrows, stubble windrows and wider mowing passes.
@@ -59,7 +79,12 @@ Shader "TileLab/Q10Field"
 
             void FieldSurface(float2 uv, out SurfaceData surface)
             {
-                InitializeStandardLitSurfaceData(uv, surface);
+                surface = (SurfaceData)0;
+                surface.albedo = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, uv).rgb * _BaseColor.rgb;
+                surface.metallic = _Metallic;
+                surface.smoothness = _Smoothness;
+                surface.normalTS = half3(0, 0, 1);
+                surface.occlusion = 1;
                 surface.alpha = 1;
                 float2 local = (uv - .5) * 2048;
                 float fp = max(.001, length(fwidth(local)));
@@ -82,8 +107,55 @@ Shader "TileLab/Q10Field"
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitForwardPass.hlsl"
             ENDHLSL
         }
-        UsePass "Universal Render Pipeline/Lit/ShadowCaster"
-        UsePass "Universal Render Pipeline/Lit/DepthOnly"
-        UsePass "Universal Render Pipeline/Lit/DepthNormals"
+
+        Pass
+        {
+            Name "ShadowCaster"
+            Tags { "LightMode"="ShadowCaster" }
+            ZWrite On
+            ZTest LEqual
+            ColorMask 0
+            Cull Back
+            HLSLPROGRAM
+            #pragma target 2.0
+            #pragma vertex ShadowPassVertex
+            #pragma fragment ShadowPassFragment
+            #pragma multi_compile _ LOD_FADE_CROSSFADE
+            #pragma multi_compile_vertex _ _CASTING_PUNCTUAL_LIGHT_SHADOW
+            #include "Packages/com.unity.render-pipelines.universal/Shaders/ShadowCasterPass.hlsl"
+            ENDHLSL
+        }
+
+        Pass
+        {
+            Name "DepthOnly"
+            Tags { "LightMode"="DepthOnly" }
+            ZWrite On
+            ColorMask R
+            Cull Back
+            HLSLPROGRAM
+            #pragma target 2.0
+            #pragma vertex DepthOnlyVertex
+            #pragma fragment DepthOnlyFragment
+            #pragma multi_compile _ LOD_FADE_CROSSFADE
+            #include "Packages/com.unity.render-pipelines.universal/Shaders/DepthOnlyPass.hlsl"
+            ENDHLSL
+        }
+
+        Pass
+        {
+            Name "DepthNormals"
+            Tags { "LightMode"="DepthNormals" }
+            ZWrite On
+            Cull Back
+            HLSLPROGRAM
+            #pragma target 2.0
+            #pragma vertex DepthNormalsVertex
+            #pragma fragment DepthNormalsFragment
+            #pragma multi_compile _ LOD_FADE_CROSSFADE
+            #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/RenderingLayers.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/Shaders/DepthNormalsPass.hlsl"
+            ENDHLSL
+        }
     }
 }

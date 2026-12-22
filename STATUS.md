@@ -9363,3 +9363,6 @@ Dalej: poprawka właściciela w KtlSurfaces.Lanes/PlanJunctions (Q10RoadCut) i p
 
 helium-q10-poprawki-0203-s25 | P1 Q10RoadCut i P2 Q10RoadGrade: rozdzielono przestrzenie owner w Lanes/PlanJunctions (asfalt, węzły asfaltu, pobocza, węzły poboczy bez kolizji ID); w Q10RoadGrade dodano podłogę NMT w Apply i rzeczywisty rozstaw próbek nachylenia przy krawędzi kafla ±1024 m.
 Dalej: poprawka zgodności Q10Field.shader z SRP Batcher (wspólny UnityPerMaterial dla wszystkich 4 passów).
+
+helium-q10-poprawki-0203-s25 | P1 Q10Field.shader: wspólny HLSLINCLUDE z UnityPerMaterial (160 B, z _Q10Phase/_Q10Rows), zastąpiono UsePass jawnymi passami ShadowCaster/DepthOnly/DepthNormals. DXC 4/4 passy (8 etapów VS/PS) OK, 0 wycieków do $Globals (wcześniej _Q10Phase/_Q10Rows w $Globals oraz niezgodny UsePass). Weryfikacja ShaderBatcherAudit w Unity UNVERIFIED.
+Dalej: testy offline po zmianach (Q10FixesProbe, Q10RoadOffline, Q10RoadProbe, Roslyn, GIS).
