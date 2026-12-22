@@ -116,7 +116,7 @@ namespace Game.Rendering
             if (cams != null)
                 for (int i = 0; i < cams.Count; i++)
                     if (cams[i] != null && cams[i].isActiveAndEnabled) { cam = cams[i]; break; }
-            if (cam == null) cam = Camera.main;
+            if (cam == null) cam = ViewCameraResolver.Resolve(null);
             return cam != null ? cam.transform.position
                 : Active != null ? Active.transform.position : Vector3.zero;
         }

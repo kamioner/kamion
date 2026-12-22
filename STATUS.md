@@ -9538,3 +9538,6 @@ Następny krok — git diff main codex-petla-odbior3-s25 -- Data/Regions/dw669-w
 
 7469a9e5c3 EditMode 3021 OK, 3 błędy, 199 pominiętych
 Następnie `git diff bddb2cca80 HEAD -- **/RouteGraph.cs`
+
+Kamera przez resolver, test nieobsługiwanej wersji KRTG 5 po dodaniu v4. Prefab z 17 XI.
+Następnie `pwsh scripts/build-lab.ps1 -BuildTarget Win64`
