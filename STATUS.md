@@ -9517,3 +9517,4 @@ Dojazd S25. PlayMode 23/23, prześwit 07 potwierdzony na obrysach helium. GLB is
 Dojazd S25. GIS 77/77, PlayMode Win64 24/24. High clear i overcast po 59 PNG przed i po, obejrzane zestawienia. Player etap2-powrot UNVERIFIED do integracji poprawki ronda, wjazdu i bramy z odbioru3. Następny krok: Get-Content ../../../artifacts/codex-dojazd-do-doku-s25/WYNIKI.md
 Scalono main do codex-limity-predkosci-s25.
 Następny krok: Get-Content artifacts/codex-limity-predkosci-s25/world.py
+Kleeberga zbudowana w artifacts w 6572,6 s. QA 66 zgłoszeń. Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-limity-predkosci-s25
