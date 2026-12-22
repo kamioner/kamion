@@ -9217,3 +9217,5 @@ Q10-02 | Niezależny wzorzec z pozycji absolutnej wykrył błąd zaokrąglenia U
 Następny krok: git rev-parse codex-ktl-q10-01-s25
 Q10-02 | Przygotowano test PlayMode publikacji etapowej, projekcji Q9 i zwalniania NMT po nawrocie. Wykonanie w odbiorze UNVERIFIED.
 Następny krok: git rev-parse codex-ktl-q10-01-s25
+Q10-02 | 01:49:24 Q10-01 nadal bez statusu i raportu. Raport częściowy w artifacts/codex-ktl-q10-02-s25. Blokada zgłoszona.
+Następny krok: Get-Content ../../../artifacts/codex-ktl-q10-01-s25/cli.status -Tail 1; Get-Content ../../../artifacts/codex-ktl-q10-01-s25/WYNIKI.md; git rev-parse codex-ktl-q10-01-s25
