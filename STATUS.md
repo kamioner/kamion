@@ -9492,3 +9492,5 @@ Następny krok: git show f800ee3c19
 Dojazd S25. Odbiór3 w toku (b8a191eeed), brak WYNIKI. Dane rampy 07 już poprawione. Brak lokalnych GLB celu. Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-dojazd-do-doku-s25
 
 Dojazd S25. High DrivingLab przed zmianą clear i overcast, obejrzano before.jpg. Następny krok: Get-Content game/Assets/_Project/Gameplay/DeliveryDockAdapter.cs
+
+Dojazd S25. Flaga na mapach, wskazówki NavText i testy kierunku oraz ofert. Następny krok: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter NavTripTests.Dock (pod heavy)

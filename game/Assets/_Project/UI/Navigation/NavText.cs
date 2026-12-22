@@ -27,6 +27,24 @@ namespace Game.UI.Navigation
         public const string OffReach = "Brak dojazdu w obrębie mapy. Znacznik przeniesiono.";
         public const string StartOffRoad = "Pojazd poza siecią dróg";
         public const string AlreadyThere = "Jesteś już w tym miejscu";
+        public const string DockApproach = "Jedź do rampy";
+        public const string ConfirmUnload = "Potwierdź rozładunek";
+        public const string ReverseTrailer = "Ustaw naczepę tyłem do rampy.";
+        public const string FitTrailer = "Naczepa wystaje poza pole. Ustaw ją w całości w polu.";
+        public const string StopRig = "Zatrzymaj ciągnik i naczepę.";
+        public const string ApplyBrake = "Włącz hamulec postojowy.";
+        public const string AttachCargo = "Podłącz naczepę z ładunkiem tego kursu.";
+        public const string PaidStop = "Zapłacono. Zatrzymaj zestaw z podłączoną naczepą.";
+
+        // Clock bearing relative to the cab. The distance is between the two envelope centres.
+        public static string DockHint(string gateId, int hour, int metres, string correction)
+        {
+            string target = gateId == "se-dock-07" ? "Rampa 07" : "Rampa";
+            string instruction = correction ?? DockApproach;
+            return metres == 0 ? $"{target} · {instruction}" :
+                $"{target} · godz. {hour} · {metres} m · {instruction}";
+        }
+
         public const string Arrived = "Cel osiągnięty";
         public const string OffRoute = "Poza trasą";
         public const string PointOfNoReturn = "Punkt bez powrotu";

@@ -19,7 +19,10 @@ namespace Game.Gameplay
         RampSettlement settlement;
         DeliveryReceiptView view;
         Footprint dock;
-        string region, key;
+        string region, key, gateId;
+        bool approaching;
+        int lastHour, lastMetres;
+        string lastCorrection;
         bool initialized, visible;
         CompanyProfile.Store store;
 
@@ -47,6 +50,7 @@ namespace Game.Gameplay
         {
             view?.Hide();
             visible = initialized = false;
+            ClearDock();
         }
 
         CompanyProfile Active => (store ?? new CompanyProfile.Store()).Active;
@@ -54,6 +58,7 @@ namespace Game.Gameplay
         // Acceptance/recovery can supply the original terms and the live profile selection.
         public void Bind(CompanyProfile.Store profiles, NavTripData accepted)
         {
+            ClearDock();
             store = profiles;
             initialized = true;
             hint = null;
@@ -88,6 +93,7 @@ namespace Game.Gameplay
 
             decimal payment = navigation.AgreedPln ?? accepted.AgreedPln;
             if (payment <= 0) return;
+            gateId = accepted.gateId;
             region = accepted.goalTile;
             key = region + "/" + accepted.companyId + "/" + accepted.gateId;
             dock = new Footprint(accepted.dockX, accepted.dockY, accepted.dockYawRad,
@@ -110,19 +116,59 @@ namespace Game.Gameplay
             }
             if (!Observe(out var box))
             {
+                ClearDock();
                 Present(false, null);
                 return;
             }
-            bool ready = settlement.CanConfirm(key, dock, box, 0);
-            Present(ready, ready ? null : settlement.Evaluate(key, dock, box, 0) switch
+            var nav = navigation.nav;
+            double dx = dock.X - box.X, dz = dock.Z - box.Z;
+            double distance = Math.Sqrt(dx * dx + dz * dz);
+            // WORKING_VALUE: retain the original close manoeuvre range even without GPS.
+            bool close = distance <= dock.Length + box.Length;
+            if (nav && nav.Trip != null && nav.Trip.Id == flow.DefinitionId &&
+                nav.Trip.Current + 1 == nav.Trip.Legs.Length && nav.Guidance.Arrived)
+                approaching = true;
+            if (!approaching && !close)
             {
-                UnloadGate.Result.OutsideEnvelope when Math.Cos(box.Yaw - dock.Yaw) <= 0 =>
-                    "Ustaw naczepę tyłem do rampy.",
-                UnloadGate.Result.OutsideEnvelope => "Ustaw całą naczepę w polu rozładunku.",
-                UnloadGate.Result.Moving => "Zatrzymaj ciągnik i naczepę.",
-                UnloadGate.Result.ParkingBrakeReleased => "Włącz hamulec postojowy.",
-                _ => "Podłącz naczepę z ładunkiem tego kursu."
-            });
+                ClearDock();
+                Present(false, null);
+                return;
+            }
+            if (nav) nav.DeliveryDock = new Vector2((float)(dock.X - nav.AnchorX), (float)(dock.Z - nav.AnchorY));
+            bool ready = settlement.CanConfirm(key, dock, box, 0);
+            if (ready)
+            {
+                Present(true, null);
+                return;
+            }
+            string correction = settlement.Evaluate(key, dock, box, 0) switch
+            {
+                UnloadGate.Result.OutsideEnvelope when !close => null,
+                UnloadGate.Result.OutsideEnvelope when Math.Cos(box.Yaw - dock.Yaw) <= 0 => NavText.ReverseTrailer,
+                UnloadGate.Result.OutsideEnvelope => NavText.FitTrailer,
+                UnloadGate.Result.Moving => NavText.StopRig,
+                UnloadGate.Result.ParkingBrakeReleased => NavText.ApplyBrake,
+                _ => NavText.AttachCargo
+            };
+            int hour = ClockHour(dx, dz, truck.Body.rotation * Vector3.forward);
+            int metres = (int)Math.Round(distance);
+            if (hint != null && hour == lastHour && metres == lastMetres && correction == lastCorrection) return;
+            lastHour = hour;
+            lastMetres = metres;
+            lastCorrection = correction;
+            Present(false, NavText.DockHint(gateId, hour, metres, correction));
+        }
+
+        public static int ClockHour(double dx, double dz, Vector3 forward)
+        {
+            double angle = Math.Atan2(dx, dz) - Math.Atan2(forward.x, forward.z);
+            return ((int)Math.Round(angle * 6 / Math.PI) + 23) % 12 + 1;
+        }
+
+        void ClearDock()
+        {
+            approaching = false;
+            if (navigation && navigation.nav) navigation.nav.DeliveryDock = null;
         }
 
         void Present(bool ready, string reason)
@@ -157,10 +203,7 @@ namespace Game.Gameplay
                 (float)((rear + front) / 2));
             box = new Footprint(world.AnchorX + center.x, world.AnchorY + center.z,
                 Math.Atan2(forward.x, forward.z), right - left, front - rear);
-            // WORKING_VALUE: limit maneuver hints to the immediate vicinity of the dock.
-            double radius = dock.Length + box.Length;
-            double dx = dock.X - box.X, dz = dock.Z - box.Z;
-            return dx * dx + dz * dz <= radius * radius;
+            return true;
         }
 
         void Confirm()
@@ -172,10 +215,11 @@ namespace Game.Gameplay
 
         void Finish(RampSettlement.Receipt? result)
         {
+            ClearDock();
             if (!result.HasValue)
             {
                 if (settlement.PaidReceipt.HasValue)
-                    Present(false, "Zapłacono. Zatrzymaj zestaw z podłączoną naczepą.");
+                    Present(false, NavText.PaidStop);
                 return;
             }
             visible = false;
