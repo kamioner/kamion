@@ -4,6 +4,8 @@
 - ZC-29 (WorldSkyVisibility.cs:55-94): potwierdzone w kodzie — każda włączona instancja ustawia `Active = this` i co klatkę pushuje globale, `OnDisable` zeruje `_KamionGIHeight`/`_KamionGISun` nawet gdy inna instancja jest aktywna. Naprawa w toku.
 - `scripts/test-offline.ps1` NIE istnieje w main (są `test.ps1`, `pytest-gis-parallel.ps1`) — do pominięcia.
 - NASTĘPNY KROK: edycja `game/Assets/_Project/Rendering/Runtime/Sky/WorldSkyVisibility.cs` (push tylko z kafla pod kamerą/pojazdem, handover w OnDisable), potem offline runner dotnet z testem.
+- ZC-29 naprawione w `52969daad4`: statyczny rejestr `s_Enabled`; `OnBeginRendering` pushuje tylko z kafla, którego rect zawiera fokus (pierwsza aktywna kamera, fallback `Camera.main`); `OnDisable` przy `Active == this` oddaje globale pozostałemu kaflowi (`PickActive` + `Push`) zamiast zerować — zeruje tylko gdy nic nie zostało. Koszt klatki: 1 push + skan read-only zamiast N pushy. Bez zmian w shaderze.
+- NASTĘPNY KROK: `dotnet test tools/rendering/sky-tile-runner/Tests/SkyTileTests.csproj` (nowy runner z UnityShim kompilującym prawdziwy WorldSkyVisibility.cs; testy: późniejszy kafel nie nadpisuje mapy, handover przy OnDisable, wyzerowanie przy ostatnim kaflu, przejście kamery przez szew).
 
 ## helium-nmt-wybor-s25 · Wybór map wysokości (3 ustalenia Groka + bonus NMPT)
 
