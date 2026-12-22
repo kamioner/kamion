@@ -23,9 +23,10 @@ FS = el_prepare.FS
 
 
 def _quiet_loop() -> np.ndarray:
-    # 100 Hz sine, length 2 s + 1 sample -> x[0] == x[-1], seamless wrap, no 4 kHz energy
+    # 100 Hz sine + small noise floor (so the 4 kHz seam-spike metric has a real floor), length 2 s + 1 sample
+    rng = np.random.default_rng(11)
     t = np.arange(int(2 * FS) + 1) / FS
-    return 0.05 * np.sin(2 * np.pi * 100.0 * t)
+    return 0.05 * np.sin(2 * np.pi * 100.0 * t) + 0.002 * rng.standard_normal(len(t))
 
 
 def _failing_oneshot() -> np.ndarray:

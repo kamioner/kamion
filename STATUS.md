@@ -4,7 +4,8 @@
 - Testy RED napisane i uruchomione na niepoprawionym kodzie: test_el_regen03 (2 fail: 3.5!=3.75, 0.0!=0.25), test_el_fx (3 fail: main()==None, brak sys.exit), test_el_prepare (ImportError keep_fx_prompts), test_tyre_slip_scan (2 fail: solo front 0.0/0.5 != 1). Komenda: `bash /tmp/vibe-scratch/run_audio_tests.sh -q tools/audio/tests/test_el_regen03.py tools/audio/tests/test_el_fx.py tools/audio/tests/test_el_prepare.py tools/audio/tests/test_tyre_slip_scan.py` (PYTHONPATH = site-packages z `uv run --no-project --python 3.12 --with soundfile --with cffi`, bo wgpy venv nie ma soundfile).
 - GR-M NAPRAWIONE: `best_window` liczy k do len(lv)-n włącznie + strażnik WIN_S+SEAM_S (w próbkach); test_el_regen03 4 passed (przed: 3.5!=3.75, 0.0!=0.25).
 - GR-P NAPRAWIONE: skaner solo bierze max |alpha| ze wszystkich kół ciągnika z kontaktem i Fz>0 (jak Accumulate); test_tyre_slip_scan 63 passed (przed: solo-front 0.0/0.5 != 1).
-- NASTĘPNY KROK: fix GR-N w `tools/audio/el_fx.py` (check przed write, FAIL bez WAV i wpisu w manifeście, main() zwraca 1 przy FAIL, sys.exit(main())), potem zielony test_el_fx.
+- GR-N NAPRAWIONE: el_fx check przed write (FAIL nie zostaje w Clips/ ani w manifeście), main() zwraca 1 przy FAIL, sys.exit(main()); test_el_fx 3 passed (przed: main()==None, FAIL WAV w manifeście).
+- NASTĘPNY KROK: fix GR-O w `tools/audio/el_prepare.py` — przy zachowaniu fx kopiować też klucze '<source_prompt_id> REGEN-02' (nowa funkcja keep_fx_prompts), potem zielony test_el_prepare.
 
 ## mistral-potwierdz-mapa-s25 · Potwierdzenie ustaleń Groka (kafle + generator) — TYLKO ODCZYT
 
