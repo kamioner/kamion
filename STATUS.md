@@ -9369,3 +9369,6 @@ Następnie: pwsh artifacts/codex-tekstury-wspolne-s25/run.ps1 final
 
 [codex-tekstury-wspolne-s25] Finalny data.unity3d 541971289 B, 0 lokalnych wpisów tekstur. Import 521,70 i 225,02 s.
 Następnie: pwsh artifacts/codex-tekstury-wspolne-s25/run.ps1 final qa
+
+[codex-tekstury-wspolne-s25] Player 664424012 → 541971289 B, 77/77 budżety, 4/4 EditMode, oba starty OK. QA 132 pary, maks. RMSE 0,000551 (zaokrąglenie w górę). Slot zwolniony. 81 regionów UNVERIFIED.
+Następnie lider: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-tekstury-wspolne-s25/WYNIKI.md'
