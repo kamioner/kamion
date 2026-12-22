@@ -9352,3 +9352,5 @@ Q10-04 cztery zestawy GIS przez wgpy.cmd, 77/77 w 86,41 s. Dowód gis.log.
 Następny krok: Get-Content game/Assets/_Project/World/Runtime/Procedural/KtlRoot.cs
 Q10-04 test offline na 4 kaflach Q8, dwa przebiegi zgodne. 130/130 rekordów, 8+4 dojścia. Dane w probe/records.csv.
 Następny krok: pwsh tests/ktl/Q10VillageOffline.ps1
+Q10-04 próbki TerrainJobs.Patch zamiast wysokości biliniowej, UV wnęk i szczytów. Replay 130/130, dojścia 8+5.
+Następny krok: pwsh tests/ktl/Q10VillageOffline.ps1

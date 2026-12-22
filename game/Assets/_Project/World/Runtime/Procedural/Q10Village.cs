@@ -39,6 +39,44 @@ namespace TileLab
             return true;
         }
 
+        // TerrainJobs.Patch fan interpolation, including arbitrary positions and apexes.
+        float Q10Ground(Vector2 en)
+        {
+            float x=en.x+1024,z=1024-en.y;
+            int p=(int)z/64*32+(int)x/64,d=heights.steps[p];
+            int i=(int)x/d*d,j=(int)z/d*d;
+            float u=(x-i)/(float)d,v=(z-j)/(float)d;
+            float H(int a,int b)=>heights.Node(a/2,b/2)*.01f;
+
+            bool top=j>0 && j%64==0 && heights.steps[p-32]<d;
+            bool left=i>0 && i%64==0 && heights.steps[p-1]<d;
+            bool bottom=j+d<2048 && (j+d)%64==0 && heights.steps[p+32]<d;
+            bool right=i+d<2048 && (i+d)%64==0 && heights.steps[p+1]<d;
+            // Project the point from the opposite vertex onto the split edge.
+            float Fan(int ax,int az,int bx,int bz,float along,float depth,bool split,bool vertical=false)
+            {
+                if(depth>=1) return H(ax,az);
+                float t=Mathf.Clamp01(along/(1-depth));
+                int step=split ? 2 : d;
+                int k=System.Math.Min(d/step-1,(int)(t*d/step));
+                int dx=vertical ? 0 : step;
+                int dz=step-dx;
+                float edge=Mathf.Lerp(H(bx+k*dx,bz+k*dz),H(bx+(k+1)*dx,bz+(k+1)*dz),t*d/step-k);
+                return Mathf.Lerp(edge,H(ax,az),depth);
+            }
+            if ((top && left) || (bottom && right))
+            {
+                if (u>=v) return top ? Fan(i+d,j+d,i,j,u-v,v,true)
+                    : Fan(i,j,i+d,j,v,1-u,true,true);
+                return left ? Fan(i+d,j+d,i,j,v-u,u,true,true)
+                    : Fan(i,j,i,j+d,u,1-v,true);
+            }
+            if (u+v<=1) return left ? Fan(i+d,j,i,j,v,u,true,true)
+                : Fan(i,j+d,i,j,u,v,top);
+            return right ? Fan(i,j+d,i+d,j,u+v-1,1-u,true,true)
+                : Fan(i+d,j,i,j+d,u+v-1,1-v,bottom);
+        }
+
         // Stored anchors constrain the actual ground-floor opening, never move the door.
         // WORKING_VALUE: 0.4 m apron, four flush paving strips. No collision or gate.
         bool Q10Approach(string[] entry, BuildingJobs.House house, BuildingJobs.Ring ring,
@@ -70,7 +108,7 @@ namespace TileLab
                     for(int side=0;side<2;side++)
                     {
                         Vector2 p=door+outward*(k*.4f)+axis*(side-.5f);
-                        float ground=Height(p);
+                        float ground=Q10Ground(p);
                         float y=k==0 ? house.Floor : ground+.024f;
                         if(y-ground>.17f || y-ground<-.01f) return false;
                         var strip=side==0 ? left : right;
