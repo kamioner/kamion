@@ -9508,3 +9508,13 @@ Dojazd S25. Flaga na mapach, wskazówki NavText i testy kierunku oraz ofert. Nas
 Dojazd S25. PlayMode 23/23, prześwit 07 potwierdzony na obrysach helium. GLB istnieją w raw/derived, brama 12625969946 nadal sliding_gate. Poprawiono odświeżanie mapy, dodano test celu. Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-dojazd-do-doku-s25
 
 Dojazd S25. GIS 77/77, PlayMode Win64 24/24. High clear i overcast po 59 PNG przed i po, obejrzane zestawienia. Player etap2-powrot UNVERIFIED do integracji poprawki ronda, wjazdu i bramy z odbioru3. Następny krok: Get-Content ../../../artifacts/codex-dojazd-do-doku-s25/WYNIKI.md
+DW669 publikacja. HEAD i main 005032a2d4 zawierają 7ff9cddda3 i 3b82bf4d2c. Brak 2214016b22 i 3e3c209cbe w historii main. Odbiór3 bez WYNIKI, pracuję na kopii.
+Następny krok — git diff HEAD 3e3c209cbe -- game/Assets/_Project/Gameplay/DeliveryDockAdapter.cs
+DW669. Kopia 560 plików, prywatna nakładka 541. SHA referencji 384/384 w obu wersjach. Niezgodne wejścia 3 → 0 względem 005032a2d4.
+Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles dw669-bacieczki,dw669-starosielce,dw669-paderewskiego,dw669-wiadukt
+DW669. Włączono main 1493d85596, odbiór3 nadal bez raportu. Test na kopii.
+Następny krok — cmd /c ../../../scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/seams.py --tiles dw669-bacieczki,dw669-starosielce,dw669-paderewskiego,dw669-wiadukt
+DW669. 8 szwów bez FAIL i uwag, budżety 77/77. 3bf04b4aab nadal poza main.
+Następny krok — git diff main 3bf04b4aab -- game/Assets/_Project/World/Runtime/Streaming/EdgeClosureRules.cs
+DW669. Wstrzymano publikację i player do integracji ronda i rozstrzygnięcia 38 linii różnicy Wiaduktu. SHA 560/560, wejścia 9/12 → 12/12, raport artifacts/codex-dw669-publikacja-s25/WYNIKI.md.
+Następny krok — git diff main codex-petla-odbior3-s25 -- Data/Regions/dw669-wiadukt/overrides.yaml game/Assets/_Project/World/Runtime/Streaming/EdgeClosureRules.cs
