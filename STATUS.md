@@ -6,7 +6,9 @@
 - GR-P NAPRAWIONE: skaner solo bierze max |alpha| ze wszystkich kół ciągnika z kontaktem i Fz>0 (jak Accumulate); test_tyre_slip_scan 63 passed (przed: solo-front 0.0/0.5 != 1).
 - GR-N NAPRAWIONE: el_fx check przed write (FAIL nie zostaje w Clips/ ani w manifeście), main() zwraca 1 przy FAIL, sys.exit(main()); test_el_fx 3 passed (przed: main()==None, FAIL WAV w manifeście).
 - GR-O NAPRAWIONE: `keep_fx_prompts` w el_prepare.py kopiuje też klucze '<ID> REGEN-02' przy zachowaniu fx; 4 pliki testów razem 72 passed.
-- NASTĘPNY KROK: pełny pakiet `tools/audio/tests` + testy budżetowe gis (test_budget_0221, test_typology_0238, test_world_v31, test_hero_bridge) zielone, potem WYNIKI.md do artifacts (worktree + main) i raport końcowy.
+- GR-O NAPRAWIONE (commit `654819ce6d`). WSZYSTKO ZIELONE: 4 pliki testów GR-M/N/O/P = 72 passed; pełny `tools/audio/tests` = 744 passed (baseline 733 + 11 nowych); gis budżetowe (test_budget_0221, test_typology_0238, test_world_v31, test_hero_bridge) = 77 passed. Brak zmian w ProjectSettings/Packages/asmdef/HANDOVER.md.
+- WYNIKI.md + logi pytest w `artifacts/mistral-naprawy-audio-narzedzia-s25/` (worktree i kopia w main `C:\Users\matma\Documents\Claude\kamion\artifacts\mistral-naprawy-audio-narzedzia-s25\`).
+- NASTĘPNY KROK dla lidera: scalić gałąź `mistral-naprawy-audio-narzedzia-s25` do main; opcjonalnie rerun el_fx.py/el_prepare.py na pełnym zestawie właściciela (zweryfikuje UNVERIFIED z tsv: słyszalna różnica GR-M, klip FAIL w banku GR-N, wartość solo GR-P).
 
 ## mistral-potwierdz-mapa-s25 · Potwierdzenie ustaleń Groka (kafle + generator) — TYLKO ODCZYT
 
