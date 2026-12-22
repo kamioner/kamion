@@ -9554,3 +9554,5 @@ Baza 68a21252b8, kandydat 688da350fc. Czytnik traci powtarzające się wpisy bez
 ### 8. GLB High: w99623311, 3 obrysy BDOT 25,11→0 m². Materiały High 1750 s bez opcjonalnej fotografii. Następnie po pętli i main-unity pod heavy: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-przeglad-szerokosci3-s25\render.ps1 ty-przed
 
 ### 9. Import przed OK. Po korekcie nazwy World_tykocin_High clear i overcast obejrzane, bruk pod ścianą. Następnie pod heavy: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-przeglad-szerokosci3-s25\render.ps1 ty-po
+
+### 10. Koniec. PORZUCIĆ globalną regułę. 4 PNG High ocenione, FAIL pobocza, lane_blind_end 5→15. Raport i lista w katalogu dowodów. Następnie dla lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-przeglad-szerokosci3-s25\WYNIKI.md'
