@@ -9476,3 +9476,5 @@ codex-ktl-q10-odbior-s25 | Q9-10 52/52, Q9-14 15497 właścicieli, Q9-16 130/130
 Dalej: & ./artifacts/codex-ktl-q10-odbior-s25/final.ps1 q10
 codex-ktl-q10-odbior-s25 | ee07708208 Win64 final FAIL, 34 publikacje >4 ms, 0 klatek >100 ms, +15,047 MiB. 60/71 Edit i 17/23 Play. Wizualnie FAIL. 70 par Probe i 98 par edytora, 5 plansz z referencjami. Slot zwolniony.
 Dalej: scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/ktl/test_q10fix.py
+codex-ktl-q10-odbior-s25 | ODBIÓR FAIL techniczny i wizualny. Nie scalać ani nie aktywować. SHA playera ee07708208, 34 przekroczenia publikacji (27 ForestHlod), max 27,3472 ms. Edit 60/71, Play 17/23. GIS + GUID 78/78. Karty 04/06 ponad limity. TOP 12 i pliki w artifacts/codex-ktl-q10-odbior-s25/WYNIKI.md.
+Dalej (lider): Import-Csv C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-q10-odbior-s25\final-tests.csv | Where-Object result -ne Passed | Format-Table mode,name,reason -Wrap
