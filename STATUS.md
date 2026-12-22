@@ -9535,3 +9535,6 @@ DW669. 8 szwów bez FAIL i uwag, budżety 77/77. 3bf04b4aab nadal poza main.
 Następny krok — git diff main 3bf04b4aab -- game/Assets/_Project/World/Runtime/Streaming/EdgeClosureRules.cs
 DW669. Wstrzymano publikację i player do integracji ronda i rozstrzygnięcia 38 linii różnicy Wiaduktu. SHA 560/560, wejścia 9/12 → 12/12, raport artifacts/codex-dw669-publikacja-s25/WYNIKI.md.
 Następny krok — git diff main codex-petla-odbior3-s25 -- Data/Regions/dw669-wiadukt/overrides.yaml game/Assets/_Project/World/Runtime/Streaming/EdgeClosureRules.cs
+
+7469a9e5c3 EditMode 3021 OK, 3 błędy, 199 pominiętych
+Następnie `git diff bddb2cca80 HEAD -- **/RouteGraph.cs`
