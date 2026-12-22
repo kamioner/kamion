@@ -15,7 +15,7 @@ namespace TileLab
         {
             var batches=new List<Geometry>[8];
             bool populated=false;
-            var folder=Path.Combine(Vegetation,"Q10Village");
+            var folder=Path.Combine(Vegetation,Q10VillageDir);
             var scans=new byte[3][];
             var paving=new Geometry();
 #if UNITY_EDITOR
@@ -31,14 +31,18 @@ namespace TileLab
             void Plan()
             {
                 Require(r.ReadInt32()==count);
+                if (count==0) { End(r); return; }
                 var entries=new Dictionary<(string,uint,int),string[]>();
-                string file=Path.Combine(folder,"entries.csv");
-                if(File.Exists(file))
-                    foreach(var line in File.ReadLines(file))
-                    {
-                        var e=line.Split(',');
-                        entries.Add((e[0],uint.Parse(e[1]),int.Parse(e[2])),e);
-                    }
+                string file=Path.Combine(folder,Q10VillageEntries);
+                if(!File.Exists(file))
+                    throw new FileNotFoundException($"Missing {Q10VillageDir} entries file: {file}",file);
+                foreach(var line in File.ReadLines(file))
+                {
+                    var e=line.Split(',');
+                    entries.Add((e[0],uint.Parse(e[1]),int.Parse(e[2])),e);
+                }
+                if(entries.Count==0)
+                    throw new InvalidDataException($"Empty {Q10VillageDir} entries file: {file}");
                 var houses=new List<BuildingJobs.House>();
                 var rings=new List<BuildingJobs.Ring>();
                 var points=new List<Vector2>();
@@ -148,7 +152,12 @@ namespace TileLab
                     int scan=Q10Scan(slot);
                     if(scan<0 || batches[slot]==null || scans[scan]!=null) continue;
                     string path=Path.Combine(folder,Q10VillageScans[scan]+".bc1");
-                    if(File.Exists(path)) scans[scan]=File.ReadAllBytes(path);
+                    if(!File.Exists(path))
+                        throw new FileNotFoundException($"Missing {Q10VillageDir} scan file: {path}",path);
+                    var bytes=File.ReadAllBytes(path);
+                    if(bytes.Length!=Q10VillageScanBytes)
+                        throw new InvalidDataException($"Invalid {Q10VillageDir} scan size ({bytes.Length} != {Q10VillageScanBytes}): {path}");
+                    scans[scan]=bytes;
                 }
                 Require((batches[0] ?? batches[4] ?? batches[5] ?? batches[6])!=null &&
                         (batches[1] ?? batches[7])!=null);
@@ -163,7 +172,7 @@ namespace TileLab
                 if (batches[slot]==null) return;
                 var material=Surface(label,color);
                 int scan=Q10Scan(slot);
-                if(scan>=0 && scans[scan]?.Length==174776 && SystemInfo.SupportsTextureFormat(TextureFormat.DXT1))
+                if(scan>=0 && scans[scan]?.Length==Q10VillageScanBytes && SystemInfo.SupportsTextureFormat(TextureFormat.DXT1))
                 {
                     if(textures[scan]==null)
                     {

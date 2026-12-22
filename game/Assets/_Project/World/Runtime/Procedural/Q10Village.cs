@@ -8,9 +8,48 @@ namespace TileLab
     public sealed partial class KtlRoot
     {
         // Poly Haven diffuse repeats in metres, docs/LICENSES.md (NF brick course).
+        internal const string Q10VillageDir = "Q10Village";
+        internal const string Q10VillageEntries = "entries.csv";
+        internal const int Q10VillageScanBytes = 174776;
         static readonly string[] Q10VillageScans = {"painted_plaster_wall","raw_plank_wall","red_brick"};
         static int Q10Scan(int slot) => slot switch { 0 or 6 => 0, 4 => 1, 5 => 2, _ => -1 };
         static float Q10Repeat(int scan) => scan==1 ? 1.87f : scan==2 ? 1.51f : 2f;
+
+        internal static void ValidateQ10Village(string vegetationRoot)
+        {
+            string folder = Path.Combine(vegetationRoot, Q10VillageDir);
+            if (!Directory.Exists(folder))
+                throw new DirectoryNotFoundException($"Missing {Q10VillageDir} directory: {folder}");
+            string entries = Path.Combine(folder, Q10VillageEntries);
+            if (!File.Exists(entries))
+                throw new FileNotFoundException($"Missing {Q10VillageDir} entries file: {entries}", entries);
+            if (new FileInfo(entries).Length == 0)
+                throw new InvalidDataException($"Empty {Q10VillageDir} entries file: {entries}");
+            foreach (string scan in Q10VillageScans)
+            {
+                string file = Path.Combine(folder, scan + ".bc1");
+                if (!File.Exists(file))
+                    throw new FileNotFoundException($"Missing {Q10VillageDir} scan file: {file}", file);
+                long length = new FileInfo(file).Length;
+                if (length != Q10VillageScanBytes)
+                    throw new InvalidDataException($"Invalid {Q10VillageDir} scan size ({length} != {Q10VillageScanBytes}): {file}");
+            }
+        }
+
+        internal static void CopyQ10Village(string sourceVegetation, string destVegetation)
+        {
+            ValidateQ10Village(sourceVegetation);
+            string src = Path.Combine(sourceVegetation, Q10VillageDir);
+            string dst = Path.Combine(destVegetation, Q10VillageDir);
+            Directory.CreateDirectory(dst);
+            File.Copy(Path.Combine(src, Q10VillageEntries), Path.Combine(dst, Q10VillageEntries), true);
+            foreach (string scan in Q10VillageScans)
+            {
+                string name = scan + ".bc1";
+                File.Copy(Path.Combine(src, name), Path.Combine(dst, name), true);
+            }
+            ValidateQ10Village(destVegetation);
+        }
 
         // A circle enclosing the whole 1 x 2 m approach must clear pavement + gravel.
         bool Q10Clear(Vector2 centre)
