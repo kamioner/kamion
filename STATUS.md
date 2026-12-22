@@ -9281,3 +9281,6 @@ Dalej: pwsh tests/ktl/Q10FixOffline.ps1
 
 Q10-01 | B-04 rozliczaj użytkowników konkretnej generacji atlasu
 Dalej: pwsh tests/ktl/Q10FixOffline.ps1
+
+Q10-01 | B-05 sprawdź hex i wymagane pola manifestu przed odczytem
+Dalej: pwsh tests/ktl/Q10FixOffline.ps1

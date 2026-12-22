@@ -97,7 +97,7 @@ namespace Game.Tests
             CollectionAssert.AreEqual(new[]{9.75f,15f,17f,3.5f,1f},
                 (float[])village.GetMethod("ProbeEnvelope").Invoke(null,null));
             string Classify(string value)=>village.GetMethod("Classify").Invoke(null,new object[]{value,16f,7f}).ToString();
-            Assert.AreEqual("Barn",Classify("budynki produkcyjne, us³ugowe i gospodarcze dla rolnictwa"));
+            Assert.AreEqual("Barn",Classify("budynki produkcyjne, usï¿½ugowe i gospodarcze dla rolnictwa"));
             Assert.AreEqual("Utility",Classify("shed"));
             Assert.AreEqual("House",Classify("house"));
             var variant=(Func<string,uint,int>)village.GetMethod("Variant").CreateDelegate(typeof(Func<string,uint,int>));
@@ -198,7 +198,7 @@ namespace Game.Tests
             {
                 File.WriteAllText(Path.Combine(dir.FullName,"manifest.json"),
                     "{\"generator\":2,\"schema\":2,\"library\":1,\"library_sha256\":\""+KtlCatalog.Library+
-                    "\",\"tiles\":{\"listed\":{\"tile\":\"listed\",\"sha256\":\""+new string('0',64)+"\"}}}");
+                    "\",\"tiles\":{\"listed\":{\"tile\":\"listed\",\"generator\":2,\"bytes\":1024,\"sha256\":\""+new string('0',64)+"\"}}}");
                 File.WriteAllBytes(Path.Combine(dir.FullName,"unlisted.ktl"),Array.Empty<byte>());
                 WorldStreamer.KtlRootOverride=dir.FullName;
                 WorldStreamer.KtlOverride=false;
