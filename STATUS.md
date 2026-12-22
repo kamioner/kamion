@@ -9418,3 +9418,5 @@ Dalej (lider): git merge --no-ff helium-las-zasieg-s25
 ### codex-audyt-astra-s25
 Baza 1de3aea930. Porównano audyty, historię scaleń i punkty wejścia kursu. Bez uruchamiania gry.
 Następnie `rg -n 'Save|Restore' game/Assets/_Project/Gameplay/DeliveryResumeAdapter.cs`
+Zweryfikowano katalog, zapisy, KTL, rozmiar i ścieżkę publikacji. Spisano ustalenia.
+Następnie `git diff --check HEAD~1 HEAD` i kontrola raportu.
