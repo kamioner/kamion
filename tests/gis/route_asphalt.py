@@ -287,6 +287,17 @@ def sample_track(
         hits_list = tc.query_points_by_mat(xy)
 
     prev_eff: float | None = z_seed
+    if prev_eff is None and n >= 2:
+        # Avoid seeding prev_eff on an overhead viaduct deck/sidewalk when the polyline starts underneath it:
+        # if station 0 has hits spanning > 3 m vertically, anchor to the first unambiguous single-level asphalt hit.
+        z0_all = [z for zs in hits_list[0].values() for z in zs]
+        if z0_all and max(z0_all) - min(z0_all) > 3.0:
+            for j in range(min(n, len(hits_list))):
+                azs = hits_list[j].get("asphalt")
+                all_j = [z for zs in hits_list[j].values() for z in zs]
+                if azs and max(all_j) - min(all_j) < 2.5:
+                    prev_eff = min(z0_all, key=lambda z: abs(z - max(azs)))
+                    break
     for i in range(n):
         hits = hits_list[i]
         if not hits:
