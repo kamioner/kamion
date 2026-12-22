@@ -24,7 +24,6 @@ Rozmiary logiczne w bajtach. Pomiar bieżący pomija łącza i zakresy chronione
 
 ### C — do 30 największych katalogów
 
-- codex-kafle-przebudowa12-s25 · 11714290779
 - mistral-runnery-net-s25 · 10318041635
 - tile-dk65-grajewo-22-s25 · 7385309905
 - tile-dk65-grajewo-23-s25 · 6894482705
@@ -54,6 +53,7 @@ Rozmiary logiczne w bajtach. Pomiar bieżący pomija łącza i zakresy chronione
 - codex-ktl-eksport-032-s25 · 6243740781
 - codex-ktl-eksport-034-s25 · 6243738551
 - codex-ktl-eksport-042-s25 · 6243737604
+- codex-ktl-eksport-030-s25 · 6225708487
 
 ### E — do 30 największych katalogów
 
@@ -72,6 +72,36 @@ Rozmiary logiczne w bajtach. Pomiar bieżący pomija łącza i zakresy chronione
 
 ### art — do 30 największych katalogów
 
+- codex-kafle-przebudowa12-s25 · 11714290779
+- codex-dw669-publikacja-s25 · 4934759051
+- codex-siatki-integracja-s25 · 2880471309
+- codex-bramy-dw669-s25 · 2428900286
+- codex-tekstury-wspolne-s25 · 1074990269
+- codex-ktl-q10-odbior-s25 · 903916986
+- codex-ktl-q5-02-s25 · 756773313
+- codex-dojazd-do-doku-s25 · 755179880
+- codex-siatki-pomiar-s25 · 723663019
+- codex-ktl-q4-05-s25 · 366550408
+- lead-s25 · 354271792
+- codex-grajewo-naprawa-s25 · 314141204
+- codex-truck-merge-s25 · 208673016
+- neon-paving-s24-out · 206379960
+- fields2-s24 · 206299015
+- codex-odbior-g39-g41-s25 · 202977956
+- neon-farfield-s24 · 198531550
+- codex-b268-s25 · 197774293
+- codex-odbior-g45-g47-s25 · 195728315
+- codex-b975-s25 · 192484708
+- codex-odbior-g42-g44-s25 · 188812201
+- grok-zp-21-s25 · 188120326
+- codex-odbior-g48-g50-s25 · 187588295
+- monument2-s24 · 186736383
+- codex-pc-low-ab-s25 · 186196232
+- codex-odbior-g51-g53-s25 · 185509156
+- grok-zp-24-s25 · 182093015
+- codex-odbior-g36-g38-s25 · 180890447
+- rut-far-s24 · 179462662
+- tykocin-plaza-s24 · 178892185
 
 ### Library — do 30 największych katalogów
 
@@ -80,3 +110,13 @@ Rozmiary logiczne w bajtach. Pomiar bieżący pomija łącza i zakresy chronione
 - codex-ktl-q9-wydajnosc-s25 · 3621782801
 - codex-grajewo-build-s25 · 1451405803
 - codex-petla-odbior2-s25 · 498437275
+
+## Usunięte przez rmwt.ps1 po DryRun i sprawdzeniu is-ancestor main (bajty)
+
+- D grok-drogi-bialystok-s25 · 6295788270
+- D grok-licencje-research-s25 · 6295789295
+- C grok-martwy-kod-s25 · 6296115799
+- C mistral-kierownica-s25 · 6302524426
+- C mistral-ruch-siatka-s25 · 6298253150
+- C mistral-testy-pozorne-s25 · 6318481508
+- C opus-dziury-s8-s25 · 6295787608
