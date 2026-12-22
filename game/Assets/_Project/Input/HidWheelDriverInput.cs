@@ -43,7 +43,7 @@ namespace Game.Controls
 
         AxisControl m_Steer, m_Throttle, m_Brake, m_Clutch, m_Combined;
         AxisCalibration m_SteerCal, m_ThrottleCal, m_BrakeCal, m_ClutchCal, m_CombinedCal;
-        bool m_SteerCalibrated, m_ThrottleCalibrated, m_BrakeCalibrated, m_ClutchCalibrated;
+        bool m_SteerCalibrated, m_ThrottleCalibrated, m_BrakeCalibrated, m_ClutchCalibrated, m_CombinedCalibrated;
         AutoPedal m_AutoThrottle, m_AutoBrake, m_AutoClutch;
         AutoSteer m_AutoSteer;
         ButtonControl[] m_Gates = new ButtonControl[0];
@@ -115,8 +115,21 @@ namespace Game.Controls
             // Pedals.
             if (m_Combined != null)
             {
-                WheelAxisMath.SplitCombined(m_Combined.ReadValue(), m_CombinedCal, out float t, out float b);
-                intent.Throttle = Settings.swapCombined ? b : t; intent.Brake = Settings.swapCombined ? t : b;
+                float rawC = m_Combined.ReadValue();
+                if (m_CombinedCalibrated)
+                {
+                    WheelAxisMath.SplitCombined(rawC, m_CombinedCal, out float t, out float b);
+                    intent.Throttle = Settings.swapCombined ? b : t; intent.Brake = Settings.swapCombined ? t : b;
+                }
+                else
+                {
+                    // ZC-25: shared axis not calibrated yet (with the shipped profiles the combined control is
+                    // empty, so this is the throttle axis): plain pedal semantics (rest = first reading), brake
+                    // stays 0 — the -1..1 centre-0 profile guess is applied only to a calibrated shared axis.
+                    RawThrottle = rawC;
+                    intent.Throttle = m_AutoThrottle.Value(rawC, m_CombinedCal.deadZoneLow, m_CombinedCal.deadZoneHigh);
+                    intent.Brake = 0f;
+                }
             }
             else
             {
@@ -272,7 +285,10 @@ namespace Game.Controls
             m_Throttle = Axis(d, p.throttle); m_ThrottleCal = Pick(p.throttle, rec != null && rec.hasThrottle ? rec.throttle : null, out m_ThrottleCalibrated);
             m_Brake = Axis(d, p.brake); m_BrakeCal = Pick(p.brake, rec != null && rec.hasBrake ? rec.brake : null, out m_BrakeCalibrated);
             m_Clutch = Axis(d, p.clutch); m_ClutchCal = Pick(p.clutch, rec != null && rec.hasClutch ? rec.clutch : null, out m_ClutchCalibrated);
-            m_Combined = Settings.Shared(p, m_Throttle, m_Brake) ? Axis(d, p.combined) ?? m_Throttle : null; m_CombinedCal = p.combined?.calibration ?? new AxisCalibration();
+            bool shared = Settings.Shared(p, m_Throttle, m_Brake);
+            AxisControl combinedCtl = shared ? Axis(d, p.combined) : null;
+            m_Combined = shared ? combinedCtl ?? m_Throttle : null;
+            m_CombinedCal = WheelSettings.CombinedCalibration(p, rec, combinedCtl != null, out m_CombinedCalibrated);
             bool sameDevice = d == m_AutoDevice, sameProfile = p.id == m_AutoProfileId;
             bool reuseAuto = WheelBindPolicy.ReuseAutoAxes(sameDevice, sameProfile, m_AutoSteer.HasCentre);
             if (!reuseAuto)
