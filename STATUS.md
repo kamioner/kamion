@@ -1,3 +1,8 @@
+## grok-kod-streaming-s25 · Wczytywanie zwykłych regionów
+
+- Przegląd statyczny `World/Runtime/Streaming` bez `Ktl*` i q9. Potwierdzone P0/P1: **0**. Graf **114** kafli: 2048 m, sąsiedzi symetryczni, 0 dziur geometrii. Bez zmian kodu, bez Unity / visual-qa. Raport: `artifacts/grok-kod-streaming-s25/WYNIKI.md`.
+- NASTĘPNY KROK dla lidera: `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\grok-kod-streaming-s25\WYNIKI.md`
+
 ## grok-sterownik-ronda-s25 · Zjazd automatu na rondzie dw678-01
 
 - Analiza bez Unity. Zjazd `drive6` **8,196 m** na rondzie Działkowa to sterownik testowy (`PathFollower`, dojazd **22,72 km/h**, `MinLookAhead=5`): w t=571 ciągnik **22,86 m** od środka, postój **33,02 m** od środka, naczepa **48,84°** od ciągnika. GPS `NavTrip` `etap2-powrot` leży na osi pierścienia (mediana **24,97 m**, `radius_gen` **24,95**). `drive8` przy **9 km/h**: max `cross` **0,463 m**. Pozostałe ronda czynnych ofert: NavTrip strict 5/5; punkty „wewnątrz” okręgu to wiadukty, tunele albo dolna Paderewskiego. `drive9` stanął na `dw669-wiadukt` **533,72 m** od najbliższego ronda. Przejazd gracza: `UNVERIFIED`. Raport: `artifacts/grok-sterownik-ronda-s25/WYNIKI.md`.
