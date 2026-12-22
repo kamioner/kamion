@@ -9240,3 +9240,4 @@ Wyniki: eksport game/Assets exit 0 (294 pliki, 7 680 332 B, pominięto 72 197 ob
 Następny krok: git merge --no-ff helium-krtg-eksport-s25 (po stronie lidera; dla częściowych buildów osobno rozstrzygnąć pakowanie Resources/CabDisplay/Nav vs expected_regions w package-windows.py).
 Grajewo naprawa S25 | git merge main FF e3d5de7b13. Brak lokalnych WIP w reflogu. Następnie git ls-tree -r codex-grajewo-build-s25 Data/Regions/dk65-grajewo-23
 Grajewo S25 | Kierunki pasów i strzałek w odwróconych łańcuchach, 5 PASS. Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+Grajewo S25 | 93 PASS. NMT 3/3 zgodne, QA dróg (bez instancji) 20 0/0, 22 2/0, 23 115/14. Następnie git diff -- Data/Regions/dk65-grajewo-23/overrides.yaml
