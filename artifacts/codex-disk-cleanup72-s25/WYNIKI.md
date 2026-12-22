@@ -112,3 +112,16 @@ Rozmiary logiczne w GB (10⁹ B), bez linków i niedostępnych plików. Alias C 
 ## Usunięte katalogi
 - C:/kamion-wt/codex-grajewo-naprawa-s25 — 18 850 437 631 B. Po DryRun i sprawdzeniu is-ancestor main skrypt rmwt wyrejestrował worktree, ale Git zgłosił zbyt długą ścieżkę. Pozostałości bez .git i linków usunięto jako osierocone. Wykonano git worktree prune.
 - E:/kamion-wt/codex-petla-odbior2-s25 — 993 906 749 B. Osierocony, scalony, exit=0. Usunięto także oba aliasy. Gałęzie zachowano.
+## Usunięty cache w bajtach
+- 7158 E:\kamion-wt\codex-ktl-q12-obraz-s25\.pytest_cache
+- 3503042922 E:\kamion-wt\codex-ktl-q12-obraz-s25\game\Library
+- 12488 C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\mistral-szerokosc-poprawki-s25\.pytest_cache
+- 18085 C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\mistral-szerokosc-poprawki2-s25\tests\gis\__pycache__
+- 62873 C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\mistral-szerokosc-poprawki2-s25\tools\worldgen\qa\__pycache__
+- 345681 C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\mistral-szerokosc-poprawki2-s25\tools\worldgen\roads\__pycache__
+- 753128 C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\mistral-znaki-oferty-s25\.pytest_cache
+- 7158 C:\kamion-wt\codex-ktl-q11-las-szwy-s25\.pytest_cache
+- 2287088144 C:\kamion-wt\codex-ktl-q11-las-szwy-s25\game\Library
+- 7158 C:\kamion-wt\codex-zapis-kursu-unity-s25\.pytest_cache
+- 2712159806 C:\kamion-wt\codex-zapis-kursu-unity-s25\game\Library
+uv cache prune nie znalazł zbędnych wpisów. Brak cli-try*.log powyżej 50 MiB w skanowanych katalogach.
