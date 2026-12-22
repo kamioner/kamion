@@ -20,16 +20,22 @@ namespace Game.Tests
             const string name="tree_pine_0";
             Texture2D Borrow(GameObject go)=>(Texture2D)System.Type.GetType("TileLab.KtlRoot, TileLab",true).GetMethod("Atlas",local)
                 .Invoke(go.AddComponent(System.Type.GetType("TileLab.KtlRoot, TileLab",true)),new object[]{name});
+            // Match WorldStreamer unloading. EditMode does not guarantee MonoBehaviour.OnDestroy.
+            void Unload(GameObject tile)
+            {
+                tile.GetComponent<Game.World.Streaming.IKtlRelease>().ReleaseOwned();
+                Object.DestroyImmediate(tile);
+            }
             try
             {
                 Assert.IsFalse(cache.Contains(name));
                 Object.DestroyImmediate(Borrow(a));
                 var current=Borrow(b);
                 Assert.IsTrue(current!=null);
-                Object.DestroyImmediate(oldFirst ? a : b);
+                Unload(oldFirst ? a : b);
                 Assert.AreEqual(oldFirst,current!=null);
                 Assert.AreEqual(oldFirst,cache.Contains(name));
-                Object.DestroyImmediate(oldFirst ? b : a);
+                Unload(oldFirst ? b : a);
                 Assert.IsTrue(current==null);
                 Assert.IsFalse(cache.Contains(name));
             }

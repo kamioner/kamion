@@ -97,7 +97,7 @@ namespace Game.Tests
             CollectionAssert.AreEqual(new[]{9.75f,15f,17f,3.5f,1f},
                 (float[])village.GetMethod("ProbeEnvelope").Invoke(null,null));
             string Classify(string value)=>village.GetMethod("Classify").Invoke(null,new object[]{value,16f,7f}).ToString();
-            Assert.AreEqual("Barn",Classify("budynki produkcyjne, us�ugowe i gospodarcze dla rolnictwa"));
+            Assert.AreEqual("Barn",Classify("budynki produkcyjne, usługowe i gospodarcze dla rolnictwa"));
             Assert.AreEqual("Utility",Classify("shed"));
             Assert.AreEqual("House",Classify("house"));
             var variant=(Func<string,uint,int>)village.GetMethod("Variant").CreateDelegate(typeof(Func<string,uint,int>));

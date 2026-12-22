@@ -9372,3 +9372,6 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 Odbiór3. GIS 77/77. DrivingLab High clear/overcast po zmianach po 59 PNG, obejrzane zestawienia.
 Następny krok: pwsh scripts/test.ps1 -BuildTarget Win64
+
+Odbiór3. Pełne Win64 raz, Edit 3082/3212, Play 711/770. BakeTrees przywróciło prototypy, brak High po imporcie Low. Poprawione kodowanie próbki BDOT i jawne zwolnienie atlasu jak w WorldStreamer.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd art-source/world/materials/_src/build_all.py
