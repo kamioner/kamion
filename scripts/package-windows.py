@@ -70,6 +70,7 @@ MONO_RUNTIME_DLL = Path("MonoBleedingEdge/EmbedRuntime/mono-2.0-bdwgc.dll")
 IL2CPP_RUNTIME_DLL = Path("GameAssembly.dll")
 IL2CPP_DATA = Path(DATA_DIR) / "il2cpp_data"
 ABOUT_RESOURCES = REPO / "game/Assets/_Project/UI/Resources"
+AUDIO_MANIFEST = REPO / "game/Assets/_Project/Audio/Voice/gps_manifest.json"   # GPS voice bank version (audyt pkt 3)
 ATTRIBUTIONS = ABOUT_RESOURCES / "About/attributions.txt"
 ODBL_ZIP = "kamion-nav-odbl.zip"
 NOTICES_NAME = "THIRD_PARTY_NOTICES.txt"
@@ -602,6 +603,12 @@ def navigation_offer(plan: Plan) -> tuple[bytes, str]:
     return archive.getvalue(), notices
 
 
+def audio_bank_sha256() -> str:
+    """SHA-256 of the GPS voice bank manifest (game/Assets/_Project/Audio/Voice/gps_manifest.json) -
+    the bank version a release review must explicitly approve (audyt Astry pkt 3)."""
+    return hashlib.sha256(AUDIO_MANIFEST.read_bytes()).hexdigest()
+
+
 def verify_release_review(path: Path | None, plan: Plan, archive_sha: str) -> None:
     if path is None:
         raise ValueError("missing --odbl-review for this build (docs/12_DYSTRYBUCJA_PC.md §5)")
@@ -615,12 +622,16 @@ def verify_release_review(path: Path | None, plan: Plan, archive_sha: str) -> No
         "mixedDataReviewed": True,
         "derivativeScopeReviewed": True,
         "freeUnrestrictedAccess": True,
+        # Audyt Astry pkt 3: jawne pole przeglądu audio, domyślnie niezatwierdzone — brak/false blokuje release.
+        # Praw do dźwięku tu nie rozstrzygamy; wymagamy tylko jawnej akceptacji tej wersji banku.
+        "audioReviewed": True,
+        "audioBankSha256": audio_bank_sha256(),
     }
     if not isinstance(review, dict) or any(
         key not in review or type(review[key]) is not type(value) or review[key] != value
         for key, value in expected.items()
     ):
-        raise ValueError("ODbL review does not confirm all conditions for this build and ZIP")
+        raise ValueError("release review does not confirm all conditions for this build, ZIP and audio bank")
 
 
 def render_readme(plan: Plan, template: Path = README_TEMPLATE, today: date | None = None) -> str:
@@ -804,7 +815,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--allow-dev", action="store_true", help="pack a Development build (testers only)")
     ap.add_argument("--allow-dirty", action="store_true", help="pack a build from a dirty checkout (testers only)")
     ap.add_argument("--release", action="store_true", help="public release: fail on dev/dirty and on open licence blockers")
-    ap.add_argument("--odbl-review", type=Path, help="release review for these exact build and ODbL archive hashes")
+    ap.add_argument("--odbl-review", type=Path, help="release review for these exact build, ODbL archive and audio bank hashes")
     ap.add_argument("--dry-run", action="store_true", help="print the plan, write nothing")
     ap.add_argument("--compresslevel", type=int, default=6, help="ZIP Deflate level from 0 to 9 (default: 6)")
     a = ap.parse_args(argv)
