@@ -1090,7 +1090,7 @@ def test_hidden_offer(tmp_path, assets):
         pw.navigation_offer(pw.plan_package(build))
 
 
-LOOP_CMD = b'@echo off\r\nstart "" "%~dp0Kamion.exe" -scene bialystok-industrial-c -stream 1 %*\r\n'
+LOOP_CMD = pw.postbuild.LOOP_BYTES
 
 
 @pytest.mark.parametrize("gap", ["complete", "start", "s8-12", "base-high", "tile-low", "tile-high",
