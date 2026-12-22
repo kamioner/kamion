@@ -9488,3 +9488,5 @@ Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-dz
 ## codex-dzwieki-cisza-s25
 High clear i overcast bez widocznej regresji, dowody i WYNIKI.md w artifacts/codex-dzwieki-cisza-s25
 Następny krok: git show f800ee3c19
+
+Dojazd S25. Odbiór3 w toku (b8a191eeed), brak WYNIKI. Dane rampy 07 już poprawione. Brak lokalnych GLB celu. Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-dojazd-do-doku-s25
