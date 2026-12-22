@@ -90,7 +90,7 @@ namespace Game.Tests
                 {
                     Connect(a);
                     SetState(1f, 1, true);
-                    Sample(a, 1, 1f, 1);
+                    Sample(a, 1, 1f, 0);   // paddle already held at bind is not a new press
                     Assert.Greater(intent.Steer, 0);
                     Sample(a, 1, 1f, 0);
                     Disconnect();
@@ -406,6 +406,30 @@ namespace Game.Tests
             Assert.IsFalse(e.Pressed(0, false));
             Assert.IsTrue(e.Pressed(0, true));
             Assert.IsFalse(e.Pressed(5, true), "out of range is safe");
+        }
+
+        [Test]
+        public void ButtonEdges_HeldAtBind_IsNotAPressUntilReleased()
+        {
+            var e = new ButtonEdges(2);
+            e.Pressed(0, true);   // bind primes by reading the held level
+            Assert.IsFalse(e.Pressed(0, true), "still held");
+            Assert.IsFalse(e.Pressed(0, false));
+            Assert.IsTrue(e.Pressed(0, true), "fresh press after release");
+        }
+
+        [Test]
+        public void WheelBindPolicy_IgnoresUnrelatedDevicesAndKeepsLiveWheel()
+        {
+            Assert.IsFalse(WheelBindPolicy.MarksDirty(true, false, false), "pad/keyboard must not rescan a live wheel");
+            Assert.IsTrue(WheelBindPolicy.MarksDirty(true, true, true), "the bound wheel itself");
+            Assert.IsTrue(WheelBindPolicy.MarksDirty(false, false, true), "a joystick while unbound");
+            Assert.IsFalse(WheelBindPolicy.MarksDirty(false, false, false), "keyboard while unbound");
+            Assert.IsTrue(WheelBindPolicy.KeepCurrent(true, true));
+            Assert.IsFalse(WheelBindPolicy.KeepCurrent(false, true), "lost device must rescan");
+            Assert.IsTrue(WheelBindPolicy.ReuseAutoAxes(true, true, true));
+            Assert.IsFalse(WheelBindPolicy.ReuseAutoAxes(true, true, false), "first bind still takes centre from the first reading");
+            Assert.IsFalse(WheelBindPolicy.ReuseAutoAxes(false, true, true), "a new device starts a new centre");
         }
 
         // ---------------- mixer integration ----------------

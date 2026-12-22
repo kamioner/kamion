@@ -54,6 +54,8 @@ namespace Game.Controls
         ButtonEdges m_Edges = new ButtonEdges(0);
         bool m_RangeHigh, m_HasPrevDeg, m_DevicesDirty = true, m_Subscribed;
         float m_PrevDeg;
+        InputDevice m_AutoDevice;
+        string m_AutoProfileId;
 
         public HidWheelDriverInput(WheelSettings settings = null, WheelProfileSet profiles = null)
         {
@@ -68,7 +70,11 @@ namespace Game.Controls
             Release();
         }
 
-        void OnDeviceChange(InputDevice device, InputDeviceChange change) => m_DevicesDirty = true;
+        void OnDeviceChange(InputDevice device, InputDeviceChange change)
+        {
+            if (WheelBindPolicy.MarksDirty(Device != null, device == Device, device is Joystick))
+                m_DevicesDirty = true;
+        }
 
         /// <summary>Forget the device (settings changed → re-resolve on the next sample).</summary>
         public void Rebind() { Release(); m_DevicesDirty = true; }
@@ -86,7 +92,7 @@ namespace Game.Controls
         public void Sample(float dt, in VehicleFeedback fb, ref DriverIntent intent)
         {
             if (!m_Subscribed) { InputSystem.onDeviceChange += OnDeviceChange; m_Subscribed = true; }   // not in the ctor (MonoBehaviour field init)
-            if (!Settings.enabled) { if (Device != null) Release(); Idle(ref intent); return; }
+            if (!Settings.enabled) { if (Device != null) { Release(); m_DevicesDirty = true; } Idle(ref intent); return; }
             if (m_DevicesDirty || (Device != null && !Device.added)) { m_DevicesDirty = false; FindDevice(); }
             if (!Connected || m_Steer == null) { Idle(ref intent); return; }
 
@@ -208,6 +214,7 @@ namespace Game.Controls
 
         void FindDevice()
         {
+            if (WheelBindPolicy.KeepCurrent(Connected, m_Steer != null)) return;
             Release();
             if (Profiles == null) Profiles = WheelProfiles.LoadDefault();
             var devices = InputSystem.devices;
@@ -266,10 +273,16 @@ namespace Game.Controls
             m_Brake = Axis(d, p.brake); m_BrakeCal = Pick(p.brake, rec != null && rec.hasBrake ? rec.brake : null, out m_BrakeCalibrated);
             m_Clutch = Axis(d, p.clutch); m_ClutchCal = Pick(p.clutch, rec != null && rec.hasClutch ? rec.clutch : null, out m_ClutchCalibrated);
             m_Combined = Settings.Shared(p, m_Throttle, m_Brake) ? Axis(d, p.combined) ?? m_Throttle : null; m_CombinedCal = p.combined?.calibration ?? new AxisCalibration();
-            m_AutoSteer = AutoSteer.Create(p.steer.expectedSpan);
-            m_AutoThrottle = AutoPedal.Create(p.throttle?.expectedSpan ?? 1f);
-            m_AutoBrake = AutoPedal.Create(p.brake?.expectedSpan ?? 1f);
-            m_AutoClutch = AutoPedal.Create(p.clutch?.expectedSpan ?? 1f);
+            bool reuseAuto = WheelBindPolicy.ReuseAutoAxes(d == m_AutoDevice, p.id == m_AutoProfileId, m_AutoSteer.HasCentre);
+            if (!reuseAuto)
+            {
+                m_AutoSteer = AutoSteer.Create(p.steer.expectedSpan);
+                m_AutoThrottle = AutoPedal.Create(p.throttle?.expectedSpan ?? 1f);
+                m_AutoBrake = AutoPedal.Create(p.brake?.expectedSpan ?? 1f);
+                m_AutoClutch = AutoPedal.Create(p.clutch?.expectedSpan ?? 1f);
+                m_AutoDevice = d;
+                m_AutoProfileId = p.id;
+            }
 
             int g = p.shifterGates?.Length ?? 0;
             m_Gates = new ButtonControl[g]; m_GateDown = new bool[g];
@@ -284,6 +297,10 @@ namespace Game.Controls
             m_ActionButtons = new ButtonControl[nb]; m_Actions = new WheelAction[nb];
             for (int i = 0; i < nb; i++) { m_ActionButtons[i] = Button(d, p.buttons[i]?.control); m_Actions[i] = p.buttons[i]?.Parse() ?? WheelAction.None; }
             m_Edges = new ButtonEdges(2 + nb);
+            // A button already held at bind has no rising edge until it is released and pressed again.
+            m_Edges.Pressed(0, IsDown(m_PaddleUp));
+            m_Edges.Pressed(1, IsDown(m_PaddleDown));
+            for (int i = 0; i < m_ActionButtons.Length; i++) m_Edges.Pressed(2 + i, IsDown(m_ActionButtons[i]));
             return true;
         }
 
