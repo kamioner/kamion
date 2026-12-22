@@ -109,6 +109,7 @@ namespace TileLab
                     }
                     var run = new WorldInstanceSet.Run { prototype = p, start = start, count = r.Count,
                         forest = member, highOnly = r.HighOnly };
+                    // Q10-06 undergrowth stays in its own run so canopy thinning cannot drop a whole edge row.
                     if (runCount > cell.runStart && runs[runCount - 1].prototype == p &&
                         runs[runCount - 1].forest == member && runs[runCount - 1].highOnly == r.HighOnly)
                     {
