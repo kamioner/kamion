@@ -55,6 +55,26 @@ for path in sorted(root.glob("podlaskie-*.bin")):
     gravel = raw[:, 0, 3] == 1
     bad, depth = overlap(t, gravel)
     arms = [q[::direction] for q in profiles(path) for direction in (1, -1)]
+    # Rebuild the original four quads per interval before adding junction caps.
+    base = []
+    for q in arms[::2]:
+        for k in range(4):
+            a, b = q[:-1, k], q[1:, k]
+            c, d = q[1:, k+1], q[:-1, k+1]
+            base.append(np.stack((a, b, c, a, c, d), axis=1).reshape(-1, 3, 3))
+    mask = np.concatenate([np.full(len(r), i % 4 in (0, 3)) for i, r in enumerate(base)])
+    original = np.concatenate(base).astype("f").astype(float)
+    before, _ = overlap(original, mask)
+    if tile == "092-089":
+        point = sh.Point(18317*.04-1024, 51110*.04-1024)
+        clearance = sh.distance(sh.polygons(t[:, :, [0, 2]]), point).min()
+        print("post clearance to nearest road or shoulder (m)", round(clearance, 4))
+        assert clearance > .04
+        # WORKING_VALUE reject vertical slivers in detail-4.
+        local = t[(abs(t[:, 0, 0]+297) < 7) & (t[:, 0, 2] > 1013)]
+        delta = local-np.roll(local, 1, axis=1)
+        spike = abs(delta[:, :, 1])-.5*np.hypot(delta[:, :, 0], delta[:, :, 2])
+        assert spike.max() < .02
     degree = Counter(tuple(q[0, 2, [0, 2]]) for q in arms)
     drive = []
     for q in arms:
@@ -68,14 +88,14 @@ for path in sorted(root.glob("podlaskie-*.bin")):
                 drive.extend(start+np.arange(.01, 1, .05)[:, None]*(b-a))
     miss = 0
     if drive:
-        pts=np.array(drive)
-        failed=pts[~np.isfinite(cast(t,pts))]
-        miss=len(failed)
+        pts = np.array(drive)
+        failed = pts[~np.isfinite(cast(t, pts))]
+        miss = len(failed)
         if miss:
-            tree=sh.STRtree(sh.polygons(t[:,:,[0,2]]))
-            _,dist=tree.query_nearest(sh.points(failed),return_distance=True)
-            print("miss max",dist.max(),"point",failed[dist.argmax()])
-    print(tile, "intersections", bad, "max_mm", round(depth*1000, 4),
+            tree = sh.STRtree(sh.polygons(t[:,:,[0,2]]))
+            _, dist = tree.query_nearest(sh.points(failed), return_distance=True)
+            print("miss max", dist.max(), "point", failed[dist.argmax()])
+    print(tile, "baseline", before, "intersections", bad, "max_mm", round(depth*1000, 4),
           "junctions", sum(n >= 3 for n in degree.values()), "samples", len(drive), "MISS", miss)
     failures += bad+miss
     if tile.startswith("092-"):

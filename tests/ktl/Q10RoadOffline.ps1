@@ -108,6 +108,15 @@ void Run(string regionId) {
 $(Get-RoadFragment KtlSurfaces 'var strips=' 'foreach(var _ in Prepare(PlanRoads))')
 $(Get-RoadFragment KtlSurfaces 'void PlanRoads()' 'Phase="RoadContact"')
     PlanRoads();
+    if(regionId=="podlaskie-092-089"){
+        var points=heights.points;
+        Require(points.BaseStream.Position==0);
+        // Current Q8 PTS1 fixture: uint64 source key, flags, grid x/z, height.
+        points.BaseStream.Position=6822;
+        Require(points.ReadUInt64()==13553312488508563772UL && points.ReadByte()==0);
+        Require(points.ReadUInt16()==18317 && points.ReadUInt16()==51110);
+        Console.WriteLine($"post 18269,51008 -> 18317,51110 height_cm={baseCm+points.ReadUInt16()}");
+    }
     long allocated=GC.GetAllocatedBytesForCurrentThread()-before;
     using var file=new BinaryWriter(File.Create("$d/"+regionId+".bin"));
     int count=0,total=0;
@@ -138,5 +147,3 @@ $(Get-RoadFragment KtlSurfaces 'void PlanRoads()' 'Phase="RoadContact"')
 "@ | Set-Content "$d/Program.cs"
 dotnet run --project "$d/Q10Road.csproj" -c Release -- 092-089 080-080 109-078 090-108 092-092 092-091 092-090 092-088 092-087
 exit $LASTEXITCODE
-
-

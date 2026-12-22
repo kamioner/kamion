@@ -9357,3 +9357,6 @@ Następny krok — $ pwsh tests/ktl/Q10RoadOffline.ps1
 
 Q10-03 Test Geometry.Publish i PlayMode Q10RoadJourney. Roslyn OK, GIS 77/77.
 Następny krok — $ scripts/cli-jobs/wgpy.cmd tests/ktl/Q10RoadProbe.py
+
+Q10-03 Porównanie z bazą 25591 do 0 przy tolerancji 0,2 mm. Słupek 0,7153 m poza poboczem, 392940 sond, 135 publikacji.
+Następny krok — $ git diff --check bd9d38dba0 HEAD
