@@ -35,6 +35,32 @@ namespace UnityEngine {
         public static Vector3 operator *(float f,Vector3 a)=>new(a.x*f,a.y*f,a.z*f);
     }
     public struct Color32 {}
+    public class Transform { public void SetParent(Transform root,bool world){} }
+    public class Material { public string name; }
+    public class Mesh {
+        public Rendering.IndexFormat indexFormat;
+        public static Mesh last;
+        public Vector2[] uv;
+        public int count;
+        public int[] indices;
+        public bool tangents;
+        public void SetVertices(List<Vector3> v){ count=v.Count;last=this; }
+        public void SetTriangles(List<int> t,int submesh)=>indices=t.ToArray();
+        public void SetUVs(int channel,List<Vector2> list)=>uv=list.ToArray();
+        public void SetNormals(List<Vector3> n){}
+        public void RecalculateNormals(){}
+        public void SetColors(List<Color32> c){}
+        public void RecalculateTangents()=>tangents=true;
+    }
+    public class MeshFilter { public Mesh sharedMesh; }
+    public class MeshCollider { public Mesh sharedMesh; }
+    public class MeshRenderer { public Material sharedMaterial; }
+    public class GameObject {
+        public Transform transform=new();
+        public GameObject(string name){}
+        public T AddComponent<T>() where T:new()=>new();
+    }
+    namespace Rendering { public enum IndexFormat { UInt32 } }
     public static class Mathf {
         public const float PI=MathF.PI;
         public static float Sin(float v)=>MathF.Sin(v);
@@ -51,7 +77,11 @@ namespace UnityEngine {
 namespace TileLab {
 $(Get-RoadFragment RoadJobs 'public static class RoadJobs' '[BurstCompile') }
 class KtlMargins { $(Get-RoadFragment KtlMargins 'public static float HalfWidth' 'public void Paint') }
-$(Get-RoadFragment TileGeometry 'sealed class Geometry' '// Smooth longitudinal') }
+$(Get-RoadFragment TileGeometry 'sealed class Geometry' '// Smooth longitudinal')
+$(Get-RoadFragment TileGeometry 'public void Publish' '            colors.Clear();')
+            colors.Clear();
+        }
+    }
 class ContactStrip {
 $(Get-RoadFragment ContactStrip 'public readonly struct Point' 'public readonly struct Part')
 readonly Vector3[] vertices;
@@ -80,14 +110,21 @@ $(Get-RoadFragment KtlSurfaces 'void PlanRoads()' 'Phase="RoadContact"')
     PlanRoads();
     long allocated=GC.GetAllocatedBytesForCurrentThread()-before;
     using var file=new BinaryWriter(File.Create("$d/"+regionId+".bin"));
-    int count=0;
+    int count=0,total=0;
     foreach(var (g,shoulder) in strips){
         Require(g.points.Count==g.uvs.Count);
+        total+=g.points.Count;
+        var expected=g.uvs.ToArray();
+        var faces=g.indices.ToArray();
         foreach(var i in g.indices){
             var v=g.points[i];
             Require(v==preparedContact.At(count++));
             file.Write(v.x);file.Write(v.y);file.Write(v.z);file.Write(shoulder?1f:0f);
         }
+        g.Publish(new Transform(),new Material {name=shoulder?"Gravel":"Asphalt"},false);
+        Require(Mesh.last.count==expected.Length && Mesh.last.uv.SequenceEqual(expected));
+        Require(Mesh.last.tangents && Mesh.last.indices.SequenceEqual(faces));
+        Require(g.points.Count==0 && g.uvs.Count==0 && g.indices.Count==0);
     }
     using var rowsFile=new BinaryWriter(File.Create("$d/"+regionId+".rows"));
     foreach(var part in parts) {
@@ -95,7 +132,7 @@ $(Get-RoadFragment KtlSurfaces 'void PlanRoads()' 'Phase="RoadContact"')
         foreach(var q in part.profile){rowsFile.Write(q.E);rowsFile.Write(q.U);rowsFile.Write(q.N);}
     }
     int rows=parts.Sum(p=>p.profile.Length/5);
-    Console.WriteLine($"{regionId} rows={rows} segments={parts.Count} baseFaces={(rows-parts.Count)*8} faces={count/3} vertices={strips.Sum(s=>s.mesh.points.Count)} allocated={allocated}");
+    Console.WriteLine($"{regionId} rows={rows} segments={parts.Count} baseFaces={(rows-parts.Count)*8} faces={count/3} vertices={total} published={strips.Count} allocated={allocated}");
 }
 }}
 "@ | Set-Content "$d/Program.cs"

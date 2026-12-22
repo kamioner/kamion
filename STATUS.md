@@ -9354,3 +9354,6 @@ Następny krok — $ pwsh tests/ktl/Q10RoadOffline.ps1
 
 Q10-03 Wspólny spadek NMT na wlotach, ochrona szwów 1,4716 cm max, asynchroniczne mapy.
 Następny krok — $ pwsh tests/ktl/Q10RoadOffline.ps1
+
+Q10-03 Test Geometry.Publish i PlayMode Q10RoadJourney. Roslyn OK, GIS 77/77.
+Następny krok — $ scripts/cli-jobs/wgpy.cmd tests/ktl/Q10RoadProbe.py
