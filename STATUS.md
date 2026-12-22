@@ -9460,3 +9460,5 @@ codex-ktl-q10-odbior-s25 | Win64 FAIL 26 publikacji >4 ms, 0 klatek >100 ms, Rea
 Dalej: scripts/cli-jobs/wgpy.cmd artifacts/codex-ktl-q10-odbior-s25/isolate.py f62c02ff14
 codex-ktl-q10-odbior-s25 | Izolacja f62c02ff14 z tymi samymi importami, 3 cykle pamięci Q9 w q9-returns. W zwiadzie cab kadr lasu pokazywał pola, kierunek wody zasłonięty. Korekta punktów we wspólnym narzędziu.
 Dalej: & ./artifacts/codex-ktl-q10-odbior-s25/isolab.ps1 -build -runs cab,cold,drive,repeat2,repeat3,photos,seams,editor
+codex-ktl-q10-odbior-s25 | Powtórzone Q9 f62c02ff14 Win64 w izolacji. 4×6 Ready, 8 publikacji >4 ms. Q9 editor Win64 98 PNG, Probe 60, kabina 10. Po zmianie punktu lasu ponowiono z wysokością nawierzchni.
+Dalej: & ./artifacts/codex-ktl-q10-odbior-s25/matrix.ps1 q10
