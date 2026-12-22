@@ -1,3 +1,18 @@
+## helium-przeglad-q9-kod-s25 · Niezależny przegląd kodu fali q9 (q9-10, q9-14, q9-16)
+
+- Przeczytano `CLAUDE.md`, `docs/owner/AGENT-RULES.md`, `docs/06_GRAFIKA_ANTI_AI_SLOP.md`, `docs/ktl-q10/01.md` (`B-01..B-09`) oraz raporty `codex-ktl-q10-plan-s25`, `codex-ktl-q9-10-s25`, `codex-ktl-q9-14-s25` i `task.md` z `codex-ktl-q9-16-s25`.
+- Przejrzano pełne diffy i kontekst kodu: `q9-10` (`bc4d8ac958`), `q9-14` (`2cedc849af`) oraz tylko odczyt gałęzi `codex-ktl-q9-16-s25` (`d794425e64`, plus porównanie `before.csv` vs `after.csv`: `133` wiersze, `64` zmienione, `emitted` bez zmian, `zero_area_roof` `11 → 11`).
+- Znaleziono **10 nowych** problemów/luk (`Q9-N1..Q9-N10`, bez duplikowania `B-01..B-09`), w tym 1 wysoki (`KtlCover.cs:311-340` — współdzielona `sceneCopy` i pomijanie drugiego shadera LOD w `BindTerrain`), 4 średnie (`Q9-N2..Q9-N5`) i 5 niskich (`Q9-N6..Q9-N10`). Wszystkie niewykonane w silniku oznaczone `UNVERIFIED`.
+- Bez zmian kodu runtime, Unity, `build_world`, `ProjectSettings/`, `HANDOVER.md`, `Data/raw/derived` ani plików na `F:`. Raport zapisany w `artifacts/helium-przeglad-q9-kod-s25/WYNIKI.md` (worktree + główne repo).
+- NASTĘPNY KROK dla lidera: `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\helium-przeglad-q9-kod-s25\WYNIKI.md`
+
+## helium-petla-naprawa-s25 · Naprawa blokad grywalnej pętli przed buildem #13
+
+- Baza: `384f102872` (gałąź `helium-petla-naprawa-s25`), bez Unity / `build_world`, bez zmian w `ProjectSettings/`, `Packages/`, `.asmdef`, KTL, `HANDOVER.md` ani `cargo_trips.authored.json`.
+- Naprawiono P0-1 (`CanLoadOfferPreset` w `NavTrip.cs` + `NavStreamFollower.cs`, planowanie na masie załadowanej `job.grossKg`), P0-2 (`DeliveryLedger.Abandon` v3 tylko przy porzuconych wierszach, v1/v2 zgodne wstecz, `DeliveryReceipt.Status.Abandoned`, `DeliveryFlow.Stage.Abandoned`, `DeliveryRecovery`, `PendingByRoute`, `FuelExposureOpen`, `CompanyProfile.TryAbandon`, `OfferAcceptance.MarkAbandoned`, `ManifestLoad.ClearAbandoned`, `DeliveryResumeAdapter.Abandon`, 2-krokowe potwierdzenie „Porzuć kurs” w `DispatchBoard`, blokada destrukcyjnego „Wyczyść trasę” i przycisk „Wróć do trasy kursu” w `FullMapView`), P1-1 (`if (m_CargoTrip.Current < 0) return;` w `SaveDelivery` + zachowanie `m_From` w `NavTrip.SetCurrent`), P1-2 (`ActiveManifestSpawn()` w `DrivingLabBootstrap`), P1-3 (`DeliveryResumeAdapter.Restore` odpina sprzęg przy rozpiętym zapisie > 0,5 m; `ReturnToMenu()` wywołuje `SaveNow()`; podpowiedź regionu w `FinishResume`), P1-4 (fallback `job.companyId` / `job.AgreedPln` w `DispatchBoard.ReadOffer`), P1-5 (`ValidDeliveryTerms()` dla wszystkich ofert `Cargo24t|Gross40t` + aktualizacja `NavTripTests.cs`).
+- Testy: `LoopTests` **49/49 PASS** (42 + 7 nowych w `PetlaRepairTests.cs`), `NavRunner.Tests` **208/208 PASS** (200 + 8 nowych w `CargoOffersValidationTests.cs`), `test_build_nav_trips.py` **12/12 PASS**, `test_budget_0221.py` **7/7 PASS**, `test_hero_bridge.py` **15/15 PASS**, `test_typology_0238.py` **34/34 PASS** (71,47 s). Unity EditMode/PlayMode i player Win64 = `UNVERIFIED` (zakaz Unity w zadaniu).
+- Następny krok dla lidera: scalić gałąź `helium-petla-naprawa-s25`, uruchomić testy EditMode/PlayMode (w tym zaktualizowany `NavTripTests.CargoMapUsesTheStartTileAndRechecksPickupOnSelection`) i wykonać checklistę ręczną w buildzie #13 z `artifacts/helium-petla-naprawa-s25/WYNIKI.md`.
+
 ## helium-ocena-obrazow-ktl-s25 · Krytyczna ocena wizualna etapu 3 (KTL Q8)
 
 - Krok 1. Przeczytano `CLAUDE.md`, `docs/owner/AGENT-RULES.md`, `docs/06_GRAFIKA_ANTI_AI_SLOP.md` i `artifacts/codex-audyt-helium-s25/WYNIKI.md`. Gałąź `helium-ocena-obrazow-ktl-s25` (`d3dbf97f6c`, czyste drzewo, bez zmian w kodzie i bez Unity/`build_world`).
@@ -9296,3 +9311,20 @@ Dalej: pwsh tests/ktl/Q10FixOffline.ps1
 
 Q10-01 | B-09 zapisz dziesięć stabilnych identyfikatorów skryptów
 Dalej: pwsh tests/ktl/Q10FixOffline.ps1
+Q10-02 | Analiza publikacji NMT. Baza def6a0d9f6, Q10-01 bez cli.status i WYNIKI.md. Q9-odbior exit=1. Zgłoszono wznowienie.
+Następny krok: Get-Content game/Assets/_Project/Tests/PlayMode/KtlFieldPlayTests.cs
+Q10-02 | Wzorzec offline UV i próbek PNG dla osi E/N po zmianie początku, 2049 punktów na brzeg. Bez wykonania shadera.
+Następny krok: Get-Content ../../../artifacts/codex-ktl-q10-01-s25/cli.status -Tail 1
+Q10-02 | Niezależny wzorzec z pozycji absolutnej wykrył błąd zaokrąglenia UV. Modulo przed dzieleniem daje dokładną zgodność na danych testowych.
+Następny krok: git rev-parse codex-ktl-q10-01-s25
+Q10-02 | Przygotowano test PlayMode publikacji etapowej, projekcji Q9 i zwalniania NMT po nawrocie. Wykonanie w odbiorze UNVERIFIED.
+Następny krok: git rev-parse codex-ktl-q10-01-s25
+Q10-02 | 01:49:24 Q10-01 nadal bez statusu i raportu. Raport częściowy w artifacts/codex-ktl-q10-02-s25. Blokada zgłoszona.
+Następny krok: Get-Content ../../../artifacts/codex-ktl-q10-01-s25/cli.status -Tail 1; Get-Content ../../../artifacts/codex-ktl-q10-01-s25/WYNIKI.md; git rev-parse codex-ktl-q10-01-s25
+
+helium-krtg-eksport-s25 | Stan main c778d07eed: 81 KNAV v2 + 145 KRTG (134x v2, 11x v3) = 64 niesparowane _route.bytes (15 bez .meta). export-odbl-derivative.py padał (exit 1, unmatched regions), BuildCommands.SaveNavigationAssets nie rzuca błędu lecz kopiuje wszystkie spakowane .bytes (UNVERIFIED bez Unity). Dogenerowano 64 brakujące KNAV v2 (3,65 MB, tools/ui/build_nav_map.py) + 64 .meta (unikalne GUID) i dodano test regresji test_repo_nav_assets_have_complete_knav_krtg_pairs_and_collect w tests/dist/test_export_odbl_derivative.py. Bez osłabiania kontroli licencji.
+Wyniki: eksport game/Assets exit 0 (294 pliki, 7 680 332 B, pominięto 72 197 obrysów BDOT10k); test_export_odbl_derivative 42 passed; test_package_windows (odbl/b322/b531/b533/build12) 33 passed; budżety GIS 7+34+36 = 77 passed. docs/owner/nowe-drogi.png jest już w docs/LICENSES.md:44 (audit.py: covered), ale bez podanej licencji — nie zgadywano.
+Następny krok: git merge --no-ff helium-krtg-eksport-s25 (po stronie lidera; dla częściowych buildów osobno rozstrzygnąć pakowanie Resources/CabDisplay/Nav vs expected_regions w package-windows.py).
+
+Q10-01 | Merge main, zachowano oba dzienniki. Q9 f62c02ff14 exit=0, wynik NIE, tylko lab.
+Dalej: pwsh artifacts/codex-ktl-q10-01-s25/Q10FixCompile.ps1

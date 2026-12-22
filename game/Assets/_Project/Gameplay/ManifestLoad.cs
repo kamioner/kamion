@@ -51,6 +51,28 @@ namespace Game.Gameplay
             loaded.Preset == loadedPreset && TryPreset(offers.CargoPreset, out var expected) &&
             expected == loadedPreset;
 
+        internal bool TryGetLoadedPreset(out CargoPreset preset)
+        {
+            if (LoadedId != Guid.Empty && loaded != null)
+            {
+                preset = loadedPreset;
+                return true;
+            }
+            preset = default;
+            return false;
+        }
+
+        internal void ClearAbandoned(Guid id)
+        {
+            if (id == Guid.Empty) return;
+            released = id;
+            if (LoadedId != id) return;
+            if (loaded != null && truck != null && truck.Model != null)
+                loaded.SetCargo(CargoPreset.Empty, truck.Model.MassProps.Mass, truck.Combination);
+            LoadedId = Guid.Empty;
+            loaded = null;
+        }
+
         static bool TryPreset(string name, out CargoPreset preset)
         {
             switch (name)
