@@ -12,8 +12,8 @@ namespace Game.Gameplay
     ///   (<see cref="SafePoseBuffer"/>),
     /// - warns once when the vehicle approaches the region edge,
     /// - and when <see cref="WorldExitMonitor"/> reports that the vehicle left the world (beyond the edge, no collision
-    ///   below, free fall) returns the combination to the directed route start after crossing the edge, or restores
-    ///   a saved pose after a fall or in scenes without a route.
+    ///   below, free fall) restores the newest saved safe pose (on the current tile), falling back to the directed
+    ///   route start after crossing the edge when no pose is old enough, and to the scene spawn otherwise.
     /// The reset is a recovery after a failure of the world, not a way of moving the vehicle: driving is never touched
     /// while the monitor reports None. No allocations in the fixed step (the log line and status only on an event).
     /// </summary>
@@ -132,18 +132,23 @@ namespace Game.Gameplay
             m_SinceRecord = 0f;
             string msg = reason == WorldExitReason.OutOfBounds ? MsgOutOfBounds : MsgFell;
             var ci = CultureInfo.InvariantCulture;
-            if (reason == WorldExitReason.OutOfBounds && bootstrap != null && bootstrap.RecoverFromEdge(boundary, msg))
+            bool hasSafePose = SafePoses.TryGet(Time.time, safeMinAge, out var safePose);
+            // ADR 0273 §10 pkt 8: at the outer edge the newest safe pose of the CURRENT tile wins; the scene
+            // start route is only the fallback when no pose is old enough — on a streamed corridor that route
+            // lies on the START tile, not on the current leg of the course.
+            bool routeFirst = reason == WorldExitReason.OutOfBounds && !hasSafePose;
+            if (routeFirst && bootstrap != null && bootstrap.RecoverFromEdge(boundary, msg))
             {
                 SafePoses.Clear();
                 if (!bootstrap.StartFailed)
                     Debug.Log(string.Format(ci, "[SAFETY] reset #{0} reason={1} -> route s={2:F1} m", ResetCount, reason, bootstrap.LastStart.s));
                 return;
             }
-            if (SafePoses.TryGet(Time.time, safeMinAge, out var pose))
+            if (hasSafePose)
             {
                 Debug.Log(string.Format(ci, "[SAFETY] reset #{0} reason={1} from=({2:F1},{3:F1},{4:F1}) speed={5:F0} km/h -> safe pose ({6:F1},{7:F1},{8:F1}) yaw={9:F0} age={10:F1} s",
-                    ResetCount, reason, from.x, from.y, from.z, vehicle.SpeedKmh, pose.position.x, pose.position.y, pose.position.z, pose.yawDeg, Time.time - pose.time));
-                if (bootstrap != null) bootstrap.RecoverTo(pose.position, Quaternion.Euler(0f, pose.yawDeg, 0f), msg);
+                    ResetCount, reason, from.x, from.y, from.z, vehicle.SpeedKmh, safePose.position.x, safePose.position.y, safePose.position.z, safePose.yawDeg, Time.time - safePose.time));
+                if (bootstrap != null) bootstrap.RecoverTo(safePose.position, Quaternion.Euler(0f, safePose.yawDeg, 0f), msg);
             }
             else
             {

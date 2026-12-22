@@ -65,7 +65,7 @@ namespace Game.Gameplay.Traffic
             float clearance = (float)FollowingController.Clearance;
             if (ActivePairs == 0 && rear - car.FrontStation > clearance)
                 Blocked = false;
-            car.Apply((float)FollowingController.Tick, Blocked ? 0 : requestedSpeed, rear, clearance);
+            car.Apply(Time.fixedDeltaTime, Blocked ? 0 : requestedSpeed, rear, clearance);
             return occupied;
         }
     }

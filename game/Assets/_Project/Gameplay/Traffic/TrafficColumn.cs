@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Game.Gameplay.Traffic
 {
-    /// <summary>One lane, stable registration IDs. Step before each FollowingController.Tick of physics.</summary>
+    /// <summary>One lane, stable registration IDs. Step before each fixed step of physics.</summary>
     public sealed class TrafficColumn
     {
         public readonly struct Observation
@@ -78,7 +78,7 @@ namespace Game.Gameplay.Traffic
             for (int i = 0; i < bodies.Length; i++)
             {
                 int id = order[i];
-                bodies[id].Apply((float)FollowingController.Tick, (float)controller[i].Speed,
+                bodies[id].Apply(Time.fixedDeltaTime, (float)controller[i].Speed,
                     float.PositiveInfinity, 0); // B-334 alone controls spacing
             }
         }
