@@ -9490,3 +9490,5 @@ High clear i overcast bez widocznej regresji, dowody i WYNIKI.md w artifacts/cod
 Następny krok: git show f800ee3c19
 
 Dojazd S25. Odbiór3 w toku (b8a191eeed), brak WYNIKI. Dane rampy 07 już poprawione. Brak lokalnych GLB celu. Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-dojazd-do-doku-s25
+
+Dojazd S25. High DrivingLab przed zmianą clear i overcast, obejrzano before.jpg. Następny krok: Get-Content game/Assets/_Project/Gameplay/DeliveryDockAdapter.cs
