@@ -42,8 +42,9 @@ namespace Game.World.Import
             {
                 byte[] prefix = Encoding.UTF8.GetBytes(settings + "\0");
                 hash.TransformBlock(prefix, 0, prefix.Length, null, 0);
-                hash.ComputeHash(bytes);
-                key = BitConverter.ToString(hash.Hash).Replace("-", "").ToLowerInvariant();
+                hash.TransformBlock(bytes, 0, bytes.Length, null, 0);
+                hash.TransformFinalBlock(Array.Empty<byte>(), 0, 0);
+                key = Convert.ToBase64String(hash.Hash).TrimEnd('=').Replace('+', '-').Replace('/', '_');
             }
             string root = region.Dir.Substring(0, region.Dir.LastIndexOf('/'));
             string dst = $"{root}/_Shared/{key}/Textures/{file}";

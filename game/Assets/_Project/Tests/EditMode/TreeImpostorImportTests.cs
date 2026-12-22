@@ -15,8 +15,8 @@ namespace Game.Tests
         {
             var type = Type.GetType("Game.World.Import.InstanceImporter, Game.World.Import.Editor", true);
             var resultType = type.Assembly.GetType("Game.World.Import.RegionImporter+Result", true);
-            string root = "Assets/_Generated/SharedTest_" + Guid.NewGuid().ToString("N");
-            string source = Path.Combine(EditorTools.ProjectRoot, "Temp", Guid.NewGuid().ToString("N") + "-27981.png");
+            string root = "Assets/_Generated/SharedTest_" + Guid.NewGuid().ToString("N").Substring(0, 12);
+            string source = Path.Combine(EditorTools.ProjectRoot, "Temp", Guid.NewGuid().ToString("N").Substring(0, 12) + "-27981.png");
             string Import(string region, bool clamp)
             {
                 var result = Activator.CreateInstance(resultType);

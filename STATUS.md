@@ -9357,3 +9357,6 @@ Następnie: pwsh artifacts/codex-tekstury-wspolne-s25/run.ps1 proba build
 
 [codex-tekstury-wspolne-s25] Próba 542386481 B (-122037531 B). Wspólny import wg SHA-256 ustawień i danych, test konfliktu.
 Następnie: pwsh scripts/test.ps1 -Platform EditMode -Filter TreeImpostorImportTests -BuildTarget Win64
+
+[codex-tekstury-wspolne-s25] Finalizacja SHA-256 na Mono i krótsza ścieżka Base64url. TreeImpostorImportTests OK.
+Następnie: pwsh artifacts/codex-tekstury-wspolne-s25/run.ps1 po
