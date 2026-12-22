@@ -400,3 +400,24 @@ def test_neighbour_envelope_is_not_a_carriageway_within_search_distance():
              b.edge_id: ({},np.array([[100.,100.],[-100.,100.],[-100.,-100.]]),"c","d")}
     N.gameplay_widen(net,.25,edges)
     assert a.width == 7.0 and a.center_offset == 0.0
+
+@pytest.mark.parametrize("height,ring,compact,expected", [
+    (20., False, False, True), (3., False, False, False),
+    (20., True, False, False), (20., False, True, False),
+])
+def test_service_triangle_preserves_all_three_links(height, ring, compact, expected):
+    from types import SimpleNamespace as NS
+    from roads import junctions as J
+
+    nodes = {"a": {"xy": (0., 0.)}, "b": {"xy": (20., 0.)}, "c": {"xy": (10., height)}}
+    sections = [NS(highway="service", compact=None), NS(highway="primary", compact={} if compact else None)]
+
+    def edge(a, b, section=0):
+        return NS(node_a=a, node_b=b, hw=np.array([3.]), sec_idx=[section],
+                  closed=False, roundabout=ring and section == 1)
+
+    net = NS(nodes=nodes, sec_list=sections, chains=[
+        edge("a", "b", 1), edge("a", "c"), edge("b", "c"),
+        edge("a", "x"), edge("b", "y"), edge("c", "z")])
+    pairs = J._service_triangles(net, nodes, J.chain_ends(net))
+    assert pairs == ({n: set(nodes) - {n} for n in nodes} if expected else {})

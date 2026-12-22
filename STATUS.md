@@ -9433,3 +9433,6 @@ Następny krok: Get-Content tools/worldgen/roads/junctions.py | Select-Object -S
 
 DW669. Trójkąt dwóch łączników service z drogą główną zachowany w generatorze. n6076046100 w klastrze 3 → 1.
 Następny krok po zajęciu heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-dziury-naprawa-s25/build.py dw669-wiadukt
+
+Prywatny build DW669. route_asphalt 26 stacji, C/L/R 17/16/19 → 0/0/0 m, szwy ramion PASS. Budżety i regresja 81 PASS. Grok wykluczył pozostałe luki osi.
+Następny krok: Get-Content scripts/import-region.ps1 | Select-Object -Skip 48 -First 65
