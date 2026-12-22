@@ -9468,3 +9468,5 @@ GIS 79/79 (budgets.txt).
 Dalej pod heavy pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter ImportTests po imporcie regionu.
 Win64 ImportTests 26/26, VehicleContact 3/3, Q10 kompiluje się. XML w artifacts/codex-siatki-integracja-s25.
 Dalej pod heavy pwsh scripts/import-region.ps1 -Region knyszyn-w -BuildTarget Win64
+Baza 49cd6401ee High clear/overcast/night dla obu kafli. Stary PNG s1278 zawiera fiolet na dalekiej linii WN, bieżąca baza bez fioletu.
+Dalej pod heavy pwsh scripts/visual-qa.ps1 -Scene World_knyszyn-w_High -Tier High -Pc -Lighting night -BuildTarget Win64 po reimporcie.
