@@ -83,7 +83,7 @@ $env:Q10FIX_VEGETATION=(Resolve-Path art-source/world/vegetation).Path
 $geo=Get-Content "$root/Procedural/TileGeometry.cs" -Raw
 $points=Get-Content "$root/Procedural/KtlPoints.cs" -Raw
 ("using UnityEngine; namespace TileLab { public partial class KtlRoot {"+
- (Select-Fragment $points '// Stage 3 exports' 'Mesh Prototype')+"}"+
+ (Select-Fragment $points '// Stage 3 exports' $(if ($points.Contains('void PrototypeGeometry')) { 'void PrototypeGeometry' } else { 'Mesh Prototype' }))+"}"+
  (Select-Fragment $geo 'sealed class Geometry' 'public void House')+
  $geo.Substring($geo.IndexOf('public void Publish(Transform'))) | Set-Content "$work/Publish.cs"
 (Get-Content "$work/Doubles.cs" -Raw).Replace('class Mesh {','partial class Mesh {').Replace(

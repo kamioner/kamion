@@ -56,11 +56,8 @@ namespace TileLab
             borrowed.Clear();
         }
 
-        Mesh Prototype(string name,out Material mat)
+        void PrototypeGeometry(string name, Geometry g, List<Vector2> uv, out Material mat)
         {
-            var mesh=Own(new Mesh { name=name });
-            var g=new Geometry();
-            var uv=new List<Vector2>();
             if (name.StartsWith("tree_",StringComparison.Ordinal))
             {
                 string[] fields=name.Split('_');
@@ -103,6 +100,11 @@ namespace TileLab
                 if (lamp) Ring(h,.055f,h+.24f,.21f,.54f);
                 foreach (var p in g.points) uv.Add(new Vector2(p.x,p.y));
             }
+        }
+
+        Mesh UploadPrototype(string name, Geometry g, List<Vector2> uv)
+        {
+            var mesh=Own(new Mesh { name=name });
             mesh.SetVertices(g.points);
             mesh.SetTriangles(g.indices,0);
             mesh.SetUVs(0,uv);
@@ -154,7 +156,11 @@ namespace TileLab
                     continue;
                 }
                 yield return null;
-                var mesh=Prototype(name,out lib.materials[offset+i]);
+                var geometry=new Geometry();
+                var uv=new List<Vector2>();
+                PrototypeGeometry(name,geometry,uv,out lib.materials[offset+i]);
+                yield return null;
+                var mesh=UploadPrototype(name,geometry,uv);
                 href[i]=1;
                 lib.prototypes[i]=new WorldInstanceSet.Prototype { name=name,lods=new[]{mesh},
                     lodEndM=new[]{1000f},materialStart=new[]{offset+i},shadowLodMask=1 }; // WORKING_VALUE

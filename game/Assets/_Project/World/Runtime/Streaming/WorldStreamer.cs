@@ -169,7 +169,7 @@ namespace Game.World.Streaming
             public int ktlTransientAttempts;
             public float ktlRetryAt;
             public int ktlRegisteredFrame;
-            public bool ktlActivateRoot;
+            public bool ktlRegister, ktlActivateRoot;
             public bool ktlValidated;
             public Task<byte[]> ktlRead;
             public System.Collections.Generic.IEnumerator<GameObject> ktlStages;
@@ -467,11 +467,20 @@ namespace Game.World.Streaming
         long m_Trip;
         static long TraceMs => (long)(Time.realtimeSinceStartupAsDouble * 1000);
 
-        static void FinishTrace(Tile tile, LoadPhaseTrace.Outcome outcome, float? distance = null)
+        LoadPhaseTrace.Attempt pendingReadyLog;
+
+        void FinishTrace(Tile tile, LoadPhaseTrace.Outcome outcome, float? distance = null)
         {
             if (tile.attempt == null) return;
             tile.attempt.Finish(TraceMs, outcome, distance);
-            Debug.Log(tile.attempt.ToString());
+            // Activation completes at most one tile per Update. Keep the actual Ready timestamp,
+            // but charge the first-use cost of trace formatting to the next publication frame.
+            if (tile.ktl && outcome == LoadPhaseTrace.Outcome.Ready)
+            {
+                if (pendingReadyLog != null) FlushReadyLog();
+                pendingReadyLog = tile.attempt;
+            }
+            else Debug.Log(tile.attempt.ToString());
             tile.attempt = null;
         }
 
@@ -572,6 +581,7 @@ namespace Game.World.Streaming
         void OnDisable()
         {
             Application.backgroundLoadingPriority = m_PrevPriority;
+            if (pendingReadyLog != null) FlushReadyLog();
             if (Active == this) Active = null;
         }
 
@@ -590,6 +600,10 @@ namespace Game.World.Streaming
             LogUpdateGap();
             ProgressLoads();
             Publication.Begin(Time.frameCount);
+            if (pendingReadyLog != null)
+            {
+                using (Publication.Measure()) FlushReadyLog();
+            }
             ProgressKtlLoads();
             ProgressActivation();
             ProgressUnloads();
@@ -600,6 +614,12 @@ namespace Game.World.Streaming
                 m_NextDecide = Time.unscaledTime + decideIntervalS;
                 Decide();
             }
+        }
+
+        void FlushReadyLog()
+        {
+            Debug.Log(pendingReadyLog.ToString());
+            pendingReadyLog = null;
         }
 
         void LogUpdateGap()
@@ -1078,9 +1098,17 @@ namespace Game.World.Streaming
                 if (t.ktl && !Publication.Available) return;
                 if (t.ktl && t.ktlRegisteredFrame == Time.frameCount) continue;
                 using var charge = t.ktl ? Publication.Measure() : default;
+                if (t.ktl && t.ktlRegister)
+                {
+                    t.ktlRegister = false;
+                    RegisterKtl(t);
+                    return;
+                }
+                if (t.chunks == null) return;
                 if (t.ktl && t.ktlActivateRoot)
                 {
                     t.ktlActivateRoot = false;
+                    if (t.root == null) return;
                     t.root.gameObject.SetActive(true);
                     if (t.cooker != null) t.cooker.BeginCook();
                     PushFarRects();
@@ -1406,6 +1434,7 @@ namespace Game.World.Streaming
             t.closures = System.Array.Empty<GameObject>(); t.groups = System.Array.Empty<GameObject>();
             t.farSectors = System.Array.Empty<GameObject>(); t.apronPieces = System.Array.Empty<GameObject>(); t.apronWhole = null;
             t.farLocal = System.Array.Empty<Vector4>();
+            t.ktlRegister = false; t.ktlActivateRoot = false; t.ktlValidated = false; t.ktlRegisteredFrame = 0;
             ReleaseFarClones(t);
             t.openSides = TileSide.None; t.readyCorners = 0; t.coveredSides = TileSide.None;
         }
@@ -1490,6 +1519,8 @@ namespace Game.World.Streaming
                 var t = m_Tiles[i];
                 var st = Policy.StateOf(i);
                 if (t.root == null || (st != TileState.Ready && st != TileState.Activating)) continue;
+                // q9: OnKtlReady owns the root one frame before Register/Place; skip the unplaced rect.
+                if (t.ktl && t.ktlRegister) continue;
                 if (n == FarRing.MaxRects)
                 {
                     if (!m_FarRectsWarned) { m_FarRectsWarned = true; Debug.LogWarning($"[STREAM] far ring: more than {FarRing.MaxRects} loaded tiles - the rest overlap the far field"); }
@@ -1543,6 +1574,9 @@ namespace Game.World.Streaming
         {
             var t = m_Tiles[tile];
             if (t.root == null) return;
+            // q9 keeps t.root across the Register frame boundary so unload can ReleaseKtl.
+            // CollectEdge has not run yet, so closures/groups are still null.
+            if (t.closures == null || t.groups == null) return;
             // open: seams (closures) - both tiles Ready. covered / corners: sides and corners where a Ready tile stands,
             // whatever the state of THIS tile (ADR 0308): the apron and the far-field sectors of a tile that is still
             // activating were all drawn, so the forest mounds / curtains of its far field stood in the tile the truck
@@ -2026,6 +2060,27 @@ namespace Game.World.Streaming
             }
             var root = go.GetComponent<WorldRegionRoot>();
             if (root == null) root = go.AddComponent<WorldRegionRoot>();
+            // Keep ownership across the frame boundary so cancellation can still release the root.
+            t.root = root;
+            t.ktlRegister = true;
+            // Register, activate the root and activate children in separate frames.
+            t.ktlRegisteredFrame = Time.frameCount;
+            t.ktlActivateRoot = true;
+            t.ktlValidated = false;
+            t.activateStart = Time.realtimeSinceStartup;
+            Policy.SetState(t.index, TileState.Activating);
+        }
+
+        void RegisterKtl(Tile t)
+        {
+            var root = t.root;
+            if (root == null)
+            {
+                FailKtl(t, new System.InvalidOperationException("KTL root missing before register"));
+                return;
+            }
+            var go = root.gameObject;
+            string region = Graph.Tiles[t.index].id;
             var d = Graph.Tiles[t.index];
             root.regionId = region;
             root.anchorX = d.anchorX;
@@ -2043,17 +2098,12 @@ namespace Game.World.Streaming
             Register(t, root, null);
             if (t.edgeRoot != null) t.edgeRoot.SetActive(false);
             Place(t);
-            // Register, activate the root and activate children in separate frames.
-            t.ktlRegisteredFrame = Time.frameCount;
-            t.ktlActivateRoot = true;
-            t.ktlValidated = false;
-            t.activateStart = Time.realtimeSinceStartup;
-            Policy.SetState(t.index, TileState.Activating);
             Debug.Log(string.Format(CultureInfo.InvariantCulture, "[STREAM] ktl {0} validated in {1:F0} ms, activating", region, LastLoadMs));
         }
 
         void OnDestroy()
         {
+            if (pendingReadyLog != null) FlushReadyLog();
             if (Active == this) Active = null;
             if (Active == null) Shader.SetGlobalFloat(k_FarRectCount, 0f);   // ADR 0354: no stale clip in Boot
             RemoveOriginListener();
