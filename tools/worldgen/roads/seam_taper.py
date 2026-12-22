@@ -190,7 +190,7 @@ def seam_inputs_hash(d: Path) -> str:
     return h.hexdigest()[:16]
 
 
-def built_hw_from_qa(d: Path, verify: bool = False) -> dict:
+def built_hw_from_qa(d: Path, verify: bool = False, *, ends=None) -> dict:
     """{osm_way: [(xy | None, hw_m, src)]} of a tile's LAST BUILD, read from Data/Regions/<id>/generated/roads_qa.json
     (data in git, like the neighbour's graph and generated/osm_context.json). New builds carry summary.seam_ends
     (ST.built_ends, exact hw at the cut). Older builds only have the applied seam tapers (width_seam = the width the
@@ -206,6 +206,14 @@ def built_hw_from_qa(d: Path, verify: bool = False) -> dict:
     except (OSError, ValueError) as exc:            # ValueError covers json.JSONDecodeError
         warnings.warn(f"built_hw_from_qa: {p} unreadable ({exc}); neighbour treated as never built (nominal)")
         return {}
+    try:
+        return _read_built_widths(qa, d, p, verify, ends)
+    except (AttributeError, TypeError, ValueError, KeyError, IndexError, OverflowError) as exc:
+        warnings.warn(f"built_hw_from_qa: {p} invalid ({exc}); using nominal widths")
+        return {}
+
+
+def _read_built_widths(qa, d, p, verify, ends):
     summ = qa.get("summary") or {}
     if verify and summ.get("seam_ends"):
         recorded = summ.get("seam_ends_input_hash")
@@ -218,18 +226,39 @@ def built_hw_from_qa(d: Path, verify: bool = False) -> dict:
         xy = r.get("xy")
         out.setdefault(int(r["osm_way"]), []).append(
             ((float(xy[0]), float(xy[1])) if xy else None, float(r["hw_m"]), "built:seam_ends"))
-    for t in summ.get("seam_tapers") or []:                    # per way: only where seam_ends has no record
+    # Legacy reports have no coordinates. In production match the actual chain AND end,
+    # including chains spanning several ways. Never reuse a taper at the opposite cut.
+    by_end = {(t["chain"], t["end"]): t["width_seam"]
+              for t in summ.get("seam_tapers") or [] if t.get("width_seam") is not None}
+    if ends is not None:
+        chains = {ch["id"]: ch.get("width_m") or [] for ch in qa.get("chains") or []}
+        exact = set(out)
+        for e in ends:
+            if e.osm_way in exact:
+                continue
+            width = by_end.get((e.chain, "a" if e.end == 0 else "b"))
+            src = "built:seam_tapers"
+            if width is None:
+                widths = set(chains.get(e.chain, []))
+                if len(widths) != 1:
+                    continue
+                width, src = widths.pop(), "built:chains"
+            out.setdefault(e.osm_way, []).append((e.xy, float(width) / 2, src))
+        return out
+    exact = set(out)
+    for t in summ.get("seam_tapers") or []:
         if t.get("width_seam") is None or not str(t.get("chain", "")).startswith("c:w"):
             continue
         way = _chain_osm_way(t["chain"])
-        if way not in out:
-            out[way] = [(None, float(t["width_seam"]) / 2.0, "built:seam_tapers")]
+        if way not in exact:
+            out.setdefault(way, []).append((None, float(t["width_seam"]) / 2.0, "built:seam_tapers"))
+    exact = set(out)
     for ch in qa.get("chains") or []:                           # per way: only where neither has a record
         ws = sorted({float(w) for w in ch.get("width_m") or []})
         if len(ws) == 1 and str(ch.get("id", "")).startswith("c:w"):
             way = _chain_osm_way(ch["id"])
-            if way not in out:
-                out[way] = [(None, ws[0] / 2.0, "built:chains")]
+            if way not in exact:
+                out.setdefault(way, []).append((None, ws[0] / 2.0, "built:chains"))
     return out
 
 
@@ -239,7 +268,7 @@ def _apply_built_hw(es: list[End], built: dict) -> list[End]:
     out = []
     for x in es:
         recs = built.get(x.osm_way)
-        if not recs:
+        if not recs or any(not math.isfinite(r[1]) or r[1] <= 0 for r in recs):
             out.append(x)
             continue
         with_xy = [r for r in recs if r[0] is not None]
@@ -587,7 +616,7 @@ def neighbour_ends(region_id: str, own: list[End], regions: Path | None = None, 
         net = plain_network(graph, (reg["origin"]["x"], reg["origin"]["y"]), _load_overrides(d))
         es = [e for e in ends(net) if e.on_seam(se)]
         if use_built:
-            es = _apply_built_hw(es, built_hw_from_qa(d, verify=True))
+            es = _apply_built_hw(es, built_hw_from_qa(d, verify=True, ends=es))
         out[nb] = es
     return out
 

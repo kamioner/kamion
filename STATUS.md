@@ -9540,3 +9540,5 @@ Następny krok — git diff main codex-petla-odbior3-s25 -- Data/Regions/dw669-w
 Baza 68a21252b8, kandydat 688da350fc. Czytnik traci powtarzające się wpisy bez xy. Kontrola dk65-03 pod heavy. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-przeglad-szerokosci3-s25\build.py przed
 
 ### 2. Baza zakończona w 576 s, 64 fragmenty. Kopia 10 plików kandydata 688da350fc bez scalania. Następnie: git diff HEAD~1 -- tools/worldgen/roads/seam_taper.py
+
+### 3. Dopasowanie starego QA po łańcuchu i końcu. 111 OK, 1 błędne założenie testu o braku wpisu S8. Potwierdzono 6 m pod c:w1193553837, skorygowano oczekiwanie. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\codex-przeglad-szerokosci3-s25\build.py po (heavy)

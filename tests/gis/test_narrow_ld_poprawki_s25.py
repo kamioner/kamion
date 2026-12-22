@@ -189,13 +189,13 @@ def test_wada3_verdict_example_seams_get_taper_against_built_neighbours():
         assert tp.other_src.startswith("built:"), (tid, nb, way, tp.other_src)
         # uskok z werdyktu (0,5-2,0 m) jest teraz spięty przejściem, nie twardym skokiem
         assert 2 * abs(tp.hw_other - tp.hw_own) >= 0.5, (tid, nb, way, 2 * (tp.hw_other - tp.hw_own))
-    # para bez rekordu zbudowanego sąsiada (s8-zambrow-01 nie ma łańcucha w179631893 w roads_qa):
-    # dokumentowany fallback do nominalu bieżącego kodu — oba końce równe, brak uskoku do spięcia
+    # w179631893 kończy wieloodcinkowy łańcuch c:w1193553837:1900413394-11078755159 (6 m).
     t = Q.load_tile("s8-12")
     net = Q.build_plain(t)
     own = ST.ends(net)
     tp = _taper_for(ST.plan_region(net, "s8-12", use_built=True), 179631893, "s8-zambrow-01", own)
-    assert tp is None or tp.other_src == "nominal"
+    assert tp is not None and tp.other_src == "built:chains"
+    assert tp.hw_seam == pytest.approx(3.0)
 
 
 def test_wada3_built_ends_recorded_by_pipeline_and_preferred_over_chains(tmp_path):

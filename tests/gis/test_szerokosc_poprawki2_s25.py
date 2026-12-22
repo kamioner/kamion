@@ -228,3 +228,21 @@ def test_real_seam_kleeberga_maczka_lane_2_to_1_stays_przejscie():
     _rd, row = hit
     assert row["status"] == "PRZEJŚCIE", row
     assert row["left"] != row["right"]
+
+
+def test_legacy_widths_match_chain_and_cut(tmp_path):
+    (tmp_path / "generated").mkdir()
+    path = tmp_path / "generated" / "roads_qa.json"
+    a = _end("c:w999:1-2", 0, 999, (100., 50.), 1.75)
+    b = _end("c:w999:3-4", -1, 999, (200., 50.), 1.75)
+    qa = {"chains": [{"id": a.chain, "width_m": [5.]}, {"id": b.chain, "width_m": [6.]}]}
+    path.write_text(json.dumps(qa))
+    assert ST._apply_built_hw([a], ST.built_hw_from_qa(tmp_path)) == [a]
+    qa["summary"] = {"seam_tapers": [{"chain": a.chain, "end": "b", "width_seam": 7.},
+                                     {"chain": b.chain, "end": "b", "width_seam": 8.}]}
+    path.write_text(json.dumps(qa))
+    widths = ST.built_hw_from_qa(tmp_path, verify=True, ends=[a, b])
+    assert [e.hw for e in ST._apply_built_hw([a, b], widths)] == [2.5, 4.]
+    path.write_text('{"summary":{"seam_ends":[{}]}}')
+    with pytest.warns(UserWarning, match="invalid"):
+        assert ST.built_hw_from_qa(tmp_path, verify=True, ends=[a]) == {}
