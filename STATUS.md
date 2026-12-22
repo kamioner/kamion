@@ -9510,3 +9510,5 @@ Dojazd S25. PlayMode 23/23, prześwit 07 potwierdzony na obrysach helium. GLB is
 Dojazd S25. GIS 77/77, PlayMode Win64 24/24. High clear i overcast po 59 PNG przed i po, obejrzane zestawienia. Player etap2-powrot UNVERIFIED do integracji poprawki ronda, wjazdu i bramy z odbioru3. Następny krok: Get-Content ../../../artifacts/codex-dojazd-do-doku-s25/WYNIKI.md
 
 Zapis kursu S25. F2 i F3, archiwizacja v1 i porzucanie pod blokadą, testy przed uruchomieniem. Następnie git diff HEAD...codex-petla-odbior3-s25 -- game/Assets/_Project/UI
+
+Zapis kursu S25. Izolacja danych i integracja odbioru z ceną zapisaną i etykietą. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-zapis-kursu-unity-s25

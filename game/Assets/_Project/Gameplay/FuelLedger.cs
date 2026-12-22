@@ -27,7 +27,7 @@ namespace Game.Gameplay
         // A complete external file takes precedence over the packaged defaults.
         public static EconomySettings Load(string filePath = null)
         {
-            filePath ??= Path.Combine(Application.persistentDataPath, "EconomySettings.json");
+            filePath ??= Path.Combine(Game.Core.GameDataPath.Root, "EconomySettings.json");
             bool external = File.Exists(filePath);
             string json = external ? File.ReadAllText(filePath)
                 : Resources.Load<TextAsset>("EconomySettings")?.text;

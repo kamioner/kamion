@@ -401,7 +401,7 @@ namespace Game.Tests
 
             string directory = Environment.GetEnvironmentVariable("KAMION_B079_PLAYER_CSV");
             if (string.IsNullOrEmpty(directory))
-                directory = Path.Combine(Application.persistentDataPath, "b079-brake");
+                directory = Path.Combine(Path.GetTempPath(), "b079-brake");
             Directory.CreateDirectory(directory);
             string driver = autopilot ? "pilot" : "timeline";
             string path = Path.Combine(directory, $"{scenario}_{driver}@laden40.csv");

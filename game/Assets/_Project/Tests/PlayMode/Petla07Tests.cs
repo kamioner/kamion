@@ -16,7 +16,7 @@ namespace Game.Tests
         [TestCase(true, 0), TestCase(true, 1), TestCase(true, 2), TestCase(true, 3)]
         public void DispatchRestart(bool existing, int cut)
         {
-            string root = Path.Combine(Application.temporaryCachePath, Guid.NewGuid().ToString("N"));
+            string root = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
             try
             {
                 var settings = EconomySettings.Load(Path.Combine(root, "economy.json"));
@@ -66,7 +66,7 @@ namespace Game.Tests
         [TestCase(false, false), TestCase(true, false), TestCase(true, true)]
         public void PaidLedgerWithoutCheckpoint(bool marker, bool orphan)
         {
-            string root = Path.Combine(Application.temporaryCachePath, Guid.NewGuid().ToString("N"));
+            string root = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
             try
             {
                 var settings = EconomySettings.Load(Path.Combine(root, "economy.json"));
@@ -91,7 +91,7 @@ namespace Game.Tests
         [TestCase(true)]
         public void RebindManifestAfterRestart(bool paid)
         {
-            string root = Path.Combine(Application.temporaryCachePath, Guid.NewGuid().ToString("N"));
+            string root = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
             var yard = new GameObject("Petla07");
             try
             {

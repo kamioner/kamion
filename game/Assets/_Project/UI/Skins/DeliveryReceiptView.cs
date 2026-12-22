@@ -80,10 +80,11 @@ namespace Game.UI.Skins
             action.style.display = DisplayStyle.Flex;
         }
 
-        public void ShowPaid(Guid id, decimal payment, decimal balance)
+        public void ShowPaid(Guid id, decimal payment, decimal balance, string course = null)
         {
             Hide();
-            receipt.text = ReceiptMoney.Line(id, payment, balance);
+            receipt.tooltip = id.ToString("N");
+            receipt.text = ReceiptMoney.Line(id, payment, balance, course);
             receipt.style.display = close.style.display = DisplayStyle.Flex;
         }
 

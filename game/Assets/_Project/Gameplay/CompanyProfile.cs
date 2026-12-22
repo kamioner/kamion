@@ -163,7 +163,7 @@ namespace Game.Gameplay
                 return profile.Ledger.ConfirmUnload(acceptance.DeliveryId, payment);
             }
 
-            public Store() : this(Application.persistentDataPath, EconomySettings.Load()) { }
+            public Store() : this(Game.Core.GameDataPath.Root, EconomySettings.Load()) { }
 
             public Store(string saveRoot, EconomySettings settings)
             {

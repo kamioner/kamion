@@ -101,7 +101,7 @@ namespace Game.Rendering
                 {
                     m_Trace.EndTrace();
                     string q = QualitySettings.names[QualitySettings.GetQualityLevel()];
-                    string path = System.IO.Path.Combine(Application.persistentDataPath, $"pso_{SystemInfo.graphicsDeviceType}_{q}_{traceTag}.graphicsstate");
+                    string path = System.IO.Path.Combine(Game.Core.GameDataPath.Root, $"pso_{SystemInfo.graphicsDeviceType}_{q}_{traceTag}.graphicsstate");
                     bool ok = m_Trace.SaveToFile(path);
                     Debug.Log($"[PSO] trace saved={ok} {path} variants={m_Trace.variantCount} states={m_Trace.totalGraphicsStateCount} t={now:F1}");
                     m_Trace = null;
