@@ -9232,3 +9232,4 @@ GIS S25 — pomiar 3840 s setup + 3651 s call. Indeks bbox dla całej fixture. D
 GIS S25 — 45 testów D67/PRG zielonych, usunięta luka w buforze tras (1 passed), sklasyfikowano 7 czytników ADR 0274. Kontrola setup. Dalej: pwsh scripts/pytest-gis-parallel.ps1
 GIS S25 — uzupełniono ADR i kontrolę startów po błędzie kodowania. Dalej: pwsh scripts/pytest-gis-parallel.ps1
 GIS S25 — 7562/7562 w 3813,25 s. D67 po poprawce 53 passed, kolej nadal 0 przejazdów. Dalej: pwsh scripts/pytest-gis-parallel.ps1
+GIS S25 — wagi startowe z pomiaru 348 modułów i zbiorcze wyniki faz. Dalej: pwsh scripts/pytest-gis-parallel.ps1

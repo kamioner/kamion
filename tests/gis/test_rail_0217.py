@@ -44,7 +44,7 @@ def test_stage_is_opt_in():
                 continue
             assert (d / "generated" / "rail_sources.json").exists()
             man = json.loads((d / "generated" / "world_manifest.json").read_text(encoding="utf-8"))
-            assert set(RL.RAIL_MATERIALS) <= set(man["materials"]) and man["rail"]["crossings"] >= (0 if rid == "dk65-03" else 1)
+            assert set(RL.RAIL_MATERIALS) <= set(man["materials"]) and man["rail"]["crossings"] >= (0 if rid == "dk65-03" else 1), rid
             assert all(k in man["nodes"] for k in RL.LAYERS)
             continue
         assert "rail" not in ry and not RL.enabled(ry)

@@ -17,7 +17,7 @@ def pytest_collection_finish(session):
 
 def pytest_runtest_logreport(report):
     with open(os.environ["GIS_TIMES"], "a", encoding="utf8") as out:
-        print(json.dumps([report.nodeid, report.when, report.duration]), file=out)
+        print(json.dumps([report.nodeid, report.when, report.duration, report.outcome, hasattr(report, "wasxfail")]), file=out)
 
 
 def main():
@@ -44,7 +44,10 @@ def main():
         print("Collection failed, see collect.log")
         return code or 2
     history = root / "seconds.json"
-    previous = json.loads(history.read_text()) if history.exists() else {}
+    # Cold start from the measured four-worker run 20261222-022820.
+    previous = json.loads(Path(__file__).with_name("gis_seconds.json").read_text())
+    if history.exists():
+        previous.update(json.loads(history.read_text()))
     counts = Counter(node.split("::")[0] for node in expected)
     weights = {f: previous.get(f, count) for f, count in counts.items()}
     bins = [[] for _ in range(4)]
@@ -64,10 +67,11 @@ def main():
     actual = Counter()
     seconds = Counter()
     executed = Counter()
+    outcomes = Counter()
     phases = []
     summary = []
     for i, (status, nodes) in enumerate(results):
-        code = max(code, status)
+        code = max(code, status if status >= 0 else 2)
         actual.update(nodes)
         log = (run / f"{i}.log").read_text(encoding="utf8", errors="replace")
         summary.append(f"{i} exit={status} collected={len(nodes)} {log.strip().splitlines()[-1:]}")
@@ -77,11 +81,16 @@ def main():
         timing = run / f"{i}.jsonl"
         if timing.exists():
             for line in timing.read_text().splitlines():
-                node, phase, duration = json.loads(line)
+                node, phase, duration, outcome, expected_failure = json.loads(line)
+                if expected_failure:
+                    outcomes["xfailed" if outcome == "skipped" else "xpassed"] += 1
+                elif phase == "call" or outcome != "passed":
+                    outcomes["errors" if phase != "call" and outcome == "failed" else outcome] += 1
                 seconds[node.split("::")[0]] += duration
                 if phase == "setup":
                     executed[node] += 1
                 phases.append((duration, phase, node))
+    summary.append("Total " + " ".join(f"{k}={v}" for k, v in sorted(outcomes.items())))
     summary.append(f"Collected {actual.total()}/{len(expected)} in {time.monotonic()-start:.2f}s")
     summary.append(f"Started {executed.total()}/{len(expected)}")
     if executed != Counter(expected):
