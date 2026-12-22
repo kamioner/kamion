@@ -1,3 +1,11 @@
+## mistral-licencje-zasobow-s25 · Audyt licencji zasobów art-source + game/Assets (2026-12-22)
+
+- Audyt `tools/licenses/audit.py`: repo 6867 zasobów (6237 covered / 630 unverified — wszystkie w `research/`, poza zakresem / 0 suspicious). Zakres zadania `art-source` + `game/Assets`: 728 zasobów (458 tekstur, 212 audio, 56 modeli, 2 fonty), 0 unverified, ale **41 pokrytych wyłącznie przypadkowym catch-allem `art-source/`** (16 GLB landmarków z 2026-12-01, 24 GLB podlasie z 2026-12-15, `verge_tufts.png`).
+- Uzupełniono `docs/LICENSES.md` (nowa sekcja, 3 wiersze wzorcowe: `landmarks-hero-2026-12-01`, `podlasie-village-kit-2026-12-15`, `world-verge-tufts-shared-lib`) — tylko źródła udokumentowane w repo (REFERENCJE.md, generatory, meta/typology.json, commity); catch-all-only w zakresie: 41 → 0. Bez zmian ProjectSettings/HANDOVER, bez Unity.
+- Testy: budżety GIS 77/77 passed; `tools/licenses/tests` 117 passed, 2 failed — oba pre-existing (630 unverified w `research/`, dryf `LICENSES-ETAPY.md` vs `wave-offline-orto-s8-zambrow-*`).
+- Dowody: `artifacts/mistral-licencje-zasobow-s25/` (WYNIKI.md, audit-summary.json, audit-raw/po.json, tylko-catchall.txt) — worktree + kopia do głównego `artifacts/`.
+- NASTĘPNY KROK: `git merge --no-ff mistral-licencje-zasobow-s25` (lider); opcjonalnie osobne zadania na 630 unverified w `research/` i regenerację `LICENSES-ETAPY.md`.
+
 ## helium-przeglad-q9-kod-s25 · Niezależny przegląd kodu fali q9 (q9-10, q9-14, q9-16)
 
 - Przeczytano `CLAUDE.md`, `docs/owner/AGENT-RULES.md`, `docs/06_GRAFIKA_ANTI_AI_SLOP.md`, `docs/ktl-q10/01.md` (`B-01..B-09`) oraz raporty `codex-ktl-q10-plan-s25`, `codex-ktl-q9-10-s25`, `codex-ktl-q9-14-s25` i `task.md` z `codex-ktl-q9-16-s25`.

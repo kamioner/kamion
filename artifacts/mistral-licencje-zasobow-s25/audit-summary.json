@@ -1,0 +1,79 @@
+{
+  "task": "mistral-licencje-zasobow-s25",
+  "date_utc": "2026-12-22",
+  "audit_rule": "git ls-files, rozszerzenia zasobow, bez segmentow generated/_Generated (tools/licenses/audit.py)",
+  "repo_wide": {
+    "before": {
+      "total": 6867,
+      "covered": 6237,
+      "unverified": 630,
+      "suspicious": 0
+    },
+    "after": {
+      "total": 6867,
+      "covered": 6237,
+      "unverified": 630,
+      "suspicious": 0
+    },
+    "unverified_all_under_research": true
+  },
+  "in_scope_art_source_game": {
+    "total": 728,
+    "by_category": {
+      "texture/photo/hdri": 458,
+      "audio": 212,
+      "model": 56,
+      "font": 2
+    },
+    "unverified": 0,
+    "covered_only_by_catchall_before": [
+      "art-source/world/landmarks/goniadz_church/goniadz_church.glb",
+      "art-source/world/landmarks/grajewo_belfry/grajewo_belfry.glb",
+      "art-source/world/landmarks/grajewo_church/grajewo_church.glb",
+      "art-source/world/landmarks/grajewo_square/grajewo_square.glb",
+      "art-source/world/landmarks/korycin_belfry/korycin_belfry.glb",
+      "art-source/world/landmarks/korycin_church/korycin_church.glb",
+      "art-source/world/landmarks/radule_church/radule_church.glb",
+      "art-source/world/landmarks/suchowola_church/suchowola_church.glb",
+      "art-source/world/landmarks/suchowola_papal_arch/suchowola_papal_arch.glb",
+      "art-source/world/landmarks/suprasl_church/suprasl_church.glb",
+      "art-source/world/landmarks/suprasl_gate/suprasl_gate.glb",
+      "art-source/world/landmarks/suprasl_north/suprasl_north.glb",
+      "art-source/world/landmarks/suprasl_palace/suprasl_palace.glb",
+      "art-source/world/landmarks/suprasl_sw/suprasl_sw.glb",
+      "art-source/world/landmarks/suprasl_theologian/suprasl_theologian.glb",
+      "art-source/world/landmarks/suprasl_west/suprasl_west.glb",
+      "art-source/world/podlasie/kostka_loggia/kostka_loggia.glb",
+      "art-source/world/podlasie/kostka_loggia/kostka_loggia_lod1.glb",
+      "art-source/world/podlasie/kostka_suterena/kostka_suterena.glb",
+      "art-source/world/podlasie/kostka_suterena/kostka_suterena_lod1.glb",
+      "art-source/world/podlasie/kurpie_pine/kurpie_pine.glb",
+      "art-source/world/podlasie/kurpie_pine/kurpie_pine_lod1.glb",
+      "art-source/world/podlasie/narew_honey/narew_honey.glb",
+      "art-source/world/podlasie/narew_honey/narew_honey_lod1.glb",
+      "art-source/world/podlasie/pawilon_rog/pawilon_rog.glb",
+      "art-source/world/podlasie/pawilon_rog/pawilon_rog_lod1.glb",
+      "art-source/world/podlasie/plot_sztachetowy/plot_sztachetowy.glb",
+      "art-source/world/podlasie/plot_sztachetowy/plot_sztachetowy_lod1.glb",
+      "art-source/world/podlasie/remiza_dwa_stanowiska/remiza_dwa_stanowiska.glb",
+      "art-source/world/podlasie/remiza_dwa_stanowiska/remiza_dwa_stanowiska_lod1.glb",
+      "art-source/world/podlasie/soce_cherry/soce_cherry.glb",
+      "art-source/world/podlasie/soce_cherry/soce_cherry_lod1.glb",
+      "art-source/world/podlasie/stodola_cegla/stodola_cegla.glb",
+      "art-source/world/podlasie/stodola_cegla/stodola_cegla_lod1.glb",
+      "art-source/world/podlasie/stodola_deski/stodola_deski.glb",
+      "art-source/world/podlasie/stodola_deski/stodola_deski_lod1.glb",
+      "art-source/world/podlasie/wiata_beton/wiata_beton.glb",
+      "art-source/world/podlasie/wiata_beton/wiata_beton_lod1.glb",
+      "art-source/world/podlasie/wiata_drewno/wiata_drewno.glb",
+      "art-source/world/podlasie/wiata_drewno/wiata_drewno_lod1.glb",
+      "art-source/world/textures/verge_tufts.png"
+    ],
+    "covered_only_by_catchall_after": []
+  },
+  "new_entries": [
+    "landmarks-hero-2026-12-01",
+    "podlasie-village-kit-2026-12-15",
+    "world-verge-tufts-shared-lib"
+  ]
+}
