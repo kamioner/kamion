@@ -45,3 +45,15 @@ overrides:
     sources: [GUGiK-ortofoto-2025, OSM-w259815362]
     confidence: WORKING_VALUE
     verify: Ciągłość kostki i dojść do pomnika po imporcie fali 21.
+  - id: grajewo-dk65-zjazd-serwisowy
+    target: {edge: "w267333127:1848576221-2650425390"}
+    set: {turn_lanes: "through|none|right"}
+    reason: Przy n2650425390 jest tylko zjazd w prawo. Lewoskręt na w245292913 jest dalej, na n1848576255 za w260448132.
+    sources: [OSM-w259610510, OSM-w260448132, OSM-w245292913]
+    confidence: WORKING_VALUE
+  - id: grajewo-dk65-przesuniete-wloty
+    target: {edge: "w1162758542:1846170914-1846170836"}
+    set: {turn_lanes: "left|through"}
+    reason: Na n1846170836 odchodzi w lewo w173859475. Wlot z prawej w2665072731 jest za odcinkiem w1162758541.
+    sources: [OSM-w173859475, OSM-w1162758541, OSM-w260908345]
+    confidence: WORKING_VALUE
