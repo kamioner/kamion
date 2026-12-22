@@ -32,3 +32,20 @@ def test_grajewo_boundary(tile):
     incoming, start = boundary(tile + 1, axis, coordinate, 0)
     assert outgoing and outgoing == incoming
     assert end == pytest.approx(start, rel=0, abs=0.001)  # route export precision in metres
+
+
+def test_grajewo_turns_follow_chain_direction():
+    from roads import network
+
+    graph = json.loads((REGIONS / "dk65-grajewo-23/roads.graph.json").read_bytes())
+    net = network.load(graph, graph["bbox"][:2])
+    for eid, turns, forward in [
+        ("w1162758538:9530545077-1846170585", ["left", "through;right"], False),
+        ("w442591048:6853408019-6853408016", ["left", "through"], True),
+    ]:
+        chain = next(c for c in net.chains if eid in dict(c.edges))
+        assert dict(chain.edges)[eid]
+        sec = net.sections[eid]
+        assert (sec.turn_fwd if forward else sec.turn_bwd) == turns
+        assert (sec.lanes_fwd if forward else sec.lanes_bwd) == len(turns)
+        assert (sec.turn_bwd if forward else sec.turn_fwd) is None

@@ -450,6 +450,14 @@ def load(graph: dict, origin, overrides: list | None = None) -> Network:
     sec_index = {s.edge_id: i for i, s in enumerate(net.sec_list)}
     net.chains = build_chains(nodes, edges)
     for c in net.chains:
+        # Two-way lane_layout and junction arms use chain stationing. Each edge
+        # belongs to one chain. Keep lane order left-to-right within each trip.
+        # One-way travel is already encoded by c.dirn in prepare_chain.
+        for eid, reverse in c.edges:
+            sec = sections[eid]
+            if reverse and not sec.oneway:
+                sec.lanes_fwd, sec.lanes_bwd = sec.lanes_bwd, sec.lanes_fwd
+                sec.turn_fwd, sec.turn_bwd = sec.turn_bwd, sec.turn_fwd
         if any(eid in seam_stubs for eid, _ in c.edges):
             c.meta["seam_stub"] = True
         prepare_chain(c, net, sec_index)
