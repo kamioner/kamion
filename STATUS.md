@@ -9476,3 +9476,5 @@ Tykocin High Win64 z sondą, kontakt 4,480863 m/s, pierwszy impuls 17624,74 Ns. 
 Dalej pod heavy pwsh scripts/visual-qa.ps1 -Scene World_knyszyn-w_High -Tier High -Pc -BuildTarget Android -Lighting night -Cameras route-s1278
 Naprawiono X8000 dla _FAR_FACADE w podglądzie mobilnym D3D11. Wycinek nocny 327 → 0, clear/overcast po 0.
 Dalej pod heavy pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter ImportTests
+Odbiór TAK. Ponownie 26/26, VehicleContact 3/3. Win64 s1278 clear/overcast/night bez X8000. Raport artifacts/codex-siatki-integracja-s25/WYNIKI.md.
+Lider przed integracją wykonuje git diff 49cd6401ee...codex-siatki-integracja-s25 -- game tests
