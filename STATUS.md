@@ -9342,3 +9342,6 @@ Dalej: pwsh tests/ktl/Q10FixOffline.ps1
 
 Q10-01 | Zamrożone c4187a228c, offline 40/40, GIS + GUID 78/78. Odbiór Unity pozostaje UNVERIFIED.
 Dalej po imporcie: scripts/cli-jobs/wgpy.cmd -m pytest -q tests/ktl/test_q10fix.py
+
+helium-gis-awarie2-s25 | Krok 1: naprawiono nieaktualne testy i fixture D67 etap 3/6 (`szew-07-08.patch`), `test_wave_preflight`, `test_rail_0217` (dk19-sokolka-09/21 zbudowane, s8-zambrow-16..18 bez `generated/`). Wynik: 7/7 PASS (`test_d67_etap6.py` 5/5 PASS, `git apply --check szew-07-08.patch` exit 0).
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_effective_graph_readers.py
