@@ -159,7 +159,8 @@ namespace TileLab
                 lib.prototypes[i]=new WorldInstanceSet.Prototype { name=name,lods=new[]{mesh},
                     lodEndM=new[]{1000f},materialStart=new[]{offset+i},shadowLodMask=1 }; // WORKING_VALUE
             }
-            n=Q10ForestAttach(lib,n,ref href);
+            foreach (var step in Q10ForestAttachSteps(lib, n, href, (newN, newHref) => { n = newN; href = newHref; }))
+                yield return null;
             yield return null;
             Phase="Points";
             var runs=new List<PointRenderer.PointRun>();

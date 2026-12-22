@@ -18,6 +18,24 @@ namespace TileLab
         public const float SlopeEmbedM = 0.25f;
         public const float SlopeThreshold = 0.10f;
 
+        // verge_tufts.png layout (tools/worldgen/streetscape/verge_atlas.py):
+        //   v 0.00..0.25 = V_SHORT (8 cells, herbs <= 0.4 m)
+        //   v 0.25..0.50 = V_TALL  (8 cells, tall plants <= 1.1 m; cell 6 = mugwort bush)
+        //   v 0.50..1.00 = V_MAIZE (4 cells, fodder maize — NEVER use as forest shrubs)
+        public const float ShrubWidthM = 1.6f;
+        public const float ShrubHeightM = 1.35f;
+        public const float ShrubMaxScale = 1.24f;
+        public const float ShrubV0 = 0.25f, ShrubV1 = 0.50f;
+        public const int ShrubCols = 8, ShrubCol = 6;
+        public const float ShrubRoadPadM = 1.1f;
+
+        public const float TuftWidthM = 1.1f;
+        public const float TuftHeightM = 0.48f;
+        public const float TuftMaxScale = 1.19f;
+        public const float TuftV0 = 0.00f, TuftV1 = 0.25f;
+        public const int TuftCols = 8, TuftCol = 0;
+        public const float TuftRoadPadM = 0.7f;
+
         public static uint Mix(uint h)
         {
             unchecked
@@ -70,6 +88,42 @@ namespace TileLab
             if (raw > EdgeFarM + SpacingM) return raw;
             return Math.Max(0, raw - SpacingM);
         }
+
+        // Chebyshev distance (m) to nearest road texel, capped at EdgeFarM + SpacingM + 2.
+        // Prevents FillSpacing(r=3) from bridging narrow forest roads into fake deep interior.
+        public static int RoadEdgeM(bool[] road, int tx, int tz)
+        {
+            if (road == null || road.Length != Side * Side) throw new ArgumentException("road");
+            int best = EdgeFarM + SpacingM + 2;
+            if ((uint)tx >= Side || (uint)tz >= Side) return best;
+            if (road[tz * Side + tx]) return 0;
+            int maxR = EdgeFarM / 2;
+            for (int r = 1; r <= maxR; r++)
+            {
+                for (int dz = -r; dz <= r; dz++)
+                for (int dx = -r; dx <= r; dx++)
+                {
+                    if (Math.Abs(dx) != r && Math.Abs(dz) != r) continue;
+                    int x = tx + dx, z = tz + dz;
+                    if ((uint)x >= Side || (uint)z >= Side) continue;
+                    if (road[z * Side + x]) return r * 2;
+                }
+            }
+            return best;
+        }
+
+        public static int MarginWithRoadM(bool[] filled, bool[] road, int tx, int tz) =>
+            Math.Min(MarginM(filled, tx, tz), RoadEdgeM(road, tx, tz));
+
+        // Symmetric odd-metre jitter {-2, 0, +2} so texel centres never pick up a +1 m bias.
+        public static int JitterOdd(int baseOddM, uint hash, int shift) =>
+            Math.Clamp(baseOddM + (((int)((hash >> shift) % 3)) - 1) * 2, -1023, 1023);
+
+        public static int LayerKey(int localOddX, int localOddZ) =>
+            ((localOddZ + 1024) << 12) | ((localOddX + 1024) & 0xFFF);
+
+        public static bool IsPineName(string name) =>
+            name != null && name.StartsWith("tree_pine_", StringComparison.Ordinal);
 
         public static int EdgeDistanceM(bool[] occupied, int tx, int tz)
         {
