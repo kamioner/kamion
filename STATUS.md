@@ -9519,3 +9519,4 @@ Scalono main do codex-limity-predkosci-s25.
 Następny krok: Get-Content artifacts/codex-limity-predkosci-s25/world.py
 Kleeberga zbudowana w artifacts w 6572,6 s. QA 66 zgłoszeń. Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-limity-predkosci-s25
 107 testów GIS OK. Audyt 260 GLB i 16 nowych D-40. GPS 95 OK, 1 rozbieżność industrial-c. Następny krok: Get-Content artifacts/codex-limity-predkosci-s25/baseline.py
+KRTG v4 opisany i odtworzony po merge. Industrial-c identyczna różnica bajtu 15935 na main. Unity High clear/overcast UNVERIFIED. Następny krok lidera po integracji izolowanych danych: pwsh scripts/import-region.ps1 -Region bialystok-kleeberga -BuildTarget Win64
