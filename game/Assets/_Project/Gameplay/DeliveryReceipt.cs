@@ -6,7 +6,7 @@ namespace Game.Gameplay
     /// <summary>Settlement of one delivery at the time the ledger was read.</summary>
     public readonly struct DeliveryReceipt
     {
-        public enum Status { UnknownDelivery, Pending, Paid }
+        public enum Status { UnknownDelivery, Pending, Paid, Abandoned }
 
         // Capture at acceptance, before a delayed callback can observe a different profile.
         public readonly struct Acceptance
@@ -73,6 +73,7 @@ namespace Game.Gameplay
             DeliveryId = id;
             Payment = delivery?.Payment;
             State = delivery == null ? Status.UnknownDelivery
+                : delivery.IsAbandoned ? Status.Abandoned
                 : Payment.HasValue ? Status.Paid : Status.Pending;
         }
 

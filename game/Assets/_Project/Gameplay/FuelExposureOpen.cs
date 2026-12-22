@@ -26,9 +26,9 @@ namespace Game.Gameplay
             IReadOnlyList<FuelLedger.Receipt> receipts)
         {
             var costs = new Dictionary<Guid, decimal?>(deliveries.Count);
-            // Null w indeksie oznacza kurs rozliczony, także przy płatności 0 PLN.
+            // Null w indeksie oznacza kurs rozliczony lub porzucony, także przy płatności 0 PLN.
             foreach (var delivery in deliveries)
-                costs.Add(delivery.Id, delivery.Payment.HasValue ? (decimal?)null : 0m);
+                costs.Add(delivery.Id, delivery.Payment.HasValue || delivery.IsAbandoned ? (decimal?)null : 0m);
 
             foreach (var receipt in receipts)
             {
