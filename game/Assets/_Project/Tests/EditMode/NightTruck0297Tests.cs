@@ -1,10 +1,15 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using Game.Editor.Setup;
 using Game.Rendering;
+using Game.Vehicle.Runtime;
 using NUnit.Framework;
+using UnityEditor;
 using UnityEngine;
 using EditorTools = Game.Editor.Build.EditorTools;
+using Object = UnityEngine.Object;
 using P = Game.Vehicle.Runtime.LampPhotometry;
 
 namespace Game.Tests.EditMode
@@ -101,6 +106,136 @@ namespace Game.Tests.EditMode
             StringAssert.Contains("#pragma multi_compile_fragment _ _SHADOWS_SOFT", sh);
             StringAssert.Contains("_KamionCabSoftShadow < 0.5", sh);
             StringAssert.Contains("CabInstrumentSpill(", sh);
+        }
+
+        [Test]
+        public void HaloRegisterInLods_AddsToAllLods_WithoutNullsOrDuplicates()
+        {
+            var lod0 = new GameObject("Body_LOD0", typeof(MeshRenderer));
+            var haloGo = new GameObject("LampHalo", typeof(MeshRenderer));
+            try
+            {
+                var body = lod0.GetComponent<Renderer>();
+                var halo = haloGo.GetComponent<Renderer>();
+                var lods = new List<Renderer>[] { new List<Renderer> { body }, new List<Renderer>(), new List<Renderer>() };
+                TruckLampHaloBuilder.RegisterInLods(lods, new Renderer[] { halo, null, halo });
+                TruckLampHaloBuilder.RegisterInLods(lods, new Renderer[] { halo });
+                for (int i = 0; i < 3; i++)
+                    Assert.That(lods[i].Count(r => r == halo), Is.EqualTo(1), $"LOD{i} must list LampHalo once");
+                Assert.That(lods[0].Count(r => r == body), Is.EqualTo(1));
+
+                // Null list slots and null inputs are safely ignored.
+                TruckLampHaloBuilder.RegisterInLods(new List<Renderer>[] { null, lods[1] }, new Renderer[] { halo });
+                TruckLampHaloBuilder.RegisterInLods(null, new Renderer[] { halo });
+                TruckLampHaloBuilder.RegisterInLods(lods, null);
+                Assert.That(lods[1].Count(r => r == halo), Is.EqualTo(1));
+            }
+            finally
+            {
+                Object.DestroyImmediate(haloGo);
+                Object.DestroyImmediate(lod0);
+            }
+        }
+
+        [Test]
+        public void HaloInVehicleRigs_PresentInEveryActiveLod_OnLowMediumHigh()
+        {
+            var root = new GameObject("VehicleRigTest");
+            try
+            {
+                var lods = new List<Renderer>[3];
+                for (int i = 0; i < 3; i++)
+                {
+                    var go = new GameObject($"Body_LOD{i}", typeof(MeshRenderer));
+                    go.transform.SetParent(root.transform, false);
+                    lods[i] = new List<Renderer> { go.GetComponent<Renderer>() };
+                }
+                var haloGo = new GameObject("LampHalo", typeof(MeshRenderer));
+                haloGo.transform.SetParent(lods[0][0].transform, false);
+                var halo = haloGo.GetComponent<Renderer>();
+                TruckLampHaloBuilder.RegisterInLods(lods, new[] { halo });
+
+                var truckGroup = root.AddComponent<LODGroup>();
+                var truckRig = root.AddComponent<TruckVisualRig>();
+                truckRig.exteriorGroup = truckGroup;
+                truckRig.exteriorLods = lods.Select(l => new TruckVisualRig.RendererList { renderers = l.ToArray() }).ToArray();
+                for (int level = 0; level < 4; level++)
+                {
+                    truckRig.forceLevel = level;
+                    truckRig.Apply();
+                    Assert.IsTrue(halo.enabled, $"Truck LampHalo enabled on tier level {level}");
+                    foreach (var lod in truckGroup.GetLODs())
+                        Assert.That(Array.IndexOf(lod.renderers, halo), Is.GreaterThanOrEqualTo(0),
+                            $"Truck LOD level {lod.screenRelativeTransitionHeight} must include LampHalo on tier {level}");
+                }
+
+                var trailerRoot = new GameObject("TrailerRigTest");
+                try
+                {
+                    var tlods = new List<Renderer>[3];
+                    for (int i = 0; i < 3; i++)
+                    {
+                        var go = new GameObject($"Trl_LOD{i}", typeof(MeshRenderer));
+                        go.transform.SetParent(trailerRoot.transform, false);
+                        tlods[i] = new List<Renderer> { go.GetComponent<Renderer>() };
+                    }
+                    var thaloGo = new GameObject("LampHalo", typeof(MeshRenderer));
+                    thaloGo.transform.SetParent(tlods[0][0].transform, false);
+                    var thalo = thaloGo.GetComponent<Renderer>();
+                    TruckLampHaloBuilder.RegisterInLods(tlods, new[] { thalo });
+
+                    var trailerGroup = trailerRoot.AddComponent<LODGroup>();
+                    var trailerRig = trailerRoot.AddComponent<TrailerVisualRig>();
+                    trailerRig.group = trailerGroup;
+                    trailerRig.lods = tlods.Select(l => new TruckVisualRig.RendererList { renderers = l.ToArray() }).ToArray();
+                    for (int level = 0; level < 4; level++)
+                    {
+                        trailerRig.forceLevel = level;
+                        trailerRig.Apply();
+                        Assert.IsTrue(thalo.enabled, $"Trailer LampHalo enabled on tier level {level}");
+                        foreach (var lod in trailerGroup.GetLODs())
+                            Assert.That(Array.IndexOf(lod.renderers, thalo), Is.GreaterThanOrEqualTo(0),
+                                $"Trailer LOD level {lod.screenRelativeTransitionHeight} must include LampHalo on tier {level}");
+                    }
+                }
+                finally { Object.DestroyImmediate(trailerRoot); }
+            }
+            finally { Object.DestroyImmediate(root); }
+        }
+
+        [TestCase(TruckAssetBuilder.PrefabPath, true)]
+        [TestCase(TrailerAssetBuilder.PrefabPath, false)]
+        public void BuiltPrefab_LampHaloRenderers_AreRegisteredInExteriorLods(string prefabPath, bool isTruck)
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
+            if (prefab == null) Assert.Ignore($"Prefab not generated (outside git): {prefabPath}");
+            var halos = prefab.GetComponentsInChildren<MeshRenderer>(true)
+                .Where(r => r != null && r.name == "LampHalo").ToArray();
+            if (halos.Length == 0) Assert.Ignore($"Prefab {prefabPath} has no LampHalo renderers (rebuild prefab)");
+            if (isTruck)
+            {
+                var rig = prefab.GetComponent<TruckVisualRig>();
+                Assert.IsNotNull(rig);
+                for (int i = 0; i < 3; i++)
+                    foreach (var halo in halos)
+                        CollectionAssert.Contains(rig.exteriorLods[i].renderers, halo, $"{prefabPath}: LampHalo missing from exteriorLods[{i}]");
+                Assert.IsNotNull(rig.exteriorGroup);
+                foreach (var lod in rig.exteriorGroup.GetLODs())
+                    foreach (var halo in halos)
+                        CollectionAssert.Contains(lod.renderers, halo, $"{prefabPath}: LampHalo missing from exteriorGroup LOD {lod.screenRelativeTransitionHeight}");
+            }
+            else
+            {
+                var rig = prefab.GetComponent<TrailerVisualRig>();
+                Assert.IsNotNull(rig);
+                for (int i = 0; i < 3; i++)
+                    foreach (var halo in halos)
+                        CollectionAssert.Contains(rig.lods[i].renderers, halo, $"{prefabPath}: LampHalo missing from lods[{i}]");
+                Assert.IsNotNull(rig.group);
+                foreach (var lod in rig.group.GetLODs())
+                    foreach (var halo in halos)
+                        CollectionAssert.Contains(lod.renderers, halo, $"{prefabPath}: LampHalo missing from group LOD {lod.screenRelativeTransitionHeight}");
+            }
         }
     }
 }

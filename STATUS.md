@@ -1,3 +1,11 @@
+## helium-lampy-halo-s25 · Poświata lamp poza listami LOD (ZC05-A)
+
+- Sprawdzono `git log` i `potwierdzone.tsv` (ZC05-A = `POTWIERDZONE`, nikt nie naprawiał). Potwierdzono w kodzie: `TruckLampHaloBuilder.Attach` tworzy `LampHalo` jako dziecko renderera LOD0 po zapisaniu `rig.exteriorLods` (`TruckAssetBuilder.cs:1051`→`:1074`) i `rig.lods` (`TrailerAssetBuilder.cs:381`→`:431`); rigi przełączają i przekazują do `LODGroup` tylko listowane renderery, więc przy `cull` halo zostawało włączone.
+- Naprawiono najmniejszą zmianą: dodano przeładowanie `TruckLampHaloBuilder.Attach(..., out Renderer[] haloRenderers)` i `RegisterInLods(IList<Renderer>[], IEnumerable<Renderer>)` (rejestracja w LOD0..LOD2 bez duplikatów/`null`, zachowuje halo na `Medium`/`Low` zgodnie z ADR 0297 i wyłącza przy `cull`). `Attach` zostaje po `AddContactShadow` (margines `b.Expand(2f)`), po czym `rig.exteriorLods` / `rig.lods` są odświeżane i wołane `rig.Apply()`.
+- Testy: dodano 3 testy w `NightTruck0297Tests.cs` (`HaloRegisterInLods_AddsToAllLods_WithoutNullsOrDuplicates`, `HaloInVehicleRigs_PresentInEveryActiveLod_OnLowMediumHigh`, `BuiltPrefab_LampHaloRenderers_AreRegisteredInExteriorLods`). Próba offline C# (`dotnet run`, `net10.0`, `LangVersion=9.0`, `TreatWarningsAsErrors=true`): `OFFLINE_PROBE_PASS assertions=56`. GIS (`test_budget_0221`, `test_world_v31`, `test_hero_bridge`): `43 passed in 10.57s`. `test_typology_0238.py`, Unity EditMode, przebudowa prefabów i obraz w Unity: `UNVERIFIED` (bez Unity / zakaz długich zadań w tle).
+- Raport: `artifacts/helium-lampy-halo-s25/WYNIKI.md` (worktree + główne `artifacts/`).
+- NASTĘPNY KROK dla lidera: `git merge --no-ff helium-lampy-halo-s25`, potem w Unity (ze slotem `heavy`): przebudować prefaby (`TruckAssetBuilder.BuildBatch`, `TrailerAssetBuilder.BuildBatch`), uruchomić `NightTruck0297Tests` i `visual-qa` (noc, High/Low, dystans/cull).
+
 ## mistral-potwierdz-mapa-s25 · Potwierdzenie ustaleń Groka (kafle + generator) — TYLKO ODCZYT
 
 - Weryfikacja 59 wierszy P1/P2 z `artifacts/grok-{zk,zp,zw}-*-s25/USTALENIA.tsv` przeciw main @ 731fad767e (worktree == main poza 4 plikami testów Q10). Bez Unity, bez build_world, bez zmian kodu/danych.
