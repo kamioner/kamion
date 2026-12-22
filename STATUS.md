@@ -1,3 +1,10 @@
+## mistral-testy-pozorne-s25 · Audyt testów bez realnej asercji (audyt Astry pkt 17)
+
+- Skan `game/Assets/_Project/Tests`, `tools/**/Tests`, `tests/**` (heurystyka per-metoda + ręczna weryfikacja każdego trafienia). Tabela potwierdzonych słabych testów: `artifacts/mistral-testy-pozorne-s25/audit/TABELA.md` (14 pozycji NO_ASSERT/ONLY_PASS + lista skipów ukrywających brak danych).
+- Główne trafienia: `BusLimiterTests.cs:89` (Assert.Pass — pkt 17 audytu, dźwięk), `TouchSteeringTests.cs:78,90` (diagnostyki tylko do logu, jazda), `LampPhotometryTests.cs:103`, `Stage2CaptureTests.cs:181` (jackknife bez asercji), `test_g11_194.py:45` (kotwica grafu bez asercji), `test_fab_processor.py:230`.
+- Wniosek: zapis (save) ma realne asercje (S24*, Wave26*, loop-runner) — najsłabsze miejsca to diagnostyki print-only i capture-only.
+- NASTĘPNY KROK: fix top 10 + dowód próbą z celowym błędem na sufitach dotnet/pytest: `dotnet test tools/physics-runner/PhysicsRunner.sln -c Release` oraz `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_g11_194.py tests/audio` (cwd = ten worktree).
+
 ## grok-sterownik-ronda-s25 · Zjazd automatu na rondzie dw678-01
 
 - Analiza bez Unity. Zjazd `drive6` **8,196 m** na rondzie Działkowa to sterownik testowy (`PathFollower`, dojazd **22,72 km/h**, `MinLookAhead=5`): w t=571 ciągnik **22,86 m** od środka, postój **33,02 m** od środka, naczepa **48,84°** od ciągnika. GPS `NavTrip` `etap2-powrot` leży na osi pierścienia (mediana **24,97 m**, `radius_gen` **24,95**). `drive8` przy **9 km/h**: max `cross` **0,463 m**. Pozostałe ronda czynnych ofert: NavTrip strict 5/5; punkty „wewnątrz” okręgu to wiadukty, tunele albo dolna Paderewskiego. `drive9` stanął na `dw669-wiadukt` **533,72 m** od najbliższego ronda. Przejazd gracza: `UNVERIFIED`. Raport: `artifacts/grok-sterownik-ronda-s25/WYNIKI.md`.
