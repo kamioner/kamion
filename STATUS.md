@@ -9432,3 +9432,15 @@ Zweryfikowano katalog, zapisy, KTL, rozmiar i ścieżkę publikacji. Spisano ust
 Następnie `git diff --check HEAD~1 HEAD` i kontrola raportu.
 Audyt zakończony. 18 ustaleń, 5 pozytywów, 10 kroków. Bez zmian gry.
 Następnie lider może odczytać raport poleceniem `git show codex-audyt-astra-s25:artifacts/codex-audyt-astra-s25/WYNIKI.md`.
+
+### helium-dziury-kolizji-s25
+Baza 4b7fafc649. Dodano szybką kontrolę offline `tests/gis/route_asphalt.py` (próbkowanie co 1 m osi GPS `C`, śladów kół `L/R` oraz naczepy `TL/TR` po `road_collision`/`terrain_lod2` przez `shapely.STRtree`, z wykrywaniem dziur w asfalcie i detrendowanych uskoków).
+Dowód w646816248 (`dw669-wiadukt`): wykryto przerwę C=17,0 m (L=16,0 m, R=19,0 m; s=4..22 m), spadek -0,426 m / próg +0,788 m, werdykt `TAK`; dodatkowo na tym samym klastrze 3 skrzyżowań (`n6076046100/101/145`) znaleziono `w967906969` i `w646816246` (wyjazd `etap2-tam`).
+Pozostałe 8 ofert (`etap3..6`): 0 zbudowanych `world/chunk_*.low.glb` -> `UNVERIFIED` (`etap3-tam/powrot` dodatkowo brak `pickupX/Y` lub `goalX/Y` na `dk65-grajewo-04`).
+Następnie: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_route_corridor.py` (po dodaniu testu i zakończeniu skanów ofert oraz 83 kafli).
+
+helium-dziury-kolizji-s25 | Poprawiono inicjalizację `prev_eff` pod wiaduktami (`route_asphalt.py` — `dk65-01`: 39→33, fałszywe `-6,19 m` na `w1151531618/19` usunięte) i ignorowanie wiszącego nawisu kół poza siatką na ukośnych szwach. Dołączono testy `test_route_has_no_blocking_asphalt_gaps` i `test_asphalt_checker_detects_synthetic_gap_and_ignores_overpass` do `tests/gis/test_route_corridor.py` (5/5 passed w 21,19 s). Przebadano 5 czynnych ofert (107,1 km, dojazdy do ramp 0,09–0,89 m).
+Następnie: dokończyć skan 83 kafli (`task-232`) i 4 testy budżetowe (`task-251`), wygenerować `WYNIKI.md` i `tabela_dziur.csv`, skopiować do `C:\Users\matma\Documents\Claude\kamion\artifacts\helium-dziury-kolizji-s25\`.
+
+helium-dziury-kolizji-s25 | GOTOWE. Przebadano 5 czynnych ofert (107,1 km, dojazdy 0,09–0,89 m), 8 pozostałych ofert (0 GLB -> UNVERIFIED) i 83 zbudowane kafle (4446 odcinków, 477,76 km). Wykryto w646816248 (`C=17,0 m`, max `19,0 m`, `TAK`) + `w967906969`/`w646816246` na tym samym klastrze, uskoki na asfalcie `bialystok-porosly w825762754` (+0,39..0,61 m) i `dk8-s8-jeroniki w305447699` (+0,18..0,23 m), oraz na głównych drogach po deduplikacji: 380 zdarzeń `TAK` na osi `C` (klasa `w646816248` nie-link/nie-rondo, systemowe przesunięcia `*_link`, ronda/grass). `test_route_corridor.py`: 5 passed (21,19 s); budżety: 77 passed (140,30 s). Bez Unity, bez zmian danych/generatora/ProjectSettings/HANDOVER.md. Raport: `artifacts/helium-dziury-kolizji-s25/WYNIKI.md` i `tabela_dziur.csv` (skopiowane też do `C:\Users\matma\Documents\Claude\kamion\artifacts\helium-dziury-kolizji-s25\`).
+Dalej (lider): `git merge --no-ff helium-dziury-kolizji-s25`
