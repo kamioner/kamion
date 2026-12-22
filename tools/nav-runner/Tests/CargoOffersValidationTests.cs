@@ -286,5 +286,65 @@ namespace NavRunner.Tests
             trip.SetCurrent("s8-11");
             Assert.Equal(19, trip.Current);
         }
+
+        [Theory]
+        [InlineData("etap6-tam")]
+        [InlineData("etap6-powrot")]
+        public void Etap6ConnectedGatesPassStrictAStarButStayUnaccepted(string id)
+        {
+            var job = LoadCatalog().trips.Single(t => t.id == id);
+            var anchors = LoadAnchors();
+            Assert.False(job.surveyAccepted);
+            Assert.True(job.pickupX > 0 && job.pickupY > 0 && job.goalX > 0 && job.goalY > 0);
+
+            var a0 = anchors[job.tiles[0]];
+            var start = new Vector2((float)(job.pickupX - a0.ax), (float)(job.pickupY - a0.ay));
+            var g0 = RouteGraph.Load(job.tiles[0]);
+            g0.Snap(start, 500f, out _, out _, out float snapStart, truckOnly: false);
+            Assert.True(snapStart <= RoutePlanner.SnapStartM, $"{id}: snapStart={snapStart:F2} m > {RoutePlanner.SnapStartM} m");
+
+            var trip = new NavTrip(job, tile => (true, anchors[tile].ax, anchors[tile].ay), strict: true);
+            Assert.False(trip.Failed, trip.FailReason);
+            var limits = TruckLimits.Default;
+            limits.WeightCt = 3850;
+            trip.Truck = limits;
+            trip.SetCurrent(job.tiles[0]);
+            bool done = false;
+            for (int i = 0; i < job.tiles.Length + 2 && !done; i++)
+                done = trip.StepPlan(start, float.NaN);
+            Assert.True(done && !trip.Failed, trip.FailReason);
+            Assert.Equal(job.tiles.Length, trip.Compose(a0.ax, a0.ay));
+            Assert.Equal(0, trip.RelaxedCount);
+            Assert.InRange(trip.Combined.Length, 9100.0, 9250.0);
+        }
+
+        [Fact]
+        public void Etap4PowrotUsesWestboundSeamAndStaysUnaccepted()
+        {
+            var job = LoadCatalog().trips.Single(t => t.id == "etap4-powrot");
+            var anchors = LoadAnchors();
+            Assert.False(job.surveyAccepted);
+            var seam = job.joins.Single(j => j.from == "dw676-suprasl-03" && j.to == "dw676-suprasl-02");
+            Assert.Equal(783115.0, seam.x);
+            Assert.Equal(598895.085, seam.y);
+
+            // Diagnostic check with #1 report gate on dw676-suprasl-02 (kept unset in catalog: ŚREDNIA, surface=ground).
+            job.goalX = 782946.0;
+            job.goalY = 598788.0;
+            var a0 = anchors[job.tiles[0]];
+            var start = new Vector2((float)(job.pickupX - a0.ax), (float)(job.pickupY - a0.ay));
+            var trip = new NavTrip(job, tile => (true, anchors[tile].ax, anchors[tile].ay), strict: true);
+            var limits = TruckLimits.Default;
+            limits.WeightCt = 3850;
+            trip.Truck = limits;
+            trip.SetCurrent(job.tiles[0]);
+            bool done = false;
+            for (int i = 0; i < job.tiles.Length + 2 && !done; i++)
+                done = trip.StepPlan(start, float.NaN);
+            Assert.True(done && !trip.Failed, trip.FailReason);
+            Assert.Equal(job.tiles.Length, trip.Compose(a0.ax, a0.ay));
+            Assert.Equal(0, trip.RelaxedCount);
+            Assert.InRange(trip.Combined.Length, 8250.0, 8350.0);
+        }
     }
 }
