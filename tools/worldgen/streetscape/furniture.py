@@ -1071,6 +1071,30 @@ def junction_signs(pl, net, juncs, ctx_points, report, codes):
     report["junction_signs"] = cnt
 
 
+def zone_entries(net):
+    # At a junction require a non-zone approach. No entrances at dead ends or tile cuts.
+    outside = set()
+    for c in net.chains:
+        if c.meta.get("absorbed"):
+            continue
+        for node, i in ((c.node_a, 0), (c.node_b, -1)):
+            if net.sec_list[c.sec_idx[i]].highway != "living_street":
+                outside.add(node)
+    for c in net.chains:
+        if c.meta.get("absorbed") or c.roundabout:
+            continue
+        zone = np.array([net.sec_list[i].highway == "living_street" for i in c.sec_idx])
+        for dn, node in ((1, c.node_a), (-1, c.node_b)):
+            prev = node not in outside
+            for i in range(len(zone))[::dn]:
+                if zone[i] and not prev:
+                    start = max(c.line.s[i], c.t_a) if dn > 0 else min(c.line.s[i], c.length - c.t_b)
+                    s = start + dn * 3.0  # WORKING_VALUE setback from junction trim
+                    if c.t_a < s < c.length - c.t_b and zone[c.idx(s)] and c.dirn[c.idx(s)] * dn >= 0:
+                        yield c, dn, s
+                prev = zone[i]
+
+
 def speed_signs(pl, net, report, codes):
     n = 0
     for c in net.chains:
@@ -1091,6 +1115,8 @@ def speed_signs(pl, net, report, codes):
             if v is None:
                 v = sec.maxspeed
             # Authored speed fallbacks restore a statutory limit; they are not evidence of a posted B-33.
+            if sec.highway == "living_street" and v == 20:
+                continue
             if not v or int(v) == 50 or sec.maxspeed_src == "authored_override":
                 continue
             side = "R" if dn > 0 else "L"
@@ -1104,6 +1130,15 @@ def speed_signs(pl, net, report, codes):
                           road_cls=sec.cls)
             codes.add(code)
             n += 1
+    for c, dn, s in zone_entries(net):
+        kind, _, w, ext = side_surface_offset(c, "R" if dn > 0 else "L", s)
+        off = float(c.hw_at(s)) + (S.KERB_TOP_W + S.SIGN_LATERAL if kind != RURAL else ext + 0.5)
+        p = c.line.offset_point(s, -dn * off)
+        t, _ = c.line.frame(s)
+        sign_assembly(pl, p, -t * dn, ["D-40"], f"rule:zone:{c.id}:{s}", sidewalk=w > 0.5,
+                      road_cls=c.section(s, net.sec_list).cls)
+        codes.add("D-40")
+        n += 1
     report["speed_signs"] = n
 
 

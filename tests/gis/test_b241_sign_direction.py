@@ -59,3 +59,25 @@ def test_signs_follow_gps(monkeypatch, ways, oneway, source, expected):
         assert np.dot(p - pts[0], [tangent[1], -tangent[0]]) > 0
         assert np.dot(p - pts[0], tangent) == pytest.approx(furniture.S.SPEED_SIGN_AFTER_JUNCTION)
         assert codes == [f"B-33_{speed}"]
+
+def test_directional_krtg_round_trip():
+    for oneway, expected in (("no", (90, 70)), ("-1", (70, 90))):
+        graph = graph_of([(False, "90", "70")], oneway)
+        result = gps.parse(gps.serialize(gps.build(graph, (0, 0), [])))
+        assert result["version"] == 4
+        assert result["edges"][0]["speeds"] == expected
+
+
+def test_zone_only_at_entry(monkeypatch):
+    graph = graph_of([(False, None, None)] * 3)
+    for e in graph["edges"][1:]:
+        e["attrs"] = roadgraph.edge_attrs({"highway": "living_street"}, 120)
+        assert e["attrs"]["maxspeed"]["v"] == 20
+    edges = gps.parse(gps.serialize(gps.build(graph, (0, 0), [])))["edges"]
+    assert edges[1]["speeds"] == (20, 20)
+    monkeypatch.setattr(furniture, "side_surface_offset", lambda *_: ("rural", 0, 0, 0))
+    plates = []
+    monkeypatch.setattr(furniture, "sign_assembly", lambda _, p, t, codes, *a, **kw: plates.extend(codes))
+    furniture.speed_signs(None, network.load(graph, (0, 0)), {}, set())
+    assert plates.count("D-40") == 1
+    assert "B-33_20" not in plates

@@ -108,3 +108,15 @@ def test_lipowa_explicit_default_and_missing_are_distinct():
     partial = roadgraph.edge_attrs(tags | {"maxspeed:forward": "70"}, 100)
     assert speed(partial, "forward") == (70, "osm")
     assert speed(partial, "backward") == (50, "default")
+
+def test_node_signs_bound_speed():
+    roads = gpd.GeoDataFrame([dict(highway="residential", osm_id=1, node_ids=[1, 2, 3, 4], service=None,
+                                   geometry=LineString([(x, 0) for x in range(4)]))])
+    points = gpd.GeoDataFrame([dict(osm_id=i, kind="traffic_sign=maxspeed", traffic_sign="maxspeed",
+                                    maxspeed="40", direction=d, geometry=None)
+                               for i, d in [(2, "forward"), (3, "backward")]])
+    graph = roadgraph.build(roads, points, (-1, -1, 4, 1))
+    assert [e["attrs"]["maxspeed"]["v"] for e in graph["edges"]] == [50, 40, 50]
+    single = roadgraph.build(roads, points.iloc[:1], (-1, -1, 4, 1))["edges"][-1]["attrs"]
+    assert single["maxspeed:forward"]["v"] == 40
+    assert "maxspeed:backward" not in single
