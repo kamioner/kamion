@@ -945,16 +945,16 @@
     {
       "id": "etap4-tam",
       "stage": 4,
-      "label": "Materiały drzewne · punkt przy DW676 → zakład drzewny przy DW676",
+      "label": "Materiały drzewne · obiekt handlowo-magazynowy przy DW676 → zakład drzewny przy DW676",
       "cargoPreset": "Cargo24t",
       "surveyAccepted": false,
-      "pickupOsm": "w1470061759",
+      "pickupOsm": "w1123871319",
       "goalOsm": "w200039686",
+      "pickupX": 784100.0,
+      "pickupY": 599464.0,
       "goalX": 788760.0,
       "goalY": 602464.0,
       "tiles": [
-        "dw676-suprasl-02",
-        "dw676-suprasl-03",
         "dw676-suprasl-04",
         "dw676-suprasl-05",
         "dw676-suprasl-06",
@@ -962,20 +962,6 @@
       ],
       "goalTile": "dw676-suprasl-07",
       "joins": [
-        {
-          "from": "dw676-suprasl-02",
-          "to": "dw676-suprasl-03",
-          "side": "E",
-          "x": 783115.0,
-          "y": 598880.2484419264
-        },
-        {
-          "from": "dw676-suprasl-03",
-          "to": "dw676-suprasl-04",
-          "side": "N",
-          "x": 783745.4116421569,
-          "y": 599295.0
-        },
         {
           "from": "dw676-suprasl-04",
           "to": "dw676-suprasl-05",
@@ -998,27 +984,27 @@
           "y": 601343.0
         }
       ],
-      "_note": "UNVERIFIED: Podpięto wyłącznie rekomendowany #1 (WYSOKA) koniec dw676-suprasl-07: w200039686 (788760.0, 602464.0; snap 16,78 m do w200039683; nazwa fikcyjna). Start dw676-suprasl-02 bez zmiany (kandydat KUKO/BUBD ma pewność ŚREDNIA, surface=ground na w453372588). A* strict TruckLimits.Default: FAIL dw676-suprasl-03 (NoPath) — na szwie 02->03 (w518601635) node diff=0, dot=1,0, ale pt diff=(-0,083, 0,093) = 0,125 m > SameCut 0,05 m (oś jezdni w KRTG). Kafle w grze: 0/8 region_catalog, 3/8 tile_graph, 7/8 route.bytes. Nawrotka DW676, n3039326453 hgv=no, dok/yaw/próba fizyczna UNVERIFIED."
+      "_note": "UNVERIFIED: Przeniesiono początek z odrzuconego dw676-suprasl-02 (brak czystego placu, surface=ground, SameCut 02->03 0,125 m) na obiekt handlowo-magazynowy dw676-suprasl-04 (w1123871319, BDOT magazyn 968,7 m2 + PTZB 2828 m2, nazwa fikcyjna; brama przy utwardzonym zjeździe z DW676: 784100, 599464, orto N-34-107-B-c-3-3 2024-05-26). Koniec dw676-suprasl-07: w200039686 (788760, 602464). A* strict TruckLimits.Default (38,5 t, 11,5 t/oś): PASS 4/4 (5 867,87 m, snap 23,58/16,78 m, relaxed=0). Nieaktywne: kafle 0/8 region_catalog, 3/8 tile_graph, 7/8 route.bytes; nowy pas zjazdowy na orto 2024 nie jest jeszcze w roads.graph.json; n3039326453 hgv=no, dok/yaw/nośność/oznakowanie/próba fizyczna UNVERIFIED."
     },
     {
       "id": "etap4-powrot",
       "stage": 4,
-      "label": "Palety i tarcica · zakład drzewny przy DW676 → punkt przy DW676",
+      "label": "Palety i tarcica · zakład drzewny przy DW676 → obiekt handlowo-magazynowy przy DW676",
       "cargoPreset": "Cargo24t",
       "surveyAccepted": false,
       "pickupOsm": "w200039686",
-      "goalOsm": "w1470061759",
+      "goalOsm": "w1123871319",
       "pickupX": 788760.0,
       "pickupY": 602464.0,
+      "goalX": 784100.0,
+      "goalY": 599464.0,
       "tiles": [
         "dw676-suprasl-07",
         "dw676-suprasl-06",
         "dw676-suprasl-05",
-        "dw676-suprasl-04",
-        "dw676-suprasl-03",
-        "dw676-suprasl-02"
+        "dw676-suprasl-04"
       ],
-      "goalTile": "dw676-suprasl-02",
+      "goalTile": "dw676-suprasl-04",
       "joins": [
         {
           "from": "dw676-suprasl-07",
@@ -1040,23 +1026,9 @@
           "side": "W",
           "x": 785163.0,
           "y": 600123.6759308511
-        },
-        {
-          "from": "dw676-suprasl-04",
-          "to": "dw676-suprasl-03",
-          "side": "S",
-          "x": 783745.4116421569,
-          "y": 599295.0
-        },
-        {
-          "from": "dw676-suprasl-03",
-          "to": "dw676-suprasl-02",
-          "side": "W",
-          "x": 783115.0,
-          "y": 598895.085
         }
       ],
-      "_note": "UNVERIFIED: Podpięto rekomendowany #1 (WYSOKA) start dw676-suprasl-07: w200039686 (788760.0, 602464.0; snap 16,78 m; nazwa fikcyjna). Poprawiono szew 03->02 na jezdnię zachodnią w674080046 (783115.0, 598895.085 zamiast wschodniej 598880.248). Z punktem próbnym 02 (782946, 598788): A* strict TruckLimits.Default PASS 6/6 (8 299,95 m, snap 16,78/0,12 m). Cel dw676-suprasl-02 bez zmiany w JSON (pewność ŚREDNIA, surface=ground na w453372588). Kafle w grze: 0/8 region_catalog, 3/8 tile_graph, 7/8 route.bytes. Nawrotka DW676, n3039326453 hgv=no, dok/yaw/próba fizyczna UNVERIFIED."
+      "_note": "UNVERIFIED: Start dw676-suprasl-07: w200039686 (788760, 602464). Przeniesiono cel z odrzuconego dw676-suprasl-02 na obiekt handlowo-magazynowy dw676-suprasl-04 (w1123871319, BDOT magazyn 968,7 m2 + PTZB 2828 m2, nazwa fikcyjna; brama przy utwardzonym zjeździe z DW676: 784100, 599464, orto N-34-107-B-c-3-3 2024-05-26). A* strict TruckLimits.Default (38,5 t, 11,5 t/oś): PASS 4/4 (5 868,18 m, snap 16,78/23,58 m, relaxed=0). Nieaktywne: kafle 0/8 region_catalog, 3/8 tile_graph, 7/8 route.bytes; nowy pas zjazdowy na orto 2024 nie jest jeszcze w roads.graph.json; n3039326453 hgv=no, dok/yaw/nośność/oznakowanie/próba fizyczna UNVERIFIED."
     },
     {
       "id": "etap5-tam",
@@ -1068,8 +1040,8 @@
       "goalOsm": "w1246216306",
       "pickupX": 776287.25,
       "pickupY": 607048.5,
-      "goalX": 772626.75,
-      "goalY": 616221.25,
+      "goalX": 772580.0,
+      "goalY": 616258.0,
       "tiles": [
         "dk8-korycin-03",
         "dk8-korycin-04",
@@ -1132,7 +1104,7 @@
           "y": 616365.4
         }
       ],
-      "_note": "UNVERIFIED: Współrzędne bez zmiany — chroni kontrakt B-209 (tests/gis/test_b209_dock.py). Sonda A* strict TruckLimits.Default z bramą zachodnią w1246216306 (772560, 616218; snap 1,26 m) przechodzi 8/8 (11 696,40 m z bramą 03 / 11 699,17 m z bieżącym 03), ale dk8-korycin-03 ma pewność ŚREDNIA (brak hali), brak krawędzi service w grafie dk8-korycin-10, kafle w grze 0/17 region_catalog i tile_graph, 10/17 route.bytes. Dok/yaw/próba fizyczna UNVERIFIED."
+      "_note": "UNVERIFIED: Przesunięto cel w1246216306 ze starego punktu w środku placu (772626,75, 616221,25; 61,40 m od osi) na otwartą główną bramę NW (772580,0, 616258,0; 3,98 m od osi asfaltowej w151082706, 3,96 m w KRTG; orto GUGiK N-34-95-C-c-4-4 2024-05-28; szerokość wjazdu ~10 m). Uwaga: propozycja bramy W (772560, 616218) z raportu helium-place-ofert-s25 odrzucona (zablokowana stosem drewna). A* strict TruckLimits.Default: PASS 8/8, 11 654,53 m, relaxed=0. Nieaktywne: dk8-korycin-03 brak hali, brak krawędzi service w dk8-korycin-10, kafle 0/17 region_catalog i tile_graph, 10/17 route.bytes, dok/yaw/oznakowanie/próba fizyczna UNVERIFIED."
     },
     {
       "id": "etap5-powrot",
@@ -1142,8 +1114,8 @@
       "surveyAccepted": false,
       "pickupOsm": "w1246216306",
       "goalOsm": "n12544025166",
-      "pickupX": 772626.75,
-      "pickupY": 616221.25,
+      "pickupX": 772580.0,
+      "pickupY": 616258.0,
       "goalX": 776287.25,
       "goalY": 607048.5,
       "tiles": [
@@ -1208,7 +1180,7 @@
           "y": 607487.0
         }
       ],
-      "_note": "UNVERIFIED: StartOffRoad na dk8-korycin-10 (61,40 m > 60 m). Współrzędne bez zmiany — chroni kontrakt B-209 (tests/gis/test_b209_dock.py). Sonda A* strict TruckLimits.Default z bramą zachodnią w1246216306 (772560, 616218; snap 1,26 m) przechodzi 8/8 (11 696,40 m z bramą 03 / 11 699,17 m z bieżącym 03), ale dk8-korycin-03 ma pewność ŚREDNIA (brak hali), brak krawędzi service w grafie, kafle w grze 0/17 region_catalog i tile_graph, 10/17 route.bytes. Dok/yaw/próba fizyczna UNVERIFIED."
+      "_note": "UNVERIFIED: Przesunięto start w1246216306 ze starego punktu w środku placu (772626,75, 616221,25; 61,40 m -> StartOffRoad) na otwartą główną bramę NW (772580,0, 616258,0; 3,98 m od osi asfaltowej w151082706, 3,96 m w KRTG; orto GUGiK N-34-95-C-c-4-4 2024-05-28; szerokość wjazdu ~10 m). Uwaga: propozycja bramy W (772560, 616218) odrzucona (zablokowana stosem drewna). A* strict TruckLimits.Default: PASS 8/8, 11 654,53 m, relaxed=0. Nieaktywne: dk8-korycin-03 brak hali, brak krawędzi service w dk8-korycin-10, kafle 0/17 region_catalog i tile_graph, 10/17 route.bytes, dok/yaw/oznakowanie/próba fizyczna UNVERIFIED."
     },
     {
       "id": "etap6-tam",
