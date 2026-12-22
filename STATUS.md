@@ -9360,3 +9360,6 @@ Następnie: pwsh scripts/test.ps1 -Platform EditMode -Filter TreeImpostorImportT
 
 [codex-tekstury-wspolne-s25] Finalizacja SHA-256 na Mono i krótsza ścieżka Base64url. TreeImpostorImportTests OK.
 Następnie: pwsh artifacts/codex-tekstury-wspolne-s25/run.ps1 po
+
+[codex-tekstury-wspolne-s25] Import po zmianie OK 547,43 i 362,82 s.
+Następnie: pwsh artifacts/codex-tekstury-wspolne-s25/run.ps1 po build
