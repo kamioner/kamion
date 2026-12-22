@@ -9209,3 +9209,6 @@ Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typolo
 
 79 PASS w czterech zestawach budżetowych i test_podlasie_seams_s25, 4 PASS w nowym teście szwów. GIS 3/3, bez Unity i zapisów generated w repo.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_grajewo_corridor.py
+
+Q10 384f102872 • Q9-odbior exit=1 (limit), brak WYNIKI. Zweryfikowane B-01..09, zastrzeżenia 06c i 08 w docs/ktl-q10/01.md.
+Następnie: Get-Content docs/ktl-q10/01.md
