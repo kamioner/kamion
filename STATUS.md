@@ -9488,3 +9488,6 @@ Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-dz
 ## codex-dzwieki-cisza-s25
 High clear i overcast bez widocznej regresji, dowody i WYNIKI.md w artifacts/codex-dzwieki-cisza-s25
 Następny krok: git show f800ee3c19
+
+DW669 publikacja. HEAD i main 005032a2d4 zawierają 7ff9cddda3 i 3b82bf4d2c. Brak 2214016b22 i 3e3c209cbe w historii main. Odbiór3 bez WYNIKI, pracuję na kopii.
+Następny krok — git diff HEAD 3e3c209cbe -- game/Assets/_Project/Gameplay/DeliveryDockAdapter.cs
