@@ -141,3 +141,9 @@ pierścienia z pliku na r OSM 8,65 m; recenzja #169 P2-7). `test_knyszyn_route_g
 z override'u w grafie efektywnym albo próg dla krawędzi pierścienia).
 
 Czytniki szwów S25: tools/worldgen/bialystok_seams.py przebudowuje surowe krawędzie przed podziałem jezdni. scripts/export-bialystok-seams.py sprawdza jedynie obecność pliku grafu.
+
+### Czytniki grafu S25
+Surowe identyfikatory granic i węzłów z route_start.graph_nodes czyta scripts/audit-petla-s25.py.
+W tools/tilelab skrypty pack.py, inlets/check.py, quality/check.py, wires/plan.py i signs/prepare.py
+pracują na grafie knyszyn-w, a seam_qa/prepare.py również na podlaskie-057-111. Oba kafle są bez
+carriageway_split. Przy rozszerzeniu na kafle z rozdziałem trzeba zweryfikować odczyt geometrii.

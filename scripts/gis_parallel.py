@@ -63,6 +63,7 @@ def main():
         results = list(pool.map(worker, range(4)))
     actual = Counter()
     seconds = Counter()
+    executed = Counter()
     phases = []
     summary = []
     for i, (status, nodes) in enumerate(results):
@@ -78,12 +79,18 @@ def main():
             for line in timing.read_text().splitlines():
                 node, phase, duration = json.loads(line)
                 seconds[node.split("::")[0]] += duration
+                if phase == "setup":
+                    executed[node] += 1
                 phases.append((duration, phase, node))
     summary.append(f"Collected {actual.total()}/{len(expected)} in {time.monotonic()-start:.2f}s")
+    summary.append(f"Started {executed.total()}/{len(expected)}")
+    if executed != Counter(expected):
+        summary.append(f"Not started {Counter(expected)-executed}, extra starts {executed-Counter(expected)}")
+        code = 2
     if actual != Counter(expected):
         summary.append(f"Missing {Counter(expected)-actual}, extra {actual-Counter(expected)}")
         code = 2
-    elif all(status in (0, 1) for status, _ in results):
+    elif code < 2 and all(status in (0, 1) for status, _ in results):
         history.write_text(json.dumps(seconds, indent=2))
     summary.extend(f"{d:.2f}s {p} {n}" for d, p, n in sorted(phases, reverse=True)[:30])
     report = "\n".join(summary)
