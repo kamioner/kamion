@@ -1092,6 +1092,7 @@ namespace Game.World.Streaming
                     ReleaseKtl(t.root.gameObject);
                     Clear(t);
                     FailKtl(t, new InvalidDataException("Inactive KTL collision"));
+                    RefreshEdgesAround(i);
                     return;
                 }
                 if (t.ktl && !t.ktlValidated)
@@ -1869,7 +1870,8 @@ namespace Game.World.Streaming
                         ObserveKtlRead(t);
                         FailKtl(t, ex);
                     }
-                    return;
+                    if (!Publication.Available) return;
+                    continue;
                 }
                 LastLoadMs = (Time.realtimeSinceStartup - t.loadStart) * 1000f;
                 OnKtlReady(t, go);
