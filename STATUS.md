@@ -1,3 +1,8 @@
+## grok-trasa-etap2-tam-s25 · audyt trasy oferty etap2-tam
+
+- Plan 7/7, **11 030,3 m**. GPS na osi jezdni generatora (łącznice 0,001–0,004 m). KRTG vs OSM maxspeed: 0. Pod mostem `w220392586` nad DW678 kolizja Low: skrajnia min **5,423 m** (21 próbek), zestaw 4,00 m. Poprawek danych autorskich: **0**. Dziury kolizji pominięte. Raport: `artifacts/grok-trasa-etap2-tam-s25/WYNIKI.md`.
+- NASTĘPNY KROK dla lidera: `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\grok-trasa-etap2-tam-s25\WYNIKI.md`
+
 ## grok-trasa-etap2-tam-s25 · start audytu trasy oferty etap2-tam
 
 - Przeczytano `CLAUDE.md`, `docs/owner/AGENT-RULES.md`, `docs/06`, `cargo_trips.authored.json` (`etap2-tam`: `dw669-wiadukt` → `dw678-01..06`, 10,89 km), raport Astry (nie powtarzać) i `helium-dziury-kolizji-s25` (dziury kolizji pomijam). Gałąź `grok-trasa-etap2-tam-s25`, HEAD `79e2fd6ff3`, drzewo czyste. Bez Unity / `build_world` / `ProjectSettings/` / `HANDOVER.md`.
