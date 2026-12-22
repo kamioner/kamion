@@ -8,6 +8,44 @@ overrides:
         lower_osm_ways: [537416627, 228641543, 601364225]
         polygon_en: [[-270.87, 155.93], [-247.75, 136.99], [-225.11, 116.54], [-212.86, 104.59],
                      [-234.23, 83.53], [-245.38, 94.43], [-267.50, 114.41], [-289.70, 132.57]]
+  - id: dw669-wiadukt-magazyn-6076046100
+    target: {node: n6076046100}
+    reason: >-
+      WORKING_VALUE 2 m. Przy 3 m generator scala trzy węzły i gubi jezdnię
+      łącznika w646816248 na dojeździe do magazynu etap2-powrot.
+    confidence: low
+    verify: Przejazd z naczepą przez w646816248 w obu wariantach świata po regeneracji.
+    set: {curb_radius: 2.0}
+  - id: dw669-wiadukt-magazyn-6076046101
+    target: {node: n6076046101}
+    reason: >-
+      WORKING_VALUE 2 m. Przy 3 m generator scala trzy węzły i gubi jezdnię
+      łącznika w646816248 na dojeździe do magazynu etap2-powrot.
+    confidence: low
+    verify: Przejazd z naczepą przez w646816248 w obu wariantach świata po regeneracji.
+    set: {curb_radius: 2.0}
+  - id: dw669-wiadukt-magazyn-6076046145
+    target: {node: n6076046145}
+    reason: >-
+      WORKING_VALUE 2 m. Przy 3 m generator scala trzy węzły i gubi jezdnię
+      łącznika w646816248 na dojeździe do magazynu etap2-powrot.
+    confidence: low
+    verify: Przejazd z naczepą przez w646816248 w obu wariantach świata po regeneracji.
+    set: {curb_radius: 2.0}
+  - id: dw669-wiadukt-magazyn-brama
+    kind: open_sliding_gate
+    osm_way: 646816263
+    osm_node: 12625969946
+    # Słupki z końców collision_fence w chunk_4_5 Low, współrzędne EPSG:2180.
+    opening_epsg2180: [[776192.71, 589632.51], [776195.40, 589626.25]]
+    setback_m: 0.35
+    sources: ["OSM way 646816263, node 12625969946", "dw669-wiadukt Low, chunk_4_5"]
+    reason: >-
+      Wjazd do magazynu etap2-powrot. Zamknięte skrzydło przecina przejazd.
+      Pozycja otwarta po południowej stronie i odsunięcie to WORKING_VALUE.
+    confidence: medium
+    verify: Przejazd fizycznego zestawu w obu kierunkach po imporcie regionu.
+
   - id: wiadukt-palety-open-gate
     kind: open_sliding_gate
     osm_way: 220134982

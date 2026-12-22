@@ -295,7 +295,7 @@ namespace Game.Controls
 
 #if UNITY_5_3_OR_NEWER
         /// <summary>Default location: <c>Application.persistentDataPath/input_bindings.json</c>.</summary>
-        public static string DefaultPath => Path.Combine(UnityEngine.Application.persistentDataPath, FileName);
+        public static string DefaultPath => Path.Combine(Game.Core.GameDataPath.Root, FileName);
 #endif
 
         // ------------------------------------------------------------------ JSON string encoding

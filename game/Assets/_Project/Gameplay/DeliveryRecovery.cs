@@ -159,11 +159,12 @@ namespace Game.Gameplay
             if (result != Result.Invalid) return result;
             var directory = Path.GetDirectoryName(path);
             if (!Guid.TryParse(Path.GetFileName(directory), out var owner) || owner != profile ||
-                !File.Exists(Path.Combine(directory, "dispatch.active"))) return result;
+                (File.Exists(path) && !File.Exists(Path.Combine(directory, "dispatch.active")))) return result;
             // Never undo a writer between Accept and its first checkpoint. Re-read under its lock.
             using var guard = new FileStream(Path.Combine(directory, "dispatch.lock"),
                 FileMode.OpenOrCreate, FileAccess.Write, FileShare.None);
-            return InspectCore(profile, out point, out flow, out terms, true);
+            bool marked = File.Exists(Path.Combine(directory, "dispatch.active"));
+            return InspectCore(profile, out point, out flow, out terms, marked || !File.Exists(path));
         }
 
         Result InspectCore(Guid profile, out DriveCheckpoint point, out DeliveryFlow flow, out Binding terms, bool repair)
@@ -184,6 +185,11 @@ namespace Game.Gameplay
             {
                 while (last >= 0 && (entries[last].IsAbandoned || entries[last].Payment.HasValue)) last--;
                 if (last < 0) return Result.Missing;
+                if (repair && !File.Exists(Path.Combine(Path.GetDirectoryName(path), "dispatch.active")))
+                {
+                    ledger.AbandonPending();
+                    return Result.Missing;
+                }
                 if (!repair || last != entries.Count - 1) return Result.Invalid;
                 for (int i = 0; i < last; i++)
                     if (!entries[i].IsAbandoned && !entries[i].Payment.HasValue) return Result.Invalid;

@@ -24,7 +24,7 @@ namespace Game.Vehicle.Runtime
         public bool IsRecording => m_Csv != null;
         public string CurrentFile => m_Csv?.FilePath;
         public long RowsWritten => m_Csv != null ? m_Csv.RowsWritten : 0;
-        public static string TelemetryDirectory => Path.Combine(Application.persistentDataPath, "telemetry");
+        public static string TelemetryDirectory => Path.Combine(Game.Core.GameDataPath.Root, "telemetry");
         /// <summary>Distance along the scripted route (m) for the route_s column; NaN-free 0 when not driving a route.</summary>
         public Func<float> RouteProgress;
 

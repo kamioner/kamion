@@ -105,7 +105,7 @@ namespace Game.Gameplay
         IEnumerator Run()
         {
             var a = m_Args;
-            string dir = G3PoseCapture.ResolveOutputDir(Application.persistentDataPath, a.RunId, a.OutDir, Application.isMobilePlatform);
+            string dir = G3PoseCapture.ResolveOutputDir(Game.Core.GameDataPath.Root, a.RunId, a.OutDir, Application.isMobilePlatform);
             var man = new Manifest
             {
                 run = a.RunId, scene = m_Scene, build = BuildInfo.Current != null ? BuildInfo.Current.ShortLabel : "?",

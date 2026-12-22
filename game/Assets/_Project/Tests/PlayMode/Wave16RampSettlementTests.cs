@@ -52,7 +52,7 @@ namespace Game.Tests
             Physics.SyncTransforms();
             truck.Model.InitParking(true);
             truck.Input = new DriverInput { ParkingBrake = true };
-            path = Path.Combine(Application.temporaryCachePath, Guid.NewGuid() + ".bin");
+            path = Path.Combine(Path.GetTempPath(), Guid.NewGuid() + ".bin");
 
             ledger = new DeliveryLedger(path);
             offers = new OfferAcceptance(ledger, 100m);

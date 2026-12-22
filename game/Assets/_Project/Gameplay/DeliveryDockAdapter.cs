@@ -19,7 +19,7 @@ namespace Game.Gameplay
         RampSettlement settlement;
         DeliveryReceiptView view;
         Footprint dock;
-        string region, key, gateId;
+        string region, key, gateId, courseLabel;
         bool approaching;
         int lastHour, lastMetres;
         string lastCorrection;
@@ -74,17 +74,18 @@ namespace Game.Gameplay
             var last = entries[entries.Count - 1];
             if (flow != null && (last.Id != flow.DeliveryId || last.DefinitionId != flow.DefinitionId)) return;
             var receipt = DeliveryReceipt.Find(snapshot, last.Id);
+            if (accepted == null || (receipt.State == DeliveryReceipt.Status.Paid && accepted.id != last.DefinitionId))
+            {
+                var asset = Resources.Load<TextAsset>("Nav/cargo_trips.authored");
+                accepted = asset ? JsonUtility.FromJson<NavTripsData>(asset.text)?.Find(last.DefinitionId) : null;
+            }
+            courseLabel = accepted?.label;
             if (receipt.State == DeliveryReceipt.Status.Paid)
             {
                 Show(receipt);
                 return;
             }
             if (flow == null || receipt.State != DeliveryReceipt.Status.Pending) return;
-            if (accepted == null)
-            {
-                var asset = Resources.Load<TextAsset>("Nav/cargo_trips.authored");
-                if (asset != null) accepted = JsonUtility.FromJson<NavTripsData>(asset.text)?.Find(flow.DefinitionId);
-            }
             if (accepted == null || accepted.id != flow.DefinitionId || !accepted.surveyAccepted ||
                 !accepted.dockYawMeasured ||
                 accepted.cargoPreset != navigation.Offers.CargoPreset ||
@@ -232,6 +233,6 @@ namespace Game.Gameplay
 
         void Show(DeliveryReceipt receipt) =>
             (view ??= new DeliveryReceiptView(Confirm)).ShowPaid(receipt.DeliveryId,
-                receipt.Payment.Value, profile.Balance);
+                receipt.Payment.Value, profile.Balance, courseLabel);
     }
 }

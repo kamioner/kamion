@@ -26,7 +26,7 @@ namespace Game.UI.Settings
         static bool s_DisplayApplied;
         static PcSettingsLoadReport.Origin s_LoadedFrom = PcSettingsLoadReport.Origin.Defaults;
 
-        public static PcSettingsStore Store => s_Store ??= new PcSettingsStore(Application.persistentDataPath, new PlayerPrefsLegacySource());
+        public static PcSettingsStore Store => s_Store ??= new PcSettingsStore(Game.Core.GameDataPath.Root, new PlayerPrefsLegacySource());
 
         /// <summary>The applied (= saved) settings; loaded on first access.</summary>
         public static PcSettingsData Current

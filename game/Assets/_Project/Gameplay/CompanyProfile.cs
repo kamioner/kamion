@@ -70,12 +70,51 @@ namespace Game.Gameplay
             public CompanyProfile ResolveForDispatch()
             {
                 if (Active != null) return Active;
-                // Never guess ownership of a root ledger or silently replace a lost selection.
-                var legacy = Path.Combine(Path.GetDirectoryName(root), "deliveries.bin");
-                if (File.Exists(legacy) || File.Exists(legacy + ".bak") ||
-                    Directory.GetDirectories(root).Length != 0 || File.Exists(Selection))
+                using var guard = new FileStream(Path.Combine(root, "bootstrap.lock"),
+                    FileMode.OpenOrCreate, FileAccess.Write, FileShare.None);
+                if (File.Exists(Selection)) throw new InvalidDataException("Reopen the store.");
+                string journal = Path.Combine(root, "bootstrap.id");
+                var folders = Directory.GetDirectories(root);
+                if (!File.Exists(journal) && folders.Length != 0)
                     throw new InvalidDataException("Select a company before dispatch.");
-                return Create("Moja firma");
+                var legacy = Path.Combine(Path.GetDirectoryName(root), "deliveries.bin");
+                bool migrate = File.Exists(legacy);
+                if (!migrate && !File.Exists(journal) && File.Exists(legacy + ".bak"))
+                    throw new InvalidDataException("Check the legacy backup.");
+                if (migrate)
+                {
+                    using var reader = new BinaryReader(File.OpenRead(legacy));
+                    if (reader.BaseStream.Length < sizeof(int) || reader.ReadInt32() != 1)
+                        throw new InvalidDataException("Expected a v1 ledger.");
+                }
+
+                if (migrate) DeliveryLedger.ReadFile(legacy);
+
+                // Publish the selection only after the ledger is ready. A retry uses the same folder.
+                if (!File.Exists(journal))
+                    File.WriteAllText(journal, Guid.NewGuid().ToString("N"));
+                var id = Guid.ParseExact(File.ReadAllText(journal), "N");
+                var directory = Folder(id);
+                foreach (var existing in folders)
+                    if (existing != directory) throw new InvalidDataException("Unexpected company.");
+                Directory.CreateDirectory(directory);
+                File.WriteAllText(Path.Combine(directory, NameFile), "Moja firma");
+                var source = Path.Combine(directory, "deliveries.v1.original");
+                if (migrate) File.Move(legacy, source);
+                if (File.Exists(source))
+                {
+                    var snapshot = DeliveryLedger.ReadFile(source);
+                    bool keep = snapshot.Balance != 0m;
+                    foreach (var item in snapshot.Deliveries) keep |= item.Payment.HasValue;
+                    if (keep)
+                    {
+                        File.Copy(source, Path.Combine(directory, "deliveries.bin"), true);
+                        Open(id).Ledger.AbandonPending();
+                    }
+                }
+                var result = SwitchTo(id);
+                File.Delete(journal);
+                return result;
             }
 
             internal bool TryDispatch(CompanyProfile scanned, string definitionId, decimal opening, out Guid id)
@@ -120,7 +159,7 @@ namespace Game.Gameplay
                 return profile.Ledger.ConfirmUnload(acceptance.DeliveryId, payment);
             }
 
-            public Store() : this(Application.persistentDataPath, EconomySettings.Load()) { }
+            public Store() : this(Game.Core.GameDataPath.Root, EconomySettings.Load()) { }
 
             public Store(string saveRoot, EconomySettings settings)
             {
