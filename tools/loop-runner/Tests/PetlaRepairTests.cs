@@ -41,8 +41,10 @@ public sealed class PetlaRepairTests : IDisposable
         Assert.Equal(DeliveryReceipt.Status.Paid, DeliveryReceipt.Find(snap, paidId).State);
     }
 
-    [Fact]
-    public void AbandonPromotesRecoveryAndAllowsNextDelivery()
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void AbandonPromotesRecoveryAndAllowsNextDelivery(bool rewrite)
     {
         var first = Ledger.Accept("dw669-palety", 0m);
         var flow = new DeliveryFlow(first, "dw669-palety");
@@ -65,7 +67,7 @@ public sealed class PetlaRepairTests : IDisposable
         Assert.Equal(DeliveryFlow.Stage.Abandoned, promoted.Current);
 
         // Save the abandoned state, then accept and settle a follow-up delivery.
-        Assert.Equal(Gate.Allowed, Recovery.AutoSave(point, promoted, terms));
+        if (rewrite) Assert.Equal(Gate.Allowed, Recovery.AutoSave(point, promoted, terms));
         var second = Ledger.Accept("etap2-tam", 0m);
         var nextFlow = new DeliveryFlow(second, "etap2-tam");
         point.tripId = second.ToString("N");

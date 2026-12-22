@@ -165,6 +165,9 @@ namespace Game.World.Streaming
             public LoadCommitments.Read read;
             public bool ktl;
             public bool ktlFailed;
+            public string ktlFailureReason;
+            public int ktlTransientAttempts;
+            public float ktlRetryAt;
             public int ktlRegisteredFrame;
             public bool ktlActivateRoot;
             public bool ktlValidated;
@@ -889,6 +892,11 @@ namespace Game.World.Streaming
             }
             if (KtlTileAvailable(region))
             {
+                if (t.ktlTransientAttempts > 0 && Time.realtimeSinceStartup < t.ktlRetryAt)
+                {
+                    Policy.SetState(t.index, TileState.Unloaded);
+                    return;
+                }
                 StartKtlLoad(t, region);
                 return;
             }
@@ -979,18 +987,21 @@ namespace Game.World.Streaming
             Debug.Log($"[STREAM] load {t.sceneName} (resident {Policy.ResidentCount()} tiles)");
         }
 
-        void MarkMissing(int tile, bool transient = false)
+        void MarkMissing(int tile, bool transient = false, bool keepAvailable = false)
         {
             FinishTrace(m_Tiles[tile], LoadPhaseTrace.Outcome.Failed);
             CompleteDemand(tile, false);
             // Never asked again: the policy skips unavailable tiles; the seam with it stays closed.
             Policy.SetState(tile, TileState.Unloaded);
             var t = m_Tiles[tile];
-            if (transient && t.owner != null)
+            if (transient && (t.owner != null || keepAvailable))
             {
-                t.owner.Finish(t.read, TileRetryGate.Outcome.TransientReadError);
-                t.owner = null;
-                t.read = null;
+                if (t.owner != null)
+                {
+                    t.owner.Finish(t.read, TileRetryGate.Outcome.TransientReadError);
+                    t.owner = null;
+                    t.read = null;
+                }
                 return;
             }
             t.ReleaseRead();
@@ -1092,6 +1103,7 @@ namespace Game.World.Streaming
                     ReleaseKtl(t.root.gameObject);
                     Clear(t);
                     FailKtl(t, new InvalidDataException("Inactive KTL collision"));
+                    RefreshEdgesAround(i);
                     return;
                 }
                 if (t.ktl && !t.ktlValidated)
@@ -1103,7 +1115,15 @@ namespace Game.World.Streaming
                 if (t.instances != null) t.instances.enabled = true;
                 Physics.SyncTransforms();
                 Policy.SetState(i, TileState.Ready);
-                if (t.ktl) KtlReadyTime?.Invoke(Graph.Tiles[i].id, (Time.realtimeSinceStartupAsDouble-t.loadStart)*1000);
+                if (t.ktl)
+                {
+                    t.ktlTransientAttempts = 0;
+                    t.ktlRetryAt = 0f;
+                    t.ktlFailureReason = null;
+                    t.ktlFailed = false;
+                    LogKtlActivated(i);
+                    KtlReadyTime?.Invoke(Graph.Tiles[i].id, (Time.realtimeSinceStartupAsDouble-t.loadStart)*1000);
+                }
                 t.owner?.Finish(t.read, TileRetryGate.Outcome.Success);
                 CompleteDemand(i, true);
                 LastActivationMs = (Time.realtimeSinceStartup - t.activateStart) * 1000f;
@@ -1145,6 +1165,9 @@ namespace Game.World.Streaming
                 ObserveKtlRead(t);
                 t.ktl = false;
                 t.ktlFailed = false;
+                t.ktlFailureReason = null;
+                t.ktlTransientAttempts = 0;
+                t.ktlRetryAt = 0f;
                 Clear(t);
                 PushFarRects();
                 Policy.SetState(i, TileState.Unloaded);
@@ -1684,10 +1707,18 @@ namespace Game.World.Streaming
 #if !UNITY_EDITOR
                 if (s_KtlLaunch.Value)
                 {
-                    try { s_KtlPackage = TileLab.KtlPackage.Open(KtlDirectory()); }
+                    string dir = KtlDirectory();
+                    try
+                    {
+                        s_KtlPackage = TileLab.KtlPackage.Open(dir);
+                        var sampleIds = s_KtlPackage.TileIds(16);
+                        string suffix = s_KtlPackage.Count > sampleIds.Length ? $", ... (+{s_KtlPackage.Count - sampleIds.Length} more)" : "";
+                        Debug.Log($"[STREAM] KTL enabled dir={dir} manifest={s_KtlPackage.Count} tiles=[{string.Join(", ", sampleIds)}{suffix}]");
+                    }
                     catch (System.Exception ex)
                     {
                         s_KtlLaunch = false;
+                        s_KtlPackage = null;
                         Debug.LogWarning("[STREAM] KTL manifest rejected: " + ex.Message);
                     }
                 }
@@ -1726,13 +1757,73 @@ namespace Game.World.Streaming
             }
         }
 
+        // Worker-safe neighbour read for Q10 water shores. Missing files return false.
+        public static bool TryReadKtl(string id, out byte[] bytes)
+        {
+            bytes = null;
+            if (string.IsNullOrEmpty(id)) return false;
+            try
+            {
+#if UNITY_STANDALONE_WIN && KAMION_EXPERIMENTAL_KTL && !UNITY_EDITOR
+                if (s_KtlPackage == null)
+                {
+                    try { s_KtlPackage = TileLab.KtlPackage.Open(KtlDirectory()); }
+                    catch (System.Exception) { return false; }
+                }
+                if (s_KtlPackage == null || !s_KtlPackage.Contains(id)) return false;
+                bytes = s_KtlPackage.Read(id, Path.Combine(KtlDirectory(), id + ".ktl"), default);
+                return bytes != null;
+#else
+                var cat = Catalog;
+                if (cat == null || !cat.Contains(id)) return false;
+                bytes = cat.Read(id, KtlExpectedLibrarySha256, default);
+                return bytes != null;
+#endif
+            }
+            catch (System.Exception)
+            {
+                bytes = null;
+                return false;
+            }
+        }
+
         public static bool KtlTileAvailable(string region) =>
             KtlEnabled && !string.IsNullOrEmpty(region) &&
 #if UNITY_STANDALONE_WIN && KAMION_EXPERIMENTAL_KTL && !UNITY_EDITOR
-            s_KtlPackage.Contains(region);
+            s_KtlPackage != null && s_KtlPackage.Contains(region);
 #else
             Catalog?.Contains(region) == true;
 #endif
+
+        string ActiveKtlSummary()
+        {
+            if (m_Tiles == null) return "";
+            var active = new System.Collections.Generic.List<string>();
+            for (int j = 0; j < m_Tiles.Length; j++)
+                if (m_Tiles[j].ktl && Policy.StateOf(j) == TileState.Ready)
+                    active.Add(Graph.Tiles[j].id);
+            return string.Join(", ", active);
+        }
+
+        void LogKtlActivated(int tile) =>
+            Debug.Log($"[STREAM] ktl active {Graph.Tiles[tile].id} active=[{ActiveKtlSummary()}]");
+
+        const int KtlTransientMaxAttempts = 3; // WORKING_VALUE
+        const float KtlTransientRetryDelayS = 1f; // WORKING_VALUE
+
+        static bool IsTransientKtlReadError(System.Exception error) =>
+            error is IOException &&
+            !(error is FileNotFoundException) &&
+            !(error is DirectoryNotFoundException) &&
+            !(error is PathTooLongException) &&
+            !(error is EndOfStreamException);
+
+        static string DescribeKtlError(System.Exception error)
+        {
+            if (error == null) return "unknown error";
+            string msg = (error.Message ?? "").Replace('\r', ' ').Replace('\n', ' ').Trim();
+            return string.IsNullOrEmpty(msg) ? error.GetType().Name : $"{error.GetType().Name}: {msg}";
+        }
 
         internal static void ReleaseKtl(GameObject go)
         {
@@ -1759,11 +1850,27 @@ namespace Game.World.Streaming
                 collider != null && collider.enabled && !collider.isTrigger && Usable(collider.sharedMesh);
         }
 
-        void FailKtl(Tile t, System.Exception error)
+        void FailKtl(Tile t, System.Exception error, bool readPhase = false)
         {
-            t.ktlFailed = true;
+            string region = Graph.Tiles[t.index].id;
+            string reason = DescribeKtlError(error);
+            t.ktlFailureReason = reason;
             t.ktl = false;
-            Debug.LogWarning($"[STREAM] ktl {Graph.Tiles[t.index].id}: {error}, seam stays closed");
+            if (readPhase && IsTransientKtlReadError(error) && t.ktlTransientAttempts < KtlTransientMaxAttempts)
+            {
+                t.ktlTransientAttempts++;
+                t.ktlFailed = false;
+                t.ktlRetryAt = Time.realtimeSinceStartup + KtlTransientRetryDelayS;
+                Debug.LogWarning($"[STREAM] ktl {region}: transient read error ({reason}), attempt {t.ktlTransientAttempts}/{KtlTransientMaxAttempts}, retry allowed, seam stays closed");
+                MarkMissing(t.index, transient: true, keepAvailable: true);
+                return;
+            }
+            t.ktlFailed = true;
+            t.ktlRetryAt = 0f;
+            if (readPhase && IsTransientKtlReadError(error))
+                Debug.LogWarning($"[STREAM] ktl {region}: transient read error ({reason}) exhausted {t.ktlTransientAttempts}/{KtlTransientMaxAttempts} attempts, seam stays closed");
+            else
+                Debug.LogWarning($"[STREAM] ktl {region}: {reason}, seam stays closed");
             MarkMissing(t.index);
         }
 
@@ -1789,8 +1896,14 @@ namespace Game.World.Streaming
         {
             if (t.ktlFailed)
             {
-                Debug.LogWarning($"[STREAM] ktl {region}: previous CRC/hash error, seam stays closed");
+                string reason = string.IsNullOrEmpty(t.ktlFailureReason) ? "unknown error" : t.ktlFailureReason;
+                Debug.LogWarning($"[STREAM] ktl {region}: previous error ({reason}), seam stays closed");
                 MarkMissing(t.index);
+                return;
+            }
+            if (t.ktlTransientAttempts > 0 && Time.realtimeSinceStartup < t.ktlRetryAt)
+            {
+                MarkMissing(t.index, transient: true, keepAvailable: true);
                 return;
             }
 #if UNITY_STANDALONE_WIN && KAMION_EXPERIMENTAL_KTL && !UNITY_EDITOR
@@ -1799,6 +1912,11 @@ namespace Game.World.Streaming
 #else
             var snapshot = Catalog;
 #endif
+            if (snapshot == null)
+            {
+                FailKtl(t, new System.InvalidOperationException("KTL manifest unavailable"));
+                return;
+            }
             t.ktl = true;
             t.loadStart = Time.realtimeSinceStartup;
             var hash = (byte[])KtlExpectedLibrarySha256?.Clone();
@@ -1837,6 +1955,7 @@ namespace Game.World.Streaming
                 using var charge = Publication.Measure();
                 var region = Graph.Tiles[i].id;
                 GameObject go = null;
+                bool reading = false;
                 try
                 {
                     if (!KtlEnabled) throw new System.InvalidOperationException("KTL disabled");
@@ -1846,7 +1965,9 @@ namespace Game.World.Streaming
                         t.ktlRead = null;
                         t.ktlCancel.Dispose();
                         t.ktlCancel = null;
+                        reading = true;
                         var bytes = task.GetAwaiter().GetResult();
+                        reading = false;
                         if (KtlStages != null) t.ktlStages = KtlStages(region, bytes);
                         else if (KtlRootFactory != null) go = KtlRootFactory(region, bytes);
                         else throw new System.InvalidOperationException("KTL factory unavailable");
@@ -1867,9 +1988,10 @@ namespace Game.World.Streaming
                     if (t.ktl && t.ktlRead == null && Policy.StateOf(i) == TileState.Loading)
                     {
                         ObserveKtlRead(t);
-                        FailKtl(t, ex);
+                        FailKtl(t, ex, reading);
                     }
-                    return;
+                    if (!Publication.Available) return;
+                    continue;
                 }
                 LastLoadMs = (Time.realtimeSinceStartup - t.loadStart) * 1000f;
                 OnKtlReady(t, go);

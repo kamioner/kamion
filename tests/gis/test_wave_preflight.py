@@ -87,9 +87,9 @@ def test_corridor_rejects_different_links_inside_tile_and_the_wrong_crossing():
 def test_local_prg_extension_covers_pilot_and_dw670_but_rejects_an_uncovered_box():
     for tile in ("dk65-grajewo-09", "dw670-01", "dw670-21"):
         assert powiaty.powiaty_for_bbox(powiaty.ring_bbox(get(tile).origin))
-    assert powiaty.powiaty_for_bbox((700000, 640000, 702000, 642000))
     with pytest.raises(ValueError, match="uncovered"):
-        powiaty.powiaty_for_bbox((100000, 100000, 102000, 102000))
+        # (700000, 640000, 702000, 642000) is now covered by powiaty_prg_s8.geojson (TERYT 2816).
+        powiaty.powiaty_for_bbox((600000, 500000, 602000, 502000))
 
 
 def test_restrictions_audit_flags_the_local_loss_and_reports_clipped_reference():

@@ -15,10 +15,26 @@ from conftest import REPO
 REGIONS_DIR = REPO / "Data" / "Regions"
 ENABLED = ["dk65-01", "dk65-02", "dk65-03", "dk65-04", "dw671-tykocin-01"]   # ADR 0217 + 0223: line 38 tiles
 DK65_NORTH_ENABLED = {"dk65-grajewo-07", "dk65-grajewo-08"}
-PLANNED_RAIL = {"dk19-sokolka-09", "dk19-sokolka-21", "s8-zambrow-16", "s8-zambrow-17", "s8-zambrow-18"}
+BUILT_RAIL_RECENT = {"dk19-sokolka-09", "dk19-sokolka-21"}
+UNBUILT_RAIL = {"s8-zambrow-16", "s8-zambrow-17", "s8-zambrow-18"}
+PLANNED_RAIL = BUILT_RAIL_RECENT | UNBUILT_RAIL
 FORBIDDEN = ("knyszyn", "knyszyn-s", "knyszyn-w", "bialystok-knyszynska", "dk65-06", "dk65-07", "dk65-08",
              "dk65-09", "dk65-10", "dk65-11")
 RAIL_ON_0223 = ("dk65-01", "dk65-02", "dk65-03", "dk65-04", "dw671-tykocin-01")
+# Measured 2026-12-22 from generated/world_manifest.json rail.crossings (equals len(rail.json crossings)).
+# dk65-03: track 1.689 km, no OSM level_crossing on the driven roads.
+# dk19-sokolka-09: track 0.559 km of line 6; DK19 node 2139391688 sits on disused 750 mm way 1410839585 (ADR 1072).
+RAIL_CROSSINGS = {
+    "dk65-01": 1,
+    "dk65-02": 1,
+    "dk65-03": 0,
+    "dk65-04": 2,
+    "dw671-tykocin-01": 1,
+    "dk65-grajewo-07": 2,
+    "dk65-grajewo-08": 9,
+    "dk19-sokolka-09": 0,
+    "dk19-sokolka-21": 4,
+}
 
 
 # ------------------------------------------------------------------------------------------------ opt-in / regression
@@ -35,8 +51,11 @@ def test_stage_is_opt_in():
         ry = yaml.safe_load((d / "region.yaml").read_text(encoding="utf-8"))
         if rid in on:
             assert RL.enabled(ry)
-            if rid in PLANNED_RAIL and not (d / "roads.graph.json").exists():
-                assert ry["definition_only"] and ry["rail"] == {"enabled": True}
+            if rid in UNBUILT_RAIL:
+                # Region built (build_region), world not yet generated (no generated/world_manifest.json or rail_sources.json).
+                assert not ry.get("definition_only")
+                assert ry["rail"]["sources"] == f"Data/Regions/{rid}/generated/rail_sources.json"
+                assert not (d / "generated" / "world_manifest.json").exists()
                 continue
             assert ry["rail"]["sources"] == f"Data/Regions/{rid}/generated/rail_sources.json"
             if ry.get("definition_only"):
@@ -44,7 +63,20 @@ def test_stage_is_opt_in():
                 continue
             assert (d / "generated" / "rail_sources.json").exists()
             man = json.loads((d / "generated" / "world_manifest.json").read_text(encoding="utf-8"))
-            assert set(RL.RAIL_MATERIALS) <= set(man["materials"]) and man["rail"]["crossings"] >= (0 if rid == "dk65-03" else 1), rid
+            rail = json.loads((d / "generated" / "rail.json").read_text(encoding="utf-8"))
+            assert rid in RAIL_CROSSINGS, f"{rid}: pin the measured rail.crossings from world_manifest.json"
+            n_cross = RAIL_CROSSINGS[rid]
+            assert set(RL.RAIL_MATERIALS) <= set(man["materials"])
+            assert man["rail"]["crossings"] == n_cross
+            assert len(rail["crossings"]) == n_cross
+            assert man["rail"]["track_km"] > 0
+            if n_cross == 0:
+                assert man["rail"]["triangles"]["rail_crossing"] == 0 and rail["crossings"] == []
+            else:
+                assert man["rail"]["triangles"]["rail_crossing"] > 0
+            if rid == "dk19-sokolka-09":
+                skipped = {(s["src"], s["why"]) for s in rail["skipped"]}
+                assert ("osm:way/1410839585:0", "railway=disused") in skipped
             assert all(k in man["nodes"] for k in RL.LAYERS)
             continue
         assert "rail" not in ry and not RL.enabled(ry)

@@ -15,6 +15,9 @@ namespace Game.Gameplay
         readonly VehicleBody truck;
         DeliveryRecovery.Binding terms;
         DeliveryFlow.Stage savedStage;
+        string savedRegion;
+        float nextSave;
+        public decimal? AgreedPln => terms?.grosz / 100m;
         public OfferAcceptance Offers { get; }
 
         public DeliveryResumeAdapter(CompanyProfile.Store companies, VehicleBody truck)
@@ -71,11 +74,22 @@ namespace Game.Gameplay
             }
             Offers.Restore(flow, trailer.GetEntityId().ToString(), binding.preset);
             terms = binding;
+            savedRegion = point.regionId;
             savedStage = flow.Current;
+        }
+
+        // Physics can cross a seam before the next GPS update. Keep the last consistent
+        // checkpoint until the region and the tractor agree, including on menu exit.
+        bool InRegion(WorldStreamer ws, string region)
+        {
+            int tile = ws.Graph.IndexOf(region);
+            var position = truck.transform.position;
+            return tile >= 0 && ws.Graph.Contains(tile, ws.AnchorX + position.x, ws.AnchorY + position.z);
         }
 
         public bool Confirm(WorldStreamer ws, string definition, string preset, int grosz, string region)
         {
+            if (!InRegion(ws, region)) return false;
             // Serialize read + Accept + first save across sessions of this company.
             using var guard = new FileStream(Path.Combine(profile.DirectoryPath, "dispatch.lock"),
                 FileMode.OpenOrCreate, FileAccess.Write, FileShare.None);
@@ -94,7 +108,7 @@ namespace Game.Gameplay
             return true;
         }
 
-        public bool Abandon(string region, int leg, long sequence, out Guid abandonedId)
+        public bool Abandon(out Guid abandonedId)
         {
             abandonedId = Guid.Empty;
             var flow = Offers.Active;
@@ -104,22 +118,10 @@ namespace Game.Gameplay
                 FileMode.OpenOrCreate, FileAccess.Write, FileShare.None);
             if (!companies.TryAbandon(profile, flow.DeliveryId, out _)) return false;
             abandonedId = flow.DeliveryId;
-            flow.TryApply(abandonedId, sequence, DeliveryFlow.Event.Abandoned);
+            // The ledger is authoritative. Inspect promotes the last valid checkpoint even after a crash.
+            // A second write here could fail after commit and prevent UI and manifest cleanup.
+            flow.TryApply(abandonedId, long.MaxValue, DeliveryFlow.Event.Abandoned);
             Offers.MarkAbandoned();
-            if (terms != null && truck.Trailer != null && WorldStreamer.Active != null)
-            {
-                var origin = Origin(WorldStreamer.Active);
-                var trailer = truck.Trailer.transform;
-                var point = new DriveCheckpoint
-                {
-                    version = DriveCheckpoint.CurrentVersion, tripId = abandonedId.ToString("N"),
-                    regionId = region, roadId = flow.DefinitionId, nextRegionId = "",
-                    tractor = origin.Capture(truck.transform.position, truck.transform.eulerAngles.y),
-                    trailer = origin.Capture(trailer.position, trailer.eulerAngles.y)
-                };
-                terms.leg = leg >= 0 ? leg : Math.Max(0, terms.leg);
-                profile.Recovery.AutoSave(point, flow, terms);
-            }
             savedStage = flow.Current;
             return true;
         }
@@ -127,8 +129,18 @@ namespace Game.Gameplay
         public void Save(WorldStreamer ws, string region, int leg, bool force)
         {
             var flow = Offers.Active;
-            if (flow == null || (!force && savedStage == flow.Current && terms.leg == leg)) return;
-            if (leg < 0 || truck.Trailer == null || truck.Data?.name != terms.tractor ||
+            if (flow == null) return;
+            if (!InRegion(ws, region))
+            {
+                var pos = truck.transform.position;
+                int tile = ws.Graph.TileAt(ws.AnchorX + pos.x, ws.AnchorY + pos.z);
+                if (tile < 0 || ws.Policy.IsUnavailable(tile)) return;
+                region = ws.Graph.Tiles[tile].id;
+                leg = -1; // GPS has not switched yet.
+            }
+            if (!force && savedStage == flow.Current && savedRegion == region &&
+                terms.offRoute == (leg < 0) && (leg < 0 || terms.leg == leg) && Time.unscaledTime < nextSave) return;
+            if (truck.Trailer == null || truck.Data?.name != terms.tractor ||
                 truck.Trailer.Data?.name != terms.trailer || truck.Trailer.GetEntityId().ToString() != Offers.TrailerId)
                 throw new InvalidDataException("Nie można zapisać zestawu.");
             var origin = Origin(ws);
@@ -140,10 +152,13 @@ namespace Game.Gameplay
                 tractor = origin.Capture(truck.transform.position, truck.transform.eulerAngles.y),
                 trailer = origin.Capture(trailer.position, trailer.eulerAngles.y)
             };
-            terms.leg = leg;
+            terms.offRoute = leg < 0;
+            if (leg >= 0) terms.leg = leg;
             if (profile.Recovery.AutoSave(point, flow, terms) != Gate.Allowed)
                 throw new InvalidDataException("Odmowa nadpisania zapisu.");
             savedStage = flow.Current;
+            savedRegion = region;
+            nextSave = Time.unscaledTime + 30f; // WORKING_VALUE periodic checkpoint on the same tile.
         }
     }
 }

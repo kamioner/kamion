@@ -14,12 +14,25 @@ from pathlib import Path
 import numpy as np
 from shapely.geometry import box
 
+try:
+    from ktl import grid
+except ImportError:
+    import grid
 from roadgraph import DRIVABLE
 
 ROOT = Path(__file__).resolve().parents[3]
+DERIVED_ROOT = ROOT / "Data/raw/derived"
 THRESH_M = 0.05  # WORKING_VALUE z karty odbioru
 TAPER_M = 16  # WORKING_VALUE: wygaszenie cięcia conformed w głąb kafla KTL
 GRID = 2049
+_SIDE_OFFSETS = (
+    ("north", 0, 1),
+    ("south", 0, -1),
+    ("west", -1, 0),
+    ("east", 1, 0),
+)
+_OPPOSITE = {"north": "south", "south": "north", "east": "west", "west": "east"}
+_SCENE_INDEX_CACHE: dict[Path, dict[tuple[int, int], dict]] = {}
 
 # 057-111 nie leży w derived tego checkou; rewizja produktów Podlasia.
 CONF_057 = Path(
@@ -154,61 +167,166 @@ def lock_profile(z, src, side, taper_m=TAPER_M):
     return out
 
 
+def _boundary_chunk_coords(side: str, count: int):
+    for k in range(count):
+        if side == "north":
+            yield k, count - 1
+        elif side == "south":
+            yield k, 0
+        elif side == "east":
+            yield 0, k
+        elif side == "west":
+            yield count - 1, k
+        else:
+            raise ValueError(side)
+
+
+def _has_boundary_chunks(world: Path, side: str, count: int = 8) -> bool:
+    return all((world / f"chunk_{i}_{j}.glb").is_file() for i, j in _boundary_chunk_coords(side, count))
+
+
+def built_scene_index(derived_root: Path | None = None, *, refresh: bool = False) -> dict[tuple[int, int], dict]:
+    """Map aligned 2048 m grid cells (i, j) to built scenes with terrain_conformed.npy."""
+    root = (derived_root or DERIVED_ROOT).resolve()
+    if not refresh and root in _SCENE_INDEX_CACHE:
+        return _SCENE_INDEX_CACHE[root]
+    index: dict[tuple[int, int], dict] = {}
+    if root.is_dir():
+        from regions import REGIONS
+
+        for scene, region in sorted(REGIONS.items()):
+            conf = root / scene / "world" / "terrain_conformed.npy"
+            if not conf.is_file():
+                continue
+            i, j = grid.lattice_of_bbox(region.bbox)
+            if tuple(round(v) for v in region.bbox) != tuple(round(v) for v in grid.bbox_ij(i, j)):
+                continue
+            index[(i, j)] = {
+                "scene": scene,
+                "bbox": tuple(float(v) for v in region.bbox),
+                "conformed": conf,
+            }
+    _SCENE_INDEX_CACHE[root] = index
+    return index
+
+
+def scene_locks_for_tile(
+    tile: str,
+    bbox=None,
+    derived_root: Path | None = None,
+    *,
+    refresh: bool = False,
+) -> list[dict]:
+    """Discover all adjacent built scenes for a KTL tile, merged with explicit SCENE_LOCKS."""
+    if bbox is None:
+        bbox = grid.bbox_of(tile)
+    i, j = grid.lattice_of_bbox(bbox)
+    aligned = tuple(round(v) for v in bbox) == tuple(round(v) for v in grid.bbox_ij(i, j))
+    found: dict[tuple[str, str], dict] = {}
+    if aligned:
+        scenes = built_scene_index(derived_root, refresh=refresh)
+        for side, dx, dy in _SIDE_OFFSETS:
+            entry = scenes.get((i + dx, j + dy))
+            if entry is None:
+                continue
+            conf = Path(entry["conformed"])
+            found[(side, entry["scene"])] = {
+                "scene": entry["scene"],
+                "side": side,
+                "bbox": entry["bbox"],
+                "conformed": conf,
+                "collision": _has_boundary_chunks(conf.parent, side),
+            }
+    explicit = SCENE_LOCKS.get(tile)
+    if explicit is not None:
+        key = (explicit["side"], explicit["scene"])
+        if key not in found:
+            found[key] = dict(explicit)
+        elif explicit.get("collision") is not None:
+            found[key]["collision"] = bool(explicit["collision"])
+    order = {side: idx for idx, (side, _, _) in enumerate(_SIDE_OFFSETS)}
+    return sorted(found.values(), key=lambda spec: (order[spec["side"]], spec["scene"]))
+
+
 def collision_rows(world: Path, side: str):
-    """Two rows of scene LOD2, edge first, ordered west-east or north-south."""
+    """Two rows of scene LOD2, edge first, ordered west-east (N/S) or north-south (E/W)."""
     from qa.route_obstacles import read_glb
     from terrain_mesh.chunks import CHUNK_M, LODS
 
     size = GRID - 1
+    half = size // 2
     step = LODS[2]
     count = size // CHUNK_M
     rows = np.full((2, size // step + 1), -np.inf)
-    if side not in ("north", "east"):
+    if side not in _OPPOSITE:
         raise ValueError(side)
-    for k in range(count):
-        i, j = (k, count - 1) if side == "north" else (0, k)
+    for i, j in _boundary_chunk_coords(side, count):
         path = world / f"chunk_{i}_{j}.glb"
         for _, _, vertices, _ in read_glb(path, {"terrain_lod2"}):
             e, n, h = vertices.T
-            along, depth = (e, n) if side == "north" else (-n, e)
-            depth = depth + size // 2
-            take = (depth == 0) | (depth == step)
-            indices = ((along[take] + size // 2) / step).astype(int)
+            if side == "north":
+                along, depth = e, n + half
+            elif side == "south":
+                along, depth = e, half - n
+            elif side == "east":
+                along, depth = -n, e + half
+            else:  # west
+                along, depth = -n, half - e
+            take = (np.abs(depth) < 1e-3) | (np.abs(depth - step) < 1e-3)
+            if not np.any(take):
+                continue
+            indices = np.rint((along[take] + half) / step).astype(int)
+            row_idx = np.rint(depth[take] / step).astype(int)
             # Vertical skirts duplicate the boundary below the driving surface.
-            np.maximum.at(rows, ((depth[take] / step).astype(int), indices), h[take])
+            np.maximum.at(rows, (row_idx, indices), h[take])
     if not np.isfinite(rows).all():
         raise ValueError(f"Incomplete terrain_lod2 edge in {world} ({side})")
     return rows
 
 
-def lock_tile(tile: str, z, bbox) -> tuple[np.ndarray, dict | None]:
-    spec = SCENE_LOCKS.get(tile)
-    if spec is None:
-        return np.asarray(z, dtype=np.float64), None
-    path = Path(spec["conformed"])
-    if spec.get("collision"):
-        profile = collision_rows(path.parent, spec["side"])[0]
-        target = np.interp(np.arange(GRID), np.linspace(0, GRID - 1, len(profile)), profile)
-    else:
-        target = scene_column(load_conformed(path), spec["side"])
-    locked = lock_profile(z, target, spec["side"])
-    opposite = {"north": "south", "south": "north", "east": "west", "west": "east"}
-    edge = scene_column(locked, opposite[spec["side"]])
-    delta = edge - target
-    finite = delta[np.isfinite(delta)]
-    report = {
-        "scene": spec["scene"],
-        "profile": "terrain_lod2" if spec.get("collision") else "terrain_conformed",
-        "side": spec["side"],
-        "n": int(finite.size),
-        "max_abs_m": float(np.max(np.abs(finite))) if finite.size else None,
-        "over_5cm": int(np.count_nonzero(np.abs(finite) > THRESH_M)) if finite.size else None,
-        "taper_m": TAPER_M,
-        "conformed": str(path),
-        "bbox_scene": list(spec["bbox"]),
-        "bbox_ktl": list(bbox),
-    }
-    return locked, report
+def lock_tile(tile: str, z, bbox, derived_root: Path | None = None) -> tuple[np.ndarray, dict | None]:
+    specs = scene_locks_for_tile(tile, bbox, derived_root=derived_root)
+    locked = np.array(z, dtype=np.float64, copy=True)
+    if not specs:
+        return locked, None
+    targets = []
+    reports = []
+    for spec in specs:
+        path = Path(spec["conformed"])
+        if spec.get("collision"):
+            profile = collision_rows(path.parent, spec["side"])[0]
+            target = np.interp(np.arange(GRID), np.linspace(0, GRID - 1, len(profile)), profile)
+        else:
+            target = scene_column(load_conformed(path), spec["side"])
+        raw_edge = scene_column(locked, _OPPOSITE[spec["side"]])
+        raw_delta = raw_edge - target
+        raw_finite = raw_delta[np.isfinite(raw_delta)]
+        locked = lock_profile(locked, target, spec["side"])
+        targets.append((spec, path, target, float(np.max(np.abs(raw_finite))) if raw_finite.size else 0.0))
+    for spec, path, target, raw_max in targets:
+        edge = scene_column(locked, _OPPOSITE[spec["side"]])
+        delta = edge - target
+        finite = delta[np.isfinite(delta)]
+        reports.append({
+            "scene": spec["scene"],
+            "profile": "terrain_lod2" if spec.get("collision") else "terrain_conformed",
+            "side": spec["side"],
+            "n": int(finite.size),
+            "max_abs_m": float(np.max(np.abs(finite))) if finite.size else None,
+            "over_5cm": int(np.count_nonzero(np.abs(finite) > THRESH_M)) if finite.size else None,
+            "raw_max_abs_m": raw_max,
+            "taper_m": TAPER_M,
+            "conformed": str(path),
+            "bbox_scene": list(spec["bbox"]),
+            "bbox_ktl": list(bbox),
+        })
+    if len(reports) == 1:
+        return locked, reports[0]
+    preferred = (SCENE_LOCKS.get(tile) or {}).get("side")
+    primary = max(reports, key=lambda r: (round(r["raw_max_abs_m"], 6), r["side"] == preferred, r["side"]))
+    summary = dict(primary)
+    summary["locks"] = reports
+    return locked, summary
 
 
 def edge_stats(a, b) -> dict:

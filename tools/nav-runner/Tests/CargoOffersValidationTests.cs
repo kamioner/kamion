@@ -75,19 +75,10 @@ namespace NavRunner.Tests
             for (int i = 0; i < job.tiles.Length + 2 && !done; i++)
                 done = trip.StepPlan(start, float.NaN);
             Assert.True(done);
-            if (id == "etap5-powrot")
-            {
-                // B-209: warehouse pickup lies beyond SnapStartM on dk8-korycin-10.
-                Assert.True(trip.Failed);
-                Assert.Equal(PlanStatus.StartOffRoad, trip.Legs[0].Status);
-            }
-            else
-            {
-                Assert.False(trip.Failed, trip.FailReason);
-                Assert.Equal(job.tiles.Length, trip.Compose(a.ax, a.ay));
-                Assert.Equal(0, trip.RelaxedCount);
-                _out.WriteLine($"{id}: {trip.Combined.Length:F3} m");
-            }
+            Assert.False(trip.Failed, trip.FailReason);
+            Assert.Equal(job.tiles.Length, trip.Compose(a.ax, a.ay));
+            Assert.Equal(0, trip.RelaxedCount);
+            _out.WriteLine($"{id}: {trip.Combined.Length:F3} m");
             Assert.False(job.surveyAccepted);
         }
 
@@ -285,6 +276,65 @@ namespace NavRunner.Tests
             // Returning directly to the repeated tile must keep visit 19, not jump back to 17.
             trip.SetCurrent("s8-11");
             Assert.Equal(19, trip.Current);
+        }
+
+        [Theory]
+        [InlineData("etap6-tam")]
+        [InlineData("etap6-powrot")]
+        public void Etap6ConnectedGatesPassStrictAStarButStayUnaccepted(string id)
+        {
+            var job = LoadCatalog().trips.Single(t => t.id == id);
+            var anchors = LoadAnchors();
+            Assert.False(job.surveyAccepted);
+            Assert.True(job.pickupX > 0 && job.pickupY > 0 && job.goalX > 0 && job.goalY > 0);
+
+            var a0 = anchors[job.tiles[0]];
+            var start = new Vector2((float)(job.pickupX - a0.ax), (float)(job.pickupY - a0.ay));
+            var g0 = RouteGraph.Load(job.tiles[0]);
+            g0.Snap(start, 500f, out _, out _, out float snapStart, truckOnly: false);
+            Assert.True(snapStart <= RoutePlanner.SnapStartM, $"{id}: snapStart={snapStart:F2} m > {RoutePlanner.SnapStartM} m");
+
+            var trip = new NavTrip(job, tile => (true, anchors[tile].ax, anchors[tile].ay), strict: true);
+            Assert.False(trip.Failed, trip.FailReason);
+            var limits = TruckLimits.Default;
+            limits.WeightCt = 3850;
+            trip.Truck = limits;
+            trip.SetCurrent(job.tiles[0]);
+            bool done = false;
+            for (int i = 0; i < job.tiles.Length + 2 && !done; i++)
+                done = trip.StepPlan(start, float.NaN);
+            Assert.True(done && !trip.Failed, trip.FailReason);
+            Assert.Equal(job.tiles.Length, trip.Compose(a0.ax, a0.ay));
+            Assert.Equal(0, trip.RelaxedCount);
+            Assert.InRange(trip.Combined.Length, 9100.0, 9250.0);
+        }
+
+        [Theory]
+        [InlineData("etap4-tam")]
+        [InlineData("etap4-powrot")]
+        public void Etap4ConnectedGates04To07PassStrictAStarButStayUnaccepted(string id)
+        {
+            var job = LoadCatalog().trips.Single(t => t.id == id);
+            var anchors = LoadAnchors();
+            Assert.False(job.surveyAccepted);
+            Assert.True(job.pickupX > 0 && job.pickupY > 0 && job.goalX > 0 && job.goalY > 0);
+            Assert.Equal(4, job.tiles.Length);
+
+            var a0 = anchors[job.tiles[0]];
+            var start = new Vector2((float)(job.pickupX - a0.ax), (float)(job.pickupY - a0.ay));
+            var trip = new NavTrip(job, tile => (true, anchors[tile].ax, anchors[tile].ay), strict: true);
+            Assert.False(trip.Failed, trip.FailReason);
+            var limits = TruckLimits.Default;
+            limits.WeightCt = 3850;
+            trip.Truck = limits;
+            trip.SetCurrent(job.tiles[0]);
+            bool done = false;
+            for (int i = 0; i < job.tiles.Length + 2 && !done; i++)
+                done = trip.StepPlan(start, float.NaN);
+            Assert.True(done && !trip.Failed, trip.FailReason);
+            Assert.Equal(job.tiles.Length, trip.Compose(a0.ax, a0.ay));
+            Assert.Equal(0, trip.RelaxedCount);
+            Assert.InRange(trip.Combined.Length, 5800.0, 5950.0);
         }
     }
 }

@@ -122,13 +122,18 @@ def test_queue_and_seams():
             assert on_boundary(xy, REGIONS[a].bbox) and on_boundary(xy, REGIONS[b].bbox)
 
 
-def test_stage_source_coverage(sheet_manifests):
+def test_stage_source_coverage():
     manifests = DATA / "SourceManifests"
     indexed = set()
-    for source in sheet_manifests:
-        for entry in source["files"]:
-            if entry.get("size_bytes") and len(entry["sha256"]) == 64:
-                indexed.add((source["product"], entry["godlo"], entry["akt_rok"]))
+    for pattern in ("gugik-nmt-*.json", "gugik-orto-*-rgb-0p25-*.json"):
+        for path in manifests.glob(pattern):
+            # KTL raw ASC/XYZ manifests use a different schema without 1:5000 sheet godlo/akt_rok.
+            if path.name.startswith("gugik-nmt-ktl-"):
+                continue
+            source = read_json(path)
+            for entry in source["files"]:
+                if entry.get("size_bytes") and len(entry["sha256"]) == 64:
+                    indexed.add((source["product"], entry["godlo"], entry["akt_rok"]))
     with (PLAN / "arkusze.csv").open(encoding="utf-8") as f:
         for row in csv.DictReader(f):
             assert row["status"] == "LOKALNIE"

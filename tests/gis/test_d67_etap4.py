@@ -133,7 +133,7 @@ def test_queue_and_seams():
 
 
 
-def test_acquisition_list_covers_each_tile(sheet_manifests):
+def test_acquisition_list_covers_each_tile():
     def rows(name):
         with (PLAN / name).open(encoding="utf-8", newline="") as stream:
             return list(csv.DictReader(stream))
@@ -151,10 +151,16 @@ def test_acquisition_list_covers_each_tile(sheet_manifests):
 
     local_years = {}
     manifests = DATA / "SourceManifests"
-    for manifest in sheet_manifests:
-        for entry in manifest["files"]:
-            key = manifest["product"], entry["godlo"]
-            local_years.setdefault(key, set()).add(entry["akt_rok"])
+    for pattern in ("gugik-nmt-*.json", "gugik-orto-*-rgb-0p25-*.json"):
+        for path in manifests.glob(pattern):
+            # KTL raw ASC/XYZ manifests use a different schema without 1:5000 sheet godlo/akt_rok.
+            if path.name.startswith("gugik-nmt-ktl-"):
+                continue
+            manifest = read_json(path)
+            for entry in manifest["files"]:
+                key = manifest["product"], entry["godlo"]
+                local_years.setdefault(key, set()).add(entry["akt_rok"])
+
     for sheet in sheets:
         assert sheet["status"] == "LOKALNIE"
         years = set(sheet["lata_lokalne"].split())

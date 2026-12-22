@@ -238,8 +238,10 @@ namespace TileLab
             Vector2 depth=new Vector2(-axis.y,axis.x)*.12f;
             Vector2 a=l+depth+axis*.085f, b=r+depth-axis*.085f;
             float low=sill+(cell.Material==2 ? .085f : .015f), high=head-.085f;
-            Vertex bl=V(l,sill,0,0), tl=V(l,head,0,1), tr=V(r,head,1,1), br=V(r,sill,1,0);
-            Vertex il=V(a,low,0,0), it=V(a,high,0,1), ir=V(b,high,1,1), ib=V(b,low,1,0);
+            float h=head-sill, w=cell.Width;
+            Vertex bl=V(l,sill,0,0), tl=V(l,head,0,h), tr=V(r,head,w,h), br=V(r,sill,w,0);
+            Vertex il=V(a,low,.12f,.12f), it=V(a,high,.12f,h-.12f),
+                   ir=V(b,high,w-.12f,h-.12f), ib=V(b,low,w-.12f,.12f);
             Face(bl,tl,it,il,house.Trim);
             Face(tl,tr,ir,it,house.Trim);
             Face(tr,br,ib,ir,house.Trim);
@@ -248,7 +250,7 @@ namespace TileLab
             {
                 Vector2 mid=(a+b)*.5f-depth*.25f;
                 Vector2 x=mid-axis*.032f, y=mid+axis*.032f;
-                Face(V(x,low,0,0),V(x,high,0,1),V(y,high,1,1),V(y,low,1,0),house.Trim);
+                Face(V(x,low,0,0),V(x,high,0,high-low),V(y,high,.064f,high-low),V(y,low,.064f,0),house.Trim);
             }
             l=a; r=b; sill=low; head=high;
         }
@@ -272,7 +274,8 @@ namespace TileLab
         void Gable(Vector2 a, Vector2 b, float ha, float hb, float u, float y)
         {
             float end = u + (b-a).magnitude;
-            Face(V(a,y,u,0), V(a,ha,u,ha-y), V(b,hb,end,hb-y), V(b,y,end,0), house.Wall);
+            float origin=house.Ground;
+            Face(V(a,y,u,y-origin), V(a,ha,u,ha-origin), V(b,hb,end,hb-origin), V(b,y,end,y-origin), house.Wall);
         }
 
         Vector2 At(Vector2 a, Vector2 b, float s)

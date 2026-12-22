@@ -355,3 +355,21 @@ def test_export_accepts_empty_streaming_connections(assets, tmp_path):
     with ZipFile(output) as archive:
         for path, data in inputs.items():
             assert archive.read(f"Assets/{path.as_posix()}") == data
+
+
+def test_repo_nav_assets_have_complete_knav_krtg_pairs_and_collect():
+    repo_assets = REPO / "game/Assets"
+    nav_dir = repo_assets / NAV
+    knav_regions = {p.stem for p in nav_dir.glob("*.bytes") if not p.stem.endswith("_route")}
+    krtg_regions = {p.stem.removesuffix("_route") for p in nav_dir.glob("*_route.bytes")}
+    assert knav_regions == krtg_regions, (
+        f"unpaired nav assets: only_krtg={sorted(krtg_regions - knav_regions)}, "
+        f"only_knav={sorted(knav_regions - krtg_regions)}"
+    )
+    collected = EXPORTER_MODULE["collect_assets"](repo_assets)
+    assert len(collected) == 2 * len(knav_regions) + len(EXPORTER_MODULE["JSON_ASSETS"])
+    for path, (data, kind, version) in collected.items():
+        if kind == "KNAV":
+            assert version == 2, path
+            EXPORTER_MODULE["export_knav"](data)
+

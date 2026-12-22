@@ -27,12 +27,24 @@ namespace Game.Tests.PlayMode
                     var ids = new[] { "job" };
                     model.ReadOffer = _ => new DispatchModel.Offer("Magazyn", "Rampa A", "Palety", 100m);
                     model.Sync(ids, ids, null, null, _ => { });
-                    using (var board = new DispatchBoard(model, () => { }))
+                    int calls = 0;
+                    using (var board = new DispatchBoard(model, () => { }, abandon: () => calls++,
+                        activeCargo: () => calls == 0 ? "active" : null))
                     {
                         board.ShowOffers();
                         var doc = GameObject.Find("Dispatch").GetComponent<UIDocument>();
                         Submit(doc.rootVisualElement.Q<ScrollView>("choices").Q<Button>());
                         yield return Capture(doc, "offer");
+                        var root = doc.rootVisualElement;
+                        Submit(root.Q<Button>("abandon"));
+                        yield return Capture(doc, "abandon");
+                        Submit(root.Q<Button>("abandon-cancel"));
+                        Assert.Zero(calls);
+                        Submit(root.Q<Button>("abandon"));
+                        Assert.Zero(calls);
+                        Submit(root.Q<Button>("abandon"));
+                        Assert.AreEqual(1, calls);
+                        Assert.IsNull(root.Q<Button>("abandon"));
                     }
                     using var view = new DeliveryReceiptView(() => { });
                     view.ShowReady();

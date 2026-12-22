@@ -81,14 +81,19 @@ def test_region_and_route(index,rid):
             if r["region"] == rid and "kafel" in r["zasięg"]} == set(reg.powiaty)
 
 
-def test_local_source_coverage(sheet_manifests):
+def test_local_source_coverage():
     sheets = rows("arkusze.csv")
     packages = rows("paczki-powiatowe.csv")
     assert {r["status"] for r in sheets + packages} == {"LOKALNIE"}
     manifests = DATA / "SourceManifests"
     available = set()
-    for manifest in sheet_manifests:
-        available.update((manifest["product"], f["godlo"]) for f in manifest["files"])
+    for pattern in ("gugik-nmt-*.json", "gugik-orto-*-rgb-0p25-*.json"):
+        for path in manifests.glob(pattern):
+            # KTL raw ASC/XYZ manifests use a different schema without 1:5000 sheet godlo.
+            if path.name.startswith("gugik-nmt-ktl-"):
+                continue
+            manifest = read_json(path)
+            available.update((manifest["product"], f["godlo"]) for f in manifest["files"])
     assert {(r["produkt"], r["godło_1_5000"]) for r in sheets} <= available
     for row in packages:
         assert (manifests / f"gugik-{row['paczka']}-{row['teryt']}.json").is_file()

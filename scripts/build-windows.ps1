@@ -141,7 +141,9 @@ if (-not $SkipBuild) {
     # ADR 0276: content hash of Kamion_Data -> build-id.json (read by the player) + launchers: Kamion-okno.cmd (window),
     # Kamion-d3d12.cmd (-force-d3d12, D3D11 default: ADR 0291), Kamion-<region>.cmd per region, Kamion-korytarz(-d3d12).cmd only with the knyszyn-s tile scene
     # (postbuild prints a WARNING on stderr when the corridor is left out).
-    $post = Invoke-RepoPython @("$RepoRoot/scripts/postbuild-windows.py", $outDir, '--log', $log, '--git-sha', $sha)
+    $postArgs = @("$RepoRoot/scripts/postbuild-windows.py", $outDir, '--log', $log, '--git-sha', $sha)
+    if ($ExperimentalKtl) { $postArgs += '--experimental-ktl' }
+    $post = Invoke-RepoPython $postArgs
     $pbLine = @($post.Out) | Where-Object { "$_" -match '^\{' } | Select-Object -Last 1
     if ($post.Code -ne 0 -or -not $pbLine) {
         Write-Host "POSTBUILD FAILED (exit $($post.Code)): scripts/postbuild-windows.py - the player is built but has no content hash / launchers" -ForegroundColor Red
@@ -155,7 +157,7 @@ if (-not $SkipBuild) {
         contentHash = $pb.contentHash; contentSha256 = $pb.contentSha256; contentFiles = $pb.contentFiles; contentBytes = $pb.contentBytes
         files = $files.Count; totalBytes = $bytes; totalMB = [Math]::Round($bytes / 1MB, 1)
         regions = $regionSpec; regionsFile = $RegionsFile; regionIds = @($pb.regionIds); launchers = @($pb.launchers)
-        worldHigh = (-not $WorldLow); development = [bool]$Development
+        worldHigh = (-not $WorldLow); development = [bool]$Development; experimentalKtl = [bool]$ExperimentalKtl
         buildSeconds = [int]$sw.Elapsed.TotalSeconds; log = $log; result = $result.Line
     } | ConvertTo-Json | Set-Content (Join-Path $outDir 'build.json') -Encoding utf8
     Write-Host $result.Line

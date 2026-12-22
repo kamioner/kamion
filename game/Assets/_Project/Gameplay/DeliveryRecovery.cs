@@ -20,6 +20,7 @@ namespace Game.Gameplay
         {
             public string profile, definition, tractor, trailer, preset;
             public int grosz, leg;
+            public bool offRoute;
 
             public bool Valid => Guid.TryParse(profile, out var id) && id != Guid.Empty &&
                 !string.IsNullOrWhiteSpace(definition) && !string.IsNullOrWhiteSpace(tractor) &&
@@ -154,19 +155,52 @@ namespace Game.Gameplay
             flow = null;
             terms = null;
             if (profile == Guid.Empty) return Result.Invalid;
+            var result = InspectCore(profile, out point, out flow, out terms, false);
+            if (result != Result.Invalid) return result;
+            var directory = Path.GetDirectoryName(path);
+            if (!Guid.TryParse(Path.GetFileName(directory), out var owner) || owner != profile ||
+                !File.Exists(Path.Combine(directory, "dispatch.active"))) return result;
+            // Never undo a writer between Accept and its first checkpoint. Re-read under its lock.
+            using var guard = new FileStream(Path.Combine(directory, "dispatch.lock"),
+                FileMode.OpenOrCreate, FileAccess.Write, FileShare.None);
+            return InspectCore(profile, out point, out flow, out terms, true);
+        }
+
+        Result InspectCore(Guid profile, out DriveCheckpoint point, out DeliveryFlow flow, out Binding terms, bool repair)
+        {
+            point = null;
+            flow = null;
+            terms = null;
             bool exists = File.Exists(path);
             if (!exists && File.Exists(path + ".bak")) return Result.Invalid;
             DeliveryLedger.Snapshot snapshot;
             try { snapshot = ledger.Read(); }
             catch (FileNotFoundException) { return exists ? Result.Invalid : Result.Missing; }
             var entries = snapshot.Deliveries;
-            if (!exists) return entries.Count == 0 ? Result.Missing : Result.Invalid;
+            // Abandoned dispatches may have crashed before ever owning a checkpoint.
+            int last = entries.Count - 1;
+            if (!exists)
+            {
+                while (last >= 0 && entries[last].IsAbandoned) last--;
+                if (last < 0) return Result.Missing;
+                if (!repair || last != entries.Count - 1 || entries[last].Payment.HasValue) return Result.Invalid;
+                for (int i = 0; i < last; i++)
+                    if (!entries[i].IsAbandoned) return Result.Invalid;
+                return ledger.Abandon(entries[last].Id) == DeliveryLedger.Result.Abandoned
+                    ? Result.Missing : Result.Invalid;
+            }
             var gate = RestoreCore(snapshot, out var saved, out var trip, out _, out var binding);
             if (gate != Result.Allowed) return gate == Result.Missing ? Result.Invalid : gate;
             if (binding == null || !Guid.TryParse(binding.profile, out var owner) || owner != profile ||
-                entries.Count == 0 || entries[entries.Count - 1].Id != trip.DeliveryId) return Result.Invalid;
-            foreach (var row in entries)
-                if (!row.Payment.HasValue && !row.IsAbandoned && row.Id != trip.DeliveryId) return Result.Invalid;
+                last < 0) return Result.Invalid;
+            bool orphan = entries[last].Id != trip.DeliveryId && !entries[last].Payment.HasValue && !entries[last].IsAbandoned;
+            int previous = orphan ? last - 1 : last;
+            while (previous >= 0 && entries[previous].Id != trip.DeliveryId && entries[previous].IsAbandoned) previous--;
+            if (previous < 0 || entries[previous].Id != trip.DeliveryId) return Result.Invalid;
+            for (int i = 0; i < previous; i++)
+                if (!entries[i].Payment.HasValue && !entries[i].IsAbandoned) return Result.Invalid;
+            if (orphan && (!repair || (trip.Current != Stage.Unloaded && trip.Current != Stage.Abandoned) ||
+                ledger.Abandon(entries[last].Id) != DeliveryLedger.Result.Abandoned)) return Result.Invalid;
             point = saved;
             flow = trip;
             terms = binding;

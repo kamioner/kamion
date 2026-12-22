@@ -853,6 +853,8 @@ def test_variant_b_binds_offer_to_player_snapshot_and_release_review(tmp_path, a
         "mixedDataReviewed": True,
         "derivativeScopeReviewed": True,
         "freeUnrestrictedAccess": True,
+        "audioReviewed": True,
+        "audioBankSha256": pw.audio_bank_sha256(),
     }
     out = tmp_path / "dist"
     args = [str(b), "--out-dir", str(out), "--release"]
@@ -1178,8 +1180,8 @@ def _build12_fixture(root, stage, assets):
     return build, regions
 
 
-ODBL_REVIEW_FLAGS = ("mixedDataReviewed", "derivativeScopeReviewed", "freeUnrestrictedAccess")
-ODBL_REVIEW_HASHES = ("contentSha256", "odblZipSha256")
+ODBL_REVIEW_FLAGS = ("mixedDataReviewed", "derivativeScopeReviewed", "freeUnrestrictedAccess", "audioReviewed")
+ODBL_REVIEW_HASHES = ("contentSha256", "odblZipSha256", "audioBankSha256")
 
 
 @pytest.fixture
@@ -1191,6 +1193,7 @@ def b533_release(tmp_path, assets):
         "contentSha256": plan.recorded_id["contentSha256"],
         "odblZipSha256": hashlib.sha256(archive).hexdigest(),
         **dict.fromkeys(ODBL_REVIEW_FLAGS, True),
+        "audioBankSha256": pw.audio_bank_sha256(),
     }
     return build, receipt
 
@@ -1210,6 +1213,17 @@ def test_b533_release_rejects_duplicate_review_keys(b533_release, tmp_path, caps
     code = pw.main([str(build), "--release", "--odbl-review", str(review), "--dry-run"])
     error = capsys.readouterr().err
     assert (code, review.name in error, f"duplicate key {key!r}" in error) == (3, True, True)
+
+
+def test_b533_release_requires_explicit_audio_review(b533_release, tmp_path, capsys):
+    """Audyt Astry pkt 3: bez jawnego pola przeglądu audio (domyślnie niezatwierdzone) --release = kod 3."""
+    build, receipt = b533_release
+    review = tmp_path / "odbl-review.json"
+    legacy = {k: v for k, v in receipt.items() if k not in ("audioReviewed", "audioBankSha256")}
+    review.write_text(json.dumps(legacy), encoding="utf-8-sig")
+    code = pw.main([str(build), "--release", "--odbl-review", str(review), "--dry-run"])
+    assert code == 3
+    assert "audio bank" in capsys.readouterr().err
 
 
 @pytest.mark.parametrize("key", [None, *ODBL_REVIEW_FLAGS, *ODBL_REVIEW_HASHES])
@@ -1294,6 +1308,8 @@ def test_b400_publishes_complete_odbl_review_after_retry(tmp_path, assets, monke
         "mixedDataReviewed": False,
         "derivativeScopeReviewed": False,
         "freeUnrestrictedAccess": False,
+        "audioReviewed": False,
+        "audioBankSha256": pw.audio_bank_sha256(),
     }
     decision = tmp_path / "odbl-review.json"
     decision.write_text(json.dumps({key: True if value is False else value for key, value in review.items()}),
@@ -1386,7 +1402,8 @@ def test_build12_packages_and_cross_rejects_odbl(tmp_path, assets, capsys, recor
         content_sha, offer_sha, _ = hashes[stage]
         foreign_content, foreign_offer, _ = hashes[other]
         review = {"contentSha256": content_sha, "odblZipSha256": offer_sha, "mixedDataReviewed": True,
-                  "derivativeScopeReviewed": True, "freeUnrestrictedAccess": True}
+                  "derivativeScopeReviewed": True, "freeUnrestrictedAccess": True, "audioReviewed": True,
+                  "audioBankSha256": pw.audio_bank_sha256()}
         args = [str(build), "--release", "--odbl-review", str(review_path), "--dry-run"]
         review_path.write_text(json.dumps(review), encoding="utf-8")
         assert pw.main(args) == 0
@@ -1395,7 +1412,7 @@ def test_build12_packages_and_cross_rejects_odbl(tmp_path, assets, capsys, recor
             review_path.write_text(json.dumps({**review, **patch}), encoding="utf-8")
             capsys.readouterr()
             assert pw.main(args) == 3
-            assert "review does not confirm all conditions for this build and ZIP" in capsys.readouterr().err
+            assert "release review does not confirm all conditions for this build, ZIP and audio bank" in capsys.readouterr().err
 
     snapshot_name = pw.postbuild.ODBL_ASSETS
     first, second = (builds[stage] / snapshot_name for stage in (1, 2))

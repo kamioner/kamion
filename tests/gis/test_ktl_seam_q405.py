@@ -85,14 +85,14 @@ def test_closed_clip_keeps_axis_on_shared_edge():
     assert min(xs) >= bbox[0]
     assert max(xs) == bbox[2]
 
-def test_scene_collision_profiles(monkeypatch):
+def test_scene_collision_profiles(monkeypatch, tmp_path):
     from ktl.grid import bbox_of
 
     profile = np.arange(513, dtype=float) / 100 + 115
     monkeypatch.setattr(seam, "collision_rows", lambda world, side: [profile])
     raw = _grid(115.)
     for tile, side in (("podlaskie-092-092", "north"), ("podlaskie-090-108", "east")):
-        locked, info = seam.lock_tile(tile, raw, bbox_of(tile))
+        locked, info = seam.lock_tile(tile, raw, bbox_of(tile), derived_root=tmp_path)
         assert info["side"] == side and info["max_abs_m"] == 0
         rows = locked if side == "north" else locked.T[::-1]
         np.testing.assert_array_equal(rows[0, ::4], profile)
@@ -100,3 +100,98 @@ def test_scene_collision_profiles(monkeypatch):
         np.testing.assert_allclose(rows[8], (rows[0] + 115) / 2)
         assert np.all(rows[16:] == 115)
     assert np.all(raw == 115)
+
+
+def test_scene_locks_discovered_from_data_multi_side(tmp_path):
+    from ktl.grid import bbox_of
+
+    east_world = tmp_path / "dw671-jezewo-01" / "world"
+    south_world = tmp_path / "s8-12" / "world"
+    east_world.mkdir(parents=True)
+    south_world.mkdir(parents=True)
+    east_conf = _grid(140.0)
+    east_conf[:, 0] = 139.55
+    south_conf = _grid(140.0)
+    south_conf[0, :] = 139.35
+    south_conf[0, -1] = 139.55  # shared SE corner matches east scene
+    np.save(east_world / "terrain_conformed.npy", east_conf)
+    np.save(south_world / "terrain_conformed.npy", south_conf)
+
+    tile = "podlaskie-086-099"
+    specs = seam.scene_locks_for_tile(tile, bbox_of(tile), derived_root=tmp_path, refresh=True)
+    assert [(s["side"], s["scene"], s["collision"]) for s in specs] == [
+        ("south", "s8-12", False),
+        ("east", "dw671-jezewo-01", False),
+    ]
+
+    raw = _grid(140.0)
+    locked, report = seam.lock_tile(tile, raw, bbox_of(tile), derived_root=tmp_path)
+    assert report is not None and len(report["locks"]) == 2
+    assert {r["scene"] for r in report["locks"]} == {"dw671-jezewo-01", "s8-12"}
+    assert all(r["max_abs_m"] == 0.0 and r["over_5cm"] == 0 for r in report["locks"])
+    np.testing.assert_array_equal(locked[:, -1], east_conf[:, 0])
+    np.testing.assert_array_equal(locked[-1, :], south_conf[0, :])
+    assert locked[1000, 1000] == 140.0
+    assert np.all(raw == 140.0)
+
+
+def test_collision_rows_all_four_sides(monkeypatch, tmp_path):
+    from qa import route_obstacles
+
+    calls = []
+
+    def fake_read_glb(path, nodes):
+        calls.append(path.name)
+        name = path.stem.split("_")
+        ci, cj = int(name[1]), int(name[2])
+        x0, x1 = -1024 + ci * 256, -1024 + (ci + 1) * 256
+        n0, n1 = 1024 - (cj + 1) * 256, 1024 - cj * 256
+        verts = []
+        for e in np.arange(x0, x1 + 1, 4, dtype=float):
+            for n in (n0, n0 + 4, n1 - 4, n1):
+                h = 100.0 + (e + 1024) * 0.001 + (1024 - n) * 0.002
+                verts.append((e, n, h))
+                verts.append((e, n, h - 10.0))  # skirt below surface must be ignored
+        for n in np.arange(n0, n1 + 1, 4, dtype=float):
+            for e in (x0, x0 + 4, x1 - 4, x1):
+                h = 100.0 + (e + 1024) * 0.001 + (1024 - n) * 0.002
+                verts.append((e, n, h))
+                verts.append((e, n, h - 10.0))
+        return [("terrain_lod2", "m", np.array(verts), np.zeros((0, 3), int))]
+
+    monkeypatch.setattr(route_obstacles, "read_glb", fake_read_glb)
+    grid_pos = np.arange(0, 2049, 4, dtype=float)
+
+    rows_n = seam.collision_rows(tmp_path, "north")
+    np.testing.assert_allclose(rows_n[0], 100.0 + grid_pos * 0.001 + 2048 * 0.002)
+    np.testing.assert_allclose(rows_n[1], 100.0 + grid_pos * 0.001 + 2044 * 0.002)
+
+    rows_s = seam.collision_rows(tmp_path, "south")
+    np.testing.assert_allclose(rows_s[0], 100.0 + grid_pos * 0.001)
+    np.testing.assert_allclose(rows_s[1], 100.0 + grid_pos * 0.001 + 4 * 0.002)
+
+    rows_e = seam.collision_rows(tmp_path, "east")
+    np.testing.assert_allclose(rows_e[0], 100.0 + grid_pos * 0.002)
+    np.testing.assert_allclose(rows_e[1], 100.0 + 4 * 0.001 + grid_pos * 0.002)
+
+    rows_w = seam.collision_rows(tmp_path, "west")
+    np.testing.assert_allclose(rows_w[0], 100.0 + 2048 * 0.001 + grid_pos * 0.002)
+    np.testing.assert_allclose(rows_w[1], 100.0 + 2044 * 0.001 + grid_pos * 0.002)
+
+
+def test_real_derived_discovery_includes_086_099_and_092_106():
+    if not seam.DERIVED_ROOT.is_dir():
+        return
+    s_086 = seam.scene_locks_for_tile("podlaskie-086-099")
+    assert {(s["side"], s["scene"]) for s in s_086} == {
+        ("east", "dw671-jezewo-01"),
+        ("south", "s8-12"),
+    }
+    assert all(s["collision"] for s in s_086)
+    s_092 = seam.scene_locks_for_tile("podlaskie-092-106")
+    assert {(s["side"], s["scene"]) for s in s_092} == {
+        ("east", "dk65-10"),
+        ("north", "knyszyn-s"),
+        ("west", "dw671-tykocin-02"),
+    }
+    assert all(s["collision"] for s in s_092)

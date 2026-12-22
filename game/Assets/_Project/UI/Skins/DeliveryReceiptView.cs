@@ -65,6 +65,13 @@ namespace Game.UI.Skins
             action.style.display = receipt.style.display = close.style.display = DisplayStyle.None;
         }
 
+        public void ShowReason(string reason)
+        {
+            Hide();
+            receipt.text = reason;
+            receipt.style.display = DisplayStyle.Flex;
+        }
+
         public void ShowReady()
         {
             Hide();

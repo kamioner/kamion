@@ -26,19 +26,31 @@ def route(rid):
     return json.loads((DATA / "Regions" / rid / "route_endpoints.json").read_text("utf8"))
 
 
-def test_derive_uses_authored_route(monkeypatch, capsys, tmp_path):
+def test_derive_uses_authored_route(monkeypatch, capsys):
     rid = "dk65-grajewo-01"
+    region = REGIONS[rid]
+    exported_path = DATA / "Regions" / rid / "route_start.json"
     monkeypatch.setattr(sys, "argv", ["regions.py", "--derive", rid])
-    # Exercise planning before the first export, even for already shipped tiles.
-    target = tmp_path / "Data/Regions" / rid / "route_endpoints.json"
-    target.parent.mkdir(parents=True)
-    target.write_bytes((DATA / "Regions" / rid / target.name).read_bytes())
-    monkeypatch.setattr(regions, "__file__", str(tmp_path / "tools/worldgen/regions.py"))
+
+    if exported_path.is_file():
+        regions.main()
+        out = capsys.readouterr().out
+        exported = json.loads(exported_path.read_text("utf8"))
+        pts = [(region.origin[0] + e, region.origin[1] + n) for e, n in exported["points_en"]]
+        xs, ys = zip(*pts)
+        bounds = [round(v, 1) for v in (min(xs), min(ys), max(xs), max(ys))]
+        assert "route source: exported route_start.json" in out
+        assert f"route bounds {bounds}" in out
+
+    real_is_file = Path.is_file
+    monkeypatch.setattr(Path, "is_file", lambda self: False if self == exported_path else real_is_file(self))
     regions.main()
+    out = capsys.readouterr().out
     endpoints = route(rid)
     xs, ys = zip(endpoints["start_epsg2180"], *endpoints.get("via_epsg2180", []), endpoints["end_epsg2180"])
     bounds = [round(v, 1) for v in (min(xs), min(ys), max(xs), max(ys))]
-    assert f"route bounds {bounds}" in capsys.readouterr().out
+    assert "route source: authored EPSG:2180 points" in out
+    assert f"route bounds {bounds}" in out
 
 
 def test_northbound_chain():
@@ -66,13 +78,8 @@ def test_northbound_chain():
         assert tuple(spec["bbox"][k] for k in ("xmin","ymin","xmax","ymax")) == b.bbox
         assert (spec["origin"]["x"], spec["origin"]["y"]) == b.origin
         assert (spec["teryt_powiat"], *spec.get("teryt_powiat_extra", [])) == b.powiaty
-        if (folder / "roads.graph.json").exists():
-            assert not spec.get("definition_only", False)
-            assert set(spec["products"]) >= {"roads.graph.json", "terrain.json", "buildings.geojson", "ortho.json"}
-            for product, path in spec["products"].items():
-                assert ROOT / path == folder / product and (ROOT / path).is_file()
-        else:
-            assert spec["definition_only"] and not spec["products"]
+        assert not spec.get("definition_only") and spec.get("products")
+        assert (folder / "roads.graph.json").is_file()
     assert box(*REGIONS[ids[-1]].bbox).contains(Point(route(ids[-1])["end_epsg2180"]))
 
 
@@ -107,13 +114,18 @@ def test_corner_routes_are_streaming_only():
     assert marked == {f"dk65-grajewo-{i:02d}" for i in (6, 11, 13, 22)}
 
 
-def test_local_procurement(sheet_manifests):
+def test_local_procurement():
     sheets = rows("arkusze.csv")
     assert all(r["status"] == "LOKALNIE" and r["lata_lokalne"] for r in sheets)
     local_sheets = set()
-    for manifest in sheet_manifests:
-        for entry in manifest["files"]:
-            local_sheets.add((manifest["product"], entry["godlo"], entry["akt_rok"]))
+    for pattern in ("gugik-nmt-*.json", "gugik-orto-*-rgb-0p25-*.json"):
+        for path in (DATA / "SourceManifests").glob(pattern):
+            # KTL raw ASC/XYZ manifests use a different schema without 1:5000 sheet godlo/akt_rok.
+            if path.name.startswith("gugik-nmt-ktl-"):
+                continue
+            manifest = json.loads(path.read_text("utf8"))
+            for entry in manifest["files"]:
+                local_sheets.add((manifest["product"], entry["godlo"], entry["akt_rok"]))
     for sheet in sheets:
         for year in sheet["lata_lokalne"].split():
             assert (sheet["produkt"], sheet["godło_1_5000"], year) in local_sheets

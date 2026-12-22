@@ -1,13 +1,13 @@
 --- a/Data/Regions/dw670-07/region.yaml
 +++ b/Data/Regions/dw670-07/region.yaml
-@@ -1,5 +1,5 @@
+@@ -1,20 +1,20 @@
  id: dw670-07
  title: DW670 — Goniądz → okolice Suchowoli, odcinek 7
 -status: WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-12,19))
 +status: WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-12,19), +32 m E)
  candidate: L_dw670_etap6
  crs:
-@@ -7,14 +7,14 @@
+   horizontal: EPSG:2180 (ETRF2000-PL / CS92)
    vertical: PL-EVRF2007-NH (EPSG:9651)
    axes_unity: X = east (EPSG:2180 x), Y = up, Z = north (EPSG:2180 y)  [ADR 0003]
  bbox:
@@ -53,14 +53,14 @@
  }
 --- a/Data/Regions/dw670-08/region.yaml
 +++ b/Data/Regions/dw670-08/region.yaml
-@@ -1,5 +1,5 @@
+@@ -1,20 +1,20 @@
  id: dw670-08
  title: DW670 — Goniądz → okolice Suchowoli, odcinek 8
 -status: WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-11,19))
 +status: WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-11,19), +32 m E)
  candidate: L_dw670_etap6
  crs:
-@@ -7,14 +7,14 @@
+   horizontal: EPSG:2180 (ETRF2000-PL / CS92)
    vertical: PL-EVRF2007-NH (EPSG:9651)
    axes_unity: X = east (EPSG:2180 x), Y = up, Z = north (EPSG:2180 y)  [ADR 0003]
  bbox:
@@ -107,14 +107,14 @@
  }
 --- a/Data/Regions/dw670-09/region.yaml
 +++ b/Data/Regions/dw670-09/region.yaml
-@@ -1,5 +1,5 @@
+@@ -1,20 +1,20 @@
  id: dw670-09
  title: DW670 — Goniądz → okolice Suchowoli, odcinek 9
 -status: WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-10,19))
 +status: WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-10,19), +32 m E)
  candidate: L_dw670_etap6
  crs:
-@@ -7,14 +7,14 @@
+   horizontal: EPSG:2180 (ETRF2000-PL / CS92)
    vertical: PL-EVRF2007-NH (EPSG:9651)
    axes_unity: X = east (EPSG:2180 x), Y = up, Z = north (EPSG:2180 y)  [ADR 0003]
  bbox:
@@ -159,7 +159,7 @@
    "confidence": "UNVERIFIED — przejazd zestawu po imporcie"
 --- a/tools/worldgen/regions.py
 +++ b/tools/worldgen/regions.py
-@@ -1196,21 +1196,24 @@
+@@ -1188,21 +1188,24 @@
      ),
      "dw670-07": Region(
          id="dw670-07", title="DW670 — Goniądz → okolice Suchowoli, odcinek 7", candidate="L_dw670_etap6",

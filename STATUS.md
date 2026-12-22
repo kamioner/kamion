@@ -1,3 +1,63 @@
+## grok-sterownik-ronda-s25 · Zjazd automatu na rondzie dw678-01
+
+- Analiza bez Unity. Zjazd `drive6` **8,196 m** na rondzie Działkowa to sterownik testowy (`PathFollower`, dojazd **22,72 km/h**, `MinLookAhead=5`): w t=571 ciągnik **22,86 m** od środka, postój **33,02 m** od środka, naczepa **48,84°** od ciągnika. GPS `NavTrip` `etap2-powrot` leży na osi pierścienia (mediana **24,97 m**, `radius_gen` **24,95**). `drive8` przy **9 km/h**: max `cross` **0,463 m**. Pozostałe ronda czynnych ofert: NavTrip strict 5/5; punkty „wewnątrz” okręgu to wiadukty, tunele albo dolna Paderewskiego. `drive9` stanął na `dw669-wiadukt` **533,72 m** od najbliższego ronda. Przejazd gracza: `UNVERIFIED`. Raport: `artifacts/grok-sterownik-ronda-s25/WYNIKI.md`.
+- NASTĘPNY KROK dla lidera: `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\grok-sterownik-ronda-s25\WYNIKI.md`
+
+## helium-rozmiar-dalej-s25 · Jak zejść poniżej 25 GB dla 136 kafli (W2b)
+
+- Tylko analiza (bez Unity, `build_world`, testów w trakcie pomiaru wydajności, zmian `ProjectSettings/`, `Packages/`, `.asmdef`, `HANDOVER.md`). Raporty: `artifacts/helium-rozmiar-dalej-s25/WYNIKI.md` (worktree + główne `artifacts/` z 7 skryptami pomocniczymi).
+- Wyjaśniono rozbieżność #12 vs `codex-tekstury-wspolne-s25`: #12 miał PBR `4096 px` (`492,17 MiB`/kafel), Codex miał `-materialTier Medium` `2048 px` (`127,46 MiB`/kafel) i 54 % impostorów wśród usuniętych tekstur (`0,3971` marginalnie, `0,3792` cały 2-kaflowy player, vs `0,5612` build #12). Ostrożny szacunek Codex `23,18 GB` dla 81 kafli implikuje współczynnik reszty **`0,8738`** (`UNVERIFIED`).
+- **W2b (136 kafli = 81 + 55 rural, po `_Shared`):** `39,66 GB` nieskompr. (`35,12 GiB` nie-tex świata + `0,79 GiB` unikalne tex + `1,03 GiB` non-world) → **`34,66 GB`** przy A1 (`0,8738`, +9,66 GB > 25 GB), **`30,55 GB`** hybrydowo (`23,18` + 55r×`0,5612`), **`22,26 GB`** przy starym `0,5612`, **`15,04 GB`** przy `0,3792`. Tekstury unikalne na kafel to tylko `58,44 MiB / 81 = 0,72 MiB`/kafel (`copies==1`).
+- Największe pozostałe pozycje W2b (nieskompr.): `Meshes/High` `22,67 GB` (60,1 %; `knyszyn-w`: teren 84,4 % — `terrain_band` 45,7 % + `terrain_lod1` 29,2 %), `Meshes/Low` `7,25 GB` (19,2 %; 66,6–84,9 % duplikuje `High`), `WorldGI` `3,80 GB` (10,1 %; `RGBA32`), `Instances.asset` `2,53 GB` (6,7 %; 87,3 % prototypów w `knyszyn-w` powielone z `tykocin`), `Collision` `1,32 GB` (3,5 %; `terrain` 4 m = 62–85 %).
+- 5 oszczędności (W2b nieskompr. / @`0,874`): **#1** współdzielenie siatek `Low ↔ High` (`5,08 / 4,44 GB`, 0 % zmian w kabinie), **#2** usunięcie `terrain_lod1` z `High` (`5,99 / 5,24 GB`, ryzyko średnie), **#3** `WorldGI` BC7/DXT5 + brak `2m` (`3,04 / 2,65 GB`), **#4** `_Shared/Prototypes` (`2,02 / 1,77 GB`, 0 % zmian w kabinie), **#5** `Collision` 8 m (`0,78 / 0,68 GB`). Łącznie wszystkie 5: `22,75 GB` nieskompr. (**`19,88 GB`** @`0,874`, **`12,77 GB`** @`0,561`, **`8,63 GB`** @`0,379`).
+- NASTĘPNY KROK dla lidera: `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\helium-rozmiar-dalej-s25\WYNIKI.md` (i pełny build Win64 81 kafli po scaleniu `_Shared`, aby zmierzyć prawdziwy współczynnik kompresji przed startem W2b).
+
+## grok-przeglad-woda-wsie-s25 · Przegląd wody q10-05 i poprawek wsi q10-04
+
+- Replay: oficjalny `Q10WaterOffline.ps1` **PASS** (liczby = raport Helium); niezależna sonda szwu `092-090`↔`092-091` **12/13** próbek Δ>0,25 m, max **2,160 m**. `Q10VillageOffline` na poprawkach autora **PASS** (4 kafle + 1+8 dostawy). GIS budżetowe **77 passed in 80.46s**. Pominięcie `mesh.normals` zgodne z `WorldWater.shader`. Bez zmian kodu runtime (P1 szwu i `ContactStrip` bez małej bezpiecznej poprawki). Player / PNG po zmianie / `Publication.Ms`: `UNVERIFIED`.
+- Raport: `artifacts/grok-przeglad-woda-wsie-s25/WYNIKI.md` (+ kopia w głównym `artifacts`). Bez Unity / `build_world` / `ProjectSettings/` / `HANDOVER.md`.
+- NASTĘPNY KROK dla lidera: `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\grok-przeglad-woda-wsie-s25\WYNIKI.md`
+
+## grok-przeglad-woda-wsie-s25 · start przeglądu
+
+- Przeczytano `CLAUDE.md`, `docs/owner/AGENT-RULES.md`, `docs/06`, karty `docs/ktl-q10/04.md` i `05.md`, raporty `helium-ktl-q10-05-s25` i `helium-q10-04-poprawki-s25`. Kod autora: `a98cc78d52` (woda) i `cc782e22ca` (wsie); w HEAD `6bc57750e2` tych commitów nie ma. Obejrzano bazę Q8: `121-090`, `121-090-road`, `seams/edge-2` High clear/overcast — jednolita niebieska tafla.
+- Shader `WorldWater.shader` czyta `COLOR` + `TEXCOORD0`, bez `NORMAL`. `Kamion/World Water` brak w `Kamion.variants.txt` zwykłego buildu. Lab kopiuje roślinność w `LabBuild.BuildScenes`; `BuildCommands -experimentalKtl` nie kopiuje `KTLVegetation`.
+- Bez Unity / `build_world` / `ProjectSettings/` / `HANDOVER.md`. NASTĘPNY KROK: niezależny replay offline wody i dostawy `Q10Village` z gałęzi autora, potem budżety GIS w 1 procesie.
+
+## grok-gis-decyzje-s25 · Rozstrzygnięcie RAW_OK +7 i crossings dk19-sokolka-09
+
+- `test_rail_0217`: `dk19-sokolka-09` zbudowany; pomiar `crossings: 0`, `track_km 0.559`, skip `osm:way/1410839585` (`railway=disused`, ADR 1072). Asercja `>= 0` zastąpiona dokładnymi `RAIL_CROSSINGS` dla 9 kafli (w tym `dk65-03: 0`). `test_rail_0217.py` **26 PASS** (41,72 s).
+- `RAW_OK` +7: tilelab (6) zostaje — `knyszyn-w` / `podlaskie-057-111` bez `carriageway_split`, plik = graf efektywny. `scripts/audit-petla-s25.py` **poprawiony**: pętla zawiera `knyszyn` (4 splity, 12 krawędzi, max Δ 32,0 m) → `effective_graph`. Audyt exit 0, tam 81974,882 m, węzły `n4898926854s`. `test_effective_graph_readers.py` **21 PASS** (25,81 s). Budżetowe **77 PASS**.
+- Bez Unity / `build_world` / `ProjectSettings/` / `HANDOVER.md`. Pełny `tests/gis` = `UNVERIFIED`. Raport: `artifacts/grok-gis-decyzje-s25/WYNIKI.md`.
+- NASTĘPNY KROK dla lidera: `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\grok-gis-decyzje-s25\WYNIKI.md`
+
+## helium-oferty-place2-s25 · Ostatnie brakujące place ofert etapów 3–5
+
+
+- Aktywne oferty: `5/13 → 5/13` (żadna nie aktywowana; `surveyAccepted: false` bez zmian dla etapów 3–6). Bez Unity, `build_world`, zmian `ProjectSettings/`, `Packages/`, `.asmdef`, `HANDOVER.md`, `Data/raw/derived`.
+- Przeskanowano OSM + BDOT10k (poprawne kolumny `FUNKCJAOGOLNABUDYNKU`/`PRZEWAZAJACAFUNKCJABUDYNKU`) + wyrenderowano i obejrzano **14 wycinków ortofoto GUGiK 0,25 m/px** (`ortho/01..14_*.jpg`, pokrycie `1.0`).
+- **Etap 5 (`dk8-korycin-10`, `w1246216306`):** wykryto na orto 2024-05-28 (`N-34-95-C-c-4-4`), że „brama W” `(772560, 616218)` z `helium-place-ofert-s25` jest **zablokowana stosem drewna**! Zaktualizowano `cargo_trips.authored.json` i `tests/gis/test_b209_dock.py` (`STRIPS[STORE]`) na rzeczywistą otwartą główną bramę NW **`(772580.0, 616258.0)`** (`3,98 m` od osi asfaltowej `w151082706`, `3,96 m` w KRTG; ~10 m szerokości). A* strict `11,5 t`: **PASS 8/8 (`11 654,53 m`, `relaxed=0`)** w obie strony (koniec `StartOffRoad`!).
+- **Etap 4 (`dw676-suprasl-02` → `04`):** `dw676-suprasl-01` ma strefę `PTZB 35 440 m²` z 3 naczepami, ale `ul. Wysockiego` nie łączy się z DW676 wewnątrz kafla `01` (`NoPath`). Przeniesiono początek z odrzuconego `02` (`surface=ground` + `SameCut 0,125 m`) na obiekt handlowo-magazynowy **`dw676-suprasl-04` (`w1123871319`, magazyn `968,7 m²`)**, brama przy dedykowanym pasie zjazdowym **`(784100.0, 599464.0)`** (`23,58 m` w KRTG; skorygowano stary pkt `(784058, 599444)` na trawniku SW). A* strict `11,5 t`: **PASS 4/4 (`5 867,87 m` / `5 868,18 m`, `relaxed=0`)**.
+- **Etap 3 (`dk65-grajewo-04`):** potwierdzono brak hali magazynowej na `04` (`405 m²` = gosp. rolne z belami, stacja bez hali) i `05..13` (`07` = biurowiec + dworzec). Najbliższy tartak na trasie: `dk65-grajewo-14` `(735280, 636145)` (`route.bytes=True`, diag. `10,0 t`: PASS 6/6 `6 741,08 m`). **Bez zmiany w JSON** z powodu `maxaxleload=10` na całej DK65 (FAIL strict `11,5 t`).
+- Testy: `nav-runner` **212/212 PASS** (2 s); `pytest` (`test_b209_dock`, `test_budget_0221`, `test_hero_bridge`, `test_world_v31`) **46/46 PASS** (4,41 s); `test_typology_0238.py` = `UNVERIFIED` (czas > 10 s, zakaz zadań w tle). Dowody w `artifacts/helium-oferty-place2-s25/` (worktree + główne repo).
+- NASTĘPNY KROK dla lidera: `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\helium-oferty-place2-s25\WYNIKI.md`
+
+## helium-oferty-place-s25 · Podłączenie potwierdzonych placów do nieaktywnych ofert
+
+- Aktywne oferty: `5/13 → 5/13` (wszystkie etapy 3–6 pozostają `surveyAccepted: false`; brak kafli w `region_catalog.json`: `0/23`, `0/8`, `0/17`, `0/28`). Bez Unity, `build_world`, zmian `ProjectSettings/`, `Packages/`, `.asmdef`, `HANDOVER.md` ani osłabiania walidatora.
+- `game/Assets/_Project/Gameplay/Resources/Nav/cargo_trips.authored.json`: podpięto wyłącznie place #1 `WYSOKA` (`etap6-tam`/`etap6-powrot`: `w514024605` `(764122, 640232)` ↔ `w319028868` `(771054, 642662)`, A* strict `7/7`, `9 171,10 m`; `etap3`: tylko `dk65-grajewo-19` `w815070875` `(732864, 642426)`; `etap4`: tylko `dw676-suprasl-07` `w200039686` `(788760, 602464)` + poprawiony szew `03→02` w `etap4-powrot` na jezdnię zachodnią `w674080046` `(783115, 598895.085)` → PASS `6/6`, `8 299,95 m`). `etap5` współrzędne bez zmiany (chroni B-209 / `test_b209_dock.py`). Nazwy fikcyjne/neutralne.
+- Nowe diagnozy: `etap4-tam` `NoPath dw676-suprasl-03` = `SameCut` `0,125 m > 0,05 m` na osi KRTG `w518601635` (`node diff=0, dot=1,0`, `pt diff=(-0,083, 0,093)`); `etap3` `NoPath` = `maxaxleload=10 < 11,5 t` (diag. `10 t`: `16/16`, `22 279,67 m`).
+- Testy: `nav-runner` **211/211 PASS** (7 s, +3 nowe w `CargoOffersValidationTests.cs`); `pytest` `test_b209_dock` + `test_budget_0221` + `test_hero_bridge` + `test_world_v31` **46/46 PASS** (8,16 s); `test_typology_0238` **34/34 PASS** (127,93 s). Dowody w `artifacts/helium-oferty-place-s25/` (worktree + główne repo).
+- NASTĘPNY KROK dla lidera: `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\helium-oferty-place-s25\WYNIKI.md`
+
+## helium-przeglad-q9-kod-s25 · Niezależny przegląd kodu fali q9 (q9-10, q9-14, q9-16)
+
+- Przeczytano `CLAUDE.md`, `docs/owner/AGENT-RULES.md`, `docs/06_GRAFIKA_ANTI_AI_SLOP.md`, `docs/ktl-q10/01.md` (`B-01..B-09`) oraz raporty `codex-ktl-q10-plan-s25`, `codex-ktl-q9-10-s25`, `codex-ktl-q9-14-s25` i `task.md` z `codex-ktl-q9-16-s25`.
+- Przejrzano pełne diffy i kontekst kodu: `q9-10` (`bc4d8ac958`), `q9-14` (`2cedc849af`) oraz tylko odczyt gałęzi `codex-ktl-q9-16-s25` (`d794425e64`, plus porównanie `before.csv` vs `after.csv`: `133` wiersze, `64` zmienione, `emitted` bez zmian, `zero_area_roof` `11 → 11`).
+- Znaleziono **10 nowych** problemów/luk (`Q9-N1..Q9-N10`, bez duplikowania `B-01..B-09`), w tym 1 wysoki (`KtlCover.cs:311-340` — współdzielona `sceneCopy` i pomijanie drugiego shadera LOD w `BindTerrain`), 4 średnie (`Q9-N2..Q9-N5`) i 5 niskich (`Q9-N6..Q9-N10`). Wszystkie niewykonane w silniku oznaczone `UNVERIFIED`.
+- Bez zmian kodu runtime, Unity, `build_world`, `ProjectSettings/`, `HANDOVER.md`, `Data/raw/derived` ani plików na `F:`. Raport zapisany w `artifacts/helium-przeglad-q9-kod-s25/WYNIKI.md` (worktree + główne repo).
+- NASTĘPNY KROK dla lidera: `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\helium-przeglad-q9-kod-s25\WYNIKI.md`
+
 ## helium-petla-naprawa-s25 · Naprawa blokad grywalnej pętli przed buildem #13
 
 - Baza: `384f102872` (gałąź `helium-petla-naprawa-s25`), bez Unity / `build_world`, bez zmian w `ProjectSettings/`, `Packages/`, `.asmdef`, KTL, `HANDOVER.md` ani `cargo_trips.authored.json`.
@@ -9196,6 +9256,19 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C
 Q8 WARUNKOWO · 08/09/13/18 TAK, 10/14/16 WARUNKOWO. 60 par PNG. Bez kart NIE.
 Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-q8-odbior-s25/WYNIKI.md
 
+<<<<<<< HEAD
+## Q9 odbiór s25
+Q8 d54f9a66a8 jest przodkiem 630f4c9fdb. Kopie compile, stage, lab (PHONE_RUN), report w artifacts/codex-ktl-q9-odbior-s25. Czekam bez slotu na trzy exit=0. Następnie: git log -1 codex-ktl-q9-10-s25
+=======
+Q9-16. Q8 d54f9a66a8 w historii. KtlRoot → Buildings → Village.Plan → BuildingJobs → Solid/Publish. Kontekst pomijany po odczycie pierścieni.
+Dalej: pwsh artifacts/codex-ktl-q9-16-s25/compile.ps1
+
+Q9-16. Pomiar bazowy offline: 087-063 26/26 siatek, 109-078 30/30. Po projekcji i NMT odpowiednio 18 i 10 ID z próbą piksela. Widoczność Unity UNVERIFIED.
+Dalej: uv run --no-project --with lz4 python artifacts/codex-ktl-q9-16-s25/audit.py
+
+Q9-16. Okna gospodarcze i niski spadek modułu Utility1. Próbki szkła 10→13 i 12→16, Roslyn OK. FarmWindowsReachReadyDrivingTiles czeka na PlayMode.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ktl-q9-16-s25
+>>>>>>> codex-ktl-q9-16-s25
 Q9 plan — trzy karty 10/14/16 i odbiór. Detale pól w 14, bez ponownego otwierania 13.
 Następny krok: Get-ChildItem artifacts/codex-ktl-q9-plan-s25/*/task.md | Get-FileHash
 Q9 plan — sprawdzono 4 kopie i wpisy kolejki, odbiór ostatni. Raport WYNIKI.md.
@@ -9216,6 +9289,80 @@ Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typolo
 
 79 PASS w czterech zestawach budżetowych i test_podlasie_seams_s25, 4 PASS w nowym teście szwów. GIS 3/3, bez Unity i zapisów generated w repo.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_grajewo_corridor.py
+
+Q10-01 | def6a0d9f6 | Q9 428f6b3a2f started, brak WYNIKI. Tylko przygotowanie testów. B-09 RED brak meta.
+Dalej: scripts\cli-jobs\wgpy.cmd -m pytest -q tests/ktl/test_q10fix.py
+
+Q10-01 | Przygotowano Q10FixBounds B-01..03 (Build, Visit, Rasterize), wykonanie offline przed poprawkami.
+Dalej: git rev-parse codex-ktl-q9-odbior-s25
+
+Q10-01 | B-04 test dwóch kolejności OnDestroy i ponownego użycia nazwy, istniejący impostor_tree_pine_0.png.
+Dalej: Get-Content "$HOME/Documents/Claude/kamion/artifacts/codex-ktl-q9-odbior-s25/cli.status" -Tail 1
+
+Q10-01 | B-05 test konstruktora i Load. export_batch.validate_export wymaga bytes i generator w każdym wpisie. Q9 4b45b36a30 started.
+Dalej: git grep -n 'manifest.json' -- tests/ktl game/Assets/_Project/Tests
+
+Q10-01 | Próba offline przed Q9, B-01/02/03/05 24 RED, 6 PASS w NUnit. Log artifacts/codex-ktl-q10-01-s25/before.txt.
+Dalej: pwsh tests/ktl/Q10FixOffline.ps1
+
+Q10-01 | B-08 test rzeczywistych AddStrip i Quad na tej samej Geometry oraz odczytu Mesh w odbiorze.
+Dalej: git rev-parse codex-ktl-q9-odbior-s25
+
+Q10-01 | Q10FixStream offline 26 RED / 8 PASS łącznie. B-06a,b RED, 4 ms i B-06c PASS. Stan grafu, collider i powiadomienia symulowane.
+Dalej: pwsh tests/ktl/Q10FixOffline.ps1
+
+Q10-01 | Próba Atlas/ReturnTextures i Geometry.Publish na atrapach Unity. 29 RED / 8 PASS, pełne testy Mesh oraz OnDestroy przygotowane do odbioru.
+Dalej: pwsh tests/ktl/Q10FixOffline.ps1
+
+Q10-01 | B-07 Prepare → ObserveKtlRead, dwa timeouty na sygnale. NUnit przed Q9 31 RED / 8 PASS, osobno B-09 RED.
+Dalej: Get-Content "$HOME/Documents/Claude/kamion/artifacts/codex-ktl-q9-odbior-s25/cli.status" -Tail 1
+
+Q10-01 | Dodano PlayMode Q10FixJourney 3 wizyty, izolacja TileLab bez asmdef, Provider w NUnit offline. 40 prób, 31 RED / 9 PASS. Q9 4b45b36a30 started.
+Dalej: git rev-parse codex-ktl-q9-odbior-s25
+⏳ Q9 odbiór po wznowieniu: main fe882a3bb2 zawiera 10 i 14. Bez slotu czekam na 16.
+Dalej: Get-Content ../../../artifacts/codex-ktl-q9-16-s25/cli.status -Tail 1
+
+Q9 odbiór · migawka 4036/4036, 0 błędów (stage.log)
+Dalej: Get-Content ../../../artifacts/codex-ktl-q9-16-s25/cli.status -Tail 1
+⁣Q9-16 WIP. Po scaleniu main zachowano oba dzienniki. Dalej: pwsh artifacts/codex-ktl-q9-16-s25/compile.ps1
+Q9-16 WIP. Roslyn Win i Editor oraz testy skompilowane. Dalej: Get-Content artifacts/codex-ktl-q9-16-s25/run*.log -Tail 2
+Q9-16 WARUNKOWO. 133 rekordy rozliczone offline, 77 PASS budżetów. GIS 41 FAIL / 2 ERROR, taper niepełny. PNG i PlayMode UNVERIFIED. Dalej: Get-Content artifacts/codex-ktl-q9-16-s25/WYNIKI.md
+
+Q9 odbiór · Q9 10 7fb7bed991 i 14 e58abd6fd8 już w main, merge 16 6318696ce0, trzy exit=0
+Dalej: pwsh artifacts/codex-ktl-q9-odbior-s25/compile.ps1
+
+Q9 odbiór · Roslyn OK i GIS 77/77
+Dalej: pwsh artifacts/codex-ktl-q9-odbior-s25/lab.ps1
+
+Q9 odbiór · Win64 f6cc6ebf9a Edit 28 Play 17 OK, 6 publikacji ponad 4 ms, 1 klatka ponad 100 ms
+Dalej: scripts/cli-jobs/wgpy.cmd artifacts/codex-ktl-q9-odbior-s25/report.py
+
+Q9 odbiór · Q9 NIE 08, TAK 09/13/18, WARUNKOWO 10/14/16. 60 par PNG, audyt CSV, edge-4 Masonry
+Dalej: Get-Content ../../../artifacts/codex-ktl-q9-odbior-s25/WYNIKI.md -Encoding utf8
+
+Q10-01 | Q9 exit=0 03:31:18 f62c02ff14, zgodny z d2ca1eb485, werdykt NIE. Od audytu zmieniony tylko Village.cs w runtime. Obie historie STATUS zachowane.
+Dalej: pwsh tests/ktl/Q10FixOffline.ps1
+
+Q10-01 | B-01..03 ogranicz wiersze wody i dziel ujemne współrzędne w dół
+Dalej: pwsh tests/ktl/Q10FixOffline.ps1
+
+Q10-01 | B-04 rozliczaj użytkowników konkretnej generacji atlasu
+Dalej: pwsh tests/ktl/Q10FixOffline.ps1
+
+Q10-01 | B-05 sprawdź hex i wymagane pola manifestu przed odczytem
+Dalej: pwsh tests/ktl/Q10FixOffline.ps1
+
+Q10-01 | B-06 odśwież sąsiadów po Clear i wykorzystaj wolny budżet
+Dalej: pwsh tests/ktl/Q10FixOffline.ps1
+
+Q10-01 | B-07 odrocz zwrot bufora i czytników do końca pracy bez blokowania Dispose
+Dalej: pwsh tests/ktl/Q10FixOffline.ps1
+
+Q10-01 | B-08 publikuj pełne kanały i czyść je razem z pozycjami
+Dalej: pwsh tests/ktl/Q10FixOffline.ps1
+
+Q10-01 | B-09 zapisz dziesięć stabilnych identyfikatorów skryptów
+Dalej: pwsh tests/ktl/Q10FixOffline.ps1
 Q10-02 | Analiza publikacji NMT. Baza def6a0d9f6, Q10-01 bez cli.status i WYNIKI.md. Q9-odbior exit=1. Zgłoszono wznowienie.
 Następny krok: Get-Content game/Assets/_Project/Tests/PlayMode/KtlFieldPlayTests.cs
 Q10-02 | Wzorzec offline UV i próbek PNG dla osi E/N po zmianie początku, 2049 punktów na brzeg. Bez wykonania shadera.
@@ -9227,9 +9374,66 @@ Następny krok: git rev-parse codex-ktl-q10-01-s25
 Q10-02 | 01:49:24 Q10-01 nadal bez statusu i raportu. Raport częściowy w artifacts/codex-ktl-q10-02-s25. Blokada zgłoszona.
 Następny krok: Get-Content ../../../artifacts/codex-ktl-q10-01-s25/cli.status -Tail 1; Get-Content ../../../artifacts/codex-ktl-q10-01-s25/WYNIKI.md; git rev-parse codex-ktl-q10-01-s25
 
+helium-krtg-eksport-s25 | Stan main c778d07eed: 81 KNAV v2 + 145 KRTG (134x v2, 11x v3) = 64 niesparowane _route.bytes (15 bez .meta). export-odbl-derivative.py padał (exit 1, unmatched regions), BuildCommands.SaveNavigationAssets nie rzuca błędu lecz kopiuje wszystkie spakowane .bytes (UNVERIFIED bez Unity). Dogenerowano 64 brakujące KNAV v2 (3,65 MB, tools/ui/build_nav_map.py) + 64 .meta (unikalne GUID) i dodano test regresji test_repo_nav_assets_have_complete_knav_krtg_pairs_and_collect w tests/dist/test_export_odbl_derivative.py. Bez osłabiania kontroli licencji.
+Wyniki: eksport game/Assets exit 0 (294 pliki, 7 680 332 B, pominięto 72 197 obrysów BDOT10k); test_export_odbl_derivative 42 passed; test_package_windows (odbl/b322/b531/b533/build12) 33 passed; budżety GIS 7+34+36 = 77 passed. docs/owner/nowe-drogi.png jest już w docs/LICENSES.md:44 (audit.py: covered), ale bez podanej licencji — nie zgadywano.
+Następny krok: git merge --no-ff helium-krtg-eksport-s25 (po stronie lidera; dla częściowych buildów osobno rozstrzygnąć pakowanie Resources/CabDisplay/Nav vs expected_regions w package-windows.py).
+
+Q10-01 | Merge main, zachowano oba dzienniki. Q9 f62c02ff14 exit=0, wynik NIE, tylko lab.
+Dalej: pwsh artifacts/codex-ktl-q10-01-s25/Q10FixCompile.ps1
+
+Q10-01 | Buildings przeniesione 1:1, kompilacja offline OK.
+Dalej: pwsh tests/ktl/Q10FixOffline.ps1
+
+Q10-01 | Zamrożone c4187a228c, offline 40/40, GIS + GUID 78/78. Odbiór Unity pozostaje UNVERIFIED.
+Dalej po imporcie: scripts/cli-jobs/wgpy.cmd -m pytest -q tests/ktl/test_q10fix.py
+
+Q10-02 | Wznowienie. HEAD = main bd9d38dba0, merge 5a6e5cb164 obejmuje 420d0223d0 i kod c4187a228c. Q9 i Q10-01 exit=0. Alfa specjalnych przejść scen zostaje dla Q9.
+Dalej: rg 'SetWeights|CoverMaterial' game/Assets/_Project/World/Runtime/Procedural/KtlCover.cs
+
+Q10-02 | Publikacja NMT z RGB Q9, kodami upraw i miedzy oraz materiałem Resources/Q10Field. Specjalne przejścia scen bez zmian.
+Dalej: pwsh ../../../artifacts/codex-ktl-q10-02-s25/Q10FieldCompile.ps1
+
+Q10-02 | C# player/editor/testy i DXC VS/PS OK. PrepareCover RGB zgodne na 4 kaflach, tagi 0/2048 różnic. Wzorzec UV i rzędów PASS. GIS 77/77. PlayMode poszerzony o zasoby i fazy.
+Dalej: git diff --check bd9d38dba0 HEAD
+
+Q10-02 | Raport i dowody w artifacts/codex-ktl-q10-02-s25/WYNIKI.md. Odbiór wizualny, liczniki i czas UNVERIFIED.
+Dalej w Q10-odbior po zajęciu slotu: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Game.Tests.Q10FieldPublicationTests
+
+helium-ktl-manifest-s25 | Audyt 4136/4136 kafli F:\kamion-archiwum\ktl-podlasie (2,968 GiB, SHA-256 + CRC32 + nagłówki + reguły KtlCatalog.cs/KtlPackage.cs). 4129 generator=2 OK; dokładnie 7 bez pola generator miało header.generator_version=1 i IDX1.generator=1 (077-093, 078-120, 081-119, 086-099, 086-115, 086-116, 105-107). Kopia zapasowa manifest.json.bak-pre-helium-ktl-manifest-s25-20261222 obok (SHA-256 zgodny). Atomowo uzupełniono generator=1 z nagłówka pliku (bez wpisywania 2), lista reexport-gen1.txt + audit-summary.json + WYNIKI.md w artifacts/helium-ktl-manifest-s25/. Regresje tests/gis/test_ktl_export.py: 18 passed in 3.27s; testy budżetowe GIS: 77 passed in 85.24s. Dekompresja LZ4 4129 kafli gen=2 i testy Unity: UNVERIFIED.
+Dalej (lider): cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ktl/export_batch.py --list-file artifacts/helium-ktl-manifest-s25/reexport-gen1.txt --out F:\kamion-archiwum\ktl-podlasie
+
+Q10-06 | Merge main 25c827f8e4. Q10-01 exit=0 04:04:13, c4187a228c w HEAD. Skraj, podszyt i osadzenie pni w Q10Forest; offline ALL PASS, Roslyn OK, GIS 77/77. Unity/PNG/pamięć UNVERIFIED.
+Dalej: pwsh tests/ktl/Q10ForestOffline.ps1; Get-Content artifacts/grok-ktl-q10-06-s25/WYNIKI.md
+
+Q10-06 | Wypełnienie kraty Visit 4,5 m przed liczeniem skraju; kołnierz tylko przy zachowanym pniu; maska drogi. Offline ALL PASS (w tym fałszywy skraj kraty i styk), Roslyn OK, GIS 77/77 w 63.97s. Unity/PNG/pamięć UNVERIFIED.
+Dalej: git log -1 --oneline; pwsh tests/ktl/Q10ForestOffline.ps1
+
+helium-przeglad-las-s25 | Przeglad grok-ktl-q10-06-s25 (152e448beb, scalony na galaz robocza) i naprawa 8 realnych bledow P0/P1: (1) P0 UV kukurydzy -> V_TALL mugwort, tuft -> V_SHORT; (2) P1 duplikaty ID (ox|1) -> JitterOdd + HashSet; (3) P1 wyjscia poza las/do budynkow i nawisy na zwir -> KtlForest.IsForest + ShrubRoadPadM=1.1 m; (4) P1 Q10ForestRecords pod #if UNITY_EDITOR||UNITY_INCLUDE_TESTS (0 B w playerze, bylo 2-26 MiB/kafel); (5) P1 mipChain:true w fallback z dysku; (6) P1 MarginWithRoadM (101-139: skraj przydrozny 4.4% -> 97.4%); (7) P1 kolnierz pine_bark tylko dla tree_pine_*, _Cull=2, shadowLodMask=0, skala [0.45,1] (trojkaty z cieniami -66%..-72%); (8) P1 Q10ForestAttachSteps z yield/LoadAsync pod codex-ktl-q9-wydajnosc-s25 (brak konfliktu tekstowego w git merge-tree na KtlPoints.cs). Kolisty zasieg #7 nadal nieusuniety (P2). Offline 36/36 ALL PASS, Roslyn player/editor/PlayMode/EditMode OK, GIS 77/77 w 85.11s. Unity/GTX 1070 UNVERIFIED. Raport: artifacts/helium-przeglad-las-s25/WYNIKI.md.
+Dalej (lider): git merge --no-ff helium-przeglad-las-s25
+
+helium-las-zasieg-s25 | Scalono helium-przeglad-las-s25 (ef496f9f5c). Podlaczono HLOD dalekiego lasu (Q10ForestHlodMath + Q10ForestHlod: komorki 64 m + grupy 512 m bez niewidocznych scian wewnetrznych, forest_canopy_mixed / forest_edge_mixed) do KtlPoints/PointRenderer bez dotykania podzialu PointPrototypes z codex-ktl-q9-wydajnosc-s25 (merge-tree KtlPoints.cs bez konfliktu). Skrocono zasiegi kart Q10-06 (shrub 300->120 m, tuft/bark 90->55 m). Lagodne przejscie w WorldInstances (HlodOverlapStride 32 m + TreeThinStride tail 25%, 0 GC).
+Dalej: pwsh tests/ktl/Q10ForestOffline.ps1
+
+helium-las-zasieg-s25 | Rozszerzono tests/ktl/Q10ForestOffline.cs o testy krotszych zasiegow Q10-06 i Q10ForestHlodMath: 51/51 ALL PASS. Roslyn compile OK dla player/editor (Game.Core, Game.Rendering, Game.World, TileLab) oraz PlayMode/EditMode (zero nowych ostrzezen).
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+helium-las-zasieg-s25 | Pomiary offline (109-078, 121-090, 092-092 + 101-139): HLOD zastepuje 49.1%/71.3%/84.8%/98.5% drzew, +0 instancji, siatki 1x 0.34/1.35/1.95/6.84 MiB (grupy bez scian wewn.: 2138/8166/11288/36864 tr.), tekstury wspoldzielone 4.67 MiB. Wariant tanszy 32 m + UploadMeshData(true) opisany (101-139: 2.32 MiB VRAM). GIS pytest 77/77 w 89.12s (1 proces). Raport: artifacts/helium-las-zasieg-s25/WYNIKI.md. Unity/GTX 1070/visual-qa UNVERIFIED.
+Dalej (lider): git merge --no-ff helium-las-zasieg-s25
+
+### codex-audyt-astra-s25
+Baza 1de3aea930. Porównano audyty, historię scaleń i punkty wejścia kursu. Bez uruchamiania gry.
+Następnie `rg -n 'Save|Restore' game/Assets/_Project/Gameplay/DeliveryResumeAdapter.cs`
+Zweryfikowano katalog, zapisy, KTL, rozmiar i ścieżkę publikacji. Spisano ustalenia.
+Następnie `git diff --check HEAD~1 HEAD` i kontrola raportu.
+Audyt zakończony. 18 ustaleń, 5 pozytywów, 10 kroków. Bez zmian gry.
+Następnie lider może odczytać raport poleceniem `git show codex-audyt-astra-s25:artifacts/codex-audyt-astra-s25/WYNIKI.md`.
+
 GIS S25 — 4 procesy, kontrola nodeid, lokalny lz4. Scalono main po wznowieniu. Dalej: Get-Content artifacts/gis/202*/?.log -Tail 35
 GIS S25 — pomiar 3840 s setup + 3651 s call. Indeks bbox dla całej fixture. Dalej: pwsh scripts/pytest-gis-parallel.ps1
 GIS S25 — 45 testów D67/PRG zielonych, usunięta luka w buforze tras (1 passed), sklasyfikowano 7 czytników ADR 0274. Kontrola setup. Dalej: pwsh scripts/pytest-gis-parallel.ps1
 GIS S25 — uzupełniono ADR i kontrolę startów po błędzie kodowania. Dalej: pwsh scripts/pytest-gis-parallel.ps1
 GIS S25 — 7562/7562 w 3813,25 s. D67 po poprawce 53 passed, kolej nadal 0 przejazdów. Dalej: pwsh scripts/pytest-gis-parallel.ps1
 GIS S25 — wagi startowe z pomiaru 348 modułów i zbiorcze wyniki faz. Dalej: pwsh scripts/pytest-gis-parallel.ps1
+
+GIS S25 — scalono main, zachowano jego poprawki konfliktów i indeks szwów z gałęzi.
+Dalej: pwsh scripts/pytest-gis-parallel.ps1

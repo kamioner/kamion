@@ -43,7 +43,9 @@ namespace TileLab
                 float hi=Tone(x,y+1)*(1-a)+Tone(x+1,y+1)*a;
                 return lo*(1-b)+hi*b;
             }
-            public FieldFallback(ulong source, ushort variant)
+            public FieldFallback(ulong source, ushort variant) : this(source,variant,false) {}
+
+            internal FieldFallback(ulong source, ushort variant,bool detail)
             {
                 ulong h;
                 unchecked
@@ -61,7 +63,9 @@ namespace TileLab
                 };
                 seed=unchecked((uint)(h>>32));
                 int tone=(int)(h&15)-7;
-                tint=new Color32((byte)(tint.r+tone),(byte)(tint.g+tone),(byte)(tint.b+tone),255);
+                // Alpha 1..24 identifies crop and one of eight bearings. Q9 RGB stays intact.
+                byte tag=detail ? (byte)(1+8*(int)Style+seed%8) : (byte)255;
+                tint=new Color32((byte)(tint.r+tone),(byte)(tint.g+tone),(byte)(tint.b+tone),tag);
             }
 
             // WORKING_VALUE: sample every 32 m along the absolute scanline.
@@ -82,7 +86,7 @@ namespace TileLab
             Color32 Shade(int value)
             {
                 int d=(value+Stride*Scale/2)>>11; // 16 * 128
-                return new Color32((byte)(tint.r+d),(byte)(tint.g+d),(byte)(tint.b+d),255);
+                return new Color32((byte)(tint.r+d),(byte)(tint.g+d),(byte)(tint.b+d),tint.a);
             }
 
             public Color32 Sample(int east,int north)
@@ -172,10 +176,17 @@ namespace TileLab
         static Color32 Crown(Color32[] sample, int x, int y)
         {
             const int patch=6;
-            uint h=unchecked((uint)(x/patch)*73856093u ^ (uint)(y/patch)*19349663u);
+            static int Split(int value,out int offset)
+            {
+                int cell=Math.DivRem(value,patch,out offset);
+                if (offset<0) { offset+=patch; cell--; }
+                return cell;
+            }
+            int cx=Split(x,out int dx), cy=Split(y,out int dy);
+            uint h=unchecked((uint)cx*73856093u ^ (uint)cy*19349663u);
             h ^= h >> 16;
-            int u=(int)(h%Repeat)+x%patch;
-            int v=(int)((h>>8)%Repeat)+y%patch;
+            int u=(int)(h%Repeat)+dx;
+            int v=(int)((h>>8)%Repeat)+dy;
             return sample[(v%Repeat)*Repeat+u%Repeat];
         }
         // Q5-10. Profile order is increasing E (north) or N (east).
@@ -370,13 +381,18 @@ namespace TileLab
                 Phase="CoverCopy";
                 map.SetPixelData(pixels,0);
             }
-            finally { if (pixels!=null) System.Buffers.ArrayPool<Color32>.Shared.Return(pixels); }
+            finally
+            {
+                AfterWorker(()=>{
+                    if (pixels!=null) System.Buffers.ArrayPool<Color32>.Shared.Return(pixels);
+                });
+            }
             yield return null;
             Phase="CoverApply";
             map.Apply(true,true);
             yield return null;
             Phase="CoverMaterial";
-            var material=Surface("NMT",Color.white);
+            var material=masks==null ? Q10FieldMaterial(eastCm,northCm) : Surface("NMT",Color.white);
             material.mainTexture=map;
             // TerrainJobs emits centred local XZ * 0.2 for unmasked NMT.
             material.mainTextureScale=CoverScale();
@@ -425,7 +441,7 @@ namespace TileLab
                 byte kind = r.ReadByte();
                 r.ReadByte(); // priority resolved offline
                 ushort variant = r.ReadUInt16();
-                var field = kind==1 ? new FieldFallback(source,variant) : default;
+                var field = kind==1 ? new FieldFallback(source,variant,forest!=null && faces==null) : default;
                 var color = Albedo(kind);
                 if (banks && kind==5) color=new Color32(61,65,48,255);
                 var crowns=kind==2 ? (forest==null ? Canopy() : sample) : null;
