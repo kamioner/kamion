@@ -1,7 +1,8 @@
 ## mistral-naprawy-narzedzi-s25 · Drobne potwierdzone naprawy skryptow i GPS (GR-H/J, GR-I, GR-K/L, ZC02-C)
 
 - Zrobione: GR-H + GR-J w `scripts/audit-petla-s25.py` (commit 0d01898070). `add_directed()` zostawia krotsza z rownoleglych krawedzi (ADR 0303, jak `roadgraph.to_digraph`); `restriction_hits()` matchuje zakazy via-way po sekwencji from_way, via_ways..., to_way (stare `"nNone"` nigdy nie pasowalo) i node-via jak wczesniej; trafienie zakazu = exit 1. Skrypt w `main()` - import nie wykonuje audytu. Test `tests/gis/test_audit_petla_s25.py`: 8 passed, bez poprawki 8 failed.
-- NASTĘPNY KROK: GR-I w `scripts/check-build-scenes.py` (regex WINDOWS_BUILD_HEADER bez `experimentalKtl`) + testy w `tests/dist/test_build_hygiene.py` i `tests/dist/test_build12_region_scenes.py`: `cmd //c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/dist/test_build_hygiene.py tests/dist/test_build12_region_scenes.py`
+- Zrobione: GR-I - `WINDOWS_BUILD_HEADER` w `scripts/check-build-scenes.py` dopuszcza opcjonalne `, experimentalKtl=True|False` (stary naglowek nadal przechodzi); testy w test_build_hygiene.py + test_build12_region_scenes.py zielone (bez poprawki 6 failed). Uwaga: `test_real_catalog_resolves_and_covers_region_data` pada tez na bazie (s8-zambrow-23 poza katalogiem) - poza zakresem.
+- NASTĘPNY KROK: GR-K - `load_height` w `scripts/map-audit-cameras.py` ma czytac `offset_m`/`scale_m_per_unit` z `Data/Regions/<id>/terrain.json` (zamiast hardcoded 120.0/0.000686... z gate3-segment.py); test w `tests/scripts/test_map_audit_cameras.py`: `cmd //c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/scripts/test_map_audit_cameras.py`
 
 ## mistral-potwierdz-mapa-s25 · Potwierdzenie ustaleń Groka (kafle + generator) — TYLKO ODCZYT
 
