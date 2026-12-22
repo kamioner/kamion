@@ -59,6 +59,26 @@ namespace TileLab {
   </ItemGroup>
 </Project>
 "@ | Set-Content "$work/Q10Fix.csproj"
+Copy-Item tests/ktl/Q10FixStream.cs $work
+$stream=Get-Content "$root/Streaming/WorldStreamer.cs" -Raw
+$stream.Substring($stream.LastIndexOf('namespace Game.World.Streaming')) | Set-Content "$work/Frame.cs"
+$body=(Select-Fragment $stream 'internal static void ReleaseKtl' 'void StartKtlLoad')+
+    (Select-Fragment $stream 'public event System.Action<string,double> KtlReadyTime' 'void OnKtlReady')+
+    (Select-Fragment $stream 'void ProgressActivation()' 'Physics.SyncTransforms();')
+"using UnityEngine; using Game.World.Streaming; public partial class Q10FixStream {
+void OnKtlReady(Tile t,GameObject go)=>throw new Exception();
+$body return; } } } }" | Set-Content "$work/Stream.cs"
+$doubles=Get-Content "$work/Doubles.cs" -Raw
+$offline=Get-Content tests/ktl/Offline.cs -Raw
+$unity=(Select-Fragment $offline 'public class Object' 'partial class Probe').Replace(
+    'public class WorldRegionRoot {','public class WorldRegionRoot { public GameObject gameObject;').Replace(
+    'public bool Ready,','public bool invalid; public bool Ready,').Replace(
+    '=> new[] { new T() };','=> new[] { invalid ? (T)(object)new MeshCollider{enabled=false} : new T() };').Replace(
+    'static class Time {','static class Time { public static int frameCount=1;')
+($doubles.Substring(0,$doubles.IndexOf('public class Object'))+$unity+
+ 'namespace UnityEngine { '+$doubles.Substring($doubles.IndexOf('public class Material'))) | Set-Content "$work/Doubles.cs"
+
 dotnet test "$work/Q10Fix.csproj" --logger 'console;verbosity=normal'
 exit $LASTEXITCODE
+
 

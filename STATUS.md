@@ -9227,3 +9227,6 @@ Dalej: pwsh tests/ktl/Q10FixOffline.ps1
 
 Q10-01 | B-08 test rzeczywistych AddStrip i Quad na tej samej Geometry oraz odczytu Mesh w odbiorze.
 Dalej: git rev-parse codex-ktl-q9-odbior-s25
+
+Q10-01 | Q10FixStream offline 26 RED / 8 PASS łącznie. B-06a,b RED, 4 ms i B-06c PASS. Stan grafu, collider i powiadomienia symulowane.
+Dalej: pwsh tests/ktl/Q10FixOffline.ps1
