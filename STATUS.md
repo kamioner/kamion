@@ -9215,3 +9215,6 @@ Dalej: scripts\cli-jobs\wgpy.cmd -m pytest -q tests/ktl/test_q10fix.py
 
 Q10-01 | Przygotowano Q10FixBounds B-01..03 (Build, Visit, Rasterize), wykonanie offline przed poprawkami.
 Dalej: git rev-parse codex-ktl-q9-odbior-s25
+
+Q10-01 | B-04 test dwóch kolejności OnDestroy i ponownego użycia nazwy, istniejący impostor_tree_pine_0.png.
+Dalej: Get-Content "$HOME/Documents/Claude/kamion/artifacts/codex-ktl-q9-odbior-s25/cli.status" -Tail 1
