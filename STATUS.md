@@ -1,3 +1,9 @@
+## grok-trasa-jezewo-powrot-s25 · ponowny pomiar i poprawiony raport
+
+- `verify_now.py`: 24/24, oś przycięta **38193,8 m**, pickup **0,892 m**, cel **0,166 m**, dok **34,331 m**. Most `96942026` **830,14 m** od osi przyciętej (659,55 m od nieprzyciętej). B-33 przy trasie: 0 rozjazdów. Bez zmian danych autorskich.
+- P1 w KRTG vs PBF: prędkość `183639804` 30/120, `1151531636` 60/120, łącznice 50/70; `536211821` i `268473388` mają w KRTG źródło OSM bez tagu `maxspeed`. Szlaban wjazdu min. **0,099 m**; `DepotBarrier` startuje zamknięty. Player: `UNVERIFIED`.
+- Raport: `artifacts/grok-trasa-jezewo-powrot-s25/WYNIKI.md`. NASTĘPNY KROK dla lidera: `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\grok-trasa-jezewo-powrot-s25\WYNIKI.md`
+
 ## grok-trasa-jezewo-powrot-s25 · audyt trasy oferty zakończony
 
 - Planer offline 24/24 odcinki, długość pickup→goal **38193,8 m**. Most Narwi `96942026` jest **659,55 m** od trasy. Pickup snap **0,892 m**, cel **0,166 m**, dok **34,33 m**. Bez zmian danych autorskich.
