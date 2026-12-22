@@ -2,7 +2,8 @@
 
 - Start: przeczytano CLAUDE.md, AGENT-RULES, docs/06, ADR 0303, raporty helium-place-ofert / helium-oferty-place / helium-oferty-place2 / codex-petla-oferty. `surveyAccepted` etapów 3–4 = false. Bez Unity / build_world.
 - Pomiar: etap3 kafle gra 0/23 katalog, 0/23 tile_graph, 16/23 route.bytes; KRTG 10 t na 09–19. OSM PBF: 86 ways `maxaxleload=10`, wszystkie ze źródłem rozporządzenia 2017 (ADR 0303); 55/63 ways osi DK65 poza listą override. Etap4: 0/8 w `regions`, 3/8 tile_graph (01–03), 7/8 route.bytes (brak 08). Oferty bez doku/ceny/`pickupRadiusM`; etap3-tam bez pickupX/Y.
-- NASTĘPNY KROK: suchy przebieg regeneracji KRTG i OSM węzła `n3039326453` (`wgpy.cmd artifacts/grok-oferty-3-4-s25/probe2.py`).
+- OSM PBF: 86 ways DK65 `maxaxleload=10`, wszystkie `source:maxaxleload` = rozporządzenie 2017, `highway=primary`, `ref=65`, brak `traffic_sign`. Dopisano 78 brakujących ways do `Data/Overrides/osm_tag_fixes.yaml` (ADR 0303) i test `test_grajewo_route_graphs_have_no_10t_axle_limit`. `surveyAccepted` bez zmian.
+- NASTĘPNY KROK: `wgpy.cmd -m pytest -q tools/worldgen/navgraph/tests/test_tag_fixes_0303.py` potem regeneracja `*_route.bytes` kafli grajewo.
 
 ## grok-sterownik-ronda-s25 · Zjazd automatu na rondzie dw678-01
 
