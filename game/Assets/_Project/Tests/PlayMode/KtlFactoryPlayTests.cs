@@ -187,12 +187,22 @@ namespace Game.Tests
                     for (int i=0;i<count;i+=1021)
                     {
                         var m=set.matrices[i];
-                        int strip=(1024-(int)m.m23)/512;
-                        var terrain=go.transform.Find(strip==0 ? "NMT" : "NMT_"+(strip*256));
-                        var collider=terrain.GetComponent<MeshCollider>();
-                        var ray=new Ray(new Vector3(m.m03,collider.bounds.max.y+1,m.m23),Vector3.down);
-                        Assert.IsTrue(collider.Raycast(ray,out var hit,collider.bounds.size.y+2));
-                        Assert.AreEqual(hit.point.y,m.m13+.15f,.01f);
+                        // Measure the Q10 slope independently on the terrain, including strip boundaries.
+                        float Ground(float x, float z)
+                        {
+                            int strip=(1024-(int)z)/512;
+                            var terrain=go.transform.Find(strip==0 ? "NMT" : "NMT_"+(strip*256));
+                            var collider=terrain.GetComponent<MeshCollider>();
+                            var ray=new Ray(new Vector3(x,collider.bounds.max.y+1,z),Vector3.down);
+                            Assert.IsTrue(collider.Raycast(ray,out var hit,collider.bounds.size.y+2));
+                            return hit.point.y;
+                        }
+                        float x0=Mathf.Max(-1023,m.m03-2), x1=Mathf.Min(1023,m.m03+2);
+                        float z0=Mathf.Max(-1023,m.m23-2), z1=Mathf.Min(1023,m.m23+2);
+                        float dx=(Ground(x1,m.m23)-Ground(x0,m.m23))/(x1-x0);
+                        float dz=(Ground(m.m03,z1)-Ground(m.m03,z0))/(z1-z0);
+                        float embed=Q10ForestMath.EmbedM(Mathf.Sqrt(dx*dx+dz*dz));
+                        Assert.AreEqual(Ground(m.m03,m.m23),m.m13+embed,.01f,$"{id} trunk {i}");
                     }
                     foreach (var p in set.prototypes)
                     {
