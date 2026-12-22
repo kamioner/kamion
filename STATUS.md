@@ -9548,3 +9548,6 @@ Dalej: git apply --check C:\Users\matma\Documents\Claude\kamion\artifacts\codex-
 
 DW669 import 64 Low+High, 0 różnic SHA. PlayMode z profil23 i drive27 odtwarza postój (254.686,-444.674), brak HIT, poślizg lewego napędu 0.9997.
 Dalej pod heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter KontaktDW
+
+Sterownik 14 km/h i 2.4 m/s² WORKING_VALUE, niezmieniona drive27 osiąga 110.18 m zamiast 41.73 m. Wymagany obrót pod dok. Pierwsza pętla trafiła zderzakiem w col_steel.
+Dalej pod heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter KontaktDW
