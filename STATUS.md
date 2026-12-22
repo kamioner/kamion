@@ -9212,3 +9212,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 Q10-01 | def6a0d9f6 | Q9 428f6b3a2f started, brak WYNIKI. Tylko przygotowanie testów. B-09 RED brak meta.
 Dalej: scripts\cli-jobs\wgpy.cmd -m pytest -q tests/ktl/test_q10fix.py
+
+Q10-01 | Przygotowano Q10FixBounds B-01..03 (Build, Visit, Rasterize), wykonanie offline przed poprawkami.
+Dalej: git rev-parse codex-ktl-q9-odbior-s25
