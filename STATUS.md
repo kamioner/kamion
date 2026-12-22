@@ -1,3 +1,10 @@
+## mistral-niebo-licznik-s25 · Zacienienie nieba przy streamingu + R na zegarach (ZC-29 / ZC-30)
+
+- ZC-30 (ClusterLayout.cs:145, R4 przy wyborze R podczas jazdy do przodu): potwierdzone w kodzie, że NAPRAWA JEST JUŻ W main — `CabDisplayText.GearFace` (commit 6b4ef17fbe) pokazuje R tylko gdy `shown < 0 || (selector == 'R' && shown <= 0)`; HUD analogicznie (4c3df9fb7d). Test regresyjny już istnieje: `tools/hud-runner/Tests/HudMenuCabS25Tests.cs` (`('R', 4) → GearForward`), uruchomiony offline: `dotnet test tools/hud-runner/Tests/HudTests.csproj` = **31/31 PASS**.
+- ZC-29 (WorldSkyVisibility.cs:55-94): potwierdzone w kodzie — każda włączona instancja ustawia `Active = this` i co klatkę pushuje globale, `OnDisable` zeruje `_KamionGIHeight`/`_KamionGISun` nawet gdy inna instancja jest aktywna. Naprawa w toku.
+- `scripts/test-offline.ps1` NIE istnieje w main (są `test.ps1`, `pytest-gis-parallel.ps1`) — do pominięcia.
+- NASTĘPNY KROK: edycja `game/Assets/_Project/Rendering/Runtime/Sky/WorldSkyVisibility.cs` (push tylko z kafla pod kamerą/pojazdem, handover w OnDisable), potem offline runner dotnet z testem.
+
 ## helium-nmt-wybor-s25 · Wybór map wysokości (3 ustalenia Groka + bonus NMPT)
 
 - Potwierdzono **3/3** ustalenia Groka z `artifacts/grok-zw-20-s25/USTALENIA.tsv` na prawdziwych danych oraz wykryto **bonus P0**: `export_batch.nmt_index()` indeksował `gugik-nmpt-2025-d67-etap6` (40 arkuszy NMPT — DSM z dachami/drzewami, nie NMT!) przed `gugik-nmt-2025-d67-etap6`. W archiwum `F:\kamion-archiwum\ktl-podlasie\podlaskie-085-119.ktl` potwierdzono `NMPT-2025` (`max diff = 0,000007 m`) vs `NMT-2025` (`over_1m = 29 516`, `p95 = 19,27 m`, `max = 28,30 m`). W `podlaskie-096-098.ktl` potwierdzono `NMT-2022` vs `NMT-2025` (`over_1m = 24 417`, `p95 = 1,48 m`, `max = 3,73 m`).
