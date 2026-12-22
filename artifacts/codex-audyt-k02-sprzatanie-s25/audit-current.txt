@@ -1,0 +1,89 @@
+Total .cs in _Project: 1246
+Gameplay root .cs: 169
+Gameplay root total lines: 13605
+  MonoBehaviour: 18, ScriptableObject: 0, static class: 83
+  NO reference in any other non-test .cs (orphans): 59 files (2618 lines)
+    of which referenced in Tests/: 59
+    of which NOT even in Tests/: 0
+  Referenced ONLY by other Gameplay/ files: 31
+  Referenced OUTSIDE Gameplay/ (UI/World/Core/Editor/...): 79
+
+Top 25 filename prefixes in Gameplay root:
+  Offer               : 10
+  Dock                : 9
+  Fuel                : 9
+  Gate                : 9
+  Backhaul            : 5
+  Company             : 5
+  Delivery            : 5
+  Receipt             : 5
+  Client              : 4
+  Rail                : 4
+  Refuel              : 4
+  Trailer             : 4
+  Bay                 : 3
+  Brass               : 3
+  Empty               : 3
+  Quote               : 3
+  Ramp                : 3
+  Region              : 3
+  Start               : 3
+  Truck               : 3
+  Branch              : 2
+  Dairy               : 2
+  Day                 : 2
+  Departure           : 2
+  Driving             : 2
+
+Sample referenced outside Gameplay (first 25):
+  BackhaulClosingWindow               (  66 lines, 33 outside refs)
+  BackhaulIndex                       (  57 lines, 2 outside refs)
+  BayBestUse                          (  46 lines, 14 outside refs)
+  BayClosureImpact                    (  77 lines, 21 outside refs)
+  BikeRackPitch                       (  31 lines, 4 outside refs)
+  BrassMetronomeCustody               (  81 lines, 26 outside refs)
+  BrassMidnightLedger                 (  83 lines, 24 outside refs)
+  BreakEvenSequence                   (  33 lines, 14 outside refs)
+  CabScreensInstaller                 (  26 lines, 1 outside refs)
+  CashReconciliation                  ( 115 lines, 6 outside refs)
+  ClusterChime                        (  74 lines, 2 outside refs)
+  ClutchExercise                      ( 147 lines, 26 outside refs)
+  CompanyDaySeries                    (  71 lines, 6 outside refs)
+  CompanyDirectory                    (  84 lines, 4 outside refs)
+  CompanyLossRun                      (  59 lines, 21 outside refs)
+  CompanyProfile                      ( 124 lines, 2 outside refs)
+  DailyStatement                      (  95 lines, 6 outside refs)
+  DairyCrates                         (  33 lines, 4 outside refs)
+  DairyRefusal                        (  81 lines, 9 outside refs)
+  DayProfitTarget                     (  35 lines, 21 outside refs)
+  DeliveryFlow                        ( 150 lines, 24 outside refs)
+  DeliveryLedger                      ( 260 lines, 34 outside refs)
+  DeliveryReceipt                     (  94 lines, 18 outside refs)
+  DeliveryRecovery                    ( 137 lines, 5 outside refs)
+  DockApproachTrend                   (  73 lines, 22 outside refs)
+
+Sample orphans NOT referenced outside Tests (first 20):
+  AccessStrip                         (  38 lines, 1 test files)
+  BackhaulCargoFilter                 (  42 lines, 1 test files)
+  BackhaulDepartureSlack              (  60 lines, 1 test files)
+  BackhaulPickupRadius                (  38 lines, 1 test files)
+  BalanceDrawdown                     (  51 lines, 1 test files)
+  BayShortfall                        (  48 lines, 1 test files)
+  BranchCrossing                      ( 142 lines, 2 test files)
+  BranchRepairDelta                   (  49 lines, 1 test files)
+  BrassHarnessPeak                    (  80 lines, 1 test files)
+  ClientMilestoneChange               (  40 lines, 1 test files)
+  ClientProgress                      (  22 lines, 4 test files)
+  ClientRateLeaders                   (  44 lines, 1 test files)
+  ClosingCoverage                     (  43 lines, 1 test files)
+  DayBalanceExtremes                  (  41 lines, 1 test files)
+  DepartureRetention                  (  32 lines, 1 test files)
+  DockEdgeClearance                   (  71 lines, 1 test files)
+  DockFootprintMatch                  (  64 lines, 1 test files)
+  DockHoldWindow                      (  58 lines, 1 test files)
+  EmptyLegComparison                  (  37 lines, 2 test files)
+  EmptyShareBounds                    (  31 lines, 1 test files)
+
+Tests/EditMode .cs: 418, Tests/PlayMode .cs: 176
+Total Test .cs in _Project/Tests: 594
+Test files referencing at least one Gameplay-root orphan: 69

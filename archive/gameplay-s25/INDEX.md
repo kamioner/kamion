@@ -2,7 +2,7 @@
 
 Ścieżki względem game/Assets/_Project. Każdy wpis obejmuje plik C# i jego .meta. Przywracaj pary przez git mv razem z zależnościami i testami.
 
-## Poza domknięciem gry i testów mieszanych (1419)
+## Poza domknięciem gry i testów mieszanych (1422)
 
 - Gameplay/ApiaryBackhaul.cs
 - Gameplay/ApiaryBatchLock.cs
@@ -178,7 +178,10 @@
 - Gameplay/BrassBandstandRelease.cs
 - Gameplay/BrassCaseMassMatch.cs
 - Gameplay/BrassFeltStripCut.cs
+- Gameplay/BrassHarnessPeak.cs
 - Gameplay/BrassLoanHornBond.cs
+- Gameplay/BrassMetronomeCustody.cs
+- Gameplay/BrassMidnightLedger.cs
 - Gameplay/BrassMouthpiecePairs.cs
 - Gameplay/BrassPercussionSlots.cs
 - Gameplay/BrassRearUnload.cs
@@ -1424,7 +1427,7 @@
 - Gameplay/WindowRackReceipt.cs
 - Gameplay/WindowRackRetry.cs
 
-## Testy wyłącznie archiwizowanych funkcji (1419)
+## Testy wyłącznie archiwizowanych funkcji (1422)
 
 - Tests/EditMode/B10001Tests.cs
 - Tests/EditMode/B10002Tests.cs
@@ -1565,13 +1568,16 @@
 - Tests/EditMode/B10903Tests.cs
 - Tests/EditMode/B10904Tests.cs
 - Tests/EditMode/B10905Tests.cs
+- Tests/EditMode/B10906Tests.cs
 - Tests/EditMode/B10907Tests.cs
 - Tests/EditMode/B10908Tests.cs
 - Tests/EditMode/B10909Tests.cs
 - Tests/EditMode/B10910Tests.cs
 - Tests/EditMode/B10911Tests.cs
 - Tests/EditMode/B10912Tests.cs
+- Tests/EditMode/B10913Tests.cs
 - Tests/EditMode/B10914Tests.cs
+- Tests/EditMode/B10915Tests.cs
 - Tests/EditMode/B11001Tests.cs
 - Tests/EditMode/B11002Tests.cs
 - Tests/EditMode/B11003Tests.cs

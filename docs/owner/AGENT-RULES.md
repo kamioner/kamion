@@ -17,4 +17,4 @@ Repo główne: `C:\Users\matma\Documents\Claude\kamion` (Unity 6000.3.28f1 URP, 
 
 ## Planowanie kart gry po K-02
 
-Fale pozostają zatrzymane. Planuj wyłącznie funkcje podpięte do pętli ciężarówki (zlecenia, jazda, ekonomia, UI D105 lub świat). W karcie wskaż miejsce wywołania w grze, efekt widoczny dla gracza i test przechodzący przez tę ścieżkę. Samodzielna klasa z testami jednostkowymi nie spełnia tego warunku. Zobacz [ADR 1070](../adr/1070-gameplay-k02.md).
+Fale pozostają zatrzymane. Planuj wyłącznie funkcje podpięte do pętli ciężarówki (zlecenia, jazda, ekonomia, UI D105 lub świat). W karcie wskaż miejsce wywołania w grze, efekt widoczny dla gracza i test przechodzący przez tę ścieżkę. Samodzielna klasa z testami jednostkowymi nie spełnia tego warunku. Zobacz [ADR 1071](../adr/1071-gameplay-k02.md).
