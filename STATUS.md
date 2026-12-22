@@ -9468,3 +9468,7 @@ Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-dz
 ## codex-dzwieki-cisza-s25
 PlayMode przed 0/2, oba volume=0, High 2 PNG. Przywrócono caf0131605
 Następny krok: rg BindUnderpasses game/Assets/_Project
+
+## codex-dzwieki-cisza-s25
+Pogłos pod jezdnią i test słuchacza, PlayMode 6/6, oba źródła 0→1
+Następny krok: dotnet test tools/nav-runner/Tests/Tests.csproj

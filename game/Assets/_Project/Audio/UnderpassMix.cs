@@ -8,6 +8,7 @@ namespace TruckSim.Audio
     {
         // Unit boxes centred below the deck, top face at the soffit. No physics triggers required.
         public Transform[] spans = System.Array.Empty<Transform>();
+        public System.Func<Vector3, bool> HasDeckAbove;
         public const float MaxWet = 0.32f;
         volatile float target;
         volatile Reflections filter;
@@ -33,8 +34,8 @@ namespace TruckSim.Audio
 
         public void Refresh()
         {
-            float coverage = 0;
             Vector3 ear = transform.position;
+            float coverage = spans.Length == 0 && HasDeckAbove?.Invoke(ear) == true ? 1f : 0f;
             foreach (var span in spans)
             {
                 if (!span || !span.gameObject.activeInHierarchy) continue;

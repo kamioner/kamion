@@ -151,6 +151,24 @@ namespace Game.Gameplay
         float m_Interior = 1f;
         // D92 / ADR 0313: cab loudness bus on the listener (one gain for the whole cab mix, exterior = 1)
         CabinBusFilter m_Bus;
+        UnderpassMix m_Underpass;
+        readonly RaycastHit[] m_DeckHits = new RaycastHit[8];
+
+        // Streamed road meshes face upwards. Cast down to the ear, ignoring the truck and props.
+        bool HasDeckAbove(Vector3 ear)
+        {
+            const float height = 12f; // WORKING_VALUE, m
+            int count = UnityEngine.Physics.RaycastNonAlloc(ear + Vector3.up * height, Vector3.down,
+                m_DeckHits, height, UnityEngine.Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+            for (int i = 0; i < count; i++)
+            {
+                var hit = m_DeckHits[i];
+                if (hit.normal.y > 0.5f && hit.collider.TryGetComponent<GroundSurface>(out var surface) &&
+                    (surface.kind == SurfaceKind.DryAsphalt || surface.kind == SurfaceKind.WetAsphalt ||
+                     surface.kind == SurfaceKind.Concrete)) return true;
+            }
+            return false;
+        }
         float m_CabBusGain = 1f, m_NextBusLookup;
         float m_BrakePeak, m_BrakeHeld;
         bool m_PrevPark, m_HasPrev;
@@ -465,6 +483,11 @@ namespace Game.Gameplay
                 if (l == null) return;
                 m_Bus = l.GetComponent<CabinBusFilter>();
                 if (m_Bus == null) m_Bus = l.gameObject.AddComponent<CabinBusFilter>();
+                if (m_Ambient != null && !l.TryGetComponent<UnderpassMix>(out _))
+                {
+                    m_Underpass = m_Ambient.BindUnderpasses(l, null);
+                    m_Underpass.HasDeckAbove = HasDeckAbove;
+                }
                 Debug.Log($"[AUDIO] cab bus on '{l.name}': {CabinLoudness.CabGainDb(m_El):+0.0;-0.0;0.0} dB in the cab view (D92 target {CabinLoudness.TargetLufs} LUFS{(float.IsNaN(CabinLoudness.OverrideDb) ? "" : ", -audio_cab_gain_db override")})");
             }
             m_Bus.Target = CabinLoudness.BusGain(m_CabBusGain, m_Interior);
@@ -476,6 +499,7 @@ namespace Game.Gameplay
             ReleaseWeatherSource(m_Spray);
             // the bus belongs to this truck's mix: a menu or another scene on the same camera must not stay boosted
             if (m_Bus != null) Destroy(m_Bus);
+            if (m_Underpass != null) Destroy(m_Underpass);
         }
 
         static void ReleaseWeatherSource(AudioSource source)

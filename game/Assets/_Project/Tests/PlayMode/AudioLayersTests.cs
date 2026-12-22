@@ -11,6 +11,43 @@ namespace Game.Tests
     /// <summary>Audio-layers pass: parameter mapping (pure maths) and wiring in the driving lab.</summary>
     public sealed class AudioLayersTests
     {
+        [Test]
+        public void UnderpassBusTracksRoadAboveListener()
+        {
+            var root = new GameObject("Truck");
+            var deck = new GameObject("Deck");
+            var ear = new GameObject("Ear");
+            try
+            {
+                ear.AddComponent<AudioListener>();
+                deck.transform.position = Vector3.up * 6f;
+                deck.AddComponent<BoxCollider>();
+                deck.AddComponent<Game.Vehicle.Runtime.GroundSurface>();
+                Physics.SyncTransforms();
+                var truck = root.AddComponent<TruckAudioController>();
+                const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.Instance |
+                    System.Reflection.BindingFlags.NonPublic;
+                truck.GetType().GetField("m_Ambient", flags).SetValue(truck, root.AddComponent<AmbientAudio>());
+                truck.GetType().GetMethod("UpdateCabBus", flags).Invoke(truck, null);
+                var mix = ear.GetComponent<UnderpassMix>();
+                Assert.IsNotNull(mix);
+                mix.Refresh();
+                Assert.AreEqual(UnderpassMix.MaxWet, mix.TargetWet);
+                ear.transform.position = Vector3.up * 8f;
+                mix.Refresh();
+                Assert.Zero(mix.TargetWet);
+                ear.transform.position = Vector3.right * 5f;
+                mix.Refresh();
+                Assert.Zero(mix.TargetWet);
+            }
+            finally
+            {
+                Object.DestroyImmediate(ear);
+                Object.DestroyImmediate(deck);
+                Object.DestroyImmediate(root);
+            }
+        }
+
         [TestCase(typeof(EngineAudio), "MakeSource")]
         [TestCase(typeof(TruckAudioController), "Source")]
         public void OneShotVolume(System.Type type, string factory)
