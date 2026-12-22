@@ -181,7 +181,7 @@ namespace Game.Rendering
             {
                 int? tilePhase = env.CloudTilePhase(out photoCoverage);
                 if (CloudVariantOverride.HasValue && CloudMirrorOverride.HasValue) photoCoverage = 1f;
-                PhotographicClouds.ResolveVariant(CloudSeed, env.gameObject.scene.name, p.clockHour, p.sunAzimuthDeg,
+                PhotographicClouds.ResolveVariant(CloudSeed, env.CloudVariantSceneName, p.clockHour, p.sunAzimuthDeg,
                     out cloudVar, out cloudMirror, out cloudYawDeg, tilePhase);
                 if (CloudVariantOverride.HasValue)
                 {
@@ -355,7 +355,7 @@ namespace Game.Rendering
             yawOffsetDeg = 0f;
         }
 
-        static string CanonicalSceneName(string name)
+        internal static string CanonicalSceneName(string name)
         {
             if (string.IsNullOrEmpty(name)) return string.Empty;
             if (name.EndsWith("_Tile", System.StringComparison.Ordinal)) name = name.Substring(0, name.Length - 5);

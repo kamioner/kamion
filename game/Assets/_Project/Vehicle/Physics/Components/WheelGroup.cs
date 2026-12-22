@@ -279,6 +279,8 @@ namespace Game.Vehicle.Physics
         /// <summary>
         /// Air-spring height levelling (one levelling valve per axle, symmetric): the bellows force moves so
         /// that the mean compression of the axle returns to zero. Interconnected axles share the pressure.
+        /// A wheel without contact sits at full droop, so its compression is not a ride-height sample:
+        /// levelling waits until both sides of the axle touch the ground (same rule as the anti-roll bar).
         /// </summary>
         public void UpdateLevelling(double dt)
         {
@@ -287,7 +289,7 @@ namespace Game.Vehicle.Physics
                 var su = Axles[ai].suspension;
                 if (!su.airLevelling) continue;
                 var l = Wheels[_left[ai]]; var r = Wheels[_right[ai]];
-                if (!l.Contact && !r.Contact) continue;
+                if (!l.Contact || !r.Contact) continue;
                 double mean = 0.5 * (l.Compression + r.Compression);
                 double err = mean > su.levellingDeadband ? mean - su.levellingDeadband : (mean < -su.levellingDeadband ? mean + su.levellingDeadband : 0);
                 if (err == 0) continue;

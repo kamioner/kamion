@@ -32,3 +32,33 @@ def test_grajewo_boundary(tile):
     incoming, start = boundary(tile + 1, axis, coordinate, 0)
     assert outgoing and outgoing == incoming
     assert end == pytest.approx(start, rel=0, abs=0.001)  # route export precision in metres
+
+
+def test_grajewo_turns_follow_chain_direction():
+    from roads import network
+
+    graph = json.loads((REGIONS / "dk65-grajewo-23/roads.graph.json").read_bytes())
+    net = network.load(graph, graph["bbox"][:2])
+    for eid, turns, forward in [
+        ("w1162758538:9530545077-1846170585", ["left", "through;right"], False),
+        ("w442591048:6853408019-6853408016", ["left", "through"], True),
+    ]:
+        chain = next(c for c in net.chains if eid in dict(c.edges))
+        assert dict(chain.edges)[eid]
+        sec = net.sections[eid]
+        assert (sec.turn_fwd if forward else sec.turn_bwd) == turns
+        assert (sec.lanes_fwd if forward else sec.lanes_bwd) == len(turns)
+        assert (sec.turn_bwd if forward else sec.turn_fwd) is None
+
+
+def test_yard_batter_keeps_cross_slope_on_short_edges():
+    import numpy as np
+    from streetscape.paved import _yard_offsets
+
+    ring = np.array([[0, 0], [20, 0], [20, 1], [0, 1], [0, 0]], dtype=float)
+    for points in (ring, ring[::-1]):
+        offsets = _yard_offsets(points)
+        np.testing.assert_allclose(offsets[0], offsets[-1])
+        for i, span in enumerate(np.diff(points, axis=0)):
+            normal = np.array([span[1], -span[0]]) / np.linalg.norm(span)
+            np.testing.assert_allclose(offsets[i:i + 2] @ normal, 1)

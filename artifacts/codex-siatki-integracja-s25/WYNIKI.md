@@ -1,0 +1,11 @@
+# codex-siatki-integracja-s25 — scalać TAK
+Baza 49cd6401ee, kod do 8d076b91be. RGBA32 zachowane. Bez push i merge.
+Z a2b74a1456..1ee388474e przeniesiono RegionImporter.cs, InstanceImporter.cs, ImpostorTrimBake.cs, TreeImpostorImportTests.cs, HeroLandmarkImportTests.cs, test_shared_texture_resume_s25.py. Dodatkowo WorldSurface.shader, STATUS.md i niniejszy raport.
+Unity Win64 potwierdziło kompilację Q10 z 0a6ec2bcde. Po imporcie bialystok-industrial-c filtr ImportTests 23+3 pominięte → 26/26 dwukrotnie, VehicleContact 3/3 w obu XML. GIS 79/79 (budgets.txt).
+High Win64 przed i po wspólnych siatkach, clear/overcast/night. Obejrzano drogę do mostu, Rynek i Złotą w Tykocinie oraz s1278 w Knyszynie. Bez widocznego zaniku obiektów. Pary w clear.jpg, overcast.jpg, night.jpg, lewa strona przed. Maks. znormalizowany RMSE 0,000032703 dla 12 par (rmse.txt). Nie oceniono ręcznie wszystkich ujęć.
+Rząd 8 grid.png to dalekie przewody WN i słup far_field_buildings. Pełny PNG 2340×1080 z pomiaru, wycinki route-s1278.png i day.png. Odtworzono błąd kompilatora FXC X8000 w ForwardLit _FAR_FACADE przy Android + D3D11 w edytorze. Zmiana precyzji interpolatora masks dla tego wariantu usuwa błąd. Samo rzutowanie w frag nie wystarczyło.
+Wycinek 900×100 od (1440,450), R i B > 150, G < 0,45 × min(R,B) wg ADR 0192. Noc 327 → 0 pikseli, po clear i overcast 0. Dowody mobile-before-night*, mobile-after-*, final-* (Win64 bez X8000). Telefon UNVERIFIED.
+Player Win64 Tykocin High 95f365660b z tymczasową kostką 15 m przed pojazdem (probe.diff). Pierwszy kontakt 4,480863 m/s, 4 punkty, impuls 17624,74 Ns w pierwszym callbacku, bez sumowania. Log win-run*, shot.png pokazuje różową kostkę z domyślnym materiałem, wyłącznie w sondzie. Kod VehicleBody przywrócono. Build diagnostyczny przed korektą shadera, nie dystrybuować.
+Poprzedni pomiar dwóch kafli 541971289 → 516571116 B (−4,69%). Bieżące data.unity3d z sondą 593788307 B. Inne rewizje i zawartość, oszczędność na świeżej bazie UNVERIFIED.
+Bez zmian ProjectSettings, Packages, asmdef i HANDOVER. 15 nieśledzonych plików Nav .meta po Unity pozostawiono. Sloty zwolnione.
+Lider po sprawdzeniu git diff 49cd6401ee...codex-siatki-integracja-s25 -- game tests może scalić gałąź i zbudować czysty Win64 z ponownym importem regionów.

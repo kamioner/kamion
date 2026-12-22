@@ -1,0 +1,112 @@
+{
+ "by_kind": {
+  "obstacle_in_lane": 5
+ },
+ "cases": [
+  {
+   "chain": "c:w1217362643:11279737171-11279737175",
+   "e": 1023.92,
+   "junction": null,
+   "kind": "obstacle_in_lane",
+   "lane": 0,
+   "lat": 53.4861122,
+   "lon": 22.2187836,
+   "n": 400.8,
+   "on_route": false,
+   "osm_ways": [
+    1217362643
+   ],
+   "s": 4.5,
+   "what": "none"
+  },
+  {
+   "chain": "c:w97515784:5203071740-11279737170",
+   "e": 1023.93,
+   "junction": null,
+   "kind": "obstacle_in_lane",
+   "lane": 0,
+   "lat": 53.4866276,
+   "lon": 22.2188228,
+   "n": 458.2,
+   "on_route": false,
+   "osm_ways": [
+    97515784
+   ],
+   "s": 6.5,
+   "what": "none"
+  },
+  {
+   "chain": "c:w1217362643:11279737171-11279737175",
+   "e": 1023.94,
+   "junction": null,
+   "kind": "obstacle_in_lane",
+   "lane": 0,
+   "lat": 53.486132,
+   "lon": 22.2187854,
+   "n": 403.0,
+   "on_route": false,
+   "osm_ways": [
+    1217362643
+   ],
+   "s": 2.5,
+   "what": "none"
+  },
+  {
+   "chain": "c:w97515784:5203071740-11279737170",
+   "e": 1023.96,
+   "junction": null,
+   "kind": "obstacle_in_lane",
+   "lane": 0,
+   "lat": 53.4866872,
+   "lon": 22.2188279,
+   "n": 464.85,
+   "on_route": false,
+   "osm_ways": [
+    97515784
+   ],
+   "s": 0.5,
+   "what": "none"
+  },
+  {
+   "chain": "c:w1217362643:11279737171-11279737175",
+   "e": 1023.97,
+   "junction": null,
+   "kind": "obstacle_in_lane",
+   "lane": 0,
+   "lat": 53.4861518,
+   "lon": 22.2187873,
+   "n": 405.2,
+   "on_route": false,
+   "osm_ways": [
+    1217362643
+   ],
+   "s": 0.5,
+   "what": "none"
+  }
+ ],
+ "count": 5,
+ "frame": "e, n = local metres (EPSG:2180 minus region origin); lat, lon = WGS84",
+ "on_route": {},
+ "params": {
+  "dz_m": 0.8,
+  "kerb_ring_m": 0.3,
+  "lane_inset_m": 0.45,
+  "outbound_end_margin_m": 1.0,
+  "outbound_probe_m": 3.0,
+  "prop_inset_m": 0.2,
+  "station_m": 2.0,
+  "through_deg": 35.0
+ },
+ "region": "podlaskie-068-116",
+ "route_band_m": 30.0,
+ "route_segments_s_m": null,
+ "schema": "truck-sim-pl/road-consistency-qa/1",
+ "stats": {
+  "approach_lanes": 20,
+  "kerb_tris": 16872,
+  "lane_samples": 32454,
+  "lane_samples_beyond_tile": 47,
+  "marking_tris": 7647,
+  "props_checked": 279
+ }
+}

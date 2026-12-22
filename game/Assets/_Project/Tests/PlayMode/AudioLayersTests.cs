@@ -12,6 +12,70 @@ namespace Game.Tests
     public sealed class AudioLayersTests
     {
         [Test]
+        public void UnderpassBusTracksRoadAboveListener()
+        {
+            var root = new GameObject("Truck");
+            var deck = new GameObject("Deck");
+            var ear = new GameObject("Ear");
+            try
+            {
+                ear.AddComponent<AudioListener>();
+                deck.transform.position = Vector3.up * 6f;
+                deck.AddComponent<BoxCollider>();
+                deck.AddComponent<Game.Vehicle.Runtime.GroundSurface>();
+                Physics.SyncTransforms();
+                var truck = root.AddComponent<TruckAudioController>();
+                const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.Instance |
+                    System.Reflection.BindingFlags.NonPublic;
+                truck.GetType().GetField("m_Ambient", flags).SetValue(truck, root.AddComponent<AmbientAudio>());
+                truck.GetType().GetMethod("UpdateCabBus", flags).Invoke(truck, null);
+                var mix = ear.GetComponent<UnderpassMix>();
+                Assert.IsNotNull(mix);
+                mix.Refresh();
+                Assert.AreEqual(UnderpassMix.MaxWet, mix.TargetWet);
+                ear.transform.position = Vector3.up * 8f;
+                mix.Refresh();
+                Assert.Zero(mix.TargetWet);
+                ear.transform.position = Vector3.right * 5f;
+                mix.Refresh();
+                Assert.Zero(mix.TargetWet);
+            }
+            finally
+            {
+                Object.DestroyImmediate(ear);
+                Object.DestroyImmediate(deck);
+                Object.DestroyImmediate(root);
+            }
+        }
+
+        [TestCase(typeof(EngineAudio), "MakeSource")]
+        [TestCase(typeof(TruckAudioController), "Source")]
+        public void OneShotVolume(System.Type type, string factory)
+        {
+            var root = new GameObject("Audio probe");
+            var clip = AudioClip.Create("probe", 4800, 1, 48000, false);
+            try
+            {
+                var owner = root.AddComponent(type);
+                var method = type.GetMethod(factory, System.Reflection.BindingFlags.Instance |
+                    System.Reflection.BindingFlags.NonPublic);
+                AudioSource Create(bool loop) => (AudioSource)method.Invoke(owner, type == typeof(EngineAudio)
+                    ? new object[] { "probe", null, loop, 0f }
+                    : new object[] { "probe", null, loop, Vector3.zero, 64 });
+                Assert.AreEqual(0f, Create(true).volume);
+                var source = Create(false);
+                source.PlayOneShot(clip, 0.55f);
+                Debug.Log($"{type.Name} one-shot volume={source.volume}, scale=0.55");
+                Assert.AreEqual(1f, source.volume);
+            }
+            finally
+            {
+                Object.DestroyImmediate(root);
+                Object.DestroyImmediate(clip);
+            }
+        }
+
+        [Test]
         public void Squeal_IsSilentBelowOnsetAndFullWellAboveIt()
         {
             // ADR 0145: onset 1.3, full 2.0 (combined slip, normalised), and only at speed (5 -> 9 m/s)

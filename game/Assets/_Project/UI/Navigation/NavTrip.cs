@@ -373,6 +373,8 @@ namespace Game.UI.Navigation
         }
 
         int m_From;   // first leg composed: the current one, or the last one the truck was on while off the corridor
+        int m_ComposeCurrent = int.MinValue;
+        int m_ComposeLegVer = -1;
 
         public void ReplanRemaining(TruckLimits limits)
         {
@@ -542,10 +544,14 @@ namespace Game.UI.Navigation
             if (c == null || c.Points.Length < points || c.ManPoint.Length < edges + 4)
             {
                 int ver = c != null ? c.Version : 0;
+                int planVer = c != null ? c.PlanVersion : 0;
                 c = Combined = new RoutePath(points + points / 2, edges + edges / 2 + 8);
                 c.Version = ver + 1;
+                c.PlanVersion = planVer;
             }
+            int keepPlan = c.PlanVersion;
             c.Clear();
+            c.PlanVersion = keepPlan;   // Compose rebuilds the drawn path; it is not a new plan unless the current leg changed
             HasTimedHgv = false;
             int legs = 0;
             float cost = 0f;
@@ -572,7 +578,10 @@ namespace Game.UI.Navigation
                     int pointBase = b - (b > 0 && p.Count > 0 && (p.Points[0] + off - c.Points[b - 1]).sqrMagnitude < 1e-4f ? 1 : 0);
                     int pt = Mathf.Clamp(pointBase + p.ManPoint[k], 0, c.Count - 1);
                     ushort mn = p.ManName[k] < leg.NameMap.Length ? leg.NameMap[p.ManName[k]] : (ushort)0;
-                    c.AddManeuver(pt, p.ManType[k], p.ManTurn[k], p.ManExit[k], mn, -1);
+                    // ManIn is a directed edge of THIS leg's graph. MiniMap draws lanes from the current tile graph,
+                    // so only the current leg may keep its incoming edge; later legs stay -1 (no empty lane bar).
+                    int inDir = (Current >= 0 && i == Current) ? p.ManIn[k] : -1;
+                    c.AddManeuver(pt, p.ManType[k], p.ManTurn[k], p.ManExit[k], mn, inDir);
                     int m = c.ManCount - 1;
                     c.ManEndPoint[m] = Mathf.Clamp(pointBase + p.ManEndPoint[k], 0, c.Count - 1);
                     c.ManLaneCount[m] = p.ManLaneCount[k]; c.ManLaneCls[m] = p.ManLaneCls[k];
@@ -594,6 +603,13 @@ namespace Game.UI.Navigation
             c.DestinationName = m_LabelName;
             c.CostSeconds = cost;
             c.Version++;
+            // Re-planning the current leg is a new route for the voice; appending later legs or switching tile is not.
+            int legVer = -1;
+            if (Current >= 0 && Legs[Current].Path != null) legVer = Legs[Current].Path.Version;
+            if (m_ComposeCurrent != int.MinValue && Current == m_ComposeCurrent && legVer != m_ComposeLegVer)
+                c.PlanVersion++;
+            m_ComposeCurrent = Current;
+            m_ComposeLegVer = legVer;
             ComposeCount++;
             return legs;
         }

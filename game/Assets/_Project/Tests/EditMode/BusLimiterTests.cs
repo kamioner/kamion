@@ -84,10 +84,26 @@ namespace Game.Tests
         {
             var lim = new BusLimiter();
             lim.Process(Sine(Block, 0.2f, 100f), 2, Rate);
-            lim.Process(Sine(Block, 0.2f, 100f, 6), 6, Rate);
-            lim.Process(new float[16], 9, Rate);   // more than MaxChannels: ignored
-            lim.Process(null, 2, Rate);
-            Assert.Pass();
+            lim.Process(Sine(Block, 0.2f, 100f, 6), 6, Rate);   // layout change: state must reset
+            var nine = Sine(Block, 0.9f, 100f, 9);
+            var nineBefore = (float[])nine.Clone();
+            lim.Process(nine, 9, Rate);                          // more than MaxChannels: ignored, buffer untouched
+            CollectionAssert.AreEqual(nineBefore, nine, "a 9-channel block must be ignored in place");
+            lim.Process(null, 2, Rate);                          // null: ignored
+            // After the reset a 2-channel block must come out bit-identical to a brand-new limiter that never
+            // saw the 6-channel layout: no sample of the old history may leak into the new layout.
+            var b3 = Sine(Block * 2, 0.9f, 300f);                 // loud: over the ceiling
+            var oA = (float[])b3.Clone();
+            lim.Process(oA, 2, Rate);
+            var fresh = new BusLimiter();
+            var oB = (float[])b3.Clone();
+            fresh.Process(oB, 2, Rate);
+            for (int i = 0; i < oA.Length; i++)
+                Assert.AreEqual(oB[i], oA[i], "sample " + i + ": stale history from the previous channel layout");
+            Assert.AreEqual(fresh.LimitedFrames, lim.LimitedFrames, "limited-frame stats after reset");
+            Assert.AreEqual(fresh.MinGain, lim.MinGain, 1e-6f, "gain stats after reset");
+            Assert.Greater(lim.LimitedFrames, 0, "the loud block must actually be limited");
+            Assert.Less(lim.MinGain, 1f);
         }
     }
 }

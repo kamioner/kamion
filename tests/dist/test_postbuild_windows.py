@@ -114,6 +114,7 @@ def test_launchers_window_and_one_per_region(tmp_path):
     k = (b / "Kamion-knyszyn.cmd").read_bytes().decode("ascii")
     # Region launchers force no screen mode (settings file / PlayerSettings: borderless full screen, Alt+Enter).
     assert 'set launch="%~dp0Kamion.exe" -scene knyszyn %*\r\n' in k
+    assert "WaitForExit(2000)" in k
     w = (b / "Kamion-okno.cmd").read_bytes().decode("ascii")
     # The windowed launcher keeps a 1600x900 starting window (resizable via PlayerSettings.resizableWindow).
     assert 'set launch="%~dp0Kamion.exe" -screen-fullscreen 0 -screen-width 1600 -screen-height 900 %*\r\n' in w
@@ -153,6 +154,29 @@ def test_early_exit_and_live_process(tmp_path):
         time.sleep(0.1)
     assert done.exists()
     assert (cwd / "starts.txt").read_text().splitlines() == ["fail:dwa slowa", "live:dwa slowa"]
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="Windows CMD launcher")
+@pytest.mark.parametrize("name,payload", [
+    ("Kamion-petla.cmd", lambda: pb.LOOP_BYTES),
+    ("Kamion-korytarz.cmd", lambda: pb.CORRIDOR_TEXT.encode("ascii")),
+    ("Kamion-korytarz-d3d12.cmd", lambda: pb.corridor_d3d12_text().encode("ascii")),
+    ("Kamion-petla-ktl.cmd", lambda: pb.KTL_TEST_BYTES),
+])
+def test_loop_and_corridor_launchers_report_missing_exe(tmp_path, name, payload):
+    build = tmp_path / "Łódź i żółć"
+    cwd = tmp_path / "obcy katalog"
+    build.mkdir()
+    cwd.mkdir()
+    launcher = build / name
+    launcher.write_bytes(payload())
+    proc = subprocess.run(
+        f'cmd.exe /d /s /c ""{launcher}""',
+        cwd=cwd, stdin=subprocess.DEVNULL, capture_output=True, timeout=15,
+    )
+    assert proc.returncode == 1
+    assert b"Brak Kamion.exe" in proc.stderr
+    assert b"Zbierz-logi.cmd" in proc.stderr
 
 
 def test_only_the_window_launcher_forces_a_screen_mode(tmp_path):
@@ -383,4 +407,6 @@ def test_corridor_launcher_only_with_knyszyn_and_knyszyn_s(tmp_path):
     written, _ = pb.write_launchers(b2, ["knyszyn-s", "knyszyn"])
     assert written[-2:] == ["Kamion-korytarz.cmd", "Kamion-korytarz-d3d12.cmd"]
     k = (b2 / "Kamion-korytarz.cmd").read_bytes().decode("ascii")
-    assert k.startswith("@echo off\r\n") and "-scene knyszyn -stream 1 %*" in k and "-screen-" not in k
+    assert k == pb.launcher_text("-scene knyszyn -stream 1")
+    assert "-scene knyszyn -stream 1 %*" in k and "-screen-" not in k
+    assert "Brak Kamion.exe" in k

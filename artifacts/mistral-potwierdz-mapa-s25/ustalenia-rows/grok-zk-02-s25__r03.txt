@@ -1,0 +1,26 @@
+ID: grok-zk-02-s25__r03
+ZRODLO: artifacts/grok-zk-02-s25/USTALENIA.tsv wiersz 5
+
+== waga ==
+P2
+
+== plik_lub_kafel ==
+bialystok-dojlidy-kolonia / buildings.geojson + roads_qa
+
+== linia_lub_wspolrzedne ==
+783111.56/590021.87; bdot:2BE4B431-87D1-1BF0-E053-CC2BA8C0D140; way 210283792 Helska
+
+== usterka ==
+Obrys BDOT budynku gospodarczego (59,1 m²) nachodzi na wygenerowaną jezdnię way 210283792. Odległość obrysu od osi 0,765 m, szerokość jezdni 6,0 m (PTB2022), nachodzenie 25,69 m². OSM nie ma tagu width.
+
+== skutek_dla_gracza ==
+Kolizja budynku wchodzi 2,24 m w wygenerowany pas. Oś zostaje wolna, ale zestaw przy krawędzi zahaczy o budynek.
+
+== dowod ==
+Ponowny pomiar shapely i min. wierzchołka: dist 0,765 m, overlap 25,69 m². roads_qa chain c:w210283792:2203723196-2203723209 width_m 6.0. osm.csv wiersz 286: Helska highway=residential, bez width. Graf geom 783106.48/589988.52–783113.73/590125.90.
+
+== najmniejsza_naprawa ==
+Zwęzić jezdnię 210283792 do widocznego śladu albo odsunąć krawędź jezdni od obrysu BDOT, bez przesuwania budynku.
+
+== pewnosc ==
+pewne

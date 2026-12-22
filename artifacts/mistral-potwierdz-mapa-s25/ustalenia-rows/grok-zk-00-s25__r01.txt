@@ -1,0 +1,26 @@
+ID: grok-zk-00-s25__r01
+ZRODLO: artifacts/grok-zk-00-s25/USTALENIA.tsv wiersz 3
+
+== waga ==
+P1
+
+== plik_lub_kafel ==
+bialystok-antoniuk / roads.graph.json
+
+== linia_lub_wspolrzedne ==
+776966.51/593366.65; node 3027579177; way 27755080
+
+== usterka ==
+Na Sukiennej węzeł OSM ma traffic_sign=maxspeed, maxspeed=40, direction=forward, a way nie ma maxspeed. Graf na 27755080 ma maxspeed=50 default.
+
+== skutek_dla_gracza ==
+Znak B-33_40 jest w streetscape_qa, ale limit odcinka i GPS zostają 50 na Sukiennej od tego punktu na południe w kaflu.
+
+== dowod ==
+research/refs-bialystok-antoniuk/punkty.csv wiersz 168; drogi.csv wiersz 118 (way bez maxspeed); krawędzie w27755080:* maxspeed 50 src default; streetscape_qa osm_signs placed B-33_40=1.
+
+== najmniejsza_naprawa ==
+Przenieść limit 40 z węzła na odcinek Sukiennej w kierunku forward albo zapisać maxspeed=40 na way 27755080 od tego węzła.
+
+== pewnosc ==
+pewne

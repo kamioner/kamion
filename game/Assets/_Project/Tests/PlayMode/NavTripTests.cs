@@ -24,6 +24,44 @@ namespace Game.Tests
     /// </summary>
     public class NavTripTests
     {
+        [TestCase(0, 1, 0, 12)]
+        [TestCase(1, 0, 0, 3)]
+        [TestCase(0, -1, 0, 6)]
+        [TestCase(0, 1, 90, 9)]
+        [TestCase(-1, 0, 180, 3)]
+        public void DockBearing(int x, int z, int yaw, int hour)
+        {
+            var forward = Quaternion.Euler(0, yaw, 0) * Vector3.forward;
+            Assert.AreEqual(hour, DeliveryDockAdapter.ClockHour(x, z, forward));
+        }
+
+        [Test]
+        public void DockOnlyAtAcceptedDestination()
+        {
+            const string job = "etap2-powrot";
+            Assert.IsFalse(DeliveryDockAdapter.ReachedDeliveryGoal(job, job, false, true));
+            Assert.IsFalse(DeliveryDockAdapter.ReachedDeliveryGoal(job, job, true, false));
+            Assert.IsFalse(DeliveryDockAdapter.ReachedDeliveryGoal(job, "etap2-tam", true, true));
+            Assert.IsTrue(DeliveryDockAdapter.ReachedDeliveryGoal(job, job, true, true));
+        }
+
+        [Test]
+        public void DockTargets()
+        {
+            var trips = JsonUtility.FromJson<NavTripsData>(Resources.Load<TextAsset>("Nav/cargo_trips.authored").text);
+            var job = trips.Find("jezewo-powrot");
+            Assert.AreEqual("se-dock-07", job.gateId);
+            Assert.AreEqual(778632.24, job.dockX, 0.001);
+            Assert.AreEqual(595726.5, job.dockY, 0.001);
+            StringAssert.Contains("07", NavText.DockHint(job.gateId, 12, 43, null));
+            job = trips.Find("etap2-powrot");
+            double x = job.dockX - job.goalX, z = job.dockY - job.goalY;
+            int metres = (int)System.Math.Round(System.Math.Sqrt(x*x + z*z));
+            Assert.AreEqual(45, metres);
+            StringAssert.Contains("45 m", NavText.DockHint(job.gateId, 12, metres, null));
+            StringAssert.Contains(NavText.ApplyBrake, NavText.DockHint(job.gateId, 12, 0, NavText.ApplyBrake));
+        }
+
         const string A = "bialystok-kleeberga", B = "bialystok-knyszynska", C = "dk65-01";
         readonly List<GameObject> m_Go = new List<GameObject>();
         string m_PreviousTrip;
@@ -304,7 +342,7 @@ namespace Game.Tests
             root.anchorX = tile.anchorX;
             root.anchorY = tile.anchorY;
             var streamer = New("Streamer").AddComponent<WorldStreamer>();
-            streamer.source = new BuildTileSource(_ => false);
+            streamer.source = new BuildTileSource(path => path.Contains(A));
             streamer.Init(graph, current, root);
 
             var truck = New("Tractor").AddComponent<VehicleBody>();
@@ -410,15 +448,20 @@ namespace Game.Tests
             Assert.AreEqual(stage, ReadStage());
 
             // SaveNow can run between the physics crossing and the next GPS update.
-            var file = System.IO.Path.Combine(profile.DirectoryPath, DeliveryRecovery.FileName);
-            string before = System.IO.File.ReadAllText(file);
+            job.agreedGrosz = 20000; // WORKING_VALUE repriced catalog
             var position = truck.transform.position;
             var other = graph.Tiles[graph.IndexOf(A)];
             truck.transform.position = new Vector3((float)(other.anchorX - streamer.AnchorX), 0,
                 (float)(other.anchorY - streamer.AnchorY));
             follower.SaveNow();
             truck.transform.position = position;
-            Assert.AreEqual(before, System.IO.File.ReadAllText(file), "old leg must not capture a different tile");
+            Assert.AreEqual(Game.Core.SaveVersionGate.Result.Allowed,
+                profile.Recovery.Inspect(profile.Id, out var detour, out _, out var terms));
+            Assert.AreEqual(A, detour.regionId);
+            Assert.IsTrue(terms.offRoute);
+            Assert.AreEqual(0, terms.leg);
+            Assert.AreEqual(10000, terms.grosz);
+            follower.SaveNow();
 
             var replacement = New("Loaded trailer").AddComponent<TrailerBody>();
             replacement.Initialize(vehicleData, CargoPreset.Cargo24t, truck.Model.MassProps.Mass);

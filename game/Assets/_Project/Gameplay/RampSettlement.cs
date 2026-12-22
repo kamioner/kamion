@@ -104,7 +104,20 @@ namespace Game.Gameplay
                 if (result == DeliveryLedger.Result.Paid) afterPayment?.Invoke(PaidReceipt.Value);
             }
 
-            if (!manifest.TryUnload(id)) return null;
+            return FinishPaidUnload();
+        }
+
+        // Payment is final. Retry only the physical release, with the original manifest checks.
+        internal Receipt? FinishPaidUnload()
+        {
+            if (!PaidReceipt.HasValue || navigation.Offers?.Active != flow) return null;
+            var offers = navigation.Offers;
+            var id = flow.DeliveryId;
+            pickup.Observe(offers);
+            // Detaching after payment resets the stage. Only the original manifest can finish.
+            if (flow.Current == DeliveryFlow.Stage.Driving && pickup.Ready && manifest.Matches(offers, truck.Trailer))
+                flow.TryApply(id, pickup.NextSequence(), DeliveryFlow.Event.DockReached);
+            if (flow.Current != DeliveryFlow.Stage.AtDock || !manifest.TryUnload(id)) return null;
             flow.TryApply(id, pickup.NextSequence(), DeliveryFlow.Event.UnloadConfirmed);
             pickup.Observe(offers);
             return PaidReceipt;

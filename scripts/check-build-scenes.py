@@ -51,9 +51,12 @@ REPO = Path(__file__).resolve().parents[1]
 FULL_SET = "d67-full"
 SCENE_VARIANTS = (("low", False, False), ("lowTile", False, True),
                   ("high", True, False), ("highTile", True, True))
+# BuildCommands.cs logs "[BUILD] Windows x64 -> <exe> (development=..., worldHigh=..., experimentalKtl=...) scenes=[...]";
+# experimentalKtl is optional here so logs from before 121e194368 still match (GR-I).
 WINDOWS_BUILD_HEADER = re.compile(
     r"\[BUILD\] Windows x64 (?:→|->) (?P<output>.+\.exe) "
-    r"\(development=(?P<development>True|False), worldHigh=(?:True|False)\) scenes=\[[^\]]*\]"
+    r"\(development=(?P<development>True|False), worldHigh=(?:True|False)"
+    r"(?:, experimentalKtl=(?P<experimentalKtl>True|False))?\) scenes=\[[^\]]*\]"
 )
 
 

@@ -1,0 +1,26 @@
+ID: grok-zk-00-s25__r02
+ZRODLO: artifacts/grok-zk-00-s25/USTALENIA.tsv wiersz 4
+
+== waga ==
+P1
+
+== plik_lub_kafel ==
+bialystok-bacieczki-dobrzyniewo / roads.graph.json
+
+== linia_lub_wspolrzedne ==
+771512.3/597376.7–771509.8/597286.1; ways 903821416, 76084099, 903821418
+
+== usterka ==
+Wyciąg PBF ma na trzech odcinkach południowej przeprawy lanes=1 i oneway=alternating oraz note o ruchu wahadłowym. Graf ma lanes=1, ale oneway=no (default). Trasa startowa kafla przechodzi tymi krawędziami.
+
+== skutek_dla_gracza ==
+Gracz i GPS traktują jeden pas jako zwykły ruch dwukierunkowy; dwa pojazdy mogą wjechać jednocześnie na odcinek wahadłowy.
+
+== dowod ==
+research/refs-bialystok-bacieczki-dobrzyniewo/osie.csv wiersze 23, 104, 106; roads.graph.json krawędzie w903821416, w76084099, w903821418: lanes 1 src osm, oneway no src default. junction_checks.authored.json id alternating. route_start.json zawiera te krawędzie. README research: API z 20.11.2026 usuwa alternating — stan po dacie PBF UNVERIFIED.
+
+== najmniejsza_naprawa ==
+Zapisać w grafie oneway=alternating z OSM PBF i nie prowadzić ruchu dwukierunkowego naraz, dopóki nowszy wyciąg nie potwierdzi zmiany.
+
+== pewnosc ==
+pewne

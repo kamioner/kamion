@@ -278,3 +278,32 @@ def test_invalid_spacing_leaves_existing_export_intact(option, value, tmp_path, 
     assert f"argument {option}:" in capsys.readouterr().err
     assert target.read_bytes() == b'{"cameras": []}\n'
     assert index.read_bytes() == b"id,bridge\n"
+
+
+def test_load_height_decodes_with_the_regions_terrain_json(tmp_path, monkeypatch):
+    """GR-K: load_height used gate3-segment's hardcoded region-C constants (120.0 +
+    0.000686655985351339); it must read offset_m / scale_m_per_unit from Data/Regions/<id>/terrain.json."""
+    import shutil
+
+    import numpy as np
+
+    module = runpy.run_path(str(SCRIPT))
+    (tmp_path / "scripts").mkdir()
+    shutil.copy(SCRIPT.parent / "gate3-segment.py", tmp_path / "scripts" / "gate3-segment.py")
+    region_dir = tmp_path / "Data" / "Regions" / "probe"
+    derived = tmp_path / "Data" / "raw" / "derived" / "probe"
+    region_dir.mkdir(parents=True)
+    derived.mkdir(parents=True)
+    (region_dir / "terrain.json").write_text(json.dumps({"encoding": {
+        "file": "Data/raw/derived/probe/heightmap_2049.r16",
+        "decode": "z_m = offset_m + value * scale_m_per_unit",
+        "offset_m": 200.0, "scale_m_per_unit": 0.001,
+    }}), encoding="utf-8")
+    np.full((2049, 2049), 1000, dtype="<u2").tofile(derived / "heightmap_2049.r16")
+    monkeypatch.setitem(module["main"].__globals__, "REPO", tmp_path)
+
+    region = {"id": "probe", "bbox": {"xmin": 0, "ymin": 0, "xmax": 2048, "ymax": 2048}}
+    height = module["load_height"](region)
+    # all samples are 1000 -> 200.0 + 1000 * 0.001; the old hardcoded decode would give 120.6866...
+    assert height.z(100.0, 200.0) == pytest.approx(201.0)
+    assert height.z(100.0, 200.0) != pytest.approx(120.0 + 1000 * 0.000686655985351339)

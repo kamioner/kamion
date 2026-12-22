@@ -182,5 +182,48 @@ namespace Game.Tests
             Assert.IsFalse(warned, "no \"Koniec mapy\" warning on the seam with a Ready neighbour");
             Assert.Greater(minInside, net.warnDistance, "the seam is not an edge (nearest outer edge stays beyond the warning distance)");
         }
+
+        // grok-zc-21: OutOfBounds on a STREAMED neighbour tile (dk65-04) must restore the newest safe
+        // pose of THAT tile, not the start scene's route on dk65-03 (WorldSafetyNet used to call
+        // RecoverFromEdge first, and bootstrap.route is the start tile's route). The GPS then follows
+        // the current tile, so a strict course is not interrupted by a switch back (NavigationService
+        // SwitchRegion -> InterruptCargo for a leg outside the start tile).
+        [UnityTest, Timeout(240000)]
+        public IEnumerator OuterEdgeOfAStreamedNeighbour_ResetsOnThatTile_NotOnTheStartRoute()
+        {
+            yield return Load();
+            var net = m_Boot.SafetyNet;
+            float t0 = Time.time;
+            while (m_Streamer.StateOf("dk65-04") != TileState.Ready && Time.time - t0 < 90f) yield return null;
+            Assert.AreEqual(TileState.Ready, m_Streamer.StateOf("dk65-04"), "dk65-04 Ready");
+            var r4 = m_Streamer.RouteOf("dk65-04");
+            Assert.IsNotNull(r4, "the streamed tile has its own route");
+            var frame4 = m_Streamer.FrameOf(m_Streamer.Graph.IndexOf("dk65-04"));
+            Assert.IsNotNull(frame4);
+            // A safe pose on dk65-04, as recorded while driving it (newest entry, older than safeMinAge).
+            Vector3 pose = r4.PointAt(r4.Length * 0.5f);
+            net.SafePoses.Clear();
+            net.SafePoses.Record(Time.time - net.safeMinAge - 1f, pose, 0f);
+            // 50 m beyond dk65-04's north edge (local z = +HalfTile), in world space.
+            Vector3 outside = frame4.TransformPoint(new Vector3(0f, 0f, HalfTile + 50f));
+            m_Body.SetPose(Ground(outside), Quaternion.Euler(0f, 0f, 0f));
+            Physics.SyncTransforms();
+            int r0 = net.ResetCount;
+            for (int i = 0; i < 50 && net.ResetCount == r0; i++) yield return new WaitForFixedUpdate();
+            Assert.AreEqual(r0 + 1, net.ResetCount, "reset at the outer edge of dk65-04");
+            Assert.AreEqual(WorldExitReason.OutOfBounds, net.LastReason);
+            float dPose = Vector3.Distance(m_Body.transform.position, pose);
+            float dStartRoute = Vector3.Distance(m_Body.transform.position, m_Boot.route.PointAt(m_Boot.LastStart.s));
+            Debug.Log(string.Format(CultureInfo.InvariantCulture,
+                "[SAFETY-TEST] dk65-04 outer edge: dSafePose={0:F1} m, dStartRoute={1:F1} m", dPose, dStartRoute));
+            Assert.Less(dPose, 6f, "restored onto the safe pose of the CURRENT tile (dk65-04)");
+            Assert.Greater(dStartRoute, 500f, "NOT onto the start scene route (dk65-03) — grok-zc-21");
+            var follower = m_Boot.GetComponent<NavStreamFollower>();
+            if (follower != null)
+            {
+                for (int i = 0; i < 50 && follower.CurrentTile != "dk65-04"; i++) yield return new WaitForFixedUpdate();
+                Assert.AreEqual("dk65-04", follower.CurrentTile, "GPS follows the current tile: no switch back to the start tile");
+            }
+        }
     }
 }

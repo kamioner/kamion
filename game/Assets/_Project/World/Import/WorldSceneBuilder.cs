@@ -179,7 +179,7 @@ namespace Game.World.Import
             applier.volume = vol;
             // legacy detail textures + the generated PBR sets (ADR 0022): the tier sets their aniso and mip bias
             applier.worldTextures = WorldTextureGenerator.All.Select(AssetDatabase.LoadAssetAtPath<Texture>).Where(t => t != null)
-                .Concat(WorldPbrMaterials.LoadAll(r.Dir)).ToArray();
+                .Concat(r.PbrTextures.Count > 0 ? r.PbrTextures.ToArray() : WorldPbrMaterials.LoadAll(r.Dir)).ToArray();
 
             var boot = new GameObject("DrivingLabBootstrap").AddComponent<DrivingLabBootstrap>();
             boot.vehicle = truck.GetComponent<VehicleBody>();

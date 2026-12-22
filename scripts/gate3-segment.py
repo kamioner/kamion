@@ -67,9 +67,14 @@ def r3(x):
 
 
 class Height:
-    def __init__(self, path, bbox):
+    # offset_m / scale_m_per_unit decode THIS region's terrain.json encoding (z_m = offset_m + value *
+    # scale_m_per_unit); the defaults are region C's values and only a fallback - callers pass the values
+    # read from Data/Regions/<id>/terrain.json (GR-K: the constants used to be hardcoded in z()).
+    def __init__(self, path, bbox, offset_m=120.0, scale_m_per_unit=0.000686655985351339):
         self.ok = path is not None and Path(path).exists()
         self.bbox = bbox
+        self.offset_m = offset_m
+        self.scale_m_per_unit = scale_m_per_unit
         if self.ok:
             raw = Path(path).read_bytes()
             if len(raw) != HEIGHTMAP_BYTES:
@@ -84,7 +89,7 @@ class Height:
         fi, fj = i - i0, j - j0
         a = self.a
         v = (a[j0, i0] * (1 - fi) * (1 - fj) + a[j0, i0 + 1] * fi * (1 - fj) + a[j0 + 1, i0] * (1 - fi) * fj + a[j0 + 1, i0 + 1] * fi * fj)
-        return 120.0 + float(v) * 0.000686655985351339
+        return self.offset_m + float(v) * self.scale_m_per_unit
 
 
 def main() -> int:
@@ -98,7 +103,9 @@ def main() -> int:
     bbox = [region["bbox"][k] for k in ("xmin", "ymin", "xmax", "ymax")]
     hm_path = a.heightmap or os.environ.get("KAMION_HEIGHTMAP") or str(REPO / "Data/raw/derived" / a.region / "heightmap_2049.r16")
     try:
-        H = Height(hm_path, bbox)
+        # GR-K: the R16 decode comes from this region's terrain.json, not from hardcoded constants.
+        enc = json.loads((rdir / "terrain.json").read_text(encoding="utf-8"))["encoding"]
+        H = Height(hm_path, bbox, offset_m=float(enc["offset_m"]), scale_m_per_unit=float(enc["scale_m_per_unit"]))
     except (OSError, ValueError) as exc:
         ap.error(f"Cannot load R16 heightmap: {exc}")
     if not H.ok:

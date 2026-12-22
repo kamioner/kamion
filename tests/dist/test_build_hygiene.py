@@ -117,9 +117,10 @@ def test_corridor_needs_the_neighbour_tile_scene(tmp_path):
 
 def test_d3d12_launchers_exact_text(tmp_path):
     pb.write_launchers(tmp_path, ["knyszyn-s", "knyszyn"], tiles=["knyszyn-s"])
-    assert (tmp_path / "Kamion-d3d12.cmd").read_bytes() == b'@echo off\r\nstart "" "%~dp0Kamion.exe" -force-d3d12 %*\r\n'
-    assert (tmp_path / "Kamion-korytarz-d3d12.cmd").read_bytes() == (
-        b'@echo off\r\nstart "" "%~dp0Kamion.exe" -scene knyszyn -stream 1 -force-d3d12 %*\r\n')
+    assert (tmp_path / "Kamion-d3d12.cmd").read_bytes() == pb.launcher_text(pb.D3D12_ARG).encode("ascii")
+    assert (tmp_path / "Kamion-korytarz-d3d12.cmd").read_bytes() == pb.corridor_d3d12_text().encode("ascii")
+    assert b"-force-d3d12" in (tmp_path / "Kamion-korytarz-d3d12.cmd").read_bytes()
+    assert b"Brak Kamion.exe" in (tmp_path / "Kamion-korytarz.cmd").read_bytes()
     # the D3D12 opt-in forces no screen mode (StartupDisplayPolicy: only -screen-* / -window-mode / -popupwindow do)
     for n in ("Kamion-d3d12.cmd", "Kamion-korytarz-d3d12.cmd"):
         t = (tmp_path / n).read_text(encoding="ascii")
@@ -374,6 +375,23 @@ def test_scene_check_against_a_build_log(tmp_path, capsys, development):
     assert good["failures"] == [] and good["log"]["tileRegionsInLog"] == ["a-1"]
     old = cbs.check("d67-full", proj, cat, rd, False, False, log_text=log_line(region_scenes("a-1", False) + region_scenes("b-2", False)))
     assert len(old["log"]["missingInLog"]) == 2                            # tiles imported after the build
+
+
+@pytest.mark.parametrize("ktl", [None, "True", "False"], ids=["old-header", "ktl-true", "ktl-false"])
+def test_windows_build_header_accepts_optional_experimental_ktl(ktl):
+    """GR-I: since 121e194368 BuildCommands.cs also logs experimentalKtl=...; old logs without it still pass."""
+    flag = "" if ktl is None else f", experimentalKtl={ktl}"
+    header = ("[BUILD] Windows x64 \u2192 C:/k/Kamion.exe (development=False, worldHigh=True"
+              + flag + ") scenes=[Assets/_Project/Core/Scenes/Boot.unity]")
+    match = cbs.WINDOWS_BUILD_HEADER.fullmatch(header)
+    assert match is not None and match["development"] == "False"
+    assert (match["experimentalKtl"] if ktl else None) == ktl
+    assert cbs.successful_windows_scenes(header + "\n" + SUCCESS) == ["Assets/_Project/Core/Scenes/Boot.unity"]
+    # malformed variants stay rejected
+    assert cbs.WINDOWS_BUILD_HEADER.fullmatch(header.replace("worldHigh=True", "worldHigh=true")) is None
+    if ktl is not None:
+        assert cbs.WINDOWS_BUILD_HEADER.fullmatch(header.replace("experimentalKtl=", "ktl=")) is None
+    assert cbs.WINDOWS_BUILD_HEADER.fullmatch(header.replace(") scenes=", " scenes=")) is None
 
 
 def test_scene_check_cli_exit_codes(tmp_path, capsys):

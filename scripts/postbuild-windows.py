@@ -63,7 +63,7 @@ WINDOW_LAUNCHER = "Kamion-okno.cmd"
 # Written only when knyszyn and its corridor neighbour knyszyn-s are in the build.
 CORRIDOR_LAUNCHER = "Kamion-korytarz.cmd"
 CORRIDOR_NEEDS = ("knyszyn", "knyszyn-s")
-CORRIDOR_TEXT = '@echo off\r\nstart "" "%~dp0Kamion.exe" -scene knyszyn -stream 1 %*\r\n'
+CORRIDOR_ARGS = "-scene knyszyn -stream 1"
 EXCLUDED_DIR_GLOBS = ("*_DoNotShip", "*_ButDontShipItWithYourGame")
 EXCLUDED_FILE_GLOBS = ("*.pdb",)
 REGION_ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")   # catalog ids; anything else never reaches a .cmd line
@@ -84,9 +84,12 @@ CORRIDOR_D3D12_LAUNCHER = "Kamion-korytarz-d3d12.cmd"
 CORRIDOR_LAUNCHERS = (CORRIDOR_LAUNCHER, CORRIDOR_D3D12_LAUNCHER)
 # Launcher names that a region id must never overwrite (a region "okno" / "korytarz" / "d3d12" would clash).
 LOOP_LAUNCHER = "Kamion-petla.cmd"
-LOOP_BYTES = b'@echo off\r\nstart "" "%~dp0Kamion.exe" -scene bialystok-industrial-c -stream 1 %*\r\n'
+LOOP_ARGS = "-scene bialystok-industrial-c -stream 1"
 LOOP_MANIFEST = Path(__file__).resolve().parents[1] / "Data/build_regions.petla.json"
-RESERVED_LAUNCHERS = (WINDOW_LAUNCHER, D3D12_LAUNCHER, LOOP_LAUNCHER, *CORRIDOR_LAUNCHERS)
+KTL_TEST_LAUNCHER = "Kamion-petla-ktl.cmd"
+KTL_TEST_ARGS = "-scene bialystok-industrial-c -stream 1 -ktl 1"
+KTL_BUILD_RE = re.compile(r"\[BUILD\] Windows x64 .*?\bexperimentalKtl=(?P<flag>true|false)\b", re.IGNORECASE)
+RESERVED_LAUNCHERS = (WINDOW_LAUNCHER, D3D12_LAUNCHER, LOOP_LAUNCHER, KTL_TEST_LAUNCHER, *CORRIDOR_LAUNCHERS)
 
 
 class PostBuildError(Exception):
@@ -222,6 +225,11 @@ def scenes_from_log(log_text: str) -> list[str]:
     return [s.strip() for s in found[-1].split(",") if s.strip()]
 
 
+def experimental_ktl_from_log(log_text: str) -> bool:
+    found = KTL_BUILD_RE.findall(log_text)
+    return bool(found) and found[-1].lower() == "true"
+
+
 def regions_from_log(log_text: str) -> list[str]:
     return regions_from_scenes(scenes_from_log(log_text))
 
@@ -275,7 +283,8 @@ def launcher_text(extra_args: str = "", windowed: bool = False) -> str:
     args = " ".join(a for a in (WINDOW_ARGS if windowed else "", extra_args) if a)
     lead = f" {args}" if args else ""
     # Keep the original argument string out of PowerShell source. Only observe
-    # early exits (750 ms WORKING_VALUE), never wait for the full game session.
+    # early exits (2000 ms WORKING_VALUE: on this PC under load a stub that exits 23
+    # took 616-1504 ms, 8/10 samples above the previous 750 ms), never wait for the full game session.
     return "\r\n".join([
         "@echo off",
         "setlocal DisableDelayedExpansion",
@@ -288,7 +297,7 @@ def launcher_text(extra_args: str = "", windowed: bool = False) -> str:
         "$info.FileName = $env:game; $info.WorkingDirectory = [Environment]::CurrentDirectory; "
         "$info.Arguments = $env:launch.Substring($env:game.Length + 3); "
         "$info.UseShellExecute = $true; $p = [Diagnostics.Process]::Start($info); "
-        'if ($p.WaitForExit(750)) { exit $p.ExitCode }; exit 0 } catch { exit 1 }"',
+        'if ($p.WaitForExit(2000)) { exit $p.ExitCode }; exit 0 } catch { exit 1 }"',
         'set "rc=%errorlevel%"',
         'if "%rc%"=="0" exit /b 0',
         'echo Gra nie wystartowala ^(kod %rc%^). 1>&2',
@@ -302,6 +311,14 @@ def launcher_text(extra_args: str = "", windowed: bool = False) -> str:
         "exit /b %rc%",
         "",
     ])
+
+
+# Same missing-EXE / early-exit handling as the window and region launchers (B-215).
+# Assigned after launcher_text so a double-click with a missing Kamion.exe prints a Polish
+# message instead of a blocking Windows "start" dialog.
+LOOP_BYTES = launcher_text(LOOP_ARGS).encode("ascii")
+KTL_TEST_BYTES = launcher_text(KTL_TEST_ARGS).encode("ascii")
+CORRIDOR_TEXT = launcher_text(CORRIDOR_ARGS)
 
 
 def launcher_name(region_id: str) -> str:
@@ -368,6 +385,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("build_dir", type=Path)
     ap.add_argument("--log", type=Path, help="Unity build log (updates region launchers); without it the region scope is unknown")
     ap.add_argument("--git-sha", help="git sha of the build (written to build-id.json)")
+    ap.add_argument("--experimental-ktl", action="store_true",
+                    help=f"emit separate test launcher {KTL_TEST_LAUNCHER} when loop scenes are present")
     ap.add_argument("--check", action="store_true", help="recompute and compare with build-id.json; write nothing")
     ap.add_argument("--check-manifest", action="store_true", help=f"also verify the saved {MANIFEST} (requires --check)")
     a = ap.parse_args(argv)
@@ -395,9 +414,11 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps({"ok": ok, "contentHash": now["contentHash"], "recorded": doc["contentHash"],
                               "gitSha": doc.get("gitSha"), "mismatches": mismatches}))
             return 0 if ok else 1
-        # Clear the managed shortcut even if reading or parsing the new log fails.
+        # Clear the managed shortcuts even if reading or parsing the new log fails.
         (b / LOOP_LAUNCHER).unlink(missing_ok=True)
+        (b / KTL_TEST_LAUNCHER).unlink(missing_ok=True)
         scenes = []
+        log_text = ""
         if a.log is not None:
             log_text = a.log.read_text(encoding="utf-8", errors="replace")
             try:
@@ -408,11 +429,15 @@ def main(argv: list[str] | None = None) -> int:
                 raise PostBuildError(f"{a.log}: empty scene list in the build log")
         regions = regions_from_scenes(scenes)
         tiles = tile_regions_from_scenes(scenes)
+        ktl_build = a.experimental_ktl or (experimental_ktl_from_log(log_text) if a.log is not None else False)
         doc = write_build_id(b, data_manifest(b), a.git_sha)
         written, skipped = write_launchers(b, regions if a.log is not None else None, tiles)
         if loop_ready(scenes):
             (b / LOOP_LAUNCHER).write_bytes(LOOP_BYTES)
             written.append(LOOP_LAUNCHER)
+            if ktl_build:
+                (b / KTL_TEST_LAUNCHER).write_bytes(KTL_TEST_BYTES)
+                written.append(KTL_TEST_LAUNCHER)
         if a.log is None:
             print("WARNING: scene scope is unknown without --log; region and corridor launchers left untouched",
                   file=sys.stderr)
@@ -420,7 +445,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"WARNING: {CORRIDOR_LAUNCHER} not written - tile scene of {', '.join(CORRIDOR_TILES)} not in the build "
                   "(reimport with scripts/import-region.ps1, ADR 0235)", file=sys.stderr)
         print(json.dumps({**doc, "regionIds": regions, "tileRegionIds": tiles, "launchers": written,
-                          "skippedRegionIds": skipped}))
+                          "skippedRegionIds": skipped, "experimentalKtl": ktl_build}))
         return 0
     except (PostBuildError, OSError) as e:
         print(f"ERROR: {e}", file=sys.stderr)

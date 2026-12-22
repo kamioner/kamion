@@ -1,0 +1,26 @@
+ID: grok-zw-03-s25__r01
+ZRODLO: artifacts/grok-zw-03-s25/USTALENIA.tsv wiersz 3
+
+== waga ==
+P1
+
+== plik lub kafel ==
+tools/audio/el_fx.py
+
+== linia lub współrzędne ==
+365-367 i 431-432
+
+== usterka ==
+check() liczy ok dla szwu, krawędzi i szczytu, ale main() zapisuje WAV do game/Assets/.../ElevenLabs/Clips przed tą kontrolą, potem tylko drukuje FAIL i nie kończy się kodem niezerowym.
+
+== skutek dla gracza ==
+Nieudany klip efektu zostaje w folderze banku. Importer czyta manifest i WAV, więc gracz może usłyszeć trzask na szwie pętli albo urwaną krawędź one-shotu, jeśli nikt nie czyta wydruku. el_verify.py sprawdza pętle, nie one-shoty.
+
+== dowód ==
+Po write() wywoływane jest check(); raport dopisuje OK/FAIL. Na końcu jest print liczby FAIL, bez sys.exit i bez return 1. el_verify.py linie 160-161 biorą tylko klipy oraz sfx z loop=true. Bieżący fx.txt nie leży w worktree, więc stan OK/FAIL obecnych plików nie był odczytany.
+
+== najmniejsza naprawa ==
+Po zapisie raportu zwrócić kod 1, gdy choć jeden wiersz ma ok=false, i nie zostawiać takiego WAV jako wejścia importera.
+
+== pewne/UNVERIFIED ==
+pewne co do kodu; UNVERIFIED czy obecny bank zawiera klip FAIL

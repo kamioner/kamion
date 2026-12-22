@@ -45,3 +45,20 @@ overrides:
       Pozycja otwarta po południowej stronie i odsunięcie to WORKING_VALUE.
     confidence: medium
     verify: Przejazd fizycznego zestawu w obu kierunkach po imporcie regionu.
+
+  - id: wiadukt-palety-open-gate
+    kind: open_sliding_gate
+    osm_way: 220134982
+    osm_node: 2292951686
+    opening_epsg2180: [[775719.32, 589682.24], [775722.92, 589685.71]]
+    setback_m: 0.25
+    sources:
+      - "OSM way 220134982 barrier=fence and node 2292951686 barrier=gate motorcar=yes"
+      - "roads.graph width 5.0 m src=bdot10k on w1486291636 and w220167930"
+      - "GUGiK orthophoto 2024 0.25 m, Data/raw/derived/dw669-wiadukt/ortho_0p25m.tif"
+    reason: >-
+      Oferta dw669-palety wjeżdża na plac doku przez tę bramę. Zamknięty prototyp sliding_gate
+      stoi na osi jezdni (kolizja). Ościeża to przecięcie krawędzi jezdni BDOT 5,0 m z linią płotu OSM.
+      Odsunięcie skrzydła 0,25 m jest WORKING_VALUE, jak przy kuronia3-west-open-gate.
+    confidence: medium
+    verify: "Po przebudowie kafla: brak zamkniętej bramy na osi wjazdu; High clear/overcast."

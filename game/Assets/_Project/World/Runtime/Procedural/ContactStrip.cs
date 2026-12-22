@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Security.Cryptography;
 using UnityEngine;
@@ -50,6 +51,9 @@ namespace TileLab
         }
 
         const int Width = 5;
+        // WORKING_VALUE chunk sizes keep each staged upload step inside KtlFrame.LimitMs (4 ms).
+        const int VertexChunk = 8192;
+        const int IndexChunk = 16384;
         readonly Vector3[] vertices;
         readonly int[] triangles;
         Mesh mesh;
@@ -59,6 +63,28 @@ namespace TileLab
 
         public int VertexCount => vertices.Length;
         public int TriangleCount => triangles.Length / 3;
+
+        // Worker snapshot before Geometry.Publish clears each batch. Use the same
+        // diagonals, clipped triangles and apron elevations in PhysX and rendering.
+        internal ContactStrip(System.Collections.Generic.List<(Geometry mesh,bool gravel)> batches)
+        {
+            int v=0,t=0;
+            foreach(var batch in batches)
+            {
+                v=checked(v+batch.mesh.points.Count);
+                t=checked(t+batch.mesh.indices.Count);
+            }
+            vertices=new Vector3[v];
+            triangles=new int[t];
+            v=t=0;
+            foreach(var batch in batches)
+            {
+                var g=batch.mesh;
+                g.points.CopyTo(vertices,v);
+                foreach(int i in g.indices) triangles[t++]=v+i;
+                v+=g.points.Count;
+            }
+        }
 
         public ContactStrip(Part[] completed)
         {
@@ -133,19 +159,88 @@ namespace TileLab
 
         // Dedicated static root in the shared frame. Boxes are borrowed, initially disabled,
         // from physics-flagged instances only. No terrain collider or renderer is created.
+        // Each yield is one publication step. Vertex/index ranges upload through
+        // SetVertexBufferData / SetIndexBufferData so no single step applies the whole mesh.
+        internal IEnumerable<int> PrepareMeshStages()
+        {
+            if (disposed) throw new InvalidOperationException();
+            if (mesh || vertices.Length == 0) yield break;
+            var target = new Mesh { name = "KTL contact", indexFormat = IndexFormat.UInt32 };
+            bool applied = false;
+            const MeshUpdateFlags flags = MeshUpdateFlags.DontRecalculateBounds
+                | MeshUpdateFlags.DontValidateIndices
+                | MeshUpdateFlags.DontNotifyMeshUsers;
+            try
+            {
+                target.SetVertexBufferParams(vertices.Length,
+                    new VertexAttributeDescriptor(VertexAttribute.Position, VertexAttributeFormat.Float32, 3));
+                yield return 0;
+
+                var low = vertices[0];
+                var high = vertices[0];
+                for (int offset = 0; offset < vertices.Length; offset += VertexChunk)
+                {
+                    if (disposed) throw new InvalidOperationException();
+                    int count = Math.Min(VertexChunk, vertices.Length - offset);
+                    target.SetVertexBufferData(vertices, offset, offset, count, 0, flags);
+                    int end = offset + count;
+                    for (int i = offset; i < end; i++)
+                    {
+                        low = Vector3.Min(low, vertices[i]);
+                        high = Vector3.Max(high, vertices[i]);
+                    }
+                    yield return 0;
+                }
+
+                target.SetIndexBufferParams(triangles.Length, IndexFormat.UInt32);
+                yield return 0;
+
+                for (int offset = 0; offset < triangles.Length; offset += IndexChunk)
+                {
+                    if (disposed) throw new InvalidOperationException();
+                    int count = Math.Min(IndexChunk, triangles.Length - offset);
+                    target.SetIndexBufferData(triangles, offset, offset, count, flags);
+                    yield return 0;
+                }
+
+                if (disposed) throw new InvalidOperationException();
+                var bounds = new Bounds((low + high) * 0.5f, high - low);
+                target.subMeshCount = 1;
+                target.SetSubMesh(0, new SubMeshDescriptor(0, triangles.Length, MeshTopology.Triangles)
+                {
+                    bounds = bounds,
+                    vertexCount = vertices.Length
+                }, flags);
+                target.bounds = bounds;
+                mesh = target;
+                applied = true;
+            }
+            finally
+            {
+                if (!applied && target)
+                {
+                    if (Application.isPlaying) UnityEngine.Object.Destroy(target);
+                    else UnityEngine.Object.DestroyImmediate(target);
+                }
+            }
+        }
+
         internal Mesh PrepareMesh()
         {
             if (disposed) throw new InvalidOperationException();
-            if (!mesh && vertices.Length!=0)
-            {
-                mesh = new Mesh { name = "KTL contact", indexFormat = IndexFormat.UInt32 };
-                mesh.vertices = vertices;
-                mesh.triangles = triangles;
-            }
+            if (!mesh && vertices.Length != 0)
+                foreach (var _ in PrepareMeshStages()) { }
             return mesh;
         }
 
         public void Attach(GameObject root, BoxCollider[] proxies, Vector3 focus, float radius)
+        {
+            foreach (var _ in AttachStages(root, proxies, focus, radius)) { }
+        }
+
+        // Streaming path: AddComponent and sharedMesh are separate publication steps.
+        // Cook must already have baked the mesh so sharedMesh does not recook on this step.
+        internal IEnumerable<int> AttachStages(GameObject root, BoxCollider[] proxies, Vector3 focus, float radius)
         {
             if (disposed || attached) throw new InvalidOperationException();
             if (!root || root.GetComponent<Collider>() || root.GetComponentInParent<Rigidbody>())
@@ -154,20 +249,24 @@ namespace TileLab
                 if (!box || box.enabled) throw new ArgumentException("Expected disabled object proxies");
             objects = (BoxCollider[])proxies.Clone();
             attached = true;
+            bool ok = false;
             try
             {
                 if (vertices.Length != 0)
                 {
-                    PrepareMesh();
+                    if (!mesh)
+                        foreach (var step in PrepareMeshStages()) yield return step;
                     surface = root.AddComponent<MeshCollider>();
+                    yield return 0;
                     surface.sharedMesh = mesh;
+                    yield return 0;
                 }
                 Refresh(focus, radius);
+                ok = true;
             }
-            catch
+            finally
             {
-                Dispose();
-                throw;
+                if (!ok) Dispose();
             }
         }
 

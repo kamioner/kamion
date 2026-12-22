@@ -1,0 +1,41 @@
+namespace Game.UI.Skins
+{
+    /// <summary>Player-facing labels that must stay Polish even when the catalog only has an internal key.</summary>
+    public static class DispatchClient
+    {
+        /// <summary>
+        /// OfferTerms wins. A hyphenated lowercase catalog key (<c>zaklad-wiadukt</c>) is not a company name;
+        /// without a display name the board shows the same "brak danych" as a missing client.
+        /// </summary>
+        public static string Label(string quoteClient, string companyId)
+        {
+            if (!string.IsNullOrWhiteSpace(quoteClient)) return quoteClient;
+            if (IsCatalogKey(companyId)) return null;
+            return string.IsNullOrWhiteSpace(companyId) ? null : companyId;
+        }
+
+        public static bool IsCatalogKey(string value)
+        {
+            if (string.IsNullOrEmpty(value) || value.IndexOf(' ') >= 0) return false;
+            bool hyphen = false;
+            for (int i = 0; i < value.Length; i++)
+            {
+                char c = value[i];
+                if (c == '-') { hyphen = true; continue; }
+                if (c >= 'a' && c <= 'z') continue;
+                if (c >= '0' && c <= '9') continue;
+                return false;
+            }
+            return hyphen;
+        }
+    }
+
+    public static class ReceiptMoney
+    {
+        static readonly System.Globalization.CultureInfo Polish = System.Globalization.CultureInfo.GetCultureInfo("pl-PL");
+
+        public static string Line(System.Guid id, decimal payment, decimal balance, string course = null) =>
+            "Pokwitowanie " + (string.IsNullOrWhiteSpace(course) ? id.ToString("N")[..8] : course) + "\nWypłacono " + payment.ToString("N2", Polish) +
+            " PLN    Saldo " + balance.ToString("N2", Polish) + " PLN";
+    }
+}

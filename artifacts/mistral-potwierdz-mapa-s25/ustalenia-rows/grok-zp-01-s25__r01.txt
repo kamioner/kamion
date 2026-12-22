@@ -1,0 +1,26 @@
+ID: grok-zp-01-s25__r01
+ZRODLO: artifacts/grok-zp-01-s25/USTALENIA.tsv wiersz 3
+
+== waga ==
+P1
+
+== plik_lub_kafel ==
+podlaskie-061-098
+
+== linia_lub_wspolrzedne ==
+697716.7, 592963.6
+
+== usterka ==
+Ta sama droga gminna 152163B nie ma osi w grafie ani w OSM, poza stykiem południowego końca z primary.
+
+== skutek_dla_gracza ==
+358,7 m drogi publicznej nie ma w świecie; magazyn i budynek produkcyjny leżą przy osi BDOT i daleko od jedynej drogi w grafie.
+
+== dowod ==
+Ten sam rekord BDOT 71BC993A / 6586FD76. W kaflu 358,7 m. Próbki: graf i OSM od 1,1 m przy południowym końcu (primary 597911506) do 359,7 m na granicy z 061-099. Budynki: magazyn bdot:d92b56c8-655b-4d87-992a-02f6895c1583 10,7 m od BDOT i 143,9 m od grafu; produkcyjny bdot:BFE02657-AED2-49D3-B0A2-84FD98ACAA6C 11,1 m i 60,6 m; magazyn bdot:1bc65c67-b346-4d2d-901f-0b35471d3ca3 48,3 m i 106,6 m. Wcześniejszy opis „1,07 m od primary” dotyczył tylko południowego końca.
+
+== najmniejsza_naprawa ==
+Dodać oś 152163B z BDOT do grafu albo uzupełnić OSM i przebudować kafel.
+
+== pewnosc ==
+pewne

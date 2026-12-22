@@ -1,0 +1,26 @@
+ID: grok-zw-07-s25__r01
+ZRODLO: artifacts/grok-zw-07-s25/USTALENIA.tsv wiersz 3
+
+== waga ==
+P2
+
+== plik lub kafel ==
+tools/blender/truck/exterior/scene.py
+
+== linia lub współrzędne ==
+733-751
+
+== usterka ==
+Analiza widoczności odejmuje stałe bumper_y=1.522 m. Domyślny modern ma płaszczyznę FACE_Y0=1.400, rake 1.5°, face_y(0.55)=1.4177 m; dims.json podaje czoło zderzaka 1.417 m.
+
+== skutek dla gracza ==
+Liczby „grunt widoczny przed zderzakiem” są o ok. 0,10 m za optymistyczne; martwe pole przed zderzakiem może zostać przyjęte na złym pomiarze. A3/A4 widocznosc.json: azimuth_to_passenger_corner_deg -59.2 zgadza się z 1.522, nie z 1.418.
+
+== dowód ==
+scene.py:733-751; body.py:189-193 DEFAULT_SHAPE modern, SHAPE_FACE_Y0 modern 1.400, rake 1.5; body.py:62-64 i :1424-1427; dims.json front_overhang note bumper face 1.417 m; truck-A4/widocznosc.json azimuth -59.2; wyliczenie atan2 dla y=1.522 daje -59.2, dla 1.4177 daje -61.7.
+
+== najmniejsza naprawa ==
+Brać czoło zderzaka z face_y / zmierzonej bryły lower, nie ze stałej 1.522.
+
+== pewne/UNVERIFIED ==
+pewne

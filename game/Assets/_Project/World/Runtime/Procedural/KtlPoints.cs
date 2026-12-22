@@ -56,11 +56,8 @@ namespace TileLab
             borrowed.Clear();
         }
 
-        Mesh Prototype(string name,out Material mat)
+        void PrototypeGeometry(string name, Geometry g, List<Vector2> uv, out Material mat)
         {
-            var mesh=Own(new Mesh { name=name });
-            var g=new Geometry();
-            var uv=new List<Vector2>();
             if (name.StartsWith("tree_",StringComparison.Ordinal))
             {
                 string[] fields=name.Split('_');
@@ -103,6 +100,11 @@ namespace TileLab
                 if (lamp) Ring(h,.055f,h+.24f,.21f,.54f);
                 foreach (var p in g.points) uv.Add(new Vector2(p.x,p.y));
             }
+        }
+
+        Mesh UploadPrototype(string name, Geometry g, List<Vector2> uv)
+        {
+            var mesh=Own(new Mesh { name=name });
             mesh.SetVertices(g.points);
             mesh.SetTriangles(g.indices,0);
             mesh.SetUVs(0,uv);
@@ -154,11 +156,17 @@ namespace TileLab
                     continue;
                 }
                 yield return null;
-                var mesh=Prototype(name,out lib.materials[offset+i]);
+                var geometry=new Geometry();
+                var uv=new List<Vector2>();
+                PrototypeGeometry(name,geometry,uv,out lib.materials[offset+i]);
+                yield return null;
+                var mesh=UploadPrototype(name,geometry,uv);
                 href[i]=1;
                 lib.prototypes[i]=new WorldInstanceSet.Prototype { name=name,lods=new[]{mesh},
                     lodEndM=new[]{1000f},materialStart=new[]{offset+i},shadowLodMask=1 }; // WORKING_VALUE
             }
+            foreach (var step in Q10ForestAttachSteps(lib, n, href, (newN, newHref) => { n = newN; href = newHref; }))
+                yield return null;
             yield return null;
             Phase="Points";
             var runs=new List<PointRenderer.PointRun>();
@@ -212,38 +220,52 @@ namespace TileLab
             int accepted=0;
             yield return null;
             Matrix4x4[] output=null;
+            Q10ForestHlodMath.Layout hlodLayout=null;
             Phase="Forest";
             foreach (var _ in Prepare(Collect)) yield return null;
             void Collect()
             {
+                var canopy=new List<Q10Canopy>();
                 forest.Visit(forestEast,forestNorth,(x,z,seed,yaw)=>{
                     if (water.ExcludesTree(x,z)) return;
-                    accepted++;
-                    int cell=(z+1024)/64*32+(x+1024)/64;
-                    int key=(cell*n+seed.Prototype)*2+(seed.High ? 1 : 0);
-                    if (!batches.TryGetValue(key,out var batch)) batches[key]=batch=new List<Matrix4x4>();
-                    float y=TrunkHeight(x,z)-.15f; // InstanceImporter trunk embed
-                    batch.Add(Matrix4x4.TRS(new Vector3(x,y,z),Quaternion.Euler(0,yaw,seed.Lean),
-                        Vector3.one*(seed.Height/href[seed.Prototype])));
+                    canopy.Add(new Q10Canopy(x,z,seed,yaw));
                 });
+                Q10ForestCollect(canopy,batches,ref accepted,n,href,out hlodLayout);
                 output=new Matrix4x4[matrices.Count+accepted];
                 matrices.CopyTo(output);
                 int next=matrices.Count;
                 foreach (var pair in batches)
                 {
-                    int k=pair.Key/2;
-                    // Separate namespace from the signed PTS1 furniture cells.
-                    runs.Add(new PointRenderer.PointRun(65536+k/n,k%n,pair.Value.Count,null,(pair.Key&1)!=0));
                     pair.Value.CopyTo(output,next);
                     next+=pair.Value.Count;
                 }
             }
             if (output.Length==0) yield break;
             yield return null;
+            WorldInstanceSet hlodCanopy=null;
+            if (hlodLayout!=null && hlodLayout.Cells.Count>0)
+            {
+                Phase="ForestHlod";
+                foreach (var _ in Q10ForestHlodBuildSteps(lib,hlodLayout,c=>hlodCanopy=c))
+                    yield return null;
+            }
+            foreach (var pair in batches)
+            {
+                int k=pair.Key/4;
+                bool high=((pair.Key>>1)&1)!=0;
+                bool member=(pair.Key&1)!=0;
+                int cell=k/n;
+                int proto=k%n;
+                string forestId=hlodCanopy!=null && member && hlodLayout.ActiveCellSet.Contains(cell)
+                    ? Q10ForestHlodMath.CellId(cell) : null;
+                // Separate namespace from the signed PTS1 furniture cells.
+                runs.Add(new PointRenderer.PointRun(65536+cell,proto,pair.Value.Count,forestId,high));
+            }
+            yield return null;
             Phase="Instances";
             WorldInstanceSet set=null;
             int slice=0;
-            foreach (var _ in PointRenderer.BuildSlices(lib,runs,output,value=>set=Own(value)))
+            foreach (var _ in PointRenderer.BuildSlices(lib,runs,output,value=>set=Own(value),hlodCanopy))
                 if (++slice%4==0) yield return null; // WORKING_VALUE
             gameObject.AddComponent<WorldInstances>().set=set;
         }

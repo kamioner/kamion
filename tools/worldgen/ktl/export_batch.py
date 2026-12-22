@@ -13,6 +13,7 @@ import hashlib
 import functools
 import json
 import math
+import re
 import sys
 import time
 from pathlib import Path
@@ -76,7 +77,52 @@ def library_digest() -> bytes:
     return hashlib.sha256(f"ktl-library-{LIBRARY_VERSION}".encode()).digest()
 
 
-def _index_asc(found, folder: Path, recursive_one=False):
+_NMT_YEAR_RE = re.compile(r"(20\d{2})")
+_EDGE_SAMPLE_STEP_M = 32
+
+
+def _nmt_year_of(path: Path) -> int | None:
+    m = _NMT_YEAR_RE.search(path.parent.name)
+    return int(m.group(1)) if m else None
+
+
+def _file_sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _select_nmt_candidate(godlo: str, candidates: list[Path], preferred_year: int | None = None) -> Path:
+    """Pick one NMT file per godlo by explicit year; reject conflicting files in the winning year."""
+    unique = sorted({p for p in candidates}, key=str)
+    if len(unique) == 1:
+        return unique[0]
+    tagged = [(_nmt_year_of(p), p) for p in unique]
+    if preferred_year is not None:
+        pinned = [p for y, p in tagged if y == preferred_year]
+        pool = pinned if pinned else unique
+    else:
+        known = [y for y, _ in tagged if y is not None]
+        if known:
+            latest = max(known)
+            pool = [p for y, p in tagged if y == latest]
+        else:
+            pool = unique
+    if len(pool) == 1:
+        return pool[0]
+    # Multiple files share the winning year: accept identical copies, reject real conflicts.
+    sizes = {p.stat().st_size for p in pool}
+    names = {p.name for p in pool}
+    if len(sizes) > 1 or len(names) > 1:
+        digests = {_file_sha256(p) for p in pool}
+        if len(digests) > 1:
+            raise ValueError(f"Conflicting NMT files for {godlo}: {[str(p) for p in pool]}")
+    return pool[0]
+
+
+def _index_asc(found: dict[str, list[Path]], folder: Path, recursive_one=False):
     if not folder.is_dir():
         return
     patterns = ["*.asc"]
@@ -84,20 +130,28 @@ def _index_asc(found, folder: Path, recursive_one=False):
         patterns.append("*/*.asc")
     for pattern in patterns:
         for path in folder.glob(pattern):
+            # Exclude NMPT (DSM with buildings/trees) — only terrain NMT belongs in this index.
+            if "nmpt" in path.parent.name.lower():
+                continue
             parts = path.stem.split("_", 2)
             godlo = parts[2] if len(parts) == 3 else path.stem
-            found.setdefault(godlo, path)
+            found.setdefault(godlo, []).append(path)
 
 
-def nmt_index():
+def nmt_index(preferred_year: int | None = None):
     global _NMT
-    if _NMT is not None:
+    if preferred_year is None and _NMT is not None:
         return _NMT
-    found = {}
-    _index_asc(found, RAW_GUGIK, recursive_one=True)
+    candidates: dict[str, list[Path]] = {}
+    _index_asc(candidates, RAW_GUGIK, recursive_one=True)
     for root in EXTRA_NMT_ROOTS:
-        _index_asc(found, root, recursive_one=True)
-    _NMT = found
+        _index_asc(candidates, root, recursive_one=True)
+    found = {
+        godlo: _select_nmt_candidate(godlo, paths, preferred_year=preferred_year)
+        for godlo, paths in sorted(candidates.items())
+    }
+    if preferred_year is None:
+        _NMT = found
     return found
 
 
@@ -108,12 +162,47 @@ def powiat_boundaries():
     return _POWIATY
 
 
+def _edge_segment_sheets(need: set[str], ax: float, ay: float, bx: float, by: float) -> None:
+    length = int(round(max(abs(bx - ax), abs(by - ay))))
+    if length <= 0:
+        need.add(nmt_sheet(ax, ay))
+        return
+    ks = list(range(0, length, _EDGE_SAMPLE_STEP_M))
+    if ks[-1] != length:
+        ks.append(length)
+    prev_k = ks[0]
+    prev_s = nmt_sheet(ax, ay)
+    need.add(prev_s)
+    for k in ks[1:]:
+        t = k / length
+        cur_s = nmt_sheet(ax + (bx - ax) * t, ay + (by - ay) * t)
+        need.add(cur_s)
+        if cur_s != prev_s and k - prev_k > 1:
+            # Binary search every transition down to 1 m nodes (handles narrow edge slivers).
+            stack = [(prev_k, prev_s, k, cur_s)]
+            while stack:
+                ka, sa, kb, sb = stack.pop()
+                if kb - ka <= 1:
+                    continue
+                km = (ka + kb) // 2
+                tm = km / length
+                sm = nmt_sheet(ax + (bx - ax) * tm, ay + (by - ay) * tm)
+                need.add(sm)
+                if sm != sa:
+                    stack.append((ka, sa, km, sm))
+                if sm != sb:
+                    stack.append((km, sm, kb, sb))
+        prev_k, prev_s = k, cur_s
+
+
 def needed_sheets(bbox):
     x0, y0, x1, y1 = bbox
-    need = set()
-    for x in (x0 + 1.0, (x0 + x1) / 2, x1 - 1.0):
-        for y in (y0 + 1.0, (y0 + y1) / 2, y1 - 1.0):
-            need.add(nmt_sheet(x, y))
+    need: set[str] = set()
+    _edge_segment_sheets(need, x0, y0, x1, y0)
+    _edge_segment_sheets(need, x0, y1, x1, y1)
+    _edge_segment_sheets(need, x0, y0, x0, y1)
+    _edge_segment_sheets(need, x1, y0, x1, y1)
+    need.add(nmt_sheet((x0 + x1) / 2, (y0 + y1) / 2))
     return need
 
 
@@ -420,7 +509,18 @@ def export_tile(tile: str, gap_fill=None) -> tuple[bytes, dict]:
         allowed = country.buffer(200)
         roads = [dict(rec, geometry=rec["geometry"].intersection(allowed)) for rec in roads]
     graph_raw, graph_n = seam.pack_graph(roads, bbox)
-    house_raw, house_audit = footprints.export(building_features(buildings, bbox), bbox, base_cm)
+    rejected_buildings = []
+    house_raw, house_audit = footprints.export(
+        building_features(buildings, bbox), bbox, base_cm, rejected=rejected_buildings
+    )
+    repaired_buildings = [
+        {k: row[k] for k in ("id", "part", "owner", "repaired", "before_m2", "after_m2")}
+        for row in house_audit if "repaired" in row
+    ]
+    for row in repaired_buildings:
+        print(f"REPAIRED {tile} {json.dumps(row, ensure_ascii=False)}", flush=True)
+    for row in rejected_buildings:
+        print(f"REJECTED {tile} {json.dumps(row, ensure_ascii=False)}", flush=True)
     cover_raw, cover_n = parcels.pack_parcels(bbox, cover_masks(bbox, grass, forest, water))
     fine = road_fine(bbox, roads)
     sw_cm = (int(round(bbox[0] * 100)), int(round(bbox[1] * 100)))
@@ -439,6 +539,10 @@ def export_tile(tile: str, gap_fill=None) -> tuple[bytes, dict]:
         "points": len(point_rows),
         "nmt_bytes": len(nmt_raw),
     }
+    if repaired_buildings:
+        counts["repaired_buildings"] = len(repaired_buildings)
+    if rejected_buildings:
+        counts["rejected_buildings"] = len(rejected_buildings)
     if seam_report:
         counts["seam"] = seam_report
     index_raw, index_n = pack_index(tile, bbox, info, counts)
@@ -474,6 +578,10 @@ def export_tile(tile: str, gap_fill=None) -> tuple[bytes, dict]:
         "base_cm": base_cm,
         "generator": GENERATOR_VERSION,
     }
+    if repaired_buildings:
+        report["repaired_buildings"] = repaired_buildings
+    if rejected_buildings:
+        report["rejected_buildings"] = rejected_buildings
     if gap_fill:
         report["nmt_fill"] = repairs
     return blob, report
@@ -541,11 +649,19 @@ def write_manifest(out: Path, reports: list[dict]):
 def publish(out, reports):
     # Same lock as retry_s25.py on the shared Windows archive.
     with (out / ".ktl2-manifest.lock").open("a+b") as lock:
+        locked = False
         if sys.platform == "win32":
             import msvcrt
             lock.seek(0)
             msvcrt.locking(lock.fileno(), msvcrt.LK_LOCK, 1)
-        write_manifest(out, reports)
+            locked = True
+        try:
+            write_manifest(out, reports)
+        finally:
+            if locked:
+                import msvcrt
+                lock.seek(0)
+                msvcrt.locking(lock.fileno(), msvcrt.LK_UNLCK, 1)
 
 
 def ready_tiles(limit=None):
@@ -568,6 +684,7 @@ def main(argv=None):
     parser.add_argument("--tiles")
     parser.add_argument("--list-file", type=Path)
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    parser.add_argument("--skip-existing", action="store_true", help="never overwrite existing <tile>.ktl files")
     parser.add_argument("--fill-gaps", action="store_true", help="ADR 0960 + marked regional S25 interpolation")
     parser.add_argument("--prg", type=Path, help="PRG A00 EPSG:2180")
     args = parser.parse_args(argv)
@@ -618,6 +735,9 @@ def main(argv=None):
     ready_boxes = []
     pending = []
     for tile in tiles:
+        if args.skip_existing and (args.out / f"{tile}.ktl").exists():
+            print(f"SKIP_EXISTING {tile}", flush=True)
+            continue
         info = availability(tile, True) if args.fill_gaps else availability(tile)
         if not info["ready"]:
             blocked.append(info)
@@ -632,35 +752,38 @@ def main(argv=None):
             from ktl.gaps import GapFill
             gap_fill = GapFill(args.prg, nmt_index(), (RAW_GUGIK, *EXTRA_NMT_ROOTS))
             gap_fill.index_osm(layers)
-    for tile in pending:
-        started = time.perf_counter()
-        try:
-            blob, report = export_tile(tile, gap_fill) if gap_fill else export_tile(tile)
-        except (ValueError, RuntimeError, FileNotFoundError) as exc:
-            if not gap_fill:
-                raise
-            blocked.append({"tile": tile, "reasons": [str(exc)]})
-            print(f"BLOCKED {tile} {exc}", flush=True)
-            continue
-        target = args.out / f"{tile}.ktl"
-        tmp = target.with_suffix(".ktl.tmp")
-        tmp.write_bytes(blob)
-        tmp.replace(target)
-        report["seconds"] = round(time.perf_counter() - started, 3)
-        reports.append(report)
-        print(f"OK {tile} {report['bytes']} B {report['sha256']} {report['seconds']} s", flush=True)
-        if gap_fill and len(reports) % 20 == 0:
-            publish(args.out, reports[-20:])
-    if gap_fill:
-        if len(reports) % 20:
-            publish(args.out, reports[len(reports)//20*20:])
-        if reports:
-            from ktl.gaps import stitch
-            changed = stitch(args.out, reports)
-            if changed:
-                publish(args.out, changed)
-    elif reports:
-        publish(args.out, reports)
+    published = 0
+    try:
+        for tile in pending:
+            if args.skip_existing and (args.out / f"{tile}.ktl").exists():
+                print(f"SKIP_EXISTING {tile}", flush=True)
+                continue
+            started = time.perf_counter()
+            try:
+                blob, report = export_tile(tile, gap_fill) if gap_fill else export_tile(tile)
+            except (ValueError, RuntimeError, FileNotFoundError) as exc:
+                blocked.append({"tile": tile, "reasons": [str(exc)]})
+                print(f"BLOCKED {tile} {exc}", flush=True)
+                continue
+            target = args.out / f"{tile}.ktl"
+            tmp = target.with_suffix(".ktl.tmp")
+            tmp.write_bytes(blob)
+            tmp.replace(target)
+            report["seconds"] = round(time.perf_counter() - started, 3)
+            reports.append(report)
+            print(f"OK {tile} {report['bytes']} B {report['sha256']} {report['seconds']} s", flush=True)
+            if len(reports) - published >= 20:
+                publish(args.out, reports[published:])
+                published = len(reports)
+    finally:
+        if len(reports) > published:
+            publish(args.out, reports[published:])
+            published = len(reports)
+    if gap_fill and reports:
+        from ktl.gaps import stitch
+        changed = stitch(args.out, reports)
+        if changed:
+            publish(args.out, changed)
     errors = validate_export(args.out, args.out / "manifest.json", tiles) if reports else []
     summary = {
         "exported": len(reports),

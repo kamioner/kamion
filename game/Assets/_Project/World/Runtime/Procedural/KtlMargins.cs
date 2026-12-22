@@ -102,6 +102,14 @@ namespace TileLab
             }
         }
 
+        // WORKING_VALUE: fade over two texels into the shared unpainted cut.
+        public static float EdgeWeight(int index)
+        {
+            int x=index%Side, y=index/Side;
+            int distance=Math.Min(Math.Min(x,Side-1-x),Math.Min(y,Side-1-y));
+            return Math.Min(1f,distance*.5f);
+        }
+
         public static float HalfWidth(string highway)=>highway switch {
             "primary" or "trunk" or "motorway" => 3.5f,
             "service" or "track" => 1.75f, _ => 3f };
@@ -125,7 +133,14 @@ namespace TileLab
             }
             foreach (var p in ink)
                 if (kinds[p.Key]==1)
-                    pixels[p.Key]=Color32.Lerp(pixels[p.Key],new Color32(49,76,39,255),p.Value);
+                    {
+                    var land=pixels[p.Key];
+                    float weight=p.Value*EdgeWeight(p.Key);
+                    var grass=Color32.Lerp(land,new Color32(49,76,39,255),weight);
+                    // Preserve categorical alpha. The continuous ink weight remains in RGB.
+                    grass.a=land.a!=255 && weight>=.5f ? (byte)25 : land.a;
+                    pixels[p.Key]=grass;
+                }
         }
     }
 }

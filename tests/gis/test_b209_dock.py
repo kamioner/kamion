@@ -12,10 +12,11 @@ PLAN = ROOT / "Data/Plans/d67-etap5"
 FOOD, STORE = "n12544025166", "w1246216306"
 
 # EPSG:2180, ręczny odczyt 0,25 m/px. Odcinki i półszerokości WORKING_VALUE.
-# N-34-107-A-b-3-3 i N-34-95-C-c-4-4. Wąskie wycinki wewnątrz placów.
+# N-34-107-A-b-3-3 (FOOD) i N-34-95-C-c-4-4 (STORE: otwarta brama NW ~10 m przy w151082706,
+# zaktualizowano z punktu wewnętrznego placu 61,40 m od osi; zob. artifacts/helium-oferty-place2-s25).
 STRIPS = {
     FOOD: LineString([(776271, 607048.5), (776308.5, 607048.5)]).buffer(2.75, cap_style=2),
-    STORE: LineString([(772630, 616237.5), (772624.75, 616211.25)]).buffer(1.75, cap_style=2),
+    STORE: LineString([(772574.0, 616254.0), (772588.0, 616260.0)]).buffer(3.0, cap_style=2),
 }
 
 

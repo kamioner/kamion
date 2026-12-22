@@ -71,6 +71,7 @@ namespace Game.Gameplay
         string m_OfferRegion, m_OfferPreset;
         float m_OfferHeading;
         TruckLimits m_OfferLimits;
+        internal decimal? AgreedPln => m_Resume?.AgreedPln;
         public string CurrentTile => nav != null ? nav.regionId : "";
 
         public static NavStreamFollower Install(GameObject host, NavigationService nav, CabScreens screens, Transform vehicle)
@@ -260,10 +261,11 @@ namespace Game.Gameplay
                         {
                             var job = m_Jobs?.Find(m_Binding.definition);
                             if (job?.tiles == null || job.tiles.Length <= m_Binding.leg ||
-                                job.tiles[m_Binding.leg] != m_Point.regionId || job.agreedGrosz != m_Binding.grosz ||
+                                (!m_Binding.offRoute && job.tiles[m_Binding.leg] != m_Point.regionId) ||
+                                !IsCargoTileAvailable(ws, m_Point.regionId) ||
                                 job.cargoPreset != m_Binding.preset ||
                                 !m_Jobs.DeliveryAvailable(job, job.tiles[0], id => IsCargoTileAvailable(ws, id)))
-                                throw new System.IO.InvalidDataException("Brak zgodnej trasy lub stawki.");
+                                throw new System.IO.InvalidDataException("Brak zgodnej trasy lub ładunku.");
                             m_CargoTrip = CreateTrip(ws, job, true);
                             for (int i = 0; i <= m_Binding.leg; ++i) m_CargoTrip.SetCurrent(job.tiles[i]);
                             if (m_CargoTrip.Failed || m_CargoTrip.Current != m_Binding.leg)
@@ -330,9 +332,7 @@ namespace Game.Gameplay
             {
                 if (m_CargoTrip.Current < 0 || m_CargoTrip.Legs[m_CargoTrip.Current].RegionId != nav.regionId)
                     m_CargoTrip.SetCurrent(nav.regionId);
-                // P1-1: leaving the corridor clears nav.m_Trip; skip saving until the truck re-enters a corridor tile
-                // instead of throwing and poisoning m_ResumeError for the rest of the session.
-                if (m_CargoTrip.Current < 0) return;
+                // Preserve the last known leg while recording the actual tile on a detour.
                 m_Resume.Save(ws, nav.regionId, m_CargoTrip.Current, force);
                 var stage = Offers.Active.Current;
                 if (stage == DeliveryFlow.Stage.Unloaded || stage == DeliveryFlow.Stage.Abandoned) m_CargoTrip = null;

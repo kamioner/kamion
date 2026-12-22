@@ -65,11 +65,18 @@ namespace Game.UI.Skins
             action.style.display = receipt.style.display = close.style.display = DisplayStyle.None;
         }
 
+        public void ShowReason(string reason)
+        {
+            Hide();
+            receipt.text = reason;
+            receipt.style.display = DisplayStyle.Flex;
+        }
+
         public void ShowReady()
         {
             Hide();
             action.SetEnabled(true);
-            action.text = "Potwierdź rozładunek";
+            action.text = Game.UI.Navigation.NavText.ConfirmUnload;
             action.style.display = DisplayStyle.Flex;
         }
 
@@ -77,8 +84,7 @@ namespace Game.UI.Skins
         {
             Hide();
             receipt.tooltip = id.ToString("N");
-            var title = string.IsNullOrWhiteSpace(course) ? receipt.tooltip : course;
-            receipt.text = $"Pokwitowanie · {title}\nWypłacono {payment:N2} PLN    Saldo {balance:N2} PLN";
+            receipt.text = ReceiptMoney.Line(id, payment, balance, course);
             receipt.style.display = close.style.display = DisplayStyle.Flex;
         }
 

@@ -11,6 +11,7 @@ namespace Game.Gameplay
 {
     public sealed class DeliveryDockAdapter : MonoBehaviour
     {
+        string hint;
         NavStreamFollower navigation;
         VehicleBody truck;
         DeliveryFlow flow;
@@ -18,7 +19,10 @@ namespace Game.Gameplay
         RampSettlement settlement;
         DeliveryReceiptView view;
         Footprint dock;
-        string region, key, courseLabel;
+        string region, key, courseLabel, gateId;
+        bool approaching;
+        int lastHour, lastMetres;
+        string lastCorrection;
         bool initialized, visible;
         CompanyProfile.Store store;
 
@@ -46,6 +50,7 @@ namespace Game.Gameplay
         {
             view?.Hide();
             visible = initialized = false;
+            ClearDock();
         }
 
         CompanyProfile Active => (store ?? new CompanyProfile.Store()).Active;
@@ -53,8 +58,10 @@ namespace Game.Gameplay
         // Acceptance/recovery can supply the original terms and the live profile selection.
         public void Bind(CompanyProfile.Store profiles, NavTripData accepted)
         {
+            ClearDock();
             store = profiles;
             initialized = true;
+            hint = null;
             visible = false;
             view?.Hide();
             settlement = null;
@@ -80,17 +87,20 @@ namespace Game.Gameplay
             }
             if (flow == null || receipt.State != DeliveryReceipt.Status.Pending) return;
             if (accepted == null || accepted.id != flow.DefinitionId || !accepted.surveyAccepted ||
-                !accepted.dockYawMeasured || accepted.AgreedPln <= 0 ||
+                !accepted.dockYawMeasured ||
                 accepted.cargoPreset != navigation.Offers.CargoPreset ||
                 string.IsNullOrWhiteSpace(accepted.goalTile) || string.IsNullOrWhiteSpace(accepted.companyId) ||
                 string.IsNullOrWhiteSpace(accepted.gateId) || !(accepted.dockX > 0 && accepted.dockY > 0)) return;
 
+            decimal payment = navigation.AgreedPln ?? accepted.AgreedPln;
+            if (payment <= 0) return;
+            gateId = accepted.gateId;
             region = accepted.goalTile;
             key = region + "/" + accepted.companyId + "/" + accepted.gateId;
             dock = new Footprint(accepted.dockX, accepted.dockY, accepted.dockYawRad,
                 accepted.dockWidthM, accepted.dockLengthM);
             settlement = new RampSettlement(profile.Ledger, navigation, truck, key,
-                accepted.companyId, accepted.AgreedPln);
+                accepted.companyId, payment);
         }
 
         void LateUpdate()
@@ -99,10 +109,79 @@ namespace Game.Gameplay
             if (!initialized || flow != navigation.Offers?.Active || (store != null && profile != store.Active))
                 Bind(store, null);
             if (settlement == null) return;
-            bool ready = Observe(out var box) && settlement.CanConfirm(key, dock, box, 0);
-            if (ready == visible) return;
+            if (settlement.PaidReceipt.HasValue)
+            {
+                if ((store ?? navigation.Companies)?.Active?.Id != profile.Id) return;
+                Finish(settlement.FinishPaidUnload());
+                return;
+            }
+            if (!Observe(out var box))
+            {
+                ClearDock();
+                Present(false, null);
+                return;
+            }
+            var nav = navigation.nav;
+            double dx = dock.X - box.X, dz = dock.Z - box.Z;
+            double distance = Math.Sqrt(dx * dx + dz * dz);
+            // WORKING_VALUE: retain the original close manoeuvre range even without GPS.
+            bool close = distance <= dock.Length + box.Length;
+            if (nav && nav.Trip != null)
+                approaching |= ReachedDeliveryGoal(flow.DefinitionId, nav.Trip.Id,
+                    nav.Trip.Current + 1 == nav.Trip.Legs.Length, nav.Guidance.Arrived);
+            if (!approaching && !close)
+            {
+                ClearDock();
+                Present(false, null);
+                return;
+            }
+            if (nav) nav.DeliveryDock = new Vector2((float)(dock.X - nav.AnchorX), (float)(dock.Z - nav.AnchorY));
+            bool ready = settlement.CanConfirm(key, dock, box, 0);
+            if (ready)
+            {
+                Present(true, null);
+                return;
+            }
+            string correction = settlement.Evaluate(key, dock, box, 0) switch
+            {
+                UnloadGate.Result.OutsideEnvelope when !close => null,
+                UnloadGate.Result.OutsideEnvelope when Math.Cos(box.Yaw - dock.Yaw) <= 0 => NavText.ReverseTrailer,
+                UnloadGate.Result.OutsideEnvelope => NavText.FitTrailer,
+                UnloadGate.Result.Moving => NavText.StopRig,
+                UnloadGate.Result.ParkingBrakeReleased => NavText.ApplyBrake,
+                _ => NavText.AttachCargo
+            };
+            int hour = ClockHour(dx, dz, truck.Body.rotation * Vector3.forward);
+            int metres = (int)Math.Round(distance);
+            if (hint != null && hour == lastHour && metres == lastMetres && correction == lastCorrection) return;
+            lastHour = hour;
+            lastMetres = metres;
+            lastCorrection = correction;
+            Present(false, NavText.DockHint(gateId, hour, metres, correction));
+        }
+
+        public static bool ReachedDeliveryGoal(string delivery, string route, bool finalLeg, bool arrived) =>
+            arrived && finalLeg && delivery == route;
+
+        public static int ClockHour(double dx, double dz, Vector3 forward)
+        {
+            double angle = Math.Atan2(dx, dz) - Math.Atan2(forward.x, forward.z);
+            return ((int)Math.Round(angle * 6 / Math.PI) + 23) % 12 + 1;
+        }
+
+        void ClearDock()
+        {
+            approaching = false;
+            if (navigation && navigation.nav) navigation.nav.DeliveryDock = null;
+        }
+
+        void Present(bool ready, string reason)
+        {
+            if (ready == visible && hint == reason) return;
             visible = ready;
+            hint = reason;
             if (ready) (view ??= new DeliveryReceiptView(Confirm)).ShowReady();
+            else if (reason != null) (view ??= new DeliveryReceiptView(Confirm)).ShowReason(reason);
             else view?.Hide();
         }
 
@@ -128,14 +207,25 @@ namespace Game.Gameplay
                 (float)((rear + front) / 2));
             box = new Footprint(world.AnchorX + center.x, world.AnchorY + center.z,
                 Math.Atan2(forward.x, forward.z), right - left, front - rear);
-            return DockEnvelope.Fits(dock, box, 0);
+            return true;
         }
 
         void Confirm()
         {
             if (!visible || settlement == null || Active?.Id != profile.Id || !Observe(out var box)) return;
             var result = settlement.Confirm(key, dock, box, 0, Time.timeAsDouble);
-            if (!result.HasValue) return;
+            Finish(result);
+        }
+
+        void Finish(RampSettlement.Receipt? result)
+        {
+            if (result.HasValue || settlement.PaidReceipt.HasValue) ClearDock();
+            if (!result.HasValue)
+            {
+                if (settlement.PaidReceipt.HasValue)
+                    Present(false, NavText.PaidStop);
+                return;
+            }
             visible = false;
             settlement = null;
             Show(result.Value.Entry);

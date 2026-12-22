@@ -7,9 +7,10 @@ public partial class Q10FixStream : UnityEngine.Object
     class Tile
     {
         public int index;
-        public bool ktl=true,ktlFailed,ktlActivateRoot=true,ktlValidated;
-        public int ktlRegisteredFrame=-1,nextChunk;
-        public float loadStart;
+        public bool ktl=true,ktlFailed,ktlRegister,ktlActivateRoot=true,ktlValidated;
+        public int ktlRegisteredFrame=-1,nextChunk,ktlTransientAttempts;
+        public float loadStart,ktlRetryAt;
+        public string ktlFailureReason;
         public Task<byte[]> ktlRead;
         public CancellationTokenSource ktlCancel;
         public IEnumerator<GameObject> ktlStages;
@@ -37,8 +38,13 @@ public partial class Q10FixStream : UnityEngine.Object
     float LastLoadMs;
     int rects,refreshed;
     bool closed;
-    void Clear(Tile t)=>t.root=null;
-    void MarkMissing(int i)=>Policy.state[i]=TileState.Unloaded;
+    const int KtlTransientMaxAttempts=3;
+    const float KtlTransientRetryDelayS=1f;
+    static bool IsTransientKtlReadError(System.Exception error)=>false;
+    static string DescribeKtlError(System.Exception error)=>error==null?"unknown error":error.GetType().Name;
+    void Clear(Tile t){ t.root=null; t.chunks=System.Array.Empty<GameObject>(); t.ktlRegister=false; t.ktlActivateRoot=false; }
+    void RegisterKtl(Tile t){}
+    void MarkMissing(int i, bool transient=false, bool keepAvailable=false)=>Policy.state[i]=TileState.Unloaded;
     void PushFarRects()=>rects=m_Tiles.Count(t=>t.root!=null);
     void RefreshEdgesAround(int i)
     {

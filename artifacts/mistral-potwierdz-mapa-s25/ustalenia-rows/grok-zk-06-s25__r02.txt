@@ -1,0 +1,26 @@
+ID: grok-zk-06-s25__r02
+ZRODLO: artifacts/grok-zk-06-s25/USTALENIA.tsv wiersz 4
+
+== waga ==
+P2
+
+== plik_lub_kafel ==
+bialystok-pieczurki / roads.graph.json
+
+== linia_lub_wspolrzedne ==
+781235.69/594809.99–781142.28/594818.29; way 208050456
+
+== usterka ==
+Way OSM ma highway=living_street i access=no, bez maxspeed. Graf zapisuje maxspeed=50 src default i access=no. Pozostałe 33 living_street kafla mają maxspeed=20 src osm. built_up.legal_speed dla living_street wynosi 20.
+
+== skutek_dla_gracza ==
+Odcinek jest zamknięty (access=no, B-1), więc ciężarówka nie powinna nim jechać. Dane limitu i tak niosą 50 zamiast 20 strefy zamieszkania.
+
+== dowod ==
+drogi.csv wiersz 40; ponowny odczyt krawędzi w208050456:2183458413-2183458414: living_street osm, access no osm, maxspeed 50 default. built_up.py SPEED_LIVING=20.
+
+== najmniejsza_naprawa ==
+Zapisać maxspeed=20 na way 208050456, bez otwierania access=no.
+
+== pewnosc ==
+pewne

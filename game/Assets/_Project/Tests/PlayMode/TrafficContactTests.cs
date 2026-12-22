@@ -11,7 +11,8 @@ namespace Game.Tests
     {
         // WORKING_VALUE: straight lane, approach speed, distances and step limits.
         const int Seed = 117;
-        const float Dt = (float)FollowingController.Tick;
+        // Project fixed step (grok-zc-20): Apply and physics.Simulate use the same step.
+        static float Dt => Time.fixedDeltaTime;
         Scene scene;
 
         sealed class Lane : TrafficBody.IAxis

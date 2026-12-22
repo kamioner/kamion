@@ -1,0 +1,26 @@
+ID: grok-zp-01-s25__r00
+ZRODLO: artifacts/grok-zp-01-s25/USTALENIA.tsv wiersz 2
+
+== waga ==
+P2
+
+== plik_lub_kafel ==
+podlaskie-061-099
+
+== linia_lub_wspolrzedne ==
+697641.3, 593218.0
+
+== usterka ==
+W grafie i w OSM 261108 brak drogi gminnej 152163B, którą BDOT10k prowadzi jako droga dojazdowa.
+
+== skutek_dla_gracza ==
+Odcinek 139,5 m drogi publicznej nie istnieje w świecie; na tym kaflu nie ma budynku w 60 m od osi.
+
+== dowod ==
+BDOT OT_SKJZ_L 71BC993A-6CA4-41CE-8786-2EAEAF99D1D6 i OT_SKDR_L 6586FD76-3453-4A1A-8B7B-99C66CE9C3EB: numer 152163B, zarząd gminna, klasa droga dojazdowa, grunt naturalny, eksploatowany, długość 498,3 m, w kaflu 139,5 m. Próbki osi: graf 922–951 m, najbliższy highway OSM 447–495 m (track 588670677 albo 588680017). Budynków w 60 m: 0. Drugi odczyt tych samych geometrii i atrybutów.
+
+== najmniejsza_naprawa ==
+Dodać oś 152163B z BDOT do grafu albo uzupełnić OSM i przebudować kafel.
+
+== pewnosc ==
+pewne

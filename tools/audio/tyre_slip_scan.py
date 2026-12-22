@@ -133,7 +133,7 @@ def scan(path: Path) -> dict:
         if "coupled" in columns:
             coupled = telemetry_value(r, "coupled", sample, "coupling state") >= 0.5
         s_tractor = s_trailer = 0.0
-        a_trl = a_rear = 0.0
+        a_trl = a_tr = 0.0   # a_tr: max |alpha| over ALL tractor wheels (GR-P, like TruckAudioController.Accumulate)
         for nm in names:
             a = abs(telemetry_value(r, nm + "_alpha_deg", sample))
             k = abs(telemetry_value(r, nm + "_slip", sample))
@@ -152,11 +152,10 @@ def scan(path: Path) -> dict:
                 a_trl = max(a_trl, a)
             else:
                 s_tractor = max(s_tractor, s)
-                if nm.startswith("rear"):
-                    a_rear = max(a_rear, a)
+                a_tr = max(a_tr, a)
         s_all = max(s_tractor, s_trailer)
         g1 += squeal_gain_v1(s_all, vv)
-        a_scrub = a_trl if coupled else a_rear
+        a_scrub = a_trl if coupled else a_tr   # solo: every tractor wheel with contact and Fz>0, as in the game
         g_scrub += scrub_gain(a_scrub, vv)
         g_sq2 += squeal_gain_v2(s_all if coupled else s_tractor, vv)
     m = len(tail)

@@ -1,11 +1,12 @@
-# KTL 006 — eksport wstrzymany przed klasyfikacją
+# KTL 006 — eksport wstrzymany przed zapisem
 
-Scalono main 0296e5ce74 w 6b5cafdda7. Po testach main nadal wskazywał ten sam commit. Poza HEAD pozostają codex-etap3-plan-s25 (8aa98dc579, 733f04305c) i codex-ktl-q4-05-s25 do codex-ktl-q4-09-s25. W tools/worldgen/ktl brak export_batch.py, check_offline.py i funkcji schema.decode. Szczegóły w braki.txt.
+Gałąź codex-ktl-eksport-006-s25 po git merge main (fast-forward do b36e8c90c5).
+Po testach git branch --no-merged main nadal wskazuje codex-etap3-plan-s25 (31c5b6f86e) oraz codex-ktl-q4-08-s25 (887849e9c2). Wersja z q4-05 zawiera export_batch.py i schema.decode, brak check_offline.py. Nie scalano gałęzi kart.
 
-Lista ma 100 unikalnych ID. SHA-256 tiles.txt wynosi 52F4593EA1C7E3BE30A2F9A615F87FE83A978474C67076466F44E414E5FCD453.
-Od poprzedniej kontroli do końca wznowienia w F:\kamion-archiwum\ktl-podlasie dla tej partii liczba plików KTL 0 → 0, ID w manifest.json 0 → 0. Bez zapisu na F:. Nie uruchomiono eksportera. OK i BLOCKED nieustalone, 100 niesprawdzonych. Brak pomiaru czasu eksportu, min/max bajtów i SHA-256 kafli. Brak wyniku last-run.json dla tej próby.
-Bez odczytu offline podlaskie-074-121, podlaskie-075-119 i podlaskie-073-124. Bez Unity, visual-qa i build_world.
-
-Zainstalowano lokalnie lz4 4.4.5 dla 3.12. Cztery zestawy GIS przez wgpy.cmd dały 77 zaliczeń w 122,19 s (tests-resume.log).
-Własne zmiany w Git obejmują STATUS.md i ten raport. Lista i logi w katalogu raportu.
-Lider powinien zintegrować wymienione gałęzie na main i wznowić partię 006 od git merge main.
+Kontrola --check przez wgpy.cmd trwała 55,059 s (kod 1). Spośród 100 unikalnych ID gotowe są podlaskie-074-094 i podlaskie-075-094. BLOCKED 98 z brakami NMT, w tym 6 również bez kompletu BDOT. Szczegóły w blocked.log i check.log.
+Próba 20261225 — podlaskie-074-121, podlaskie-075-119 i podlaskie-073-124 mają status BLOCKED (NMT). Brak plików OK do zastępczego odczytu schema.decode.
+Eksport OK 0, oczekują 2. Na F: pliki partii 0 → 0, wpisy manifestu 0 → 0. Bez zapisu manifest.json i last-run.json. Czas eksportu, min/max bajtów, SHA-256 KTL i zgodność z celem 2 MB pozostają niezmierzone.
+SHA-256 tiles.txt 52F4593EA1C7E3BE30A2F9A615F87FE83A978474C67076466F44E414E5FCD453.
+Cztery zestawy GIS przez wgpy.cmd — 77 zaliczeń w 167,81 s (tests.log). Bez Unity, visual-qa i build_world zgodnie z D107.
+Zmiany w Git obejmują STATUS.md i WYNIKI.md. Dowody w artifacts/codex-ktl-eksport-006-s25.
+Lider powinien zintegrować obie gałęzie z zachowaniem szwów q4-05, następnie wznowić od git merge main, eksportu i kontroli obu dostępnych kafli. Dla pozostałych uzupełnić arkusze i BDOT według blocked.log.

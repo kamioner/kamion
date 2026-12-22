@@ -207,7 +207,10 @@ namespace Game.Core.Navigation
                 if (blk == 6)
                 {
                     idx = ManIndexKm(m, band == 0);
-                    if (idx == 0) { blk = 5; idx = ManIndex(m); }   // no km variant (sharp / U-turn): fall back to the 500 m block
+                    // B06 has no 1 km / 2 km sentence for sharp turns or U-turns. Falling back to B05
+                    // would say "za pięćset metrów" while the truck is still about a kilometre away
+                    // (far tier at 80 km/h). Stay silent until the 500 m band, which has those clips.
+                    if (idx == 0 && m != Maneuver.Continue) return 0;
                 }
                 else idx = ManIndex(m);
                 if (m == Maneuver.Continue) { buf[n++] = new VoiceClip(10, 5); }
@@ -303,12 +306,19 @@ namespace Game.Core.Navigation
         public const float FarLeadS = 45f, NearLeadS = 15f, NowMinM = 30f;
         /// <summary>Near is skipped when its trigger is closer than this to the "now" trigger [m] (two sentences back to back).</summary>
         public const float MinTierGapM = 40f;
+        /// <summary>After a trip Compose the next manoeuvre is treated as the same one when type and exit match and the
+        /// remaining distance moved by at most this many metres. WORKING_VALUE.</summary>
+        public const float ComposeKeepM = 40f;
 
         readonly VoiceClip[] m_Buf = new VoiceClip[6];
         RoutePath m_Path;
         int m_Version = int.MinValue;
+        int m_PlanVersion = int.MinValue;
         int m_Man = -1;
         int m_Said = TierNone;
+        Maneuver m_LastType;
+        byte m_LastExit;
+        float m_LastNextM;
         readonly System.Collections.Generic.HashSet<(string id, int visit)> m_Spoken = new();
         int m_StableTier;
 
@@ -316,7 +326,7 @@ namespace Game.Core.Navigation
         public int LastTier => m_StableTier != TierNone ? m_StableTier : m_Said;
         public int CurrentManeuver => m_Man;
 
-        public void Reset() { m_Spoken.Clear(); m_StableTier = TierNone; m_Path = null; m_Version = int.MinValue; m_Man = -1; m_Said = TierNone; }
+        public void Reset() { m_Spoken.Clear(); m_StableTier = TierNone; m_Path = null; m_Version = int.MinValue; m_PlanVersion = int.MinValue; m_Man = -1; m_Said = TierNone; }
 
         /// <summary>Far trigger [m] at this speed: 2000 / 1000 / 500.</summary>
         public static float FarM(float speedMs)
@@ -363,16 +373,41 @@ namespace Game.Core.Navigation
         {
             m_StableTier = TierNone;
             if (p == null || gd.Next < 0 || gd.Next >= p.ManCount) return 0;
-            if (!ReferenceEquals(p, m_Path) || p.Version != m_Version) { m_Path = p; m_Version = p.Version; m_Man = -1; m_Said = TierNone; }
+            if (!ReferenceEquals(p, m_Path) || p.PlanVersion != m_PlanVersion)
+            {
+                m_Path = p; m_PlanVersion = p.PlanVersion; m_Version = p.Version; m_Man = -1; m_Said = TierNone;
+            }
+            else if (p.Version != m_Version)
+            {
+                // Same planned trip, rebuilt by Compose (tile switch / later legs). Keep the tiers already said
+                // when the next manoeuvre is still the same one; manoeuvre indices may have changed.
+                m_Version = p.Version;
+                bool same = m_Man >= 0 && p.ManType[gd.Next] == m_LastType && p.ManExit[gd.Next] == m_LastExit
+                    && Mathf.Abs(gd.NextM - m_LastNextM) <= ComposeKeepM;
+                if (same) m_Man = gd.Next;
+                else { m_Man = -1; m_Said = TierNone; }
+            }
             if (gd.Next < m_Man) return 0;                                  // flip back to a passed manoeuvre: ignore
             if (gd.Next > m_Man) { m_Man = gd.Next; m_Said = TierNone; }
             int tier = TierFor(gd.NextM, speedMs);
-            if (tier <= m_Said) return 0;                                   // already said (or farther tier): no repeats
-            m_Said = tier;
+            if (tier <= m_Said) { Snapshot(p, ref gd); return 0; }           // already said (or farther tier): no repeats
             int n = NavVoice.PlanBand(g, p, ref gd, BandForTier(tier, gd.NextM), m_Buf);
+            // Empty plan (Arrive before "now", sharp / U-turn in a km band with no clip): leave the tier open so the
+            // next band that has a sentence can still speak. Marking it said would skip "za pięćset metrów zawróć".
+            if (n == 0) { Snapshot(p, ref gd); return 0; }
+            m_Said = tier;
             int enq = 0;
             for (int i = 0; i < n; i++) if (q.Enqueue(m_Buf[i])) enq++;
+            Snapshot(p, ref gd);
             return enq;
+        }
+
+        void Snapshot(RoutePath p, ref NavGuidance gd)
+        {
+            if (gd.Next < 0 || gd.Next >= p.ManCount) return;
+            m_LastType = p.ManType[gd.Next];
+            m_LastExit = p.ManExit[gd.Next];
+            m_LastNextM = gd.NextM;
         }
 
         // One command per directed manoeuvre and RouteBookmark.VisitIndex.

@@ -157,7 +157,7 @@ namespace Game.UI.Skins
             var job = station.Job(id);
             if (job == null) return null;
             var quote = terms?.Invoke(id);
-            var client = quote?.client ?? job.companyId;
+            var client = DispatchClient.Label(quote?.client, job.companyId);
             var payment = quote?.paymentPln ?? (job.agreedGrosz > 0 ? (decimal?)job.AgreedPln : null);
             var freight = Enum.TryParse<Game.Vehicle.Runtime.CargoPreset>(job.cargoPreset, out var preset)
                 ? Game.Vehicle.Runtime.CargoPresets.DisplayNamePl(preset) : job.cargoPreset;

@@ -1,0 +1,26 @@
+ID: grok-zk-02-s25__r01
+ZRODLO: artifacts/grok-zk-02-s25/USTALENIA.tsv wiersz 3
+
+== waga ==
+P1
+
+== plik_lub_kafel ==
+bialystok-dojlidy-izabelin / roads.graph.json
+
+== linia_lub_wspolrzedne ==
+781049.39/588176.64–780912.42/588131.49 way 208415203; 780165.20/587895.28–780083.20/587868.69 way 538821291; 780140.56/587794.28–780404.63/587773.09 way 538821293; 779659.79/588000.10–779690.92/587908.61 way 663930936
+
+== usterka ==
+Cztery way OSM ma highway=living_street i nie ma maxspeed. Graf zapisuje na każdej krawędzi maxspeed=50 src default. W projekcie built_up.legal_speed dla living_street wynosi 20.
+
+== skutek_dla_gracza ==
+W strefie zamieszkania dane odcinka niosą 50 zamiast 20. Planer GPS stosuje limit tylko przy maxspeed_src=osm, więc default 50 nie staje się limitem OSM; znak prędkości pomija 50, a D-40 nie występuje w streetscape_qa.
+
+== dowod ==
+research/refs-bialystok-dojlidy-izabelin/osm.csv wiersze 45, 66, 67, 76; ponowny odczyt krawędzi w208415203:2187097997-2187086903, w538821291:5214865273-5214865272, w538821293:*, w663930936:6214379303-6214379302: highway living_street osm, maxspeed 50 default. built_up.py SPEED_LIVING=20. streetscape_qa speed_signs=4, w route_signs tylko B-33_70; brak D-40.
+
+== najmniejsza_naprawa ==
+Zapisać maxspeed=20 z highway=living_street na tych czterech way i ustawić znak strefy zamieszkania.
+
+== pewnosc ==
+pewne
