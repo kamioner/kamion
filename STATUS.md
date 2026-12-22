@@ -9427,3 +9427,6 @@ Zweryfikowano katalog, zapisy, KTL, rozmiar i ścieżkę publikacji. Spisano ust
 Następnie `git diff --check HEAD~1 HEAD` i kontrola raportu.
 Audyt zakończony. 18 ustaleń, 5 pozytywów, 10 kroków. Bez zmian gry.
 Następnie lider może odczytać raport poleceniem `git show codex-audyt-astra-s25:artifacts/codex-audyt-astra-s25/WYNIKI.md`.
+
+S25 DW669. Odtworzono brak asfaltu C 17 m, R 19 m. 229345c757 to lokalne promienie, potrzebna ochrona łączników w generatorze.
+Następny krok: Get-Content tools/worldgen/roads/junctions.py | Select-Object -Skip 448 -First 109
