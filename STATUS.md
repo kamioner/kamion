@@ -9293,3 +9293,6 @@ Dalej: pwsh tests/ktl/Q10FixOffline.ps1
 
 Q10-01 | B-08 publikuj pełne kanały i czyść je razem z pozycjami
 Dalej: pwsh tests/ktl/Q10FixOffline.ps1
+
+Q10-01 | B-09 zapisz dziesięć stabilnych identyfikatorów skryptów
+Dalej: pwsh tests/ktl/Q10FixOffline.ps1
