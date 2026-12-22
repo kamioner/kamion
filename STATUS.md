@@ -9437,3 +9437,6 @@ GIS S25 — wagi startowe z pomiaru 348 modułów i zbiorcze wyniki faz. Dalej: 
 
 GIS S25 — scalono main, zachowano jego poprawki konfliktów i indeks szwów z gałęzi.
 Dalej: pwsh scripts/pytest-gis-parallel.ps1
+
+GIS S25 — 7583/7583, 7556 passed, 19 F danych, 7 skip, 1 xfail, 7170,03 s. Czytniki po oczyszczeniu 21 passed. Raport artifacts/codex-gis-testy-s25/WYNIKI.md.
+Po uzupełnieniu danych: pwsh scripts/pytest-gis-parallel.ps1
