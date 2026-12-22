@@ -1,3 +1,11 @@
+## helium-oferty-place-s25 · Podłączenie potwierdzonych placów do nieaktywnych ofert
+
+- Aktywne oferty: `5/13 → 5/13` (wszystkie etapy 3–6 pozostają `surveyAccepted: false`; brak kafli w `region_catalog.json`: `0/23`, `0/8`, `0/17`, `0/28`). Bez Unity, `build_world`, zmian `ProjectSettings/`, `Packages/`, `.asmdef`, `HANDOVER.md` ani osłabiania walidatora.
+- `game/Assets/_Project/Gameplay/Resources/Nav/cargo_trips.authored.json`: podpięto wyłącznie place #1 `WYSOKA` (`etap6-tam`/`etap6-powrot`: `w514024605` `(764122, 640232)` ↔ `w319028868` `(771054, 642662)`, A* strict `7/7`, `9 171,10 m`; `etap3`: tylko `dk65-grajewo-19` `w815070875` `(732864, 642426)`; `etap4`: tylko `dw676-suprasl-07` `w200039686` `(788760, 602464)` + poprawiony szew `03→02` w `etap4-powrot` na jezdnię zachodnią `w674080046` `(783115, 598895.085)` → PASS `6/6`, `8 299,95 m`). `etap5` współrzędne bez zmiany (chroni B-209 / `test_b209_dock.py`). Nazwy fikcyjne/neutralne.
+- Nowe diagnozy: `etap4-tam` `NoPath dw676-suprasl-03` = `SameCut` `0,125 m > 0,05 m` na osi KRTG `w518601635` (`node diff=0, dot=1,0`, `pt diff=(-0,083, 0,093)`); `etap3` `NoPath` = `maxaxleload=10 < 11,5 t` (diag. `10 t`: `16/16`, `22 279,67 m`).
+- Testy: `nav-runner` **211/211 PASS** (7 s, +3 nowe w `CargoOffersValidationTests.cs`); `pytest` `test_b209_dock` + `test_budget_0221` + `test_hero_bridge` + `test_world_v31` **46/46 PASS** (8,16 s); `test_typology_0238` **34/34 PASS** (127,93 s). Dowody w `artifacts/helium-oferty-place-s25/` (worktree + główne repo).
+- NASTĘPNY KROK dla lidera: `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\helium-oferty-place-s25\WYNIKI.md`
+
 ## helium-przeglad-q9-kod-s25 · Niezależny przegląd kodu fali q9 (q9-10, q9-14, q9-16)
 
 - Przeczytano `CLAUDE.md`, `docs/owner/AGENT-RULES.md`, `docs/06_GRAFIKA_ANTI_AI_SLOP.md`, `docs/ktl-q10/01.md` (`B-01..B-09`) oraz raporty `codex-ktl-q10-plan-s25`, `codex-ktl-q9-10-s25`, `codex-ktl-q9-14-s25` i `task.md` z `codex-ktl-q9-16-s25`.
