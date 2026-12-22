@@ -9209,3 +9209,5 @@ Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typolo
 
 79 PASS w czterech zestawach budżetowych i test_podlasie_seams_s25, 4 PASS w nowym teście szwów. GIS 3/3, bez Unity i zapisów generated w repo.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_grajewo_corridor.py
+Q10-02 | Analiza publikacji NMT. Baza def6a0d9f6, Q10-01 bez cli.status i WYNIKI.md. Q9-odbior exit=1. Zgłoszono wznowienie.
+Następny krok: Get-Content game/Assets/_Project/Tests/PlayMode/KtlFieldPlayTests.cs
