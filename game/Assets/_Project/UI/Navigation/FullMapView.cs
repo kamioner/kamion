@@ -69,7 +69,7 @@ namespace Game.UI.Navigation
         Text m_OfferStatus;
         Text m_PrimaryLabel, m_SecondaryLabel;
         Action m_PrimaryAction, m_SecondaryAction;
-        bool m_ShowTripProgress, m_TripArrived;
+        bool m_ShowTripProgress, m_TripArrived, m_ShowDock;
         string m_TripDistance = "", m_TripDetail;
         int m_TripMinutes;
 
@@ -671,20 +671,22 @@ namespace Game.UI.Navigation
         {
             // ADR 0302: compare display precision using the same distance formatter as the other navigation views.
             var g = m_Nav.Guidance;
-            bool arrived = g.HasRoute && g.Arrived && !m_Nav.TripPlanning && !m_Nav.Trip.Failed;
+            bool dock = m_Nav.DeliveryDock.HasValue;
+            bool arrived = dock || (g.HasRoute && g.Arrived && !m_Nav.TripPlanning && !m_Nav.Trip.Failed);
             m_B.Clear();
             if (g.HasRoute && !arrived && float.IsFinite(g.RemainingM))
                 NavDraw.AppendDistance(m_B, g.RemainingM);
             int minutes = m_B.Length > 0 && float.IsFinite(g.RemainingSeconds) && g.RemainingSeconds > 0f
                 ? Mathf.Max(1, Mathf.RoundToInt(g.RemainingSeconds / 60f)) : 0;
             bool distanceChanged = !m_B.Chars.AsSpan(0, m_B.Length).SequenceEqual(m_TripDistance.AsSpan());
-            if (!force && !distanceChanged && minutes == m_TripMinutes && arrived == m_TripArrived) return;
+            if (!force && !distanceChanged && minutes == m_TripMinutes && arrived == m_TripArrived && dock == m_ShowDock) return;
+            m_ShowDock = dock;
 
             if (distanceChanged) m_TripDistance = m_B.ToString();
             m_TripMinutes = minutes;
             m_TripArrived = arrived;
 
-            string sub = arrived ? NavText.Arrived : "";
+            string sub = dock ? NavText.DockApproach : arrived ? NavText.Arrived : "";
             if (m_TripDistance.Length > 0) sub = NavText.Remaining + " " + m_TripDistance;
             if (minutes > 0) sub += " · " + NavText.About + " " + minutes + " " + NavText.Minutes;
             if (m_TripDetail.Length > 0) sub = sub.Length > 0 ? sub + " · " + m_TripDetail : m_TripDetail;
@@ -723,12 +725,12 @@ namespace Game.UI.Navigation
             {
                 float w = Mathf.Clamp(m_Zoom * 7f, 6f, 14f);
                 NavDraw.Route(d, path, 0, path.Points[0], xf, w, pal.RouteCasing, pal.Route, W, H);
-                Vector2 fp = xf.ToScreen(path.Points[path.Count - 1]);
+                Vector2 fp = xf.ToScreen(m_Nav.DeliveryDock ?? path.Points[path.Count - 1]);
                 NavDraw.Flag(d, fp.x, fp.y, 40f, pal.Arrow, P.TellRed);
             }
-            else if (m_Nav.HasPin)
+            else if (m_Nav.DeliveryDock.HasValue || m_Nav.HasPin)
             {
-                Vector2 pp = xf.ToScreen(m_Nav.PinOnRoad);
+                Vector2 pp = xf.ToScreen(m_Nav.DeliveryDock ?? m_Nav.PinOnRoad);
                 NavDraw.Pin(d, pp.x, pp.y, 46f, P.TellRed, pal.LimitFace, pal.ArrowEdge);
             }
             NavDraw.RestrictionMarkers(d, m_B, m_Nav, xf, 19f, 15f, W, H, 0f, pal);   // ADR 0307

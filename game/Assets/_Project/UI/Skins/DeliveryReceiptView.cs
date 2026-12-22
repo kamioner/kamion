@@ -76,7 +76,7 @@ namespace Game.UI.Skins
         {
             Hide();
             action.SetEnabled(true);
-            action.text = "Potwierdź rozładunek";
+            action.text = Game.UI.Navigation.NavText.ConfirmUnload;
             action.style.display = DisplayStyle.Flex;
         }
 
