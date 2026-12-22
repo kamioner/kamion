@@ -24,6 +24,15 @@ def probe(image, period, origin, scene_center, local):
     return uv, image.getpixel((int(u * image.width), image.height - 1 - int(v * image.height)))
 
 
+def rows(center_en, local):
+    # Q10Field.shader uses the same integer-compatible periods for every tile.
+    x, y = (v % 2048 + d for v, d in zip(center_en, local))
+    return tuple((u + slope * v) % period
+                 for u, v in ((x, y), (y, x))
+                 for slope in (-.75, -.25, .25, .75)
+                 for period in (.5, 2, 8))
+
+
 def main():
     a = center("109-078")
     for layer, period in (("Grass", 7), ("Macro", 53)):
@@ -42,6 +51,9 @@ def main():
                     for origin in (a, (a[0] + 4096.25, a[1] - 2048.5)):
                         for c, local in ((a, left), (b, right)):
                             scene = tuple(x - o for x, o in zip(c, origin))
+                            if layer == "Grass":
+                                restored = tuple(x + o for x, o in zip(scene, origin))
+                                assert rows(restored, local) == rows(a, left)
                             result = probe(image, period, origin, scene, local)
                             assert result == expected, (layer, tile, i, origin, result, expected)
                             samples.add(result[1])

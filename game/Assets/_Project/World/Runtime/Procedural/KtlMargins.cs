@@ -125,7 +125,13 @@ namespace TileLab
             }
             foreach (var p in ink)
                 if (kinds[p.Key]==1)
-                    pixels[p.Key]=Color32.Lerp(pixels[p.Key],new Color32(49,76,39,255),p.Value);
+                    {
+                    var land=pixels[p.Key];
+                    var grass=Color32.Lerp(land,new Color32(49,76,39,255),p.Value);
+                    // Preserve categorical alpha. The continuous ink weight remains in RGB.
+                    grass.a=land.a!=255 && p.Value>=.5f ? (byte)25 : land.a;
+                    pixels[p.Key]=grass;
+                }
         }
     }
 }
