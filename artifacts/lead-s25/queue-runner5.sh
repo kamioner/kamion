@@ -21,5 +21,6 @@ while true; do
   M=$(cat artifacts/lead-s25/max.txt 2>/dev/null || echo $MAX); r=$(running); if [ $((r + $(jobs -rp | wc -l))) -ge "$M" ]; then sleep 30; continue; fi
   x=$(head -1 $Q); sed -i 1d $Q; [ -z "$x" ] && continue
   case $x in tile-podlaskie-*) t=0; for f in $(find artifacts -maxdepth 2 -path "*tile-podlaskie-*" -name cli.status -newermt "-2 days"); do tail -n1 $f | grep -q "^started" && t=$((t+1)); done; if [ $t -ge ${TILES:-12} ]; then echo $x >> $Q; sleep 20; continue; fi;; esac
+  [ -f artifacts/$x/cli.status ] && echo "queued $x (wznowienie)" >> artifacts/$x/cli.status  # stary exit nie może zwolnić miejsca
   echo $x >> $MINE; launch $x & sleep 2
 done
