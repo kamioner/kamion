@@ -1070,10 +1070,16 @@ namespace Game.Editor.Setup
                 AddContactShadow(root, visuals.wheelPivots, td.cabWidth * 0.5f,
                     new[] { (td.FrontFaceZ - td.CabRearZ, 0.38f, 0.95f, 2), (0f, 0.55f, 0.85f, 3) });
                 root.AddComponent<VehicleReflectionCapture>();
-                // ADR 0297: veiling-glare halo of the red rear lamps (tail+stop chamber, rear markers, rear fog).
+                // ADR 0297 / ZC05-A: veiling-glare halo of the signal lamps, attached after AddContactShadow (padded halo bounds)
+                // and registered in every exterior LOD list so Medium/Low keep halos and LODGroup culls them with the tractor.
                 int halos = TruckLampHaloBuilder.Attach(exteriorLods[0], Root + "/Meshes", TruckLampHaloBuilder.EnsureMaterial(MatDir), "Truck",
-                    out lamps.rearEmitters);
-                Debug.Log($"[TRUCK] lamp halo quads {halos}");
+                    out lamps.rearEmitters, out var haloRenderers);
+                TruckLampHaloBuilder.RegisterInLods(exteriorLods, haloRenderers);
+                rig.exteriorLods = exteriorLods.Select(l => new TruckVisualRig.RendererList { renderers = l.ToArray() }).ToArray();
+                rig.forceLevel = 0;
+                rig.Apply();
+                rig.forceLevel = -1;
+                Debug.Log($"[TRUCK] lamp halo quads {halos}, renderers {haloRenderers.Length}");
 
                 SetLayer(root, UnityGroundQuery.ResolveVehicleLayer());
                 foreach (var r in root.GetComponentsInChildren<Renderer>(true)) { r.lightProbeUsage = LightProbeUsage.BlendProbes; r.reflectionProbeUsage = ReflectionProbeUsage.BlendProbes; }

@@ -194,12 +194,9 @@ namespace Game.World.Import
         static Texture2D Texture(RegionImporter.Result r, string id, string channel, string source, bool linear, bool normal, bool alpha, bool clamp)
         {
             if (source == null) return null;
-            string dir = r.Dir + "/Textures/Fab/" + id;
-            Directory.CreateDirectory(Path.Combine(EditorTools.ProjectRoot, dir));
-            string dst = dir + "/" + channel + ".png";
-            string full = Path.Combine(EditorTools.ProjectRoot, dst);
-            if (!File.Exists(full) || !File.ReadAllBytes(full).SequenceEqual(File.ReadAllBytes(source)))
-            { File.Copy(source, full, true); AssetDatabase.ImportAsset(dst, ImportAssetOptions.ForceSynchronousImport); }
+            int size = EditorTools.Arg("-materialTier", "Medium") == "High" ? 1024 : 512;
+            string dst = RegionImporter.SharedTexture(r, source, channel + ".png",
+                $"fab|{linear}|{normal}|{alpha}|{clamp}|{size}");
             var ti = (TextureImporter)AssetImporter.GetAtPath(dst);
             ti.textureType = normal ? TextureImporterType.NormalMap : TextureImporterType.Default;
             ti.sRGBTexture = !linear;
@@ -212,7 +209,6 @@ namespace Game.World.Import
             ti.wrapMode = clamp ? TextureWrapMode.Clamp : TextureWrapMode.Repeat;
             ti.filterMode = FilterMode.Trilinear;
             ti.anisoLevel = 2;
-            int size = EditorTools.Arg("-materialTier", "Medium") == "High" ? 1024 : 512;
             ti.maxTextureSize = size;
             ti.SetPlatformTextureSettings(new TextureImporterPlatformSettings { name = "Android", overridden = true, maxTextureSize = size, format = normal ? TextureImporterFormat.ASTC_5x5 : TextureImporterFormat.ASTC_6x6, compressionQuality = 50 });
             ti.SaveAndReimport();

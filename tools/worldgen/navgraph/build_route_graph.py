@@ -18,7 +18,7 @@ Inputs (all in git, no network):
 Output:
   game/Assets/_Project/UI/Resources/CabDisplay/Nav/<id>_route.bytes  (little endian)
 
-  "KRTG" u16 version (2 by default; 3 when via-way restrictions are present)
+  "KRTG" u16 version (2 by default, 3 with via-way restrictions, 4 with directional limits)
   u16 nNames, nNames x (u16 len, utf8)                     street names (index 0 = "")
   u32 nNodes, nNodes x (f32 e, f32 n, u8 flags)            flags bit0 boundary (edge leaves the region data),
                                                           bit1 off-reach (no directed path to it from the main
@@ -33,7 +33,9 @@ Output:
   version >= 2, lanes (only edges with a turn:lanes* / lanes* tag):
   u32 nLanes, nLanes x (u32 edge, u8 nFwd, u8 nBwd, nFwd + nBwd x u8 laneMask)   edges in ascending order;
     masks of the stored forward direction (from -> to, after any oneway=-1 reversal) first, then backward.
-  version 3, after lanes:
+  version >= 4, per edge after truck limits and before points: u8 forward and u8 reverse km/h
+    in stored edge order. Zero inherits the common limit if tagged, otherwise unknown.
+  version >= 3, after lanes:
   u32 nViaWay, nViaWay x (u8 kind, u16 nDirected, nDirected x u32 directedEdge)
     kind 0 = no_*, 1 = only_*; directedEdge = 2 * edge index + (reverse ? 1 : 0).
     Each connected sequence has at least three edges: one from edge, one or more via edges, one to edge.
@@ -83,7 +85,8 @@ MAGIC = b"KRTG"
 VERSION = 2
 VERSION_V1 = 1
 VERSION_VIA_WAY = 3
-SUPPORTED_VERSIONS = (1, 2, 3)
+VERSION_SPEED = 4  # two u8 overrides after truck limits, zero inherits the common speed
+SUPPORTED_VERSIONS = (1, 2, 3, VERSION_SPEED)
 
 # OSM Key:turn:lanes direction bits (wiki OSM "Key:turn"), one u8 mask per lane, leftmost lane first.
 LANE_BITS = {
@@ -592,6 +595,11 @@ def build(graph: dict, origin: tuple[float, float], restrictions: list[dict], ax
         except (TypeError, ValueError):
             ms = 0
         ms_src = 1 if attr_src(e, "maxspeed") == "osm" else 0
+        speeds = [int(osm_attr(e, "maxspeed:" + d) or 0) for d in ("forward", "backward")]
+        if hw == "living_street" and attr_src(e, "maxspeed") == "derived" and ms == 20:
+            speeds = [v or ms for v in speeds]
+        if ow == "-1":
+            speeds.reverse()
         cond = osm_attr(e, "hgv:conditional")
         if cond:
             if parse_hgv_conditional(cond) is not None:
@@ -605,7 +613,7 @@ def build(graph: dict, origin: tuple[float, float], restrictions: list[dict], ax
         edges.append({
             "id": e["id"], "osm_way": e.get("osm_way"), "from": a, "to": b, "length": length, "class": cls,
             "flags": flags, "name": name_id(attr(e, "name", "") or ""), "maxspeed": max(0, min(255, ms)),
-            "maxspeed_src": ms_src, "pts": pts, "lanes": (fwd_lanes, bwd_lanes),
+            "speeds": tuple(speeds), "maxspeed_src": ms_src, "pts": pts, "lanes": (fwd_lanes, bwd_lanes),
             "maxweight_c": to_c(mw, 100.0), "maxaxleload_c": to_c(parse_weight_t(fixed_attr(tag_fixes, e, "maxaxleload", osm_attr(e, "maxaxleload"))), 100.0),
             "maxheight_cm": to_c(parse_length_m(legal_limit_attr(e, "maxheight")), 100.0),
             "maxlength_cm": to_c(parse_length_m(osm_attr(e, "maxlength")), 100.0),
@@ -806,10 +814,13 @@ def validate_via_way(edges, kind, path):
 
 
 def serialize(t: dict, version: int | None = None) -> bytes:
-    """Keep v2 for graphs without via-way restrictions, unless a version is specified explicitly."""
+    """Choose the oldest lossless format from v2 onwards unless explicitly requested."""
     via_way = t.get("via_way_restrictions", ())
+    directional = any(any(e.get("speeds", ())) for e in t["edges"])
     if version is None:
-        version = VERSION_VIA_WAY if via_way else VERSION
+        version = VERSION_SPEED if directional else VERSION_VIA_WAY if via_way else VERSION
+    if directional and version < VERSION_SPEED:
+        raise ValueError("directional limits require KRTG v4")
     if version not in SUPPORTED_VERSIONS:
         raise ValueError(f"version {version}")
     if via_way and version < VERSION_VIA_WAY:
@@ -831,6 +842,8 @@ def serialize(t: dict, version: int | None = None) -> bytes:
                            e["maxspeed"], e["maxspeed_src"], len(e["pts"]))
         if version >= 2:
             out += struct.pack("<HHHH", e["maxweight_c"], e["maxaxleload_c"], e["maxheight_cm"], e["maxlength_cm"])
+        if version >= VERSION_SPEED:
+            out += struct.pack("<BB", *e.get("speeds", (0, 0)))
         for x, y in e["pts"]:
             out += struct.pack("<ff", x, y)
     out += struct.pack("<H", len(t["restrictions"]))
@@ -887,9 +900,10 @@ def parse(data: bytes) -> dict:
     for _ in range(ne):
         a, b, length, cls, flags, name, ms, mss, npts = take("<IIfBBHBBH")
         mw, mal, mh, ml = (take("<HHHH") if ver >= 2 else (0, 0, 0, 0))
+        speeds = take("<BB") if ver >= VERSION_SPEED else (0, 0)
         pts = [take("<ff") for _ in range(npts)]
         edges.append({"from": a, "to": b, "length": length, "class": cls, "flags": flags, "name": name,
-                      "maxspeed": ms, "maxspeed_src": mss, "pts": pts, "maxweight_c": mw, "maxaxleload_c": mal,
+                      "speeds": speeds, "maxspeed": ms, "maxspeed_src": mss, "pts": pts, "maxweight_c": mw, "maxaxleload_c": mal,
                       "maxheight_cm": mh, "maxlength_cm": ml})
     (nr,) = take("<H")
     restr = [take("<IIIB") for _ in range(nr)]

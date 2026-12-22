@@ -135,6 +135,19 @@ def test_complete_region_scene_roster(build12, capsys):
     assert not result.err
 
 
+@pytest.mark.parametrize("ktl", ["True", "False"], ids=["ktl-true", "ktl-false"])
+def test_strict_audit_accepts_experimental_ktl_header(build12, capsys, ktl):
+    """GR-I: since 121e194368 BuildCommands.cs logs `, experimentalKtl=...` in the header; the strict
+    build-log audit must accept it (the old header without the field keeps passing above)."""
+    run, scenes = build12
+
+    def make_log(header):
+        return header.replace("worldHigh=True)", f"worldHigh=True, experimentalKtl={ktl})") + build_result()
+
+    assert run(scenes, make_log=make_log) == 0
+    assert not capsys.readouterr().err
+
+
 @pytest.mark.parametrize(("make_log", "reason"), [
     (lambda h: h + build_result("Failed"), "Failed"),
     (lambda h: h, "missing BUILD_RESULT"),

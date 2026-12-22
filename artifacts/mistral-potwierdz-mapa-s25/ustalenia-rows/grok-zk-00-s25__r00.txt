@@ -1,0 +1,26 @@
+ID: grok-zk-00-s25__r00
+ZRODLO: artifacts/grok-zk-00-s25/USTALENIA.tsv wiersz 2
+
+== waga ==
+P1
+
+== plik_lub_kafel ==
+bialystok-antoniuk / roads.graph.json
+
+== linia_lub_wspolrzedne ==
+776411.8/594161.5–776328.2/594100.1; way 166604066
+
+== usterka ==
+Na Władysława Broniewskiego OSM ma maxspeed:backward=20 i source:maxspeed=sign, a krawędź grafu ma tylko maxspeed=50 (default) bez maxspeed:backward.
+
+== skutek_dla_gracza ==
+W kierunku przeciwnym do geometrii OSM gracz dostaje limit 50 zamiast 20; znak B-33_20 nie powstaje z atrybutu odcinka. GPS i tak czyta wyłącznie pole maxspeed.
+
+== dowod ==
+research/refs-bialystok-antoniuk/drogi.csv wiersz 233; ponowny odczyt krawędzi w166604066:1780430418-1780430413: maxspeed 50 src default, brak maxspeed:backward. Bieżący roadgraph.edge_attrs zapisuje maxspeed:backward, gdy tag jest liczbą.
+
+== najmniejsza_naprawa ==
+Przebudować graf kafla z aktualnym roadgraph albo dopisać maxspeed:backward=20 na tej krawędzi; osobno GPS musi czytać limit kierunkowy.
+
+== pewnosc ==
+pewne

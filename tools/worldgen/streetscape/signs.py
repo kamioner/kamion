@@ -1165,6 +1165,30 @@ def d51():
     return im
 
 
+def d40():
+    """Strefa zamieszkania. Proportions and pictogram coordinates WORKING_VALUE."""
+    im = _img(S, 320)
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, 511, 319), 16, fill=BLUE)
+    d.rounded_rectangle((9, 9, 502, 310), 10, outline=WHITE, width=6)
+    d.polygon([(304, 125), (390, 52), (475, 125), (459, 125), (459, 260),
+               (325, 260), (325, 125)], fill=WHITE)
+    d.rectangle((372, 179, 408, 261), fill=BLUE)
+    d.polygon([(42, 212), (75, 202), (101, 167), (162, 167), (188, 201),
+               (210, 210), (210, 241), (42, 241)], fill=WHITE)
+    d.polygon([(92, 201), (109, 178), (155, 178), (171, 201)], fill=BLUE)
+    for x in (80, 174):
+        d.ellipse((x-19, 222, x+19, 260), fill=WHITE, outline=BLUE, width=4)
+    for x, y, k in ((235, 89, 1), (290, 148, 0.65)):
+        r = 16*k
+        d.ellipse((x-r, y-r, x+r, y+r), fill=WHITE)
+        for path, width in [([(0, 22), (0, 101)], 26), ([(-36, 76), (0, 35), (34, 68)], 13),
+                            ([(-27, 170), (0, 90), (27, 170)], 16)]:
+            d.line([(x+a*k, y+b*k) for a, b in path], WHITE, int(width*k))
+    d.ellipse((270, 267, 295, 292), fill=WHITE)
+    return im
+
+
 def d52():
     """D-52 "strefa ruchu" (900 x 420 mm, rys. 9.4.78 [ZNAKI-Z1]): white plate, black border, car silhouette & text."""
     w, h = S, int(round(S * 420 / 900))
@@ -1206,7 +1230,8 @@ def d52():
     return im
 
 
-RECT.update({"D-42": (SN.D42_MM[0] / 1000.0, SN.D42_MM[1] / 1000.0),
+RECT.update({"D-40": (0.96, 0.60),  # WORKING_VALUE
+             "D-42": (SN.D42_MM[0] / 1000.0, SN.D42_MM[1] / 1000.0),
              "D-43": (SN.D42_MM[0] / 1000.0, SN.D42_MM[1] / 1000.0),
              # D-51: Tabela 5.1 [ZNAKI-Z1] l = 600, h = 600 + 150*1 = 750 mm (S/M); D-52: 900 x 420 mm (rys. 9.4.78)
              "D-51": (0.60, 0.75), "D-52": (0.90, 0.42)})
@@ -1229,7 +1254,7 @@ FACES = {"A-7": ("triangle", a7), "B-20": ("octagon", b20), "C-12": ("disc", c12
          "A-17": ("triangle_up", a17), "B-21": ("disc", b21), "B-31": ("disc", b31), "B-35": ("disc", b35),
          "D-4a": ("square", lambda: square("D-4a")), "D-5": ("square", lambda: square("D-5")),
          "D-19": ("rect", taxi), "D-20": ("rect", lambda: taxi(True)),
-         "D-51": ("rect", d51), "D-52": ("rect", d52)}
+         "D-40": ("rect", d40), "D-51": ("rect", d51), "D-52": ("rect", d52)}
 KNOWN = set(FACES)
 # parametric faces: B-33_<km/h>, B-18_<t>, T-1_<m>, T-1S_<m> ("Stop <m>")
 PARAMETRIC = ("B-33_", "B-18_", "B-16_", "T-1_", "T-1S_")

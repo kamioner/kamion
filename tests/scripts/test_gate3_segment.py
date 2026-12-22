@@ -26,6 +26,12 @@ def gate3(tmp_path):
     region.mkdir(parents=True)
     for name in ("region.yaml", "roads.graph.json", "route_start.json", "buildings.geojson"):
         shutil.copyfile(REPO / REGION / name, region / name)
+    # main() reads the R16 decode from terrain.json (GR-K); region C's real values keep the exports identical
+    (region / "terrain.json").write_text(json.dumps({"encoding": {
+        "file": "Data/raw/derived/bialystok-industrial-c/heightmap_2049.r16",
+        "decode": "z_m = offset_m + value * scale_m_per_unit",
+        "offset_m": 120.0, "scale_m_per_unit": 0.000686655985351339,
+    }}), encoding="utf-8")
     heightmap = tmp_path / "map input.r16"
     return script, region, heightmap
 
@@ -279,3 +285,19 @@ def test_height_import_contract(gate3):
     height = gate3_segment.Height(str(heightmap), bbox)
     assert height.ok is True
     assert height.z(100.5, 200.5) == pytest.approx(142.50034332799267)
+
+
+def test_gate3_height_decode_comes_from_terrain_json(gate3):
+    """GR-K: main() passes terrain.json's offset_m / scale_m_per_unit to Height (they used to be
+    hardcoded in Height.z); changing the encoding must move every exported camera height."""
+    script, region, heightmap = gate3
+    write_heightmap(heightmap)  # every sample = 0x8000 = 32768
+    assert export(script, heightmap).returncode == 0
+    before = json.loads((region / "gate3_cameras.json").read_text(encoding="utf-8"))["cameras"][0]["pos"][2]
+    terrain = json.loads((region / "terrain.json").read_text(encoding="utf-8"))
+    terrain["encoding"]["offset_m"] = 200.0
+    terrain["encoding"]["scale_m_per_unit"] = 0.001
+    (region / "terrain.json").write_text(json.dumps(terrain), encoding="utf-8")
+    assert export(script, heightmap).returncode == 0
+    after = json.loads((region / "gate3_cameras.json").read_text(encoding="utf-8"))["cameras"][0]["pos"][2]
+    assert after - before == pytest.approx((200.0 - 120.0) + 32768 * (0.001 - 0.000686655985351339), abs=1e-3)

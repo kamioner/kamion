@@ -1,0 +1,26 @@
+ID: grok-zk-02-s25__r07
+ZRODLO: artifacts/grok-zk-02-s25/USTALENIA.tsv wiersz 9
+
+== waga ==
+P2
+
+== plik_lub_kafel ==
+bialystok-dojlidy-solniczki / buildings.geojson + roads_qa
+
+== linia_lub_wspolrzedne ==
+781455.97/585695.40; osm:way/1107530057; way 256312493 Łąkowa
+
+== usterka ==
+Obrys budynku gospodarczego OSM (37,6 m²) nachodzi na wygenerowaną jezdnię way 256312493. Odległość obrysu od osi 2,268 m, szerokość jezdni QA 6,0 m (PTB2022), nachodzenie 9,28 m². OSM nie ma tagu width; surface=compacted.
+
+== skutek_dla_gracza ==
+Kolizja budynku wchodzi 0,73 m w wygenerowany pas. Oś zostaje wolna, ale zestaw przy krawędzi może zahaczyć o budynek.
+
+== dowod ==
+Ponowny pomiar shapely: dist 2,268 m, overlap 9,28 m², oś nie przecina obrysu. roads_qa chain c:w256312493:3293124914-2619779932 width_m 6.0. osm.csv wiersz 152: Łąkowa highway=residential surface=compacted, bez width; wiersz 564: building=outbuilding. O19, środek 781458/585699: długi budynek stoi wzdłuż drogi północ–południe.
+
+== najmniejsza_naprawa ==
+Zwęzić jezdnię 256312493 do widocznego śladu albo odsunąć krawędź wygenerowanego pasa od obrysu, bez przesuwania budynku.
+
+== pewnosc ==
+pewne

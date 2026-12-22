@@ -65,7 +65,7 @@ def _in_bbox(lon: float, lat: float, bbox=None) -> bool:
 # Bump when selection rules (including POINT_KEYS and AREA_KEYS_LANDUSE),
 # geometry handling or output fields change for any layer. Road/building
 # tag lists and bbox already have their own cache key components.
-PARSE_VERSION = 1
+PARSE_VERSION = 2
 
 
 def _parse(pbf: Path, bbox=None) -> dict[str, list[dict]]:
@@ -77,7 +77,7 @@ def _parse(pbf: Path, bbox=None) -> dict[str, list[dict]]:
           .with_locations()
           .with_areas(osmium.filter.KeyFilter("landuse", "building"))
           .with_filter(osmium.filter.KeyFilter("highway", "landuse", "building", "door",
-                                               "amenity", "railway")))
+                                               "amenity", "railway", "traffic_sign")))
     for obj in fp:
         if obj.is_node():
             loc = obj.location
@@ -85,12 +85,15 @@ def _parse(pbf: Path, bbox=None) -> dict[str, list[dict]]:
                 continue
             t = obj.tags
             hit = [k for k, vals in POINT_KEYS.items() if t.get(k) in vals]
+            if t.get("traffic_sign") == "maxspeed" or "B-33" in (t.get("traffic_sign") or ""):
+                hit.append("traffic_sign")
             if not hit:
                 continue
             points.append({
                 "osm_id": obj.id, "kind": f"{hit[0]}={t.get(hit[0])}",
                 **{k: t.get(k) for k in ("highway", "door", "amenity", "railway", "name", "ref",
-                                         "crossing", "traffic_signals")},
+                                         "crossing", "traffic_signals", "traffic_sign", "direction",
+                                         "traffic_sign:direction", "maxspeed")},
                 "geometry": shapely.Point(loc.lon, loc.lat),
             })
         elif obj.is_way():

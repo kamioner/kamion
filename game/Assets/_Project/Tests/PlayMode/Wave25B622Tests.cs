@@ -52,7 +52,7 @@ public sealed class Wave25B622Tests
             {
                 var origin = Vector3.right * (2 * i);
                 Call("Enqueue", new List<Vector3> { origin, origin + Vector3.forward, origin + Vector3.right },
-                    new List<int> { 0, 1, 2 }, material, true);
+                    new List<int> { 0, 1, 2 }, material, true, null, null, null);
             }
             Call("Seal");
             // First atomic operation creates a mesh even with a tiny budget.

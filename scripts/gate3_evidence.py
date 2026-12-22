@@ -92,13 +92,21 @@ def discover_apk_info(phone_dir: Path, apk_arg: str | None, repo: Path) -> dict:
     head = gate3_meta.head_sha(repo)
     if apk_arg:
         m = gate3_meta.apk_meta(apk_arg, repo, head)
-        return {"source": "--apk", "apks": [m], "git_sha": m["gitSha"], "warnings": list(m["warnings"]), "conflicts": []}
+        return {"source": "--apk", "apks": [m], "git_sha": m["gitSha"], "warnings": list(m["warnings"]), "conflicts": [],
+                "unreadable_results": []}
     files, warnings = {}, []
+    unreadable = []
     if phone_dir.exists():
         for rj in sorted(phone_dir.rglob("gate3-result*.json")):
+            rel = rj.relative_to(phone_dir).as_posix()
             try:
                 r = json.loads(rj.read_text(encoding="utf-8-sig"))
-            except Exception:
+                if not isinstance(r, dict):
+                    raise ValueError("expected a JSON object")
+            except Exception as exc:
+                # GR-L: an unreadable result must not pass silently - it can hide which APK was measured.
+                unreadable.append(rel)
+                warnings.append(f"{rel}: unreadable gate3-result JSON ({type(exc).__name__}: {exc}); APK identity unknown")
                 continue
             # PureWindowsPath splits on both \ and / (results written on Windows, read on Linux CI; ADR 0245)
             name = r.get("apkFile") or PureWindowsPath((r.get("apk") or {}).get("path", "") or "").name
@@ -146,7 +154,19 @@ def discover_apk_info(phone_dir: Path, apk_arg: str | None, repo: Path) -> dict:
         warnings.append("no gate3-result*.json with APK info under the phone dir and no --apk: git sha of the phone frames unknown")
     shas = sorted({a["gitSha"] for a in apks if a["gitSha"]})
     return {"source": "gate3-result*.json" if apks else None, "apks": apks, "git_sha": ",".join(shas) if shas else None,
-            "warnings": warnings, "conflicts": conflicts}
+            "warnings": warnings, "conflicts": conflicts, "unreadable_results": unreadable}
+
+
+def apk_identity_check(apk_info: dict) -> dict:
+    """One known SHA-256 per APK file name; every gate3-result*.json under the phone dir must be readable
+    (GR-L: an unreadable result used to be skipped silently and the report could pass with unknown identity)."""
+    unreadable = apk_info.get("unreadable_results") or []
+    return {
+        "verdict": "FAIL" if apk_info["conflicts"] or unreadable else "PASS",
+        "rule": "one known SHA-256 per APK file name in the phone results; every gate3-result*.json must be readable",
+        "conflicts": apk_info["conflicts"],
+        "unreadable_results": unreadable,
+    }
 
 
 @contextmanager
@@ -1065,12 +1085,8 @@ def main():
     apk_info = discover_apk_info(phone_dir, a.apk, repo)
     for w in apk_info["warnings"]:
         print(f"WARNING: {w}", file=sys.stderr)
-    if apk_info["source"] == "gate3-result*.json":
-        checks["phone_apk_identity"] = {
-            "verdict": "FAIL" if apk_info["conflicts"] else "PASS",
-            "rule": "one known SHA-256 per APK file name in the phone results",
-            "conflicts": apk_info["conflicts"],
-        }
+    if apk_info["source"] == "gate3-result*.json" or apk_info["unreadable_results"]:
+        checks["phone_apk_identity"] = apk_identity_check(apk_info)
 
     verdicts = {k: v["verdict"] for k, v in checks.items()}
     overall = "PASS" if all(v == "PASS" for v in verdicts.values()) and checks else "FAIL"

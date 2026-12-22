@@ -493,8 +493,8 @@
       "goalY": 595734.0,
       "companyId": "baza-bialystok",
       "gateId": "se-dock-07",
-      "dockX": 778636.14,
-      "dockY": 595733.74,
+      "dockX": 778632.24,
+      "dockY": 595726.5,
       "dockWidthM": 4.0,
       "dockLengthM": 17.0,
       "dockYawRad": 2.0649,
@@ -669,11 +669,13 @@
     {
       "id": "etap3-tam",
       "stage": 3,
-      "label": "Opakowania zwrotne · stacja w Downarach-Placu → magazyn pod Grajewem",
+      "label": "Opakowania zwrotne · stacja przy DK65 → baza warsztatowo-magazynowa przy DK65",
       "cargoPreset": "Cargo24t",
       "surveyAccepted": false,
       "pickupOsm": "n5249550306",
-      "goalOsm": "w815479019",
+      "goalOsm": "w815070875",
+      "goalX": 732864.0,
+      "goalY": 642426.0,
       "tiles": [
         "dk65-grajewo-04",
         "dk65-grajewo-05",
@@ -800,16 +802,18 @@
           "y": 642303.0
         }
       ],
-      "_note": "UNVERIFIED: Próba z punktów PLAN.md: NoPath na dk65-grajewo-09. orto 2024 (N-34-94-A-a-3-3) pokazuje, ze cel w815479019 (733147.0, 642833.5) to prywatna zabudowa z waskim wjazdem bez placu manewrowego HGV."
+      "_note": "UNVERIFIED: Podpięto wyłącznie rekomendowany #1 (WYSOKA) koniec północny dk65-grajewo-19: w815070875 (732864.0, 642426.0; snap 14,675 m do DK65; BDOT warsztat 491 m2 + hala 325 m2). Koniec dk65-grajewo-04 (n5249550306) bez zmiany współrzędnych (ŚREDNIA-NISKA, brak hali). A* strict TruckLimits.Default (38,5 t, 11,5 t/oś) po ADR 0303: PASS 16/16 (22 279,674 m) przy diagnostycznym pickup stacji (746526, 626442); katalog nadal bez pickupX/Y. Kafle w grze: 0/23 region_catalog, 0/23 tile_graph, 23/23 route.bytes. Brak pól ValidDeliveryTerms. Dok/yaw/nośność/oznakowanie/próba fizyczna UNVERIFIED."
     },
     {
       "id": "etap3-powrot",
       "stage": 3,
-      "label": "Zaopatrzenie stacji · magazyn pod Grajewem → stacja w Downarach-Placu",
+      "label": "Zaopatrzenie · baza warsztatowo-magazynowa przy DK65 → stacja przy DK65",
       "cargoPreset": "Cargo24t",
       "surveyAccepted": false,
-      "pickupOsm": "w815479019",
+      "pickupOsm": "w815070875",
       "goalOsm": "n5249550306",
+      "pickupX": 732864.0,
+      "pickupY": 642426.0,
       "tiles": [
         "dk65-grajewo-19",
         "dk65-grajewo-18",
@@ -936,19 +940,21 @@
           "y": 626657.324
         }
       ],
-      "_note": "UNVERIFIED: Próba z punktów PLAN.md: NoPath na dk65-grajewo-19. orto 2024 (N-34-94-A-a-3-3) pokazuje, ze odbior w815479019 (733147.0, 642833.5) to prywatna zabudowa bez placu manewrowego HGV."
+      "_note": "UNVERIFIED: Podpięto wyłącznie rekomendowany #1 (WYSOKA) start północny dk65-grajewo-19: w815070875 (732864.0, 642426.0; snap 14,675 m do DK65; BDOT warsztat 491 m2 + hala 325 m2). Cel dk65-grajewo-04 (n5249550306) bez zmiany współrzędnych (ŚREDNIA-NISKA, brak hali). A* strict TruckLimits.Default (38,5 t, 11,5 t/oś) po ADR 0303: PASS 16/16 (22 279,658 m) przy diagnostycznym celu stacji (746526, 626442); katalog nadal bez goalX/Y. Kafle w grze: 0/23 region_catalog, 0/23 tile_graph, 23/23 route.bytes. Brak pól ValidDeliveryTerms. Dok/yaw/nośność/oznakowanie/próba fizyczna UNVERIFIED."
     },
     {
       "id": "etap4-tam",
       "stage": 4,
-      "label": "Zaopatrzenie stacji · magazyn przy DW676 → stacja pod Supraślem",
+      "label": "Materiały drzewne · obiekt handlowo-magazynowy przy DW676 → zakład drzewny przy DW676",
       "cargoPreset": "Cargo24t",
       "surveyAccepted": false,
-      "pickupOsm": "w1470061759",
-      "goalOsm": "w658427542",
+      "pickupOsm": "w1123871319",
+      "goalOsm": "w200039686",
+      "pickupX": 784100.0,
+      "pickupY": 599464.0,
+      "goalX": 788760.0,
+      "goalY": 602464.0,
       "tiles": [
-        "dw676-suprasl-02",
-        "dw676-suprasl-03",
         "dw676-suprasl-04",
         "dw676-suprasl-05",
         "dw676-suprasl-06",
@@ -956,20 +962,6 @@
       ],
       "goalTile": "dw676-suprasl-07",
       "joins": [
-        {
-          "from": "dw676-suprasl-02",
-          "to": "dw676-suprasl-03",
-          "side": "E",
-          "x": 783115.0,
-          "y": 598880.2484419264
-        },
-        {
-          "from": "dw676-suprasl-03",
-          "to": "dw676-suprasl-04",
-          "side": "N",
-          "x": 783745.4116421569,
-          "y": 599295.0
-        },
         {
           "from": "dw676-suprasl-04",
           "to": "dw676-suprasl-05",
@@ -992,25 +984,27 @@
           "y": 601343.0
         }
       ],
-      "_note": "UNVERIFIED: Próba z punktów PLAN.md: NoPath na dw676-suprasl-03. orto 2022 (N-34-107-A-d-4-3) pokazuje, ze odbior w1470061759 (781353.5, 597574.6, 19 m2) lezy na trawiastym poboczu przy rondzie DW676 bez hali/placu."
+      "_note": "UNVERIFIED: Przeniesiono początek z odrzuconego dw676-suprasl-02 (brak czystego placu, surface=ground, SameCut 02->03 0,125 m) na obiekt handlowo-magazynowy dw676-suprasl-04 (w1123871319, BDOT magazyn 968,7 m2 + PTZB 2828 m2, nazwa fikcyjna; brama przy utwardzonym zjeździe z DW676: 784100, 599464, orto N-34-107-B-c-3-3 2024-05-26). Koniec dw676-suprasl-07: w200039686 (788760, 602464). A* strict TruckLimits.Default (38,5 t, 11,5 t/oś): PASS 4/4 (snap 23,916/16,779 m do roads.graph). Nieaktywne: kafle 0/8 region_catalog, 3/8 tile_graph, 8/8 route.bytes; w 80 m od bramy 04 brak krawędzi zjazdu w roads.graph (najbliższa DW676 w672186800); n3039326453 hgv=no + B-5 na ul. Uśmiechu (kafel 02, poza kursem 04..07), KRTG nie koduje zakazu z węzła; brak pól ValidDeliveryTerms; dok/yaw/nośność/oznakowanie/próba fizyczna UNVERIFIED."
     },
     {
       "id": "etap4-powrot",
       "stage": 4,
-      "label": "Palety zwrotne · stacja pod Supraślem → magazyn przy DW676",
+      "label": "Palety i tarcica · zakład drzewny przy DW676 → obiekt handlowo-magazynowy przy DW676",
       "cargoPreset": "Cargo24t",
       "surveyAccepted": false,
-      "pickupOsm": "w658427542",
-      "goalOsm": "w1470061759",
+      "pickupOsm": "w200039686",
+      "goalOsm": "w1123871319",
+      "pickupX": 788760.0,
+      "pickupY": 602464.0,
+      "goalX": 784100.0,
+      "goalY": 599464.0,
       "tiles": [
         "dw676-suprasl-07",
         "dw676-suprasl-06",
         "dw676-suprasl-05",
-        "dw676-suprasl-04",
-        "dw676-suprasl-03",
-        "dw676-suprasl-02"
+        "dw676-suprasl-04"
       ],
-      "goalTile": "dw676-suprasl-02",
+      "goalTile": "dw676-suprasl-04",
       "joins": [
         {
           "from": "dw676-suprasl-07",
@@ -1032,23 +1026,9 @@
           "side": "W",
           "x": 785163.0,
           "y": 600123.6759308511
-        },
-        {
-          "from": "dw676-suprasl-04",
-          "to": "dw676-suprasl-03",
-          "side": "S",
-          "x": 783745.4116421569,
-          "y": 599295.0
-        },
-        {
-          "from": "dw676-suprasl-03",
-          "to": "dw676-suprasl-02",
-          "side": "W",
-          "x": 783115.0,
-          "y": 598880.2484419264
         }
       ],
-      "_note": "UNVERIFIED: Próba z punktów PLAN.md: NoPath na dw676-suprasl-03. orto 2022 (N-34-107-A-d-4-3) pokazuje, ze cel w1470061759 (781353.5, 597574.6, 19 m2) lezy na trawiastym poboczu przy rondzie DW676 bez hali/placu."
+      "_note": "UNVERIFIED: Start dw676-suprasl-07: w200039686 (788760, 602464). Przeniesiono cel z odrzuconego dw676-suprasl-02 na obiekt handlowo-magazynowy dw676-suprasl-04 (w1123871319, BDOT magazyn 968,7 m2 + PTZB 2828 m2, nazwa fikcyjna; brama przy utwardzonym zjeździe z DW676: 784100, 599464, orto N-34-107-B-c-3-3 2024-05-26). A* strict TruckLimits.Default (38,5 t, 11,5 t/oś): PASS 4/4 (snap 16,779/23,916 m do roads.graph). Nieaktywne: kafle 0/8 region_catalog, 3/8 tile_graph, 8/8 route.bytes; w 80 m od bramy 04 brak krawędzi zjazdu w roads.graph; n3039326453 hgv=no + B-5 na ul. Uśmiechu (kafel 02, poza kursem 04..07); brak pól ValidDeliveryTerms; dok/yaw/nośność/oznakowanie/próba fizyczna UNVERIFIED."
     },
     {
       "id": "etap5-tam",
@@ -1060,8 +1040,8 @@
       "goalOsm": "w1246216306",
       "pickupX": 776287.25,
       "pickupY": 607048.5,
-      "goalX": 772626.75,
-      "goalY": 616221.25,
+      "goalX": 772580.0,
+      "goalY": 616258.0,
       "tiles": [
         "dk8-korycin-03",
         "dk8-korycin-04",
@@ -1124,7 +1104,7 @@
           "y": 616365.4
         }
       ],
-      "_note": "UNVERIFIED: A* 38,5 t przechodzi 8/8 kafli (11,670 km). Brak potwierdzonego wjazdu i doku w1246216306 na dk8-korycin-10 (B-209), najbliższa oś roads.graph 61,40 m od celu."
+      "_note": "UNVERIFIED: Przesunięto cel w1246216306 ze starego punktu w środku placu (772626,75, 616221,25; 61,40 m od osi) na otwartą główną bramę NW (772580,0, 616258,0; 3,98 m od osi asfaltowej w151082706, 3,96 m w KRTG; orto GUGiK N-34-95-C-c-4-4 2024-05-28; szerokość wjazdu ~10 m). Uwaga: propozycja bramy W (772560, 616218) z raportu helium-place-ofert-s25 odrzucona (zablokowana stosem drewna). A* strict TruckLimits.Default: PASS 8/8, 11 654,53 m, relaxed=0. Nieaktywne: dk8-korycin-03 brak hali, brak krawędzi service w dk8-korycin-10, kafle 0/17 region_catalog i tile_graph, 10/17 route.bytes, dok/yaw/oznakowanie/próba fizyczna UNVERIFIED."
     },
     {
       "id": "etap5-powrot",
@@ -1134,8 +1114,8 @@
       "surveyAccepted": false,
       "pickupOsm": "w1246216306",
       "goalOsm": "n12544025166",
-      "pickupX": 772626.75,
-      "pickupY": 616221.25,
+      "pickupX": 772580.0,
+      "pickupY": 616258.0,
       "goalX": 776287.25,
       "goalY": 607048.5,
       "tiles": [
@@ -1200,16 +1180,20 @@
           "y": 607487.0
         }
       ],
-      "_note": "UNVERIFIED: StartOffRoad na dk8-korycin-10. Punkt przy w1246216306 oddalony o 61,40 m od osi roads.graph, limit startu 60 m. Brak odbioru wjazdu i doku (B-209)."
+      "_note": "UNVERIFIED: Przesunięto start w1246216306 ze starego punktu w środku placu (772626,75, 616221,25; 61,40 m -> StartOffRoad) na otwartą główną bramę NW (772580,0, 616258,0; 3,98 m od osi asfaltowej w151082706, 3,96 m w KRTG; orto GUGiK N-34-95-C-c-4-4 2024-05-28; szerokość wjazdu ~10 m). Uwaga: propozycja bramy W (772560, 616218) odrzucona (zablokowana stosem drewna). A* strict TruckLimits.Default: PASS 8/8, 11 654,53 m, relaxed=0. Nieaktywne: dk8-korycin-03 brak hali, brak krawędzi service w dk8-korycin-10, kafle 0/17 region_catalog i tile_graph, 10/17 route.bytes, dok/yaw/oznakowanie/próba fizyczna UNVERIFIED."
     },
     {
       "id": "etap6-tam",
       "stage": 6,
-      "label": "Materiały gospodarcze · plac przemysłowy przy DW670 → gospodarstwo przy DW670",
+      "label": "Wyroby drzewne · skład drzewny przy DW670 → baza magazynowa przy DW670",
       "cargoPreset": "Cargo24t",
       "surveyAccepted": false,
       "pickupOsm": "w514024605",
-      "goalOsm": "w1506884917",
+      "goalOsm": "w319028868",
+      "pickupX": 764122.0,
+      "pickupY": 640232.0,
+      "goalX": 771054.0,
+      "goalY": 642662.0,
       "tiles": [
         "dw670-14",
         "dw670-15",
@@ -1264,16 +1248,20 @@
           "y": 643697.39679
         }
       ],
-      "_note": "UNVERIFIED: Próba z punktów zlecenia.csv: StartOffRoad na dw670-14. gospodarstwo w1506884917 (772136.7, 644009.1) ma gruntowy plac bez potwierdzonej nosnosci i oznakowania HGV."
+      "_note": "UNVERIFIED: Podpięto oba rekomendowane #1 (WYSOKA): w514024605 brama N (764122.0, 640232.0; snap 6,76 m do DW670) -> w319028868 brama (771054.0, 642662.0; snap 1,85 m do service; nazwy fikcyjne). A* strict TruckLimits.Default (38,5 t, 11,5 t/oś): PASS 7/7, 9 171,10 m, relaxed=0. Nieaktywne: kafle w grze 0/28 region_catalog, 0/28 tile_graph, 11/28 route.bytes; BDOT 2011 brak rozpakowanych PTPL/PTZB; dok/yaw/nośność/oznakowanie/próba fizyczna UNVERIFIED."
     },
     {
       "id": "etap6-powrot",
       "stage": 6,
-      "label": "Zboże w workach · gospodarstwo przy DW670 → plac przemysłowy przy DW670",
+      "label": "Palety i materiały · baza magazynowa przy DW670 → skład drzewny przy DW670",
       "cargoPreset": "Cargo24t",
       "surveyAccepted": false,
-      "pickupOsm": "w1506884917",
+      "pickupOsm": "w319028868",
       "goalOsm": "w514024605",
+      "pickupX": 771054.0,
+      "pickupY": 642662.0,
+      "goalX": 764122.0,
+      "goalY": 640232.0,
       "tiles": [
         "dw670-20",
         "dw670-19",
@@ -1328,7 +1316,7 @@
           "y": 640255.0
         }
       ],
-      "_note": "UNVERIFIED: Próba z punktów zlecenia.csv: GoalOffRoad na dw670-14. gospodarstwo w1506884917 (772136.7, 644009.1) ma gruntowy plac bez potwierdzonej nosnosci i oznakowania HGV."
+      "_note": "UNVERIFIED: Podpięto oba rekomendowane #1 (WYSOKA): w319028868 brama (771054.0, 642662.0; snap 1,85 m do service) -> w514024605 brama N (764122.0, 640232.0; snap 6,76 m do DW670; nazwy fikcyjne). A* strict TruckLimits.Default (38,5 t, 11,5 t/oś): PASS 7/7, 9 171,10 m, relaxed=0. Nieaktywne: kafle w grze 0/28 region_catalog, 0/28 tile_graph, 11/28 route.bytes; BDOT 2011 brak rozpakowanych PTPL/PTZB; dok/yaw/nośność/oznakowanie/próba fizyczna UNVERIFIED."
     }
   ],
   "stages": [

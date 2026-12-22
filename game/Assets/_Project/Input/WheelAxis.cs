@@ -197,4 +197,28 @@ namespace Game.Controls
             return WheelAxisMath.PedalDeadZones(WheelAxisMath.Clamp01(d / span), deadLow, deadHigh);
         }
     }
+
+    /// <summary>
+    /// When a PC wheel binding may be kept or rebuilt (ADR 0263). A pad, keyboard or other non-wheel device
+    /// must not tear down a live wheel: uncalibrated <see cref="AutoSteer"/> / <see cref="AutoPedal"/> would
+    /// take the current angle and pedal travel as the new rest, and held paddles would look like a new press.
+    /// </summary>
+    public static class WheelBindPolicy
+    {
+        /// <summary>Keep the live wheel when it is still connected and its steer axis is resolved.</summary>
+        public static bool KeepCurrent(bool connected, bool steerResolved) => connected && steerResolved;
+
+        /// <summary>Reuse uncalibrated auto axes when the same device and profile are bound again.</summary>
+        public static bool ReuseAutoAxes(bool sameDevice, bool sameProfile, bool hasCentre) =>
+            sameDevice && sameProfile && hasCentre;
+
+        /// <summary>Keep the H-shifter's engaged gear when the same device and profile are bound again — a rebind
+        /// (e.g. settings panel close) must not drop the lever position: Reset would report Drive with no delta and
+        /// the AMT bootstrap would leave manual mode.</summary>
+        public static bool ReuseShifter(bool sameDevice, bool sameProfile) => sameDevice && sameProfile;
+
+        /// <summary>A device-change event should rescan only when it can change the wheel binding.</summary>
+        public static bool MarksDirty(bool haveDevice, bool changeIsCurrentDevice, bool changeIsJoystick) =>
+            haveDevice ? changeIsCurrentDevice : changeIsJoystick;
+    }
 }

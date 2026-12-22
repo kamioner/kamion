@@ -65,18 +65,26 @@ namespace Game.UI.Skins
             action.style.display = receipt.style.display = close.style.display = DisplayStyle.None;
         }
 
+        public void ShowReason(string reason)
+        {
+            Hide();
+            receipt.text = reason;
+            receipt.style.display = DisplayStyle.Flex;
+        }
+
         public void ShowReady()
         {
             Hide();
             action.SetEnabled(true);
-            action.text = "Potwierdź rozładunek";
+            action.text = Game.UI.Navigation.NavText.ConfirmUnload;
             action.style.display = DisplayStyle.Flex;
         }
 
-        public void ShowPaid(Guid id, decimal payment, decimal balance)
+        public void ShowPaid(Guid id, decimal payment, decimal balance, string course = null)
         {
             Hide();
-            receipt.text = $"Pokwitowanie {id:N}\nWypłacono {payment:N2} PLN    Saldo {balance:N2} PLN";
+            receipt.tooltip = id.ToString("N");
+            receipt.text = ReceiptMoney.Line(id, payment, balance, course);
             receipt.style.display = close.style.display = DisplayStyle.Flex;
         }
 

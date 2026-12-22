@@ -1,0 +1,26 @@
+ID: grok-zw-01-s25__r00
+ZRODLO: artifacts/grok-zw-01-s25/USTALENIA.tsv wiersz 2
+
+== waga ==
+P1
+
+== plik lub kafel ==
+scripts/map-audit-cameras.py
+
+== linia lub współrzędne ==
+76-85, 235-236, 277-281
+
+== usterka ==
+Wysokość NMT liczona klasą Height z gate3-segment.py, która ma wpisane na stałe offset 120 m i skalę regionu C. load_height bierze R16 wskazanego --region, ale nie czyta terrain.json tego regionu.
+
+== skutek dla gracza ==
+Audyt innego kafla stawia kamery seat=file (tunel, pod pomostem) na złej wysokości bezwzględnej; raycast zwykłych kamer może to częściowo skorygować. Zły obraz terenu i tunelu może przejść kontrolę wzrokową.
+
+== dowód ==
+gate3-segment.py:87 zwraca 120.0 + v * 0.000686655985351339. terrain.json C ma te same stałe. kleeberga: offset 112, scale 0.0003509575036240177. knyszyn-w: 113 / 0.0004272526131074998. Dla v=32768 dekod C daje 142.500 m, kleeberga 123.500 m (różnica 19 m), knyszyn-w 127.000 m (różnica 15.5 m). photo_cameras.py:64-68 i profile.load_heightfield czytają encoding z terrain.json. Dla samego C różnica 0.
+
+== najmniejsza naprawa ==
+W load_height czytać offset_m i scale_m_per_unit z Data/Regions/<id>/terrain.json i dekodować R16 tymi wartościami.
+
+== pewne/UNVERIFIED ==
+pewne

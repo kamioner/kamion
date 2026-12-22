@@ -1,0 +1,26 @@
+ID: grok-zk-00-s25__r04
+ZRODLO: artifacts/grok-zk-00-s25/USTALENIA.tsv wiersz 6
+
+== waga ==
+P1
+
+== plik_lub_kafel ==
+bialystok-bacieczki-polnoc / roads.graph.json
+
+== linia_lub_wspolrzedne ==
+774420.6/597375.2–774418.7/597501.3 way 207644827; 774923.0/597500.6–774808.3/597478.1 way 272709645; 774903.3/597322.4–774923.0/597329.3 way 562324299
+
+== usterka ==
+Trzy way OSM mają highway=living_street i nie mają maxspeed. Graf zapisuje na każdej krawędzi maxspeed=50 src default. W projekcie built_up.legal_speed dla living_street wynosi 20.
+
+== skutek_dla_gracza ==
+W strefie zamieszkania dane odcinka niosą 50 zamiast 20. Planer GPS stosuje limit tylko przy maxspeed_src=osm, więc default 50 nie staje się limitem OSM; znak prędkości pomija 50, a D-40 nie jest w streetscape_qa.
+
+== dowod ==
+osm.csv wiersze 30, 113, 189; ponowny odczyt krawędzi w207644827:2178985547-2178985556, w272709645:2776405624-2776405611, w562324299:5421180740-5421180738: highway living_street osm, maxspeed 50 default. README research: Tatarakowa 207644827 strefa zamieszkania. built_up.py SPEED_LIVING=20. streetscape_qa speed_signs=4, wszystkie B-33_40 na Lodowej; brak D-40.
+
+== najmniejsza_naprawa ==
+Zapisać maxspeed=20 z highway=living_street na tych trzech way i ustawić znak strefy zamieszkania.
+
+== pewnosc ==
+pewne

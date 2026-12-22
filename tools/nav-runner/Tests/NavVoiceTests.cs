@@ -42,6 +42,8 @@ namespace NavRunner.Tests
             Assert.Equal(8, NavVoice.ManIndex(Maneuver.Roundabout));
             Assert.Equal(6, NavVoice.ManIndexKm(Maneuver.Right, true));    // B06 #6 = "za dwa kilometry skręć w prawo"
             Assert.Equal(1, NavVoice.ManIndexKm(Maneuver.Right, false));
+            Assert.Equal(0, NavVoice.ManIndexKm(Maneuver.UTurn, false));
+            Assert.Equal(0, NavVoice.ManIndexKm(Maneuver.SharpLeft, true));
             var w = NavVoice.StreetClip("Wileńska");
             Assert.Equal(new VoiceClip(12, 10), w);                          // GPS_B12 #10 = "w Wileńską"
             Assert.Equal(new VoiceClip(12, 1), NavVoice.StreetClip("Generała Władysława Andersa"));
@@ -61,6 +63,49 @@ namespace NavRunner.Tests
             Assert.Equal(new VoiceClip(9, 1), NavVoice.LaneClip(3, 0b100u));             // rightmost lane
             Assert.Equal(new VoiceClip(9, 2), NavVoice.LaneClip(3, 0b001u));             // leftmost lane
             Assert.Equal(new VoiceClip(0, 0), NavVoice.LaneClip(1, 0b1u));               // single lane: no guidance
+        }
+
+        [Fact]
+        public void KmBand_SharpAndUTurn_StaySilentRatherThanSaying500m()
+        {
+            // Far tier at 80 km/h is 1000 m. B06 has no "za kilometr zawróć" / "skręć ostro".
+            // The old fallback spoke B05 ("za pięćset metrów") at that distance.
+            var g = new RouteGraph { Names = new[] { "" } };
+            var p = new RoutePath(4, 4) { ManCount = 1 };
+            p.ManName[0] = 0;
+            var buf = new VoiceClip[6];
+            var gd = new NavGuidance { Next = 0, Then = -1, NextM = 900f, NextLaneSrc = -1 };
+
+            p.ManType[0] = Maneuver.UTurn;
+            Assert.Equal(0, NavVoice.PlanBand(g, p, ref gd, 0, buf));
+            Assert.Equal(0, NavVoice.PlanBand(g, p, ref gd, 1, buf));
+            Assert.Equal(1, NavVoice.PlanBand(g, p, ref gd, 2, buf));
+            Assert.Equal(new VoiceClip(5, 7), buf[0]);   // "Za pięćset metrów zawróć."
+
+            p.ManType[0] = Maneuver.SharpLeft;
+            Assert.Equal(0, NavVoice.PlanBand(g, p, ref gd, 1, buf));
+            Assert.Equal(1, NavVoice.PlanBand(g, p, ref gd, 2, buf));
+            Assert.Equal(new VoiceClip(5, 6), buf[0]);
+
+            p.ManType[0] = Maneuver.Right;
+            Assert.Equal(1, NavVoice.PlanBand(g, p, ref gd, 1, buf));
+            Assert.Equal(new VoiceClip(6, 1), buf[0]);   // "Za kilometr skręć w prawo."
+
+            p.ManType[0] = Maneuver.Continue;
+            Assert.True(NavVoice.PlanBand(g, p, ref gd, 1, buf) >= 1);
+            Assert.Equal(new VoiceClip(10, 5), buf[0]);  // "Jedź prosto." still available without a km variant
+
+            // Driver must not consume the far tier on the silent 1 km band, or 500 m would stay mute too.
+            var drv = new NavVoiceDriver();
+            var q = new NavVoiceQueue();
+            float v80 = 80f / 3.6f;
+            p.ManType[0] = Maneuver.UTurn;
+            gd.NextM = 900f;
+            Assert.Equal(0, drv.Update(g, p, ref gd, v80, q));
+            gd.NextM = 480f;
+            Assert.True(drv.Update(g, p, ref gd, v80, q) > 0);
+            Assert.True(q.TryDequeue(out VoiceClip spoken));
+            Assert.Equal(new VoiceClip(5, 7), spoken);
         }
 
         [Fact]

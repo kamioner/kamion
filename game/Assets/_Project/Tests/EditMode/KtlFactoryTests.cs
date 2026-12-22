@@ -9,6 +9,60 @@ namespace Game.Tests
     public sealed class KtlFactoryTests
     {
         [Test]
+        public void MarginFadesSymmetricallyIntoAllCuts()
+        {
+            var method=Type.GetType("TileLab.KtlMargins, TileLab",true).GetMethod("EdgeWeight");
+            for(int i=0;i<3;i++)
+                foreach(var index in new[]{1024*12+i,1024*13-1-i,1024*i+12,1024*(1023-i)+12})
+                    Assert.AreEqual(i*.5f,method.Invoke(null,new object[]{index}));
+        }
+
+        [Test]
+        public void VerticalCornerFillsOnlyMissingHorizontalSamples()
+        {
+            var type=Type.GetType("TileLab.KtlRoot+CoverBorder, TileLab",true);
+            var border=Activator.CreateInstance(type,true);
+            var edge=(UnityEngine.Color32[])type.GetField("edge",System.Reflection.BindingFlags.NonPublic |
+                System.Reflection.BindingFlags.Instance).GetValue(border);
+            var pixels=new UnityEngine.Color32[1024*1024];
+            edge[2048]=new UnityEngine.Color32(1,2,3,255);
+            edge[3072]=edge[2048];
+            edge[1023]=new UnityEngine.Color32(4,5,6,255);
+            type.GetMethod("Publish").Invoke(border,new object[]{pixels});
+            Assert.AreEqual(edge[2048],pixels[0]);
+            Assert.AreEqual(edge[1023],pixels[1023]);
+        }
+
+        [Test]
+        public void BakedCanopyCannotEraseBorder()
+        {
+            var decode=Type.GetType("TileLab.KtlRoot, TileLab",true).GetMethod("DecodeCanopy",
+                System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static);
+            var bytes=new byte[24*24*4];
+            bytes[0]=91;
+            var colors=(UnityEngine.Color32[])decode.Invoke(null,new object[]{bytes});
+            Assert.AreEqual(91,colors[0].r);
+            foreach(var pixel in colors) Assert.AreEqual(255,pixel.a);
+            var error=Assert.Throws<System.Reflection.TargetInvocationException>(
+                ()=>decode.Invoke(null,new object[]{new byte[bytes.Length-1]}));
+            Assert.IsInstanceOf<InvalidDataException>(error.InnerException);
+        }
+
+        [Test]
+        public void PartiallyDecodedTileClosesOnlyOpenedReaders()
+        {
+            var type=Type.GetType("TileLab.KtlRoot+Prepared, TileLab",true);
+            var partial=System.Runtime.Serialization.FormatterServices.GetUninitializedObject(type);
+            using var cover=new MemoryStream();
+            using var buildings=new MemoryStream();
+            type.GetField("cover").SetValue(partial,new BinaryReader(cover));
+            type.GetField("buildings").SetValue(partial,new BinaryReader(buildings));
+            type.GetMethod("ReleaseReaders").Invoke(partial,null);
+            Assert.IsFalse(cover.CanRead);
+            Assert.IsFalse(buildings.CanRead);
+        }
+
+        [Test]
         public void GroundWeightsAreBoundedAndMonotone()
         {
             Assert.AreEqual(1f,KtlProbeMethods.Call<float>("SceneWeight",-1));
@@ -97,7 +151,7 @@ namespace Game.Tests
             CollectionAssert.AreEqual(new[]{9.75f,15f,17f,3.5f,1f},
                 (float[])village.GetMethod("ProbeEnvelope").Invoke(null,null));
             string Classify(string value)=>village.GetMethod("Classify").Invoke(null,new object[]{value,16f,7f}).ToString();
-            Assert.AreEqual("Barn",Classify("budynki produkcyjne, us≥ugowe i gospodarcze dla rolnictwa"));
+            Assert.AreEqual("Barn",Classify("budynki produkcyjne, us≈Çugowe i gospodarcze dla rolnictwa"));
             Assert.AreEqual("Utility",Classify("shed"));
             Assert.AreEqual("House",Classify("house"));
             var variant=(Func<string,uint,int>)village.GetMethod("Variant").CreateDelegate(typeof(Func<string,uint,int>));
@@ -198,7 +252,7 @@ namespace Game.Tests
             {
                 File.WriteAllText(Path.Combine(dir.FullName,"manifest.json"),
                     "{\"generator\":2,\"schema\":2,\"library\":1,\"library_sha256\":\""+KtlCatalog.Library+
-                    "\",\"tiles\":{\"listed\":{\"tile\":\"listed\",\"sha256\":\""+new string('0',64)+"\"}}}");
+                    "\",\"tiles\":{\"listed\":{\"tile\":\"listed\",\"generator\":2,\"bytes\":1024,\"sha256\":\""+new string('0',64)+"\"}}}");
                 File.WriteAllBytes(Path.Combine(dir.FullName,"unlisted.ktl"),Array.Empty<byte>());
                 WorldStreamer.KtlRootOverride=dir.FullName;
                 WorldStreamer.KtlOverride=false;

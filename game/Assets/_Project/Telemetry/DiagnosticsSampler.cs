@@ -192,7 +192,7 @@ namespace Game.Telemetry
         {
             try
             {
-                OutputDirectory = Path.Combine(Application.persistentDataPath, "diag");
+                OutputDirectory = Path.Combine(Game.Core.GameDataPath.Root, "diag");
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
                 string runDirectory = Environment.GetEnvironmentVariable("KAMION_RUN_DIAGNOSTICS_DIR");
                 if (!string.IsNullOrEmpty(runDirectory))

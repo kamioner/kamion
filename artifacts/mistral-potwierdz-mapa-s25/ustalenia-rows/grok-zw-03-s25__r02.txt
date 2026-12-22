@@ -1,0 +1,26 @@
+ID: grok-zw-03-s25__r02
+ZRODLO: artifacts/grok-zw-03-s25/USTALENIA.tsv wiersz 4
+
+== waga ==
+P2
+
+== plik lub kafel ==
+tools/audio/el_prepare.py
+
+== linia lub współrzędne ==
+392-394
+
+== usterka ==
+Przy zachowaniu grupy fx prepare kopiuje prompt tylko po source_prompt_id. Klucze z dopiskiem REGEN-02 nie są przepisywane.
+
+== skutek dla gracza ==
+Dźwięk gracza się nie zmienia. Po ponownym el_prepare manifest przypisze zgaszeniu w kabinie i gwizdowi turbo prompt REGEN-01, choć zostaje ujęcie REGEN-02.
+
+== dowód ==
+W obecnym el_manifest.json są osobne klucze ENG_STOP_CAB (batch REGEN-01) i ENG_STOP_CAB REGEN-02; wpis fx el_engine_stop_cab ma source_prompt_id ENG_STOP_CAB i plik el_engine_stop_cab_r02.wav z ENG_STOP_CAB (7). Pętla prepare robi man["prompts"][s["source_prompt_id"]] = old["prompts"][s["source_prompt_id"]].
+
+== najmniejsza naprawa ==
+Przy zachowaniu fx skopiować też klucze promptów, które zaczynają się od source_prompt_id i zawierają REGEN-02.
+
+== pewne/UNVERIFIED ==
+pewne

@@ -33,6 +33,8 @@ from mathutils.bvhtree import BVHTree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.dirname(HERE))   # tools/blender/truck (export_qa)
+import export_qa as EQ  # noqa: E402
 import build_interior as BI  # noqa: E402
 import geom as G  # noqa: E402
 import materials as M  # noqa: E402
@@ -1473,17 +1475,11 @@ def main():
     lods = [int(x) for x in a.lods.split(",") if x != ""]
     kept = {}
     if a.keep_leather_maps:
-        import glob
         KEEP_LEATHER[0] = True
-        for f in glob.glob(os.path.join(out, "textures", "*", "T_Cab_Leather_*.png")):
-            kept[f] = open(f, "rb").read()
+        kept.update(EQ.collect_keep_maps(out, "--keep-leather-maps", "T_Cab_Leather_*.png"))   # GR-V: pusty zestaw = błąd z nazwą flagi
     if a.keep_plastic_maps:
-        import glob
         KEEP_PLASTIC[0] = True
-        for f in glob.glob(os.path.join(out, "textures", "*", "T_Cab_Plastic_*.png")):
-            kept[f] = open(f, "rb").read()
-        if not kept:
-            raise FileNotFoundError("--keep-leather-maps: no T_Cab_Leather_* maps under " + os.path.join(out, "textures"))
+        kept.update(EQ.collect_keep_maps(out, "--keep-plastic-maps", "T_Cab_Plastic_*.png"))     # GR-V
     for lod in sorted(lods, reverse=True):          # LOD0 last: its scene stays loaded for the URP-like renders
         process_lod(lod, a, out, manifest)
         if tex is None:

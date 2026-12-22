@@ -16,6 +16,43 @@ namespace Game.Tests
     public class DrivingLabSceneTests
     {
         [UnityTest]
+        public IEnumerator LoadedGross40tSurvivesRecoveryAndReturnsToMenu()
+        {
+            yield return SceneManager.LoadSceneAsync(DrivingLabLayout.SceneName, LoadSceneMode.Single);
+            var lab = Object.FindAnyObjectByType<DrivingLabBootstrap>();
+            lab.Spawn(DrivingLabBootstrap.LabSpawn.Cargo24t);
+            var path = Path.Combine(Application.temporaryCachePath, System.Guid.NewGuid() + ".bin");
+            try
+            {
+                var offers = new OfferAcceptance(new DeliveryLedger(path), 0m);
+                var follower = lab.GetComponent<NavStreamFollower>() ?? lab.gameObject.AddComponent<NavStreamFollower>();
+                typeof(NavStreamFollower).GetProperty(nameof(NavStreamFollower.Offers)).SetValue(follower, offers);
+                var pickup = lab.GetComponent<TrailerPickup>() ?? lab.gameObject.AddComponent<TrailerPickup>();
+                pickup.Initialize(lab.vehicle, follower);
+                var load = lab.GetComponent<ManifestLoad>() ?? lab.gameObject.AddComponent<ManifestLoad>();
+                load.Initialize(lab.vehicle, pickup, follower);
+                string trailer = lab.trailer.GetEntityId().ToString();
+                offers.Begin(trailer);
+                Assert.IsTrue(offers.TryConfirm("jezewo-materialy", trailer, "Gross40t"));
+                pickup.Observe(offers);
+                Assert.IsTrue(load.TryLoad(offers));
+                lab.RecoverToSpawn("QA");
+                Assert.IsTrue(lab.vehicle.Coupled);
+                Assert.AreEqual(CargoPreset.Gross40t, lab.trailer.Preset);
+                Assert.AreEqual(offers.Active.DeliveryId, load.LoadedId);
+                lab.ReturnToMenu();
+                yield return null;
+                yield return null;
+                Assert.IsNotNull(Object.FindAnyObjectByType<GameBootstrap>().Menu);
+            }
+            finally
+            {
+                foreach (string suffix in new[] { "", ".bak", ".tmp", ".lock" })
+                    File.Delete(path + suffix);
+            }
+        }
+
+        [UnityTest]
         public IEnumerator DrivingLab_InitialLoad_PlacesTheCoupledSetOnTheStartLine()
         {
             const string spawnKey = "lab.spawn";

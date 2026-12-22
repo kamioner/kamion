@@ -17,6 +17,9 @@ namespace Game.World
         [Tooltip("North-east corner of the drivable rectangle, region-local metres (east, north)")]
         public Vector2 maxEN;
         public Closure[] closures = Array.Empty<Closure>();
+        // Barrier placement may merge or omit rows at junctions. Keep graph cuts independent.
+        public Closure[] graphCuts = Array.Empty<Closure>();
+        public Closure[] Cuts => graphCuts != null && graphCuts.Length > 0 ? graphCuts : closures;
 
         [Serializable]
         public struct Closure

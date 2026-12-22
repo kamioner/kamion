@@ -95,6 +95,7 @@ def collect(src, origin, overrides, docks, roads_poly, buildings_poly, report, t
     # An explicit authored opt-in: park paths and plazas meet lawn without
     # the concrete restraint and deep yard flange. Existing surfaces are unchanged.
     flush_ids = {o["id"] for o in overrides if o.get("kind") == "paved_area" and o.get("park_flush") is True}
+    battered = {src for o in overrides if o.get("kind") == "yard_batter" for src in o["sources"]}
     tile_edges = {o["id"]: o["tile_edge"] for o in overrides if o.get("kind") == "paved_area" and "tile_edge" in o}
     if any(edge not in ("east", "west") for edge in tile_edges.values()):
         raise ValueError("paved_area tile_edge must be east or west")
@@ -189,6 +190,8 @@ def collect(src, origin, overrides, docks, roads_poly, buildings_poly, report, t
             if p.is_empty or p.area <= 3.0 or p.geom_type != "Polygon":
                 continue
             item = {"id": f"{cid}#{k}", "poly": p, "mat": mat, "source": srcname, "parking": is_parking}
+            if cid in battered and mat == "yard_asphalt":
+                item["yard_batter"] = True
             if srcname == "authored_override" and cid in flush_ids:
                 item["park_flush"] = True
             if srcname == "authored_override" and cid in uv_frames:
@@ -679,6 +682,22 @@ def _cycle_edge_support(buf, layer, src, lip, toe, faces, s, ground, hf):
             src=src + CYCLE_EDGE_WALL_SUFFIX, UV1=uv1)
 
 
+def _yard_offsets(ring):
+    """Offset a closed CCW ring to the right by one unit (CW for holes).
+
+    Intersect offset lines using unit directions. A centred difference of
+    unequal spans can send the toe almost parallel to the shorter edge.
+    Limit long mitres at acute tips to twice the run (WORKING_VALUE).
+    """
+    spans = np.diff(ring, axis=0)
+    tangents = spans / np.maximum(np.linalg.norm(spans, axis=1, keepdims=True), 1e-9)
+    normals = np.column_stack((tangents[:, 1], -tangents[:, 0]))
+    bisector = normals + np.roll(normals, 1, axis=0)
+    length = np.linalg.norm(bisector, axis=1, keepdims=True)
+    offsets = bisector / np.maximum(length, 1e-9) * (2 / np.maximum(length, 1))
+    return np.vstack((offsets, offsets[0]))
+
+
 def _edges(buf, item, zgrid, hf, roads_poly=None, zf=None, ground=None, occupied=None, sample=None):
     """Outer edge: concrete edging strip (paving blocks) or flush flange (concrete / asphalt)."""
     if item.get("park_flush") is True:
@@ -720,6 +739,8 @@ def _edges(buf, item, zgrid, hf, roads_poly=None, zf=None, ground=None, occupied
             d[0] = d[-1] = P[1] - P[-2]           # join the start and end of the closed ring
         d /= np.maximum(np.hypot(d[:, 0], d[:, 1]), 1e-9)[:, None]
         nout = np.column_stack([d[:, 1], -d[:, 0]])        # right of travel = outside for CCW ring
+        if item.get("yard_batter"):
+            nout = _yard_offsets(P)
         if zf is None:
             zf = np.nan_to_num(zgrid, nan=0.0)
         Z = (bilinear(zf, hf, *P.T) if sample is None else sample(*P.T)) + S.PAVED_LIFT

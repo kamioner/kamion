@@ -183,6 +183,8 @@ def edge_attrs(tags: dict, length_m: float, authored_speed: dict | None = None,
         a["maxspeed"] = _a(int(_num(ms)), "osm", "high")
     elif ms:  # e.g. "PL:urban"
         a["maxspeed"] = _a(50 if "urban" in ms else None, "derived", "medium")
+    elif hw == "living_street":
+        a["maxspeed"] = _a(20, "derived", "high")
     elif (authored_speed and hw == authored_speed["highway"] and tags.get("ref") == authored_speed["ref"]
           and tags.get("lanes") == authored_speed["lanes"] and tags.get("bridge") == authored_speed["bridge"]
           and not one and not tags.get("junction")
@@ -254,6 +256,21 @@ def build(roads, points, bbox, bdot_roads=None, drop_service=(), drop_ways=(), a
             use[n] += 2 if i in (0, len(nids) - 1) else 1
     is_graph = {n for n, c in use.items() if c >= 2}
 
+    # Only unambiguous signs on a single way. A matched pair bounds a zone
+    # even across side streets. A lone sign stops at the next graph cut.
+    signs = {}
+    if "traffic_sign" in points:
+        for _, point in points[points.traffic_sign.notna()].iterrows():
+            node = int(point.osm_id)
+            direction = point.get("traffic_sign:direction") or point.get("direction")
+            if use[node] != 1 or direction not in ("forward", "backward"):
+                continue
+            sign = point.traffic_sign
+            match = re.fullmatch(r"(?:PL:)?B-33\(([0-9]+)\)", sign)
+            value = match[1] if match else point.get("maxspeed") if sign == "maxspeed" else None
+            if value and str(value).isascii() and str(value).isdecimal() and int(value) > 0:
+                signs[node] = (direction, int(value))
+    is_graph.update(signs)
     nodes: dict[str, dict] = {}
     edges: list[dict] = []
 
@@ -272,7 +289,16 @@ def build(roads, points, bbox, bdot_roads=None, drop_service=(), drop_ways=(), a
         coords = list(row.geometry.coords)
         nids = row.node_ids
         cut = [0] + [i for i in range(1, len(nids) - 1) if nids[i] in is_graph] + [len(nids) - 1]
-        for a_i, b_i in zip(cut, cut[1:]):
+        limits = defaultdict(dict)
+        posted = [(i, signs[nids[idx]]) for i, idx in enumerate(cut) if nids[idx] in signs]
+        for j, (i, (direction, value)) in enumerate(posted):
+            if (direction == "forward" and j + 1 < len(posted)
+                    and posted[j + 1][1] == ("backward", value)):
+                for part in range(i, posted[j + 1][0]):
+                    limits[part].update(forward=value, backward=value)
+            else:
+                limits[i if direction == "forward" else i - 1][direction] = value
+        for part, (a_i, b_i) in enumerate(zip(cut, cut[1:])):
             pts = coords[a_i:b_i + 1]
             line = LineString(pts)
             if not line.intersects(tile):
@@ -292,6 +318,11 @@ def build(roads, points, bbox, bdot_roads=None, drop_service=(), drop_ways=(), a
                 add_node(tid, pc[-1], **({"osm_node": int(nids[b_i])} if e_inside else {"boundary": True}))
                 length = piece.length
                 attrs = edge_attrs(tags, length, authored_speed, truck_access)
+                if part in limits and not tags.get("maxspeed"):
+                    for direction, value in limits[part].items():
+                        attrs.setdefault("maxspeed:" + direction, _a(value, "osm", "high"))
+                    if attrs.get("maxspeed:forward") == attrs.get("maxspeed:backward"):
+                        attrs["maxspeed"] = attrs["maxspeed:forward"]
                 edges.append({
                     "id": eid if len(pieces) == 1 else f"{eid}#{k}",
                     "osm_way": int(row.osm_id), "from": sid, "to": tid, "length_m": round(length, 3),

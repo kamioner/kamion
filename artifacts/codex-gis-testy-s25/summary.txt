@@ -1,0 +1,56 @@
+0 exit=1 collected=3738 ['11 failed, 3726 passed, 1 skipped in 6201.94s (1:43:21)']
+FAILED tests/gis/test_qa_tools_0219.py::test_every_node_and_edge_id_of_every_region_parses[podlaskie-095-067]
+FAILED tests/gis/test_qa_tools_0219.py::test_every_node_and_edge_id_of_every_region_parses[podlaskie-096-068]
+FAILED tests/gis/test_qa_tools_0219.py::test_every_node_and_edge_id_of_every_region_parses[podlaskie-097-068]
+FAILED tests/gis/test_qa_tools_0219.py::test_every_node_and_edge_id_of_every_region_parses[podlaskie-103-147]
+FAILED tests/gis/test_qa_tools_0219.py::test_node_arm_check_runs_for_every_region[podlaskie-095-067]
+FAILED tests/gis/test_qa_tools_0219.py::test_node_arm_check_runs_for_every_region[podlaskie-096-068]
+FAILED tests/gis/test_qa_tools_0219.py::test_node_arm_check_runs_for_every_region[podlaskie-097-068]
+FAILED tests/gis/test_qa_tools_0219.py::test_node_arm_check_runs_for_every_region[podlaskie-103-147]
+FAILED tests/gis/test_qa_tools_0219.py::test_committed_prg_boundaries_and_manifest
+FAILED tests/gis/test_start_clear_0262.py::test_catalog_has_all_regions - Ass...
+FAILED tests/gis/test_water_0210.py::test_stage_is_opt_in - AssertionError: d...
+1 exit=1 collected=1073 ['6 failed, 1062 passed, 5 skipped in 6387.15s (1:46:27)']
+FAILED tests/gis/test_tile_graph_0235.py::test_committed_graph_is_fresh - Val...
+FAILED tests/gis/test_tile_graph_0235.py::test_authored_neighbour_context_preserves_d95_scope
+FAILED tests/gis/test_tile_graph_0235.py::test_every_region_is_a_2048_m_tile_with_a_centred_anchor
+FAILED tests/gis/test_tile_graph_0235.py::test_adjacency_is_symmetric_with_opposite_sides
+FAILED tests/gis/test_tile_graph_0235.py::test_d67_corridor_is_one_chain_of_portals_on_shared_edges
+FAILED tests/gis/test_tile_graph_0235.py::test_non_adjacent_regions_have_no_link
+2 exit=0 collected=1044 ['1044 passed in 7131.17s (1:58:51)']
+3 exit=1 collected=1728 ['2 failed, 1724 passed, 1 skipped, 1 xfailed in 6028.21s (1:40:28)']
+FAILED tests/gis/test_city_budget_s25.py::test_catalog_covers_generated_tiles
+FAILED tests/gis/test_road_fidelity.py::test_report_not_stale - AssertionErro...
+Total failed=19 passed=7556 skipped=7 xfailed=1
+Collected 7583/7583 in 7170.03s
+Started 7583/7583
+5017.17s setup tests/gis/test_world_roads.py::test_junction_seams_are_watertight
+2599.23s setup tests/gis/test_seam_taper_0275.py::test_real_every_seam_road_has_one_width
+1928.89s call tests/gis/test_route_links_s23.py::test_links_keep_tyres_on_hard_surface
+1291.17s setup tests/gis/test_drive_s24_surface_safety.py::test_tile_rails_clear_all_carriageways[bialystok-kleeberga]
+905.92s setup tests/gis/test_buildings_r9.py::test_region_data_no_short_diagonal_fence_panels
+855.02s call tests/gis/test_route_links_s23.py::test_links_json_fresh
+773.69s setup tests/gis/test_piers_vs_roads_0198.py::test_no_column_on_the_generator_keepout_or_the_carriageway
+659.83s call tests/gis/test_determinism.py::test_road_stage_independent_of_hash_seed
+613.65s setup tests/gis/test_wave19_seams_s25.py::test_s8_constrained_edge_matches_at_seam[pair0-251431121-L-7.225-pas dziel\u0105cy wiejski]
+600.73s setup tests/gis/test_putry_ring_0226.py::test_only_the_putry_ring_has_an_authored_apron_width
+583.88s setup tests/gis/test_seam_sides_s24.py::test_real_side_fails_agree_on_the_seam[pair0]
+568.17s setup tests/gis/test_seams_0224.py::test_real_every_dk65_seam_has_route_road
+522.71s call tests/gis/test_furniture_0162.py::test_shelter_material_slots_and_lod
+517.99s call tests/gis/test_fab_not_tracked.py::test_fab_derivative_paths_and_hashes_not_tracked
+480.47s call tests/gis/test_seams_p3_0304.py::test_dk8_kerb_seam_matches_in_the_pass_the_generator_meshes
+294.66s setup tests/gis/test_drive_s24_surface_safety.py::test_tile_rails_clear_all_carriageways[knyszyn]
+251.48s setup tests/gis/test_route_links_s23.py::test_link_seams_route_and_height_continuous
+237.53s call tests/gis/test_knyszyn_sidewalks_d38.py::test_knyszyn_szkolna_crossroads_gets_all_four_zebras
+198.55s call tests/gis/test_rural_xsec_0272.py::test_city_regions_keep_their_side_profiles[bialystok-industrial-c]
+195.64s call tests/gis/test_knyszyn_sidewalks_d38.py::test_city_regions_do_not_opt_in_and_keep_their_sides_and_junctions[bialystok-industrial-c]
+186.07s call tests/gis/test_rural_xsec_0272.py::test_dw671_no_gullies_and_rail_zone_on_the_paved_road
+167.72s call tests/gis/test_seam_sides_s24.py::test_real_generator_and_qa_agree
+161.12s call tests/gis/test_rural_xsec_0272.py::test_szosa_elcka_in_bialystok_knyszynska_keeps_its_paved_shoulder
+153.05s call tests/gis/test_city_budget_s25.py::test_chunk_draw_and_triangle_budgets
+141.47s call tests/gis/test_horizon_0170.py::test_spruce_card_is_green_not_turquoise
+118.23s call tests/gis/test_podlasie_registry.py::test_podlasie_offline_coverage
+117.94s call tests/gis/test_rural_xsec_0272.py::test_city_regions_keep_their_side_profiles[bialystok-dojlidy]
+113.79s call tests/gis/test_rural_xsec_0272.py::test_elcka_asphalt_width_matches_the_orthophoto[dk65-02]
+108.06s setup tests/gis/test_drive_s24_surface_safety.py::test_tile_rails_clear_all_carriageways[knyszyn-w]
+100.37s setup tests/gis/test_typology_0238.py::test_triangle_budget_is_not_above_the_baseline[bialystok-industrial-c]

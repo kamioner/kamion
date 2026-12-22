@@ -19,7 +19,10 @@ namespace Game.Gameplay
             // True only for entries abandoned without payment or penalty.
             public bool IsAbandoned { get; }
 
-            internal Delivery(Guid id, string definitionId, decimal? payment, bool abandoned = false)
+            internal Delivery(Guid id, string definitionId, decimal? payment)
+                : this(id, definitionId, payment, false) { }
+
+            internal Delivery(Guid id, string definitionId, decimal? payment, bool abandoned)
             {
                 Id = id;
                 DefinitionId = definitionId;
@@ -162,6 +165,21 @@ namespace Game.Gameplay
         }
 
         // Replay in settlement order so reopening uses the same decimal arithmetic.
+        internal void AbandonPending()
+        {
+            using var guard = LockProfile();
+            var state = Load();
+            bool changed = false;
+            for (int i = 0; i < state.Entries.Count; i++)
+            {
+                var item = state.Entries[i];
+                if (item.Payment.HasValue || item.IsAbandoned) continue;
+                state.Entries[i] = new Delivery(item.Id, item.DefinitionId, null, abandoned: true);
+                changed = true;
+            }
+            if (changed) Save(state, true, settlement: true);
+        }
+
         Snapshot Load()
         {
             try { return ReadFile(path); }
@@ -174,7 +192,7 @@ namespace Game.Gameplay
             }
         }
 
-        static Snapshot ReadFile(string file)
+        internal static Snapshot ReadFile(string file)
         {
             using var stream = File.OpenRead(file);
             if (stream.Length < 24 || stream.Length > MaxBytes)

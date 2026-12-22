@@ -134,6 +134,8 @@ namespace Game.Editor.VisualQA
             var one = new Texture2D(1, 1, TextureFormat.RGBA32, false);
             Tonemapping tm = null;
             int run = 0;
+            try
+            {
             foreach (var vn in names)
             {
                 if (!s_Variants.TryGetValue(vn, out var v)) { Debug.LogWarning("TIERCOST unknown variant " + vn); continue; }
@@ -197,8 +199,12 @@ namespace Game.Editor.VisualQA
                 Debug.Log($"TIERCOST {vn} wall={sumWall / n:F3} cpu={sumCpu / n:F3} mirror3={sumMirror / n:F3} ({tw}x{th} msaa {t.msaa})");
                 run++;
             }
-            EditorJsonUtility.FromJsonOverwrite(urpBackup, urpAsset);
-            QualitySettings.lodBias = lodBackup;
+            }
+            finally
+            {
+                EditorJsonUtility.FromJsonOverwrite(urpBackup, urpAsset);
+                QualitySettings.lodBias = lodBackup;
+            }
             double b0 = totals.Where(x => x.name == "base").Average(x => x.wall);
             sb.AppendLine();
             sb.AppendLine("variant\tmean_wall_ms\tmean_cpu_submit_ms\tmean_mirror3_ms\twall_vs_base_%");

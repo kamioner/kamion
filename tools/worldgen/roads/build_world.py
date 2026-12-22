@@ -1346,8 +1346,11 @@ def build(region_id: str, out_root: Path | None = None, verbose=True, route_grap
         data = glb.bytes({"region": region_id, "chunk": [ci, cj], "axes": GLTF_AXES})
         fn = f"chunk_{ci}_{cj}.glb"
         (out_root / fn).write_bytes(data)
-        # Low/Medium variant: no 1 m terrain LOD, no detailed buildings (LOD1 prisms only)
-        glb_lo = GLB(glb_materials(w.region), compact=True)
+        # Low/Medium variant: no 1 m terrain LOD, no detailed buildings (LOD1 prisms only).
+        # compact=False keeps float32 NORMAL and uint16 COLOR_0 identical to the High GLB so
+        # Unity mesh deduplication (Low <-> High) shares 100% of unchanged layers instead of
+        # failing on +/-1 LSB double quantization (WorldMeshBake still packs SNorm8/UNorm8).
+        glb_lo = GLB(glb_materials(w.region), compact=False)
         for li, prims in sorted(terrain[key].items()):
             if li >= 1:
                 glb_lo.add_mesh(f"terrain_lod{li}", prims, {"lod": li, "spacing_m": CH.LODS[li]})

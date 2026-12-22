@@ -93,7 +93,7 @@ namespace Game.Gameplay
             Game.Cameras.CameraRig.LegacyHeadIntegration = Platform.GetLaunchArgument("cam_legacy") == "1";
             if (Platform.GetLaunchArgument("camlog") == "1")
             {
-                string dir = System.IO.Path.Combine(Application.persistentDataPath, "diag");
+                string dir = System.IO.Path.Combine(Game.Core.GameDataPath.Root, "diag");
                 System.IO.Directory.CreateDirectory(dir);
                 Game.Cameras.CameraRig.PoseLogPath = System.IO.Path.Combine(dir, "campose.csv");
                 Debug.Log($"[CAM] pose log {Game.Cameras.CameraRig.PoseLogPath} legacyHead={Game.Cameras.CameraRig.LegacyHeadIntegration}");

@@ -141,3 +141,5 @@ pierścienia z pliku na r OSM 8,65 m; recenzja #169 P2-7). `test_knyszyn_route_g
 z override'u w grafie efektywnym albo próg dla krawędzi pierścienia).
 
 Czytniki szwów S25: tools/worldgen/bialystok_seams.py przebudowuje surowe krawędzie przed podziałem jezdni. scripts/export-bialystok-seams.py sprawdza jedynie obecność pliku grafu.
+
+Czytniki S25: `scripts/audit-petla-s25.py` chodzi po geometrii i topologii pętli obok wygenerowanej sieci, w tym przez `knyszyn` (4× `carriageway_split`: 8 id węzłów i 12 krawędzi innych niż w pliku, max Δ długości 32,0 m — pomiar 2026-12-22), więc czyta `pipeline.effective_graph` i tłumaczy id z `route_start.json` / `turn_restrictions.json` aliasem. `tools/tilelab/inlets/check.py`, `tools/tilelab/pack.py`, `tools/tilelab/quality/check.py`, `tools/tilelab/signs/prepare.py`, `tools/tilelab/wires/plan.py` (wyłącznie `knyszyn-w`) oraz `tools/tilelab/seam_qa/prepare.py` (szwy `knyszyn-w` i `podlaskie-057-111`) zostają przy grafie z pliku: te kafle nie mają `carriageway_split`, a pomiar 2026-12-22 daje graf z pliku równy grafowi efektywnemu (węzły, krawędzie, geometria, `length_m`).

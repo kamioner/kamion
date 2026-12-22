@@ -191,6 +191,8 @@ namespace Game.Tests
             m_Rig.SetMode(CameraMode.Orbit);
             yield return Capture("rt-jackknife-wet-end");
             Debug.Log($"[TEST] capture jackknife: max articulation {maxArt:F1}°");
+            Assert.Greater(maxArt, 1.0, "the wet-pad run should actually articulate the combination");
+            Assert.Less(maxArt, 110.0, "articulation must stay below the coupling contact limit (cab clearance up to 110 deg)");
         }
 
         [UnityTest]
@@ -212,6 +214,9 @@ namespace Game.Tests
             m_Rig.SetMode(CameraMode.Chase);
             yield return Capture("rt-r50-chase-24t");
             Debug.Log($"[TEST] capture R50 24 t: articulation {m_Body.Combination.FifthWheel.Articulation * MathUtil.Rad2Deg:F1}°, speed {m_Body.SpeedKmh:F1} km/h");
+            Assert.Greater(m_Body.SpeedKmh, 1f, "the 24 t combination should still be driving the R50 circle");
+            Assert.Less(System.Math.Abs(m_Body.Combination.FifthWheel.Articulation * MathUtil.Rad2Deg), 90.0,
+                "articulation on the R50 circle must stay far from the jackknife range");
         }
 
         [UnityTearDown]

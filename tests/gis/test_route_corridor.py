@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import pytest
 
+import route_asphalt as RA
 import route_corridor as RC
 from conftest import REGION_DIR, REGION_ID, REPO, require_lfs
 
@@ -26,6 +27,16 @@ def corridor():
         pytest.skip("world not built (run tools/worldgen/roads/build_world.py)")
     require_lfs(PROPS)
     return RC.check(WORLD, PROPS, ROUTE)
+
+
+@pytest.fixture(scope="module")
+def asphalt_check():
+    import json
+    import numpy as np
+    if not (WORLD / "chunk_0_0.low.glb").exists():
+        pytest.skip("world not built (run tools/worldgen/roads/build_world.py)")
+    pts = np.asarray(json.loads(ROUTE.read_text(encoding="utf-8"))["points_en"], dtype=np.float64)
+    return RA.check_polyline(RA.TileCollision(REGION_ID, repo=REPO), pts, step=RA.STEP_M, lats=RA.WHEEL_LAT)
 
 
 def test_route_has_surface_everywhere(corridor):
@@ -44,3 +55,41 @@ def test_route_corridor_is_clear(corridor):
 def test_route_profile_has_no_steps(corridor):
     st = corridor["steps"]
     assert not st, f"{len(st)} steps > {RC.STEP_MAX} m per {RC.STEP} m (s, lat, jump): {st[:20]}"
+
+
+def test_route_has_no_blocking_asphalt_gaps(asphalt_check):
+    blocking = [e for e in asphalt_check["events"] if e["stops"] == "TAK"]
+    assert not blocking, f"{len(blocking)} blocking asphalt gaps on route_start: {blocking[:5]}"
+
+
+def test_asphalt_checker_detects_synthetic_gap_and_ignores_overpass():
+    import numpy as np
+
+    def quad(x0, x1, y0, y1, z):
+        return np.array([[[x0, y0, z], [x1, y0, z], [x1, y1, z]],
+                         [[x0, y0, z], [x1, y1, z], [x0, y1, z]]], dtype=np.float64)
+
+    class FakeTile:
+        tile_bbox = (0.0, -10.0, 40.0, 10.0)
+
+        def query_points_by_mat(self, xy):
+            asp = RA.SurfaceIndex(np.concatenate([quad(0, 10, -4, 4, 10.4), quad(25, 40, -4, 4, 10.4)]))
+            ter = RA.SurfaceIndex(quad(0, 40, -10, 10, 9.95))
+            # Overhead viaduct deck far above the ground road must NOT mask the gap below or steal s=0
+            deck = RA.SurfaceIndex(quad(0, 5, -4, 4, 16.5))
+            out = [{} for _ in range(len(xy))]
+            for m, idx in (("asphalt", asp), ("terrain", ter), ("paving", deck)):
+                pi, zs = idx.query_batch(xy)
+                for p, z in zip(pi.tolist(), zs.tolist()):
+                    out[p].setdefault(m, []).append(z)
+            return out
+
+    pts = np.array([[0.0, 0.0], [40.0, 0.0]], dtype=np.float64)
+    res = RA.check_polyline(FakeTile(), pts, step=1.0, lats=RA.WHEEL_LAT)
+    assert len(res["events"]) == 1
+    ev = res["events"][0]
+    assert ev["stops"] == "TAK"
+    assert ev["center_length_m"] >= 14.0
+    assert ev["entry_drop_m"] == pytest.approx(-0.45, abs=0.02)
+    assert ev["exit_rise_m"] == pytest.approx(0.45, abs=0.02)
+    assert set(ev["tracks"]) == {"L", "C", "R"}

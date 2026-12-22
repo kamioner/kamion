@@ -1,0 +1,13 @@
+{
+  "start_epsg2180": [
+    768779,
+    529349.76
+  ],
+  "end_epsg2180": [
+    767175.101,
+    527615
+  ],
+  "description": "QA only, topologia E->S przez S19 (wszystkie odcinki access=no, bez wyjatku HGV). Bez routingu HGV (ADR 0446). Konce z dowodow check-route artifacts/tile-podlaskie-095-067-s25 (route-ES: trasa OK, 6 wezlow).",
+  "provenance": "authored_override ADR 0446, (c) OpenStreetMap contributors (wyciag podlaskie-261108) ODbL; wspolrzedne z artifacts/tile-podlaskie-095-067-s25/cli.log (ES-route_endpoints.json)",
+  "confidence": "UNVERIFIED dostepnosc S19 w terenie; topologia grafu zweryfikowana (check-route OK)"
+}

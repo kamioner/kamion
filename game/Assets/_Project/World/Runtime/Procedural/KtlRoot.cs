@@ -29,6 +29,7 @@ namespace TileLab
 
         readonly List<UnityEngine.Object> owned = new();
         ContactStrip contact;
+        string tileId;
         int baseCm;
         Prepared heights;
         // TerrainJobs.Writer.Patch uses triangles, including fans along 8/2 m seams.
@@ -82,6 +83,8 @@ namespace TileLab
         void OnDestroy()
         {
             if(neighbourId!=null) UnityEngine.SceneManagement.SceneManager.sceneLoaded-=OnRegionLoaded;
+            pendingCollision?.Dispose();
+            pendingCollision=null;
             RestoreCollision();
             RestoreLayers();
             contact?.Dispose();
@@ -164,14 +167,29 @@ namespace TileLab
                 Require(grids==1);
                 Terrain(terrain,stop);
                 stop.ThrowIfCancellationRequested();
-                cover=Section(tile,3,out faces);
-                eastCm=tile.Info.EastCm;
-                northCm=tile.Info.NorthCm;
-                using var roads=Section(tile,1,out edges);
-                axes=Arr(Json(roads,"GRF1")["edges"]);
-                Require(axes.Count==edges);
-                buildings=Section(tile,2,out houses);
-                points=Section(tile,5,out instances);
+                try
+                {
+                    cover=Section(tile,3,out faces);
+                    eastCm=tile.Info.EastCm;
+                    northCm=tile.Info.NorthCm;
+                    using var roads=Section(tile,1,out edges);
+                    axes=Arr(Json(roads,"GRF1")["edges"]);
+                    Require(axes.Count==edges);
+                    buildings=Section(tile,2,out houses);
+                    points=Section(tile,5,out instances);
+                }
+                catch
+                {
+                    ReleaseReaders();
+                    throw;
+                }
+            }
+
+            public void ReleaseReaders()
+            {
+                cover?.Dispose();
+                buildings?.Dispose();
+                points?.Dispose();
             }
 
             // Unique north-to-south nodes, including both faces of each shared border (heights.py).
@@ -261,40 +279,60 @@ namespace TileLab
         {
             using var stop=new CancellationTokenSource();
             var token=stop.Token;
+            // Resolve Unity paths on the main thread. The player bake is plain RGBA.
+            string bake=!Application.isEditor && canopy==null
+                ? Path.Combine(Vegetation,CanopyFile+".rgba") : null;
             var decode=Task.Run(()=>{
+                if(bake!=null && File.Exists(bake))
+                    Interlocked.CompareExchange(ref canopy,DecodeCanopy(File.ReadAllBytes(bake)),null);
 #if ENABLE_MONO && !UNITY_EDITOR
                 CompilePublishers();
 #endif
                 return new Prepared(id,bytes,token);
             },token);
+            bool handedOff=false;
             try
             {
                 while (!decode.IsCompleted) yield return null;
                 using var stages=PublishTile(id,decode.GetAwaiter().GetResult(),true);
+                handedOff=true;
                 while (stages.MoveNext()) yield return stages.Current;
             }
             finally
             {
                 stop.Cancel();
-                if (!decode.IsCompletedSuccessfully)
-                    _=decode.ContinueWith(t=>{ _=t.Exception; }, TaskScheduler.Default);
+                if (!handedOff)
+                    _=decode.ContinueWith(t=>{
+                        if(t.IsCompletedSuccessfully) t.Result.ReleaseReaders();
+                        else _=t.Exception;
+                    }, TaskScheduler.Default);
             }
         }
 
         internal static string Phase;
         bool streaming;
 
-        // Readers and pooled buffers belong to the enclosing iterator. Join on
-        // early disposal before returning them, including cancellation during load.
+        // Publication is sequential per root. Only managed inputs may outlive it.
+        Task worker;
+
+        void AfterWorker(Action release)
+        {
+            var pending=worker;
+            if (pending==null) { release(); return; }
+            _=pending.ContinueWith(done=>{
+                _=done.Exception;
+                release();
+            },TaskScheduler.Default);
+        }
+
         IEnumerable<int> Prepare(Action work)
         {
             if (!streaming) { work(); yield break; }
-            var pending=Task.Run(work);
-            try
-            {
-                while (!pending.IsCompleted) yield return 0;
-            }
-            finally { pending.GetAwaiter().GetResult(); }
+            worker=Task.Run(work);
+            while (!worker.IsCompleted) yield return 0;
+            var completed=worker;
+            worker=null;
+            completed.GetAwaiter().GetResult();
         }
 
         static IEnumerator<GameObject> PublishTile(string id,Prepared input,bool staged)
@@ -309,6 +347,7 @@ namespace TileLab
                 root.regionId=id;
                 root.anchorX=input.east;
                 root.anchorY=input.north;
+                owner.tileId=id;
                 owner.baseCm=input.baseCm;
                 root.anchorZ=input.baseCm/100d;
                 owner.streaming=staged;
@@ -339,9 +378,7 @@ namespace TileLab
             }
             finally
             {
-                input.cover.Dispose();
-                input.buildings.Dispose();
-                input.points.Dispose();
+                owner.AfterWorker(input.ReleaseReaders);
                 if (!transferred)
                 {
                     owner.OnDestroy();

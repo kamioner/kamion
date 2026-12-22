@@ -32,6 +32,9 @@ def main():
         "mixedDataReviewed": False,
         "derivativeScopeReviewed": False,
         "freeUnrestrictedAccess": False,
+        # Audyt Astry pkt 3: przegląd audio domyślnie niezatwierdzony; hash wiąże wersję banku głosu.
+        "audioReviewed": False,
+        "audioBankSha256": package.audio_bank_sha256(),
     }
     with ZipFile(io.BytesIO(archive)) as offer:
         inventory = "\n".join(offer.namelist()) + "\n"

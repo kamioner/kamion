@@ -117,6 +117,7 @@ namespace TileLab
 
         static void BuildScenes(string output,string[] scenes)
         {
+            KtlRoot.ValidateQ10Village(KtlRoot.Vegetation);
             var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions {
                 scenes=scenes, locationPathName=output+"Probe.exe", target=BuildTarget.StandaloneWindows64,
                 extraScriptingDefines=new[] { "KAMION_EXPERIMENTAL_KTL" },
@@ -126,6 +127,11 @@ namespace TileLab
             Directory.CreateDirectory(dest);
             const string canopy="forest_canopy_mixed.png";
             File.Copy(Path.Combine(KtlRoot.Vegetation,canopy),dest+canopy,true);
+            foreach (var hlodTex in new[]{"forest_edge_mixed.png","forest_edge_mixed_n.png"})
+            {
+                string src=Path.Combine(KtlRoot.Vegetation,hlodTex);
+                if (File.Exists(src)) File.Copy(src,dest+hlodTex,true);
+            }
             // Preserve Unity mip filtering and colour conversion at build time.
             using(var outputColors=new BinaryWriter(File.Create(dest+canopy+".rgba")))
             foreach(var c in KtlRoot.Canopy())
@@ -141,6 +147,7 @@ namespace TileLab
                 string name=$"impostor_tree_{species}_{i}.png";
                 File.Copy(Path.Combine(KtlRoot.Vegetation,name),dest+name,true);
             }
+            KtlRoot.CopyQ10Village(KtlRoot.Vegetation,dest);
         }
     }
 }

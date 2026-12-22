@@ -52,6 +52,7 @@ namespace Game.UI.Navigation
         /// <summary>ADR 0302: EPSG:2180 origin of the current region frame (streaming; 0 without). Set by
         /// <see cref="StartTrip"/>, moved by every <see cref="SwitchRegion"/> (old origin - oldToNew).</summary>
         public double AnchorX, AnchorY;
+        public Vector2? DeliveryDock { get; set; }
         /// <summary>ADR 0302: multi-tile trip (route over several streamed tiles) or null.</summary>
         public NavTrip Trip => m_Trip;
         public bool TripPlanning => m_TripPlanning;
@@ -201,10 +202,10 @@ namespace Game.UI.Navigation
             if (g == null) return false;
             bool hadPin = HasPin && m_Trip == null;
             Vector2 pin = Pin + oldToNew;
+            DeliveryDock += oldToNew;
             AnchorX -= oldToNew.x; AnchorY -= oldToNew.y;
             m_Work.Cancel();
             m_Graph = g;
-            m_NoReturn = default;
             m_StreetT = 0f;
             m_Map = NavMapData.Load(newRegionId);
             m_Planner = new RoutePlanner(g);
@@ -219,6 +220,10 @@ namespace Game.UI.Navigation
             m_Neighbours = System.Array.Empty<NavMapData>();
             InvalidateStatic();
             Sample(0f);
+            // ZC02-C: the no-return warning must not repeat when the tile changes inside the zone -
+            // re-evaluate the state against the edge snapped in the new tile instead of resetting it.
+            if (HasPosition)
+                m_NoReturn.OnRegionSwitch(m_Graph, m_Graph.Snap(Position, 30f, out _, out _, out _));
             string pinNote;
             if (m_Trip != null)
             {

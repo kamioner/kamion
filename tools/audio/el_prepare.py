@@ -241,6 +241,20 @@ def sweep_cell(src: Path, cfg: dict, rpm: int) -> tuple[np.ndarray, dict]:
     return seam_loop(y), info
 
 
+def keep_fx_prompts(man: dict, old: dict) -> None:
+    """Keep the provenance of the fx entries written by el_fx.py (ADR 0142) when this rerun replaces the manifest.
+    GR-O: el_fx writes REGEN-02 sources under the key "<ID> REGEN-02", so besides the exact source_prompt_id
+    every old prompt key starting with "<source_prompt_id> REGEN-02" must be carried over as well."""
+    old_prompts = old.get("prompts", {})
+    for s in old.get("sfx", []):
+        if s.get("group") != "fx":
+            continue
+        pid = s["source_prompt_id"]
+        for key, val in old_prompts.items():
+            if key == pid or key.startswith(pid + " REGEN-02"):
+                man["prompts"][key] = val
+
+
 def main() -> None:
     from el_regen04 import CELLS as R04_CELLS, cut_cell as r04_cut, prompt_entry as r04_prompt  # noqa: N811
     ap = argparse.ArgumentParser()
@@ -389,9 +403,7 @@ def main() -> None:
         old = json.loads(mp.read_text(encoding="utf-8"))
         fx = [s for s in old.get("sfx", []) if s.get("group") == "fx"]
         man["sfx"] += fx
-        for s in fx:
-            if s["source_prompt_id"] in old.get("prompts", {}):
-                man["prompts"][s["source_prompt_id"]] = old["prompts"][s["source_prompt_id"]]
+        keep_fx_prompts(man, old)   # GR-O: also the "<ID> REGEN-02" keys
         if "fx_generator" in old:
             man["fx_generator"] = old["fx_generator"]
     mp.write_text(json.dumps(man, indent=1), encoding="utf-8")

@@ -29,6 +29,25 @@ namespace Game.Tests
             Assert.IsFalse(EdgeClosureRules.PairedCut(east, row, null));
         }
 
+        [Test]
+        public void Dw678RoundaboutKeepsOppositeGraphCutWhenBarrierIsOmitted()
+        {
+            WorldBoundary.Closure[] Read(string tile) =>
+                ((System.Collections.Generic.List<WorldBoundary.Closure>)Builder.GetMethod("PlanRegionClosures")
+                    .Invoke(null, new object[] { tile })).ToArray();
+            var local = Read("dw678-05");
+            int row = Array.FindIndex(local, c => c.seamKey == "w623570402/770827/584388.623");
+            var root = new GameObject();
+            try
+            {
+                var remote = root.AddComponent<WorldBoundary>();
+                Assert.IsFalse(EdgeClosureRules.PairedCut(local, row, remote.Cuts));
+                remote.graphCuts = Read("dw678-06");
+                Assert.IsTrue(EdgeClosureRules.PairedCut(local, row, remote.Cuts));
+            }
+            finally { Object.DestroyImmediate(root); }
+        }
+
         static GameObject Surface(Transform parent, string name, float y)
         {
             var go = new GameObject(name);

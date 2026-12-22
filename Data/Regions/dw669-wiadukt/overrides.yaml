@@ -8,3 +8,57 @@ overrides:
         lower_osm_ways: [537416627, 228641543, 601364225]
         polygon_en: [[-270.87, 155.93], [-247.75, 136.99], [-225.11, 116.54], [-212.86, 104.59],
                      [-234.23, 83.53], [-245.38, 94.43], [-267.50, 114.41], [-289.70, 132.57]]
+  - id: dw669-wiadukt-magazyn-6076046100
+    target: {node: n6076046100}
+    reason: >-
+      WORKING_VALUE 2 m. Przy 3 m generator scala trzy węzły i gubi jezdnię
+      łącznika w646816248 na dojeździe do magazynu etap2-powrot.
+    confidence: low
+    verify: Przejazd z naczepą przez w646816248 w obu wariantach świata po regeneracji.
+    set: {curb_radius: 2.0}
+  - id: dw669-wiadukt-magazyn-6076046101
+    target: {node: n6076046101}
+    reason: >-
+      WORKING_VALUE 2 m. Przy 3 m generator scala trzy węzły i gubi jezdnię
+      łącznika w646816248 na dojeździe do magazynu etap2-powrot.
+    confidence: low
+    verify: Przejazd z naczepą przez w646816248 w obu wariantach świata po regeneracji.
+    set: {curb_radius: 2.0}
+  - id: dw669-wiadukt-magazyn-6076046145
+    target: {node: n6076046145}
+    reason: >-
+      WORKING_VALUE 2 m. Przy 3 m generator scala trzy węzły i gubi jezdnię
+      łącznika w646816248 na dojeździe do magazynu etap2-powrot.
+    confidence: low
+    verify: Przejazd z naczepą przez w646816248 w obu wariantach świata po regeneracji.
+    set: {curb_radius: 2.0}
+  - id: dw669-wiadukt-magazyn-brama
+    kind: open_sliding_gate
+    osm_way: 646816263
+    osm_node: 12625969946
+    # Słupki z końców collision_fence w chunk_4_5 Low, współrzędne EPSG:2180.
+    opening_epsg2180: [[776192.71, 589632.51], [776195.40, 589626.25]]
+    setback_m: 0.35
+    sources: ["OSM way 646816263, node 12625969946", "dw669-wiadukt Low, chunk_4_5"]
+    reason: >-
+      Wjazd do magazynu etap2-powrot. Zamknięte skrzydło przecina przejazd.
+      Pozycja otwarta po południowej stronie i odsunięcie to WORKING_VALUE.
+    confidence: medium
+    verify: Przejazd fizycznego zestawu w obu kierunkach po imporcie regionu.
+
+  - id: wiadukt-palety-open-gate
+    kind: open_sliding_gate
+    osm_way: 220134982
+    osm_node: 2292951686
+    opening_epsg2180: [[775719.32, 589682.24], [775722.92, 589685.71]]
+    setback_m: 0.25
+    sources:
+      - "OSM way 220134982 barrier=fence and node 2292951686 barrier=gate motorcar=yes"
+      - "roads.graph width 5.0 m src=bdot10k on w1486291636 and w220167930"
+      - "GUGiK orthophoto 2024 0.25 m, Data/raw/derived/dw669-wiadukt/ortho_0p25m.tif"
+    reason: >-
+      Oferta dw669-palety wjeżdża na plac doku przez tę bramę. Zamknięty prototyp sliding_gate
+      stoi na osi jezdni (kolizja). Ościeża to przecięcie krawędzi jezdni BDOT 5,0 m z linią płotu OSM.
+      Odsunięcie skrzydła 0,25 m jest WORKING_VALUE, jak przy kuronia3-west-open-gate.
+    confidence: medium
+    verify: "Po przebudowie kafla: brak zamkniętej bramy na osi wjazdu; High clear/overcast."

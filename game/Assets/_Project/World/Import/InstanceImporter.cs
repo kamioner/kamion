@@ -285,6 +285,31 @@ namespace Game.World.Import
             return Arr(Obj(Parse(File.ReadAllText(file))).Get("instances"));
         }
 
+        // Immutable across regions. A changed library or ground extension gets a new asset.
+        internal static Mesh SharedPrototype(string regionDir, Mesh baked)
+        {
+            string root = regionDir.Substring(0, regionDir.LastIndexOf('/'));
+            string folder = root + "/_Shared/Prototypes";
+            if (!AssetDatabase.IsValidFolder(folder))
+            {
+                if (!AssetDatabase.IsValidFolder(root + "/_Shared"))
+                    AssetDatabase.CreateFolder(root, "_Shared");
+                AssetDatabase.CreateFolder(root + "/_Shared", "Prototypes");
+            }
+            string path = $"{folder}/{RegionImporter.MeshKey(baked)}.asset";
+            var existing = AssetDatabase.LoadAssetAtPath<Mesh>(path);
+            if (existing != null)
+            {
+                UnityEngine.Object.DestroyImmediate(baked);
+                return existing;
+            }
+            if (File.Exists(Path.Combine(EditorTools.ProjectRoot, path)))
+                throw new InvalidDataException($"Unreadable shared prototype: {path}");
+            AssetDatabase.CreateAsset(baked, path);
+            if (!AssetDatabase.Contains(baked)) throw new IOException($"Cannot create {path}");
+            return baked;
+        }
+
         public static WorldInstanceSet Build(RegionImporter.Result r, List<string> instanceFiles, out Colliders colliders)
         {
             string art = Path.Combine(EditorTools.RepoRoot, "art-source", "world");
@@ -377,7 +402,7 @@ namespace Game.World.Import
                     var mesh = WorldMeshBake.Compact(meshName, prims, new WorldMeshBake.Options { Uv0 = uv, Uv1 = uv1 });
                     // ADR 0136: tree impostor quad -> tight band polygon around the views' alpha (~1/3 of the fragments).
                     if (impostor) ImpostorTrimBake.Apply(mesh, n, materials[starts[starts.Count - 1]], baseDepth);
-                    AssetDatabase.AddObjectToAsset(mesh, set);
+                    mesh = SharedPrototype(r.Dir, mesh);
                     bytes += WorldMeshBake.GpuBytes(mesh);
                     lods.Add(mesh);
                 }
@@ -432,7 +457,7 @@ namespace Game.World.Import
                 float cullM = vehicleOwner ? WorldInstances.VehicleCullM : Policy(vehicle, 3).Item1.Last();
                 if (protoIndex.TryGetValue(id, out int ci)) return ci;
                 var mesh = WorldMeshBake.Compact(id, cn.Primitives, new WorldMeshBake.Options());
-                AssetDatabase.AddObjectToAsset(mesh, set);
+                mesh = SharedPrototype(r.Dir, mesh);
                 bytes += WorldMeshBake.GpuBytes(mesh);
                 var cp = new WorldInstanceSet.Prototype
                 {
@@ -922,13 +947,8 @@ namespace Game.World.Import
         public static Texture2D ImportTexture(RegionImporter.Result r, string png, bool clamp, bool linear = false)
         {
             string file = Path.GetFileName(png);
-            string dst = $"{r.Dir}/Textures/{file}";
-            string full = Path.Combine(EditorTools.ProjectRoot, dst);
-            if (!File.Exists(full) || !File.ReadAllBytes(full).SequenceEqual(File.ReadAllBytes(png)))
-            {
-                File.Copy(png, full, true);
-                AssetDatabase.ImportAsset(dst, ImportAssetOptions.ForceSynchronousImport);
-            }
+            bool fenceCoverage = Game.Rendering.FenceMeshCoverage.IsFenceMeshTexture(file) && FenceShaderOrNull() != null;
+            string dst = RegionImporter.SharedTexture(r, png, file, $"instance|{clamp}|{linear}|{fenceCoverage}");
             var ti = (TextureImporter)AssetImporter.GetAtPath(dst);
             bool alpha = !linear && (file.StartsWith("leaves_") || file.StartsWith("impostor_") || file.StartsWith("fence_") || file.StartsWith("dock_") || !file.StartsWith("bark_"));
             bool text = file.StartsWith("dock_") || file.Contains("-");   // sign faces (A-7, B-33_30, E-2_*) and dock numbers: legible
@@ -941,7 +961,6 @@ namespace Game.World.Import
             // mean alpha as coverage (sharp wires near, a ~15 % veil far). History: coverage-preserving mips + cutoff drew
             // a white moire lattice at 40 m on Low (review 0179, P11-094); plain mips + cutoff (ADR 0185) lost the mesh
             // from ~10 m (s20 lead, kwadrat-park-gate Low). Without the shader the old moire variant stays.
-            bool fenceCoverage = Game.Rendering.FenceMeshCoverage.IsFenceMeshTexture(file) && FenceShaderOrNull() != null;
             ti.mipMapsPreserveCoverage = Game.Rendering.FenceMeshCoverage.PreserveCoverageMips(file, alpha, fenceCoverage);
             if (fenceCoverage) ti.mipmapFilter = TextureImporterMipFilter.BoxFilter;   // no Kaiser ringing in the alpha
             ti.alphaTestReferenceValue = 0.5f;

@@ -1,0 +1,26 @@
+ID: grok-zw-00-s25__r02
+ZRODLO: artifacts/grok-zw-00-s25/USTALENIA.tsv wiersz 4
+
+== waga ==
+P2
+
+== plik lub kafel ==
+scripts/audit-petla-s25.py; s8-12
+
+== linia lub współrzędne ==
+linie 147-151; turn_restrictions.json relacje 12093916, 12093917, 12093920, 12093921
+
+== usterka ==
+Kontrola zakazów skrętu buduje via jako n+str(via_node). Przy via_node null i via_is_way true powstaje nNone, więc zakaz via-way nigdy nie pasuje do węzła ścieżki. Skrypt tylko drukuje restriction i nie kończy się błędem.
+
+== skutek dla gracza ==
+Na zapisanym przebiegu tam.csv pętla na s8-12 nie używa way 692277649, 179631946 ani 888490241, więc naruszenie tych czterech zakazów na tej ścieżce nie jest wykazane. Gdyby najkrótsza droga weszła w taki manewr, audyt by go nie zgłosił.
+
+== dowód ==
+scripts/audit-petla-s25.py:147-151; Data/Regions/s8-12/turn_restrictions.json:62-72,74-84,105-125; artifacts/codex-petla-tykocin-s25/tam.csv:316-328
+
+== najmniejsza naprawa ==
+Sprawdzać sekwencję from_way, via_ways i to_way na ścieżce; przy trafieniu kończyć audyt kodem różnym od 0.
+
+== pewne/UNVERIFIED ==
+pewne co do luki kontroli; naruszenie na zapisanej ścieżce nie występuje

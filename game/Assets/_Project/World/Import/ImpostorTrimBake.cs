@@ -9,7 +9,7 @@ namespace Game.World.Import
     /// <summary>
     /// ADR 0136: writes the tight impostor polygon (<see cref="ImpostorTrim"/>) into a tree's ".lod2" mesh. Called by
     /// <see cref="InstanceImporter"/> for every tree impostor (survives reimport) and by <see cref="RunBatch"/> for an already
-    /// imported region (rewrites the sub-assets of Instances.asset in place, GUIDs and references unchanged).
+    /// imported region (updates that region's references without changing shared assets).
     /// Batch: Unity -batchmode -executeMethod Game.World.Import.ImpostorTrimBake.RunBatch [-region bialystok-industrial-c]
     /// </summary>
     public static class ImpostorTrimBake
@@ -93,11 +93,20 @@ namespace Game.World.Import
                 if (quad == null) continue;
                 int l = p.lods.Length - 1;
                 var mat = set.materials[p.materialStart[l]];
-                float area = Apply(p.lods[l], quad, mat, p.groundBaseDepth);
-                if (area < 0f) { skipped++; Debug.LogWarning($"[IMPTRIM] {p.name}: unchanged"); continue; }
+                // Never mutate a mesh that another region may still reference.
+                var copy = Object.Instantiate(p.lods[l]);
+                copy.name = p.lods[l].name;
+                float area = Apply(copy, quad, mat, p.groundBaseDepth);
+                if (area < 0f)
+                {
+                    Object.DestroyImmediate(copy);
+                    skipped++;
+                    Debug.LogWarning($"[IMPTRIM] {p.name}: unchanged");
+                    continue;
+                }
+                p.lods[l] = InstanceImporter.SharedPrototype(setPath.Substring(0, setPath.LastIndexOf('/')), copy);
                 done++; sum += area;
                 Debug.Log($"[IMPTRIM] {p.name}.lod2 {p.lods[l].vertexCount} verts, area {area:P0} of the quad ({mat.name})");
-                EditorUtility.SetDirty(p.lods[l]);
             }
             EditorUtility.SetDirty(set);
             AssetDatabase.SaveAssets();

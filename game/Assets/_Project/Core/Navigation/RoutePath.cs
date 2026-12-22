@@ -56,6 +56,10 @@ namespace Game.Core.Navigation
         public float CostSeconds;
         /// <summary>Incremented on every write (consumers redraw / reset their tracking when it changes).</summary>
         public int Version;
+        /// <summary>Incremented when the planned route is replaced (plan / clear / copy). A multi-tile
+        /// <c>NavTrip.Compose</c> bumps <see cref="Version"/> for the tracker but leaves this unchanged unless the
+        /// current leg was re-planned, so the voice does not repeat after a tile switch or when later legs are appended.</summary>
+        public int PlanVersion;
 
         public bool HasRoute => Count >= 2;
         public float Length => Count > 0 ? S[Count - 1] : 0f;
@@ -78,6 +82,7 @@ namespace Game.Core.Navigation
         {
             Count = 0; DirectedCount = 0; ManCount = 0; RestrCount = 0; CostSeconds = 0f; DestinationName = 0;
             Version++;
+            PlanVersion++;
         }
 
         /// <summary>Appends a point (skips duplicates closer than 1 cm); false when full.</summary>
@@ -151,6 +156,7 @@ namespace Game.Core.Navigation
             System.Array.Copy(o.Restr, Restr, o.RestrCount); RestrCount = o.RestrCount;
             Destination = o.Destination; DestinationName = o.DestinationName; CostSeconds = o.CostSeconds;
             Version = System.Math.Max(Version, o.Version) + 1;
+            PlanVersion = System.Math.Max(PlanVersion, o.PlanVersion) + 1;
         }
 
         public static Maneuver Classify(float turnDeg)

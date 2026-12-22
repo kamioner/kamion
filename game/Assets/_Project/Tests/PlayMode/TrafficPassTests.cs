@@ -141,5 +141,39 @@ namespace Game.Tests
             Assert.AreEqual(1, pass.Owner);
             Assert.AreEqual(1, pass.LeftFraction);
         }
+
+        // grok-zc-20: when the car drops to the rig speed (gain <= 0) mid-pass, before its rear
+        // passed the rig's front (missing > 0), catchTime used to be +inf: every clearance check
+        // failed and the maneuver braked on the left lane forever, never releasing the pair.
+        [Test]
+        public void GainLostMidPass_AbortsAndReturnsToTheRightLane()
+        {
+            S8();
+            float front = 20, rigRear = 68, carSpeed = 25; // same start as the Car/Rig properties at t=0
+            const float rigSpeed = 15;
+            PassVehicle CarNow() => new PassVehicle(pass.LeftFraction > 0.5f ? 0 : 1,
+                front - TrafficProfiles.Car.Length, front, carSpeed);
+            PassVehicle RigNow() => new PassVehicle(1, rigRear, rigRear + TrafficProfiles.Truck.Length, rigSpeed);
+            bool Step()
+            {
+                bool accepted = pass.Step(1, CarNow(), RigNow(), default, 400, Dt);
+                front += carSpeed * Dt;
+                rigRear += rigSpeed * Dt;
+                scene.Step();
+                return accepted;
+            }
+
+            while (pass.State != Phase.Passing && scene.Seconds < 14) Assert.IsTrue(Step());
+            Assert.AreEqual(Phase.Passing, pass.State);
+            float missing = rigRear + TrafficProfiles.Truck.Length + TrafficPass.Gap - (front - TrafficProfiles.Car.Length);
+            Assert.Greater(missing, 0, "the car rear has not passed the rig front yet");
+            Assert.GreaterOrEqual(rigRear - front, TrafficPass.Gap, "but there is room to drop back behind the rig");
+            carSpeed = rigSpeed; // gain = 0 from here on
+            for (int i = 0; i < 600 && pass.State != Phase.Idle; i++) Assert.IsTrue(Step());
+            Assert.AreEqual(Phase.Idle, pass.State,
+                "gain <= 0 mid-pass: the return is judged by the finite back horizon, not by +inf catchTime");
+            Assert.IsNull(pass.Owner, "the pair reservation is released");
+            Assert.IsFalse(pass.Brake);
+        }
     }
 }

@@ -157,7 +157,7 @@ namespace Game.UI.Skins
             var job = station.Job(id);
             if (job == null) return null;
             var quote = terms?.Invoke(id);
-            var client = quote?.client ?? job.companyId;
+            var client = DispatchClient.Label(quote?.client, job.companyId);
             var payment = quote?.paymentPln ?? (job.agreedGrosz > 0 ? (decimal?)job.AgreedPln : null);
             var freight = Enum.TryParse<Game.Vehicle.Runtime.CargoPreset>(job.cargoPreset, out var preset)
                 ? Game.Vehicle.Runtime.CargoPresets.DisplayNamePl(preset) : job.cargoPreset;
@@ -213,6 +213,13 @@ namespace Game.UI.Skins
             }
             var choices = view.Q<ScrollView>("choices");
             var confirm = view.Q<Button>("confirm");
+            // Reserve the document height even when the destination or terms wrap.
+            var table = choices.parent;
+            choices.style.flexShrink = 1;
+            choices.style.minHeight = 0;
+            confirm.parent.RegisterCallback<GeometryChangedEvent>(e =>
+                table.style.bottom = table.parent.layout.height - e.newRect.yMin + 12);
+            bool CanAccept() => model.CanConfirm && string.IsNullOrEmpty(activeCargo?.Invoke());
             var termsLabel = new Label { name = "terms" };
             termsLabel.style.width = Length.Percent(99);
             confirm.parent.Insert(confirm.parent.IndexOf(confirm), termsLabel);
@@ -223,12 +230,12 @@ namespace Game.UI.Skins
             }, TrickleDown.TrickleDown);
             confirm.clicked += () =>
             {
-                if (!model.Confirm()) return;
+                if (!CanAccept() || !model.Confirm()) return;
                 confirm.SetEnabled(false);
                 choices.SetEnabled(false);
                 view.Q<Label>("status").text = model.Status;
             };
-            confirm.SetEnabled(model.CanConfirm);
+            confirm.SetEnabled(CanAccept());
             int previewIndex = Array.IndexOf(model.Ids, model.Selected);
             if (model.Ids.Length > 0) Detail(view, Math.Max(0, previewIndex));
             Button selected = null;
@@ -252,7 +259,7 @@ namespace Game.UI.Skins
                     model.Select(id);
                     Detail(view, index);
                     view.Q<Label>("status").text = model.Status;
-                    confirm.SetEnabled(model.CanConfirm);
+                    confirm.SetEnabled(CanAccept());
                 };
             }
             if (model.Ids.Length == 0) choices.Add(new Label("Brak dostępnych kursów"));

@@ -83,6 +83,21 @@ Shader "Kamion/World Surface"
 
         // The lab collider already uses this authored profile (KtlRoot.Grade).
         // Scene render meshes are GPU-only. Apply it in all three passes.
+        // Gradient of the same height blend as KtlScenePosition, including
+        // the derivative of smoothstep inside the transition.
+        float3 KtlSceneNormal(float3 p, float3 n)
+        {
+            if (_KtlGrade.w <= 0 || n.y <= 0) return n;
+            float2 q = p.xz - float2(_KtlGrade.x, -1024.0);
+            float d = max(abs(q.x), abs(q.y));
+            if (d >= _KtlGrade.w) return n;
+            float width = _KtlGrade.w - _KtlGrade.z;
+            float t = saturate((d - _KtlGrade.z) / width);
+            float2 axis = abs(q.x) >= abs(q.y) ? float2(sign(q.x),0) : float2(0,sign(q.y));
+            n.xz = n.xz * (t*t*(3-2*t)) - n.y * (p.y-_KtlGrade.y) * axis * (6*t*(1-t)/width);
+            return normalize(n);
+        }
+
         float3 KtlScenePosition(float3 p)
         {
             if (_KtlGrade.w > 0)
@@ -215,7 +230,13 @@ Shader "Kamion/World Surface"
                 float3 positionWS : TEXCOORD0;
                 half3 normalWS : TEXCOORD1;
                 half fogFactor : TEXCOORD2;
+            #if defined(_FAR_FACADE) && defined(SHADER_API_D3D11) && defined(SHADER_API_MOBILE)
+                // Android preview on D3D11: FXC X8000 with a min-precision interpolator.
+                // Casting masks.a in frag alone does not prevent the invalid bytecode.
+                float4 masks : TEXCOORD3;
+            #else
                 half4 masks : TEXCOORD3;
+            #endif
             #if defined(_ROOF_FELT)
                 float2 roofUV : TEXCOORD6;
             #endif
@@ -238,7 +259,7 @@ Shader "Kamion/World Surface"
                 VertexPositionInputs p = GetVertexPositionInputs(KtlScenePosition(v.positionOS.xyz));
                 o.positionCS = p.positionCS;
                 o.positionWS = p.positionWS;
-                o.normalWS = TransformObjectToWorldNormal(v.normalOS);
+                o.normalWS = TransformObjectToWorldNormal(KtlSceneNormal(v.positionOS.xyz, v.normalOS));
             #if defined(_FAR_FACADE)
                 float farExtra = KamionFarExtraDist(v.positionOS.xz, v.uv1.x);
                 half fogTau = KamionFogTauExtra(p.positionWS, p.positionCS.w, farExtra);
@@ -298,15 +319,17 @@ Shader "Kamion/World Surface"
             #if defined(_FAR_RING_CLIP)
                 if (KamionFarRingHidden(i.positionWS.xz, i.farOwner)) discard;   // ADR 0354
             #if defined(_FAR_FACADE)
-                if (i.masks.a < 0.05h && i.facade.y <= -99.5 && i.facade.x <= 0.005) discard;   // ADR 0351 addendum: wire faded out
+                if (i.masks.a < 0.05 && i.facade.y <= -99.5 && i.facade.x <= 0.005) discard;   // ADR 0351 addendum: wire faded out
             #endif
             #endif
                 half3 n = normalize(i.normalWS);
                 // Independently triangulated LODs have one-sided normal stencils.
                 // Match lighting and the projection plane over one profile interval.
-                if (any(_KtlEdge.xy != 0))
+                float2 ktlLocal = 0;
+                if (_GroundMasks > 0.5 && any(_KtlEdge.xy != 0))
                 {
-                    float d = 1024.0 - dot(TransformWorldToObject(i.positionWS).xz, _KtlEdge.yx);
+                    ktlLocal = TransformWorldToObject(i.positionWS).xz;
+                    float d = 1024.0 - dot(ktlLocal, _KtlEdge.yx);
                     n = normalize(lerp(half3(0,1,0), n, smoothstep(0,4,d)));
                 }
                 float2 uvm = ProjectUV(i.positionWS, n);
@@ -336,7 +359,7 @@ Shader "Kamion/World Surface"
                     // Both renderers project detail and macro in world metres above.
                     if (any(_KtlEdge.xy != 0))
                     {
-                        float2 localM = TransformWorldToObject(i.positionWS).xz + 1024.0;
+                        float2 localM = ktlLocal + 1024.0;
                         float2 axis = abs(_KtlEdge.xy);
                         float2 uv = float2((dot(localM,axis)*0.25+0.5)/513.0,0.5);
                         half4 row = SAMPLE_TEXTURE2D_LOD(_KtlMasks, sampler_KtlMasks, uv, 0);
@@ -528,7 +551,7 @@ Shader "Kamion/World Surface"
                 UNITY_SETUP_INSTANCE_ID(v);
                 V o;
                 float3 pw = TransformObjectToWorld(KtlScenePosition(v.positionOS.xyz));
-                float3 nw = TransformObjectToWorldNormal(v.normalOS);
+                float3 nw = TransformObjectToWorldNormal(KtlSceneNormal(v.positionOS.xyz, v.normalOS));
             #if _CASTING_PUNCTUAL_LIGHT_SHADOW
                 float3 ld = normalize(_LightPosition - pw);
             #else

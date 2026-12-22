@@ -37,6 +37,9 @@ from __future__ import annotations
 
 import json
 import math
+from contextlib import contextmanager
+from contextvars import ContextVar
+from functools import lru_cache
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -372,20 +375,50 @@ def plain_network(graph: dict, origin, overrides: list) -> Nw.Network:
     return net
 
 
+@lru_cache(maxsize=2048)
+def _region_bbox(contents):
+    reg = yaml.safe_load(contents)
+    return _bbox(reg) if reg and "bbox" in reg else None
+
+
+_snapshot = ContextVar("region_bounds", default=None)
+
+
+def _bounds(regions, exclude=None):
+    for d in sorted(p for p in regions.iterdir() if p.is_dir() and p.name != exclude):
+        path = d / "region.yaml"
+        if path.exists() and (d / "roads.graph.json").exists():
+            bbox = _region_bbox(path.read_text(encoding="utf-8"))
+            if bbox is not None:
+                yield d.name, bbox
+
+
+@contextmanager
+def region_snapshot(regions):
+    """Reuse sorted bounds during a batch with immutable region inputs."""
+    token = _snapshot.set((regions, dict(_bounds(regions))))
+    try:
+        yield
+    finally:
+        _snapshot.reset(token)
+
+
 def neighbours(region_id: str, regions: Path | None = None) -> list[tuple[str, dict]]:
     """[(neighbour id, shared edge)] of the tiles in Data/Regions that share an edge with this one."""
     regions = regions or REGIONS
-    own = yaml.safe_load((regions / region_id / "region.yaml").read_text(encoding="utf-8"))
+    snapshot = _snapshot.get()
+    if snapshot and snapshot[0] == regions and region_id in snapshot[1]:
+        own = snapshot[1][region_id]
+        candidates = snapshot[1].items()
+    else:
+        own = _bbox(yaml.safe_load((regions / region_id / "region.yaml").read_text(encoding="utf-8")))
+        candidates = _bounds(regions, region_id)
     out = []
-    for d in sorted(p for p in regions.iterdir() if p.is_dir() and p.name != region_id):
-        if not ((d / "region.yaml").exists() and (d / "roads.graph.json").exists()):
-            continue
-        reg = yaml.safe_load((d / "region.yaml").read_text(encoding="utf-8"))
-        if not reg or "bbox" not in reg:
-            continue
-        se = shared_edge(_bbox(own), _bbox(reg))
-        if se:
-            out.append((d.name, se))
+    for name, bbox in candidates:
+        if name != region_id:
+            se = shared_edge(own, bbox)
+            if se:
+                out.append((name, se))
     return out
 
 

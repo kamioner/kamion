@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 
 import shapely
@@ -103,6 +104,18 @@ def sheet_files(rows: list[dict]) -> list[dict]:
              **{k: r[k] for k in keep if k in r}} for r in rows]
 
 
+def effective_nmt_pin(region_id: str) -> str | None:
+    """Authored `nmt_year` pin, or the sole existing NMT manifest year so existing tiles keep their survey."""
+    pin = regions.source_pins(region_id).get("nmt_year")
+    if pin is not None:
+        return str(pin)
+    pat = re.compile(rf"^gugik-nmt-(\d{{4}})-{re.escape(region_id)}\.json$")
+    years = sorted({m.group(1) for p in MANIFEST_DIR.glob(f"gugik-nmt-*-{region_id}.json") if (m := pat.match(p.name))})
+    if len(years) == 1:
+        return years[0]
+    return None
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--region", required=True)
@@ -122,12 +135,12 @@ def main() -> None:
     idx = load_or_query_index(region, a.refresh_index)
     P = idx["products"]
 
-    # 2. NMT 1 m, EVRF2007 (ADR 0209: an authored per-region pin `nmt_year` keeps the survey year of a neighbour tile,
-    # so the shared seam column comes from the same sheets and both terrains meet exactly)
-    pin = regions.source_pins(region.id).get("nmt_year")
+    # 2. NMT 1 m, EVRF2007 (ADR 0209/0212: authored `nmt_year` or sole existing manifest year keeps the survey
+    # year of existing tiles; new unpinned regions group by `akt_rok` so multi-day campaigns are not skipped)
+    pin = effective_nmt_pin(region.id)
     nmt = pick_latest(P["NMT"], bb, lambda r: r.get("char_przestrz") == "1.00 m"
                       and r.get("format", "").startswith("ARC/INFO") and r.get("uklad_h") == "PL-EVRF2007-NH"
-                      and (pin is None or r.get("akt_rok") == str(pin)), key="akt_rok" if pin else "akt_data")
+                      and (pin is None or r.get("akt_rok") == str(pin)), key="akt_rok")
     if not nmt:
         sys.exit("no NMT 1 m series fully covers the tile")
     yr = nmt[0]["akt_rok"]

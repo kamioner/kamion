@@ -45,3 +45,64 @@ overrides:
     sources: [GUGiK-ortofoto-2025, OSM-w259815362]
     confidence: WORKING_VALUE
     verify: Ciągłość kostki i dojść do pomnika po imporcie fali 21.
+  - id: grajewo-dk65-zjazd-serwisowy
+    target: {edge: "w267333127:1848576221-2650425390"}
+    set: {turn_lanes: "through|none|right"}
+    reason: Przy n2650425390 jest tylko zjazd w prawo. Lewoskręt na w245292913 jest dalej, na n1848576255 za w260448132.
+    sources: [OSM-w259610510, OSM-w260448132, OSM-w245292913]
+    confidence: WORKING_VALUE
+  - id: grajewo-dk65-przesuniete-wloty
+    target: {edge: "w1162758542:1846170914-1846170836"}
+    set: {turn_lanes: "left|through"}
+    reason: Na n1846170836 odchodzi w lewo w173859475. Wlot z prawej w2665072731 jest za odcinkiem w1162758541.
+    sources: [OSM-w173859475, OSM-w1162758541, OSM-w260908345]
+    confidence: WORKING_VALUE
+  - id: grajewo-dk65-zmiany-przekroju
+    target: {osm_way: [1162758542, 1162758543, 1162758545, 1162758540, 1162758538, 1162758534, 1162758535, 1162758536, 1162758532, 1162758530, 1162758529, 1162758528]}
+    set: {lanes_follow_width: true}
+    reason: Przy wygładzeniu szerokości na przejściach 2/3 pasy stały rozstaw wyprowadza skrajny pas na pobocze. Zachowaj liczbę pasów i prowadź ich granice według lokalnej szerokości asfaltu.
+    sources: [roads.graph.json, road_consistency_qa]
+  - id: grajewo-luk-13061825215
+    target: {node: n13061825215}
+    set: {curb_radius: 12}
+    reason: Poszerzenie wlotu na łuku w celu zachowania przejazdu między przesuniętymi osiami dróg. Promień projektowy do weryfikacji.
+    sources: [OSM-n13061825215, road_consistency_qa]
+    confidence: WORKING_VALUE
+  - id: grajewo-luk-13308140364
+    target: {node: n13308140364}
+    set: {curb_radius: 16}
+    reason: Poszerzenie wlotu na łuku w celu zachowania przejazdu między przesuniętymi osiami dróg. Promień projektowy do weryfikacji.
+    sources: [OSM-n13308140364, road_consistency_qa]
+    confidence: WORKING_VALUE
+  - id: grajewo-luk-1846170585
+    target: {node: n1846170585}
+    set: {curb_radius: 28}
+    reason: Poszerzenie wlotu na łuku w celu zachowania przejazdu między przesuniętymi osiami dróg. Promień projektowy do weryfikacji.
+    sources: [OSM-n1846170585, road_consistency_qa]
+    confidence: WORKING_VALUE
+  - id: grajewo-luk-2657767955
+    target: {node: n2657767955}
+    set: {curb_radius: 16}
+    reason: Poszerzenie wlotu na łuku w celu zachowania przejazdu między przesuniętymi osiami dróg. Promień projektowy do weryfikacji.
+    sources: [OSM-n2657767955, road_consistency_qa]
+    confidence: WORKING_VALUE
+  - id: grajewo-dk65-wlot-13061825218
+    target: {edge: "w174136676:2525159721-13061825218"}
+    set:
+      lane_edges: [0.25, 3.5, 6.75]
+      width: [[0, 7], [0.65, 9.5], [1, 9.5]]
+    reason: Rozszerzenie asfaltu po prawej przed skrętem na w245292910. Zachowane dwa pasy i kierunki skrętów.
+    sources: [OSM-w174136676, road_consistency_qa]
+    confidence: WORKING_VALUE
+  - id: grajewo-dk65-wylot-13061825218
+    target: {edge: "w245292910:13061825218-2727974749"}
+    set:
+      lane_edges: [0.25, 3.5]
+      width: [[0, 6], [0.3, 6], [1, 3.75]]
+    reason: Kontynuacja poszerzenia przy prawym krawężniku za skrętem z w174136676. Powrót do jednego pasa z opaską.
+    sources: [OSM-w245292910, road_consistency_qa]
+    confidence: WORKING_VALUE
+  - id: grajewo-place-krawedzie
+    kind: yard_batter
+    sources: ["osm:way/261433204:0", "osm:way/1034573920:0", "osm:way/889058552:0"]
+    reason: Utrzymaj nachylenie skarpy na krótkich bokach placów i zamknij narożniki pierścieni. W terrain_walls_qa przed poprawką trzy uskoki 0,308–0,348 m.

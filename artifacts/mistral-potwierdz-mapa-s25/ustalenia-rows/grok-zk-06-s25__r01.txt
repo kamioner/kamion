@@ -1,0 +1,26 @@
+ID: grok-zk-06-s25__r01
+ZRODLO: artifacts/grok-zk-06-s25/USTALENIA.tsv wiersz 3
+
+== waga ==
+P2
+
+== plik_lub_kafel ==
+bialystok-pieczurki / roads.graph.json
+
+== linia_lub_wspolrzedne ==
+781627.01/594700.21; node 3025386351; way 29315391
+
+== usterka ==
+Węzeł na Jana Brzechwy ma maxspeed=40, source:maxspeed=zone, traffic_sign=maxspeed, direction=forward. Way 29315391 nie ma maxspeed. Krawędź grafu ma maxspeed=50 src default.
+
+== skutek_dla_gracza ==
+Na krótkim wylocie z ronda Tarasiewicza na północ limit odcinka zostaje 50 zamiast strefy 40. Sąsiednie Wyspiańskiego i Moniuszki mają już 40 z way.
+
+== dowod ==
+punkty.csv wiersz 112; drogi.csv wiersz 4 bez maxspeed; ponowny odczyt krawędzi w29315391:299848974-322526491 maxspeed 50 default, odległość węzła od osi 0 m. streetscape_qa B-33_40=2 przy trzech węzłach maxspeed=40.
+
+== najmniejsza_naprawa ==
+Zapisać maxspeed=40 na way 29315391 od węzła 3025386351 w kierunku forward albo na całym krótkim odcinku strefy.
+
+== pewnosc ==
+pewne

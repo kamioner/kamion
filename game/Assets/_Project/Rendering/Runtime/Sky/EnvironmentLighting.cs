@@ -32,6 +32,10 @@ namespace Game.Rendering
         public float ClockHourOf(LightingPreset p) => p != null && duskClockHour >= 0f && p.name == "LP_Dusk" ? duskClockHour : (p != null ? p.clockHour : 12f);
 
         double? m_SessionMinutes;
+        // Scene.name marshals a new string. Clear-cloud Push runs every frame (ADR 0332).
+        bool m_CloudSceneCached;
+        int m_CloudSceneHandle;
+        string m_CloudVariantSceneName;
 
         /// <summary>Supply local simulation minutes (including fractions). Null restores fixed preset QA.</summary>
         public void SetOfficeSessionMinutes(double? minutes)
@@ -47,6 +51,23 @@ namespace Game.Rendering
         public static float WhiteBalanceOverride = -1f;
         public SkyModel Model { get; private set; }
         public LightingPreset Active => presets != null && presets.Length > 0 ? presets[Mathf.Clamp(activeIndex, 0, presets.Length - 1)] : null;
+
+        /// <summary>Canonical scene name for photographic clear-cloud variants. Cached by scene handle: Unity
+        /// <c>Scene.name</c> allocates a new string on every read, and <see cref="WorldAtmosphere.Push"/> runs before every frame.</summary>
+        internal string CloudVariantSceneName
+        {
+            get
+            {
+                var scene = gameObject.scene;
+                if (!m_CloudSceneCached || scene.handle != m_CloudSceneHandle)
+                {
+                    m_CloudSceneCached = true;
+                    m_CloudSceneHandle = scene.handle;
+                    m_CloudVariantSceneName = PhotographicClouds.CanonicalSceneName(scene.IsValid() ? scene.name : string.Empty);
+                }
+                return m_CloudVariantSceneName;
+            }
+        }
 
         Cubemap m_Reflection;
         // Look grading (D23): a runtime-only global volume with this preset's colour adjustments; never saved, so the

@@ -45,6 +45,15 @@ namespace Game.Core.Navigation
         public byte[] EdgeClass = Array.Empty<byte>(), EdgeFlags = Array.Empty<byte>();
         public ushort[] EdgeName = Array.Empty<ushort>();
         /// <summary>Speed limit [km/h], 0 = unknown.</summary>
+        byte[] directedLimits = Array.Empty<byte>();
+
+        public byte SpeedLimit(int directed)
+        {
+            if (directedLimits.Length > 0 && directedLimits[directed] != 0) return directedLimits[directed];
+            int e = directed >> 1;
+            return EdgeMaxSpeedOsm[e] ? EdgeMaxSpeed[e] : (byte)0;
+        }
+
         public byte[] EdgeMaxSpeed = Array.Empty<byte>();
         /// <summary>True when the limit is tagged in OSM (false: pipeline default, UNVERIFIED - not shown as a sign).</summary>
         public bool[] EdgeMaxSpeedOsm = Array.Empty<bool>();
@@ -233,7 +242,7 @@ namespace Game.Core.Navigation
             using var r = new BinaryReader(ms, Encoding.UTF8);
             if (r.ReadByte() != 'K' || r.ReadByte() != 'R' || r.ReadByte() != 'T' || r.ReadByte() != 'G') throw new FormatException("not a KRTG file");
             int version = r.ReadUInt16();
-            if (version < 1 || version > 3) throw new FormatException("KRTG version " + version + " unsupported");
+            if (version < 1 || version > 4) throw new FormatException("KRTG version " + version + " unsupported");
             var g = new RouteGraph();
             g.Version = version;
             int nNames = r.ReadUInt16();
@@ -246,6 +255,7 @@ namespace Game.Core.Navigation
 
             int nE = (int)r.ReadUInt32();
             g.EdgeFrom = new int[nE]; g.EdgeTo = new int[nE]; g.EdgeLength = new float[nE]; g.EdgeClass = new byte[nE];
+            if (version >= 4) g.directedLimits = new byte[2 * nE];
             g.EdgeFlags = new byte[nE]; g.EdgeName = new ushort[nE]; g.EdgeMaxSpeed = new byte[nE]; g.EdgeMaxSpeedOsm = new bool[nE];
             g.EdgeMaxWeightC = new ushort[nE]; g.EdgeMaxAxleLoadC = new ushort[nE];
             g.EdgeMaxHeightCm = new ushort[nE]; g.EdgeMaxLengthCm = new ushort[nE];
@@ -265,6 +275,11 @@ namespace Game.Core.Navigation
                 {
                     g.EdgeMaxWeightC[i] = r.ReadUInt16(); g.EdgeMaxAxleLoadC[i] = r.ReadUInt16();
                     g.EdgeMaxHeightCm[i] = r.ReadUInt16(); g.EdgeMaxLengthCm[i] = r.ReadUInt16();
+                }
+                if (version >= 4)
+                {
+                    g.directedLimits[2 * i] = r.ReadByte();
+                    g.directedLimits[2 * i + 1] = r.ReadByte();
                 }
                 if (n < 2) throw new FormatException("edge with < 2 points");
                 g.EdgeStart[i] = pts.Count;

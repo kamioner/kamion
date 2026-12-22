@@ -916,7 +916,7 @@ namespace Game.Editor.VisualQA
                             g.DisableKeyword(kw);
                             mats[mi] = g; any = true; n++;
                         }
-                        if (any) r.sharedMaterials = mats;
+                        if (any) { s_DiagMatRestore.Add((r, r.sharedMaterials)); r.sharedMaterials = mats; }
                     }
                     Debug.Log($"[QA] diag keyword {kw} off on {n} material slots");
                     continue;

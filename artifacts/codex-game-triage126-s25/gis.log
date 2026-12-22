@@ -15,3 +15,21 @@ Pełna komenda dla lidera:
 C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 
 Zadanie wyłącznie dokumentacyjne (docs/owner/BACKLOG-S121.md + 15 kart + sciezki.txt + zlecenia). Żadne pliki GIS/świata/kodu C#/ProjectSettings nie zostały zmienione.
+
+# GIS budget — przebieg częściowy (codex-game-triage126-s25, runda 2: S122 / B-10301-10315)
+
+Data: 2026-12-19
+Zebrane testy (--collect-only, 4 pliki budżetowe): 77 tests collected in 1.76s
+
+Wykonane podzbiory przez C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd:
+- tests/gis/test_budget_0221.py -k "not frame_budget" -> 6 passed, 1 deselected in 1.02s
+- tests/gis/test_hero_bridge.py -k "not osowiec and not suprasl and not biezenstwa" -> 12 passed, 3 deselected in 2.20s
+- tests/gis/test_world_v31.py -k "not house_roof and not forest_bakes and not frame_budget and not lod1_wall" -> 15 passed, 6 deselected in 1.38s
+- tests/gis/test_typology_0238.py -k "not region and not triangle_budget and not authored and not float_noise" -> 24 passed, 10 deselected in 13.82s
+
+Razem uruchomione: 57/77 passed, 0 failed.
+Pozostałe 20 testów (odznaczonych przez -k): UNVERIFIED (nieuruchamiane z powodu limitu WaitMsBeforeAsync=10 s i zasady nieuruchamiania długich zadań w tle w Antigravity/Neon).
+Pełna komenda dla lidera:
+C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+Zadanie wyłącznie dokumentacyjne (docs/owner/BACKLOG-S122.md + 15 kart + sciezki.txt + zlecenia). Żadne pliki GIS/świata/kodu C#/ProjectSettings nie zostały zmienione.

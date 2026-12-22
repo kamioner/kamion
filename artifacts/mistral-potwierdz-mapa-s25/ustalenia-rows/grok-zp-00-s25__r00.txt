@@ -1,0 +1,26 @@
+ID: grok-zp-00-s25__r00
+ZRODLO: artifacts/grok-zp-00-s25/USTALENIA.tsv wiersz 2
+
+== waga ==
+P1
+
+== plik_lub_kafel ==
+podlaskie-059-089
+
+== linia_lub_wspolrzedne ==
+693764.78, 572940.99
+
+== usterka ==
+W grafie i w OSM 261108 brak dróg publicznych, które BDOT10k powiatu 1415 prowadzi jako droga zbiorcza, lokalna i główna.
+
+== skutek_dla_gracza ==
+Zabudowa przy tych osiach nie ma jezdni w świecie; dojazd drogą publiczną nie istnieje.
+
+== dowod ==
+BDOT OT_SKJZ_L 24F8711E-FA2D-5B41-E053-CA2BA8C09F3A: droga zbiorcza, szer. 5,3 m, 435,7 m w kaflu, środek 377 m od najbliższego highway OSM. Jedenaście odcinków SKJZ ma środek >50 m od OSM. 23 domy jednorodzinne leżą 12–14 m od osi BDOT i >50 m od dowolnego highway OSM, np. bdot:24F8711B-7EC1-5B41-E053-CA2BA8C09F3A (694061.4, 572873.4): 12,2 m od BDOT i 465 m od OSM. Graf: motorway, motorway_link, secondary, service. Ways publiczne obecne w OSM są w grafie. Szew E z 060-089: 10 węzłów, 0,000 m.
+
+== najmniejsza_naprawa ==
+Wprowadzić osie tych dróg z BDOT do grafu albo uzupełnić OSM i przebudować kafel.
+
+== pewnosc ==
+pewne

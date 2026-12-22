@@ -242,3 +242,70 @@ def test_evidence_cli_reports_apk_identity(tmp_path, case):
     for sha256, results in expected:
         line, = [line for line in markdown.splitlines() if line.startswith(f"- `{name}`, SHA-256: `{sha256 or 'unknown'}`")]
         assert all(f"`{path}`" in line for path in results)
+
+
+def test_evidence_apk_info_unreadable_result_warns(tmp_path):
+    """GR-L: an unreadable gate3-result*.json used to be skipped silently; now it warns and FAILs the identity."""
+    ge = load("gate3_evidence")
+    (tmp_path / "gate3-result-ok.json").write_text(json.dumps({
+        "apkFile": "kamion-0.1.0-e3671b4309-high.apk", "apkSha256": "ab" * 32}), encoding="utf-8")
+    (tmp_path / "gate3-result-bad.json").write_text("{not json", encoding="utf-8")
+    info = ge.discover_apk_info(tmp_path, None, tmp_path)
+    assert info["unreadable_results"] == ["gate3-result-bad.json"]
+    assert any("gate3-result-bad.json" in w and "unreadable" in w for w in info["warnings"])
+    check = ge.apk_identity_check(info)
+    assert check["verdict"] == "FAIL"
+    assert check["unreadable_results"] == ["gate3-result-bad.json"]
+
+
+@pytest.mark.parametrize("content", ["{not json", "[1, 2]", '"text"'], ids=["broken", "not-object", "string"])
+def test_evidence_apk_info_unreadable_variants(tmp_path, content):
+    ge = load("gate3_evidence")
+    (tmp_path / "gate3-result-x.json").write_text(content, encoding="utf-8")
+    info = ge.discover_apk_info(tmp_path, None, tmp_path)
+    assert info["unreadable_results"] == ["gate3-result-x.json"]
+    assert ge.apk_identity_check(info)["verdict"] == "FAIL"
+
+
+def test_evidence_apk_info_readable_still_passes(tmp_path):
+    ge = load("gate3_evidence")
+    (tmp_path / "gate3-result-ok.json").write_text(json.dumps({
+        "apkFile": "kamion-0.1.0-e3671b4309-high.apk", "apkSha256": "ab" * 32}), encoding="utf-8")
+    info = ge.discover_apk_info(tmp_path, None, tmp_path)
+    assert info["unreadable_results"] == []
+    assert ge.apk_identity_check(info)["verdict"] == "PASS"
+
+
+@pytest.mark.usefixtures("valid_audit")
+def test_evidence_cli_fails_on_unreadable_result(tmp_path):
+    """GR-L end-to-end: a corrupt gate3-result*.json makes the report FAIL phone_apk_identity."""
+    from PIL import Image
+
+    name = "kamion-0.1.0-e3671b4309-high.apk"
+    phone = tmp_path / "phone"
+    phone.mkdir()
+    (phone / "gate3-result.json").write_text(json.dumps({"apkFile": name, "apkSha256": "ab" * 32}), encoding="utf-8")
+    (phone / "gate3-result-corrupt.json").write_text("{oops", encoding="utf-8")
+    Image.new("RGB", (4, 4), (120, 120, 120)).save(phone / "route-a.png")
+
+    region = tmp_path / "Data/Regions/test"
+    region.mkdir(parents=True)
+    (region / "gate3_cameras.json").write_text('{"cameras": [{"id": "route-a"}]}', encoding="utf-8")
+    for lighting in ("clear", "overcast"):
+        render = tmp_path / "renders" / f"High-{lighting}"
+        render.mkdir(parents=True)
+        Image.new("RGB", (4, 4), "gray" if lighting == "clear" else "silver").save(render / "route-a.png")
+
+    cli = subprocess.run(
+        [sys.executable, "-B", str(REPO / "scripts/gate3_evidence.py"), "--repo", str(tmp_path),
+         "--out", str(tmp_path), "--phone-dir", str(phone), "--region", "test",
+         "--tiers", "High", "--lightings", "clear,overcast"],
+        capture_output=True, text=True, check=False,
+    )
+    assert cli.returncode == 1, cli.stderr
+    assert "gate3-result-corrupt.json" in cli.stderr
+    report = json.loads((tmp_path / "gate3-evidence.json").read_text(encoding="utf-8"))
+    assert report["overall"] == "FAIL"
+    identity = report["checks"]["phone_apk_identity"]
+    assert identity["verdict"] == "FAIL"
+    assert identity["unreadable_results"] == ["gate3-result-corrupt.json"]

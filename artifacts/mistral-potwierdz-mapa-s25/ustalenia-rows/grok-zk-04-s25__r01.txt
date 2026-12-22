@@ -1,0 +1,26 @@
+ID: grok-zk-04-s25__r01
+ZRODLO: artifacts/grok-zk-04-s25/USTALENIA.tsv wiersz 3
+
+== waga ==
+P1
+
+== plik_lub_kafel ==
+bialystok-kleeberga / roads.graph.json
+
+== linia_lub_wspolrzedne ==
+774903.773/595433.893 way 25899483; 774383.929/595744.944 way 209323341 Wenus; 773077.077/595212.423 way 222465092; 773205.443/595218.636 way 222473271; 774403.641/595828.217 way 228844711; 773707.389/595215.39 way 238031744; 774383.929/595744.944 way 285117709; 773151.763/595245.838 way 309096737; 773233.471/595296.246 way 309108931; 774205.07/595404.062 way 594729601 Ikara; 774187.447/597018.079 way 707108030; 774585.988/596475.93 way 707108079; 773674.403/595922.237 way 779329172
+
+== usterka ==
+Trzynaście way OSM ma highway=living_street i nie ma maxspeed. Graf zapisuje na każdej krawędzi maxspeed=50 src default. W projekcie built_up.legal_speed dla living_street wynosi 20.
+
+== skutek_dla_gracza ==
+Dane odcinka w strefie zamieszkania niosą 50 zamiast 20. Znak B-33 pomija wartość 50, a w streetscape_qa nie ma D-40. HUD trasy startowej zostaje 70, bo te way nie są limitem tej trasy.
+
+== dowod ==
+PBF: te 13 way mają highway=living_street i brak maxspeed. Drugi odczyt grafu: każda krawędź tych way ma highway living_street osm i maxspeed 50 default. Dwa inne living_street w kaflu (1253329675, 242987886) mają w PBF maxspeed=20. built_up.py SPEED_LIVING=20 i legal_speed używa 20, gdy src=default. furniture.py nie stawia B-33 przy v=50. streetscape_qa: brak napisu D-40.
+
+== najmniejsza_naprawa ==
+Zapisać maxspeed=20 z highway=living_street na tych way i ustawić znak strefy zamieszkania.
+
+== pewnosc ==
+pewne

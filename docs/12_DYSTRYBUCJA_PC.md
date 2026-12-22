@@ -210,6 +210,11 @@ trzy pola logiczne na `true`:
   Jeśli płatny lub technicznie ograniczony kanał blokuje ten dostęp, udostępnij ten sam ZIP osobno bez opłaty
   i podaj adres w notach wydania.
 
+- `audioReviewed` (audyt Astry pkt 3) po przeglądzie praw do banku głosu GPS **tej wersji** — domyślnie
+  niezatwierdzone: brak pola lub `false` blokuje `--release` kodem 3. Pole `audioBankSha256` musi zgadzać się
+  z SHA-256 pliku `game/Assets/_Project/Audio/Voice/gps_manifest.json` (wernik banku generowany przy każdym
+  buildzie). Kompletność banku na trasach zaakceptowanych ofert pilnuje `tests/audio/test_gps_voice_routes.py`.
+
 Sprawdź `--release --odbl-review <plik.json> --dry-run`, po czym usuń `--dry-run`, aby zapisać paczkę.
 Odbiór dotyczy tych dwóch hashy. Brak migawki, niezgodne hashe, brak oferty w zbudowanym ekranie lub brak
 pełnego odbioru blokują `--release`. Starsze buildy bez migawki można nadal pakować dla testerów.

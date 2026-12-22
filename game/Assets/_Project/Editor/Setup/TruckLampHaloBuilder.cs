@@ -155,15 +155,23 @@ namespace Game.Editor.Setup
             return m;
         }
 
-        /// <summary>Adds a "LampHalo" child (identity transform) to every LOD0 renderer whose mesh has red rear emitters.
-        /// Returns the number of halo quads.</summary>
+        /// <summary>Adds a "LampHalo" child (identity transform) to every LOD0 renderer whose mesh has halo emitters.
+        /// Returns the number of halo quads. Call <see cref="RegisterInLods"/> after building contact shadows so the
+        /// padded halo bounds do not affect footprint measurements while LODGroup still culls the halo with the vehicle.</summary>
         public static int Attach(IEnumerable<Renderer> lod0, string meshDir, Material mat, string prefix,
-            out TruckLights.RearEmitter[] rearEmitters)
+            out TruckLights.RearEmitter[] rearEmitters) =>
+            Attach(lod0, meshDir, mat, prefix, out rearEmitters, out _);
+
+        /// <summary>Same as <see cref="Attach(IEnumerable{Renderer}, string, Material, string, out TruckLights.RearEmitter[])"/>,
+        /// also returning the created "LampHalo" renderers so the caller can register them in the vehicle LOD lists.</summary>
+        public static int Attach(IEnumerable<Renderer> lod0, string meshDir, Material mat, string prefix,
+            out TruckLights.RearEmitter[] rearEmitters, out Renderer[] haloRenderers)
         {
             Directory.CreateDirectory(Path.Combine(EditorTools.ProjectRoot, meshDir));
             int quads = 0;
             var groups = new HashSet<int>(HaloGroups);
             var emitters = new List<TruckLights.RearEmitter>();
+            var created = new List<Renderer>();
             foreach (var r in lod0)
             {
                 var mf = r != null ? r.GetComponent<MeshFilter>() : null;
@@ -193,12 +201,28 @@ namespace Game.Editor.Setup
                 mr.lightProbeUsage = LightProbeUsage.Off;
                 mr.reflectionProbeUsage = ReflectionProbeUsage.Off;
                 mr.allowOcclusionWhenDynamic = false;
+                created.Add(mr);
                 quads += cs.Count;
                 foreach (var c in cs)
                     Debug.Log($"[LAMP_HALO] {prefix} {r.name} group {c.group} centre {c.centre:F3} normal {c.normal:F2} area {c.area * 1e4f:F1} cm2");
             }
             rearEmitters = emitters.ToArray();
+            haloRenderers = created.ToArray();
             return quads;
+        }
+
+        /// <summary>Adds halo renderers to every exterior LOD list (LOD0..LOD2) without duplicates or nulls so they stay
+        /// active on Medium/Low tiers (ADR 0297) and are disabled by LODGroup together with the vehicle at cull (ZC05-A).</summary>
+        public static void RegisterInLods(IList<Renderer>[] lodLists, IEnumerable<Renderer> haloRenderers)
+        {
+            if (lodLists == null || haloRenderers == null) return;
+            foreach (var halo in haloRenderers)
+            {
+                if (halo == null) continue;
+                foreach (var list in lodLists)
+                    if (list != null && !list.Contains(halo))
+                        list.Add(halo);
+            }
         }
     }
 }

@@ -52,7 +52,7 @@ namespace Game.Tests
             Physics.SyncTransforms();
             truck.Model.InitParking(true);
             truck.Input = new DriverInput { ParkingBrake = true };
-            path = Path.Combine(Application.temporaryCachePath, Guid.NewGuid() + ".bin");
+            path = Path.Combine(Path.GetTempPath(), Guid.NewGuid() + ".bin");
 
             ledger = new DeliveryLedger(path);
             offers = new OfferAcceptance(ledger, 100m);
@@ -157,6 +157,19 @@ namespace Game.Tests
             Assert.IsNull(settlement.Confirm("A", dock, Box, 0, 12));
             Assert.AreEqual(100m, ledger.Read().Balance);
             Assert.AreEqual(id, adapter.LoadedId);
+        }
+
+        [Test]
+        public void MovingAfterPaymentDefersReleaseWithoutSecondPayment()
+        {
+            Assert.IsNull(settlement.Confirm("A", dock, Box, 0, 30, _ => trailer.Body.angularVelocity = Vector3.up));
+            Assert.AreEqual(id, adapter.LoadedId);
+            Assert.AreEqual(142.75m, ledger.Read().Balance);
+            trailer.Body.angularVelocity = Vector3.zero;
+            var receipt = settlement.Confirm("A", dock, Box, 0, 40, _ => Assert.Fail()).Value;
+            Assert.AreEqual(42.75m, receipt.Entry.Payment);
+            Assert.AreEqual(Guid.Empty, adapter.LoadedId);
+            Assert.AreEqual(142.75m, ledger.Read().Balance);
         }
 
         [Test]

@@ -1,0 +1,26 @@
+ID: grok-zw-07-s25__r02
+ZRODLO: artifacts/grok-zw-07-s25/USTALENIA.tsv wiersz 4
+
+== waga ==
+P2
+
+== plik lub kafel ==
+tools/blender/truck/fit_render.py
+
+== linia lub współrzędne ==
+78-85
+
+== usterka ==
+Po imporcie FBX woła Mesh.materials.clear() i dokłada glinę według nazw slotów, bez przywrócenia material_index ścian.
+
+== skutek dla gracza ==
+Render dopasowania kabiny do nadwozia gubi podział lakier/tworzywo; szczelina albo zły slot przy szybie może nie być widoczny na kontroli przed wydaniem.
+
+== dowód ==
+fit_render.py:78-85 komentarz „keep the paint / trim split”; manifest CAB_Body_LOD0 materials zaczyna się od MI_Ext_Trim; interior/a6_export.py:391-393 i exterior/a6_export.py:749-751: w Blenderze 4.x clear kasuje material_index; README truck-A6-exterior pkt 4 opisuje ten sam błąd w eksporcie; AGENT-RULES: nigdy Mesh.materials.clear().
+
+== najmniejsza naprawa ==
+Zapisać indeksy ścian przed clear i przywrócić po ponownym dopięciu slotów, jak w a6_export.
+
+== pewne/UNVERIFIED ==
+pewne
