@@ -9698,3 +9698,6 @@ Następny krok: git diff main...0089e6de647e -- tools/worldgen/streetscape/plots
 
 helium-dzialki-szybkosc-s25 — STRtree zachowuje kolejność i bajty 120/400 działek, GIS 91/91, osobny pomiar 1000 obiektów
 Następny krok: git diff --check ae704b3deb6f
+
+codex-b163-s25 — Porządek na końcu pliku regresji ustawień
+Następny krok: git diff --check ae704b3deb6f
