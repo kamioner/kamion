@@ -1,3 +1,8 @@
+## mistral-grot-strzalki-s25 · P0-G1: grot strzałek P-8 przy long=True
+
+- Potwierdzone samodzielnie (repro `arrows_before.md` + `arrows_before.png` w `artifacts/mistral-grot-strzalki-s25/`): `arrow_glyph(['left'|'right'|'slight_*'|'left;right'], long=True)` zwraca wielokąt BEZ grotu bocznego — pole 0,669 m² zamiast 1,115 m², `gw=0,99 m` zamiast 2,373 m; przyczyna: ramię i grot stykają się tylko krawędzią na czubku ramienia, `union_all().buffer(0)` daje MultiPolygon, a `max(geoms, key=area)` cicho ucina grot (13/13 strzałek long z raportu helium). Przy `through` w zestawie unia scala się tylko przez przypadek (zapis floating-point).
+- NASTĘPNY KROK: fix w `tools/worldgen/roads/markings.py` — ramię zaczyna się 0,2 m wewnątrz trzonu, podstawa grotu 0,25 m wewnątrz ramienia (zasięg grotu bez zmian), potem PNG "po" + test wszystkich kombinacji.
+
 ## helium-przeglad-szerokosci2-s25 · Drugi przegląd `mistral-szerokosc-poprawki-s25` — TYLKO ODCZYT
 
 - Werdykt: **POPRAWIĆ** (nie scalać w obecnej formie; konflikt scalania tylko w `STATUS.md`, 0 zmian w `roads/` i `qa/` od merge-base `5ddc0d09bf`).
