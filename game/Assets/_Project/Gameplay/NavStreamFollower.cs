@@ -289,7 +289,7 @@ namespace Game.Gameplay
                 bool paid = m_Restoring.Current == DeliveryFlow.Stage.Unloaded ||
                     m_Restoring.Current == DeliveryFlow.Stage.Abandoned;
                 int tile = ws.Graph.IndexOf(m_Point.regionId);
-                if (CoupledTrailerId() == null || (!paid && ws.FrameOf(tile) == null))
+                if (CoupledTrailerId() == null || (!paid && !ws.PrepareResume(m_Point)))
                 {
                     if (Time.unscaledTime < m_WaitUntil) return;
                     if (!paid && ws.FrameOf(tile) == null && !string.IsNullOrEmpty(m_Point.regionId))

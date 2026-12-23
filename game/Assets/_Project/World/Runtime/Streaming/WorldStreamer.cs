@@ -1688,6 +1688,8 @@ namespace Game.World.Streaming
         }
 
         /// <summary>World-space start route of a resident tile (null when the tile is not resident or has none).</summary>
+        public bool PrepareResume(DriveCheckpoint point) => FrameOf(Graph.IndexOf(point.regionId)) != null;
+
         public WorldRoute RouteOf(string regionId)
         {
             int i = Graph != null ? Graph.IndexOf(regionId) : -1;
