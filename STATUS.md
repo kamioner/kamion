@@ -9605,3 +9605,4 @@ S25 p27 overcast 246 PLN, wyjazd i przyjęcie etap2-tam, plan 10901 m, postój n
 S25 p30 zlecenie tam, zapis w dw678-03 3/6, 5077 m. Dalej: & ./artifacts/codex-wyplata-player-s25/run-player.ps1 p31 profile30 etap2-tam dw678-03 clear 0
 S25 p31: trafienie Closure_19_secondary. Poprawka obu końców krawędzi i HUD placu. EditMode 3/3. Dalej: & ./artifacts/codex-wyplata-player-s25/import.ps1 4 4
 DW678-04 po imporcie zawiera oba klucze w556063115. Podpowiedź dla przeciwnego kierunku precyzuje nawrót i cofanie. Dalej: pwsh scripts/build-windows.ps1 -RegionsFile Data/build_regions.etap2-trasa.json
+S25 p32 po poprawce przekroczono ostatnią granicę. p34 potwierdzenie rozładunku 246 → 497 PLN, p35 restart 497. Dalej: & ./artifacts/codex-wyplata-player-s25/latest.ps1 p36 profile36 etap2-tam dw678-03 clear 0
