@@ -173,19 +173,18 @@ namespace Game.Gameplay
                     dx = delta.x;
                     dz = delta.y;
                     distance = delta.magnitude;
-                    correction = "Ustaw ciągnik wzdłuż linii GPS";
+                    correction = NavText.AlignTractor;
                 }
             }
             if (positioned && result == UnloadGate.Result.OutsideEnvelope && distance > dock.Length / 2)
-                correction = "Cofnij do rampy";
+                correction = NavText.BackToDock;
             int hour = ClockHour(dx, dz, truck.Body.rotation * Vector3.forward);
             int metres = (int)Math.Round(distance);
             if (hint != null && hour == lastHour && metres == lastMetres && correction == lastCorrection) return;
             lastHour = hour;
             lastMetres = metres;
             lastCorrection = correction;
-            Present(false, setup ? NavText.ReverseStartHint(hour, metres, correction) :
-                NavText.DockHint(gateId, hour, metres, correction));
+            Present(false, NavText.DockHint(gateId, hour, metres, correction, setup));
         }
 
         // WORKING_VALUE: guidance only. The unload gate always uses the actual trailer envelope.

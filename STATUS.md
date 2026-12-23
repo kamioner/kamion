@@ -9668,3 +9668,6 @@ Sprawdzono cztery actual0.csv, początki układów regionów i kadry DrivingLab 
 
 ### codex-podejscie-rampa-s25 · 2
 Cztery pozycje, linia orientacji i napis, 90/90 EditMode. Dalej po przygotowaniu sondy pod slotem unity: `pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinCaptureTests -BuildTarget Win64`.
+
+### codex-podejscie-rampa-s25 · 3
+Doprecyzowano kierunek przodem do flagi. PNG PlayMode i visual-qa High obejrzane, sonda w artefaktach. Dalej pod slotem heavy: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

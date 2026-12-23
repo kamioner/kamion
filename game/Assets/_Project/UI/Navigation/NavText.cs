@@ -38,18 +38,18 @@ namespace Game.UI.Navigation
         public const string AttachCargo = "Podłącz naczepę z ładunkiem tego kursu.";
         public const string PaidStop = "Zapłacono. Zatrzymaj zestaw z podłączoną naczepą.";
 
-        // Clock bearing relative to the cab. The distance is between the two envelope centres.
-        public static string DockHint(string gateId, int hour, int metres, string correction)
+        public const string ReverseStart = "Start cofania";
+        public const string AlignTractor = "Ustaw ciągnik na linii przodem do flagi";
+        public const string BackToDock = "Cofnij do rampy";
+
+        // Clock bearing relative to the cab. Use tractor distance for setup and envelope centres for docking.
+        public static string DockHint(string gateId, int hour, int metres, string correction, bool setup = false)
         {
-            string target = gateId == "se-dock-07" ? "Rampa 07" : DockTarget;
+            string target = setup ? ReverseStart : gateId == "se-dock-07" ? "Rampa 07" : DockTarget;
             string instruction = correction ?? DockApproach;
             return metres == 0 ? $"{target} · {instruction}" :
                 $"{target} · godz. {hour} · {metres} m · {instruction}";
         }
-
-        public static string ReverseStartHint(int hour, int metres, string instruction) =>
-            metres == 0 ? $"Start cofania · {instruction}" :
-                $"Start cofania · godz. {hour} · {metres} m · {instruction}";
 
         public const string Arrived = "Cel osiągnięty";
         public const string OffRoute = "Poza trasą";
