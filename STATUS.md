@@ -9668,3 +9668,6 @@ Dalej pod slotem unity: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Wi
 
 S25 szew — EditMode bez referencji do UI, test czyta pola trips z zasobu przez JsonUtility bez zmiany asmdef.
 Dalej pod slotem unity: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter ResumeSeam
+
+S25 szew — przed 0/7, po 7/7 i cały filtr 67/67. StreamingPolicy żąda sąsiada przed SetPose, bez zmiany pozycji startowej. Obejrzano DrivingLab High clear/overcast przed.
+Dalej pod slotem heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py

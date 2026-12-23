@@ -99,8 +99,11 @@ namespace Game.Gameplay
             m_Plan = null;
         }
 
+        WorldStreamer m_ResumeStream;
+
         void OnDisable()
         {
+            if (m_ResumeStream != null) m_ResumeStream.CancelResume();
             ClearPlan();
             m_Selected = null;
         }
@@ -230,6 +233,8 @@ namespace Game.Gameplay
 
         void ResumeError(System.Exception error, string hint = null)
         {
+            if (m_ResumeStream != null) m_ResumeStream.CancelResume();
+            m_ResumeStream = null;
             m_Restoring = null;
             m_ResumeError = string.IsNullOrEmpty(hint)
                 ? "Nie można kontynuować kursu. Sprawdź zapis firmy i zestaw."
@@ -289,6 +294,7 @@ namespace Game.Gameplay
                 bool paid = m_Restoring.Current == DeliveryFlow.Stage.Unloaded ||
                     m_Restoring.Current == DeliveryFlow.Stage.Abandoned;
                 int tile = ws.Graph.IndexOf(m_Point.regionId);
+                if (!paid) m_ResumeStream = ws;
                 if (CoupledTrailerId() == null || (!paid && !ws.PrepareResume(m_Point)))
                 {
                     if (Time.unscaledTime < m_WaitUntil) return;
@@ -302,6 +308,7 @@ namespace Game.Gameplay
                 }
                 if (!paid && nav.regionId != m_Point.regionId && !Switch(ws, ws.Graph.IndexOf(nav.regionId), tile))
                     throw new System.IO.InvalidDataException("Nie można przełączyć GPS.");
+                m_ResumeStream = null;
                 m_Resume.Restore(ws, m_Point, m_Restoring, m_Binding);
                 // Replay consumes sequence 0 (Coupled) and 1 (DockReached).
                 // Observe resets TrailerPickup's counter for this newly bound flow.

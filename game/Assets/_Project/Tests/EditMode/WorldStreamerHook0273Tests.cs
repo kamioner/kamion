@@ -154,6 +154,10 @@ namespace Game.Tests
             stream.enabled = false;
             Assert.IsTrue(barrier.activeInHierarchy);
             Assert.IsFalse(stream.PrepareResume(point), "SetPose allowed with live closure");
+            var commands = new StreamCommand[graph.Count];
+            Assert.AreEqual(1, stream.Policy.Decide(root.anchorX, root.anchorY, 0, 0, commands));
+            Assert.AreEqual(other, commands[0].tile, "request neighbour even at distant spawn");
+            Assert.IsFalse(stream.PrepareResume(point));
             stream.Policy.SetState(other, TileState.Activating);
             Assert.IsFalse(stream.PrepareResume(point));
             stream.AdoptVisualQaTile(TileRoot(graph.Tiles[other]));

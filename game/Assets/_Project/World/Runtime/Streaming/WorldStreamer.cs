@@ -1687,9 +1687,36 @@ namespace Game.World.Streaming
             return t.root != null && Policy.StateOf(tile) == TileState.Ready ? t.root.transform : null;
         }
 
-        /// <summary>World-space start route of a resident tile (null when the tile is not resident or has none).</summary>
-        public bool PrepareResume(DriveCheckpoint point) => FrameOf(Graph.IndexOf(point.regionId)) != null;
+        // The spawn can be far from the checkpoint. Request its neighbourhood through the
+        // normal budgeted loader, without moving the real vehicle or changing Policy.Current.
+        // Ready and RefreshEdgesAround run synchronously before control returns to gameplay.
+        public bool PrepareResume(DriveCheckpoint point)
+        {
+            CancelResume();
+            int tile = Graph.IndexOf(point.regionId);
+            if (tile < 0 || Policy.IsUnavailable(tile)) return false;
+            Policy.ResumeTiles[tile] = true;
+            bool ready = FrameOf(tile) != null;
+            foreach (int i in Graph.Neighbors[tile])
+            {
+                if (Policy.IsUnavailable(i)) continue;
+                // Use the existing streaming safety margin for the closure setback and rig ends.
+                double distance = Graph.SegmentDistanceTo(i, point.tractor.east, point.tractor.north,
+                    point.trailer.east, point.trailer.north);
+                if (distance > settings.marginM) continue;
+                Policy.ResumeTiles[i] = true;
+                ready &= FrameOf(i) != null;
+            }
+            if (ready) CancelResume();
+            return ready;
+        }
 
+        public void CancelResume()
+        {
+            if (Policy != null) System.Array.Clear(Policy.ResumeTiles, 0, Policy.ResumeTiles.Length);
+        }
+
+        /// <summary>World-space start route of a resident tile (null when the tile is not resident or has none).</summary>
         public WorldRoute RouteOf(string regionId)
         {
             int i = Graph != null ? Graph.IndexOf(regionId) : -1;
