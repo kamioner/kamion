@@ -86,3 +86,5 @@ Stan przed od 10:54 czasu lokalnego. GB dziesiętne, rozmiary logiczne. Pominię
 - mistral-grot-strzalki-s25 — 6305951701 B
 - mistral-status-znaczniki-s25 — 6300807807 B
 Gałęzie zachowano. Dowody z dwóch zleceń porównano z artifacts, z mistral-status-znaczniki-s25 skopiowano do zabezpieczone/ w katalogu raportu i porównano SHA-256. Dla kopii zasobów sprawdzono nazwy i długości.
+## Osierocone katalogi
+Nie usunięto żadnego. codex-game-triage126-s25 ma exit=0, lecz nie jest przodkiem main. tile-bialystok-dojlidy-gorne-s25 chroniony. grok-odczyt, grok-przeglad-tekstury-s25 i mistral-gps-lekko-lewo-s25 są zarejestrowane bez gałęzi.
