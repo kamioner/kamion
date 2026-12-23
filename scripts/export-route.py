@@ -66,11 +66,11 @@ def main() -> int:
     path_edges = [(g[u][v]["id"], u, v) for u, v in zip(path, path[1:])]
     R, eid_pt, _, length = lane_route(net, path_edges, node_xy, a.step)
 
+    import roadgraph
+
     def _ms(ei):
-        try:
-            return float(edges[ei]["attrs"].get("maxspeed", {}).get("v"))
-        except (TypeError, ValueError):
-            return 0.0
+        # truck route limit: maxspeed:hgv when tagged (S8: 120 general, 80 for the truck), else maxspeed
+        return float(roadgraph.truck_maxspeed(edges[ei]["attrs"]))
     spd_pt = [_ms(ei) for ei in eid_pt]
     s = [length]
     out = {

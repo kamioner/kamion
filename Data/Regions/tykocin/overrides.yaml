@@ -406,3 +406,9 @@ overrides:
       - 'Data/raw/refs/tykocin-rynek-commons/manifest.jsonl (cs153250600, cs202183436, cs202183366, cs152250554)'
     confidence: medium
     verify: visual-qa High clear + overcast + night on look_tykocin_rynek_n, look_tykocin_plaza_se, look_tykocin_czarniecki
+
+  - id: tykocin-priority-site-s25
+    kind: priority_site
+    near_en: [715.57, -217.47]
+    exclude: true
+    reason: "Parking stalls along the approach, local ortho_0p25m.tif (WORKING_VALUE)"

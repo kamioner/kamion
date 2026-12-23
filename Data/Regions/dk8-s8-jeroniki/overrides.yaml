@@ -132,3 +132,10 @@ overrides:
     confidence: "WORKING_VALUE (continuity datum from GLB/NMT)"
     verify: "seam_z.py bialystok-porosly:dk8-s8-jeroniki --ways 1178791374; inspect grades and clearance"
     set: {z: 130.592, seam_z_lock: true}
+
+  - id: dk8-s8-jeroniki-priority-site-s25
+    kind: priority_site
+    source: "osm:node/8267572947"
+    near_en: [854.71, 678.74]
+    extra_m: 0.8
+    reason: "Set back from the widened asphalt edge, local ortho_0p25m.tif (WORKING_VALUE)"

@@ -53,6 +53,10 @@ POINT_KEYS = {
     "door": {"loading_dock"},
     "amenity": {"fuel", "loading_dock"},
     "railway": {"level_crossing", "crossing"},
+    # restriction nodes on a way (ADR 0164): hgv=no etc. govern the way forward - roadgraph.build propagates
+    # them onto the edges. None = any value.
+    "hgv": {"no", "destination", "delivery"},
+    "maxgvweightrating:hgv": None,
 }
 CACHE_DIR = REPO_ROOT / "Data" / "raw" / "derived"
 
@@ -65,7 +69,10 @@ def _in_bbox(lon: float, lat: float, bbox=None) -> bool:
 # Bump when selection rules (including POINT_KEYS and AREA_KEYS_LANDUSE),
 # geometry handling or output fields change for any layer. Road/building
 # tag lists and bbox already have their own cache key components.
-PARSE_VERSION = 2
+# v3: merged codex sign keys (traffic_sign/direction/maxspeed) with hgv restriction nodes; B1 fix
+# (`vals is None` now means key-present). v2 caches are stale on both sides (codex fields vs broken
+# hgv=None flood) — helium-przeglad-znaki-s25 B2.
+PARSE_VERSION = 3
 
 
 def _parse(pbf: Path, bbox=None) -> dict[str, list[dict]]:
@@ -77,14 +84,19 @@ def _parse(pbf: Path, bbox=None) -> dict[str, list[dict]]:
           .with_locations()
           .with_areas(osmium.filter.KeyFilter("landuse", "building"))
           .with_filter(osmium.filter.KeyFilter("highway", "landuse", "building", "door",
-                                               "amenity", "railway", "traffic_sign")))
+                                               "amenity", "railway", "traffic_sign",
+                                               "hgv", "maxgvweightrating:hgv")))
     for obj in fp:
         if obj.is_node():
             loc = obj.location
             if not loc.valid() or not _in_bbox(loc.lon, loc.lat, bbox):
                 continue
             t = obj.tags
-            hit = [k for k, vals in POINT_KEYS.items() if t.get(k) in vals]
+            # vals is None means "key present with any value" (e.g. maxgvweightrating:hgv) — NOT
+            # "every node"; the old `vals is None or ...` matched every KeyFilter-passing node and
+            # injected 12 202 junk points (helium-przeglad-znaki-s25 B1).
+            hit = [k for k, vals in POINT_KEYS.items()
+                   if (k in t if vals is None else t.get(k) in vals)]
             if t.get("traffic_sign") == "maxspeed" or "B-33" in (t.get("traffic_sign") or ""):
                 hit.append("traffic_sign")
             if not hit:
@@ -93,7 +105,10 @@ def _parse(pbf: Path, bbox=None) -> dict[str, list[dict]]:
                 "osm_id": obj.id, "kind": f"{hit[0]}={t.get(hit[0])}",
                 **{k: t.get(k) for k in ("highway", "door", "amenity", "railway", "name", "ref",
                                          "crossing", "traffic_signals", "traffic_sign", "direction",
-                                         "traffic_sign:direction", "maxspeed")},
+                                         "traffic_sign:direction", "maxspeed",
+                                         # restriction-node tags kept for roadgraph.build propagation
+                                         "hgv", "maxgvweightrating:hgv", "maxgvweightrating:hgv:conditional",
+                                         "maxweight", "maxheight", "goods", "access", "side")},
                 "geometry": shapely.Point(loc.lon, loc.lat),
             })
         elif obj.is_way():

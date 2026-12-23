@@ -9548,3 +9548,27 @@ Następny krok — git diff main codex-petla-odbior3-s25 -- Data/Regions/dw669-w
 - Znalezione: (1) konstruktor `TileGraph` był O(N²) (`0,468 → 14,126 ms`, 30,2× wolniej) — naprawione lokalnym `Dictionary<string, int>` (`14,126 → 0,722 ms`, 19,6× szybciej) + `TileGraphScaleTests.cs` (`spawn-runner`: 63/63 → 65/65 PASS); (2) w dziedzicznym `-farRing off` (domyślnie wyłączony, ADR 0354) `FarSectorMayShow` ukryje 24 sektory (na `d67`: `dk65-05/06` E); (3) `CargoCatalogValidator.cs` brak na `HEAD` i `mistral-graf-101-117-s25` (UNVERIFIED); (4) `WYNIKI.md` mistrala mówi „92 korytarze”, faktycznie jest **104**.
 - Testy: `scripts/test-offline.ps1` → `controls-runner` 25/25 PASS, `nav-runner` 219/220 (1 pre-existing `NavTruckLimitsTests.Parse_V1AndV2_BackwardCompatible`); `test_tile_graph_0235.py` na `HEAD` → 6 failed, 14 passed (`podlaskie-101-117`). Raport: `artifacts/helium-graf-786-s25/WYNIKI.md`.
 - Następny krok: `git merge --no-ff mistral-graf-101-117-s25; git merge --no-ff helium-graf-786-s25` (bez pusha; potem opcjonalnie EditMode w Unity).
+
+## codex-znaki-pobocze-s25 · baza źródeł i testów helium 41534f38d5 bez merge
+Dalej: rg 'osm_signs|junction_signs' tools/worldgen
+
+WIP: wspólny wybór pobocza w stage, trójkąty road/bridge, tarcze i wyspy, kontrola po korektach.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/priority_sites_s25.py
+
+WIP: QA z GLB High, Maczka n3145340766 odtworzony w obu obrysach. Dodany odstęp przed samym węzłem OSM.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/priority_sites_s25.py
+
+WIP: pierwsze 37 kafli 70→0 kolizji z drogą. Obejrzano orto 4+12. Jawne korekty w 3 overrides.yaml.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/priority_sites_s25.py tykocin dw669-starosielce dk8-s8-jeroniki
+
+WIP: objęto modele gate3, parking blokuje oba źródła. 37 kafli 799→739, kolizje 71→0, dodatkowo Knyszyn 41→36. Obejrzano końcową planszę.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+WIP: 119 passed (656,74 s), w tym cztery budżety i 5 nowych regresji.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/priority_sites_s25.py bialystok-industrial-c
+
+WIP: zachowano samodzielny D-1, Industrial-C ponownie 18→8, testy modeli i pobocza 41 passed.
+Dalej: git diff --stat 9f5d160f1d
+
+Wyniki 45937691fd: raport w artifacts/codex-znaki-pobocze-s25/WYNIKI.md, 739 słupków, 0 kolizji na 37 kaflach. Bez Unity, pełnego buildu i merge.
+Lider: Get-Content artifacts/codex-znaki-pobocze-s25/przebudowa.txt
