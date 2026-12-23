@@ -9668,3 +9668,6 @@ Dalej: Get-Content artifacts/codex-waskie-miejsca-s25/survey.json
 
 WIP codex-waskie-miejsca-s25 — OSM PBF i 12 plansz, 4 korekty do walidacji na 3 kaflach.
 Dalej: git diff HEAD~1 HEAD -- Data/Regions
+
+WIP codex-waskie-miejsca-s25 — po filtrze grafu 128 nowych, odrzucono Kolejową (off-reach). Pozostały 2 korekty, 70 urwanych pasów przed i po, 77 PASS.
+Dalej: Get-Content artifacts/codex-waskie-miejsca-s25/mesh.log

@@ -95,5 +95,113 @@ def survey(previous):
     (OUT / "survey.json").write_text(json.dumps(data, indent=2), encoding="utf-8")
 
 
+
+def compare(tile, after):
+    """Compare entire tile meshes, including unchanged roads and the outer 5 m."""
+    import hashlib
+    from unittest.mock import patch
+
+    import shapely
+    from roads import consistency
+
+    root = ROOT / tile
+    overrides = pipeline.load_overrides(tile)
+    selected = [o["target"]["edge"] for o in overrides if o["id"].startswith("narrow-s25-")]
+    assert selected
+    if after == "before":
+        overrides = [o for o in overrides if not o["id"].startswith("narrow-s25-")]
+    with patch.object(pipeline, "load_overrides", return_value=overrides):
+        world = pipeline.build(tile, collision=False)
+    report = consistency.check(world, [], tile, pipeline)
+    src = read(root / "generated/streetscape_sources.json")
+    objects = {
+        "building": [(b["id"], b["geometry"]) for b in read(root / "buildings.geojson")["features"]],
+        "fence": [(str(b["osm_way"]), b["geometry"]) for b in src["osm"]["ways"]
+                  if b.get("tags", {}).get("barrier") == "fence"],
+    }
+    triangles = np.concatenate([p.V[p.T] for p in world.buf.parts
+                                if p.layer in ("road", "bridge", "paved") and len(p.T)
+                                and p.mat in consistency.CARRIAGEWAY])
+    xy = triangles[:, :, :2] + np.array(world.origin)
+    polys = shapely.polygons(xy)
+    tree = shapely.STRtree(polys[shapely.area(polys) > .0001])
+    result = {kind: sorted({key for key, geo in items if len(tree.query(
+        shapely.geometry.shape(geo), predicate="intersects"))}) for kind, items in objects.items()}
+    graph = read(root / "roads.graph.json")
+    lo, hi = np.array(graph["bbox"]).reshape(2, 2)
+    border = triangles[np.any((xy <= lo+5) | (xy >= hi-5), axis=(1, 2))]
+    result["border"] = [len(border), hashlib.sha256(np.sort(
+        border.reshape(len(border), -1).copy().view("V"+str(border[0].nbytes)).ravel()).tobytes()).hexdigest()]
+    result["blind"] = [c for c in report["cases"] if c["kind"] == "lane_blind_end"]
+    result["width"] = {k: world.net.sections[k].width for k in selected}
+    result["obstacle_distance"] = {}
+    for edge in graph["edges"]:
+        k = edge["id"]
+        if k not in selected:
+            continue
+        line = LineString(edge["geometry"])
+        result["obstacle_distance"][k] = {
+            kind: min((line.distance(shapely.geometry.shape(g)) for _, g in items), default=None)
+            for kind, items in objects.items()}
+    print(tile, after, {k: len(result[k]) for k in ("building", "fence", "blind")},
+          result["width"], result["border"], flush=True)
+    (OUT / f"{tile}-{after}.json").write_text(json.dumps(result, indent=2))
+    return result
+
+
+
+def verify(before, after):
+    for key in ("building", "fence", "blind", "border"):
+        if before[key] != after[key]:
+            raise ValueError(f"Changed network evidence: {key}")
+    for edge, width in after["width"].items():
+        if not before["width"][edge] < width <= 6.5:
+            raise ValueError(f"Unexpected width for {edge}: {width}")
+        # WORKING_VALUE: at least 1 m beyond the nominal half width.
+        for kind, distance in after["obstacle_distance"][edge].items():
+            if distance is not None and distance < width/2 + 1:
+                raise ValueError(f"{edge} too close to {kind}")
+
+
+def navigation():
+    from navgraph import build_route_graph as nav
+
+    rows = read(OUT / "survey.json")
+    mask = (nav.F_NO_TRUCK | nav.F_RESTRICTED | nav.F_HGV_DESTINATION |
+            nav.F_HGV_TIMED | nav.F_OFF_REACH)
+    for tile in sorted({r["tile"] for r in rows}):
+        graph = nav.load_graph(tile)
+        root = ROOT / tile
+        turns = read(root / "turn_restrictions.json")["restrictions"]
+        table = nav.build(graph, nav.read_origin(str(root)), turns,
+                          closed_edges=nav.load_closed_edges(tile, graph))
+        # Recompute reachability on the unrestricted subgraph as well as respecting
+        # the game's original off-reach flags. This does not simulate turn sequences.
+        limits = ("maxweight_c", "maxaxleload_c", "maxheight_cm", "maxlength_cm")
+        edges = {e["id"]: e for e in table["edges"]}
+        usable = [e.copy() for e in edges.values()
+                  if not e["flags"] & mask and not any(e[k] for k in limits)]
+        nav.mark_reachability(dict(table, edges=usable))
+        reachable = {e["id"] for e in usable if not e["flags"] & nav.F_OFF_REACH}
+        for row in rows:
+            if row["tile"] != tile:
+                continue
+            edge = edges.get(row["edge"])
+            row["flags"] = edge["flags"] if edge else None
+            row["eligible"] = row["edge"] in reachable
+    (OUT / "navigation.json").write_text(json.dumps(rows, indent=2))
+    print("New eligible", sum(r["eligible"] for r in rows if not r["previous"]))
+    print("Rejected", [(r["id"], r["flags"]) for r in rows if not r["eligible"]])
+
+
 if __name__ == "__main__":
-    survey(Path(sys.argv[1]))
+    OUT.mkdir(parents=True, exist_ok=True)
+    mode = sys.argv[1]
+    if mode in ("--compare", "--verify"):
+        for tile in ("dw669-wiadukt", "bialystok-knyszynska"):
+            verify(*(compare(tile, state) if mode == "--compare" else
+                     read(OUT / f"{tile}-{state}.json") for state in ("before", "after")))
+    elif mode == "--navigation":
+        navigation()
+    else:
+        survey(Path(mode))
