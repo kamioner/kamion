@@ -157,3 +157,4 @@ Wolne przed pomiarem w GB dziesiętnych — C 80,836 / D 82,737 / E 75,500. Rozm
 - Usunięto przez rmwt.ps1 po dry run i is-ancestor main — D:\kamion-wt\codex-licencje-build13-s25, 6303526180 B.
 - Usunięto przez rmwt.ps1 po dry run i is-ancestor main — D:\kamion-wt\helium-przeglad-szersze-drogi-s25, 6300965700 B.
 Gałęzie zachowane. Lokalny STATUS z helium skopiowany obok raportu lidera jako helium-przeglad-szersze-drogi-s25-STATUS.md.
+Osierocone — 0 usuniętych. codex-game-triage126-s25 (exit=0, niescalona gałąź) i chroniony tile-bialystok-dojlidy-gorne-s25 pozostają. Zablokowane detached HEAD są zarejestrowane.
