@@ -83,3 +83,6 @@ Błędy odczytu: 2. Duże logi: 0.
 - 6647832879 B C:\kamion-wt\codex-zapis-kursu-unity-s25 • exit, is-ancestor main, DryRun, rmwt, kopie lokalnych zmian w lokalne/codex-zapis-kursu-unity-s25 (SHA-256).
 - 6296202076 B C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\mistral-stare-galezie-s25 • exit, is-ancestor main, DryRun, rmwt, kopie lokalnych zmian w lokalne/mistral-stare-galezie-s25 (SHA-256).
 - 11188607756 B E:\kamion-wt\codex-ktl-q9-wydajnosc-s25 • exit, is-ancestor main, DryRun, rmwt, kopie lokalnych zmian w lokalne/codex-ktl-q9-wydajnosc-s25 (SHA-256).
+## Pozostałości
+- 4959669390 B E:\kamion-wt\codex-dziury-naprawa-s25 • usunięto katalog bez .git i bez linków oraz jego alias. exit=0, wynik 08c63ef904 w main (cf15b299dc). Kopia QA poza Library i _Generated w lokalne/codex-dziury-naprawa-s25 • 202 plików, SHA-256.
+- Zachowano codex-game-triage126-s25 (483346342 B, niescalony) i chroniony tile-bialystok-dojlidy-gorne-s25.
