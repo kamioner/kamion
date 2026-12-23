@@ -34,7 +34,7 @@ Dla nowej sesji (dowolny model lub konto). Sekcja „Stan teraz” jest aktualiz
 - Konto Codex: `artifacts/lead-s25/codex-home.txt` (teraz ula.chrzwska, `C:\Users\matma\.codex`). Test po awarii: `codex exec -m gpt-6.2-sol --skip-git-repo-check "ok"`. Logowanie robi właściciel.
 
 ## Stan teraz (23.12.2026, 12:10, prowadzi lider s26)
-**15:20, PRIORYTET WŁAŚCICIELA: szersze drogi dla TIR-a.** Zlecenia mistral-waskie-drogi-pomiar i codex-szersze-drogi; po nich przebudowa kafli tras. Komplet budowany teraz ma stare szerokości. E ok. 69 GB.
+**15:20, PRIORYTET WŁAŚCICIELA: szersze drogi dla TIR-a.** Pomiar gotowy (artifacts/mistral-waskie-drogi-pomiar-s25, gałęzi nie scalać), poprawka codex-szersze-drogi pierwsza w kolejce; po nich przebudowa kafli tras. Komplet budowany teraz ma stare szerokości. E ok. 69 GB.
 **15:00:** oba kursy etapu 2 od nowej gry na jednym profilu: 0 → 246 → 497 PLN, z zapisami i restartami (p42–p47), na starych kaflach; wyplata-player robi testy końcowe, potem przegląd i ręczne scalenie.
 **14:30:** etap2-powrot ze startu w strefie odbioru do 246 PLN i restartu przy rampie przeszedł (p42–p44), etap2-tam w toku; kafle 31 z 31 zbudowane, trwają testy i szwy; E 52 GB.
 **14:05:** kafle 30 z 31 (Industrial-C w toku), ale zbudowane bez poprawki _drop_collinear_tris, dw669-wiadukt trzeba zbudować z main; nowy player jedzie kurs od zera; E 53 GB.
