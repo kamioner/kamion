@@ -33,7 +33,7 @@ Dla nowej sesji (dowolny model lub konto). Sekcja „Stan teraz” jest aktualiz
 - Konto Codex: `artifacts/lead-s25/codex-home.txt` (teraz ula.chrzwska, `C:\Users\matma\.codex`). Test po awarii: `codex exec -m gpt-6.2-sol --skip-git-repo-check "ok"`. Logowanie robi właściciel.
 
 ## Stan teraz (23.12.2026, 08:22)
-**Codex stoi: limit wydatków na obu kontach.** Przerwane, do wznowienia przez dopisanie do queue.txt: codex-wyplata-player-s25, codex-main-unity2-s25, codex-start-kursu-s25, codex-ktl-profile-drog-s25, codex-ktl-q16-zimny-start-s25. Ich worktree zostawić. Działa tylko Mistral, Helium ma 2% do 26.12.
+**Codex działa od 08:47 (konto ula).** Przerwane o 08:13 zlecenia wznowione: wyplata-player (zestaw utknął na krawężniku 250 m przed celem), start-kursu, main-unity2, ktl-profile-drog, ktl-q16-zimny-start. Helium ma 2% do 26.12.
 
 **Cel najbliższy: pełny kurs do wypłaty w playerze Win64.**
 - Pierwsza wypłata 246 PLN była w PlayMode, od zapisu na ostatnim kaflu, sterownikiem testowym. Player: jeszcze nie.
