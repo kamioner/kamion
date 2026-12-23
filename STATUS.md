@@ -9569,3 +9569,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 WIP: zachowano samodzielny D-1, Industrial-C ponownie 18→8, testy modeli i pobocza 41 passed.
 Dalej: git diff --stat 9f5d160f1d
+
+Wyniki 45937691fd: raport w artifacts/codex-znaki-pobocze-s25/WYNIKI.md, 739 słupków, 0 kolizji na 37 kaflach. Bez Unity, pełnego buildu i merge.
+Lider: Get-Content artifacts/codex-znaki-pobocze-s25/przebudowa.txt
