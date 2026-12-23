@@ -9665,3 +9665,6 @@ Następny krok lidera po integracji: git branch --merged main --list 'tile-podla
 
 S25 zapis na szwie — p40, 4 kontakty przed Ready DW678-04. Dodano 7 prób JSON z zaporą i wydzielono dotychczasowy warunek wznowienia.
 Dalej pod slotem unity: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter ResumeSeam
+
+S25 szew — EditMode bez referencji do UI, test czyta pola trips z zasobu przez JsonUtility bez zmiany asmdef.
+Dalej pod slotem unity: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter ResumeSeam

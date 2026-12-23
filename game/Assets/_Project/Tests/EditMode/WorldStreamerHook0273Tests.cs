@@ -108,6 +108,9 @@ namespace Game.Tests
         }
 
         /// <summary>Tiles t0, t1, t2 west to east (2048 m), anchors in the tile centres.</summary>
+        [Serializable] sealed class Catalog { public Route[] trips = null; }
+        [Serializable] sealed class Route { public string id = null; public string[] tiles = null; }
+
         [TestCase("etap2-powrot", -1)]
         [TestCase("etap2-powrot", 0)]
         [TestCase("etap2-powrot", 1)]
@@ -118,8 +121,8 @@ namespace Game.Tests
         public void ResumeSeam(string id, double progress)
         {
             var graph = TileGraph.LoadDefault();
-            var job = JsonUtility.FromJson<Game.UI.Navigation.NavTripsData>(
-                Resources.Load<TextAsset>("Nav/cargo_trips.authored").text).Find(id);
+            var job = Array.Find(JsonUtility.FromJson<Catalog>(
+                Resources.Load<TextAsset>("Nav/cargo_trips.authored").text).trips, trip => trip.id == id);
             int direction = Array.IndexOf(job.tiles, "dw678-03") - Array.IndexOf(job.tiles, "dw678-04");
             Assert.AreEqual(1, Math.Abs(direction));
             double offset = direction * progress;
