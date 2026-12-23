@@ -34,7 +34,8 @@ Dla nowej sesji (dowolny model lub konto). Sekcja „Stan teraz” jest aktualiz
 - Konto Codex: `artifacts/lead-s25/codex-home.txt` (od 23.12 22:12 nowe zlecenia: info@communica.be, `C:\Users\matma\.codex-3`; ula.chrzwska = `.codex`, limit się kończy; matmaxalez94 = `.codex-2`, limit). Test po awarii: `codex exec -m gpt-6.2-sol --skip-git-repo-check "ok"` z ustawionym CODEX_HOME. Logowanie robi właściciel (artifacts/lead-s25/codex3-login.ps1).
 
 ## Stan teraz (23.12.2026, 12:10, prowadzi lider s26)
-**20:15, właściciel: Antigravity na maksa.** Zlecenia po resecie czekają w artifacts/lead-s25/queue-helium-po-resecie.list, dokłada je automat heliumreset.
+**23:05:** scalone zapis-na-szwie, zaciecia-kafli, podejscie-rampa; sprawdza je codex-main-unity3. rozwidlenia-znak trzymać na gałęzi do po #13. Codex ula 98%, nowe zlecenia na .codex-3. Antigravity na maksa po resecie (właściciel).
+
 **19:10:** kod szerszych dróg jest w main (do 549a388f2f plus poprawka linii d0b6d1ba2a), żeby kafle-komplet od razu z niego budował; dowodu z kafli jeszcze nie ma, nie publikować przed raportem codex-szersze-drogi. Resztę tej gałęzi (test, ADR) scalić po przeglądzie. Przed #13 zmierzyć zatrzymania obrazu na wolnej maszynie.
 **16:40:** wypłata i 4 łatwiejsze rampy są w main; doki pasują tylko do nowych kafli, nie budować gry na starych. codex-szersze-drogi działa. Zatrzymania obrazu do 19 s bada mistral-zatrzymania-obrazu. KTL: eksport profili wstrzymany.
 **15:20, PRIORYTET WŁAŚCICIELA: szersze drogi dla TIR-a.** Pomiar gotowy (artifacts/mistral-waskie-drogi-pomiar-s25, gałęzi nie scalać), poprawka codex-szersze-drogi pierwsza w kolejce; po nich przebudowa kafli tras. Komplet budowany teraz ma stare szerokości. E ok. 69 GB.
