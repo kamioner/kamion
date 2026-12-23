@@ -118,7 +118,7 @@ overrides:
   - id: dw669-wiadukt-offer-w220167930-2292951691-905395968
     target: {edge: "w220167930:2292951691-905395968"}
     reason: Trasa oferty s25, D94 WORKING_VALUE
-    set: {offer_route: true, offer_clearance_m: [0.75, 0.75]}
+    set: {offer_route: true, offer_clearance_m: [null, 0.75]}
 
   - id: dw669-wiadukt-offer-w220167930-2292951704-905395965
     target: {edge: "w220167930:2292951704-905395965"}
