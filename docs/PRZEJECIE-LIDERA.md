@@ -53,7 +53,7 @@ Dla nowej sesji (dowolny model lub konto). Sekcja „Stan teraz” jest aktualiz
 6. Grok wraca 29.12 o 16:18: w `artifacts/lead-s25/grok-odczyt2.ps1` zmień datę końca i uruchom (115 zadań w zapasie, 5 naraz). Gemini odnawia się 26.12 ok. 18:55.
 
 **Pytania do właściciela (w dzień)**
-- Ułatwienia ramp: etap2-powrot jest bardzo trudny (zapas 0,44 m, przegub 62°). Propozycje i plany: `artifacts/helium-doki-sciana-s25/WYNIKI.md`. Zalecenie: poszerzyć bramę i odsunąć dok od rogu hali.
+- Ułatwienia ramp: ROZSTRZYGNIĘTE 23.12, „Tak, ułatw” → codex-latwe-rampy-s25.
 - Wyprzedzanie przez auta (TrafficPass) działa tylko w testach: podłączyć czy usunąć?
 - SUV: „skróć” czy „zostaw 7 miejsc”? (agent-a435aae21b16ad528, niescalony)
 - Mały build z jedną trasą przed buildem #13?
