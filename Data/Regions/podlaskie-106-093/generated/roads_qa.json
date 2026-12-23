@@ -978,9 +978,9 @@
     2
    ],
    "length_m": 35.4,
-   "max_grade": 0.0072,
+   "max_grade": 0.0074,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.006,
+   "profile_rms_vs_nmt_m": 0.005,
    "sidewalk_frac": 0.0,
    "width_m": [
     6.5
@@ -3400,10 +3400,10 @@
    "lanes": [
     2
    ],
-   "length_m": 13.8,
+   "length_m": 13.9,
    "max_grade": 0.0109,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.012,
+   "profile_rms_vs_nmt_m": 0.014,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.5
@@ -3470,7 +3470,7 @@
     2
    ],
    "length_m": 17.0,
-   "max_grade": 0.0064,
+   "max_grade": 0.0063,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.013,
    "sidewalk_frac": 0.0,
@@ -5038,9 +5038,9 @@
     1
    ],
    "length_m": 6.5,
-   "max_grade": 0.0158,
+   "max_grade": 0.0176,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.01,
+   "profile_rms_vs_nmt_m": 0.007,
    "sidewalk_frac": 0.0,
    "width_m": [
     3.75
@@ -6268,7 +6268,7 @@
    "corner 1-2: arms touch (gap -2.32 m) -> no nose"
   ],
   "j:n12522478024": [
-   "corner 0-1: no fillet fits (alpha 48 deg) -> sharp"
+   "corner 0-1: no fillet fits (alpha 49 deg) -> sharp"
   ],
   "j:n2240583227": [
    "corner 0-1: arms touch (gap -4.27 m) -> no nose",
@@ -6365,7 +6365,7 @@
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 338164,
+  "footprint_nodes": 338151,
   "fork_abreast": [],
   "fork_shifts": [],
   "fork_tapers": [
@@ -6629,7 +6629,80 @@
    "in_chain_ramps": 0,
    "seam_sides": 0
   },
-  "seam_tapers": [],
+  "seam_tapers": [
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w1102519429:10088756515-10088756516",
+    "end": "a",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "podlaskie-107-093",
+    "step_m": 0.25,
+    "width_other": 5.5,
+    "width_own": 5.5,
+    "width_seam": 5.5
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w112481942:2690242645-12527611725",
+    "end": "a",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "podlaskie-106-092",
+    "step_m": 0.25,
+    "width_other": 6.5,
+    "width_own": 6.5,
+    "width_seam": 6.5
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w1353329162:12522478024-12522478020",
+    "end": "a",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "podlaskie-106-092",
+    "step_m": 0.25,
+    "width_other": 5.5,
+    "width_own": 5.5,
+    "width_seam": 5.5
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w1353329165:12522478032-12522478031",
+    "end": "a",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "podlaskie-106-092",
+    "step_m": 0.25,
+    "width_other": 5.5,
+    "width_own": 5.5,
+    "width_seam": 5.5
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w1353776224:12527611769-12527611768",
+    "end": "a",
+    "in_tile_m": 10.84,
+    "length_m": 21.68,
+    "neighbour": "podlaskie-106-092",
+    "step_m": 0.25,
+    "width_other": 5.5,
+    "width_own": 5.5,
+    "width_seam": 5.5
+   },
+   {
+    "axis_offset_m": 0.125,
+    "chain": "c:w429041137:1278387952-12522478024",
+    "end": "a",
+    "in_tile_m": 6.46,
+    "length_m": 12.91,
+    "neighbour": "podlaskie-106-092",
+    "step_m": 0.125,
+    "width_other": 3.75,
+    "width_own": 3.75,
+    "width_seam": 3.75
+   }
+  ],
   "sides_on_carriageway_culled": {
    "kerb_tris": 2777,
    "parts": 231,
@@ -6649,7 +6722,7 @@
   },
   "verge_strips": {
    "chunks": 44,
-   "tris": 42169
+   "tris": 42158
   },
   "walled_ramps": []
  }

@@ -4010,19 +4010,19 @@
     "z_max_evrf2007": 147.07,
     "z_min_evrf2007": 129.08
    },
-   "bytes": 10625876,
+   "bytes": 10627348,
    "file": "Data/raw/derived/podlaskie-103-151/world/chunk_6_0.glb",
    "forest_cells": [],
    "id": "6_0",
    "instances": {
     "count": 61,
     "file": "Data/raw/derived/podlaskie-103-151/world/instances_6_0.json",
-    "sha256": "cfd2386479d7ba896a782921a3570c1ccfb8c4ceba69b7f8e5033d2c8829423d"
+    "sha256": "2321a08e0affb4edf3cf7b999a6a091b006749fb52baf46a2e2ebf307cf0b045"
    },
    "low": {
-    "bytes": 5990464,
+    "bytes": 5990880,
     "file": "Data/raw/derived/podlaskie-103-151/world/chunk_6_0.low.glb",
-    "sha256": "da62ebc41d6a94451803ac3e15dd2da2eab4d67b49ef9915d7fe51cd2415294b"
+    "sha256": "5e0b833d6b9ab58dc80f05e9e1d30e3440254f4c22da7ddd7ede44fb85374dcb"
    },
    "materials": [
     "brick_red",
@@ -4058,7 +4058,7 @@
     "wire",
     "yard_paving"
    ],
-   "sha256": "d9a16b005dd1229d247bc993d94f346c9aa60e57aca2894c247c0ef7a0977f9d",
+   "sha256": "20d249cf02daec0c1926724b0a23ed8e57928db18e2d1e21bc920f7895bec9bf",
    "triangles": {
     "buildings": 4574,
     "buildings_lod1": 758,
@@ -4068,8 +4068,8 @@
     "plots_low": 3022,
     "road": 2662,
     "road_collision": 2855,
-    "terrain_lod0": 135722,
-    "terrain_lod1": 34346,
+    "terrain_lod0": 135738,
+    "terrain_lod1": 34362,
     "terrain_lod2": 8704,
     "terrain_lod3": 2304,
     "wires": 378
@@ -5235,7 +5235,7 @@
  ],
  "far_field": {
   "High": {
-   "bytes": 4243704,
+   "bytes": 3648468,
    "file": "Data/raw/derived/podlaskie-103-151/world/far_field.glb",
    "power_lod": {
     "pylons": 8,
@@ -5245,42 +5245,42 @@
    "sectors": {
     "far_east": {
      "by_material": {
-      "far_field_buildings": 3348,
+      "far_field_buildings": 621,
       "forest_edge_mixed_far_atlas": 5800
      },
      "submeshes": 2,
-     "triangles": 9148,
-     "vertices": 15584
+     "triangles": 6421,
+     "vertices": 10091
     },
     "far_north": {
      "by_material": {
-      "far_field_buildings": 3895,
+      "far_field_buildings": 2967,
       "forest_edge_mixed_far_atlas": 10264
      },
      "submeshes": 2,
-     "triangles": 14159,
-     "vertices": 22277
+     "triangles": 13231,
+     "vertices": 20421
     },
     "far_south": {
      "by_material": {
-      "far_field_buildings": 1811,
+      "far_field_buildings": 815,
       "forest_edge_mixed_far_atlas": 20036
      },
      "submeshes": 2,
-     "triangles": 21847,
-     "vertices": 34173
+     "triangles": 20851,
+     "vertices": 32163
     },
     "far_west": {
      "by_material": {
-      "far_field_buildings": 2626,
+      "far_field_buildings": 1472,
       "forest_edge_mixed_far_atlas": 9664
      },
      "submeshes": 2,
-     "triangles": 12290,
-     "vertices": 20272
+     "triangles": 11136,
+     "vertices": 17956
     }
    },
-   "sha256": "8ca946fe585a8e5cadbc256de33965cb110af9a98902d76dc441881668bfbb3d",
+   "sha256": "748538dc684bcf3282ac50539982e6f0681570706b1019db6e13ce939d32dd1b",
    "skyline": {
     "landmark_stack_proxies": [],
     "min_building_h_m": 24.0,
@@ -5289,11 +5289,11 @@
     "submeshes": 1,
     "triangles": 70
    },
-   "total_triangles": 57514,
-   "total_vertices": 92446
+   "total_triangles": 51709,
+   "total_vertices": 80771
   },
   "Low": {
-   "bytes": 269148,
+   "bytes": 239568,
    "file": "Data/raw/derived/podlaskie-103-151/world/far_field.low.glb",
    "power_lod": {
     "pylons": 7,
@@ -5303,12 +5303,12 @@
    "sectors": {
     "far_east": {
      "by_material": {
-      "far_field_buildings": 182,
+      "far_field_buildings": 16,
       "forest_edge_mixed_far_atlas": 466
      },
      "submeshes": 2,
-     "triangles": 648,
-     "vertices": 1020
+     "triangles": 482,
+     "vertices": 686
     },
     "far_north": {
      "by_material": {
@@ -5321,24 +5321,24 @@
     },
     "far_south": {
      "by_material": {
-      "far_field_buildings": 201,
+      "far_field_buildings": 71,
       "forest_edge_mixed_far_atlas": 1580
      },
      "submeshes": 2,
-     "triangles": 1781,
-     "vertices": 2473
+     "triangles": 1651,
+     "vertices": 2213
     },
     "far_west": {
      "by_material": {
-      "far_field_buildings": 166,
+      "far_field_buildings": 84,
       "forest_edge_mixed_far_atlas": 574
      },
      "submeshes": 2,
-     "triangles": 740,
-     "vertices": 1094
+     "triangles": 658,
+     "vertices": 930
     }
    },
-   "sha256": "a0edbc7cceb3831eafa04344ae25d243ac052844e76e24a9ba4b989561e50b9f",
+   "sha256": "760a7366f2dd3c64e2f512e26c4fd9dcd7f1676db635d79866ada32257917b6e",
    "skyline": {
     "landmark_stack_proxies": [],
     "min_building_h_m": 24.0,
@@ -5347,8 +5347,8 @@
     "submeshes": 1,
     "triangles": 50
    },
-   "total_triangles": 4755,
-   "total_vertices": 6913
+   "total_triangles": 4377,
+   "total_vertices": 6155
   }
  },
  "field_crops": {
@@ -11794,11 +11794,11 @@
  "schema": "truck-sim-pl/world-manifest/1",
  "sources_sha256": {
   "generated/osm_context.json": "d42ceed03ac4f934f5f15e356d71fd6a516c53143220ba6157d903d85f8ad314",
-  "heightmap.r16 (Data/raw)": "283b8e560a82748b190ee43a93112df801389080d003b162a3c7cd14f745d446",
+  "heightmap.r16 (Data/raw)": "3ddb86911ec0363192fa7da2e97ae279e435b3c3b51a5da608f80bcec6f7ead0",
   "overrides.ortho_lanes.json": null,
   "overrides.yaml": "5807867e425d13adc52d5250d29b8530043f64e5680b8f32c94971c10053f761",
-  "roads.graph.json": "1b108170b3d8e05392202f504850e9c14fcc9a0061ea529a632b90a56ce4609a",
-  "terrain.json": "ad0a745c0b17df36cdb68ea5a913c18bc50f47d7a17c9519bfe90a8926f93e34"
+  "roads.graph.json": "d569d44abb2be9c0d21efa4eeb6d60557f7bc9dc872026ce73143fb7cc358040",
+  "terrain.json": "ab4cac48c9e9e668565d9b29976a23068c20cdec0cbf94dceafcdf93c062255f"
  },
  "terrain_lods": [
   {

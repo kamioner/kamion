@@ -16,11 +16,16 @@
  },
  "region": "podlaskie-093-057",
  "route_band_m": 30.0,
- "route_segments_s_m": null,
+ "route_segments_s_m": [
+  [
+   0.0,
+   2148.0
+  ]
+ ],
  "schema": "truck-sim-pl/road-consistency-qa/1",
  "stats": {
   "approach_lanes": 7,
-  "kerb_tris": 11534,
+  "kerb_tris": 11582,
   "lane_samples": 13732,
   "lane_samples_beyond_tile": 3,
   "lane_samples_in_taper": 2,

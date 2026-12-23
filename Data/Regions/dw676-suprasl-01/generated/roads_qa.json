@@ -512,7 +512,9 @@
    ],
    "length_m": 147.4,
    "max_grade": 0.0292,
-   "overrides": [],
+   "overrides": [
+    "dw676-suprasl-01-szew-s25"
+   ],
    "profile_rms_vs_nmt_m": 0.007,
    "sidewalk_frac": 0.0,
    "width_m": [
@@ -4114,7 +4116,7 @@
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 283066,
+  "footprint_nodes": 283343,
   "fork_abreast": [],
   "fork_shifts": [],
   "fork_tapers": [
@@ -4410,6 +4412,12 @@
      "w319619514:322526716-322526719",
      "w319619514:322526719-2177245834"
     ]
+   },
+   {
+    "id": "dw676-suprasl-01-szew-s25",
+    "targets": [
+     "w264218019:2562640043-10914307285"
+    ]
    }
   ],
   "overrides_stale": [],
@@ -4422,7 +4430,43 @@
    "in_chain_ramps": 2,
    "seam_sides": 0
   },
-  "seam_tapers": [],
+  "seam_tapers": [
+   {
+    "chain": "c:w1035757089:2181267763-2181267752",
+    "end": "a",
+    "in_tile_m": 10.0,
+    "length_m": 20.0,
+    "neighbour": "dw676-suprasl-02",
+    "step_m": 0.042,
+    "width_other": 5.917,
+    "width_own": 6.0,
+    "width_seam": 5.958
+   },
+   {
+    "axis_offset_m": 0.01,
+    "chain": "c:w216250475:2256003599-1681714496",
+    "end": "a",
+    "in_tile_m": 10.0,
+    "length_m": 20.0,
+    "neighbour": "bialystok-wygoda",
+    "step_m": 0.01,
+    "width_other": 6.5,
+    "width_own": 6.5,
+    "width_seam": 6.5
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w760052168:7100126434-7100126435",
+    "end": "a",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "dw676-suprasl-02",
+    "step_m": 0.25,
+    "width_other": 6.0,
+    "width_own": 6.0,
+    "width_seam": 6.0
+   }
+  ],
   "sides_on_carriageway_culled": {
    "kerb_tris": 1600,
    "parts": 172,
@@ -4440,7 +4484,7 @@
   },
   "verge_strips": {
    "chunks": 37,
-   "tris": 37416
+   "tris": 37308
   },
   "walled_ramps": []
  }

@@ -2209,7 +2209,9 @@
    ],
    "length_m": 274.9,
    "max_grade": 0.0139,
-   "overrides": [],
+   "overrides": [
+    "dw676-suprasl-03-szew-s25"
+   ],
    "profile_rms_vs_nmt_m": 0.008,
    "sidewalk_frac": 0.0,
    "width_m": [
@@ -3414,11 +3416,11 @@
    "seal_cracks": {
     "longitudinal": 216,
     "transverse": 443,
-    "tris": 8344
+    "tris": 8346
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 320532,
+  "footprint_nodes": 321131,
   "fork_abreast": [],
   "fork_shifts": [],
   "fork_tapers": [
@@ -3538,7 +3540,14 @@
   "markings_overlap_removed_tris": 0,
   "median_fills": [],
   "nmt_nodes_replaced_under_decks": 0,
-  "overrides_applied": [],
+  "overrides_applied": [
+   {
+    "id": "dw676-suprasl-03-szew-s25",
+    "targets": [
+     "w674080046:5693610416-5058710052"
+    ]
+   }
+  ],
   "overrides_stale": [],
   "paint_clear_tris": {},
   "paint_erased_in_zones_tris": 0,
@@ -3549,10 +3558,47 @@
    "in_chain_ramps": 0,
    "seam_sides": 0
   },
-  "seam_tapers": [],
+  "seam_tapers": [
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w1306247185:12097800651-12097800652",
+    "end": "a",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "dw676-suprasl-04",
+    "step_m": 0.25,
+    "width_other": 5.5,
+    "width_own": 5.5,
+    "width_seam": 5.5
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w518601635:6044556334-6605850405",
+    "end": "a",
+    "in_tile_m": 25.0,
+    "length_m": 50.0,
+    "neighbour": "dw676-suprasl-02",
+    "step_m": 0.5,
+    "width_other": 7.0,
+    "width_own": 7.5,
+    "width_seam": 7.25
+   },
+   {
+    "axis_offset_m": 0.088,
+    "chain": "c:w674080048:6312688954-6312688955",
+    "end": "a",
+    "in_tile_m": 10.0,
+    "length_m": 20.0,
+    "neighbour": "dw676-suprasl-04",
+    "step_m": 0.088,
+    "width_other": 6.5,
+    "width_own": 6.5,
+    "width_seam": 6.5
+   }
+  ],
   "sides_on_carriageway_culled": {
-   "kerb_tris": 1217,
-   "parts": 87,
+   "kerb_tris": 1219,
+   "parts": 89,
    "side_tris": 33
   },
   "signalised_junctions": 0,
@@ -3567,7 +3613,7 @@
   },
   "verge_strips": {
    "chunks": 43,
-   "tris": 32482
+   "tris": 32326
   },
   "walled_ramps": []
  }
