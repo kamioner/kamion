@@ -9554,3 +9554,5 @@ Oba cli.status nadal started. Kod gry zgodny z main 00c6e2211a, trasę pobrano z
 Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts/codex-petla-odbior3-s25/WYNIKI.md
 Budżety przed próbą 77/77 w 64,14 s. Sonda odbior3 zmieniała spawn, wymaga wycięcia tej części.
 Dalej: Get-Content game/Assets/_Project/Gameplay/DeliveryDockAdapter.cs
+SHA High 896/896 zgodnych ze śledzonymi manifestami przed publikacją. Bez importu do zakończenia obu prac.
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts/codex-plac-magazynu-s25/cli.status,C:\Users\matma\Documents\Claude\kamion\artifacts/codex-publikacja13-s25/cli.status
