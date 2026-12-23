@@ -9668,3 +9668,6 @@ Następnie pod heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-
 
 [codex-mapy-8-grafow-s25] 153 par, 8 KNAV v2 z meta. Cały moduł ODbL 42 passed.
 Następnie pod heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+[codex-mapy-8-grafow-s25] 77 testów GIS OK, 549067 B, mapy.png obejrzany, maks. odległość od osi 4,13 m. Brak importu scen do visual-qa.
+Następnie po imporcie: pwsh scripts/visual-qa.ps1 -Scene dk65-grajewo-23 -Tier High -Lighting clear
