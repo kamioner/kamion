@@ -9599,3 +9599,4 @@ Lider: przebudować dw669-wiadukt z prywatnym TEMP (weryfikacja terrain_walls 24
 
 Wyplata S25: scalono main, oba cli.status exit=0. Dalej: Get-Content artifacts/codex-wyplata-player-s25/p8/player.log -Tail 100
 S25 p8: w646816248, brak asfaltu na 16,83 m osi, final_s25 0 m. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-wyplata-player-s25
+DW669 import 64/64 Low+High OK, 4 oczekiwane różnice SHA final_s25. Dalej: pwsh scripts/build-windows.ps1 -RegionsFile Data/build_regions.etap2-trasa.json
