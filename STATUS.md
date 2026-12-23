@@ -9578,3 +9578,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd <
 
 GOTOWE (helium-doki-sciana-s25): poprawka _drop_collinear_tris w meshing.py + test test_junction_collinear_fin.py (88 passed); pełna analiza 5 doków z scripts/yard_s25.py + 6 planów PNG z orto GUGiK 2024 i raport WYNIKI.md w artifacts/helium-doki-sciana-s25/. Bez zmian doków, ProjectSettings, Packages, asmdef i HANDOVER.md.
 Lider: przebudować dw669-wiadukt z prywatnym TEMP (weryfikacja terrain_walls 24/6,899 m -> 22/~3,18 m) i przejrzeć WYNIKI.md pod kątem ułatwień etap2-powrot, etap2-tam i dw669-palety.
+
+## codex-start-kursu-s25 — diagnoza
+DW678-06: katalog 90 m, 1148 m prowadzi na zachód. NavStreamFollower planuje z pozycji i kursu ciągnika. Łącznik w1349789694 prowadzi na południe do DW678. Dalej: rg -n 'ResolveRouteStart|SpawnAt' game/Assets/_Project/Gameplay/DrivingLabBootstrap.cs
