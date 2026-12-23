@@ -81,3 +81,8 @@ Stan przed od 10:54 czasu lokalnego. GB dziesiętne, rozmiary logiczne. Pominię
 | .\.claude\worktrees\agent-a492e5af856a32ed3\game\Library | 2.8783 |
 | E:\kamion-wt\codex-petla-odbior3-s25\game\Library | 1.4514 |
 | .\.claude\worktrees\agent-a1e9a7a0a869fb425\game\Library | 0.581 |
+## Usunięte przez rmwt po DryRun, sprawdzeniu statusu i ignorowanych plików
+- mistral-gis-11-s25 — 6299841891 B
+- mistral-grot-strzalki-s25 — 6305951701 B
+- mistral-status-znaczniki-s25 — 6300807807 B
+Gałęzie zachowano. Dowody z dwóch zleceń porównano z artifacts, z mistral-status-znaczniki-s25 skopiowano do zabezpieczone/ w katalogu raportu i porównano SHA-256. Dla kopii zasobów sprawdzono nazwy i długości.
