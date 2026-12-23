@@ -156,6 +156,30 @@ namespace Game.Tests
             return s;
         }
 
+        [TestCase(0f, true)]
+        [TestCase(float.MaxValue, false)]
+        public void SceneActivation_FinalChunkRespectsFrameBudget(float budget, bool deferReady)
+        {
+            var graph = Row3();
+            var root = StartRoot(graph);
+            var chunk = Make("Chunk_0");
+            chunk.transform.SetParent(root.transform);
+            chunk.SetActive(false);
+            var s = HandBuilt(graph, root, _ => true, out _);
+            s.activationBudgetMs = budget;
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+            var tiles = (Array)typeof(WorldStreamer).GetField("m_Tiles", flags).GetValue(s);
+            var tile = tiles.GetValue(0);
+            tile.GetType().GetField("nextChunk").SetValue(tile, 0);
+            s.Policy.SetState(0, TileState.Activating);
+            var step = typeof(WorldStreamer).GetMethod("ProgressActivation", flags);
+            step.Invoke(s, null);
+            Assert.IsTrue(chunk.activeInHierarchy);
+            Assert.AreEqual(deferReady ? TileState.Activating : TileState.Ready, s.Policy.StateOf(0));
+            step.Invoke(s, null);
+            Assert.AreEqual(TileState.Ready, s.Policy.StateOf(0));
+        }
+
         // ------------------------------------------------------------------ the hook
 
         sealed class ThrowingTileSource : ITileSceneSource

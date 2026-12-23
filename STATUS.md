@@ -9665,3 +9665,6 @@ Następny krok lidera po integracji: git branch --merged main --list 'tile-podla
 
 codex-zaciecia-kafli-s25 — z 12 logów p40–51 sparowano 25 Ready z P1. Próg update gap to 1 s. Brak scen World w tym worktree.
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool unity -Owner codex-zaciecia-kafli-s25
+
+codex-zaciecia-kafli-s25 — EditMode przed zmianą 13/14. Przy budżecie 0 ms ostatni chunk i Ready przypadają na jedno wywołanie.
+Następny krok: rg -n 'activationBudgetMs|PollCook' game/Assets/_Project/World/Runtime/Streaming/WorldStreamer.cs
