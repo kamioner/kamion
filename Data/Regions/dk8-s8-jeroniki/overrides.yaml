@@ -139,3 +139,8 @@ overrides:
     near_en: [854.71, 678.74]
     extra_m: 0.8
     reason: "Set back from the widened asphalt edge, local ortho_0p25m.tif (WORKING_VALUE)"
+
+  - id: dk8-s8-jeroniki-offer-w685398186-6422942461-7705043402
+    target: {edge: "w685398186:6422942461-7705043402"}
+    reason: Trasa oferty s25, D94 WORKING_VALUE
+    set: {offer_route: true}

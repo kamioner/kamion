@@ -26,3 +26,8 @@ overrides:
     reason: >-
       W20 edge-west. BDOT10k identifies an outbuilding with a flat LoD2 roof (1000).
       Reuse the rural openings and plinth at the scale of the outbuilding.
+
+  - id: dw678-01-offer-w263731779-2560794006-2628540493
+    target: {edge: "w263731779:2560794006-2628540493"}
+    reason: Trasa oferty s25, D94 WORKING_VALUE
+    set: {offer_route: true}

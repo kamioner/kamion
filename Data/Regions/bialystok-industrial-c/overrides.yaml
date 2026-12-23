@@ -3194,3 +3194,18 @@ overrides:
     reason: Enable weathering-s24 on pitched roofs for wave 14 P2 visual QA.
     confidence: high
     verify: High clear and overcast visual QA after import
+
+  - id: bialystok-industrial-c-offer-w177895178-1882953869-1882953937
+    target: {edge: "w177895178:1882953869-1882953937"}
+    reason: Trasa oferty s25, D94 WORKING_VALUE
+    set: {offer_route: true}
+
+  - id: bialystok-industrial-c-offer-w188397871-1882953937-1882954015
+    target: {edge: "w188397871:1882953937-1882954015"}
+    reason: Trasa oferty s25, D94 WORKING_VALUE
+    set: {offer_route: true}
+
+  - id: bialystok-industrial-c-offer-w188397875-1882953956-1882953898
+    target: {edge: "w188397875:1882953956-1882953898"}
+    reason: Trasa oferty s25, D94 WORKING_VALUE
+    set: {offer_route: true}

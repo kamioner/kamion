@@ -89,3 +89,83 @@ overrides:
       Obrys i materiał WORKING_VALUE, jezdnię i budynki wycina paved.collect.
     confidence: medium
     verify: "High clear/overcast, kontakt kół w bramie, DockEnvelope.Fits."
+
+  - id: dw669-wiadukt-offer-w1486291636-702778994-703431402
+    target: {edge: "w1486291636:702778994-703431402"}
+    reason: Trasa oferty s25, D94 WORKING_VALUE
+    set: {offer_route: true}
+
+  - id: dw669-wiadukt-offer-w1486291636-703431402-2292951686
+    target: {edge: "w1486291636:703431402-2292951686"}
+    reason: Trasa oferty s25, D94 WORKING_VALUE
+    set: {offer_route: true}
+
+  - id: dw669-wiadukt-offer-w181492561-4219990267-6680659622
+    target: {edge: "w181492561:4219990267-6680659622"}
+    reason: Trasa oferty s25, D94 WORKING_VALUE
+    set: {offer_route: true}
+
+  - id: dw669-wiadukt-offer-w181492561-6680659622-699708729
+    target: {edge: "w181492561:6680659622-699708729"}
+    reason: Trasa oferty s25, D94 WORKING_VALUE
+    set: {offer_route: true}
+
+  - id: dw669-wiadukt-offer-w220167930-2292951686-2292951691
+    target: {edge: "w220167930:2292951686-2292951691"}
+    reason: Trasa oferty s25, D94 WORKING_VALUE
+    set: {offer_route: true}
+
+  - id: dw669-wiadukt-offer-w220167930-2292951691-905395968
+    target: {edge: "w220167930:2292951691-905395968"}
+    reason: Trasa oferty s25, D94 WORKING_VALUE
+    set: {offer_route: true, offer_clearance_m: [0.75, 0.75]}
+
+  - id: dw669-wiadukt-offer-w220167930-2292951704-905395965
+    target: {edge: "w220167930:2292951704-905395965"}
+    reason: Trasa oferty s25, D94 WORKING_VALUE
+    set: {offer_route: true}
+
+  - id: dw669-wiadukt-offer-w220167930-905395968-2292951704
+    target: {edge: "w220167930:905395968-2292951704"}
+    reason: Trasa oferty s25, D94 WORKING_VALUE
+    set: {offer_route: true}
+
+  - id: dw669-wiadukt-offer-w55798404-700912988-699708729
+    target: {edge: "w55798404:700912988-699708729"}
+    reason: Trasa oferty s25, D94 WORKING_VALUE
+    set: {offer_route: true}
+
+  - id: dw669-wiadukt-offer-w55801516-3245115914-6076046143
+    target: {edge: "w55801516:3245115914-6076046143"}
+    reason: Trasa oferty s25, D94 WORKING_VALUE
+    set: {offer_route: true}
+
+  - id: dw669-wiadukt-offer-w55986487-700912988-702779002
+    target: {edge: "w55986487:700912988-702779002"}
+    reason: Trasa oferty s25, D94 WORKING_VALUE
+    set: {offer_route: true}
+
+  - id: dw669-wiadukt-offer-w55986487-702779000-702778994
+    target: {edge: "w55986487:702779000-702778994"}
+    reason: Trasa oferty s25, D94 WORKING_VALUE
+    set: {offer_route: true}
+
+  - id: dw669-wiadukt-offer-w55986487-702779002-702779000
+    target: {edge: "w55986487:702779002-702779000"}
+    reason: Trasa oferty s25, D94 WORKING_VALUE
+    set: {offer_route: true}
+
+  - id: dw669-wiadukt-offer-w627612317-5924604850-2768221230
+    target: {edge: "w627612317:5924604850-2768221230"}
+    reason: Trasa oferty s25, D94 WORKING_VALUE
+    set: {offer_route: true}
+
+  - id: dw669-wiadukt-offer-w665616297-2430623269-4219990267
+    target: {edge: "w665616297:2430623269-4219990267"}
+    reason: Trasa oferty s25, D94 WORKING_VALUE
+    set: {offer_route: true}
+
+  - id: dw669-wiadukt-offer-w967906969-6076046143-6076046101
+    target: {edge: "w967906969:6076046143-6076046101"}
+    reason: Trasa oferty s25, D94 WORKING_VALUE
+    set: {offer_route: true}

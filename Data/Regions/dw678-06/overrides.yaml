@@ -9,3 +9,13 @@ overrides:
       fences with one texture. WORKING_VALUE strengths and shares (refs Data/raw/refs/posesje; no pixels used, no Google).
     confidence: medium
     verify: visual-qa High clear + overcast on the rural control cameras of the tile
+
+  - id: dw678-06-offer-w1349789694-12486609526-12486609530
+    target: {edge: "w1349789694:12486609526-12486609530"}
+    reason: Trasa oferty s25, D94 WORKING_VALUE
+    set: {offer_route: true}
+
+  - id: dw678-06-offer-w1349789694-12486609530-12486609531
+    target: {edge: "w1349789694:12486609530-12486609531"}
+    reason: Trasa oferty s25, D94 WORKING_VALUE
+    set: {offer_route: true}
