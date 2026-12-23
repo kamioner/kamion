@@ -9674,3 +9674,6 @@ Następny krok: `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64`
 
 ### codex-main-unity3-s25 — PlayMode 708 OK, 45 błędów, brakuje prefabu ciągnika
 Następny krok: `pwsh scripts/cab-lod0.ps1`
+
+### codex-main-unity3-s25 — Win64 CompilePlayerScripts exit 0, 44 zestawy
+Następny krok: `pwsh scripts/cab-lod0.ps1`
