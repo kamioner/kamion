@@ -107,3 +107,11 @@ D:\kamion-archive i D:\kamion-backup nie występują pod wskazanymi ścieżkami.
 ## Worktree i osierocone katalogi
 Usunięto 0 worktree i 0 gałęzi. Jedyny niechroniony kandydat z potwierdzonym is-ancestor main, codex-petla-odbior3-s25 (29 045 786 814 B przed), ma lokalne zmiany JSON, .meta oraz nieśledzone _Shared. Decyzja lidera po zabezpieczeniu zmian. Drugi scalony tile-podlaskie-068-116-s25 podlega ochronie. Nie wywoływano rmwt ani modyfikującego prune.
 Pozostawiono oba katalogi spoza rejestru. tile-bialystok-dojlidy-gorne-s25 jest chroniony. codex-game-triage126-s25 (483 346 346 B) ma exit=0, lecz git merge-base --is-ancestor zwrócił 1. Lider powinien odebrać wynik i porównać pozostałości z gałęzią.
+## Usunięty cache w bajtach
+- 7158 B — D:\kamion-wt\codex-ktl-q15-ladowanie-s25\.pytest_cache
+- 7158 B — D:\kamion-wt\codex-publikacja13-s25\.pytest_cache
+- 13999 B — D:\kamion-wt\codex-znaki-pobocze-s25\.pytest_cache
+- 7158 B — E:\kamion-wt\codex-ktl-q14-knyszyn-s25\.pytest_cache
+- 7158 B — E:\kamion-wt\codex-petla-odbior3-s25\.pytest_cache
+- 4287074439 B — E:\kamion-wt\codex-petla-odbior3-s25\game\Library
+Pozostawiono PackageCache i podkatalogi z .meta. Brak innych kwalifikujących się cache w skanowanych worktree. uv cache prune nie znalazł zbędnych wpisów. W skanie artifacts nie było cli-try*.log powyżej 50 MB. git worktree prune -n -v bez wyników.
