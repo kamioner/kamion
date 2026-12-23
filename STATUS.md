@@ -9594,3 +9594,4 @@ codex-main-unity2-s25 GIS 77/77. Dalej pwsh scripts/test.ps1 -Platform All -Buil
 codex-main-unity2-s25 Edit 3065/0, Nav 11/11, Play 743/4 jak baza. Dalej pwsh scripts/visual-qa.ps1 -Scene WorldC_High -Pc -Tier High -BuildTarget Win64 -Lighting clear
 codex-main-unity2-s25 QA przed buildem clear i overcast. Dalej pwsh scripts/build-windows.ps1 -Regions bialystok-industrial-c,bialystok-maczka
 codex-main-unity2-s25 Win64 3707395617 OK 0/9. Dalej pwsh scripts/build-windows.ps1 -SkipBuild -Run -Scene WorldC_High -Tier High
+codex-main-unity2-s25 Player ready 21635/11602 ms. Dalej pwsh scripts/visual-qa.ps1 -Scene WorldC_High -Tier High -Pc -BuildTarget Win64 -Lighting overcast
