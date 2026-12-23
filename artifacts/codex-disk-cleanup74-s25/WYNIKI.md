@@ -104,3 +104,5 @@ Rozmiary logiczne w bajtach. Pomiar sekwencyjny bez przechodzenia przez linki. U
 - 2878327423 B — .\.claude\worktrees\agent-a492e5af856a32ed3
 - 580964730 B — .\.claude\worktrees\agent-a1e9a7a0a869fb425
 D:\kamion-archive i D:\kamion-backup nie występują pod wskazanymi ścieżkami.
+## Worktree i osierocone katalogi
+Usunięto 0 worktree i 0 gałęzi. Jedyny niechroniony kandydat z potwierdzonym is-ancestor main, codex-petla-odbior3-s25 (29 045 786 814 B przed), ma lokalne zmiany JSON, .meta oraz nieśledzone _Shared. Decyzja lidera po zabezpieczeniu zmian. Drugi scalony tile-podlaskie-068-116-s25 podlega ochronie. Nie wywoływano rmwt ani modyfikującego prune.
