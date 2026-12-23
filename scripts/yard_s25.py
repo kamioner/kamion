@@ -152,3 +152,17 @@ for suffix in ['.glb','.low.glb']:
         ax.set_title('Po budowie • GUGiK • ślady osi • zjazd zielony')
         ax.add_collection(PolyCollection(vertices[(rises>.02)&(near<4)],facecolor='red',edgecolor='red',linewidth=1))
         fig.savefig(out/'after.png')
+# Reverse feedback reference for the PlayMode probe. WORKING_VALUE weights.
+P=np.diag([20.,50.,500.])
+rows=[]
+for i in range(len(p)):
+    k=res.x[min(i//20,15)]
+    c=np.cos(a[i]-b[i])
+    f=(c-.68*k*np.sin(a[i]-b[i]))/7.63
+    A=np.eye(3)+.25*np.array([[0,-1,0],[k*k,0,0],[k*(np.sin(a[i]-b[i])+.68*k*c)/7.63,-f,f]])
+    B=.25*np.array([[0],[-1],[-.68*c/7.63]])
+    K=(B.T@P@A)/(14+(B.T@P@B))
+    P=np.diag([1.,2.,12.])+A.T@P@(A-B@K)
+    rows.append([*p[i],a[i],b[i],k,*K[0]])
+np.savetxt(out/'drive.txt',rows,fmt='%.8f')
+
