@@ -9666,3 +9666,6 @@ Następny krok lidera po integracji: git branch --merged main --list 'tile-podla
 ### produkty49-s25 • 24.12
 120 worktree na SSD, 11 kafli z exit=0, 0 scalonych. Na D zadanie z Library nadal trwa.
 Następny krok — `Get-Item C:\kamion-wt\codex-playmode-ktl-s25\game\Library -Force`
+
+Runda 49 zakończona. 77 testów GIS OK, 0 GB odzyskanych. Usunięcie Library na C zablokowane przez kontrolę wykonania. Raport w artifacts/codex-podlasie-produkty49-s25/WYNIKI.md.
+Następny krok lidera po integracji — `git branch --merged main --list 'tile-podlaskie-*-s25'`

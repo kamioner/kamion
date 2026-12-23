@@ -234,3 +234,7 @@ W izolowanym projekcie odbiorowym odtwórz prywatne `Data/raw/derived/podlaskie-
 ## Odbiór po rundzie 48 (23.12.2026)
 
 Runda 48 nie dodała paczek. Dla 11 gałęzi z raportu `artifacts/codex-podlasie-produkty48-s25/WYNIKI.md` sprawdź także oznaczenie wariantu, np. `r2`. Sam numer kafla może wskazać starszą dostawę. Przez junction `artifacts/produkty-podlasie/<kafel>` na F wybierz manifest w korzeniu lub w `revisions/<commit>` zgodny z pełnym identyfikatorem dostawy. Jeśli brakuje zgodnego manifestu, wstrzymaj import. Po potwierdzeniu rozmiarów, SHA-256 i nagłówków glTF 2 użyj świata i trasy KRTG z tej samej paczki według procedury na początku dokumentu.
+
+## Kontrola przed importem z F
+
+Jeśli raport rundy podaje 0 skopiowanych bajtów i „nie dotyczy” w kolumnie SHA (np. runda 49), nie potwierdza dostępności tej rewizji. Sprawdź cel junctionu poleceniem `Get-Item -LiteralPath 'artifacts\produkty-podlasie\<kafel>' | Select-Object LinkType, Target` w katalogu wspólnego magazynu na C. Dla nowych dostaw oczekiwanym celem jest `F:\kamion-archiwum\produkty-podlasie\<kafel>`. Po potwierdzeniu celu wykonaj kontrolę manifestu i plików z punktów 1–4.
