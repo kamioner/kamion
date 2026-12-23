@@ -9629,3 +9629,6 @@ Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-la
 
 Prywatny dw678-06 gotowy (964 s, 64 GLB, 7 lane_blind_end jak przed). PBR lokalnie. Pozostałe źródła zmienione, wskazówka GPS 45 → 49 m. Oferta nadal ma slot heavy.
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool unity -Owner codex-latwe-rampy-s25
+
+High przed zmianą: obejrzano clear i overcast. Przy hali trawa zamiast utwardzonego placu z ortofoto. Dodany pas paved_area.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-latwe-rampy-s25/build.py dw678-06
