@@ -32,11 +32,11 @@ Dla nowej sesji (dowolny model lub konto). Sekcja „Stan teraz” jest aktualiz
 - Python, worldgen i pytest tylko przez `scripts/cli-jobs/wgpy.cmd`. Unity tylko pod slotem heavy (`artifacts/locks/heavy-slots`).
 - Konto Codex: `artifacts/lead-s25/codex-home.txt` (teraz ula.chrzwska, `C:\Users\matma\.codex`). Test po awarii: `codex exec -m gpt-6.2-sol --skip-git-repo-check "ok"`. Logowanie robi właściciel.
 
-## Stan teraz (23.12.2026, 10:25)
+## Stan teraz (23.12.2026, 10:48)
 Poprzedni lider (Claude) ma 95% limitu tygodniowego, odnowienie 24.12 o 16:00. Kolejka i automaty pracują bez niego.
 
 **Cel najbliższy: pełny kurs do wypłaty w playerze Win64, potem decyzja właściciela o buildzie #13.**
-- `codex-wyplata-player-s25` (działa): etap2-powrot przejechał całą trasę, zapis się wczytuje, zestaw dotarł na naprawiony plac. Wjazd przodem 2 razy się nie udał, teraz próba cofania. HUD pokazywał „Jazda swobodna” mimo aktywnego zlecenia. Wypłaty w playerze jeszcze nie ma.
+- `codex-wyplata-player-s25` (działa): **PIERWSZA WYPŁATA W PLAYERZE Win64 High, 23.12 ok. 10:45, etap2-powrot, 0 → 246 PLN**, po nawrocie i cofaniu do rampy (sterownik testowy, wg raportu Codexa). Teraz saldo po restarcie i kurs etap2-tam. HUD pokazywał „Jazda swobodna” mimo aktywnego zlecenia, sprawdzić, czy naprawione.
 - `codex-oferty-przebudowa-s25` (działa): 7 kafli zmierzonych, Industrial-C nie zbudował się, Bacieczki i Starosielce mają nowe zakończenia pasów.
 - `codex-latwe-rampy-s25` (działa): decyzja właściciela „Tak, ułatw”, 4 z 5 ramp.
 - `codex-ktl-profile-drog-s25` (działa): podnoszenie dróg KTL dało asfalt ponad 0,5 m nad gruntem w wielu miejscach, pełnego eksportu nie robić.
