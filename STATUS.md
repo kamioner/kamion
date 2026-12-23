@@ -9552,3 +9552,5 @@ Następny krok — git diff main codex-petla-odbior3-s25 -- Data/Regions/dw669-w
 ## codex-wyplata-player-s25
 Oba cli.status nadal started. Kod gry zgodny z main 00c6e2211a, trasę pobrano z tego commitu do dowodów.
 Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts/codex-petla-odbior3-s25/WYNIKI.md
+Budżety przed próbą 77/77 w 64,14 s. Sonda odbior3 zmieniała spawn, wymaga wycięcia tej części.
+Dalej: Get-Content game/Assets/_Project/Gameplay/DeliveryDockAdapter.cs
