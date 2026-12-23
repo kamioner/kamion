@@ -9584,3 +9584,5 @@ WIP (codex-main-unity2-s25) baza 553e5ac2a2, poprzedni raport 3064/0 i 743/4. Da
 WIP (codex-main-unity2-s25) EditMode Win64 3024/1/199, stary prefab naczepy. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd art-source/world/materials/_src/build_all.py
 
 WIP (codex-main-unity2-s25) Materiały wygenerowane bez asphalt_detail_photo. Dalej: uv pip install --target artifacts/audio-deps --python 3.12 soundfile cffi pycparser typing_extensions --no-deps
+
+WIP (codex-main-unity2-s25) Regeneracja pojazdów, lab i audio. Dalej: pwsh scripts/import-region.ps1 -Region bialystok-industrial-c -Tiers Low,High -MaterialTier High -BuildTarget Win64
