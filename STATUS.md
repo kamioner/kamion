@@ -9653,3 +9653,6 @@ Następny krok: pwsh scripts/unity-slot.ps1 -Status -Pool heavy -Owner codex-lat
 
 Wiadukt zbudowany raz, 64 GLB, ściany 22 max 3,182 m. Tor w prywatnym High i Low: 1,697 m, 40,055°, próg 1 cm. Palety 4,466 m.
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-latwe-rampy-s25
+
+Wiadukt High 6/6. Przy bramie korekta toru zwiększyła najgorszy zapas z 1,337 do 1,636 m, maksimum przegubu 43,28°, próg 1 cm. Obejrzano oba stany w obu pogodach. Oferty wykonują QA Unity, bez aktywnego generatora.
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-latwe-rampy-s25
