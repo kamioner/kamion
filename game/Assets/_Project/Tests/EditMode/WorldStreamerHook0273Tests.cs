@@ -150,13 +150,19 @@ namespace Game.Tests
             var collider = barrier.AddComponent<BoxCollider>();
             // p40 first reported contact. Other rows model a barrier under the trailer.
             barrier.transform.localPosition = p40 ? new Vector3(-1000.65f, -2.28f, -318.88f)
-                : trailer + new Vector3((float)(east.anchorX - root.anchorX), 0, 0);
+                : trailer + new Vector3((float)(east.anchorX - root.anchorX), (float)(east.anchorZ - root.anchorZ), 0);
+            // Region roots are placed at -anchorZ. Edge meshes use absolute elevations.
+            barrier.transform.localPosition += Vector3.up * (float)root.anchorZ;
+            var body = Make("TrailerEnvelope").AddComponent<BoxCollider>();
+            body.size = new Vector3(2.5f, 2f, 12f);
             bool TouchesBarrier()
             {
                 Physics.SyncTransforms();
                 var frame = new DriveCheckpoint.Origin(root.anchorX, root.anchorY, root.anchorZ);
                 Assert.IsTrue(point.TryRestore(frame, out _, out var center));
-                return Array.IndexOf(Physics.OverlapBox(center, new Vector3(1.25f, 1f, 6f), rotation), collider) >= 0;
+                return barrier.activeInHierarchy && collider.enabled &&
+                    Physics.ComputePenetration(body, center, rotation, collider, barrier.transform.position,
+                        barrier.transform.rotation, out _, out _);
             }
             root.GetComponent<WorldBoundary>().closures = new[] {
                 new WorldBoundary.Closure { exitSide = offset < 0 ? TileSide.E : TileSide.W, widthM = 8f }
@@ -167,7 +173,7 @@ namespace Game.Tests
             stream.Init(graph, start, root);
             stream.enabled = false;
             Assert.IsTrue(barrier.activeInHierarchy);
-            Assert.IsTrue(TouchesBarrier(), "premature SetPose would overlap closure");
+            Assert.IsTrue(TouchesBarrier(), $"expected overlap at {barrier.transform.position}, trailer {trailer}");
             Assert.IsFalse(stream.PrepareResume(point), "SetPose allowed with live closure");
             var commands = new StreamCommand[graph.Count];
             Assert.AreEqual(1, stream.Policy.Decide(root.anchorX, root.anchorY, 0, 0, commands));

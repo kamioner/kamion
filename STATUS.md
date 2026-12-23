@@ -9674,3 +9674,6 @@ Dalej pod slotem heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cl
 
 S25 szew — budżety GIS 77/77. Dodano zapytanie Physics.OverlapBox dla obrysu naczepy i sprawdzenie zwolnienia żądania.
 Dalej pod slotem unity: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter ResumeSeam
+
+S25 szew — próba fizyczna wykryła błąd wysokości w makiecie (root -138,75 m na DW678-03). Skorygowano wysokość i użyto Physics.ComputePenetration.
+Dalej pod slotem unity: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter ResumeSeam
