@@ -191,6 +191,47 @@ namespace Game.Gameplay
             return float.IsNaN(y) ? routePoint.y : y;
         }
 
+        // Surveyed pickup lanes. WORKING_VALUE: vertical search range and support sampling interval.
+        public static bool ClearPickup(ref Vector3 point, Quaternion heading, IList<Transform> ignore)
+        {
+            const float length = 16.5f;
+            const float rear = length - StartClearance.FrontM;
+            var forward = heading * Vector3.forward;
+            var right = heading * Vector3.right;
+            bool Surface(Vector3 p, out float y)
+            {
+                y = float.NegativeInfinity;
+                foreach (var hit in Physics.RaycastAll(p + Vector3.up * 100, Vector3.down, 200,
+                             ~0, QueryTriggerInteraction.Ignore))
+                {
+                    if (!(hit.collider is MeshCollider) || IsUnder(hit.transform, ignore)) continue;
+                    string name = hit.collider.name;
+                    if (!name.StartsWith("col_asphalt") && !name.StartsWith("col_paving")) continue;
+                    y = Mathf.Max(y, hit.point.y);
+                }
+                return !float.IsNegativeInfinity(y);
+            }
+            if (!Surface(point, out float ground) ||
+                !Surface(point - forward * rear, out float back) ||
+                !Surface(point + forward * StartClearance.FrontM, out float front)) return false;
+            point.y = ground;
+            for (int i = 0; i <= 17; i++)
+            {
+                var centre = point + forward * (length * i / 17 - rear);
+                var edge = right * StartClearance.HalfWidthM;
+                if (!Surface(centre - edge, out _) || !Surface(centre + edge, out _)) return false;
+            }
+            var rotation = Quaternion.LookRotation(forward * length + Vector3.up * (front - back));
+            var mid = point + forward * (length / 2 - rear);
+            mid.y = (front + back) / 2;
+            mid += rotation * Vector3.up * ((BoxBottomM + BoxTopM) / 2);
+            var half = new Vector3(StartClearance.HalfWidthM + StartClearance.MarginM,
+                (BoxTopM - BoxBottomM) / 2, length / 2 + StartClearance.MarginM);
+            foreach (var hit in Physics.OverlapBox(mid, half, rotation, ~0, QueryTriggerInteraction.Ignore))
+                if (!IsUnder(hit.transform, ignore)) return false;
+            return true;
+        }
+
         static bool IsUnder(Transform t, IList<Transform> roots)
         {
             if (roots == null) return false;

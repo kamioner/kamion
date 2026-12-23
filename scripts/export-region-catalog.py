@@ -336,6 +336,30 @@ def ordinal_ignore_case_key(value: str) -> str:
     return "".join(letters)
 
 
+def pending_ids(cat: dict, known_ids: set[str] | None = None) -> set[str]:
+    """Ids that may carry a route_start.json before menu registration (the pending set of main()):
+    catalog candidates, whole stage queues that are not registered at all, and podlaskie-s25 coverage
+    cards not registered yet (a GIS card exports its control route before scene import)."""
+    if known_ids is None:
+        known_ids = {r["id"] for r in cat["regions"]}
+    pending = {entry["id"] for entry in cat.get("candidates", [])}
+    # register_stage publishes the entire queue. Never exempt a partially registered stage.
+    for path in sorted(PLANS.glob("d67-etap*/queue.csv")):
+        if not path.parent.name.removeprefix("d67-etap").isdigit():
+            continue
+        with path.open(encoding="utf-8-sig", newline="") as stream:
+            tiles = {row["tile"] for row in csv.DictReader(stream)}
+        if tiles.isdisjoint(known_ids):
+            pending.update(tiles)
+    # Podlasie GIS cards carry control routes before scene import and menu registration.
+    coverage = PLANS / "podlasie-s25/coverage.csv"
+    if coverage.is_file():
+        with coverage.open(encoding="utf-8-sig", newline="") as stream:
+            pending.update(row["id"] for row in csv.DictReader(stream)
+                           if row["id"].startswith("podlaskie-") and row["id"] not in known_ids)
+    return pending
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     mode = ap.add_mutually_exclusive_group()
@@ -369,14 +393,11 @@ def main(argv: list[str] | None = None) -> int:
     changes: list[str] = []
     city = REPO / "Data/build_regions.bialystok-full.json"
     city_data = None
-    # Standalone copies of the catalog also distinguish pending routes from unknown IDs.
-    pending = {entry["id"] for entry in cat.get("candidates", [])}
     if city.is_file() and CATALOG.is_relative_to(REPO / "game"):
         variant = json.loads(city.read_text(encoding="utf-8"))
         before = variant["regions"].copy()
         previous = cat.get("candidates")
         sync_city(cat, variant, a.register_city or [])
-        pending = set(variant["candidates"])
         if previous != cat["candidates"]:
             changes.append("Białystok: refresh catalog candidates")
         if before != variant["regions"]:
@@ -387,18 +408,8 @@ def main(argv: list[str] | None = None) -> int:
     errors = apply_derived_sets(cat, changes)
     ids = [r["id"] for r in cat["regions"]]
     known_ids = set(ids)
-    # register_stage publishes the entire queue. Never exempt a partially registered stage.
-    for stage in stages:
-        with (PLANS / f"d67-etap{stage}/queue.csv").open(encoding="utf-8-sig", newline="") as stream:
-            tiles = {row["tile"] for row in csv.DictReader(stream)}
-        if tiles.isdisjoint(known_ids):
-            pending.update(tiles)
-    # Podlasie GIS cards carry control routes before scene import and menu registration.
-    coverage = PLANS / "podlasie-s25/coverage.csv"
-    if coverage.is_file():
-        with coverage.open(encoding="utf-8-sig", newline="") as stream:
-            pending.update(row["id"] for row in csv.DictReader(stream)
-                           if row["id"].startswith("podlaskie-") and row["id"] not in known_ids)
+    # Standalone copies of the catalog also distinguish pending routes from unknown IDs.
+    pending = pending_ids(cat, known_ids)
     ids_by_alias_key = {ordinal_ignore_case_key(rid): rid for rid in ids}
     on_disk = sorted(p.name for p in REGIONS.iterdir() if (p / "route_start.json").exists())
     for rid in on_disk:

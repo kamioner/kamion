@@ -24,6 +24,96 @@ namespace Game.Tests
     /// </summary>
     public class NavTripTests
     {
+        [TestCase("dw669-palety")]
+        [TestCase("jezewo-materialy")]
+        [TestCase("jezewo-powrot")]
+        [TestCase("etap2-tam")]
+        [TestCase("etap2-powrot")]
+        public void PickupDepartureGps(string id)
+        {
+            var graph = Graph();
+            var job = JsonUtility.FromJson<NavTripsData>(Resources.Load<TextAsset>("Nav/cargo_trips.authored").text).Find(id);
+            var tile = graph.Tiles[graph.IndexOf(job.tiles[0])];
+            var position = new Vector2((float)(job.startX - tile.anchorX), (float)(job.startY - tile.anchorY));
+            var trip = new NavTrip(job, key => Anchor(graph, key), strict: true);
+            trip.SetCurrent(job.tiles[0]);
+            trip.Truck.WeightCt = (ushort)Mathf.CeilToInt(job.grossKg / 10f);
+            for (int i = 0; i < job.tiles.Length + 2 && !trip.PlanDone; i++)
+                trip.StepPlan(position, job.startYawDeg);
+            Assert.IsFalse(trip.Failed, trip.FailReason);
+            Assert.IsTrue(trip.PlanDone);
+            var path = trip.Legs[0].Path;
+            var angle = job.startYawDeg * Mathf.Deg2Rad;
+            var forward = new Vector2(Mathf.Sin(angle), Mathf.Cos(angle));
+            Assert.Greater(path.Count, 1);
+            for (int i = 0; i < path.ManCount; i++)
+                Assert.AreNotEqual(Maneuver.UTurn, path.ManType[i], id);
+            for (int i = 1; i < path.Count && path.S[i - 1] < 16.5f; i++)
+            {
+                var delta = path.Points[i] - path.Points[i - 1];
+                if (delta.sqrMagnitude < 0.0001f) continue;
+                Debug.Log($"PickupDeparture GPS {id} {path.Points[i-1]} -> {path.Points[i]} angle={Vector2.Angle(forward, delta)}");
+                Assert.Greater(Vector2.Dot(delta, forward), 0, id);
+            }
+        }
+        [Test]
+        public void PickupDepartureCatalog()
+        {
+            var data = JsonUtility.FromJson<NavTripsData>(Resources.Load<TextAsset>("Nav/cargo_trips.authored").text);
+            foreach (var (id, yaw) in new[] { ("dw669-palety", 67.2f), ("jezewo-materialy", 208.4f),
+                ("jezewo-powrot", 188.6f), ("etap2-tam", 337.7f), ("etap2-powrot", 78.9f) })
+            {
+                var job = data.Find(id);
+                Assert.IsTrue(job.AtPickup(job.tiles[0], job.startX, job.startY), id);
+                Assert.AreEqual(yaw, job.startYawDeg, id);
+            }
+        }
+
+#if UNITY_EDITOR
+        [UnityTest]
+        public IEnumerator PickupDepartureDw678()
+        {
+            const string path = "Assets/_Generated/World/dw678-06/World_dw678-06_High.unity";
+            if (!System.IO.File.Exists(path)) Assert.Ignore("Requires imported DW678-06 High");
+            var scene = UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(path,
+                new UnityEngine.SceneManagement.LoadSceneParameters(UnityEngine.SceneManagement.LoadSceneMode.Additive));
+            yield return scene;
+            var world = UnityEngine.SceneManagement.SceneManager.GetSceneByPath(path);
+            var lab = world.GetRootGameObjects().SelectMany(o => o.GetComponentsInChildren<DrivingLabBootstrap>()).Single();
+            var truck = lab.vehicle;
+            lab.enabled = false;
+            var start = truck.transform.position;
+            Debug.Log($"PickupDeparture start={start:F2} yaw={truck.transform.eulerAngles.y}");
+            Assert.Less(Vector2.Distance(new Vector2(start.x, start.z), new Vector2(-102, 277)), 1f);
+            Assert.Less(Mathf.Abs(Mathf.DeltaAngle(78.9f, truck.transform.eulerAngles.y)), 1);
+            var heading = Quaternion.Euler(0, 78.9f, 0);
+            var ignore = new[] { truck.transform, lab.trailer.transform };
+            var p = start;
+            Assert.IsTrue(SpawnSafety.ClearPickup(ref p, heading, ignore));
+            var block = new GameObject("rear obstacle");
+            block.AddComponent<BoxCollider>();
+            block.transform.position = p - heading * Vector3.forward * 11 + Vector3.up;
+            Physics.SyncTransforms();
+            bool clear = SpawnSafety.ClearPickup(ref p, heading, ignore);
+            block.SetActive(false);
+            Object.Destroy(block);
+            Assert.IsFalse(clear);
+            yield return null;
+            truck.Input.Selector = Game.Vehicle.Physics.GearSelector.Drive;
+            truck.Input.ParkingBrake = false;
+            truck.Input.Brake = 0;
+            truck.Input.Throttle = 0.8f;
+            truck.Input.Steer = 0;
+            float until = Time.time + 30;
+            while (Time.time < until && truck.transform.position.x < -52) yield return new WaitForFixedUpdate();
+            var end = truck.transform.position;
+            Debug.Log($"PickupDeparture end={end:F2}");
+            yield return UnityEngine.SceneManagement.SceneManager.UnloadSceneAsync(world);
+            Assert.GreaterOrEqual(end.x, -52);
+            Assert.Less(Mathf.Abs(Vector3.Dot(end - start, heading * Vector3.right)), 1.5f);
+        }
+#endif
+
         [TestCase(0, 1, 0, 12)]
         [TestCase(1, 0, 0, 3)]
         [TestCase(0, -1, 0, 6)]

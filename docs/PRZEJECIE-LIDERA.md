@@ -9,6 +9,7 @@ Dla nowej sesji (dowolny model lub konto). Sekcja „Stan teraz” jest aktualiz
 4. Automaty: `pwsh artifacts/lead-s25/start-daemons.ps1` uruchamia tylko brakujące, działających nie rusza.
 5. Zlecenia: ostatnia linia `artifacts/<nazwa>/cli.status` (`started…` albo `exit=N czas`), wynik w `artifacts/<nazwa>/WYNIKI.md`.
 6. Dopisz w HANDOVER, że przejmujesz.
+7. Ustaw własną kontrolę co 30 minut. Wiadomości „BUDZIK” i stary tekst o 40–50 zleceniach są nieaktualne.
 
 ## Zasady właściciela
 - Odpowiadaj po polsku, prosto i krótko. Pytania tylko klikalne, nigdy w nocy.
@@ -32,28 +33,34 @@ Dla nowej sesji (dowolny model lub konto). Sekcja „Stan teraz” jest aktualiz
 - Python, worldgen i pytest tylko przez `scripts/cli-jobs/wgpy.cmd`. Unity tylko pod slotem heavy (`artifacts/locks/heavy-slots`).
 - Konto Codex: `artifacts/lead-s25/codex-home.txt` (teraz ula.chrzwska, `C:\Users\matma\.codex`). Test po awarii: `codex exec -m gpt-6.2-sol --skip-git-repo-check "ok"`. Logowanie robi właściciel.
 
-## Stan teraz (23.12.2026, 08:22)
-**Codex stoi: limit wydatków na obu kontach.** Przerwane, do wznowienia przez dopisanie do queue.txt: codex-wyplata-player-s25, codex-main-unity2-s25, codex-start-kursu-s25, codex-ktl-profile-drog-s25, codex-ktl-q16-zimny-start-s25. Ich worktree zostawić. Działa tylko Mistral, Helium ma 2% do 26.12.
+## Stan teraz (23.12.2026, 12:10, prowadzi lider s26)
+**13:00:** oba kursy etapu 2 wypłacone w playerze (246 + 251 = 497 PLN, saldo po restarcie OK, sprawdzone na zrzutach); trwa przejazd od nowej gry na jednym profilu (p38). Kafle 29 z 31, przed publikacją obejrzeć nowe ślepe pasy: bacieczki 2, starosielce 1, s8-01 1, s8-03 1. Industrial-C padł na strażniku ścieżek E: w build.py. E 57 GB.
+**Sprawdzone przez s26 o 12:10:** automaty 11/11 działają. Wypłata 246 PLN (etap2-powrot) jest widoczna na zrzutach playera (`qa1.jpg` w worktree wyplata-player); saldo po restarcie znane tylko ze STATUS.md. Realnie liczą dwa zlecenia (wyplata-player: build playera; oferty-przebudowa: kafle s8-08, 09, 11), a latwe-rampy, ktl-profile-drog i kafle-komplet na nie czekają. Place odbioru od Mistrala: obejrzane 2 z 5 planów, nie wdrażać bez poprawek (wielokąt etap2-powrot wchodzi na żywopłot, ogrodzenie i pole). Q16: obejrzany jeden arkusz, bez scalenia, las nadal powtarzalny.
 
-**Cel najbliższy: pełny kurs do wypłaty w playerze Win64.**
-- Pierwsza wypłata 246 PLN była w PlayMode, od zapisu na ostatnim kaflu, sterownikiem testowym. Player: jeszcze nie.
-- `codex-wyplata-player-s25` (działa): start DW678-06 poza placem odbioru; przy `-route_s 1148` ofertę da się przyjąć, ale zestaw stoi tyłem do trasy i nawrót utknął. Używa starszego kafla wiaduktu, bez nowego placu.
-- `codex-oferty-przebudowa-s25` (działa): przebudowa kafli 5 tras ze znakami, limitem 80 na S8 i 25 poprawkami budynków. Jeroniki i Paderewskiego dobre, Bacieczki wstrzymane (2 nowe lane_blind_end), wiadukt na końcu z placem.
-- `codex-main-unity2-s25` (działa): kontrola main po nocnych scaleniach; także strzałki pasów niezgodne z GPS na ul. Maczka.
-- `codex-ktl-profile-drog-s25` (czeka na wyplata-player): 3647 z 3684 kafli KTL z drogami ma asfalt miejscami pod terenem; wybór naprawy u źródła. Pełny eksport tylko za zgodą lidera.
+Niżej opis z przekazania o 11:55:
+Właściciel 23.12 zdecydował: pracę lokalnie przejmuje inna sesja na innym koncie. Poprzedni lider (s25) już nie prowadzi, nie czekaj 45 minut. Kolejka i automaty pracują dalej same. Pamięć poprzedniej sesji: `C:\Users\matma\.claude\projects\C--KAMION-PRZENOSINY\memory\MEMORY.md` (ten sam komputer).
 
-- Dodane 23.12 rano, wszystkie w merge-skip (przegląd i scalenie ręczne): codex-start-kursu, codex-ktl-q16-zimny-start, helium-starty-ofert, helium-strzalki-pasow, helium-ktl-092-092, mistral-limity-tras, mistral-gis-11, mistral-status-znaczniki.
+**Cel najbliższy: pełny kurs do wypłaty w playerze Win64, potem decyzja właściciela o buildzie #13.**
+- `codex-wyplata-player-s25` (działa): **pierwsza wypłata w playerze Win64 High, 23.12 ok. 10:45, etap2-powrot, 0 → 246 PLN** (sterownik testowy, wg raportu Codexa, lider nie sprawdził dowodów). Teraz etap2-tam: zestaw uderzył w zaporę Closure_19_secondary na dw678-05, bo importer zapisywał tylko pierwsze z dwóch przecięć granicy przez drogę w556063115. Poprawka napisana, EditMode 3/3, trwa ponowny import i próba. Sprawdzić też: saldo po restarcie, HUD „Jazda swobodna” przy aktywnym zleceniu, uskok linii GPS przy słupku i barierze.
+- `codex-oferty-przebudowa-s25` (działa od 04:57, buduje w partiach, log milczy godzinami): postęp w .claude/worktrees/codex-oferty-przebudowa-s25/artifacts/codex-oferty-przebudowa-s25/*.log. Industrial-C nie zbudował się, Bacieczki i Starosielce mają nowe zakończenia pasów.
+- `codex-latwe-rampy-s25` (działa): decyzja właściciela „Tak, ułatw”, 4 z 5 ramp. dw678-06 zbudowany prywatnie, próg 13 → 1 cm; tykocin i wiadukt czekają na koniec oferty-przebudowa.
+- `codex-ktl-profile-drog-s25` (działa): podnoszenie dróg KTL dało asfalt ponad 0,5 m nad gruntem w wielu miejscach, pełnego eksportu nie robić.
+- `codex-ktl-q16-zimny-start-s25`: exit=0, wczytywanie lasu 26 → 1,3 ms, zostały 2 klatki powyżej 33 ms na przejazd, BEZ zgody na włączenie etapu 3. Niescalone, nieprzejrzane na obrazach.
+- `mistral-place-odbioru-s25`: exit=0, przy 5 z 5 firm jest prawdziwy plac, w kaflach brakuje go 4 razy. `propozycje.yaml` i obrazy do obejrzenia, nic nie wdrożone. Właściciel jeszcze nie pytany.
+- `codex-kafle-komplet-s25` (działa, czeka na oferty i rampy). W kolejce: `codex-odbior-kursow-s25` (czeka na wypłatę i komplet kafli).
+- Scalone dziś: start gry w strefie odbioru, GPS bez fałszywego „lekko w lewo”, groty strzałek (potrzebna przebudowa kafli), testy GIS, plac DW669. Main: EditMode 3065/0, PlayMode 4 znane błędy KTL, player Win64 działa.
 
 **Do zrobienia przez lidera**
-1. Publikacja 5 kafli: `pwsh artifacts/lead-s25/publikuj13.ps1 -Tiles "bialystok-industrial-c,bialystok-kleeberga,bialystok-porosly,bialystok-starosielce-zachod,dw669-bacieczki" -Go`, dopiero gdy nie działa żaden build_world ani import; w tle, trwa kilka minut. Porosły i Starosielce-Zachód razem. Jeśli oferty-przebudowa da nowszy kafel, użyj nowszego. Potem commit `Data/Regions/<kafel>/generated`. 8 z 13 jest już opublikowanych.
-2. Po oferty-przebudowa: przegląd, publikacja kompletu, potem kurs na nowych kaflach.
-3. Etap 3 (KTL) wyłączony. Gałęzie q12–q15 niescalone, najnowsza `codex-ktl-q15-ladowanie-s25` (testy 95/95 w q14, ładowanie 7,6 → 5–6 s). Przejrzyj obrazy; zostaje wygląd ronda, wsi i lasu, drogi pod terenem, pamięć karty 04.
-4. Bojary i Mickiewicza: nowe wersje wstrzymane.
-5. Dyski: C 165, D 74, E 103 GB; poniżej ok. 50 GB zleć porządki.
-6. Grok wraca 29.12 o 16:18: w `artifacts/lead-s25/grok-odczyt2.ps1` zmień datę końca i uruchom (115 zadań w zapasie, 5 naraz). Gemini odnawia się 26.12 ok. 18:55.
+1. Przegląd i ręczne scalanie: wszystkie powyższe zlecenia są w `merge-skip.txt` (oprócz porządków). Obejrzyj obrazy przed scaleniem. W worktree bywają niezamierzone zmiany QualitySettings.asset, DrivingLab.unity i .meta, nie scalaj ich.
+2. Publikacja kafli do wspólnych danych dopiero z kompletu `codex-kafle-komplet-s25`. Starsza lista 5 kafli białostockich w publikuj13.ps1 jest zapasem. Nie publikuj podczas build_world ani importu.
+3. Nie usuwać D:/kamion-wt/codex-plac-magazynu-s25 (jedyny pełny wynik placu).
+4. Etap 3 (KTL) wyłączony, gałęzie q12–q16 niescalone. Zostaje: drogi pod terenem, wygląd wsi i lasu, płynność.
+5. Bojary i Mickiewicza: nowe wersje wstrzymane.
+6. Dyski: C 106, D 82, E 65 GB; poniżej ok. 50 GB pilne porządki.
+7. Codex: gdy zlecenia padają z „spend cap”, zrób test z sekcji wyżej. Po odnowieniu dopisz przerwane nazwy do queue.txt.
+8. Grok wraca 29.12 o 16:18: w `artifacts/lead-s25/grok-odczyt2.ps1` zmień datę końca i uruchom (115 zadań, 5 naraz). Gemini 2%, odnawia się 26.12 ok. 18:55.
 
 **Pytania do właściciela (w dzień)**
-- Ułatwienia ramp: etap2-powrot jest bardzo trudny (zapas 0,44 m, przegub 62°). Propozycje i plany: `artifacts/helium-doki-sciana-s25/WYNIKI.md`. Zalecenie: poszerzyć bramę i odsunąć dok od rogu hali.
 - Wyprzedzanie przez auta (TrafficPass) działa tylko w testach: podłączyć czy usunąć?
 - SUV: „skróć” czy „zostaw 7 miejsc”? (agent-a435aae21b16ad528, niescalony)
 - Mały build z jedną trasą przed buildem #13?

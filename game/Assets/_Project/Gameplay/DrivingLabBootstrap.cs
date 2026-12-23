@@ -240,7 +240,11 @@ namespace Game.Gameplay
             if (trailer == null) m_Spawn = LabSpawn.Solo;
             m_IgnoreRoots = new[] { vehicle.transform, trailer != null ? trailer.transform : null };
             ReadRouteArguments(platform);
-            if (!ResolveRouteStart())
+            Vector3 pickupPoint = default;
+            Quaternion pickupHeading = default;
+            bool pickupStart = spawnPoint != null && m_RouteS < 0 && string.IsNullOrEmpty(ap) &&
+                m_Spawn != LabSpawn.Solo && TryPickupStart(out pickupPoint, out pickupHeading);
+            if (!pickupStart && !ResolveRouteStart())
             {
                 // ADR 0277: no free place between the region-edge closures. The combination is NOT placed: vehicle and
                 // trailer are switched off before the first physics step, the player gets a message in the start menu.
@@ -251,7 +255,8 @@ namespace Game.Gameplay
             if (ap == "route") { if (!StartRouteDriver(platform.GetLaunchArgument("speed"))) ap = null; }
             else if (ap == StraightRunMode) ConfigureStraightRun(platform.GetLaunchArgument("speed"));
             else if (!string.IsNullOrEmpty(ap)) { ConfigureAutopilot(ap, platform.GetLaunchArgument("speed")); m_AutopilotStart = true; }
-            Spawn(m_Spawn);
+            if (pickupStart) SpawnAt(m_Spawn, pickupPoint, pickupHeading);
+            else Spawn(m_Spawn);
             if (gameObject.scene.name == DrivingLabLayout.SceneName) AttachLabVehicleCameras();
             // World scenes: edge-of-region warning and recovery when the vehicle leaves the world (ADR 0082).
             var regionRoot = FindAnyObjectByType<Game.World.WorldRegionRoot>();
@@ -267,7 +272,7 @@ namespace Game.Gameplay
             }
             // Region start (menu or adb scene=...): one log line with region, route distance, local point and road (ADR 0229).
             string menuRegion = StartRequest.ConsumeRegion();
-            if (regionRoot != null && route != null && route.points.Length > 1) LogRegionStart(regionRoot.regionId, menuRegion);
+            if (regionRoot != null && route != null && route.points.Length > 1) LogRegionStart(regionRoot.regionId, menuRegion, pickupStart ? pickupPoint : (Vector3?)null);
             // lighting=<preset> (clear | overcast | lowsun | dusk): device frames of the control set under the same light (A7).
             string menuLighting = StartRequest.ConsumeLighting();   // start menu choice; a launch argument wins
             string lighting = platform.GetLaunchArgument("lighting");
@@ -352,6 +357,29 @@ namespace Game.Gameplay
                 return;
             }
             Debug.LogWarning($"[LAB] qacam={id}: no such ControlCamera in the scene");
+        }
+
+        // Only at initial scene entry. Acceptance uses the live pose and resume owns its saved pose.
+        bool TryPickupStart(out Vector3 point, out Quaternion heading)
+        {
+            point = default;
+            heading = Quaternion.identity;
+            var root = FindAnyObjectByType<Game.World.WorldRegionRoot>();
+            if (root == null || root.gameObject.scene != gameObject.scene) return false;
+            var catalog = Resources.Load<TextAsset>("Nav/cargo_trips.authored");
+            if (catalog == null) return false;
+            foreach (var job in JsonUtility.FromJson<Game.UI.Navigation.NavTripsData>(catalog.text).trips)
+            {
+                if (!job.surveyAccepted || job.startX <= 0 || job.startY <= 0 ||
+                    job.tiles == null || job.tiles.Length == 0 ||
+                    !job.AtPickup(root.regionId, job.startX, job.startY)) continue;
+                point = root.ToUnity(job.startX, job.startY, root.anchorZ);
+                heading = Quaternion.Euler(0, job.startYawDeg, 0);
+                Physics.SyncTransforms();
+                if (SpawnSafety.ClearPickup(ref point, heading, m_IgnoreRoots)) return true;
+                Debug.LogWarning($"[START] {job.id} blocked or missing pavement, using route");
+            }
+            return false;
         }
 
         static LabSpawn ParseSpawn(string arg, LabSpawn fallback)
@@ -560,13 +588,14 @@ namespace Game.Gameplay
 
         /// <summary>Start log of a world scene (ADR 0229): region id + region-local start point + road of the routing graph.
         /// Runs once after the spawn (loads the region graph once; not part of the driving loop).</summary>
-        void LogRegionStart(string sceneRegion, string menuRegion)
+        void LogRegionStart(string sceneRegion, string menuRegion, Vector3? pickup)
         {
             if (!string.IsNullOrEmpty(menuRegion) && menuRegion != sceneRegion)
                 Debug.LogWarning("[START] menu region " + menuRegion + " but the scene holds " + sceneRegion);
             // Baked spawn point used as is (no route_s, nothing moved): log where it stands, not the 12 m default (ADR 0262).
             float s = m_RouteS >= 0f ? m_RouteS : spawnPoint != null ? NearestRouteS(route, spawnPoint.position) : RegionStart.DefaultStartS;
-            Vector2 en = RegionStart.LocalPointAt(route.points, route.distances, s);
+            if (pickup.HasValue) s = NearestRouteS(route, pickup.Value);
+            Vector2 en = pickup.HasValue ? new Vector2(pickup.Value.x, pickup.Value.z) : RegionStart.LocalPointAt(route.points, route.distances, s);
             var road = RegionStart.FindRoad(Game.Core.Navigation.RouteGraph.Load(sceneRegion), en);
             Debug.Log(RegionStart.Describe(sceneRegion, s, en, road));
         }
