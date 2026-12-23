@@ -373,8 +373,9 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     occupied = shapely.union_all([surface_outline, bpoly]) if any(p["mat"] in PV.CYCLE_EDGED for p in paved) else None
     if occupied is not None:
         shapely.prepare(occupied)
+    yard_top = FU.SurfaceTop(road_parts) if any(p.get("yard_join") for p in paved) else None
     PV.build_meshes(w.buf, paved, np.where(np.isfinite(pz), pz, sm), hf, walls=bpoly.boundary, roads_poly=roads_poly,
-                    ground=zc, occupied=occupied, grades=path_grades)
+                    ground=zc, occupied=occupied, grades=path_grades, road_surface=yard_top)
     if ground_cycleways:
         CY.paint(w.buf, ground_cycleways, PV.road_footprint_polygon([p for p in road_parts if p.mat.startswith("road_")]), cyc_rep)
     if cutting_bridges:
@@ -489,7 +490,9 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     park_polys += [PV._poly_local(f["geometry"]["coordinates"], w.origin) for f in src["bdot10k"]["OT_KUKO_A"]
                    if f["props"].get("rodzaj") == "parking" and f["geometry"]["type"] == "Polygon"]
     carriage = PV.road_footprint_polygon([p for p in road_parts if p.mat.startswith("road_")])
-    LF.place(pl, docks, paved, blds, roads_poly, bpoly, route_P, frep, buf=w.buf, zsurf=zsurf, park_polys=park_polys,
+    # A truck manoeuvring apron is drivable but does not offer space for parking or yard props.
+    prop_areas = [p for p in paved if not p.get("keep_clear")]
+    LF.place(pl, docks, prop_areas, blds, roads_poly, bpoly, route_P, frep, buf=w.buf, zsurf=zsurf, park_polys=park_polys,
              no_parking=DY.no_parking(overrides, origin) + GT.no_parking(frep), authored_trailers=DY.dock_trailers(overrides),
              tyre_keep_off=roads_poly.buffer(0.5) if any(o.get("kind") == "life_rules" and o.get("tyre_scrub_off_roads")
                                                            for o in overrides) else None,   # ADR 0179
