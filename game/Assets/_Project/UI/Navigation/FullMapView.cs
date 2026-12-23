@@ -686,7 +686,7 @@ namespace Game.UI.Navigation
             m_TripMinutes = minutes;
             m_TripArrived = arrived;
 
-            string sub = dock ? NavText.DockApproach : arrived ? NavText.Arrived : "";
+            string sub = dock ? NavText.DockTarget : arrived ? NavText.Arrived : "";
             if (m_TripDistance.Length > 0) sub = NavText.Remaining + " " + m_TripDistance;
             if (minutes > 0) sub += " · " + NavText.About + " " + minutes + " " + NavText.Minutes;
             if (m_TripDetail.Length > 0) sub = sub.Length > 0 ? sub + " · " + m_TripDetail : m_TripDetail;

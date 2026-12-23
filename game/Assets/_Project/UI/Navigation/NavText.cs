@@ -27,6 +27,8 @@ namespace Game.UI.Navigation
         public const string OffReach = "Brak dojazdu w obrębie mapy. Znacznik przeniesiono.";
         public const string StartOffRoad = "Pojazd poza siecią dróg";
         public const string AlreadyThere = "Jesteś już w tym miejscu";
+        // The map stays visible even when the rig is stopped and ready to unload.
+        public const string DockTarget = "Rampa";
         public const string DockApproach = "Jedź do rampy";
         public const string ConfirmUnload = "Potwierdź rozładunek";
         public const string ReverseTrailer = "Zawróć i cofnij naczepę do rampy.";
@@ -39,7 +41,7 @@ namespace Game.UI.Navigation
         // Clock bearing relative to the cab. The distance is between the two envelope centres.
         public static string DockHint(string gateId, int hour, int metres, string correction)
         {
-            string target = gateId == "se-dock-07" ? "Rampa 07" : "Rampa";
+            string target = gateId == "se-dock-07" ? "Rampa 07" : DockTarget;
             string instruction = correction ?? DockApproach;
             return metres == 0 ? $"{target} · {instruction}" :
                 $"{target} · godz. {hour} · {metres} m · {instruction}";
