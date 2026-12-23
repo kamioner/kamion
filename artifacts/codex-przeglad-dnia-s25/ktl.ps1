@@ -29,4 +29,3 @@ public class Probe {
 "@
 Add-Type -TypeDefinition $src
 [Probe]::Check()
-

@@ -9675,3 +9675,6 @@ Następnie uruchom pwsh -File artifacts/codex-przeglad-dnia-s25/ktl.ps1
 
 KTL e4cc41469d na syntetycznym podjeździe 4% obniża drogę 12 cm pod NMT. Kandydat łatki daje 0 cm, zgodność szwów UNVERIFIED. Wstrzymać scalenie.
 Następnie uruchom pwsh -File artifacts/codex-przeglad-dnia-s25/check.ps1
+
+Raport i dowody zapisano w artifacts/codex-przeglad-dnia-s25. Unity i visual-qa UNVERIFIED, brak wygenerowanych scen świata i game/Library.
+Następnie uruchom Get-Content artifacts/codex-przeglad-dnia-s25/WYNIKI.md
