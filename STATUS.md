@@ -9668,3 +9668,6 @@ Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool unity -Owner codex-za
 
 codex-zaciecia-kafli-s25 — EditMode przed zmianą 13/14. Przy budżecie 0 ms ostatni chunk i Ready przypadają na jedno wywołanie.
 Następny krok: rg -n 'activationBudgetMs|PollCook' game/Assets/_Project/World/Runtime/Streaming/WorldStreamer.cs
+
+codex-zaciecia-kafli-s25 — odroczono Ready po wyczerpaniu budżetu przez ostatni chunk sceny, dodano 4 znaczniki profilera. EditMode 14/14. Zysk ms UNVERIFIED.
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-zaciecia-kafli-s25

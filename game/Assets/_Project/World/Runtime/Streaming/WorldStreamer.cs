@@ -258,6 +258,11 @@ namespace Game.World.Streaming
         readonly List<GameObject> m_Roots = new List<GameObject>(64);
         readonly List<Rigidbody> m_Bodies = new List<Rigidbody>(32);
         readonly List<Vector3> m_BodyPos = new List<Vector3>(32);
+        static readonly Unity.Profiling.ProfilerMarker SceneSetup = new("WorldStreamer.OnTileLoaded");
+        static readonly Unity.Profiling.ProfilerMarker ChunkEnable = new("WorldStreamer.EnableChunk");
+        static readonly Unity.Profiling.ProfilerMarker ReadySync = new("WorldStreamer.ReadySyncTransforms");
+        static readonly Unity.Profiling.ProfilerMarker UnloadRequest = new("WorldStreamer.BeginUnload");
+
         readonly Stopwatch m_Clock = new Stopwatch();
         float m_NextDecide, m_LastUnloadAssets = -1000f;
         bool m_UnloadAssetsPending, m_RebasePending;
@@ -1053,6 +1058,7 @@ namespace Game.World.Streaming
 
         void OnTileLoaded(Tile t, Scene scene)
         {
+            using var setup = SceneSetup.Auto();
             if (Policy.StateOf(t.index) != TileState.Loading)
             {
                 FinishTrace(t, LoadPhaseTrace.Outcome.Cancelled);
@@ -1115,17 +1121,27 @@ namespace Game.World.Streaming
                     return;
                 }
                 m_Clock.Restart();
+                bool spentChunkBudget = false;
                 // At least one chunk per frame, then while the budget lasts.
                 while (t.nextChunk < t.chunks.Length)
                 {
                     if (allowChunk != null && !allowChunk(Graph.Tiles[i].id, t.nextChunk)) return;
                     var c = t.chunks[t.nextChunk++];
-                    if (c != null) c.SetActive(true);
-                    if (t.ktl || m_Clock.Elapsed.TotalMilliseconds >= activationBudgetMs) break;
+                    if (c != null)
+                    {
+                        using var enable = ChunkEnable.Auto();
+                        c.SetActive(true);
+                    }
+                    if (t.ktl) break;
+                    spentChunkBudget = m_Clock.Elapsed.TotalMilliseconds >= activationBudgetMs;
+                    if (spentChunkBudget) break;
                 }
                 if (t.ktl && !Publication.Available) return;
                 bool cooked = t.cooker == null || t.cooker.PollCook(collidersPerFrame);
-                if (t.nextChunk < t.chunks.Length || !cooked) return;   // one activating tile at a time
+                if (t.nextChunk < t.chunks.Length || !cooked) return;
+                // Keep cooking in parallel, but avoid stacking Ready (instances, sync, edges)
+                // on an over-budget final scene chunk. Next Update has no chunks left.
+                if (spentChunkBudget) return;
                 if (t.ktl && !t.ktlValidated && !CompleteKtl(t.root.gameObject, true))
                 {
                     ReleaseKtl(t.root.gameObject);
@@ -1141,7 +1157,7 @@ namespace Game.World.Streaming
                     return;
                 }
                 if (t.instances != null) t.instances.enabled = true;
-                Physics.SyncTransforms();
+                using (ReadySync.Auto()) Physics.SyncTransforms();
                 Policy.SetState(i, TileState.Ready);
                 if (t.ktl)
                 {
@@ -1167,6 +1183,7 @@ namespace Game.World.Streaming
 
         void BeginUnload(Tile t)
         {
+            using var request = UnloadRequest.Auto();
             int i = t.index;
             m_Demand?.Evict(Graph.Tiles[i].id);
             // Close the seams of the neighbours first (their closures come back before the geometry goes).
