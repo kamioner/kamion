@@ -47,6 +47,10 @@ namespace Game.UI.Navigation
                 $"{target} · godz. {hour} · {metres} m · {instruction}";
         }
 
+        public static string ReverseStartHint(int hour, int metres, string instruction) =>
+            metres == 0 ? $"Start cofania · {instruction}" :
+                $"Start cofania · godz. {hour} · {metres} m · {instruction}";
+
         public const string Arrived = "Cel osiągnięty";
         public const string OffRoute = "Poza trasą";
         public const string PointOfNoReturn = "Punkt bez powrotu";

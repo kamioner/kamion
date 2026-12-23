@@ -9665,3 +9665,6 @@ Następny krok lidera po integracji: git branch --merged main --list 'tile-podla
 
 ### codex-podejscie-rampa-s25 · 1
 Sprawdzono cztery actual0.csv, początki układów regionów i kadry DrivingLab High clear/overcast. Dalej po dodaniu prowadzenia pod slotem unity: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter DockApproach`.
+
+### codex-podejscie-rampa-s25 · 2
+Cztery pozycje, linia orientacji i napis, 90/90 EditMode. Dalej po przygotowaniu sondy pod slotem unity: `pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinCaptureTests -BuildTarget Win64`.

@@ -20,7 +20,8 @@ namespace Game.Gameplay
         DeliveryReceiptView view;
         Footprint dock;
         string region, key, gateId, courseLabel;
-        bool approaching;
+        bool approaching, positioned;
+        NavTripData trip;
         int lastHour, lastMetres;
         string lastCorrection;
         bool initialized, visible;
@@ -94,6 +95,7 @@ namespace Game.Gameplay
 
             decimal payment = navigation.AgreedPln ?? accepted.AgreedPln;
             if (payment <= 0) return;
+            trip = accepted;
             gateId = accepted.gateId;
             region = accepted.goalTile;
             key = region + "/" + accepted.companyId + "/" + accepted.gateId;
@@ -135,14 +137,19 @@ namespace Game.Gameplay
                 Present(false, null);
                 return;
             }
-            if (nav) nav.DeliveryDock = new Vector2((float)(dock.X - nav.AnchorX), (float)(dock.Z - nav.AnchorY));
+            if (nav)
+            {
+                nav.DeliveryDock = new Vector2((float)(dock.X - nav.AnchorX), (float)(dock.Z - nav.AnchorY));
+                nav.ReverseStart = null;
+            }
             bool ready = settlement.CanConfirm(key, dock, box, 0);
             if (ready)
             {
                 Present(true, null);
                 return;
             }
-            string correction = settlement.Evaluate(key, dock, box, 0) switch
+            var result = settlement.Evaluate(key, dock, box, 0);
+            string correction = result switch
             {
                 UnloadGate.Result.OutsideEnvelope when !close => null,
                 UnloadGate.Result.OutsideEnvelope when Math.Cos(box.Yaw - dock.Yaw) <= 0 => NavText.ReverseTrailer,
@@ -151,14 +158,39 @@ namespace Game.Gameplay
                 UnloadGate.Result.ParkingBrakeReleased => NavText.ApplyBrake,
                 _ => NavText.AttachCargo
             };
+            bool setup = false;
+            if (nav && nav.HasPosition && !positioned && trip.reverseX > 0 && trip.reverseY > 0 &&
+                result == UnloadGate.Result.OutsideEnvelope)
+            {
+                var start = new Vector2((float)(trip.reverseX - nav.AnchorX), (float)(trip.reverseY - nav.AnchorY));
+                var delta = start - nav.Position;
+                positioned = AtReverseStart(delta, nav.HeadingDeg, trip.reverseHeadingDeg) || distance <= dock.Length / 2;
+                if (!positioned)
+                {
+                    nav.ReverseStart = start;
+                    nav.ReverseHeadingDeg = trip.reverseHeadingDeg;
+                    setup = true;
+                    dx = delta.x;
+                    dz = delta.y;
+                    distance = delta.magnitude;
+                    correction = "Ustaw ciągnik wzdłuż linii GPS";
+                }
+            }
+            if (positioned && result == UnloadGate.Result.OutsideEnvelope && distance > dock.Length / 2)
+                correction = "Cofnij do rampy";
             int hour = ClockHour(dx, dz, truck.Body.rotation * Vector3.forward);
             int metres = (int)Math.Round(distance);
             if (hint != null && hour == lastHour && metres == lastMetres && correction == lastCorrection) return;
             lastHour = hour;
             lastMetres = metres;
             lastCorrection = correction;
-            Present(false, NavText.DockHint(gateId, hour, metres, correction));
+            Present(false, setup ? NavText.ReverseStartHint(hour, metres, correction) :
+                NavText.DockHint(gateId, hour, metres, correction));
         }
+
+        // WORKING_VALUE: guidance only. The unload gate always uses the actual trailer envelope.
+        public static bool AtReverseStart(Vector2 delta, float heading, float target) =>
+            delta.sqrMagnitude <= 4f * 4f && Mathf.Abs(Mathf.DeltaAngle(heading, target)) <= 15f;
 
         public static bool ReachedDeliveryGoal(string delivery, string route, bool finalLeg, bool arrived) =>
             arrived && finalLeg && delivery == route;
@@ -171,8 +203,12 @@ namespace Game.Gameplay
 
         void ClearDock()
         {
-            approaching = false;
-            if (navigation && navigation.nav) navigation.nav.DeliveryDock = null;
+            approaching = positioned = false;
+            if (navigation && navigation.nav)
+            {
+                navigation.nav.DeliveryDock = null;
+                navigation.nav.ReverseStart = null;
+            }
         }
 
         void Present(bool ready, string reason)

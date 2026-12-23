@@ -53,6 +53,8 @@ namespace Game.UI.Navigation
         /// <see cref="StartTrip"/>, moved by every <see cref="SwitchRegion"/> (old origin - oldToNew).</summary>
         public double AnchorX, AnchorY;
         public Vector2? DeliveryDock { get; set; }
+        public Vector2? ReverseStart { get; set; }
+        public float ReverseHeadingDeg { get; set; }
         /// <summary>ADR 0302: multi-tile trip (route over several streamed tiles) or null.</summary>
         public NavTrip Trip => m_Trip;
         public bool TripPlanning => m_TripPlanning;
@@ -203,6 +205,7 @@ namespace Game.UI.Navigation
             bool hadPin = HasPin && m_Trip == null;
             Vector2 pin = Pin + oldToNew;
             DeliveryDock += oldToNew;
+            ReverseStart += oldToNew;
             AnchorX -= oldToNew.x; AnchorY -= oldToNew.y;
             m_Work.Cancel();
             m_Graph = g;

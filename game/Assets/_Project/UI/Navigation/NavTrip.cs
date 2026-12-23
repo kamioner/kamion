@@ -134,6 +134,9 @@ namespace Game.UI.Navigation
         public string companyId, gateId;
         public double dockX, dockY, dockWidthM, dockLengthM, dockYawRad;
         public bool dockYawMeasured;
+        // Optional tractor pose at the start of actual0.csv (EPSG:2180, clockwise from north).
+        public double reverseX, reverseY;
+        public float reverseHeadingDeg;
         public int agreedGrosz, grossKg, maxGrossKg;
         public decimal AgreedPln => agreedGrosz / 100m;
 
