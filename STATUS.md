@@ -9647,3 +9647,6 @@ Następny krok: pwsh scripts/unity-slot.ps1 -Status -Pool heavy -Owner codex-lat
 
 Odtwarzalny pomiar 15 m cofania na bazowych Low dla trzech przesunięć. Palety 18 m przecinają przeszkodę, wariant 6 m ma 4,256 m. Tykocin 20 m na W i 1,5 m na N ma 10,102 m.
 Następny krok: pwsh scripts/unity-slot.ps1 -Status -Pool heavy -Owner codex-latwe-rampy-s25
+
+Skopiowano częściowy WYNIKI.md, XML, CSV i 10 PNG High do artifacts/codex-latwe-rampy-s25 lidera. Budowa ofert nadal aktywna.
+Następny krok: pwsh scripts/unity-slot.ps1 -Status -Pool heavy -Owner codex-latwe-rampy-s25
