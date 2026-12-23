@@ -12,14 +12,14 @@ Dla nowej sesji (dowolny model lub konto). Sekcja „Stan teraz” jest aktualiz
 7. Ustaw własną kontrolę co 30 minut. Wiadomości „BUDZIK” i stary tekst o 40–50 zleceniach są nieaktualne.
 
 ## Zasady właściciela
-- Odpowiadaj po polsku, prosto i krótko. Pytania tylko klikalne, nigdy w nocy.
+- Odpowiadaj po polsku, prosto i krótko. W każdym raporcie podawaj zużycie limitów (`uv run --no-project python artifacts/lead-s25/uzycie.py`, `agy usage`, Claude). Pytania tylko klikalne, nigdy w nocy.
 - „Nigdy nie wpisuj ani nie czytaj kluczy, haseł ani tokenów.”
 - „Bez Google Maps, Street View i Google Earth.”
 - „Publikację (YouTube) robi tylko właściciel.”
 - „Nie zmieniaj ustawień systemu, nie klikaj okna zapory Windows, nie aktualizuj sterownika NVIDIA.”
 - „ProjectSettings zmienia tylko lider.” „ElevenLabs tylko w zakresie D96.”
 - „Nie ubijaj działających zleceń. Przy limicie zapisz stan i zatrzymaj się.”
-- Codex najwyżej 5 zleceń naraz (`artifacts/lead-s25/max.txt`), Mistral do 5, Helium do 6, Antigravity „Claude i GPT” po jednym. Starsze teksty o 15, 40 lub 50 zleceniach są nieaktualne.
+- Codex najwyżej 15 zleceń naraz (właściciel 23.12 22:25; `artifacts/lead-s25/max.txt`), Mistral do 5, Helium do 6, Antigravity „Claude i GPT” po jednym. Starsze teksty o 15, 40 lub 50 zleceniach są nieaktualne.
 - Fale mechanik gry zatrzymane: żadnych wymyślonych funkcji ani martwego kodu.
 - Build #13: „Najpierw dopracować”, czyli dopiero po odbiorze pętli kursu i etapu 3.
 
