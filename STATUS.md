@@ -9582,3 +9582,4 @@ DW678-06: katalog 90 m, 1148 m prowadzi na zachód. NavStreamFollower planuje z 
 codex-start-kursu-s25: włączono main, przywrócono QualitySettings. Dalej: rg -n ResolveRouteStart game/Assets
 codex-start-kursu-s25: 5 pozycji startowych z kontrolą podparcia i obrysu 16,5 m. DW678 wariant C w strefie, brak placu w GLB. Dalej: pwsh scripts/test.ps1 -Platform PlayMode -Filter PickupDeparture -BuildTarget Win64 (heavy)
 codex-start-kursu-s25: PlayMode start (-102,277), 78,9°, przeszkoda wykryta. Próba jazdy na Neutral nie ruszyła, ustawiono Drive. Dalej: pwsh scripts/test.ps1 -Platform PlayMode -Filter PickupDeparture -BuildTarget Win64 (heavy)
+codex-start-kursu-s25: PlayMode 2/2, GIS 77/77, obejrzane cztery rekonstrukcje High clear/overcast. Dalej: pwsh scripts/test.ps1 -Platform PlayMode -Filter PickupDeparture -BuildTarget Win64 (heavy)

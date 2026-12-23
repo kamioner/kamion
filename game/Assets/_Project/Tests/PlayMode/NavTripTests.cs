@@ -24,6 +24,36 @@ namespace Game.Tests
     /// </summary>
     public class NavTripTests
     {
+        [TestCase("dw669-palety")]
+        [TestCase("jezewo-materialy")]
+        [TestCase("jezewo-powrot")]
+        [TestCase("etap2-tam")]
+        [TestCase("etap2-powrot")]
+        public void PickupDepartureGps(string id)
+        {
+            var graph = Graph();
+            var job = JsonUtility.FromJson<NavTripsData>(Resources.Load<TextAsset>("Nav/cargo_trips.authored").text).Find(id);
+            var tile = graph.Tiles[graph.IndexOf(job.tiles[0])];
+            var position = new Vector2((float)(job.startX - tile.anchorX), (float)(job.startY - tile.anchorY));
+            var trip = new NavTrip(job, key => Anchor(graph, key), strict: true);
+            trip.SetCurrent(job.tiles[0]);
+            trip.Truck.WeightCt = (ushort)Mathf.CeilToInt(job.grossKg / 10f);
+            for (int i = 0; i < job.tiles.Length + 2 && !trip.PlanDone; i++)
+                trip.StepPlan(position, job.startYawDeg);
+            Assert.IsFalse(trip.Failed, trip.FailReason);
+            Assert.IsTrue(trip.PlanDone);
+            var path = trip.Legs[0].Path;
+            var angle = job.startYawDeg * Mathf.Deg2Rad;
+            var forward = new Vector2(Mathf.Sin(angle), Mathf.Cos(angle));
+            Assert.Greater(path.Count, 1);
+            for (int i = 1; i < path.Count && path.S[i - 1] < 16.5f; i++)
+            {
+                var delta = path.Points[i] - path.Points[i - 1];
+                if (delta.sqrMagnitude < 0.0001f) continue;
+                Debug.Log($"PickupDeparture GPS {id} {path.Points[i-1]} -> {path.Points[i]} angle={Vector2.Angle(forward, delta)}");
+                Assert.Greater(Vector2.Dot(delta, forward), 0, id);
+            }
+        }
         [Test]
         public void PickupDepartureCatalog()
         {
