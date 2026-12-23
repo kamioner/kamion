@@ -9625,3 +9625,4 @@ HEAD = main 9f7579dc. 642 rekordy, 6058,781 m odcinków z minimum <3,25. Najwię
 s25: orto GUGiK 9 stacji na krawędź, poprawiono dwa przekroje GP. Bazowy build przerwany po 2209 s, próba diagnostyczna wskazała nominal_sides. Dalej: Get-Content artifacts/codex-szersze-drogi-s25/net-before.txt
 s25: D94 ograniczony do krawędzi ofert, próg i opóźnienie dodatkowego pasa. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
 s25: testy 121 passed. Prywatne buildy bazowe Wiadukt 5694,6 s i Bacieczki 2199,6 s, High clear i overcast obejrzane. Korekta strony płotu w220167930. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-szersze-drogi-s25
+s25: wydzielono lane_run_cuts po błędzie kolizji z licznikiem oznakowania. 4 testy zielone. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-szersze-drogi-s25

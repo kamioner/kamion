@@ -48,3 +48,9 @@ def test_lane_gain():
         assert len(centres["fwd"]) == n
         assert min(-np.diff([hw, *bounds, -hw])) >= 3 - 1e-8
         assert sec.lanes == 3
+
+
+def test_paint_runs_at_lane_gain_and_section_boundary():
+    sec = section(True, 3)
+    N.gameplay_widen(route(sec), .25)
+    assert markings.lane_run_cuts([0, 0, 0, 1], [4.1, 4.5, 4.6, 3.0], [sec, section()]) == [0, 1, 3, 4]

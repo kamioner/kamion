@@ -157,6 +157,18 @@ def arrow_glyph(turns: list, long: bool):
     return g.simplify(0.005)
 
 
+def lane_run_cuts(sidx, widths, sections):
+    """Split paint runs at lane-gain thresholds as well as section boundaries."""
+    cuts = [0, *(np.flatnonzero(np.diff(sidx)) + 1), len(sidx)]
+    gains = []
+    for start, stop in zip(cuts, cuts[1:]):
+        section = sections[int(sidx[start])]
+        if section.offer_taper():
+            lanes = [section.lanes_at(h) for h in widths[start:stop]]
+            gains.extend(start + np.flatnonzero(np.diff(lanes)) + 1)
+    return sorted(cuts + gains)
+
+
 def lane_layout(sec, hw, dirn):
     """Return (centre_line_lat or None, [lane boundary lats], lane centres by travel dir)."""
     lw, e = lane_w_of(sec, hw), sec.edge_strip        # ADR 0233: local lane width on `lanes_follow_width` sections
@@ -626,14 +638,7 @@ def _build_markings(buf: MeshBuf, net, juncs, ctx_points, report: dict):
             continue
         # piecewise by section
         sidx = c.sec_idx
-        cuts = [0] + [k for k in range(1, len(sidx)) if sidx[k] != sidx[k - 1]] + [len(sidx)]
-        # Split paint runs at lane-gain thresholds as well as section boundaries.
-        for start, stop in list(zip(cuts, cuts[1:])):
-            section = secs[int(sidx[start])]
-            if section.offer_taper():
-                counts = [section.lanes_at(h) for h in c.hw[start:stop]]
-                cuts.extend(start + i + 1 for i in np.flatnonzero(np.diff(counts)))
-        cuts.sort()
+        cuts = lane_run_cuts(sidx, c.hw, secs)
         appr = approach_ends(c, arm_info, secs)   # stations of junction approaches for P-2a
         # seams-fix-s23: the rest of a P-2a approach of the neighbouring tile that its seam cut (net.seam_p2a)
         seam_cont = [(s0, s0 + L_) if end == "a" else (s1 - L_, s1)
