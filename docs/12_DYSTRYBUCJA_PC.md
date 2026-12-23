@@ -180,8 +180,8 @@ tekst Apache 2.0; Unity („Gra stworzona w Unity”).
 |---|---|---|---|
 | B1 | **R-P0-2 — ODbL §4.6**, oferta bazy nawigacji | **Zamknięty jako wybór i wdrożenie sposobu oferty**. Decyzja właściciela z 29.11.2026, wariant B | `kamion-nav-odbl.zip` obok EXE, informacja w grze i notices. Wydanie przechodzi odbiór opisany poniżej |
 | B2 | Suno (free = brak praw komercyjnych, D8) | **brak w buildzie**: `docs/LICENSES.md` nie ma żadnego wpisu Suno (tylko D8 jako możliwość, `PROTOTYPE_ONLY`) | nic; jeśli kiedyś dojdzie muzyka Suno — tylko plan płatny, wpis w LICENSES |
-| B3 | ElevenLabs SFX v3 (plan płatny Pro, dźwięki w buildzie) | P1: Service-Specific Terms SFX `UNVERIFIED` (R-P1-4) | odczytać warunki przed sprzedażą; ujawnić AI w ankiecie Steam i na itch.io |
-| B4 | Fab / Quixel Megascans (Fab Standard License) | P1: pełny EULA nieprzeczytany (R-P1-5); w buildzie tylko gdy pliki lokalne obecne przy buildzie | przed sprzedażą przeczytać EULA na koncie; `build.json`/`Kamion.content.json` pokazuje, czy trafiły |
+| B3 | ElevenLabs SFX v3 i GPS (TTS / Voice Design) | R-P1-4 i część audio R-P0-2 otwarte. Patrz [weryfikacja przed #13](LICENSES.md#weryfikacja-przed-buildem-13) | Potwierdzić plan i właściwe warunki dla dat generacji, sprawdzić dystrybucję SFX w grze, odebrać bank GPS. Ujawnić AI w ankiecie Steam i na itch.io |
+| B4 | Fab / Quixel Megascans (Fab Standard License) | P1 R-P1-5, obecność w playerze i uprawnienia konta `UNVERIFIED` | Sprawdzić EULA i historię nabycia. Porównać pełne `BuildReport.packedAssets` ze źródłami importu. `BuildCommands.WriteContentReport` zapisuje w `Kamion.content.json` agregaty, a w `Kamion.top.txt` tylko 30 największych pozycji. Brak nazwy w tych raportach nie wyklucza skanów. |
 | B5 | Pakiety Unity (URP — Unity Companion License, Burst, Input System…) | P1: licencje i ewentualne „Third Party Notices” silnika `UNVERIFIED` (R-P1-3) | lider na maszynie z Unity: `Library/PackageCache/*/LICENSE.md` → rejestr i `attributions.txt` |
 | B6 | GUGiK CC BY 4.0 + dane udostępniane na podstawie Pgik w bazie z ODbL | P1 przegląd prawny (R-P1-1) | KNAV v2 identyfikuje źródła, odbiór danych mieszanych przed sklepem (ADR 0356) |
 | B7 | Odwzorowanie realnych obiektów (swoboda panoramy) | P1 (R-P1-6) | przegląd prawny; bez logo/marek (zasada 8) |
@@ -195,13 +195,21 @@ Pakowanie sprawdza powiązanie i oba hashe, a następnie uruchamia ten sam ekspo
 trasa startowa (w tym dane mieszane), obrysy OSM, graf routingu i JSON nawigacji. Samodzielne obrysy BDOT10k
 pozostają w zasobach gry. Manifest podaje źródła, pominięte obrysy, atrybucje i hashe KNAV. Archiwum zawiera
 opis formatów i pełny tekst ODbL. Surowa kopia `odbl-assets/` służy do pakowania i zostaje przy buildzie.
-Eksporter sprawdza wszystkie sekcje KRTG v1 i v2 przed skopiowaniem grafu do archiwum.
+Eksporter wywołuje parser KRTG v1–v4 (`tools/worldgen/navgraph/build_route_graph.py`, `SUPPORTED_VERSIONS`).
+Każdy region z logu scen musi mieć KNAV v2 i KRTG. Nadmiarowe regiony też blokują eksport.
+Przed buildem sprawdź `tests/dist/test_export_odbl_derivative.py::test_repo_nav_assets_have_complete_knav_krtg_pairs_and_collect`.
+Ostatecznie liczy się migawka z BuildReport (`BuildCommands.SaveNavigationAssets`).
+
+Po walidacji planu kod 3 w trybie `--release` oznacza błąd oferty lub odbioru.
+Gdy brakuje wiersza `ODbL    content=…`, sprawdź migawkę, atrybucje, log scen i eksport.
+Jeśli wiersz się pojawił, sprawdź `--odbl-review`. Samo usunięcie starego znacznika R-P0-2
+nie wystarcza. Dowód w `scripts/package-windows.py`, funkcje `navigation_offer`, `verify_release_review` i `main`.
 [ADR 0356](adr/0356-knav-zrodla-osm-bdot10k.md)
 
 Uruchom `uv run --no-project python scripts/package-windows.py <build> --dry-run` i sprawdź ekran „Informacje”
 w tym playerze. `--dry-run` wypisuje SHA-256 ZIP-a i plan paczki. Dla publikowanego buildu zapisz w pliku
 `odbl-review.json` wartości `contentSha256` z `build-id.json` i `odblZipSha256` z planu. Po odbiorze ustaw
-trzy pola logiczne na `true`:
+cztery pola logiczne na `true`:
 
 - `mixedDataReviewed` po rozstrzygnięciu R-P1-1 dla danych mieszanych tego buildu.
 - `derivativeScopeReviewed` po sprawdzeniu, czy oferta obejmuje wymagany zakres, w tym zależności KRTG,
@@ -212,8 +220,10 @@ trzy pola logiczne na `true`:
 
 - `audioReviewed` (audyt Astry pkt 3) po przeglądzie praw do banku głosu GPS **tej wersji** — domyślnie
   niezatwierdzone: brak pola lub `false` blokuje `--release` kodem 3. Pole `audioBankSha256` musi zgadzać się
-  z SHA-256 pliku `game/Assets/_Project/Audio/Voice/gps_manifest.json` (wernik banku generowany przy każdym
-  buildzie). Kompletność banku na trasach zaakceptowanych ofert pilnuje `tests/audio/test_gps_voice_routes.py`.
+  z SHA-256 pliku `game/Assets/_Project/Audio/Voice/gps_manifest.json` w checkoutcie pakującego
+  (`audio_bank_sha256()`). Zachowaj manifest z momentu budowy i porównaj go przed odbiorem.
+  Skrypt nie wylicza tej sumy z WAV w playerze i nie weryfikuje praw do SFX.
+  Kompletność banku na trasach zaakceptowanych ofert pilnuje `tests/audio/test_gps_voice_routes.py`.
 
 Sprawdź `--release --odbl-review <plik.json> --dry-run`, po czym usuń `--dry-run`, aby zapisać paczkę.
 Odbiór dotyczy tych dwóch hashy. Brak migawki, niezgodne hashe, brak oferty w zbudowanym ekranie lub brak
