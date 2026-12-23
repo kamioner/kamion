@@ -94,3 +94,6 @@ Błędy odczytu: 2. Duże logi: 0.
 uv cache prune • Cache is currently in-use, waiting for other uv processes to finish (use `--force` to override) Pruning cache at: C:\Users\matma\AppData\Local\uv\cache No unused entries found
 ## Dodatkowe pozostałości po wyrejestrowaniu w trakcie skanu
 - 3847687295 B E:\kamion-wt\codex-przeglad-szerokosci3-s25 • usunięto katalog i alias. exit=0, 1b0566c13a w historii main, merge f07821a346 cofnięty 51a1748711. Zabezpieczono 290 plików spoza drzewa commitu poza Library w lokalne/codex-przeglad-szerokosci3-s25 (SHA-256).
+## Kolejne cache • bajty
+- 2925953607 E:\kamion-wt\codex-ktl-q13-player-s25\game\Library
+- 3582776724 E:\kamion-wt\codex-ktl-q13-player-s25\artifacts\iso\game\Library
