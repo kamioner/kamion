@@ -9651,3 +9651,4 @@ p38/p40/p41 powrót i restart potwierdzone. p36/p37 od połowy tam do 497. Konta
 
 S25 aktualizacja o start przy odbiorze. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-wyplata-player-s25
 S25 main 6d665b4375, p42–44 start domyślny bez route_s, 5063,7 m zapis, p43 rozładunek, restart. Dalej: & ./artifacts/codex-wyplata-player-s25/final-run.ps1 p45 profile42 etap2-tam dw669-wiadukt overcast 1
+S25 p45–47 domyślny start z 246 PLN, 5449 m, restart, 497 PLN i odczyt. Sonda usunięta ze źródeł. Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter WorldEdgeSetbackOverrideTests
