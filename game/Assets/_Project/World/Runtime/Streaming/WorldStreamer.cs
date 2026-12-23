@@ -1716,7 +1716,17 @@ namespace Game.World.Streaming
             bool ready = FrameOf(tile) != null;
             foreach (int i in Graph.Neighbors[tile])
             {
-                if (Policy.IsUnavailable(i)) continue;
+                if (Policy.IsUnavailable(i))
+                {
+                    // A failed load can remove a neighbour after the route check.
+                    // Never restore a body across the closure onto missing ground.
+                    if ((!Graph.Contains(tile, point.tractor.east, point.tractor.north) &&
+                          Graph.Contains(i, point.tractor.east, point.tractor.north)) ||
+                        (!Graph.Contains(tile, point.trailer.east, point.trailer.north) &&
+                          Graph.Contains(i, point.trailer.east, point.trailer.north)))
+                        ready = false;
+                    continue;
+                }
                 // Use the existing streaming safety margin for the closure setback and rig ends.
                 double distance = Graph.SegmentDistanceTo(i, point.tractor.east, point.tractor.north,
                     point.trailer.east, point.trailer.north);

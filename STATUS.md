@@ -9669,3 +9669,6 @@ Następnie uruchom git diff -- game/Assets/_Project/World/Runtime/Streaming/Stre
 
 Wznowienie może zwolnić kafel pobrany na zapas. 5/5 testów logiki C# poza Unity przeszło.
 Następnie uruchom pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-przeglad-dnia-s25
+
+Pytest 213 PASS, 8 SKIP. PrepareResume z naczepą 7 m na niedostępnym kaflu zwracało true, teraz false. Test C# z atrapą grafu.
+Następnie uruchom pwsh -File artifacts/codex-przeglad-dnia-s25/ktl.ps1

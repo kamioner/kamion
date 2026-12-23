@@ -174,6 +174,14 @@ namespace Game.Tests
             stream.enabled = false;
             Assert.IsTrue(barrier.activeInHierarchy);
             Assert.IsTrue(TouchesBarrier(), $"expected overlap at {barrier.transform.position}, trailer {trailer}");
+            if (progress == 1)
+            {
+                Assert.IsFalse(graph.Contains(start, point.trailer.east, point.trailer.north));
+                Assert.IsTrue(graph.Contains(other, point.trailer.east, point.trailer.north));
+                stream.Policy.SetUnavailable(other);
+                Assert.IsFalse(stream.PrepareResume(point), "Trailer would spawn on missing ground");
+                stream.Policy.SetUnavailable(other, false);
+            }
             Assert.IsFalse(stream.PrepareResume(point), "SetPose allowed with live closure");
             var commands = new StreamCommand[graph.Count];
             Assert.AreEqual(1, stream.Policy.Decide(root.anchorX, root.anchorY, 0, 0, commands));
