@@ -158,3 +158,8 @@ Wolne przed pomiarem w GB dziesiętnych — C 80,836 / D 82,737 / E 75,500. Rozm
 - Usunięto przez rmwt.ps1 po dry run i is-ancestor main — D:\kamion-wt\helium-przeglad-szersze-drogi-s25, 6300965700 B.
 Gałęzie zachowane. Lokalny STATUS z helium skopiowany obok raportu lidera jako helium-przeglad-szersze-drogi-s25-STATUS.md.
 Osierocone — 0 usuniętych. codex-game-triage126-s25 (exit=0, niescalona gałąź) i chroniony tile-bialystok-dojlidy-gorne-s25 pozostają. Zablokowane detached HEAD są zarejestrowane.
+- 105829337 B — D:\kamion-wt\codex-ktl-q15-ladowanie-s25\artifacts\iso\game\Library (bez PackageCache)
+- 168445117 B — D:\kamion-wt\codex-publikacja13-s25\artifacts\q\game\Library (bez PackageCache)
+- 105815408 B — E:\kamion-wt\codex-ktl-q14-knyszyn-s25\artifacts\iso\game\Library (bez PackageCache)
+- 8004 B — E:\kamion-wt\codex-place-odbioru-s25\.pytest_cache (bez PackageCache)
+PackageCache pozostawiono ze względu na .meta. Brak innych dostępnych cache ze skanu oraz cli-try*.log >50 MB. Cache uv poza repo, pominięty.
