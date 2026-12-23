@@ -34,7 +34,7 @@ Dla nowej sesji (dowolny model lub konto). Sekcja „Stan teraz” jest aktualiz
 - Konto Codex: `artifacts/lead-s25/codex-home.txt` (teraz ula.chrzwska, `C:\Users\matma\.codex`). Test po awarii: `codex exec -m gpt-6.2-sol --skip-git-repo-check "ok"`. Logowanie robi właściciel.
 
 ## Stan teraz (23.12.2026, 12:10, prowadzi lider s26)
-**17:00, WAŻNA KOLEJNOŚĆ:** scalić codex-szersze-drogi przed końcem oferty-przebudowa (ok. 21:00), bo kafle-komplet bierze wtedy źródła z main. Przed #13 zmierzyć zatrzymania obrazu na wolnej maszynie.
+**19:10:** kod szerszych dróg jest w main (c96549dee0), żeby kafle-komplet od razu z niego budował; dowodu z kafli jeszcze nie ma, nie publikować przed raportem codex-szersze-drogi. Resztę tej gałęzi (test, ADR) scalić po przeglądzie. Przed #13 zmierzyć zatrzymania obrazu na wolnej maszynie.
 **16:40:** wypłata i 4 łatwiejsze rampy są w main; doki pasują tylko do nowych kafli, nie budować gry na starych. codex-szersze-drogi działa. Zatrzymania obrazu do 19 s bada mistral-zatrzymania-obrazu. KTL: eksport profili wstrzymany.
 **15:20, PRIORYTET WŁAŚCICIELA: szersze drogi dla TIR-a.** Pomiar gotowy (artifacts/mistral-waskie-drogi-pomiar-s25, gałęzi nie scalać), poprawka codex-szersze-drogi pierwsza w kolejce; po nich przebudowa kafli tras. Komplet budowany teraz ma stare szerokości. E ok. 69 GB.
 **15:00:** oba kursy etapu 2 od nowej gry na jednym profilu: 0 → 246 → 497 PLN, z zapisami i restartami (p42–p47), na starych kaflach; wyplata-player robi testy końcowe, potem przegląd i ręczne scalenie.
