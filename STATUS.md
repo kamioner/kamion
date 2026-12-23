@@ -9622,3 +9622,4 @@ Lider: przebudować dw669-wiadukt z prywatnym TEMP (weryfikacja terrain_walls 24
 
 ## codex-podlasie-produkty47-s25 — audyt
 Z 12 kafli tylko tile-podlaskie-068-116-s25 ma scalenie i exit=0. Następnie: Get-ChildItem C:\kamion-wt\tile-podlaskie-068-116-s25\Data\raw\derived\podlaskie-068-116 -Recurse
+SHA-256 sprawdzone dla 272 plików (1005460701 B), GLB v2 i KRTG poprawne. Junction działa. Następnie po ponownej kontroli: pwsh scripts/cli-jobs/rmwt.ps1 -Names tile-podlaskie-068-116-s25
