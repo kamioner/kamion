@@ -9668,3 +9668,6 @@ Następny krok: dotnet test tools/nav-runner/Tests
 
 codex-b158fix-s25 — Walidacja katalogu przewozów, 1/1 przed i 18/18 po
 Następny krok: dotnet test tools/settings-runner/Tests
+
+codex-b163-s25 — Test odmowy atomowej podmiany i odzyskania .bak 3/3
+Następny krok: dotnet test tools/controls-runner/Tests
