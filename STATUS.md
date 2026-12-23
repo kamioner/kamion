@@ -9668,3 +9668,6 @@ Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
 
 ### codex-main-unity3-s25 — Sprawdzenie publicznego FrameOf podczas aktywacji
 Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
+
+### codex-main-unity3-s25 — EditMode 3046 OK, 199 pominiętych, brak ContactShadowCaster w lokalnym prefabie
+Następny krok: `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64`
