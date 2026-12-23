@@ -9563,3 +9563,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 WIP: objęto modele gate3, parking blokuje oba źródła. 37 kafli 799→739, kolizje 71→0, dodatkowo Knyszyn 41→36. Obejrzano końcową planszę.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+WIP: 119 passed (656,74 s), w tym cztery budżety i 5 nowych regresji.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/priority_sites_s25.py bialystok-industrial-c
