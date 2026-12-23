@@ -15,6 +15,33 @@ def _normals(part):
     return np.cross(b - a, c - a)
 
 
+def test_northern_cut_has_both_banks_at_the_crossing():
+    from streetscape import sources
+
+    region = "dw669-starosielce"
+    ids = {way for o in pipeline.load_overrides(region) if o.get("kind") == "road_cutting"
+           for way in o["retaining_osm_ways"]}
+    bbox = json.loads((pipeline.REGIONS / region / "terrain.json").read_text())["bbox"]
+    origin = np.mean(np.reshape(bbox, (2, 2)), axis=0)
+    lines = [line for way, line in furniture.retaining_lines(sources.load(region), origin) if way in ids]
+    # Local EN cross sections from the portal to the existing wall at s0157 + 12 m.
+    for north in (855, 860, 865):
+        for west in (-506, -482):
+            section = LineString([(west, north), (west + 3, north)])
+            assert any(line.intersects(section) for line in lines)
+
+
+def test_cycle_edge_grass_uses_terrain_but_concrete_stays_in_paving():
+    from roads import build_world
+
+    buf = MeshBuf()
+    grid = np.ones((17, 17))
+    paved._edges(buf, {"id": "ddr", "poly": box(2, 8, 14, 10), "mat": "cycle_asphalt"},
+                 grid, SimpleNamespace(x0=0, y1=16, step=1), ground=grid - 0.28)
+    assert {p.mat for p in buf.parts if build_world._is_verge(p)} == {"verge_grass"}
+    assert {p.mat for p in buf.parts if not build_world._is_verge(p)} == {"curb_concrete"}
+
+
 def test_cutting_pavement_stays_on_the_graded_terrain_planes():
     j, i = np.indices((33, 33))
     heights = np.where(i < 12 + j / 5, 120.0, 128.0) + j * 0.1

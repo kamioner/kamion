@@ -9668,3 +9668,6 @@ Następnie: rg -n 'wall|cut' tools/worldgen/roads/tunnels.py
 
 DW669 s25 — obejrzane cztery bazowe High clear/overcast. GLB: concrete_wall od 11,45 m w przód, przy DDR przecięcie paved/verge_grass z terrain_grass.
 Następnie: rg -n 'retaining_osm_ways|_is_verge' Data/Regions/dw669-starosielce/overrides.yaml tools/worldgen/roads/build_world.py
+
+DW669 s25 — dwie północne linie muru w road_cutting, trawiaste obrzeża DDR w siatce terenu. 146 testów zielonych, w tym cztery budżety.
+Następnie pod heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-dwie-usterki-widoku-s25/private.py

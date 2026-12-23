@@ -377,7 +377,10 @@ VERGE_TERRAIN_MAX_LOD = 1     # strips ride on terrain LOD0 / LOD1 (to 300 m); b
 
 
 def _is_verge(p):
-    return p.layer == "road" and p.src.endswith(":vg")
+    # The buried cycle-path batter intersects the terrain along grid diagonals.
+    # Share its shader and ground masks with the soil just like a road verge.
+    return ((p.layer == "road" and p.src.endswith(":vg")) or
+            (p.layer == "paved" and p.mat == "verge_grass" and p.src.endswith(":edge_batter")))
 
 
 WALLED_RING_NODES = 2        # clamp_under_decks reaches 1 node beyond a deck (size-3 max filter) + 1 for the edge cap
