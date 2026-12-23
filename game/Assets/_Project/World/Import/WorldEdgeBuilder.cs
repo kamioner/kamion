@@ -428,10 +428,18 @@ namespace Game.World.Import
                 if (w <= 0f) w = Mathf.Max(1f, AttrNum(a, "lanes")) * 3.5f;
                 decks.Add((e, Points(e), 0.5f * w));
             }
-            foreach (var e in edgeList)
+            // A single clipped edge can cross the entire tile. Each end needs its own
+            // seam key and setback, otherwise the neighbour keeps its barrier up.
+            IEnumerable<(Dictionary<string, object> edge, bool from)> BoundaryEnds()
             {
-                bool fromB = boundaryNodes.Contains(Str(e.Get("from"))), toB = boundaryNodes.Contains(Str(e.Get("to")));
-                if (!fromB && !toB) continue;
+                foreach (var edge in edgeList)
+                {
+                    if (boundaryNodes.Contains(Str(edge.Get("from")))) yield return (edge, true);
+                    if (boundaryNodes.Contains(Str(edge.Get("to")))) yield return (edge, false);
+                }
+            }
+            foreach (var (e, fromB) in BoundaryEnds())
+            {
                 var pts = Points(e);
                 if (pts.Count < 2) continue;
                 if (fromB) pts.Reverse();            // now the last point is on the region edge

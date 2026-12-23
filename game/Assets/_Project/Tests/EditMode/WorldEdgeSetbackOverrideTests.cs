@@ -15,6 +15,20 @@ namespace Game.Tests.EditMode
     /// </summary>
     public class WorldEdgeSetbackOverrideTests
     {
+        [Test]
+        public void Dw678ThroughRoadPairsWithBothNeighbours()
+        {
+            var cuts = Call<List<WorldBoundary.Closure>>("PlanRegionClosures", "dw678-04");
+            foreach (var neighbour in new[] { "dw678-03", "dw678-05" })
+            {
+                var other = Call<List<WorldBoundary.Closure>>("PlanRegionClosures", neighbour);
+                var shared = cuts.Where(c => c.seamKey?.StartsWith("w556063115/") == true &&
+                    other.Any(o => o.seamKey == c.seamKey)).ToList();
+                Assert.AreEqual(1, shared.Count, neighbour);
+                Assert.AreNotEqual(shared[0].exitSide, other.Single(o => o.seamKey == shared[0].seamKey).exitSide);
+            }
+        }
+
         const string Region = "knyszyn";
         static readonly System.Type Builder = System.Type.GetType("Game.World.Import.WorldEdgeBuilder, Game.World.Import.Editor", true);
 
