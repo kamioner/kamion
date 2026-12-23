@@ -272,7 +272,7 @@ namespace Game.Gameplay
             }
             // Region start (menu or adb scene=...): one log line with region, route distance, local point and road (ADR 0229).
             string menuRegion = StartRequest.ConsumeRegion();
-            if (regionRoot != null && route != null && route.points.Length > 1) LogRegionStart(regionRoot.regionId, menuRegion);
+            if (regionRoot != null && route != null && route.points.Length > 1) LogRegionStart(regionRoot.regionId, menuRegion, pickupStart ? pickupPoint : (Vector3?)null);
             // lighting=<preset> (clear | overcast | lowsun | dusk): device frames of the control set under the same light (A7).
             string menuLighting = StartRequest.ConsumeLighting();   // start menu choice; a launch argument wins
             string lighting = platform.GetLaunchArgument("lighting");
@@ -588,13 +588,14 @@ namespace Game.Gameplay
 
         /// <summary>Start log of a world scene (ADR 0229): region id + region-local start point + road of the routing graph.
         /// Runs once after the spawn (loads the region graph once; not part of the driving loop).</summary>
-        void LogRegionStart(string sceneRegion, string menuRegion)
+        void LogRegionStart(string sceneRegion, string menuRegion, Vector3? pickup)
         {
             if (!string.IsNullOrEmpty(menuRegion) && menuRegion != sceneRegion)
                 Debug.LogWarning("[START] menu region " + menuRegion + " but the scene holds " + sceneRegion);
             // Baked spawn point used as is (no route_s, nothing moved): log where it stands, not the 12 m default (ADR 0262).
             float s = m_RouteS >= 0f ? m_RouteS : spawnPoint != null ? NearestRouteS(route, spawnPoint.position) : RegionStart.DefaultStartS;
-            Vector2 en = RegionStart.LocalPointAt(route.points, route.distances, s);
+            if (pickup.HasValue) s = NearestRouteS(route, pickup.Value);
+            Vector2 en = pickup.HasValue ? new Vector2(pickup.Value.x, pickup.Value.z) : RegionStart.LocalPointAt(route.points, route.distances, s);
             var road = RegionStart.FindRoad(Game.Core.Navigation.RouteGraph.Load(sceneRegion), en);
             Debug.Log(RegionStart.Describe(sceneRegion, s, en, road));
         }
