@@ -9564,3 +9564,5 @@ Import 14/14 Low+High OK. Tymczasowa sonda bez zmiany spawnu, standardowy OnAppl
 Dalej pod slotem heavy: pwsh scripts/build-windows.ps1 -RegionsFile Data/build_regions.etap2-trasa.json
 Build Win64 High c2286ad35527, 0 błędów i 9 ostrzeżeń. Sonda tylko w lokalnym playerze próbnym i roboczej kopii.
 Dalej pod slotem heavy: & ./artifacts/codex-wyplata-player-s25/run-player.ps1 p1 profil1
+p1 poza placem. p2–4 postój. p5 start -route_s 1148, nawrót po terenie, Driving 3/6 DW678-03 po 593 s, kopia half.
+Dalej pod slotem heavy: & ./artifacts/codex-wyplata-player-s25/run-player.ps1 p6 profilp5 etap2-powrot dw678-03 clear 0
