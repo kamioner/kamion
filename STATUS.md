@@ -9588,3 +9588,5 @@ WIP (codex-main-unity2-s25) Materiały wygenerowane bez asphalt_detail_photo. Da
 WIP (codex-main-unity2-s25) Regeneracja pojazdów, lab i audio. Dalej: pwsh scripts/import-region.ps1 -Region bialystok-industrial-c -Tiers Low,High -MaterialTier High -BuildTarget Win64
 
 WIP (codex-main-unity2-s25) Import obu regionów Low,High. Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+WIP (codex-main-unity2-s25) Pełny EditMode w EditMode.txt. Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
