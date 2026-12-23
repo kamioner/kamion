@@ -72,3 +72,18 @@ overrides:
       toru osi naczepy. Zakres i wysokość zjazdu WORKING_VALUE.
     confidence: low
     verify: "Przejazd z naczepą przez bramę i ustawienie w doku etap2-powrot."
+  - id: dw669-wiadukt-magazyn-plac
+    kind: paved_area
+    material: yard_asphalt
+    join_road: true
+    parking: false
+    polygon_epsg2180: [[776179, 589634], [776189, 589629], [776199, 589630],
+                       [776207, 589634], [776210, 589638], [776195, 589653],
+                       [776217, 589674], [776205, 589683], [776190, 589677],
+                       [776178, 589666], [776175, 589654], [776186, 589644]]
+    reason: >-
+      GUGiK 2024 ortho_0p25m.tif, utwardzony plac przed halą i wjazd.
+      PlayMode na samym zjeździe wykazał uskok do gruntu za krawężnikiem.
+      Obrys i materiał WORKING_VALUE, jezdnię i budynki wycina paved.collect.
+    confidence: medium
+    verify: "High clear/overcast, kontakt kół w bramie, DockEnvelope.Fits."

@@ -166,3 +166,7 @@ for i in range(len(p)):
     rows.append([*p[i],a[i],b[i],k,*K[0]])
 np.savetxt(out/'drive.txt',rows,fmt='%.8f')
 
+yard=sh.Polygon(np.array(next(i for i in yaml.safe_load(Path('Data/Regions/dw669-wiadukt/overrides.yaml').read_bytes())['overrides'] if i.get('kind')=='paved_area' and i['id'].endswith('magazyn-plac'))['polygon_epsg2180'])-[775947,590079])
+asphalt=sh.union_all(sh.polygons(np.array(obs['collision_asphalt'])[:,:,[0,2]]))
+print('yard',yard.is_valid, yard.area,'uncovered wheel m',wheel.difference(yard.union(asphalt).buffer(.05)).length,'uncovered body m2',sweep.difference(yard.union(asphalt).buffer(.05)).area)
+print('contact inside yard',yard.contains(sh.Point(253.42,-445.52)))
