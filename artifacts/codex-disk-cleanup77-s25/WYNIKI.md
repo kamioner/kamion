@@ -80,3 +80,13 @@ Rozmiary logiczne w GiB po pominięciu punktów połączeń, dowiązań i nazw c
 - 1,352 GiB  `E:\kamion-wt\codex-wyplata-player-s25\game\Library`
 - 1,352 GiB  `C:\kamion-wt\codex-latwe-rampy-s25\game\Library`
 
+## Usunięte przez rmwt.ps1
+
+Wszystkie miały exit=0, potwierdzony is-ancestor main i sprawdzony plan DryRun. Gałęzie zachowano. Lokalne zmiany ograniczały się do 61 plików .meta. Ich kopie po weryfikacji SHA-256 są w zachowane/ przy raporcie w głównych artifacts.
+
+| Worktree | Bajty logiczne | Wolne przed → po operacji (GiB) |
+|---|---:|---|
+| E:\kamion-wt\codex-wyplata-player-s25 | 35188295770 | E 58.0843 GiB → E 91.1138 GiB |
+| D:\kamion-wt\codex-plac-magazynu-s25 | 14686572915 | D 83.2108 GiB → D 97.0174 GiB |
+| D:\kamion-wt\codex-start-kursu-s25 | 7091158272 | D 97.0174 GiB → D 103.7165 GiB |
+| C:\kamion-wt\codex-latwe-rampy-s25 | 14508332874 | C 91.0305 GiB → C 104.6927 GiB |
