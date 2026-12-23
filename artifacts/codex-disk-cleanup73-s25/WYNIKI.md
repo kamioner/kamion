@@ -82,3 +82,4 @@ Błędy odczytu: 2. Duże logi: 0.
 ## Usunięte worktree
 - 6647832879 B C:\kamion-wt\codex-zapis-kursu-unity-s25 • exit, is-ancestor main, DryRun, rmwt, kopie lokalnych zmian w lokalne/codex-zapis-kursu-unity-s25 (SHA-256).
 - 6296202076 B C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\mistral-stare-galezie-s25 • exit, is-ancestor main, DryRun, rmwt, kopie lokalnych zmian w lokalne/mistral-stare-galezie-s25 (SHA-256).
+- 11188607756 B E:\kamion-wt\codex-ktl-q9-wydajnosc-s25 • exit, is-ancestor main, DryRun, rmwt, kopie lokalnych zmian w lokalne/codex-ktl-q9-wydajnosc-s25 (SHA-256).
