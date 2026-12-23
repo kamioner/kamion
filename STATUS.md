@@ -9556,3 +9556,5 @@ Budżety przed próbą 77/77 w 64,14 s. Sonda odbior3 zmieniała spawn, wymaga w
 Dalej: Get-Content game/Assets/_Project/Gameplay/DeliveryDockAdapter.cs
 SHA High 896/896 zgodnych ze śledzonymi manifestami przed publikacją. Bez importu do zakończenia obu prac.
 Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts/codex-plac-magazynu-s25/cli.status,C:\Users\matma\Documents\Claude\kamion\artifacts/codex-publikacja13-s25/cli.status
+Oba exit=0. Kod game zgodny z main 09a70b5b50. Plac przekazał 2/64 GLB, wybór spójnej wersji kontakt-plac. Materiały wygenerowane w 1228 s.
+Dalej pod slotem heavy: pwsh scripts/import-region.ps1 -Region dw669-wiadukt -BuildTarget Win64 -MaterialTier High
