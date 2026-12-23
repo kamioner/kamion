@@ -9554,3 +9554,6 @@ Dalej pod heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Fi
 
 Pętla dock.txt, 0 HIT, Ready, aktywacja przycisku w PlayMode, wypłata 246 PLN. Nowy proces odczytał 1 wpis i 246 PLN, Unloaded.
 Dalej pod heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter KontaktDW
+
+Sterownik drive27 14 km/h bez zmiany limitu bocznego przejechał 94,86 m. Zapisano trasę QA w tests/physics/dw669. Sonda zdjęta, PlayMode 4/4. High clear i overcast bez różnic. Prywatny kafel i player UNVERIFIED.
+Dalej dla lidera: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-kontakt-plac-s25\WYNIKI.md
