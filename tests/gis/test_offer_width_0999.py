@@ -54,3 +54,14 @@ def test_paint_runs_at_lane_gain_and_section_boundary():
     sec = section(True, 3)
     N.gameplay_widen(route(sec), .25)
     assert markings.lane_run_cuts([0, 0, 0, 1], [4.1, 4.5, 4.6, 3.0], [sec, section()]) == [0, 1, 3, 4]
+
+
+def test_recover_normal_d94_at_junction(monkeypatch):
+    sec = section()
+    net = route(sec)
+    sec.provenance["offer_taper_end"] = [.75, .85]
+    monkeypatch.setattr(N, "widening_clearance", lambda *_: {"test": [0., 2.]})
+    N.gameplay_widen(net, .25, {})
+    assert sec.width_profile[-1] == (1., 5.5)
+    assert sec.center_offset_profile[-1] == (1., -.25)
+    assert sec.lane_w_at(2.75) == 2.75
