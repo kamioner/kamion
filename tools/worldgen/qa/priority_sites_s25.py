@@ -63,7 +63,7 @@ def audit(rid):
     compact_roundabout.plan_islands(net, js, gp)
     tris = [t for chunk in manifest["chunks"] for t in triangles(Path(chunk["file"]))]
     roads = shapely.STRtree(shapely.polygons(np.concatenate(tris)))
-    sites = PrioritySites(roads, js, gp.islands, pts)
+    sites = PrioritySites(roads, js, gp.islands, pts, overrides)
     attrs = {e["id"]: e["attrs"] for e in graph["edges"]}
     result = {"origin": origin.tolist(), "triangles": len(roads.geometries)}
     for phase in ("before", "after"):
@@ -104,6 +104,53 @@ def tiles():
     return offers + ["knyszyn-s", "dk65-02", "bialystok-bojary", "bialystok-dojlidy"]
 
 
+def summary():
+    from collections import Counter
+    data = {r: json.loads((OUT / f"{r}.json").read_text()) for r in tiles()}
+    lines = ["tile\tbefore\tafter\troad_before\tpatch_before\tisland_before\tremoved\tadded\trebuild"]
+    for r, d in data.items():
+        first, last = d["before"], d["after"]
+        def counts(rows):
+            return Counter((x["src"], x["code"]) for x in rows)
+        removed, added = counts(first) - counts(last), counts(last) - counts(first)
+        lines.append("\t".join(map(str, [r, len(first), len(last),
+                        *(sum(x["conflicts"][i] for x in first) for i in range(3)),
+                        sum(removed.values()), sum(added.values()), int(first != last)])))
+    (OUT / "tiles.tsv").write_text("\n".join(lines)+"\n")
+    for group in (tiles()[:33], tiles()[33:], tiles()):
+        for phase in ("before", "after"):
+            rows = [x for r in group for x in data[r][phase]]
+            print(len(group), phase, len(rows), Counter(x["code"] for x in rows),
+                  sum(any(x["conflicts"]) for x in rows), np.sum([x["conflicts"] for x in rows], axis=0))
+    pool = [(r, x) for r in data for x in data[r]["after"]]
+    cases = [next(pair for pair in pool if pair[1]["src"] == "osm:node/"+nid) for nid in CASES]
+    sample = random.Random(25).sample([pair for pair in pool if pair not in cases], 12)
+    sheet = Image.new("RGB", (4*320, 4*340))
+    for k, (r, x) in enumerate(cases+sample):
+        d = data[r]
+        xy = np.array(x["xy"])
+        with rasterio.open(RAW / r / "ortho_0p25m.tif") as tif:
+            row, col = tif.index(*(xy + d["origin"]))
+            window = rasterio.windows.Window(col-80, row-80, 160, 160)
+            im = Image.fromarray(tif.read([1, 2, 3], window=window, boundless=True).transpose(1, 2, 0)).resize((320, 320))
+        draw = ImageDraw.Draw(im)
+        for y in d["before"]:
+            if y["src"] == x["src"] and y["code"] == x["code"]:
+                a,b = (np.array(y["xy"])-xy)*[8,-8]+160
+                draw.ellipse((a-5,b-5,a+5,b+5), outline="red", width=3)
+        yaw = x["yaw"]
+        draw.line((160,160,160-28*np.sin(yaw),160-28*np.cos(yaw)), fill="cyan", width=2)
+        draw.ellipse((154,154,166,166), outline="cyan", width=2)
+        im.save(OUT / f"{k:02}.png")
+        u,v = k%4*320,k//4*340
+        sheet.paste(im,(u,v+20))
+        ImageDraw.Draw(sheet).text((u+2,v+2), f"{k} {r} {x['code']} {x['src']}",fill="white")
+    sheet.save(OUT / "ortho.png")
+
+
 if __name__ == "__main__":
+    OUT.mkdir(exist_ok=True, parents=True)
     for tile in sys.argv[1:] or tiles():
         audit(tile)
+    if not sys.argv[1:]:
+        summary()

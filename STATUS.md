@@ -9557,3 +9557,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 WIP: QA z GLB High, Maczka n3145340766 odtworzony w obu obrysach. Dodany odstęp przed samym węzłem OSM.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/priority_sites_s25.py
+
+WIP: pierwsze 37 kafli 70→0 kolizji z drogą. Obejrzano orto 4+12. Jawne korekty w 3 overrides.yaml.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/priority_sites_s25.py tykocin dw669-starosielce dk8-s8-jeroniki

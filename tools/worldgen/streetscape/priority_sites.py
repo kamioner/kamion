@@ -7,7 +7,7 @@ from . import furniture as FU
 
 
 class PrioritySites:
-    def __init__(self, roads, junctions, islands, points):
+    def __init__(self, roads, junctions, islands, points, overrides=()):
         self.roads = roads
         self.patches = shapely.STRtree([
             shapely.make_valid(shapely.Polygon([p for p, tag in j.boundary]))
@@ -15,6 +15,7 @@ class PrioritySites:
         self.islands = shapely.STRtree([i.poly for i in islands])
         self.crossings = shapely.STRtree([
             shapely.Point(q["e"], q["n"]) for q in points if q["kind"] == "highway=crossing"])
+        self.authored_overrides = [o for o in overrides if o.get("kind") == "priority_site"]
         self.dropped = []
 
     def conflicts(self, p, radius=0):
@@ -57,6 +58,13 @@ class PrioritySites:
             half = S.SIGN_SIZE["triangle"] / 2
             offset = max(1.0, ext + half + .55) if kind == RURAL else 1.0
             p = c.line.offset_point(station, -dn * (c.hw_at(station) + offset))
+            # WORKING_VALUE: limit an ortho correction to this arm, even on a multi-entry roundabout.
+            for o in self.authored_overrides:
+                if o["source"] == src and np.linalg.norm(p - o["near_en"]) <= 5:
+                    if o.get("exclude"):
+                        self.dropped.append(src)
+                        return None
+                    p = c.line.offset_point(station, -dn * (c.hw_at(station) + o["extra_m"] + offset))
             if any(self.conflicts(shapely.Point(p), half + .5)) or pl.near("sign", p, 1.5):
                 continue
             if kind != RURAL and not len(self.roads.query(shapely.Point(p), "dwithin", distance=2 + half)):
@@ -66,6 +74,8 @@ class PrioritySites:
         return None
 
     def verify(self, items):
+        posts = {(it["src"], it["e"], it["n"]) for it in items if it["p"] == "sign_post"}
         for it in items:
             if it["p"] in ("plate_A-7", "plate_B-20"):
+                assert (it["src"], it["e"], it["n"]) in posts, it
                 assert not any(self.conflicts(shapely.Point(it["e"], it["n"]), S.SIGN_POST_D / 2)), it
