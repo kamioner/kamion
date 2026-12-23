@@ -9695,3 +9695,6 @@ Następny krok: git diff main...688da350fcd0 -- tools/worldgen
 
 mistral-szerokosc-poprawki2-s25 — Drogi L/D, oznakowanie i szwy 96/96, dodano odrzucanie niespójnych końców do retestu
 Następny krok: git diff main...0089e6de647e -- tools/worldgen/streetscape/plots.py
+
+helium-dzialki-szybkosc-s25 — STRtree zachowuje kolejność i bajty 120/400 działek, GIS 91/91, osobny pomiar 1000 obiektów
+Następny krok: git diff --check ae704b3deb6f

@@ -324,6 +324,12 @@ class _Near:
         return bool(np.any(np.hypot(*(self.A + ab * k[:, None] - m).T) < r))
 
 
+def _near_indices(tree, polygon, radius):
+    """Keep the original input order and strict distance boundary after spatial lookup."""
+    hits = tree.query(polygon, predicate="dwithin", distance=radius)
+    return [i for i in sorted(hits) if tree.geometries[i].distance(polygon) < radius]
+
+
 def plan(houses, roads_poly, obstacles, barriers=(), seed=""):
     """Plot per house group. houses: [{id, poly, props?}] (single-family houses), roads_poly: road footprint,
     obstacles: polygons a plot must not cover (big buildings, paved yards), barriers: existing fence lines.
@@ -335,6 +341,8 @@ def plan(houses, roads_poly, obstacles, barriers=(), seed=""):
     static = [road_clear] + [o.buffer(1.0) for o in obstacles] + ([bar_u] if bar_u is not None else [])
     groups = _groups(houses)
     all_house = {h["id"]: h["poly"] for h in houses}
+    house_ids = list(all_house)
+    house_tree = shapely.STRtree(list(all_house.values()))
     plots, laid, planned_pts = [], [], {}       # planned_pts: 45 m grid cell -> [(centre, front style)]
     for g in groups:
         key = f"{seed}{g[0]['id']}"
@@ -370,8 +378,9 @@ def plan(houses, roads_poly, obstacles, barriers=(), seed=""):
             mg = [mb if du > 0 else mf, mf if du > 0 else mb, ms[0], ms[1]]
         else:
             mg = [ms[0], ms[1], mb if dv > 0 else mf, mf if dv > 0 else mb]
-        others = [p.buffer(0.8) for hid, p in all_house.items() if hid not in {h["id"] for h in g}
-                  and p.distance(foot) < 40.0]
+        group_ids = {h["id"] for h in g}
+        others = [house_tree.geometries[j].buffer(0.8) for j in _near_indices(house_tree, foot, 40.0)
+                  if house_ids[j] not in group_ids]
         obs = shapely.unary_union(static + others + laid) if (static or others or laid) else Polygon()
 
         def rect(m):
@@ -1083,8 +1092,11 @@ def paved_items(rp, roads_poly, bpoly, paved):
     taken = shapely.unary_union([roads_poly.buffer(0.02), obstacles])
     out = []
     plots = rp["plots"]
-    others = {i: shapely.unary_union([q["poly"] for j, q in enumerate(plots) if j != i and q["poly"].distance(p["poly"]) < 30.0] or [Polygon()])
-              for i, p in enumerate(plots)}
+    tree = shapely.STRtree([p["poly"] for p in plots])
+    others = {}
+    for i, plot in enumerate(plots):
+        neighbours = [tree.geometries[j] for j in _near_indices(tree, plot["poly"], 30.0) if j != i]
+        others[i] = shapely.unary_union(neighbours or [Polygon()])
     for i, plot in enumerate(plots):
         lay = plot["lay"]
         hard, paths = [], []
