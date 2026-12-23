@@ -9560,3 +9560,5 @@ Oba exit=0. Kod game zgodny z main 09a70b5b50. Plac przekazał 2/64 GLB, wybór 
 Dalej pod slotem heavy: pwsh scripts/import-region.ps1 -Region dw669-wiadukt -BuildTarget Win64 -MaterialTier High
 DW669 import Win64 Low+High OK 64 fragmenty, 37 w korytarzu. Nowe .meta bez commitu.
 Dalej pod slotem heavy: & ./artifacts/codex-wyplata-player-s25/import.ps1 1 13
+Import 14/14 Low+High OK. Tymczasowa sonda bez zmiany spawnu, standardowy OnApplicationQuit i przycisk UI. Dowód replay.diff.
+Dalej pod slotem heavy: pwsh scripts/build-windows.ps1 -RegionsFile Data/build_regions.etap2-trasa.json
