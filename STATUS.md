@@ -9656,3 +9656,9 @@ S25 77/77. Zrzuty p43 i p46: mapa podawała polecenie jazdy podczas potwierdzeni
 Dodatkowe 6 błędów StartClearance naprawione przez oddzielenie graphCuts od fizycznych zapór. EditMode 253 OK, 124 skipped, 0 failed. Dalej: & ./artifacts/codex-wyplata-player-s25/import.ps1 4 4
 DW678-04 ponowny import 64/64, seamKey 772126.969/584959 tylko w graphCuts. Dalej: pwsh scripts/build-windows.ps1 -RegionsFile Data/build_regions.etap2-trasa.json
 S25 zakończone. P48–51 po korekcie graphCuts i mapy oba salda po restarcie, kopia DLL przywrócona, slot zwolniony. Lider: Get-Content artifacts/codex-wyplata-player-s25/WYNIKI.md
+
+## codex-podlasie-produkty48-s25 — audyt 23.12
+11 kafli z exit=0, wszystkie niescalone. W 108 wpisach C/D/E tylko main i 4 chronione katalogi mają cache Unity.
+Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+Runda 48 zakończona. Ponowny audyt potwierdził 0 kwalifikujących się kafli i cache, odzyskano 0 GB. 77 testów GIS OK. Raport i dowody w artifacts/codex-podlasie-produkty48-s25/.
+Następny krok lidera po integracji: git branch --merged main --list 'tile-podlaskie-*-s25'

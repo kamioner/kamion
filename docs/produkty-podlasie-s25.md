@@ -230,3 +230,7 @@ Runda 46 nie dodała paczek. Dla kafla z kilkoma dostawami przejdź przez juncti
 Przez junction `artifacts/produkty-podlasie/podlaskie-068-116` otwórz `manifest.json` na F. Wymagany commit to `bc057bcf3921899522368e3597b33892c4661491`, a SHA-256 manifestu to `747E9CAEEDAAECB0E665B32493DC4E343F7ADB7C494C50BBF5FD74A0F1616488`. Dla każdego wpisu w `files` licz `path` od korzenia paczki i sprawdź `bytes` oraz `sha256`. Przy rozbieżności wstrzymaj import.
 
 W izolowanym projekcie odbiorowym odtwórz prywatne `Data/raw/derived/podlaskie-068-116` i `Data/Regions/podlaskie-068-116/generated`. Według `generated/world_manifest.json` zaimportuj 130 GLB z `world`. Model z `props` jest pomocniczy. Trasę KRTG pobierz z `evidence/podlaskie-068-116_route.bytes`. Wejścia etapu stage są w `artifacts/tile-podlaskie-068-116-s25/cache`, dodatkowe pliki w `Data/raw`. Przed aktywacją sprawdź warunki z karty 440 w raporcie źródłowym kafla.
+
+## Odbiór po rundzie 48 (23.12.2026)
+
+Runda 48 nie dodała paczek. Dla 11 gałęzi z raportu `artifacts/codex-podlasie-produkty48-s25/WYNIKI.md` sprawdź także oznaczenie wariantu, np. `r2`. Sam numer kafla może wskazać starszą dostawę. Przez junction `artifacts/produkty-podlasie/<kafel>` na F wybierz manifest w korzeniu lub w `revisions/<commit>` zgodny z pełnym identyfikatorem dostawy. Jeśli brakuje zgodnego manifestu, wstrzymaj import. Po potwierdzeniu rozmiarów, SHA-256 i nagłówków glTF 2 użyj świata i trasy KRTG z tej samej paczki według procedury na początku dokumentu.
