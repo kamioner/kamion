@@ -160,6 +160,7 @@ namespace Game.World.Streaming
         readonly double[] m_Score;      // distance used for ordering (min of point and look-ahead distance)
         readonly double[] m_Dist;       // distance from the vehicle to the tile rectangle
         readonly bool[] m_Wanted;
+        internal readonly bool[] ResumeTiles;
         readonly bool[] m_Scenery;
         readonly bool[] m_Ktl;
         readonly float[] m_DataMB;
@@ -200,6 +201,7 @@ namespace Game.World.Streaming
             m_Score = new double[n];
             m_Dist = new double[n];
             m_Wanted = new bool[n];
+            ResumeTiles = new bool[n];
             m_Scenery = new bool[n];
             m_Ktl = new bool[n];
             m_DataMB = new float[n];
@@ -480,7 +482,7 @@ namespace Game.World.Streaming
             // Occupied tiles can be outside the current neighbourhood (e.g. a long trailer).
             for (int i = 0; i < n; i++)
             {
-                if (!m_Unavailable[i] && Axles?.IsProtected(i) == true)
+                if (!m_Unavailable[i] && (ResumeTiles[i] || Axles?.IsProtected(i) == true))
                 {
                     m_Wanted[i] = true;
                     if (i != cur) m_Score[i] = -0.5;

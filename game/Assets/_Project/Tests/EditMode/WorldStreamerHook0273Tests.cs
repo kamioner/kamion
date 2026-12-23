@@ -108,6 +108,92 @@ namespace Game.Tests
         }
 
         /// <summary>Tiles t0, t1, t2 west to east (2048 m), anchors in the tile centres.</summary>
+        [Serializable] sealed class Catalog { public Route[] trips = null; }
+        [Serializable] sealed class Route { public string id = null; public string[] tiles = null; }
+
+        [TestCase("etap2-powrot", -1)]
+        [TestCase("etap2-powrot", 0)]
+        [TestCase("etap2-powrot", 1)]
+        [TestCase("etap2-tam", -1)]
+        [TestCase("etap2-tam", 0)]
+        [TestCase("etap2-tam", 1)]
+        [TestCase("etap2-powrot", 26.77)] // p40 first tractor sample in dw678-03
+        public void ResumeSeam(string id, double progress)
+        {
+            var graph = TileGraph.LoadDefault();
+            var job = Array.Find(JsonUtility.FromJson<Catalog>(
+                Resources.Load<TextAsset>("Nav/cargo_trips.authored").text).trips, trip => trip.id == id);
+            int direction = Array.IndexOf(job.tiles, "dw678-03") - Array.IndexOf(job.tiles, "dw678-04");
+            Assert.AreEqual(1, Math.Abs(direction));
+            double offset = direction * progress;
+            int start = graph.IndexOf(offset < 0 ? "dw678-04" : "dw678-03");
+            int other = graph.IndexOf(offset < 0 ? "dw678-03" : "dw678-04");
+            var east = graph.Tiles[graph.IndexOf("dw678-03")];
+            var origin = new DriveCheckpoint.Origin(east.anchorX, east.anchorY, east.anchorZ);
+            // WORKING_VALUE synthetic rig along the crossing. JSON stays in memory.
+            var pos = new Vector3((float)(east.xmin - east.anchorX + offset), -2.07f, -315.88f);
+            bool p40 = progress == 26.77;
+            float yaw = p40 ? 52.25926f : direction * 90f;
+            var rotation = Quaternion.Euler(0, yaw, 0);
+            var trailer = pos - rotation * Vector3.forward * 8f;
+            var save = new DriveCheckpoint {
+                version = DriveCheckpoint.CurrentVersion, regionId = graph.Tiles[start].id,
+                roadId = "test", tripId = id, tractor = origin.Capture(pos, yaw),
+                trailer = origin.Capture(trailer, yaw)
+            };
+            Assert.IsTrue(DriveCheckpoint.TryFromJson(save.ToJson(), out var point));
+            var root = TileRoot(graph.Tiles[start]);
+            var edge = Make("WorldEdge");
+            edge.transform.SetParent(root.transform, false);
+            var barrier = Make("Closure_00_secondary");
+            barrier.transform.SetParent(edge.transform, false);
+            var collider = barrier.AddComponent<BoxCollider>();
+            // p40 first reported contact. Other rows model a barrier under the trailer.
+            barrier.transform.localPosition = p40 ? new Vector3(-1000.65f, -2.28f, -318.88f)
+                : trailer + new Vector3((float)(east.anchorX - root.anchorX), (float)(east.anchorZ - root.anchorZ), 0);
+            // Region roots are placed at -anchorZ. Edge meshes use absolute elevations.
+            barrier.transform.localPosition += Vector3.up * (float)root.anchorZ;
+            var body = Make("TrailerEnvelope").AddComponent<BoxCollider>();
+            body.size = new Vector3(2.5f, 2f, 12f);
+            bool TouchesBarrier()
+            {
+                Physics.SyncTransforms();
+                var frame = new DriveCheckpoint.Origin(root.anchorX, root.anchorY, root.anchorZ);
+                Assert.IsTrue(point.TryRestore(frame, out _, out var center));
+                return barrier.activeInHierarchy && collider.enabled &&
+                    Physics.ComputePenetration(body, center, rotation, collider, barrier.transform.position,
+                        barrier.transform.rotation, out _, out _);
+            }
+            root.GetComponent<WorldBoundary>().closures = new[] {
+                new WorldBoundary.Closure { exitSide = offset < 0 ? TileSide.E : TileSide.W, widthM = 8f }
+            };
+            var stream = Make("Streamer").AddComponent<WorldStreamer>();
+            stream.vehicle = Make("Vehicle").transform;
+            stream.source = new BuildTileSource(_ => true);
+            stream.Init(graph, start, root);
+            stream.enabled = false;
+            Assert.IsTrue(barrier.activeInHierarchy);
+            Assert.IsTrue(TouchesBarrier(), $"expected overlap at {barrier.transform.position}, trailer {trailer}");
+            Assert.IsFalse(stream.PrepareResume(point), "SetPose allowed with live closure");
+            var commands = new StreamCommand[graph.Count];
+            Assert.AreEqual(1, stream.Policy.Decide(root.anchorX, root.anchorY, 0, 0, commands));
+            Assert.AreEqual(other, commands[0].tile, "request neighbour even at distant spawn");
+            Assert.IsFalse(stream.PrepareResume(point));
+            stream.Policy.SetState(other, TileState.Activating);
+            Assert.IsFalse(stream.PrepareResume(point));
+            stream.AdoptVisualQaTile(TileRoot(graph.Tiles[other]));
+            Assert.IsTrue(stream.PrepareResume(point));
+            Assert.IsFalse(barrier.activeInHierarchy);
+            Assert.IsTrue(point.TryRestore(origin, out var a, out var b));
+            Assert.AreEqual(pos, a);
+            Assert.AreEqual(trailer, b);
+            Assert.IsFalse(TouchesBarrier());
+            // Temporary demand must expire once the rig is restored.
+            Assert.AreEqual(1, stream.Policy.Decide(root.anchorX, root.anchorY, 0, 0, commands));
+            Assert.AreEqual(StreamOp.Unload, commands[0].op);
+            Assert.AreEqual(other, commands[0].tile);
+        }
+
         static TileGraph Row3()
         {
             var tiles = new List<TileData>();
