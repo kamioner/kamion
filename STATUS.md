@@ -9662,3 +9662,7 @@ S25 zakończone. P48–51 po korekcie graphCuts i mapy oba salda po restarcie, k
 Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
 Runda 48 zakończona. Ponowny audyt potwierdził 0 kwalifikujących się kafli i cache, odzyskano 0 GB. 77 testów GIS OK. Raport i dowody w artifacts/codex-podlasie-produkty48-s25/.
 Następny krok lidera po integracji: git branch --merged main --list 'tile-podlaskie-*-s25'
+
+### codex-przeglad-dnia-s25
+Odtworzono blokadę przy limicie 3 kafli. Decide zwraca 0 zamiast 1.
+Następnie uruchom git diff -- game/Assets/_Project/World/Runtime/Streaming/StreamingPolicy.cs
