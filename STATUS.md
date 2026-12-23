@@ -9623,3 +9623,6 @@ Lider: przebudować dw669-wiadukt z prywatnym TEMP (weryfikacja terrain_walls 24
 ### codex-latwe-rampy-s25 — pomiar
 Obejrzano 4 ortofotomapy z kolizjami Low. Palety przy przesunięciu o 18 m mają 0,42 m zapasu dla prostego cofania 10 m, przy 6 m mają 7 m.
 Następny krok: Get-Content Data/Regions/dw678-06/overrides.yaml
+
+etap2-tam 2,5 m na wschód bez obrotu, zjazd wzdłuż hali. Slot oferty zajęty, najpierw osobny kafel.
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-latwe-rampy-s25

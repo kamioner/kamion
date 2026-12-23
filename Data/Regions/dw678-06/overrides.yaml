@@ -9,3 +9,11 @@ overrides:
       fences with one texture. WORKING_VALUE strengths and shares (refs Data/raw/refs/posesje; no pixels used, no Google).
     confidence: medium
     verify: visual-qa High clear + overcast on the rural control cameras of the tile
+  - id: dw678-06-etap2-tam-zjazd
+    kind: yard_kerb_drop
+    landings_epsg2180: [[769678, 584288], [769680, 584284], [769682, 584280],
+                        [769684, 584276], [769686, 584272], [769688, 584268],
+                        [769690, 584264]]
+    reason: "WORKING_VALUE. Krawędź przy hali przecina ślad kół na dojeździe do etap2-tam. Low collision_curb i ortofoto GUGiK 2024."
+    confidence: medium
+    verify: "Próg do 2 cm na śladzie kół zestawu."
