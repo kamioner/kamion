@@ -9665,3 +9665,6 @@ Następny krok lidera po integracji: git branch --merged main --list 'tile-podla
 
 ### codex-main-unity3-s25 — Dwa przypadki wznowienia na szwie z odroczonym Ready
 Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
+
+### codex-main-unity3-s25 — Sprawdzenie publicznego FrameOf podczas aktywacji
+Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`

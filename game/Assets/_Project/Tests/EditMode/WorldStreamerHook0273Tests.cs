@@ -201,7 +201,7 @@ namespace Game.Tests
                 Assert.IsTrue(chunk.activeInHierarchy);
                 Assert.AreEqual(TileState.Activating, stream.Policy.StateOf(other));
                 Assert.IsFalse(stream.PrepareResume(point));
-                Assert.IsTrue(stream.Policy.ResumeTiles[other]);
+                Assert.IsNull(stream.FrameOf(other));
                 Assert.IsTrue(TouchesBarrier());
                 step.Invoke(stream, null);
                 Assert.AreEqual(TileState.Ready, stream.Policy.StateOf(other));
