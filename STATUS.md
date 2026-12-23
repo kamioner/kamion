@@ -9689,3 +9689,6 @@ Następny krok: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64
 
 ### codex-main-unity3-s25 — Porównano 4 PNG High clear i overcast, bez widocznego przesunięcia kół
 Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
+
+### codex-main-unity3-s25 — EditMode po regeneracji 3077 OK, 0 błędów, 169 pominiętych
+Następny krok: `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64`
