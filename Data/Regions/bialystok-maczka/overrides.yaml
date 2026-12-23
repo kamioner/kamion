@@ -42,3 +42,10 @@ overrides:
       dla kafli miejskich Bialegostoku.
     confidence: high
     verify: none
+
+  - id: bialystok-maczka-ortho-w257355873
+    target: {edge: "w257355873:1889474201-2357579520"}
+    source: GUGiK ortho_0p25m.tif, ADR 0301, 10–90% co 10% osi OSM
+    reason: Trzy pasy w kierunku zachodnim. Mediany granic przekrojów trzypasowych, opaski symetryczne WORKING_VALUE.
+    confidence: medium
+    set: {width: 11.75, center_offset: -1.9, lane_edges: [0.375, 4.125, 7.875, 11.375], edge_lines: both}

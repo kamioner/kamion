@@ -44,3 +44,10 @@ overrides:
       dla kafli miejskich Bialegostoku.
     confidence: high
     verify: none
+
+  - id: bialystok-kleeberga-ortho-w249740771
+    target: {edge: "w249740771:12962177804-2357586155"}
+    source: GUGiK ortho_0p25m.tif, ADR 0301, 10–90% co 10% osi OSM
+    reason: Trzy pasy w kierunku zachodnim. Mediany granic przekrojów trzypasowych, opaski symetryczne WORKING_VALUE.
+    confidence: medium
+    set: {width: 11.7, center_offset: -1.9, lane_edges: [0.4, 4.15, 7.775, 11.3], edge_lines: both}

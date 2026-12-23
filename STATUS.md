@@ -9622,3 +9622,4 @@ Lider: przebudować dw669-wiadukt z prywatnym TEMP (weryfikacja terrain_walls 24
 
 ## codex-szersze-drogi-s25 — pomiar
 HEAD = main 9f7579dc. 642 rekordy, 6058,781 m odcinków z minimum <3,25. Najwięcej dw669-wiadukt i dw669-bacieczki. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-szersze-drogi-s25
+s25: orto GUGiK 9 stacji na krawędź, poprawiono dwa przekroje GP. Bazowy build przerwany po 2209 s, próba diagnostyczna wskazała nominal_sides. Dalej: Get-Content artifacts/codex-szersze-drogi-s25/net-before.txt
