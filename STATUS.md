@@ -9665,3 +9665,6 @@ Następny krok lidera po integracji: git branch --merged main --list 'tile-podla
 
 [codex-mapy-8-grafow-s25] Test odtworzony, 145 par i 8 samych KRTG po e04acda4ee. Próbny KNAV 01 poprawnie zapisany w artifacts.
 Następnie pod heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/ui/build_nav_map.py --region dk65-grajewo-01
+
+[codex-mapy-8-grafow-s25] 153 par, 8 KNAV v2 z meta. Cały moduł ODbL 42 passed.
+Następnie pod heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
