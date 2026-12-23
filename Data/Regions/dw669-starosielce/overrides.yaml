@@ -14,3 +14,10 @@ overrides:
       - bdot:7e8c07d2-3c06-11ed-b6cd-e454e883742c:0
       - osm:way/706153514:0:ddr
       - osm:way/706153514:0:foot
+
+  - id: dw669-starosielce-priority-site-s25
+    kind: priority_site
+    source: "rule:roundabout:j:n2232514015"
+    near_en: [300.06, 89.94]
+    extra_m: 1.0
+    reason: "Set back from the flared roundabout entry, local ortho_0p25m.tif (WORKING_VALUE)"

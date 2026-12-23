@@ -95,6 +95,8 @@ def collect(src, origin, overrides, docks, roads_poly, buildings_poly, report, t
     # An explicit authored opt-in: park paths and plazas meet lawn without
     # the concrete restraint and deep yard flange. Existing surfaces are unchanged.
     flush_ids = {o["id"] for o in overrides if o.get("kind") == "paved_area" and o.get("park_flush") is True}
+    yard_joins = {o["id"] for o in overrides if o.get("kind") == "paved_area" and o.get("join_road") is True}
+    keep_clear = {o["id"] for o in overrides if o.get("kind") == "paved_area" and o.get("keep_clear") is True}
     battered = {src for o in overrides if o.get("kind") == "yard_batter" for src in o["sources"]}
     tile_edges = {o["id"]: o["tile_edge"] for o in overrides if o.get("kind") == "paved_area" and "tile_edge" in o}
     if any(edge not in ("east", "west") for edge in tile_edges.values()):
@@ -190,6 +192,11 @@ def collect(src, origin, overrides, docks, roads_poly, buildings_poly, report, t
             if p.is_empty or p.area <= 3.0 or p.geom_type != "Polygon":
                 continue
             item = {"id": f"{cid}#{k}", "poly": p, "mat": mat, "source": srcname, "parking": is_parking}
+            if cid in keep_clear:
+                item["keep_clear"] = True
+            if cid in yard_joins:
+                item["join_road"] = True
+                item["yard_join"] = True
             if cid in battered and mat == "yard_asphalt":
                 item["yard_batter"] = True
             if srcname == "authored_override" and cid in flush_ids:
@@ -436,10 +443,14 @@ def build_meshes(buf, paved, zgrid, hf, walls=None, roads_poly=None, road_surfac
         Z = (bilinear(zfill, hf, *P.T) if sample is None else sample(*P.T)) + S.PAVED_LIFT
         if item.get("join_road") and road_edge is not None:
             x0, y0, x1, y1 = poly.bounds
-            edge = shapely.clip_by_rect(road_edge, x0 - 0.01, y0 - 0.01, x1 + 0.01, y1 + 0.01)
-            seam = shapely.dwithin(shapely.points(P), edge, 1e-6)
+            # Yards have a 2 cm road exclusion and up to 5 cm of plan simplification.
+            pad = 0.08 if item.get("yard_join") else 0.01
+            edge = shapely.clip_by_rect(road_edge, x0 - pad, y0 - pad, x1 + pad, y1 + pad)
+            seam = shapely.dwithin(shapely.points(P), edge, pad if item.get("yard_join") else 1e-6)
             for i in np.flatnonzero(seam):
                 e, n = P[i]
+                if item.get("yard_join"):
+                    e, n = shapely.shortest_line(shapely.Point(e, n), edge).coords[-1]
                 # The road outline is snapped to a 1 cm grid. Try the exact point first, then look
                 # just inside the sidewalk mesh if rounding moved the point outside it.
                 for de, dn in ((0., 0.), (0.015, 0.), (-0.015, 0.), (0., 0.015), (0., -0.015)):

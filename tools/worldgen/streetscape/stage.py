@@ -373,8 +373,9 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     occupied = shapely.union_all([surface_outline, bpoly]) if any(p["mat"] in PV.CYCLE_EDGED for p in paved) else None
     if occupied is not None:
         shapely.prepare(occupied)
+    yard_top = FU.SurfaceTop(road_parts) if any(p.get("yard_join") for p in paved) else None
     PV.build_meshes(w.buf, paved, np.where(np.isfinite(pz), pz, sm), hf, walls=bpoly.boundary, roads_poly=roads_poly,
-                    ground=zc, occupied=occupied, grades=path_grades)
+                    ground=zc, occupied=occupied, grades=path_grades, road_surface=yard_top)
     if ground_cycleways:
         CY.paint(w.buf, ground_cycleways, PV.road_footprint_polygon([p for p in road_parts if p.mat.startswith("road_")]), cyc_rep)
     if cutting_bridges:
@@ -429,6 +430,11 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     pl = FU.Placer(zsurf, zground_col, surf=FU.SurfaceTop(w.buf.parts),
                    col=FU.SurfaceTop(w.buf.parts, collision=True), zvis=zground, road_surface=signal_road,
                    sidewalk_surface=sidewalk)
+    from .priority_sites import PrioritySites
+    road_triangles = [part.V[part.T, :2] for part in w.buf.parts
+                      if part.layer in ("road", "bridge") and part.mat.startswith(("road_", "apron_"))]
+    roads = shapely.STRtree(shapely.polygons(np.concatenate(road_triangles)) if road_triangles else [])
+    pl.priority = PrioritySites(roads, w.junctions, w.gore_plan.islands, w.ctx["points"], overrides)
     codes, boards = set(), {}
     frep = {}
     attrs = {e["id"]: e["attrs"] for e in graph["edges"]}
@@ -484,7 +490,9 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     park_polys += [PV._poly_local(f["geometry"]["coordinates"], w.origin) for f in src["bdot10k"]["OT_KUKO_A"]
                    if f["props"].get("rodzaj") == "parking" and f["geometry"]["type"] == "Polygon"]
     carriage = PV.road_footprint_polygon([p for p in road_parts if p.mat.startswith("road_")])
-    LF.place(pl, docks, paved, blds, roads_poly, bpoly, route_P, frep, buf=w.buf, zsurf=zsurf, park_polys=park_polys,
+    # A truck manoeuvring apron is drivable but does not offer space for parking or yard props.
+    prop_areas = [p for p in paved if not p.get("keep_clear")]
+    LF.place(pl, docks, prop_areas, blds, roads_poly, bpoly, route_P, frep, buf=w.buf, zsurf=zsurf, park_polys=park_polys,
              no_parking=DY.no_parking(overrides, origin) + GT.no_parking(frep), authored_trailers=DY.dock_trailers(overrides),
              tyre_keep_off=roads_poly.buffer(0.5) if any(o.get("kind") == "life_rules" and o.get("tyre_scrub_off_roads")
                                                            for o in overrides) else None,   # ADR 0179
@@ -504,6 +512,8 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     FU.clear_level_carriageways(pl, w.buf.parts, frep)
     pl.refit_moved_signal_masts()
     pl.refit_sign_clearance()
+    pl.priority.verify(pl.items)
+    frep["priority_dropped"] = pl.priority.dropped
     FU.lamp_rows(pl, w.buf.parts, pipeline.REGIONS / rid / "lamp_rows.json", frep)   # ADR 0133: authored rows
     CB.apply(pl, overrides, origin, frep)                        # ADR 0183: authored rows of chain posts
     frep["poles_reseated"] = pl.reseated

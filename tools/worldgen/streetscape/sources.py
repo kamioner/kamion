@@ -45,6 +45,9 @@ OSM_NODE_KEYS = {
     "emergency": {"fire_hydrant"},
     "advertising": None,
     "traffic_sign": None,
+    # restriction nodes on a way (hgv=no -> B-5 sign, roadgraph propagates the tags to edges)
+    "hgv": {"no", "destination", "delivery"},
+    "maxgvweightrating:hgv": None,
 }
 OSM_WAY_KEYS = {
     "barrier": None,
@@ -74,7 +77,10 @@ KEEP_TAGS = ("amenity", "area:highway", "landuse", "natural", "leisure", "highwa
              "cables", "voltage", "circuits", "line", "emergency", "fire_hydrant:type", "street_cabinet", "bicycle_parking",
              # ADR 0279 P1 (D25): value of B-18 (node maxweight, e.g. Knyszyn osm:node/3047681870 maxweight=10 in the
              # OSM API 2026-11-16) and the direction key signs_route.osm_signs already reads
-             "maxweight", "maxheight", "traffic_sign:direction")
+             "maxweight", "maxheight", "traffic_sign:direction",
+             # restriction nodes (hgv=no / maxgvweightrating:hgv -> B-5, roadgraph.build edge propagation)
+             "hgv", "maxgvweightrating:hgv", "maxgvweightrating:hgv:conditional", "source:maxgvweightrating:hgv",
+             "agricultural", "goods", "side")
 
 BDOT_LAYERS = {
     "OT_PTPL_A": ("MATERIALNAWIERZCHNI",), "OT_KUKO_A": ("RODZAJ",), "OT_PTKM_A": (),

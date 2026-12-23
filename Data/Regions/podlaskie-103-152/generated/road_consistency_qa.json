@@ -1,8 +1,7 @@
 {
  "by_kind": {
   "kerb_on_carriageway": 1,
-  "lane_blind_end": 50,
-  "obstacle_in_lane": 1
+  "lane_blind_end": 50
  },
  "cases": [
   {
@@ -1017,25 +1016,9 @@
    "to_chain": "c:w1295811998:12007419018-12007419017",
    "turn_lanes": null,
    "what": "none"
-  },
-  {
-   "chain": "c:w178797855:12007628358-1891579435",
-   "e": 1023.98,
-   "junction": null,
-   "kind": "obstacle_in_lane",
-   "lane": 0,
-   "lat": 54.101338,
-   "lon": 23.3635685,
-   "n": -918.05,
-   "on_route": false,
-   "osm_ways": [
-    178797855
-   ],
-   "s": 2.5,
-   "what": "none"
   }
  ],
- "count": 52,
+ "count": 51,
  "frame": "e, n = local metres (EPSG:2180 minus region origin); lat, lon = WGS84",
  "on_route": {
   "lane_blind_end": 7
@@ -1063,7 +1046,7 @@
   "approach_lanes": 767,
   "kerb_tris": 108279,
   "lane_samples": 81032,
-  "lane_samples_beyond_tile": 26,
+  "lane_samples_beyond_tile": 27,
   "lane_samples_in_taper": 7,
   "marking_tris": 2420,
   "props_checked": 1192

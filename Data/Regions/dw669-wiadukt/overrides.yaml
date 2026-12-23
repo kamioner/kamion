@@ -62,3 +62,30 @@ overrides:
       Odsunięcie skrzydła 0,25 m jest WORKING_VALUE, jak przy kuronia3-west-open-gate.
     confidence: medium
     verify: "Po przebudowie kafla: brak zamkniętej bramy na osi wjazdu; High clear/overcast."
+  - id: dw669-wiadukt-magazyn-zjazd
+    kind: yard_kerb_drop
+    # EPSG:2180. Ślad północnej krawędzi z collision_curb, chunk_4_5.
+    landings_epsg2180: [[776183, 589635], [776186, 589632.5], [776190, 589631.5],
+                        [776194, 589632.5], [776198, 589633.3], [776201, 589632.6]]
+    reason: >-
+      GUGiK 2024 i wjazd przez bramę 12625969946. Próg 13 cm w poprzek
+      toru osi naczepy. Zakres i wysokość zjazdu WORKING_VALUE.
+    confidence: low
+    verify: "Przejazd z naczepą przez bramę i ustawienie w doku etap2-powrot."
+  - id: dw669-wiadukt-magazyn-plac
+    kind: paved_area
+    material: yard_asphalt
+    join_road: true
+    # Oba pojemniki przy biurze przecinały tor każdej z trzech prób PlayMode.
+    keep_clear: true
+    parking: false
+    polygon_epsg2180: [[776179, 589634], [776189, 589629], [776199, 589630],
+                       [776207, 589634], [776210, 589638], [776195, 589653],
+                       [776217, 589674], [776205, 589683], [776190, 589677],
+                       [776178, 589666], [776175, 589654], [776186, 589644]]
+    reason: >-
+      GUGiK 2024 ortho_0p25m.tif, utwardzony plac przed halą i wjazd.
+      PlayMode na samym zjeździe wykazał uskok do gruntu za krawężnikiem.
+      Obrys i materiał WORKING_VALUE, jezdnię i budynki wycina paved.collect.
+    confidence: medium
+    verify: "High clear/overcast, kontakt kół w bramie, DockEnvelope.Fits."

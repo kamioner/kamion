@@ -508,6 +508,17 @@ def build(pl, net, graph, overrides, origin, boards, report, carriage=None, isla
         else:
             p = np.asarray(o["at_en"], float)
             travel = _bearing_vec(o["travel_bearing_deg"])
+        if hasattr(pl, "priority") and f"override:{o['id']}" in pl.priority.custom:
+            if not pl.priority.authored_clear(net, p, travel):
+                pl.priority.dropped.append(f"override:{o['id']}")
+                # The independently surveyed D-1 above a secondary A-7 stays on its post.
+                parts = [part for part in parts if part["face"] == "D-1"]
+                if not parts:
+                    rep.setdefault("priority_excluded", []).append(o["id"])
+                    continue
+                pl.priority.custom.discard(f"override:{o['id']}")
+                lod0, lod1, col, im, (wm, hm), key, top = assembly_mesh(
+                    parts, post, lower, mount_offset=mount_offset, rear_frame=o.get("rear_frame", False))
         moved = 0.0
         isl = next((i for i in islands if i.poly.contains(Point(float(p[0]), float(p[1])))), None)
         if lamp is None and isl is None and carriage is not None:

@@ -44,9 +44,13 @@ TRUCK_LIMIT_TAGS = ("maxaxleload", "maxlength", "maxweight:hgv", "hgv:conditiona
 SHOULDER_TAGS = ("shoulder", "shoulder:width", "shoulder:surface")
 # Retained by osm_extract so an authored fallback yields to later OSM speed evidence.
 SPEED_OVERRIDE_TAGS = ("maxspeed:forward", "maxspeed:backward", "maxspeed:conditional",
-                       "maxspeed:forward:conditional", "maxspeed:backward:conditional",
+                       "maxspeed:forward:conditional", "maxspeed:backward:conditional", "maxspeed:hgv",
                        "maxspeed:type", "maxspeed:source", "source:maxspeed",
                        "source:maxspeed:forward", "source:maxspeed:backward", "zone:traffic")
+# OSM tags of a restriction node (hgv=no / maxgvweightrating:hgv on a way node, ADR 0164 style), propagated onto
+# the ways through the node by build() below. direction/side say which carriageway the sign governs.
+NODE_RESTRICTION_TAGS = ("hgv", "maxgvweightrating:hgv", "maxgvweightrating:hgv:conditional",
+                         "maxweight", "maxheight", "goods", "access", "direction", "side")
 RAW_TAGS = ("name", "ref", "lanes", "lanes:forward", "lanes:backward", "turn:lanes", "turn:lanes:forward",
             "turn:lanes:backward", "maxspeed", "oneway", "junction", "surface", "bridge", "tunnel", "layer",
             "width", "maxweight", "maxheight", "hgv", "access", "service", "destination", "destination:ref", "int_ref",
@@ -198,6 +202,11 @@ def edge_attrs(tags: dict, length_m: float, authored_speed: dict | None = None,
         raw = tags.get(key)
         if isinstance(raw, str) and raw.isascii() and raw.isdecimal() and int(raw) > 0:
             a[key] = _a(int(raw), "osm", "high")
+    # vehicle-class limit (S8: maxspeed=120, maxspeed:hgv=80). The shared GPS field stays `maxspeed`; the truck
+    # route/start route reads this via truck_maxspeed() - the B-33_120 sign stays the general sign.
+    raw = tags.get("maxspeed:hgv")
+    if isinstance(raw, str) and raw.isascii() and raw.isdecimal() and int(raw) > 0:
+        a["maxspeed:hgv"] = _a(int(raw), "osm", "high")
     # surface
     a["surface"] = _a(tags["surface"], "osm", "high") if tags.get("surface") else _a("asphalt", "default", "low")
     # structure / layering
@@ -226,6 +235,21 @@ def edge_attrs(tags: dict, length_m: float, authored_speed: dict | None = None,
     for tag, entry in (authored_truck_access or {}).items():
         a[tag] = {**_a(entry["value"], "authored_override", entry["confidence"]), "override": entry["id"]}
     return a
+
+
+def truck_maxspeed(attrs: dict) -> float:
+    """Limit for the truck route: maxspeed:hgv when the way tags a vehicle-class limit (e.g. S8 120/80),
+    else the common maxspeed. Works on graph-JSON attrs ({v, src, conf}) and on edge_attrs output alike."""
+    def _f(k):
+        v = (attrs.get(k) or {}).get("v")
+        try:
+            return float(v) if v is not None else None
+        except (TypeError, ValueError):
+            return None
+    hgv, ms = _f("maxspeed:hgv"), _f("maxspeed")
+    if hgv:
+        return hgv
+    return ms or 0.0
 
 
 def build(roads, points, bbox, bdot_roads=None, drop_service=(), drop_ways=(), authored_speeds=None,
@@ -271,6 +295,22 @@ def build(roads, points, bbox, bdot_roads=None, drop_service=(), drop_ways=(), a
             if value and str(value).isascii() and str(value).isdecimal() and int(value) > 0:
                 signs[node] = (direction, int(value))
     is_graph.update(signs)
+
+    # Restriction nodes (hgv=no, maxgvweightrating:hgv, ... on a way node): the node tags govern the way(s)
+    # through the node, in the tagged direction (forward unless stated; a backward-only restriction is not
+    # representable on the single stored attrs set and is only reported). A "none @ delivery" conditional on
+    # maxgvweightrating:hgv keeps the delivery exception (goods=delivery) that build_route_graph honours.
+    # The nodes also become graph cuts (is_graph below) so the tag lands only on pieces FORWARD of the sign,
+    # never on the piece before it (helium-przeglad-znaki-s25 B4).
+    node_restr = {}
+    rcols = [k for k in NODE_RESTRICTION_TAGS if k in getattr(points, "columns", ())]
+    if rcols and len(points):
+        for rec in points.to_dict("records"):
+            t = {k: rec[k] for k in rcols
+                 if rec.get(k) is not None and not (isinstance(rec[k], float) and math.isnan(rec[k]))}
+            if "hgv" in t or "maxgvweightrating:hgv" in t:
+                node_restr[int(rec["osm_id"])] = t
+    is_graph.update(node_restr)
     nodes: dict[str, dict] = {}
     edges: list[dict] = []
 
@@ -289,6 +329,8 @@ def build(roads, points, bbox, bdot_roads=None, drop_service=(), drop_ways=(), a
         coords = list(row.geometry.coords)
         nids = row.node_ids
         cut = [0] + [i for i in range(1, len(nids) - 1) if nids[i] in is_graph] + [len(nids) - 1]
+        # restriction nodes on THIS way, as (index in nids, tags) — avoids scanning all nodes per edge
+        way_restr = [(i, node_restr[n]) for i, n in enumerate(nids) if n in node_restr]
         limits = defaultdict(dict)
         posted = [(i, signs[nids[idx]]) for i, idx in enumerate(cut) if nids[idx] in signs]
         for j, (i, (direction, value)) in enumerate(posted):
@@ -323,6 +365,22 @@ def build(roads, points, bbox, bdot_roads=None, drop_service=(), drop_ways=(), a
                         attrs.setdefault("maxspeed:" + direction, _a(value, "osm", "high"))
                     if attrs.get("maxspeed:forward") == attrs.get("maxspeed:backward"):
                         attrs["maxspeed"] = attrs["maxspeed:forward"]
+                # restriction nodes: with the node now a graph cut, `ri >= b_i` skips the piece ENDING at
+                # the sign; only pieces forward of it inherit the tag (B4 fix). direction=backward alone is
+                # not representable on the single stored attrs set (reported only); "forward;backward"
+                # governs the whole way, both pieces.
+                for ri, rt in way_restr:
+                    d = str(rt.get("direction", "forward"))
+                    if d == "backward":
+                        continue
+                    both = "forward" in d and "backward" in d
+                    if not both and ri >= b_i:
+                        continue
+                    for k, v in rt.items():
+                        if k not in ("direction", "side"):
+                            attrs[k] = _a(v, "osm", "high")
+                    if "delivery" in str(rt.get("maxgvweightrating:hgv:conditional", "")):
+                        attrs["goods"] = _a("delivery", "osm", "high")
                 edges.append({
                     "id": eid if len(pieces) == 1 else f"{eid}#{k}",
                     "osm_way": int(row.osm_id), "from": sid, "to": tid, "length_m": round(length, 3),

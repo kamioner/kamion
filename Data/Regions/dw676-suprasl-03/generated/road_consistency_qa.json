@@ -40,11 +40,16 @@
  },
  "region": "dw676-suprasl-03",
  "route_band_m": 30.0,
- "route_segments_s_m": null,
+ "route_segments_s_m": [
+  [
+   0.0,
+   770.0
+  ]
+ ],
  "schema": "truck-sim-pl/road-consistency-qa/1",
  "stats": {
   "approach_lanes": 197,
-  "kerb_tris": 42221,
+  "kerb_tris": 41959,
   "lane_samples": 43904,
   "lane_samples_beyond_tile": 88,
   "lane_samples_in_taper": 7,

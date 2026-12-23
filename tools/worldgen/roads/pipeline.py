@@ -184,6 +184,19 @@ def build(region_id: str, built_up: bool = True, hf: P.Heightfield | None = None
     net.overrides_applied += gore_plan.overrides_applied
     net.overrides_stale += gore_plan.overrides_stale
     net.kerb_landings = [i.kerb_drop for i in gore_plan.islands if i.kerb_drop and len(i.kerb_drop.landings)]
+    for override in overrides:
+        if override.get("kind") != "yard_kerb_drop":
+            continue
+        # Reuse the ribbon and corner grading pass for both visual and collision strips.
+        points = np.asarray(override["landings_epsg2180"], dtype=float) - origin
+        delta = points[-1] - points[0]
+        length = np.linalg.norm(delta)
+        if not np.isfinite(points).all() or length < 1:
+            raise ValueError(f"Invalid yard kerb extent: {override['id']}")
+        net.kerb_landings.append(GO.IslandKerbDrop(
+            center=(points[0] + points[-1]) / 2, axis=delta / length,
+            half_width=length / 2 + 1.5, ramp=1.3, height=0.01,
+            landings=points, landing_radius=2.8))  # WORKING_VALUE, metres
 
     buf = M.MeshBuf()
     stats = {"patch": {}}
