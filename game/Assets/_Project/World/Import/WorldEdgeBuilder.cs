@@ -92,9 +92,10 @@ namespace Game.World.Import
             edge.SetParent(root, false);
             Physics.SyncTransforms();
 
-            var exits = ReadExits(GraphPath(r.Region), r.AnchorX, r.AnchorY, min, max);
+            var exits = ReadBoundaryEnds(GraphPath(r.Region), r.AnchorX, r.AnchorY, min, max);
+            boundary.graphCuts = PlanClosures(exits).ToArray();
+            exits.RemoveAll(e => e.graphOnly);
             var planned = PlanClosures(exits);
-            boundary.graphCuts = planned.ToArray();
             var raw = new List<WorldBoundary.Closure>();
             var stubs = new List<(Vector3 start, Vector2 dir, float width)>();
             for (int k = 0; k < exits.Count; k++)
@@ -385,6 +386,7 @@ namespace Game.World.Import
             public Vector2 closureEN, closureDir;  // closure centre and the road direction there (towards the edge)
             public Streaming.TileSide exitSide;   // actual graph cut, independent of the tangent at the setback
             public string seamKey;
+            internal bool graphOnly;
             public float width;
             public string road;
         }
@@ -393,6 +395,13 @@ namespace Game.World.Import
         /// The ONLY place that derives closures from the graph (ADR 0169; the Python copy in roads.barrier_audit is gone).
         /// Pure: no scene, no assets - public for the EditMode test on the committed graph.</summary>
         public static List<RoadExit> ReadExits(string path, double anchorX, double anchorY, Vector2 min, Vector2 max)
+        {
+            var exits = ReadBoundaryEnds(path, anchorX, anchorY, min, max);
+            exits.RemoveAll(e => e.graphOnly);
+            return exits;
+        }
+
+        static List<RoadExit> ReadBoundaryEnds(string path, double anchorX, double anchorY, Vector2 min, Vector2 max)
         {
             var exits = new List<RoadExit>();
             if (!File.Exists(path)) { Debug.LogWarning("[IMPORT] world edge: roads.graph.json missing - no closures"); return exits; }
@@ -429,7 +438,7 @@ namespace Game.World.Import
                 decks.Add((e, Points(e), 0.5f * w));
             }
             // A single clipped edge can cross the entire tile. Each end needs its own
-            // seam key and setback, otherwise the neighbour keeps its barrier up.
+            // seam key, but adding a second physical barrier would block existing starts.
             IEnumerable<(Dictionary<string, object> edge, bool from)> BoundaryEnds()
             {
                 foreach (var edge in edgeList)
@@ -497,6 +506,7 @@ namespace Game.World.Import
                 var geometry = Arr(e.Get("geometry"));
                 var cut = Arr(geometry[fromB ? 0 : geometry.Count - 1]);
                 exits.Add(new RoadExit { edgeEN = edgePt, edgeDir = edgeDir, closureEN = cp, closureDir = cd,
+                    graphOnly = !fromB && boundaryNodes.Contains(Str(e.Get("from"))),
                     seamKey = way != null && way.StartsWith("w") && long.TryParse(way.Substring(1), out _)
                         ? FormattableString.Invariant($"{way}/{Num(cut[0]):R}/{Num(cut[1]):R}") : null,
                     exitSide = Streaming.EdgeSides.NearestSide(edgePt.x, edgePt.y, min.x, min.y, max.x, max.y),
@@ -632,14 +642,18 @@ namespace Game.World.Import
         /// rectangle from the bbox of roads.graph.json (the same rectangle as the union of the chunks). For the
         /// EditMode duplicate test (ADR 0169).
         /// </summary>
-        public static List<WorldBoundary.Closure> PlanRegionClosures(string region)
+        public static List<WorldBoundary.Closure> PlanRegionClosures(string region) => PlanClosures(RegionEnds(region, false));
+
+        public static List<WorldBoundary.Closure> PlanRegionGraphCuts(string region) => PlanClosures(RegionEnds(region, true));
+
+        static List<RoadExit> RegionEnds(string region, bool allCuts)
         {
             string path = GraphPath(region);
             RegionImporter.ReadAnchor(File.ReadAllLines(Path.Combine(Path.GetDirectoryName(path), "region.yaml")), out double ax, out double ay, out _);
             var bbox = Arr(Obj(Parse(File.ReadAllText(path))).Get("bbox"));
             var min = new Vector2((float)(Num(bbox[0]) - ax), (float)(Num(bbox[1]) - ay));
             var max = new Vector2((float)(Num(bbox[2]) - ax), (float)(Num(bbox[3]) - ay));
-            return PlanClosures(ReadExits(path, ax, ay, min, max));
+            return allCuts ? ReadBoundaryEnds(path, ax, ay, min, max) : ReadExits(path, ax, ay, min, max);
         }
 
         static float AttrNum(Dictionary<string, object> attrs, string key)

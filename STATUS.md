@@ -9653,3 +9653,4 @@ S25 aktualizacja o start przy odbiorze. Dalej: pwsh scripts/unity-slot.ps1 -Acqu
 S25 main 6d665b4375, p42–44 start domyślny bez route_s, 5063,7 m zapis, p43 rozładunek, restart. Dalej: & ./artifacts/codex-wyplata-player-s25/final-run.ps1 p45 profile42 etap2-tam dw669-wiadukt overcast 1
 S25 p45–47 domyślny start z 246 PLN, 5449 m, restart, 497 PLN i odczyt. Sonda usunięta ze źródeł. Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter WorldEdgeSetbackOverrideTests
 S25 77/77. Zrzuty p43 i p46: mapa podawała polecenie jazdy podczas potwierdzenia. Rozdzielono etykietę celu i polecenie. Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter WorldEdgeSetbackOverrideTests
+Dodatkowe 6 błędów StartClearance naprawione przez oddzielenie graphCuts od fizycznych zapór. EditMode 253 OK, 124 skipped, 0 failed. Dalej: & ./artifacts/codex-wyplata-player-s25/import.ps1 4 4

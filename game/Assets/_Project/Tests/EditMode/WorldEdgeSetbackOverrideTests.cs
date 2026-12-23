@@ -18,10 +18,10 @@ namespace Game.Tests.EditMode
         [Test]
         public void Dw678ThroughRoadPairsWithBothNeighbours()
         {
-            var cuts = Call<List<WorldBoundary.Closure>>("PlanRegionClosures", "dw678-04");
+            var cuts = Call<List<WorldBoundary.Closure>>("PlanRegionGraphCuts", "dw678-04");
             foreach (var neighbour in new[] { "dw678-03", "dw678-05" })
             {
-                var other = Call<List<WorldBoundary.Closure>>("PlanRegionClosures", neighbour);
+                var other = Call<List<WorldBoundary.Closure>>("PlanRegionGraphCuts", neighbour);
                 var shared = cuts.Where(c => c.seamKey?.StartsWith("w556063115/") == true &&
                     other.Any(o => o.seamKey == c.seamKey)).ToList();
                 Assert.AreEqual(1, shared.Count, neighbour);
