@@ -169,7 +169,9 @@ def lane_layout(sec, hw, dirn):
         return None, bounds, {"fwd": centres, "bwd": []}
     if sec.oneway:
         n = sec.lanes_at(hw) if hasattr(sec, "lanes_at") else sec.lanes
-        bounds = [hw - e - k * lw for k in range(1, n)]
+        # A partly tapered fork is asymmetric, so its lines start at the left gutter of travel like the centres.
+        d = (int(dirn) or 1) if hasattr(sec, "offer_taper") and sec.offer_taper() else 1
+        bounds = [d * (hw - e - k * lw) for k in range(1, n)]
         centres = [dirn * (hw - e - (i + 0.5) * lw) for i in range(n)]
         return None, bounds, {"fwd": centres, "bwd": []}
     lat_c = -hw + e + sec.lanes_fwd * lw
@@ -182,13 +184,14 @@ def lane_layout(sec, hw, dirn):
 def follow_edge(sec, lat, hw_mid, hw_s, dirn):
     """A lane line of a one-way carriageway keeps its distance from the gutter it was laid out from where the
     half-width changes (hw_mid at the layout station, hw_s where it is painted)."""
-    sg = (int(dirn) or 1) if getattr(sec, "lane_edges", None) else 1
+    taper = hasattr(sec, "offer_taper") and sec.offer_taper()
+    sg = (int(dirn) or 1) if getattr(sec, "lane_edges", None) or taper else 1
     from_left = hw_mid - sg * lat
     if getattr(sec, "lane_edges_follow_width", False):
         edges = sec.lane_edges_at(hw_mid)
         lane = np.interp(from_left, edges, np.arange(len(edges)))
         from_left += lane * (sec.lane_w_at(hw_s) - sec.lane_w_at(hw_mid))
-    elif hasattr(sec, "offer_taper") and sec.offer_taper():
+    elif taper:
         lane = (from_left - sec.edge_strip) / sec.lane_w_at(hw_mid)
         from_left = sec.edge_strip + lane * sec.lane_w_at(hw_s)
     return sg * (hw_s - from_left)

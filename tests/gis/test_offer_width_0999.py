@@ -48,3 +48,33 @@ def test_lane_gain():
         assert len(centres["fwd"]) == n
         assert min(-np.diff([hw, *bounds, -hw])) >= 3 - 1e-8
         assert sec.lanes == 3
+
+
+@pytest.mark.parametrize("dirn", [1, -1])
+@pytest.mark.parametrize("hw", [4.0, 4.49, 4.5, 5.0, 5.25])
+def test_taper_lines_separate_lane_centres_both_ways(dirn, hw):
+    """A reversed one-way edge had its lines laid out from the right gutter and its centres from the left one."""
+    sec = section(True, 3)
+    N.gameplay_widen(route(sec), .25)
+    assert sec.offer_taper()
+    _, bounds, centres = markings.lane_layout(sec, hw, dirn)
+    fwd = centres["fwd"]
+    assert len(bounds) == len(fwd) - 1
+    for line, a, b in zip(bounds, fwd, fwd[1:]):
+        assert line == pytest.approx((a + b) / 2)
+    # same lines painted at another half-width inside the lane count
+    for k, line in enumerate(bounds):
+        moved = markings.follow_edge(sec, line, hw, hw, dirn)
+        assert moved == pytest.approx(line)
+        other = markings.follow_edge(sec, line, hw, 5.25, dirn)
+        assert other == pytest.approx(dirn * (5.25 - sec.edge_strip - (k + 1) * sec.lane_w_at(5.25)))
+
+
+def test_limited_widening_keeps_all_lanes(monkeypatch):
+    sec = section(True, 2)
+    net = route(sec)
+    monkeypatch.setattr(N, "widening_clearance", lambda *_: {"test": [0., .2]})
+    N.gameplay_widen(net, .25, {})
+    assert (sec.width, sec.lane_w) == (5.2, 2.6)
+    assert sec.lanes_at(2.6) == 2
+    assert sec.lane_w_at(2.6) == pytest.approx(2.6)

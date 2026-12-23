@@ -134,11 +134,15 @@ class EdgeSection:
         return bool(self.oneway and not self.lane_edges and "offer_lane_min_m" in self.provenance
                     and "gameplay_widen_m" in self.provenance)
 
+    def _offer_floor(self):
+        # D94 may be limited by a building or a neighbour, then the resolved lane is narrower than the target.
+        return min(self.provenance["offer_lane_min_m"], self.lane_w)
+
     def lanes_at(self, hw):
         """Only complete lanes at a route fork. The remaining wedge belongs to the outer lane."""
         if self.offer_taper():
             available = 2 * (hw - self.edge_strip)
-            return max(1, min(self.lanes, int((available + 1e-8) / self.provenance["offer_lane_min_m"])))
+            return max(1, min(self.lanes, int((available + 1e-8) / self._offer_floor())))
         return self.lanes
 
     def lane_w_at(self, hw):
@@ -148,7 +152,7 @@ class EdgeSection:
             return self.lane_w + self._lane_edge_delta(hw)
         if self.offer_taper():
             share = 2 * (np.asarray(hw, float) - self.edge_strip) / self.lanes
-            return np.clip(share, self.provenance["offer_lane_min_m"], self.lane_w)
+            return np.clip(share, self._offer_floor(), self.lane_w)
         if not self.lane_follow or self.lanes < 1 or self.lane_edges:
             return self.lane_w
         return np.maximum((2.0 * np.asarray(hw, float) - 2.0 * self.edge_strip) / self.lanes, 2.0)
