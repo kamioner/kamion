@@ -9591,3 +9591,4 @@ WIP (codex-main-unity2-s25) Pełny EditMode w EditMode.txt. Dalej: pwsh scripts/
 
 WIP codex-main-unity2-s25 + main 31bf23c6d2. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-main-unity2-s25
 codex-main-unity2-s25 GIS 77/77. Dalej pwsh scripts/test.ps1 -Platform All -BuildTarget Win64
+codex-main-unity2-s25 Edit 3065/0, Nav 11/11, Play 743/4 jak baza. Dalej pwsh scripts/visual-qa.ps1 -Scene WorldC_High -Pc -Tier High -BuildTarget Win64 -Lighting clear
