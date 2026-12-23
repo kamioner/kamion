@@ -8506,7 +8506,6 @@ Następnie: dotnet run --project artifacts/codex-g55-b3105-s25/proba
 B-3105 · 77/77 GIS, raport i logi gotowe. Lider: odbiór EditMode wg D107.
 Następnie: Get-Content artifacts/codex-g55-b3105-s25/WYNIKI.md
 
-<<<<<<< HEAD
 B-3108 — Model scala otwarcia po CargoFit. Następnie `dotnet new console -o artifacts/codex-g55-b3108-s25/proba --no-restore`.
 B-3108 — 20/20 asercji .NET, trzy testy EditMode do odbioru. Następnie `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 B-3108 — GIS 77/77, raport i logi w artifacts/codex-g55-b3108-s25. Unity UNVERIFIED (D107). Lider przed odbiorem EditMode B3108Tests: `dotnet run --project artifacts/codex-g55-b3108-s25/proba`.
@@ -8579,11 +8578,9 @@ B-3711: model dwuprzebiegowy, CargoFit, sumy long i kontrola manifestu.
 Dalej po dodaniu prób: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g61-b3711-s25/proba
 
 B-3711: 7 przypadków Game.Tests.B3711Tests, 34/34 asercje offline. Unity UNVERIFIED.
-Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 
 B-3711: 77/77 GIS, oba GUID unikalne. Raport w C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g61-b3711-s25/WYNIKI.md.
 Dalej dla lidera po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
-=======
 B-3112 Model gotowy. NoSolution podaje postoj i powod przerwania ciaglosci.
 Nastepny krok: dotnet new console -o artifacts/codex-g55-b3112-s25/proba --no-restore
 
@@ -8592,7 +8589,6 @@ Następny krok: Get-Content artifacts/codex-g55-b3112-s25/run.log
 
 B-3112 Budżety 77/77. Raport lokalny gotowy. Unity UNVERIFIED do odbioru D107.
 Następny krok lidera: Get-Content artifacts/codex-g55-b3112-s25/WYNIKI.md -Encoding UTF8
->>>>>>> codex-g55-b3112-s25
 
 ## B-3806
 Model rozładunku z bramką CargoFit, rzędy od zera, porządek ordinal. Cele definiuje początkowy ładunek.
@@ -9305,10 +9301,8 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C
 Q8 WARUNKOWO · 08/09/13/18 TAK, 10/14/16 WARUNKOWO. 60 par PNG. Bez kart NIE.
 Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ktl-q8-odbior-s25/WYNIKI.md
 
-<<<<<<< HEAD
 ## Q9 odbiór s25
 Q8 d54f9a66a8 jest przodkiem 630f4c9fdb. Kopie compile, stage, lab (PHONE_RUN), report w artifacts/codex-ktl-q9-odbior-s25. Czekam bez slotu na trzy exit=0. Następnie: git log -1 codex-ktl-q9-10-s25
-=======
 Q9-16. Q8 d54f9a66a8 w historii. KtlRoot → Buildings → Village.Plan → BuildingJobs → Solid/Publish. Kontekst pomijany po odczycie pierścieni.
 Dalej: pwsh artifacts/codex-ktl-q9-16-s25/compile.ps1
 
@@ -9317,7 +9311,6 @@ Dalej: uv run --no-project --with lz4 python artifacts/codex-ktl-q9-16-s25/audit
 
 Q9-16. Okna gospodarcze i niski spadek modułu Utility1. Próbki szkła 10→13 i 12→16, Roslyn OK. FarmWindowsReachReadyDrivingTiles czeka na PlayMode.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ktl-q9-16-s25
->>>>>>> codex-ktl-q9-16-s25
 Q9 plan — trzy karty 10/14/16 i odbiór. Detale pól w 14, bez ponownego otwierania 13.
 Następny krok: Get-ChildItem artifacts/codex-ktl-q9-plan-s25/*/task.md | Get-FileHash
 Q9 plan — sprawdzono 4 kopie i wpisy kolejki, odbiór ostatni. Raport WYNIKI.md.
@@ -9578,3 +9571,9 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd <
 
 GOTOWE (helium-doki-sciana-s25): poprawka _drop_collinear_tris w meshing.py + test test_junction_collinear_fin.py (88 passed); pełna analiza 5 doków z scripts/yard_s25.py + 6 planów PNG z orto GUGiK 2024 i raport WYNIKI.md w artifacts/helium-doki-sciana-s25/. Bez zmian doków, ProjectSettings, Packages, asmdef i HANDOVER.md.
 Lider: przebudować dw669-wiadukt z prywatnym TEMP (weryfikacja terrain_walls 24/6,899 m -> 22/~3,18 m) i przejrzeć WYNIKI.md pod kątem ułatwień etap2-powrot, etap2-tam i dw669-palety.
+
+## mistral-status-znaczniki-s25 · Usunięcie znaczników konfliktu git w STATUS.md
+
+- Usunięto 6 linii znaczników (2 bloki: dawne linie 8509–8595, `>>>>>>> codex-g55-b3112-s25`, i 9308–9320, `>>>>>>> codex-ktl-q9-16-s25`) oraz 1 dokładnie powtórzony wpis (`Dalej: cmd /c ... wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/...` — występował 2x w stronie HEAD bloku 1, został raz). Treść obu stron zachowana; 0 unikalnych linii zaginionych (6713/6713 unikalnych linii przed = po; dowód: `artifacts/mistral-status-znaczniki-s25/proof.md`, `proof.json`, `STATUS.before.md`, `region-*.before/after.txt`). `git grep -I -E '^(<{7} |={7}$|>{7} )'` po całym repo: innych tekstowych znaczników brak (trafienia w .png/.pdf to fałszywe alarmy binarne, w .log to separatory pytest).
+- Bez Unity, build_world, zmian ProjectSettings/, HANDOVER.md i współdzielonych Data. `git diff --check` czyste; diff = wyłącznie 7 usuniętych linii (6 znaczników + 1 duplikat). Raport: `artifacts/mistral-status-znaczniki-s25/WYNIKI.md` (worktree + główne `artifacts/`).
+- NASTĘPNY KROK dla lidera: `git merge --no-ff mistral-status-znaczniki-s25` — czyści konflikt scalania w STATUS.md zgłoszony w przeglądzie helium-przeglad-szerokosci2-s25.
