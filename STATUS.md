@@ -9665,3 +9665,6 @@ Następny krok lidera po integracji: git branch --merged main --list 'tile-podla
 
 DW669 s25 — orto i NMT przy s0157 potwierdzają wykop (124,5 → 130,8 m), przy s0164 widać równoległą drogę rowerową. Profile w nmt.txt.
 Następnie: rg -n 'wall|cut' tools/worldgen/roads/tunnels.py
+
+DW669 s25 — obejrzane cztery bazowe High clear/overcast. GLB: concrete_wall od 11,45 m w przód, przy DDR przecięcie paved/verge_grass z terrain_grass.
+Następnie: rg -n 'retaining_osm_ways|_is_verge' Data/Regions/dw669-starosielce/overrides.yaml tools/worldgen/roads/build_world.py
