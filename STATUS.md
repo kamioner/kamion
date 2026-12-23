@@ -9695,3 +9695,6 @@ Następny krok: `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64`
 
 ### codex-main-unity3-s25 — PlayMode po regeneracji 752 OK, 4 błędy KTL, 3 nierozstrzygnięte, 51 pominiętych
 Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+### codex-main-unity3-s25 — Budżety GIS 77 na 77 OK
+Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool unity -Owner codex-main-unity3-s25`
