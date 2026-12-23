@@ -9601,3 +9601,4 @@ Wyplata S25: scalono main, oba cli.status exit=0. Dalej: Get-Content artifacts/c
 S25 p8: w646816248, brak asfaltu na 16,83 m osi, final_s25 0 m. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-wyplata-player-s25
 DW669 import 64/64 Low+High OK, 4 oczekiwane różnice SHA final_s25. Dalej: pwsh scripts/build-windows.ps1 -RegionsFile Data/build_regions.etap2-trasa.json
 S25 p21 Win64 High: po nawrocie i cofaniu przycisk rozładunku, saldo 0 → 246 PLN, p22 po restarcie 246 PLN. Dalej: & ./artifacts/codex-wyplata-player-s25/run-player.ps1 p23 profile21 etap2-tam dw669-wiadukt overcast 1
+S25 p27 overcast 246 PLN, wyjazd i przyjęcie etap2-tam, plan 10901 m, postój na wyjeździe. Dalej: & ./artifacts/codex-wyplata-player-s25/run-player.ps1 p28 profile27 etap2-tam dw669-wiadukt overcast 1
