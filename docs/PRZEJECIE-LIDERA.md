@@ -32,7 +32,9 @@ Dla nowej sesji (dowolny model lub konto). Sekcja „Stan teraz” jest aktualiz
 - Python, worldgen i pytest tylko przez `scripts/cli-jobs/wgpy.cmd`. Unity tylko pod slotem heavy (`artifacts/locks/heavy-slots`).
 - Konto Codex: `artifacts/lead-s25/codex-home.txt` (teraz ula.chrzwska, `C:\Users\matma\.codex`). Test po awarii: `codex exec -m gpt-6.2-sol --skip-git-repo-check "ok"`. Logowanie robi właściciel.
 
-## Stan teraz (23.12.2026, 07:20)
+## Stan teraz (23.12.2026, 08:22)
+**Codex stoi: limit wydatków na obu kontach.** Przerwane, do wznowienia przez dopisanie do queue.txt: codex-wyplata-player-s25, codex-main-unity2-s25, codex-start-kursu-s25, codex-ktl-profile-drog-s25, codex-ktl-q16-zimny-start-s25. Ich worktree zostawić. Działa tylko Mistral, Helium ma 2% do 26.12.
+
 **Cel najbliższy: pełny kurs do wypłaty w playerze Win64.**
 - Pierwsza wypłata 246 PLN była w PlayMode, od zapisu na ostatnim kaflu, sterownikiem testowym. Player: jeszcze nie.
 - `codex-wyplata-player-s25` (działa): start DW678-06 poza placem odbioru; przy `-route_s 1148` ofertę da się przyjąć, ale zestaw stoi tyłem do trasy i nawrót utknął. Używa starszego kafla wiaduktu, bez nowego placu.
