@@ -9665,3 +9665,6 @@ Następny krok lidera po integracji: git branch --merged main --list 'tile-podla
 
 WIP codex-waskie-miejsca-s25 — 14 powtórek i 166 nowych przekrojów potrójnych na lokalnym orto.
 Dalej: Get-Content artifacts/codex-waskie-miejsca-s25/survey.json
+
+WIP codex-waskie-miejsca-s25 — OSM PBF i 12 plansz, 4 korekty do walidacji na 3 kaflach.
+Dalej: git diff HEAD~1 HEAD -- Data/Regions

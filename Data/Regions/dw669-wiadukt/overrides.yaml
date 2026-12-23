@@ -186,3 +186,11 @@ overrides:
     target: {edge: "w967906969:6076046143-6076046101"}
     reason: Trasa oferty s25, D94 WORKING_VALUE
     set: {offer_route: true}
+
+  - id: narrow-s25-dw669-wiadukt-11
+    target: {edge: "w217593798:718888901-718888891"}
+    reason: >-
+      GUGiK ortho_0p25m, survey 11 (25/50/75 percent and full strip).
+      Conservative inner carriageway excluding parking, driveways and sidewalks.
+      D94 adds 0.25 m per lane. WORKING_VALUE, see qa/narrow_s25.py.
+    set: {lane_width: 2.75}

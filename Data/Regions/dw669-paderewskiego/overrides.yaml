@@ -1,1 +1,17 @@
-overrides: []
+overrides:
+
+  - id: narrow-s25-dw669-paderewskiego-54
+    target: {edge: "w815948333:708115156-708115128"}
+    reason: >-
+      GUGiK ortho_0p25m, survey 54 (25/50/75 percent and full strip).
+      Conservative inner carriageway excluding parking, driveways and sidewalks.
+      D94 adds 0.25 m per lane. WORKING_VALUE, see qa/narrow_s25.py.
+    set: {lane_width: 3.00}
+
+  - id: narrow-s25-dw669-paderewskiego-56
+    target: {edge: "w815948333:5275835245-4309178005"}
+    reason: >-
+      GUGiK ortho_0p25m, survey 56 (25/50/75 percent and full strip).
+      Conservative inner carriageway excluding parking, driveways and sidewalks.
+      D94 adds 0.25 m per lane. WORKING_VALUE, see qa/narrow_s25.py.
+    set: {lane_width: 3.00}
