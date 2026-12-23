@@ -86,6 +86,54 @@ namespace Game.Tests
             finally { if (Directory.Exists(root)) Directory.Delete(root, true); }
         }
 
+        // WORKING_VALUE synthetic AtDock save made at the pre-S25 coordinates.
+        [TestCase("dw669-palety", "Cargo24t", 775567, 589614)]
+        [TestCase("jezewo-materialy", "Gross40t", 751360, 599640)]
+        [TestCase("etap2-tam", "Cargo24t", 769679, 584285)]
+        [TestCase("etap2-powrot", "Cargo24t", 776197, 589668)]
+        public void ResumeMovedDock(string definition, string preset, double oldX, double oldY)
+        {
+            string root = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
+            try
+            {
+                var settings = EconomySettings.Load(Path.Combine(root, "economy.json"));
+                var company = new CompanyProfile.Store(root, settings).Create("Test");
+                var id = company.Ledger.Accept(definition, 0m);
+                var flow = new DeliveryFlow(id, definition);
+                flow.TryApply(id, 0, DeliveryFlow.Event.Coupled);
+                flow.TryApply(id, 1, DeliveryFlow.Event.DockReached);
+                var catalog = JsonUtility.FromJson<Game.UI.Navigation.NavTripsData>(
+                    Resources.Load<TextAsset>("Nav/cargo_trips.authored").text);
+                var job = catalog.Find(definition);
+                var data = VehicleDataAsset.LoadDefault();
+                var point = new DriveCheckpoint
+                {
+                    version = DriveCheckpoint.CurrentVersion, regionId = job.goalTile, roadId = definition,
+                    tripId = id.ToString("N"), nextRegionId = "",
+                    tractor = new DriveCheckpoint.Member { east = oldX, north = oldY },
+                    trailer = new DriveCheckpoint.Member { east = oldX, north = oldY - 8 }
+                };
+                var terms = new DeliveryRecovery.Binding
+                {
+                    profile = company.Id.ToString("N"), tractor = data.name, trailer = data.name,
+                    definition = definition, preset = preset, leg = job.tiles.Length - 1, grosz = 123
+                };
+                Assert.AreEqual(SaveVersionGate.Result.Allowed, company.Recovery.AutoSave(point, flow, terms));
+                var reopened = new CompanyProfile.Store(root, settings).Active;
+                Assert.AreEqual(SaveVersionGate.Result.Allowed,
+                    reopened.Recovery.Inspect(reopened.Id, out var saved, out var restored, out var binding));
+                var active = catalog.Find(binding.definition);
+                Assert.AreEqual(saved.regionId, active.tiles[binding.leg]);
+                Assert.AreEqual(binding.preset, active.cargoPreset);
+                Assert.AreEqual(id, restored.DeliveryId);
+                Assert.AreEqual(DeliveryFlow.Stage.AtDock, restored.Current);
+                Assert.AreEqual(123, binding.grosz);
+                Assert.AreEqual(oldX, saved.tractor.east);
+                Assert.AreEqual(oldY, saved.tractor.north);
+                Assert.AreNotEqual(oldX, active.dockX);
+            }
+            finally { if (Directory.Exists(root)) Directory.Delete(root, true); }
+        }
         // WORKING_VALUE: synthetic checkpoint and price, no dependency on survey acceptance.
         [TestCase(false)]
         [TestCase(true)]

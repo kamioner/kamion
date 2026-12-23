@@ -9641,3 +9641,6 @@ Następny krok: Get-Content scripts/yard_s25.py
 
 Osiem testów geometrii zielonych. Wstępny tor od południa przez bramę 10,32 m: kinematycznie 40,06°, 1,77 m bez potwierdzenia po budowie. Poszerzono strefę przy paletach po wykryciu rogu naczepy poza nią.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_dock_s25.py
+
+87/87 pytest (budżety, plac i doki). PlayMode ResumeMovedDock 4/4: syntetyczne zapisy AtDock w osobnych katalogach tymczasowych, zachowany kurs, pozycja, etap i stawka. Trwa budowa ofert.
+Następny krok: pwsh scripts/unity-slot.ps1 -Status -Pool heavy -Owner codex-latwe-rampy-s25
