@@ -9672,3 +9672,6 @@ Następnie uruchom pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex
 
 Pytest 213 PASS, 8 SKIP. PrepareResume z naczepą 7 m na niedostępnym kaflu zwracało true, teraz false. Test C# z atrapą grafu.
 Następnie uruchom pwsh -File artifacts/codex-przeglad-dnia-s25/ktl.ps1
+
+KTL e4cc41469d na syntetycznym podjeździe 4% obniża drogę 12 cm pod NMT. Kandydat łatki daje 0 cm, zgodność szwów UNVERIFIED. Wstrzymać scalenie.
+Następnie uruchom pwsh -File artifacts/codex-przeglad-dnia-s25/check.ps1
