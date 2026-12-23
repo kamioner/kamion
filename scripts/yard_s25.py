@@ -16,7 +16,7 @@ def mesh(path):
         v=doc['bufferViews'][a['bufferView']]
         return np.frombuffer(b,{5126:'<f4',5125:'<u4',5123:'<u2'}[a['componentType']],
             a['count']*(3 if a['type']=='VEC3' else 1),28+n+v.get('byteOffset',0)+a.get('byteOffset',0))
-    for p in doc['meshes'][-1]['primitives']:
+    for p in next(m for m in doc['meshes'] if m.get('name')=='road_collision')['primitives']:
         name=doc['materials'][p['material']]['name']
         pts=read(p['attributes']['POSITION']).reshape(-1,3)*[-1,1,1]
         yield name,pts[read(p['indices']).reshape(-1,3)]
@@ -141,7 +141,7 @@ ax.set_title('Zielony - projekt obnizenia progu - GUGiK')
 fig.savefig(out/'project.png')
 
 for suffix in ['.glb','.low.glb']:
-    tris=dict(mesh(Path('artifacts/apron/world/chunk_4_5'+suffix)))['collision_curb']
+    tris=dict(mesh(Path('artifacts/final_s25/world/chunk_4_5'+suffix)))['collision_curb']
     vertices=tris[:,:,[0,2]]
     walls=np.linalg.norm(vertices-np.roll(vertices,1,1),axis=2)<.01
     rises=np.where(walls,abs(tris[:,:,1]-np.roll(tris[:,:,1],1,1)),0).max(1)
@@ -151,7 +151,7 @@ for suffix in ['.glb','.low.glb']:
     if suffix=='.glb':
         ax.set_title('Po budowie • GUGiK • ślady osi • zjazd zielony')
         ax.add_collection(PolyCollection(vertices[(rises>.02)&(near<4)],facecolor='red',edgecolor='red',linewidth=1))
-        fig.savefig(out/'after.png')
+        fig.savefig(out/'after.png',bbox_inches="tight")
 # Reverse feedback reference for the PlayMode probe. WORKING_VALUE weights.
 P=np.diag([0.,5.,5000.])+500*np.outer([1,0,-4.5],[1,0,-4.5])
 rows=[]
@@ -182,4 +182,115 @@ for trace in out.glob('actual*.csv'):
     for name in ('collision_fence','collision_building'):
         shapes=sh.convex_hull(sh.multipoints(np.array(obs[name])[:,:,[0,2]]))
         print(name,sh.distance(actual,shapes).min(),sh.area(sh.intersection(actual,sh.union_all(shapes))))
-    print('bin centers',sh.distance(actual,sh.points([[252.59,-435.59],[251.68,-434.53]])))
+    print('former bin centers',sh.distance(actual,sh.points([[252.59,-435.59],[251.68,-434.53]])))
+
+
+# Identical local dock tests, measured on the available collision mesh of each tile.
+# Start aligned in the dock and integrate outward. Reverse time gives the backing path.
+def local_trial(center, yaw, bend):
+    ds=.25
+    distance=np.arange(0,30+ds,ds)
+    heading=yaw+bend*np.sin(np.pi*distance/30)**2
+    pos=center+4.498*unit(yaw)+np.vstack(([0,0],np.cumsum(ds*unit((heading[1:]+heading[:-1])/2),0)))
+    pin=pos+.68*unit(heading)
+    trailer_angle=[yaw]
+    for dx,dz in np.diff(pin,axis=0):
+        q=trailer_angle[-1]
+        trailer_angle.append(q+(dx*np.cos(q)-dz*np.sin(q))/7.63)
+    boxes=np.stack([rect(pos,unit(heading),-.8,5.15),rect(pin,unit(np.array(trailer_angle)),-11.978,1.622)],1)
+    wheels=[]
+    for base,direction,axles in [(pos,unit(heading),[(0,.91),(3.7,1.02)]),
+            (pin,unit(np.array(trailer_angle)),[(-s,1.02) for s in (6.32,7.63,8.94)])]:
+        for axle,radius in axles:
+            for sign in (-1,1):
+                wheels.append(base+axle*direction+radius*sign*direction[:,::-1]*[1,-1])
+    return boxes,np.array(wheels)
+
+def nearby(region,center):
+    root=Path('artifacts/final_s25') if region=='dw669-wiadukt' else Path('Data/raw/derived')/region
+    for i in range(8):
+        for j in range(8):
+            if np.any(np.abs(center-[256*i-896,896-256*j])>185): continue
+            path_glb=root/f'world/chunk_{i}_{j}.low.glb'
+            for name,t in mesh(path_glb):
+                rel=t[:,:,[0,2]]-center
+                hit=((rel.min(1)<50)&(rel.max(1)>-50)).all(1)
+                if hit.any(): yield name,t[hit]
+
+for trip in trips:
+    if 'dockYawRad' not in trip: continue
+    region=trip['goalTile']
+    anchor=yaml.safe_load((Path('Data/Regions')/region/'region.yaml').read_bytes())['origin']
+    center=np.array([trip['dockX']-anchor['x'],trip['dockY']-anchor['y']])
+    solids=[]
+    lips=[]
+    for name,t in nearby(region,center):
+        xy=t[:,:,[0,2]]
+        if name in ('collision_building','collision_fence','collision_steel'):
+            solids.extend(sh.convex_hull(sh.multipoints(xy)))
+        if name=='collision_curb':
+            rises=np.where(np.linalg.norm(xy-np.roll(xy,1,1),axis=2)<.01,abs(t[:,:,1]-np.roll(t[:,:,1],1,1)),0)
+            lips.extend(sh.convex_hull(sh.multipoints(xy[rises.max(1)>.02])))
+    print('DOCK',trip['id'],center,len(solids),len(lips))
+    for bend in (0,-.3,.3):
+        boxes,wheels=local_trial(center,trip['dockYawRad'],bend)
+        d=sh.distance(boxes,sh.union_all(solids)).min(1) if solids else np.full(len(boxes),np.inf)
+        obstacle=sh.union_all(lips)
+        steps=sh.linestrings(np.stack([wheels[:,:-1],wheels[:,1:]],axis=2))
+        crosses=sh.intersects(steps,obstacle).any(0)
+        first=np.flatnonzero((d[1:]<.3)|crosses)
+        print('  bend',bend,'pose,15m,30m,min wheel to curb,first limit',np.round([d[0],d[:61].min(),d.min(),sh.distance(sh.linestrings(wheels),obstacle).min(),.25*first[0] if first.size else 30],3))
+
+
+# Compare measured poses with the planned path in the same EPSG:2180 local frame.
+import re
+measured=np.loadtxt(out/'actual0.csv',delimiter=',')
+_,x,z,alpha,tx,tz,beta=measured.T
+tractor=np.stack([x,z],1)
+trailer=np.stack([tx,tz],1)
+tv=unit(np.radians(alpha))
+sv=unit(np.radians(beta))
+before=np.array(re.findall(r'S25 [0-9]+ [0-9]+ \(([0-9.]+), [0-9.]+, ([-0-9.]+)\)',(out/'before2.xml').read_text(encoding='utf8')),float)
+compare, panels=plt.subplots(1,2,figsize=(12,7),layout='constrained')
+for index,panel in enumerate(panels):
+    panel.imshow(ax.images[0].get_array(),extent=ax.images[0].get_extent(),alpha=.6)
+    for name,color in [('building','#006179'),('fence','#923700'),('curb','#ce2546')]:
+        xy=np.array(obs['collision_'+name])[:,:,[0,2]]
+        panel.add_collection(PolyCollection(xy,facecolor=color,edgecolor=color,alpha=.7,linewidth=.7))
+    dock=rect(np.array([250,-411]),unit(-2.3916),-8.5,8.5)
+    right=unit(-2.3916+np.pi/2)
+    ends=np.array([250,-411])+np.array([-8.5,8.5])[:,None]*unit(-2.3916)
+    outline=sh.Polygon(np.vstack([ends+2*right,ends[::-1]-2*right]))
+    panel.plot(*outline.exterior.xy,color='black',lw=1.5,label='Dok 4 × 17 m')
+    if not index:
+        panel.plot(*p.T,'--',color='white',label='Plan • oś tylna')
+        panel.plot(*before.T,'o-',color='#252052',ms=2,label='PlayMode • oś tylna')
+        panel.scatter(*before[-1],s=95,marker='X',color='red',zorder=4,label='Postój')
+    else:
+        panel.fill(*yard.exterior.xy,color='#536874',alpha=.3)
+        panel.add_collection(PolyCollection(np.array(obs['collision_curb'])[close][:,:,[0,2]],facecolor='#00ae51',edgecolor='#00ae51',linewidth=1.5))
+        for base,direction,axles,color,label in [(tractor,tv,[(0,.91),(3.7,1.02)],'#312376','Ciągnik'),
+                (trailer,sv,[(-s,1.02) for s in (6.32,7.63,8.94)],'#ba4500','Naczepa')]:
+            for axle,radius in axles:
+                for side in (-1,1):
+                    q=base+axle*direction+radius*side*direction[:,::-1]*[1,-1]
+                    panel.plot(*q.T,color=color,lw=1,label=label)
+                    label=None
+        for g in [rect(tractor[-1],tv[-1],-.8,5.15),rect(trailer[-1],sv[-1],-11.978,1.622)]:
+            panel.fill(*g.exterior.xy,color='#ffc529',ec='black',lw=.8)
+    panel.set(xlim=(210,269),ylim=(-461,-397),xlabel='E − 775947 [m]',ylabel='N − 590079 [m]')
+    panel.set_title(['Przed zmianą  /  postój przy bramie','Po zmianie  /  cofanie do doku'][index])
+    panel.legend(loc='upper left',fontsize=8)
+    panel.grid(alpha=.22)
+compare.suptitle('etap2-powrot    •    PlayMode, 24 t ładunku    •    ortofotomapa GUGiK 2024',fontsize=14)
+compare.savefig(out/'przed-po.png',dpi=150)
+compare.savefig(out/'preview.png',dpi=82)
+for label,seq in [('before',obs['collision_asphalt']),('final',dict(mesh(Path('artifacts/final_s25/world/chunk_4_5.low.glb')))['collision_asphalt'])]:
+    t=np.array(seq)
+    polys=sh.polygons(t[:,:,[0,2]])
+    selected=t[sh.intersects(polys,sh.LineString(tractor))]
+    normals=np.cross(selected[:,1]-selected[:,0],selected[:,2]-selected[:,0])
+    grades=np.linalg.norm(normals[:,[0,2]],axis=1)/np.maximum(abs(normals[:,1]),1e-8)
+    print(label,'grade rear-axis path percent',np.percentile(100*grades,[50,95,100]))
+along=unit(-.94+np.pi/2)
+print('road section',sh.to_wkt(asphalt.buffer(.01).intersection(sh.LineString([p[-1]-8*along,p[-1]+8*along])),rounding_precision=2))
