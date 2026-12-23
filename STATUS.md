@@ -9677,3 +9677,6 @@ Dalej pod slotem unity: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Wi
 
 S25 szew — próba fizyczna wykryła błąd wysokości w makiecie (root -138,75 m na DW678-03). Skorygowano wysokość i użyto Physics.ComputePenetration.
 Dalej pod slotem unity: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter ResumeSeam
+
+S25 szew — końcowe EditMode 67/67, GIS 77/77. Obejrzano po zmianie DrivingLab High clear i overcast. Player DW678 UNVERIFIED. Raport artifacts/codex-zapis-na-szwie-s25/WYNIKI.md.
+Dalej dla lidera pod slotem unity na imporcie DW678: pwsh scripts/build-windows.ps1 -RegionsFile Data/build_regions.json
