@@ -9554,3 +9554,6 @@ Dalej: rg 'osm_signs|junction_signs' tools/worldgen
 
 WIP: wspólny wybór pobocza w stage, trójkąty road/bridge, tarcze i wyspy, kontrola po korektach.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/priority_sites_s25.py
+
+WIP: QA z GLB High, Maczka n3145340766 odtworzony w obu obrysach. Dodany odstęp przed samym węzłem OSM.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/priority_sites_s25.py

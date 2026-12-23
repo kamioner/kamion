@@ -27,9 +27,14 @@ class PrioritySites:
         end = c.length if dn > 0 else 0.
         trim = c.t_b if dn > 0 else c.t_a
         d = dn * (end - s)
-        anchor = end if d <= max(trim + 3, 25) else s
-        start = s if advance else anchor - dn * max(3., d if anchor == end else 3.,
-                                                     trim + 3 if anchor == end else 0.)
+        at_end = not advance and d <= max(trim + 3, 25)
+        anchor = end if at_end else s
+        # The OSM node is the yield/stop position. A rule site already includes 3 m.
+        setback = 3. if src.startswith("osm:") else 0.
+        start = s - dn * setback
+        if at_end:
+            start = end - dn * max(d + setback, trim + 3.)
+        approach = end - dn * trim if at_end else anchor
         # Mirror markings.py: the stop line moves upstream of P-10.
         crossings = list(c.meta.get("crossings", ()))
         for i in self.crossings.query(shapely.Point(c.line.offset_point(s, 0.)), "dwithin", distance=25):
@@ -38,11 +43,11 @@ class PrioritySites:
                 crossings.append(sc)
         for step in range(1 if advance else 26):
             station = start - dn * step
-            if c.meta.get("absorbed") or dn * (anchor - station) > 25 and not advance:
+            if c.meta.get("absorbed") or (not advance and dn * (anchor - station) > 25):
                 break
             if not c.t_a + 1 <= station <= c.length - c.t_b - 1 or c.bridge[c.idx(station)]:
                 continue
-            if any(-13 <= dn * (sc - anchor) <= 10 and
+            if any(-10 <= dn * (sc - approach) <= 10 and
                    dn * (sc - station) < S.P10_WIDTH / 2 + S.P14_BEFORE_CROSSING + 1
                    for sc in crossings):
                 continue
@@ -53,6 +58,8 @@ class PrioritySites:
             offset = max(1.0, ext + half + .55) if kind == RURAL else 1.0
             p = c.line.offset_point(station, -dn * (c.hw_at(station) + offset))
             if any(self.conflicts(shapely.Point(p), half + .5)) or pl.near("sign", p, 1.5):
+                continue
+            if kind != RURAL and not len(self.roads.query(shapely.Point(p), "dwithin", distance=2 + half)):
                 continue
             return p, -dn * c.line.frame(station)[0], w, station
         self.dropped.append(src)

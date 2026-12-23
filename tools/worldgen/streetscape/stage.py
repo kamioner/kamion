@@ -431,7 +431,7 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
                    sidewalk_surface=sidewalk)
     from .priority_sites import PrioritySites
     road_triangles = [part.V[part.T, :2] for part in w.buf.parts
-                      if part.layer in ("road", "bridge") and part.mat.startswith("road_")]
+                      if part.layer in ("road", "bridge") and part.mat.startswith(("road_", "apron_"))]
     roads = shapely.STRtree(shapely.polygons(np.concatenate(road_triangles)) if road_triangles else [])
     pl.priority = PrioritySites(roads, w.junctions, w.gore_plan.islands, w.ctx["points"])
     codes, boards = set(), {}
