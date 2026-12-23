@@ -17,6 +17,8 @@ class PrioritySites:
             shapely.Point(q["e"], q["n"]) for q in points if q["kind"] == "highway=crossing"])
         self.authored_overrides = [o for o in overrides if o.get("kind") == "priority_site"]
         self.dropped = []
+        self.custom = {f"override:{o['id']}" for o in overrides if o.get("kind") == "gate3_sign"
+                       and any(part.get("face") in ("A-7", "B-20") for part in o.get("parts", []))}
 
     def conflicts(self, p, radius=0):
         return tuple(bool(len(tree.query(p, "dwithin", distance=radius)))
@@ -60,7 +62,7 @@ class PrioritySites:
             p = c.line.offset_point(station, -dn * (c.hw_at(station) + offset))
             # WORKING_VALUE: limit an ortho correction to this arm, even on a multi-entry roundabout.
             for o in self.authored_overrides:
-                if o["source"] == src and np.linalg.norm(p - o["near_en"]) <= 5:
+                if o.get("source", src) == src and np.linalg.norm(p - o["near_en"]) <= 5:
                     if o.get("exclude"):
                         self.dropped.append(src)
                         return None
@@ -73,9 +75,25 @@ class PrioritySites:
         self.dropped.append(src)
         return None
 
+    def authored_clear(self, net, p, travel):
+        if any(self.conflicts(shapely.Point(p), .5 + S.SIGN_SIZE["triangle"] / 2)):
+            return False
+        for c in net.chains:
+            s, lat = c.line.project(p)
+            if c.meta.get("absorbed") or not c.t_a < s < c.length - c.t_b:
+                continue
+            along = np.dot(c.line.frame(s)[0], travel)
+            if abs(along) < .7 or lat * along >= 0 or c.dirn[c.idx(s)] * along < 0:
+                continue
+            if .5 <= abs(lat) - c.hw_at(s) <= 2 + S.SIGN_SIZE["triangle"] / 2:
+                return True
+        return False
+
     def verify(self, items):
         posts = {(it["src"], it["e"], it["n"]) for it in items if it["p"] == "sign_post"}
         for it in items:
+            if it.get("src") in self.custom:
+                assert not any(self.conflicts(shapely.Point(it["e"], it["n"]), S.SIGN_POST_D / 2)), it
             if it["p"] in ("plate_A-7", "plate_B-20"):
                 assert (it["src"], it["e"], it["n"]) in posts, it
                 assert not any(self.conflicts(shapely.Point(it["e"], it["n"]), S.SIGN_POST_D / 2)), it

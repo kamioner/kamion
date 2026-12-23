@@ -508,6 +508,10 @@ def build(pl, net, graph, overrides, origin, boards, report, carriage=None, isla
         else:
             p = np.asarray(o["at_en"], float)
             travel = _bearing_vec(o["travel_bearing_deg"])
+        if hasattr(pl, "priority") and f"override:{o['id']}" in pl.priority.custom:
+            if not pl.priority.authored_clear(net, p, travel):
+                pl.priority.dropped.append(f"override:{o['id']}")
+                continue
         moved = 0.0
         isl = next((i for i in islands if i.poly.contains(Point(float(p[0]), float(p[1])))), None)
         if lamp is None and isl is None and carriage is not None:

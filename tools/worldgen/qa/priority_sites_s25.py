@@ -80,10 +80,21 @@ def audit(rid):
         F.direction_boards(pl, net, attrs, rep, boards)
         SR.osm_signs(pl, net, src, origin, js, rep, codes)
         SR.roundabout_signs(pl, net, js, attrs, rep, codes, boards, src=src, origin=origin)
+        custom = {f"override:{o['id']}": o for o in overrides if f"override:{o['id']}" in sites.custom}
+        if custom:
+            from streetscape import gate3_landmarks as G3
+            G3.build(pl, net, graph, list(custom.values()), origin, boards, rep)
+            assert not rep["gate3_landmarks"]["stale"], rep["gate3_landmarks"]["stale"]
         if phase == "after":
             sites.verify(pl.items)
         rows = []
         for it in pl.items:
+            if it.get("src") in custom:
+                xy = [it["e"], it["n"]]
+                code = next(a["face"] for a in custom[it["src"]]["parts"] if a["face"] in ("A-7", "B-20"))
+                rows.append(dict(src=it["src"], code=code, xy=xy, yaw=it["yaw"],
+                                 conflicts=sites.conflicts(shapely.Point(xy), .03015)))
+                continue
             if it["p"] not in ("plate_A-7", "plate_B-20"):
                 continue
             xy = [it["e"], it["n"]]
