@@ -9565,6 +9565,25 @@ Następny krok — git diff main codex-petla-odbior3-s25 -- Data/Regions/dw669-w
 - Testy: `scripts/test-offline.ps1` → `controls-runner` 25/25 PASS, `nav-runner` 219/220 (1 pre-existing `NavTruckLimitsTests.Parse_V1AndV2_BackwardCompatible`); `test_tile_graph_0235.py` na `HEAD` → 6 failed, 14 passed (`podlaskie-101-117`). Raport: `artifacts/helium-graf-786-s25/WYNIKI.md`.
 - Następny krok: `git merge --no-ff mistral-graf-101-117-s25; git merge --no-ff helium-graf-786-s25` (bez pusha; potem opcjonalnie EditMode w Unity).
 
+## codex-wyplata-player-s25
+Oba cli.status nadal started. Kod gry zgodny z main 00c6e2211a, trasę pobrano z tego commitu do dowodów.
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts/codex-petla-odbior3-s25/WYNIKI.md
+Budżety przed próbą 77/77 w 64,14 s. Sonda odbior3 zmieniała spawn, wymaga wycięcia tej części.
+Dalej: Get-Content game/Assets/_Project/Gameplay/DeliveryDockAdapter.cs
+SHA High 896/896 zgodnych ze śledzonymi manifestami przed publikacją. Bez importu do zakończenia obu prac.
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts/codex-plac-magazynu-s25/cli.status,C:\Users\matma\Documents\Claude\kamion\artifacts/codex-publikacja13-s25/cli.status
+Oba exit=0. Kod game zgodny z main 09a70b5b50. Plac przekazał 2/64 GLB, wybór spójnej wersji kontakt-plac. Materiały wygenerowane w 1228 s.
+Dalej pod slotem heavy: pwsh scripts/import-region.ps1 -Region dw669-wiadukt -BuildTarget Win64 -MaterialTier High
+DW669 import Win64 Low+High OK 64 fragmenty, 37 w korytarzu. Nowe .meta bez commitu.
+Dalej pod slotem heavy: & ./artifacts/codex-wyplata-player-s25/import.ps1 1 13
+Import 14/14 Low+High OK. Tymczasowa sonda bez zmiany spawnu, standardowy OnApplicationQuit i przycisk UI. Dowód replay.diff.
+Dalej pod slotem heavy: pwsh scripts/build-windows.ps1 -RegionsFile Data/build_regions.etap2-trasa.json
+Build Win64 High c2286ad35527, 0 błędów i 9 ostrzeżeń. Sonda tylko w lokalnym playerze próbnym i roboczej kopii.
+Dalej pod slotem heavy: & ./artifacts/codex-wyplata-player-s25/run-player.ps1 p1 profil1
+p1 poza placem. p2–4 postój. p5 start -route_s 1148, nawrót po terenie, Driving 3/6 DW678-03 po 593 s, kopia half.
+Dalej pod slotem heavy: & ./artifacts/codex-wyplata-player-s25/run-player.ps1 p6 profilp5 etap2-powrot dw678-03 clear 0
+p6 ten sam profil 3/6 → 6/6, Driving, postój (94,96; -284,02), p7 bez ruszenia. Zapis arrival.
+Dalej pod slotem heavy: & ./artifacts/codex-wyplata-player-s25/run-player.ps1 p8 resume etap2-powrot dw678-03 clear 0
 ## codex-znaki-pobocze-s25 · baza źródeł i testów helium 41534f38d5 bez merge
 Dalej: rg 'osm_signs|junction_signs' tools/worldgen
 
@@ -9601,6 +9620,16 @@ Lider: przebudować dw669-wiadukt z prywatnym TEMP (weryfikacja terrain_walls 24
 - Bez Unity, build_world, zmian ProjectSettings/, HANDOVER.md i współdzielonych Data. `git diff --check` czyste; diff = wyłącznie 7 usuniętych linii (6 znaczników + 1 duplikat). Raport: `artifacts/mistral-status-znaczniki-s25/WYNIKI.md` (worktree + główne `artifacts/`).
 - NASTĘPNY KROK dla lidera: `git merge --no-ff mistral-status-znaczniki-s25` — czyści konflikt scalania w STATUS.md zgłoszony w przeglądzie helium-przeglad-szerokosci2-s25.
 
+Wyplata S25: scalono main, oba cli.status exit=0. Dalej: Get-Content artifacts/codex-wyplata-player-s25/p8/player.log -Tail 100
+S25 p8: w646816248, brak asfaltu na 16,83 m osi, final_s25 0 m. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-wyplata-player-s25
+DW669 import 64/64 Low+High OK, 4 oczekiwane różnice SHA final_s25. Dalej: pwsh scripts/build-windows.ps1 -RegionsFile Data/build_regions.etap2-trasa.json
+S25 p21 Win64 High: po nawrocie i cofaniu przycisk rozładunku, saldo 0 → 246 PLN, p22 po restarcie 246 PLN. Dalej: & ./artifacts/codex-wyplata-player-s25/run-player.ps1 p23 profile21 etap2-tam dw669-wiadukt overcast 1
+S25 p27 overcast 246 PLN, wyjazd i przyjęcie etap2-tam, plan 10901 m, postój na wyjeździe. Dalej: & ./artifacts/codex-wyplata-player-s25/run-player.ps1 p28 profile27 etap2-tam dw669-wiadukt overcast 1
+S25 p30 zlecenie tam, zapis w dw678-03 3/6, 5077 m. Dalej: & ./artifacts/codex-wyplata-player-s25/run-player.ps1 p31 profile30 etap2-tam dw678-03 clear 0
+S25 p31: trafienie Closure_19_secondary. Poprawka obu końców krawędzi i HUD placu. EditMode 3/3. Dalej: & ./artifacts/codex-wyplata-player-s25/import.ps1 4 4
+DW678-04 po imporcie zawiera oba klucze w556063115. Podpowiedź dla przeciwnego kierunku precyzuje nawrót i cofanie. Dalej: pwsh scripts/build-windows.ps1 -RegionsFile Data/build_regions.etap2-trasa.json
+S25 p32 po poprawce przekroczono ostatnią granicę. p34 potwierdzenie rozładunku 246 → 497 PLN, p35 restart 497. Dalej: & ./artifacts/codex-wyplata-player-s25/latest.ps1 p36 profile36 etap2-tam dw678-03 clear 0
+p38/p40/p41 powrót i restart potwierdzone. p36/p37 od połowy tam do 497. Kontakt z zaporą przy zapisie na szwie. Sonda zachowana w dowodach. Dalej: git merge --no-edit main
 ## mistral-gps-lekko-lewo-s25 · „lekko w lewo” na prostej (ul. Maczka)
 
 - Przeczytane: CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06, ADR 0168/0356/0150; raport artifacts/helium-strzalki-pasow-s25/WYNIKI.md. Potwierdzone na danych (roads.graph.json + all_junctions.tsv helium): 4 węzły Maczka (n2357583392, n2357579520, n2357570527, n1847317032) — trasa prosto ~270°, SlightLeft przy -0,18..-0,56°, obok płytki trunk_link; ta sama nazwa ulicy po obu stronach krawędzi.
@@ -9619,3 +9648,11 @@ Lider: przebudować dw669-wiadukt z prywatnym TEMP (weryfikacja terrain_walls 24
 
 - GOTOWE (mistral-gps-lekko-lewo-s25): fix ADR 1078 w RoutePlanner.cs, 12 nowych testów zielonych, nav-runner 231/232 (1 pre-existing), controls 25/25, GIS 77/77, test-offline.ps1 uruchomiony (logi w artifacts). Dump przed/po + manewry_diff.md + WYNIKI.md w artifacts/mistral-gps-lekko-lewo-s25/ (worktree + główne artifacts). Brak zmian ProjectSettings/Packages/asmdef/HANDOVER/Data.
 - Lider: git merge --no-ff mistral-gps-lekko-lewo-s25 (commity 20bc1c12ba + 5a747ab0a6); raport artifacts/mistral-gps-lekko-lewo-s25/WYNIKI.md.
+
+S25 aktualizacja o start przy odbiorze. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-wyplata-player-s25
+S25 main 6d665b4375, p42–44 start domyślny bez route_s, 5063,7 m zapis, p43 rozładunek, restart. Dalej: & ./artifacts/codex-wyplata-player-s25/final-run.ps1 p45 profile42 etap2-tam dw669-wiadukt overcast 1
+S25 p45–47 domyślny start z 246 PLN, 5449 m, restart, 497 PLN i odczyt. Sonda usunięta ze źródeł. Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter WorldEdgeSetbackOverrideTests
+S25 77/77. Zrzuty p43 i p46: mapa podawała polecenie jazdy podczas potwierdzenia. Rozdzielono etykietę celu i polecenie. Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter WorldEdgeSetbackOverrideTests
+Dodatkowe 6 błędów StartClearance naprawione przez oddzielenie graphCuts od fizycznych zapór. EditMode 253 OK, 124 skipped, 0 failed. Dalej: & ./artifacts/codex-wyplata-player-s25/import.ps1 4 4
+DW678-04 ponowny import 64/64, seamKey 772126.969/584959 tylko w graphCuts. Dalej: pwsh scripts/build-windows.ps1 -RegionsFile Data/build_regions.etap2-trasa.json
+S25 zakończone. P48–51 po korekcie graphCuts i mapy oba salda po restarcie, kopia DLL przywrócona, slot zwolniony. Lider: Get-Content artifacts/codex-wyplata-player-s25/WYNIKI.md

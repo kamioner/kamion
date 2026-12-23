@@ -281,7 +281,7 @@ namespace Game.UI.Navigation
             if (m_Nav.DeliveryDock.HasValue || g.Arrived)
             {
                 NavDraw.ManeuverIcon(d, 54f, BannerH * 0.5f, 84f, Maneuver.Arrive, 0f, pal.BoxText, pal.Box);
-                d.Text(m_Nav.DeliveryDock.HasValue ? NavText.DockApproach : NavText.Arrived, 104f, 62f, 23f, pal.BoxText);
+                d.Text(m_Nav.DeliveryDock.HasValue ? NavText.DockTarget : NavText.Arrived, 104f, 62f, 23f, pal.BoxText);
                 return;
             }
             if (!g.OnRoute || g.Next < 0)

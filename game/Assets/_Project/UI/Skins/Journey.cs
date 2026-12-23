@@ -65,7 +65,8 @@ namespace Game.UI.Skins
             if (!visible) return;
             var g = nav.Guidance;
             var name = nav.Trip?.Label ?? (nav.HasPin ? nav.NameOf(nav.PinName) : null);
-            if (string.IsNullOrEmpty(name)) name = nav.HasPin ? "Punkt na mapie" : "Jazda swobodna";
+            if (string.IsNullOrEmpty(name))
+                name = nav.DeliveryDock.HasValue ? "Dojazd do rampy" : nav.HasPin ? "Punkt na mapie" : "Jazda swobodna";
             if (goal.text != name) goal.text = name;
             if (!cab) return;
             var state = cab.State;
