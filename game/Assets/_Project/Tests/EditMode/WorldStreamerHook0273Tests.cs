@@ -132,10 +132,14 @@ namespace Game.Tests
             var origin = new DriveCheckpoint.Origin(east.anchorX, east.anchorY, east.anchorZ);
             // WORKING_VALUE synthetic rig along the crossing. JSON stays in memory.
             var pos = new Vector3((float)(east.xmin - east.anchorX + offset), -2.07f, -315.88f);
+            bool p40 = progress == 26.77;
+            float yaw = p40 ? 52.25926f : direction * 90f;
+            var rotation = Quaternion.Euler(0, yaw, 0);
+            var trailer = pos - rotation * Vector3.forward * 8f;
             var save = new DriveCheckpoint {
                 version = DriveCheckpoint.CurrentVersion, regionId = graph.Tiles[start].id,
-                roadId = "test", tripId = id, tractor = origin.Capture(pos, direction * 90),
-                trailer = origin.Capture(pos - Vector3.right * (direction * 8), direction * 90)
+                roadId = "test", tripId = id, tractor = origin.Capture(pos, yaw),
+                trailer = origin.Capture(trailer, yaw)
             };
             Assert.IsTrue(DriveCheckpoint.TryFromJson(save.ToJson(), out var point));
             var root = TileRoot(graph.Tiles[start]);
@@ -143,7 +147,17 @@ namespace Game.Tests
             edge.transform.SetParent(root.transform, false);
             var barrier = Make("Closure_00_secondary");
             barrier.transform.SetParent(edge.transform, false);
-            barrier.AddComponent<BoxCollider>();
+            var collider = barrier.AddComponent<BoxCollider>();
+            // p40 first reported contact. Other rows model a barrier under the trailer.
+            barrier.transform.localPosition = p40 ? new Vector3(-1000.65f, -2.28f, -318.88f)
+                : trailer + new Vector3((float)(east.anchorX - root.anchorX), 0, 0);
+            bool TouchesBarrier()
+            {
+                Physics.SyncTransforms();
+                var frame = new DriveCheckpoint.Origin(root.anchorX, root.anchorY, root.anchorZ);
+                Assert.IsTrue(point.TryRestore(frame, out _, out var center));
+                return Array.IndexOf(Physics.OverlapBox(center, new Vector3(1.25f, 1f, 6f), rotation), collider) >= 0;
+            }
             root.GetComponent<WorldBoundary>().closures = new[] {
                 new WorldBoundary.Closure { exitSide = offset < 0 ? TileSide.E : TileSide.W, widthM = 8f }
             };
@@ -153,6 +167,7 @@ namespace Game.Tests
             stream.Init(graph, start, root);
             stream.enabled = false;
             Assert.IsTrue(barrier.activeInHierarchy);
+            Assert.IsTrue(TouchesBarrier(), "premature SetPose would overlap closure");
             Assert.IsFalse(stream.PrepareResume(point), "SetPose allowed with live closure");
             var commands = new StreamCommand[graph.Count];
             Assert.AreEqual(1, stream.Policy.Decide(root.anchorX, root.anchorY, 0, 0, commands));
@@ -165,7 +180,12 @@ namespace Game.Tests
             Assert.IsFalse(barrier.activeInHierarchy);
             Assert.IsTrue(point.TryRestore(origin, out var a, out var b));
             Assert.AreEqual(pos, a);
-            Assert.AreEqual(pos - Vector3.right * (direction * 8), b);
+            Assert.AreEqual(trailer, b);
+            Assert.IsFalse(TouchesBarrier());
+            // Temporary demand must expire once the rig is restored.
+            Assert.AreEqual(1, stream.Policy.Decide(root.anchorX, root.anchorY, 0, 0, commands));
+            Assert.AreEqual(StreamOp.Unload, commands[0].op);
+            Assert.AreEqual(other, commands[0].tile);
         }
 
         static TileGraph Row3()
