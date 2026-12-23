@@ -9665,3 +9665,6 @@ Następny krok lidera po integracji: git branch --merged main --list 'tile-podla
 
 codex-g11-polskie-nazwy-s25 — UTF-8 w SHA256SUMS, pytest 1/1
 Następny krok: dotnet test tools/nav-runner/Tests
+
+codex-b158fix-s25 — Walidacja katalogu przewozów, 1/1 przed i 18/18 po
+Następny krok: dotnet test tools/settings-runner/Tests
