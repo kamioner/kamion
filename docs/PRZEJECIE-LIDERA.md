@@ -60,7 +60,7 @@ Właściciel 23.12 zdecydował: pracę lokalnie przejmuje inna sesja na innym ko
 **Do zrobienia przez lidera**
 1. Przegląd i ręczne scalanie: wszystkie powyższe zlecenia są w `merge-skip.txt` (oprócz porządków). Obejrzyj obrazy przed scaleniem. W worktree bywają niezamierzone zmiany QualitySettings.asset, DrivingLab.unity i .meta, nie scalaj ich.
 2. Publikacja kafli do wspólnych danych dopiero z kompletu `codex-kafle-komplet-s25`. Starsza lista 5 kafli białostockich w publikuj13.ps1 jest zapasem. Nie publikuj podczas build_world ani importu.
-3. Nie usuwać D:/kamion-wt/codex-plac-magazynu-s25 (jedyny pełny wynik placu).
+3. Wynik placu: artifacts/codex-plac-magazynu-s25/final_s25 (6 plików, SHA zgodne), NIE usuwać; worktree już nie ma. Nowe foldery chronione dopisywać też do zadań porządków (codex-disk-cleanup*, codex-podlasie-produkty*).
 4. Etap 3 (KTL) wyłączony, gałęzie q12–q16 niescalone. Zostaje: drogi pod terenem, wygląd wsi i lasu, płynność.
 5. Bojary i Mickiewicza: nowe wersje wstrzymane.
 6. Dyski: C 106, D 82, E 65 GB; poniżej ok. 50 GB pilne porządki.
