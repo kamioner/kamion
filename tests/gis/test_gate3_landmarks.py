@@ -150,7 +150,10 @@ def test_every_gate3_sign_is_placed(qa):
     # ADR 0128: the kerbed nose at the northern slip of Rondo Bieżeństwa is an authored traffic island now, D-3 / D-6
     # stand on it (was: carriageway, stale); nothing may be stale.
     assert stale == set()
-    assert {s["id"] for s in rep["signs"]} == ids - stale
+    excluded = set(rep.get("priority_excluded", []))
+    assert excluded <= {"andersa-slip-merge-a7", "ec-island-a7-c12"}
+    assert all(f"override:{sid}" in qa["furniture"]["priority_dropped"] for sid in excluded)
+    assert {s["id"] for s in rep["signs"]} == ids - excluded
     assert all(s["snapped_m"] <= G3.SNAP_MAX_M + G3.SNAP_CLEAR_M for s in rep["signs"])
 
 

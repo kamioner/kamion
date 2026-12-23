@@ -89,7 +89,7 @@ def audit(rid):
             sites.verify(pl.items)
         rows = []
         for it in pl.items:
-            if it.get("src") in custom:
+            if it.get("src") in sites.custom:
                 xy = [it["e"], it["n"]]
                 code = next(a["face"] for a in custom[it["src"]]["parts"] if a["face"] in ("A-7", "B-20"))
                 rows.append(dict(src=it["src"], code=code, xy=xy, yaw=it["yaw"],

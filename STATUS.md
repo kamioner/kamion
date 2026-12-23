@@ -9566,3 +9566,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 WIP: 119 passed (656,74 s), w tym cztery budżety i 5 nowych regresji.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/priority_sites_s25.py bialystok-industrial-c
+
+WIP: zachowano samodzielny D-1, Industrial-C ponownie 18→8, testy modeli i pobocza 41 passed.
+Dalej: git diff --stat 9f5d160f1d

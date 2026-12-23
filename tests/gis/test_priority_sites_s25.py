@@ -40,3 +40,19 @@ def test_no_site_and_reject_moved_post(block):
     assert sites.find(pl, c, 50., 1, "osm:node/1") is None
     with pytest.raises(AssertionError):
         sites.verify([dict(p=k, src="rule:minor", e=50., n=-4.) for k in ("sign_post", "plate_B-20")])
+
+
+def test_custom_priority_on_island_keeps_only_independent_d1():
+    from streetscape import gate3_landmarks as G3
+    overrides = [dict(kind="gate3_sign", id=sid, parts=[{"face": f} for f in faces],
+                      at_en=[0., 0.], travel_bearing_deg=0)
+                 for sid, faces in [("single", ["A-7", "C-12"]), ("mixed", ["D-1", "A-7"])]]
+    pl = F.Placer(lambda e, n: np.zeros(np.shape(e)))
+    pl.priority = PrioritySites(shapely.STRtree([]), [], [SimpleNamespace(poly=shapely.box(-1,-1,1,1))],
+                                [], overrides)
+    rep = G3.build(pl, None, {"nodes": []}, overrides, np.zeros(2), {}, {})
+    assert rep["priority_excluded"] == ["single"]
+    assert pl.priority.dropped == ["override:single", "override:mixed"]
+    assert [s["id"] for s in rep["signs"]] == ["mixed"]
+    assert pl.items[0]["p"] == "sign_g3_" + G3.assembly_key([{"face": "D-1"}], "galv", F.S.SIGN_H_MIN)
+    pl.priority.verify(pl.items)
