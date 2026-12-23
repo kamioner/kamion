@@ -33,7 +33,10 @@ Dla nowej sesji (dowolny model lub konto). Sekcja „Stan teraz” jest aktualiz
 - Python, worldgen i pytest tylko przez `scripts/cli-jobs/wgpy.cmd`. Unity tylko pod slotem heavy (`artifacts/locks/heavy-slots`).
 - Konto Codex: `artifacts/lead-s25/codex-home.txt` (teraz ula.chrzwska, `C:\Users\matma\.codex`). Test po awarii: `codex exec -m gpt-6.2-sol --skip-git-repo-check "ok"`. Logowanie robi właściciel.
 
-## Stan teraz (23.12.2026, 11:55, przekazanie innej sesji)
+## Stan teraz (23.12.2026, 12:10, prowadzi lider s26)
+**Sprawdzone przez s26 o 12:10:** automaty 11/11 działają. Wypłata 246 PLN (etap2-powrot) jest widoczna na zrzutach playera (`qa1.jpg` w worktree wyplata-player); saldo po restarcie znane tylko ze STATUS.md. Realnie liczą dwa zlecenia (wyplata-player: build playera; oferty-przebudowa: kafle s8-08, 09, 11), a latwe-rampy, ktl-profile-drog i kafle-komplet na nie czekają. Place odbioru od Mistrala: obejrzane 2 z 5 planów, nie wdrażać bez poprawek (wielokąt etap2-powrot wchodzi na żywopłot, ogrodzenie i pole). Q16: obejrzany jeden arkusz, bez scalenia, las nadal powtarzalny.
+
+Niżej opis z przekazania o 11:55:
 Właściciel 23.12 zdecydował: pracę lokalnie przejmuje inna sesja na innym koncie. Poprzedni lider (s25) już nie prowadzi, nie czekaj 45 minut. Kolejka i automaty pracują dalej same. Pamięć poprzedniej sesji: `C:\Users\matma\.claude\projects\C--KAMION-PRZENOSINY\memory\MEMORY.md` (ten sam komputer).
 
 **Cel najbliższy: pełny kurs do wypłaty w playerze Win64, potem decyzja właściciela o buildzie #13.**
