@@ -9683,3 +9683,6 @@ Następny krok: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Fil
 
 codex-b158fix-s25 — Popraw GUID 33 na 32 znaki, Unity EditMode 145/145
 Następny krok: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter WorldStreamingPlayModeTests
+
+codex-b175-s25 — PendingLoad.Retire już obsługuje zamknięcie, PlayMode 5 OK, 4 bez scen DK65
+Następny krok: pwsh scripts/test.ps1 -Platform EditMode -Filter FullMapEtaTests -BuildTarget Win64
