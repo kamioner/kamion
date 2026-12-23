@@ -9562,3 +9562,5 @@ DW669 import Win64 Low+High OK 64 fragmenty, 37 w korytarzu. Nowe .meta bez comm
 Dalej pod slotem heavy: & ./artifacts/codex-wyplata-player-s25/import.ps1 1 13
 Import 14/14 Low+High OK. Tymczasowa sonda bez zmiany spawnu, standardowy OnApplicationQuit i przycisk UI. Dowód replay.diff.
 Dalej pod slotem heavy: pwsh scripts/build-windows.ps1 -RegionsFile Data/build_regions.etap2-trasa.json
+Build Win64 High c2286ad35527, 0 błędów i 9 ostrzeżeń. Sonda tylko w lokalnym playerze próbnym i roboczej kopii.
+Dalej pod slotem heavy: & ./artifacts/codex-wyplata-player-s25/run-player.ps1 p1 profil1
