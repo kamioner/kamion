@@ -529,6 +529,7 @@ aw\derived\<kafel> /MIR` dla każdego przebudowanego kafla; przed reimportem spr
 - 22.11 01:2x (s24) :17 — 4 agentów wznowionych po limicie pracuje.
 - 22.11 :xx (s24) **Scalony monuments-s24 (ADR 0325)**: figura Zygmunta Augusta (2380 tris, kryza/korona/łańcuchy/płaszcz bez rąk — jak rzeźba; twarz toporna, w cieniu ciemna), bruk Placu Czarnieckiego: granit w romby z czerwonymi pasami (krata 2,255 m / 53,75° z ortofoto), tekstury +16,6 MB High; EditMode 1412/0. Kafle NIE synchronizowane (fala 6 przebudowuje bez tego kodu → knyszyn/tykocin do przebudowy po fali). Do usunięcia ręcznie: C:\artifacts\monuments-s24 (rendery Blendera poza repo, blokada zabezpieczeń). Pozostali: regen-wave-6, road-surface, banks-verges.
 - 22.11 :17 (s24) — 3 agentów w toku (fala 6/build #4, road-surface, banks-verges).
+- **23.12 13:58 (auto-merge)** scalono 0, pominięto 0 (konflikty).
 - **23.12 13:31 (auto-merge)** scalono 0, pominięto 0 (konflikty).
 - **23.12 13:27 (lider s26), kontrola.** etap2-powrot od nowej gry (saldo 0), z zapisem w połowie: rozładunek i 246 PLN (p38–p40), po restarcie 246 PLN (p41), wg logów playera. wyplata-player scalił aktualny start przy odbiorze i buduje player jeszcze raz. dw669-wiadukt liczy dalej (4171 s, już budynki), kafle 29 z 31. E 60 GB. Bez awarii i scaleń.
 - **23.12 13:05 (auto-merge)** scalono 0, pominięto 0 (konflikty).
