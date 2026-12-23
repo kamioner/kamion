@@ -9671,3 +9671,6 @@ Następny krok: rg -n 'activationBudgetMs|PollCook' game/Assets/_Project/World/R
 
 codex-zaciecia-kafli-s25 — odroczono Ready po wyczerpaniu budżetu przez ostatni chunk sceny, dodano 4 znaczniki profilera. EditMode 14/14. Zysk ms UNVERIFIED.
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-zaciecia-kafli-s25
+
+codex-zaciecia-kafli-s25 — cztery zestawy GIS 77/77 pod heavy. Brak World*.unity, dostępny DrivingLab.
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool unity -Owner codex-zaciecia-kafli-s25
