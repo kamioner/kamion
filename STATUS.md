@@ -9655,3 +9655,4 @@ S25 p45–47 domyślny start z 246 PLN, 5449 m, restart, 497 PLN i odczyt. Sonda
 S25 77/77. Zrzuty p43 i p46: mapa podawała polecenie jazdy podczas potwierdzenia. Rozdzielono etykietę celu i polecenie. Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter WorldEdgeSetbackOverrideTests
 Dodatkowe 6 błędów StartClearance naprawione przez oddzielenie graphCuts od fizycznych zapór. EditMode 253 OK, 124 skipped, 0 failed. Dalej: & ./artifacts/codex-wyplata-player-s25/import.ps1 4 4
 DW678-04 ponowny import 64/64, seamKey 772126.969/584959 tylko w graphCuts. Dalej: pwsh scripts/build-windows.ps1 -RegionsFile Data/build_regions.etap2-trasa.json
+S25 zakończone. P48–51 po korekcie graphCuts i mapy oba salda po restarcie, kopia DLL przywrócona, slot zwolniony. Lider: Get-Content artifacts/codex-wyplata-player-s25/WYNIKI.md
