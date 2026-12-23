@@ -92,3 +92,5 @@ Błędy odczytu: 2. Duże logi: 0.
 - 17076 C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\mistral-znaki-poprawki-s25\.pytest_cache
 - 7158 E:\kamion-wt\codex-ktl-q13-player-s25\.pytest_cache
 uv cache prune • Cache is currently in-use, waiting for other uv processes to finish (use `--force` to override) Pruning cache at: C:\Users\matma\AppData\Local\uv\cache No unused entries found
+## Dodatkowe pozostałości po wyrejestrowaniu w trakcie skanu
+- 3847687295 B E:\kamion-wt\codex-przeglad-szerokosci3-s25 • usunięto katalog i alias. exit=0, 1b0566c13a w historii main, merge f07821a346 cofnięty 51a1748711. Zabezpieczono 290 plików spoza drzewa commitu poza Library w lokalne/codex-przeglad-szerokosci3-s25 (SHA-256).
