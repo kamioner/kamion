@@ -9586,3 +9586,5 @@ WIP (codex-main-unity2-s25) EditMode Win64 3024/1/199, stary prefab naczepy. Dal
 WIP (codex-main-unity2-s25) Materiały wygenerowane bez asphalt_detail_photo. Dalej: uv pip install --target artifacts/audio-deps --python 3.12 soundfile cffi pycparser typing_extensions --no-deps
 
 WIP (codex-main-unity2-s25) Regeneracja pojazdów, lab i audio. Dalej: pwsh scripts/import-region.ps1 -Region bialystok-industrial-c -Tiers Low,High -MaterialTier High -BuildTarget Win64
+
+WIP (codex-main-unity2-s25) Import obu regionów Low,High. Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
