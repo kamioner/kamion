@@ -124,6 +124,9 @@ namespace Game.UI.Navigation
         public string cargoPreset;
         public int stage;
         public bool surveyAccepted;
+        // Optional initial tractor rear axle in EPSG:2180, clockwise from grid north.
+        public double startX, startY;
+        public float startYawDeg;
         public double pickupX, pickupY, pickupRadiusM;
 
         // EPSG:2180 dock centre. Yaw from north towards east, pointing out into the yard.

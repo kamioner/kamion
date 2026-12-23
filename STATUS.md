@@ -9580,3 +9580,4 @@ DW678-06: katalog 90 m, 1148 m prowadzi na zachód. NavStreamFollower planuje z 
 - Bez Unity, build_world, zmian ProjectSettings/, HANDOVER.md i współdzielonych Data. `git diff --check` czyste; diff = wyłącznie 7 usuniętych linii (6 znaczników + 1 duplikat). Raport: `artifacts/mistral-status-znaczniki-s25/WYNIKI.md` (worktree + główne `artifacts/`).
 - NASTĘPNY KROK dla lidera: `git merge --no-ff mistral-status-znaczniki-s25` — czyści konflikt scalania w STATUS.md zgłoszony w przeglądzie helium-przeglad-szerokosci2-s25.
 codex-start-kursu-s25: włączono main, przywrócono QualitySettings. Dalej: rg -n ResolveRouteStart game/Assets
+codex-start-kursu-s25: 5 pozycji startowych z kontrolą podparcia i obrysu 16,5 m. DW678 wariant C w strefie, brak placu w GLB. Dalej: pwsh scripts/test.ps1 -Platform PlayMode -Filter PickupDeparture -BuildTarget Win64 (heavy)

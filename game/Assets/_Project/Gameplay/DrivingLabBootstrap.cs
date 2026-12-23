@@ -240,7 +240,11 @@ namespace Game.Gameplay
             if (trailer == null) m_Spawn = LabSpawn.Solo;
             m_IgnoreRoots = new[] { vehicle.transform, trailer != null ? trailer.transform : null };
             ReadRouteArguments(platform);
-            if (!ResolveRouteStart())
+            Vector3 pickupPoint = default;
+            Quaternion pickupHeading = default;
+            bool pickupStart = spawnPoint != null && m_RouteS < 0 && string.IsNullOrEmpty(ap) &&
+                m_Spawn != LabSpawn.Solo && TryPickupStart(out pickupPoint, out pickupHeading);
+            if (!pickupStart && !ResolveRouteStart())
             {
                 // ADR 0277: no free place between the region-edge closures. The combination is NOT placed: vehicle and
                 // trailer are switched off before the first physics step, the player gets a message in the start menu.
@@ -251,7 +255,8 @@ namespace Game.Gameplay
             if (ap == "route") { if (!StartRouteDriver(platform.GetLaunchArgument("speed"))) ap = null; }
             else if (ap == StraightRunMode) ConfigureStraightRun(platform.GetLaunchArgument("speed"));
             else if (!string.IsNullOrEmpty(ap)) { ConfigureAutopilot(ap, platform.GetLaunchArgument("speed")); m_AutopilotStart = true; }
-            Spawn(m_Spawn);
+            if (pickupStart) SpawnAt(m_Spawn, pickupPoint, pickupHeading);
+            else Spawn(m_Spawn);
             if (gameObject.scene.name == DrivingLabLayout.SceneName) AttachLabVehicleCameras();
             // World scenes: edge-of-region warning and recovery when the vehicle leaves the world (ADR 0082).
             var regionRoot = FindAnyObjectByType<Game.World.WorldRegionRoot>();
@@ -352,6 +357,29 @@ namespace Game.Gameplay
                 return;
             }
             Debug.LogWarning($"[LAB] qacam={id}: no such ControlCamera in the scene");
+        }
+
+        // Only at initial scene entry. Acceptance uses the live pose and resume owns its saved pose.
+        bool TryPickupStart(out Vector3 point, out Quaternion heading)
+        {
+            point = default;
+            heading = Quaternion.identity;
+            var root = FindAnyObjectByType<Game.World.WorldRegionRoot>();
+            if (root == null || root.gameObject.scene != gameObject.scene) return false;
+            var catalog = Resources.Load<TextAsset>("Nav/cargo_trips.authored");
+            if (catalog == null) return false;
+            foreach (var job in JsonUtility.FromJson<Game.UI.Navigation.NavTripsData>(catalog.text).trips)
+            {
+                if (!job.surveyAccepted || job.startX <= 0 || job.startY <= 0 ||
+                    job.tiles == null || job.tiles.Length == 0 ||
+                    !job.AtPickup(root.regionId, job.startX, job.startY)) continue;
+                point = root.ToUnity(job.startX, job.startY, root.anchorZ);
+                heading = Quaternion.Euler(0, job.startYawDeg, 0);
+                Physics.SyncTransforms();
+                if (SpawnSafety.ClearPickup(ref point, heading, m_IgnoreRoots)) return true;
+                Debug.LogWarning($"[START] {job.id} blocked or missing pavement, using route");
+            }
+            return false;
         }
 
         static LabSpawn ParseSpawn(string arg, LabSpawn fallback)
