@@ -66,3 +66,18 @@ Suma długości plików bez punktów ponownej analizy. Aliasy liczone na dysku d
 - 0,196 GB  REPO\artifacts\codex-odbior-g45-g47-s25
 - 0,192 GB  REPO\artifacts\codex-b975-s25
 - 0,189 GB  REPO\artifacts\codex-odbior-g42-g44-s25
+## Library przed (wliczone w worktree)
+- 48,942 GB  E:\kamion-wt\build12-s25\game\Library
+- 18,831 GB  REPO\.claude\worktrees\win-build\game\Library
+- 8,885 GB  E:\kamion-wt\codex-wyplata-player-s25\game\Library
+- 3,567 GB  D:\kamion-wt\codex-ktl-q15-ladowanie-s25\artifacts\iso\game\Library
+- 3,559 GB  C:\kamion-wt\codex-ktl-profile-drog-s25\artifacts\iso\game\Library
+- 3,551 GB  E:\kamion-wt\codex-ktl-q14-knyszyn-s25\artifacts\iso\game\Library
+- 3,504 GB  D:\kamion-wt\codex-plac-magazynu-s25\game\Library
+- 2,959 GB  D:\kamion-wt\codex-publikacja13-s25\artifacts\q\game\Library
+- 2,878 GB  REPO\.claude\worktrees\agent-a492e5af856a32ed3\game\Library
+- 1,451 GB  E:\kamion-wt\codex-petla-odbior3-s25\game\Library
+- 0,581 GB  REPO\.claude\worktrees\agent-a1e9a7a0a869fb425\game\Library
+## Usunięte worktree
+- 6,305 GB  D:\kamion-wt\codex-znaki-pobocze-s25
+- 6,300 GB  REPO\.claude\worktrees\helium-doki-sciana-s25
