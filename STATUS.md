@@ -9666,3 +9666,7 @@ Następny krok lidera po integracji: git branch --merged main --list 'tile-podla
 ### codex-licencje-build13-s25 — audyt wejść
 398/398 WAV zgodnych z SHA-256, 145 par KNAV/KRTG, 8 samotnych grafów, 630 braków audytu tylko w research. Dowody w artifacts/codex-licencje-build13-s25.
 Następny krok — `rg -n 'audioReviewed|audioBankSha256|licence_blockers' scripts/package-windows.py` i korekta docs/12 oraz rejestru.
+
+### codex-licencje-build13-s25 — dokumentacja i odbiór
+docs/12 i LICENSES poprawione. Testy 298 PASS, 1 FAIL (8 grafów bez KNAV), budżety zielone. Wydanie wstrzymane. Raport w artifacts/codex-licencje-build13-s25/WYNIKI.md.
+Następny krok lidera po uzupełnieniu map pod slotem heavy — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_export_odbl_derivative.py`

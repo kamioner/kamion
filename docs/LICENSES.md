@@ -1,5 +1,16 @@
 # LICENSES — rejestr źródeł i zasobów
 
+## Weryfikacja przed buildem 13
+
+Stan wejść Windows z `d2182462d2` (23.12.2026). Poniższe ustalenia aktualizują historyczne wpisy o nieprzeczytanych warunkach i liczbach z wcześniejszych audytów. Odbiór paczki opisuje [§5 dystrybucji PC](12_DYSTRYBUCJA_PC.md).
+
+- Rejestr WAV zgadza się z bajtami 398 plików według SHA-256. W tym 89 efektów ElevenLabs i 100 komunikatów GPS. Ścieżkę importu pokazują `Editor/Audio/VehicleAudioImporter.cs` i `GpsVoiceImporter.cs` w `game/Assets/_Project`. Obecność każdego klipu w playerze #13 pozostaje `UNVERIFIED`.
+- R-P1-4. [Indeks warunków usług](https://elevenlabs.io/service-specific-terms) prowadzi do [ElevenCreative Terms](https://elevenlabs.io/creative-terms) z 18.12.2026. Załącznik 4 §2 dopuszcza efekty w grze w połączeniu z innym materiałem, przy zachowaniu umowy i zasad użytkowania oraz odpowiednim planie komercyjnym. Ogranicza osobne udostępnianie plików, próbek i bibliotek. Sprawdzić zawartość paczki. Ten zapis sam nie potwierdza zakresu umowy konta w dniu generacji ani praw do TTS / Voice Design (R-P0-2). Właściciel potwierdza plan, kanał generacji i właściwą wersję umowy.
+- ODbL. W `UI/Resources/CabDisplay/Nav` jest 145 KNAV i 153 KRTG. Brakuje map dla `dk65-grajewo-01`, `-02`, `-03`, `-20` do `-23` i `dw676-suprasl-08`. Dowód daje test par w `tests/dist/test_export_odbl_derivative.py`. W źródłowym `About/attributions.txt` jest oferta ZIP i brak obu starych znaczników blokady. Odbiór migawki oraz danych mieszanych pozostaje otwarty.
+- `tools/licenses/audit.py` wykazał 6245 pokrytych ścieżek z 6875, 630 niezweryfikowanych wyłącznie w `research/`, 0 podejrzanych. To kontrola wpisów w repozytorium. Zależności playera, w tym lokalne skany i noty pakietów, wymagają osobnego sprawdzenia.
+
+## Zasady rejestru
+
 Każde pobrane źródło danych, zasób graficzny, dźwięk, czcionka i narzędzie, którego wynik trafia do repo lub buildu, ma tu wpis. Manifesty maszynowe (URL, data, SHA256, CRS) leżą w `Data/SourceManifests/*.json`; surowe pliki w `Data/raw/` (poza gitem). Zakaz źródeł Google: ADR 0002. **Tabela zbiorcza wszystkich źródeł (40) — na końcu pliku, sekcja „Tabela zbiorcza źródeł (audyt X1, s20)”.**
 
 ## Dane geograficzne
