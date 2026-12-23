@@ -9692,3 +9692,6 @@ Następny krok: dotnet test tools/physics-runner/Tests --filter FullyQualifiedNa
 
 codex-b246-s25 — Przypadki osi początkowej dla launch_rollback_m, zachowana metryka historyczna
 Następny krok: git diff main...688da350fcd0 -- tools/worldgen
+
+mistral-szerokosc-poprawki2-s25 — Drogi L/D, oznakowanie i szwy 96/96, dodano odrzucanie niespójnych końców do retestu
+Następny krok: git diff main...0089e6de647e -- tools/worldgen/streetscape/plots.py
