@@ -9686,3 +9686,6 @@ Następny krok: `rg BuildBatch game/Assets -g TrailerAssetBuilder.cs`
 
 ### codex-main-unity3-s25 — Generator naczepy zwrócił TRAILER_RESULT OK
 Następny krok: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64 -Pc -Tier High -Lighting overcast -Cameras trailer-wheels`
+
+### codex-main-unity3-s25 — Porównano 4 PNG High clear i overcast, bez widocznego przesunięcia kół
+Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
