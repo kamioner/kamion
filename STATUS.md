@@ -9674,3 +9674,6 @@ Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-za
 
 codex-zaciecia-kafli-s25 — cztery zestawy GIS 77/77 pod heavy. Brak World*.unity, dostępny DrivingLab.
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool unity -Owner codex-zaciecia-kafli-s25
+
+codex-zaciecia-kafli-s25 — Boot High clear/overcast przed i po, 16 PNG obejrzanych, 4 unikalne hashe. Brak pomiaru gracza i obrazu granicy. Raport w artifacts/codex-zaciecia-kafli-s25/WYNIKI.md.
+Następny krok lidera po imporcie scen: pwsh scripts/build-windows.ps1 -Slot -Development -Regions dw678-03,dw678-04
