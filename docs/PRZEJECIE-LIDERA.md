@@ -31,7 +31,7 @@ Dla nowej sesji (dowolny model lub konto). Sekcja „Stan teraz” jest aktualiz
 - Raport „PASS” obejrzyj i sprawdź sam; bywał fałszywy. Niesprawdzone oznaczaj UNVERIFIED.
 - Wpis do HANDOVER: plik z jedną linią `- **…**`, `sed -i '531r plik' HANDOVER.md`, commit, push.
 - Python, worldgen i pytest tylko przez `scripts/cli-jobs/wgpy.cmd`. Unity tylko pod slotem heavy (`artifacts/locks/heavy-slots`).
-- Konto Codex: `artifacts/lead-s25/codex-home.txt` (teraz ula.chrzwska, `C:\Users\matma\.codex`). Test po awarii: `codex exec -m gpt-6.2-sol --skip-git-repo-check "ok"`. Logowanie robi właściciel.
+- Konto Codex: `artifacts/lead-s25/codex-home.txt` (od 23.12 22:12 nowe zlecenia: info@communica.be, `C:\Users\matma\.codex-3`; ula.chrzwska = `.codex`, limit się kończy; matmaxalez94 = `.codex-2`, limit). Test po awarii: `codex exec -m gpt-6.2-sol --skip-git-repo-check "ok"` z ustawionym CODEX_HOME. Logowanie robi właściciel (artifacts/lead-s25/codex3-login.ps1).
 
 ## Stan teraz (23.12.2026, 12:10, prowadzi lider s26)
 **20:15, właściciel: Antigravity na maksa.** Zlecenia po resecie czekają w artifacts/lead-s25/queue-helium-po-resecie.list, dokłada je automat heliumreset.
