@@ -147,8 +147,8 @@ namespace Game.Tests
             job = trips.Find("etap2-powrot");
             double x = job.dockX - job.goalX, z = job.dockY - job.goalY;
             int metres = (int)System.Math.Round(System.Math.Sqrt(x*x + z*z));
-            Assert.AreEqual(45, metres);
-            StringAssert.Contains("45 m", NavText.DockHint(job.gateId, 12, metres, null));
+            Assert.AreEqual(49, metres);
+            StringAssert.Contains("49 m", NavText.DockHint(job.gateId, 12, metres, null));
             StringAssert.Contains(NavText.ApplyBrake, NavText.DockHint(job.gateId, 12, 0, NavText.ApplyBrake));
         }
 

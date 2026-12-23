@@ -9,3 +9,22 @@ overrides:
       fences with one texture. WORKING_VALUE strengths and shares (refs Data/raw/refs/posesje; no pixels used, no Google).
     confidence: medium
     verify: visual-qa High clear + overcast on the rural control cameras of the tile
+  - id: dw678-06-etap2-tam-zjazd
+    kind: yard_kerb_drop
+    landings_epsg2180: [[769678, 584288], [769680, 584284], [769682, 584280],
+                        [769684, 584276], [769686, 584272], [769688, 584268],
+                        [769690, 584264]]
+    reason: "WORKING_VALUE. Krawędź przy hali przecina ślad kół na dojeździe do etap2-tam. Low collision_curb i ortofoto GUGiK 2024."
+    confidence: medium
+    verify: "Próg do 2 cm na śladzie kół zestawu."
+  - id: dw678-06-etap2-tam-plac
+    kind: paved_area
+    material: yard_asphalt
+    join_road: true
+    keep_clear: true
+    parking: false
+    polygon_epsg2180: [[769673, 584294], [769680, 584297], [769695, 584271],
+                       [769698, 584267], [769691, 584261], [769686, 584269]]
+    reason: "GUGiK 2024. Utwardzone przedpole hali widoczne na ortofoto, w High trawa. Granice pasa manewru WORKING_VALUE."
+    confidence: medium
+    verify: "High clear i overcast, połączenie z jezdnią."
