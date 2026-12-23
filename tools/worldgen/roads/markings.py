@@ -135,18 +135,25 @@ def arrow_glyph(turns: list, long: bool):
         sgn = 1.0 if "left" in t else -1.0
         ang = 45.0 if "slight" in t else 60.0
         x0 = stem_end * 0.75 if through else stem_end
-        arm_len = 1.1
-        a = box(0, -sw / 2, arm_len, sw / 2)
+        arm_len = 1.1        # UNVERIFIED: kąt i długość ramienia skrętu nie mają źródła w rozporządzeniu (rys. 3.2.1.2)
+        # P0-G1: ramię zaczyna się 0.2 m WEWNĄTRZ trzonu, a podstawa grotu 0.25 m wewnątrz ramienia —
+        # poprzednio oba stykały się tylko krawędzią (tip), union_all().buffer(0) dawał MultiPolygon
+        # i max(geoms, key=area) cicho ucinał grot (13/13 strzałek long=True). Zasięg grotu bez zmian.
+        a = box(-0.2, -sw / 2, arm_len, sw / 2)
         a = affinity.rotate(a, sgn * ang, origin=(0, 0))
         a = affinity.translate(a, x0, 0)
         tip = (x0 + arm_len * math.cos(math.radians(ang)), sgn * arm_len * math.sin(math.radians(ang)))
-        head = Polygon([(0, -hw / 2), (hl * 0.8, 0), (0, hw / 2)])
+        head = Polygon([(-0.25, -hw / 2), (hl * 0.8, 0), (-0.25, hw / 2)])
         head = affinity.rotate(head, sgn * ang, origin=(0, 0))
         head = affinity.translate(head, *tip)
         shapes += [a, head]
     g = shapely.union_all(shapes).buffer(0)
     if g.geom_type == "MultiPolygon":
-        g = max(g.geoms, key=lambda x: x.area)
+        g = max(g.geoms, key=lambda x: x.area)     # awaryjnie; po P0-G1 nie powinno wystąpić (test_grot_strzalki)
+    if g.geom_type == "Polygon" and g.interiors:
+        # unia kształtów może zamknąć małe "oczko" między trzonem, ramieniem i grotem; polygon_mark
+        # tnie tylko exterior (oczko i tak wychodzi wypełnione), więc zwracamy wielokąt bez dziur
+        g = Polygon(g.exterior)
     return g.simplify(0.005)
 
 

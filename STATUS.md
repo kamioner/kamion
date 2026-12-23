@@ -1,5 +1,11 @@
 ## mistral-grot-strzalki-s25 · P0-G1: grot strzałek P-8 przy long=True
 
+- FIX w `tools/worldgen/roads/markings.py` `arrow_glyph()`: ramię skrętu zaczyna się teraz 0,2 m wewnątrz trzonu, a podstawa grotu 0,25 m wewnątrz ramienia (zasięg grotu i wymiary z rozporządzenia bez zmian) — unia daje zawsze JEDEN wielokąt; dodatkowo wypełniane ewentualne "oczko" unii (polygon_mark i tak tnie tylko exterior). Wynik: wszystkie 18 kombinacji x 2 długości = pojedynczy walidny Polygon z grotem (np. `['left'], long=True`: pole 0,669→1,360 m², gw 0,99→2,373 m). PNG przed/po + tabela: `artifacts/mistral-grot-strzalki-s25/arrows_{before,after}.{png,md}`.
+- Nowy test `tests/gis/test_grot_strzalki_s25.py`: **113 passed, 8 skipped** (wszystkie kombinacje skrętów x obie długości: jeden spójny wielokąt, grot boczny obecny, długość wprost = 5,00/7,50 m, symetria L/R, P-9 bez zmian). Kąt/długość ramienia (60°/45°, 1,1 m) = UNVERIFIED (brak źródła w rozporządzeniu).
+- NASTĘPNY KROK: testy w częściach — `test_markings_pl_standards.py`, `test_junctions_r4.py`, `test_world_roads.py`, `test_road_fidelity.py`, potem budżetowe `test_budget_0221.py`, `test_typology_0238.py`, `test_world_v31.py`, `test_hero_bridge.py`; potem lista kafli do przebudowy + WYNIKI.md.
+
+## mistral-grot-strzalki-s25 · P0-G1: grot strzałek P-8 przy long=True
+
 - Potwierdzone samodzielnie (repro `arrows_before.md` + `arrows_before.png` w `artifacts/mistral-grot-strzalki-s25/`): `arrow_glyph(['left'|'right'|'slight_*'|'left;right'], long=True)` zwraca wielokąt BEZ grotu bocznego — pole 0,669 m² zamiast 1,115 m², `gw=0,99 m` zamiast 2,373 m; przyczyna: ramię i grot stykają się tylko krawędzią na czubku ramienia, `union_all().buffer(0)` daje MultiPolygon, a `max(geoms, key=area)` cicho ucina grot (13/13 strzałek long z raportu helium). Przy `through` w zestawie unia scala się tylko przez przypadek (zapis floating-point).
 - NASTĘPNY KROK: fix w `tools/worldgen/roads/markings.py` — ramię zaczyna się 0,2 m wewnątrz trzonu, podstawa grotu 0,25 m wewnątrz ramienia (zasięg grotu bez zmian), potem PNG "po" + test wszystkich kombinacji.
 
