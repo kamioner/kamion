@@ -1,3 +1,26 @@
+## mistral-grot-strzalki-s25 · P0-G1: grot strzałek P-8 przy long=True — GOTOWE
+
+- Werdykt: P0-G1 potwierdzone i naprawione — `arrow_glyph()` przy `long=True` gubił grot (styk krawędź-do-krawędzi ramię/grot → MultiPolygon → `max(area)` ucinał grot). Fix: ramię 0,2 m wewnątrz trzonu, podstawa grotu 0,25 m wewnątrz ramienia; wymiary z rozporządzenia bez zmian; oczka unii wypełnione. Wszystkie 18 kombinacji x 2 długości = jeden walidny Polygon z grotem (`['left'],long=True`: 0,669→1,360 m², gw 0,99→2,373 m). Test `test_grot_strzalki_s25.py` 113 passed; budżetowe zielone (0221=7, 0238=34, v31=21, hero_bridge=15); `test_world_roads -k marking_dimensions` 2/2; pełny `test_world_roads` NIE ukończony w sesji (czekany 4h20m na współdzielonej maszynie) = UNVERIFIED. 2 failure pre-existing (sprawdzone na HEAD~1): `test_report_not_stale`, `test_qa_tools_0219::test_committed_prg_boundaries_and_manifest`.
+- Kafle do przebudowy: **83** (`artifacts/mistral-grot-strzalki-s25/kafle_do_przebudowy.tsv`; w tym 9 z raportu helium: s8-01/03/05/07/09/11, dk8-s8-jeroniki, bialystok-porosly, dw678-03). Dowody PNG przed/po + tabele: `artifacts/mistral-grot-strzalki-s25/arrows_{before,after}.*` (worktree + główne `artifacts/`). WYNIKI.md: `artifacts/mistral-grot-strzalki-s25/WYNIKI.md`.
+- NASTĘPNY KROK dla lidera: `git merge --no-ff mistral-grot-strzalki-s25` (HEAD `b437ffc858`); potem przebudowa 83 kafli z TSV (slot heavy przy Unity) + pełny `test_world_roads.py` + visual-qa próbek s8-*. Nie pushowane, nie scalane przeze mnie.
+
+## mistral-grot-strzalki-s25 · P0-G1: grot strzałek P-8 przy long=True
+
+- Stan: fix + test zielone (113 passed), budżetowe zielone (0221=7, 0238=34, v31=21, hero_bridge=15), markings/junctions/fidelity zielone oprócz 2 PRE-EXISTING failure (test_report_not_stale — stale też na HEAD~1; test_qa_tools_0219 PRG — pada też na HEAD~1). Lista kafli: `artifacts/mistral-grot-strzalki-s25/kafle_do_przebudowy.tsv` (**83 kafle** z krawędziami >70 + skręt boczny). WYNIKI.md w `artifacts/mistral-grot-strzalki-s25/WYNIKI.md`.
+- W TOKU: `test_world_roads.py` (proces `python -m pytest -q tests/gis/test_world_roads.py`, ~2 h, fixture buduje świat na współdzielonej maszynie; CPU rośnie). Wynik dopiszę do WYNIKI.md sekcja 4.
+- NASTĘPNY KROK: `pwsh -NoProfile -Command "& 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_world_roads.py"` (czekać do końca, nawet 40+ min) i dopisać wynik; potem skopiować `artifacts/mistral-grot-strzalki-s25/` do głównego `C:\Users\matma\Documents\Claude\kamion\artifacts\mistral-grot-strzalki-s25\` i skończyć (nie pushować, nie scalać).
+
+## mistral-grot-strzalki-s25 · P0-G1: grot strzałek P-8 przy long=True
+
+- FIX w `tools/worldgen/roads/markings.py` `arrow_glyph()`: ramię skrętu zaczyna się teraz 0,2 m wewnątrz trzonu, a podstawa grotu 0,25 m wewnątrz ramienia (zasięg grotu i wymiary z rozporządzenia bez zmian) — unia daje zawsze JEDEN wielokąt; dodatkowo wypełniane ewentualne "oczko" unii (polygon_mark i tak tnie tylko exterior). Wynik: wszystkie 18 kombinacji x 2 długości = pojedynczy walidny Polygon z grotem (np. `['left'], long=True`: pole 0,669→1,360 m², gw 0,99→2,373 m). PNG przed/po + tabela: `artifacts/mistral-grot-strzalki-s25/arrows_{before,after}.{png,md}`.
+- Nowy test `tests/gis/test_grot_strzalki_s25.py`: **113 passed, 8 skipped** (wszystkie kombinacje skrętów x obie długości: jeden spójny wielokąt, grot boczny obecny, długość wprost = 5,00/7,50 m, symetria L/R, P-9 bez zmian). Kąt/długość ramienia (60°/45°, 1,1 m) = UNVERIFIED (brak źródła w rozporządzeniu).
+- NASTĘPNY KROK: testy w częściach — `test_markings_pl_standards.py`, `test_junctions_r4.py`, `test_world_roads.py`, `test_road_fidelity.py`, potem budżetowe `test_budget_0221.py`, `test_typology_0238.py`, `test_world_v31.py`, `test_hero_bridge.py`; potem lista kafli do przebudowy + WYNIKI.md.
+
+## mistral-grot-strzalki-s25 · P0-G1: grot strzałek P-8 przy long=True
+
+- Potwierdzone samodzielnie (repro `arrows_before.md` + `arrows_before.png` w `artifacts/mistral-grot-strzalki-s25/`): `arrow_glyph(['left'|'right'|'slight_*'|'left;right'], long=True)` zwraca wielokąt BEZ grotu bocznego — pole 0,669 m² zamiast 1,115 m², `gw=0,99 m` zamiast 2,373 m; przyczyna: ramię i grot stykają się tylko krawędzią na czubku ramienia, `union_all().buffer(0)` daje MultiPolygon, a `max(geoms, key=area)` cicho ucina grot (13/13 strzałek long z raportu helium). Przy `through` w zestawie unia scala się tylko przez przypadek (zapis floating-point).
+- NASTĘPNY KROK: fix w `tools/worldgen/roads/markings.py` — ramię zaczyna się 0,2 m wewnątrz trzonu, podstawa grotu 0,25 m wewnątrz ramienia (zasięg grotu bez zmian), potem PNG "po" + test wszystkich kombinacji.
+
 ## helium-przeglad-szerokosci2-s25 · Drugi przegląd `mistral-szerokosc-poprawki-s25` — TYLKO ODCZYT
 
 - Werdykt: **POPRAWIĆ** (nie scalać w obecnej formie; konflikt scalania tylko w `STATUS.md`, 0 zmian w `roads/` i `qa/` od merge-base `5ddc0d09bf`).
