@@ -9674,3 +9674,6 @@ Następny krok: dotnet test tools/controls-runner/Tests
 
 codex-b191-s25 — Kalibracja osi bez przepełnień, 35/35
 Następny krok: dotnet test tools/nav-runner/Tests
+
+codex-b157fix-s25 — Rozróżnienie szwów A-B-A, NavTrip 29/29, pełny nav 261/262 (parser v4)
+Następny krok: dotnet test tools/nav-runner/Tests --filter FullyQualifiedName~Offer

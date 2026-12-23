@@ -358,23 +358,31 @@ namespace Game.UI.Navigation
             return -1;
         }
 
-        /// <summary>Sets the current leg (tile the GPS measures in). Legs before it are not shown any more.</summary>
-        public void SetCurrent(string regionId)
+        /// <summary>
+        /// Prefers adjacent legs on direct transitions. If both neighbours match, use the closer seam
+        /// in the new tile's frame, preferring forward progress when the distances tie or the position is unknown.
+        /// With no adjacent match, search from the last known leg onward, including that leg after a detour.
+        /// If all occurrences are earlier, use the first one, as when starting without progress.
+        /// Off the corridor, keep the last known leg as the start of the displayed route.
+        /// </summary>
+        public void SetCurrent(string regionId, Vector2? positionInNewTile = null)
         {
             if (Current >= 0 && Legs[Current].RegionId == regionId) return;
-            // Ordinary trips resume at the last known visit or the first match ahead.
-            // Fall back to the original lookup for backtracking and strict cargo trips.
-            if (m_From + 1 < Legs.Length && Legs[m_From + 1].RegionId == regionId)
-                Current = m_From + 1;
-            else if (Strict && m_From > 0 && Legs[m_From - 1].RegionId == regionId)
-                Current = m_From - 1;
-            else if (m_From >= 0 && m_From < Legs.Length && Legs[m_From].RegionId == regionId)
-                Current = m_From;
-            else
+            int previous = Current - 1;
+            if (previous >= 0 && Legs[previous].RegionId == regionId)
             {
-                Current = Strict ? -1 : IndexOf(regionId, m_From);
-                if (Current < 0) Current = IndexOf(regionId);
+                int next = Current + 1;
+                bool alsoNext = next < Legs.Length && Legs[next].RegionId == regionId;
+                if (!alsoNext || (positionInNewTile is Vector2 position &&
+                    (position - Legs[previous].ExitPortal).sqrMagnitude < (position - Legs[next].EntryPortal).sqrMagnitude))
+                {
+                    Current = m_From = previous;
+                    return;
+                }
             }
+
+            Current = IndexOf(regionId, m_From);
+            if (Current < 0) Current = IndexOf(regionId);
             if (Current >= 0) m_From = Current;
         }
 
