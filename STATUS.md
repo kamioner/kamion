@@ -9575,3 +9575,6 @@ Lider: Get-Content artifacts/codex-znaki-pobocze-s25/przebudowa.txt
 
 WIP (helium-doki-sciana-s25): ustalono przyczynę 2 ścian j:n5882095986 w dw669-wiadukt (płetwy 2D<0,5 mm, dz=0,218 m z _repair_fill/_delaunay_fill nad wykopem 6,899 m; istniały już w bc85673275, w build.log codex ukryte przez 1008 TypeError SciPy TEMP). Dodano _drop_collinear_tris w meshing.py + test test_junction_collinear_fin.py. pytest 88 passed (98 s).
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd <scratch>/dock_survey_s25.py
+
+GOTOWE (helium-doki-sciana-s25): poprawka _drop_collinear_tris w meshing.py + test test_junction_collinear_fin.py (88 passed); pełna analiza 5 doków z scripts/yard_s25.py + 6 planów PNG z orto GUGiK 2024 i raport WYNIKI.md w artifacts/helium-doki-sciana-s25/. Bez zmian doków, ProjectSettings, Packages, asmdef i HANDOVER.md.
+Lider: przebudować dw669-wiadukt z prywatnym TEMP (weryfikacja terrain_walls 24/6,899 m -> 22/~3,18 m) i przejrzeć WYNIKI.md pod kątem ułatwień etap2-powrot, etap2-tam i dw669-palety.
