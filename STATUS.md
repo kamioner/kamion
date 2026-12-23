@@ -9632,3 +9632,6 @@ Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool unity -Owner codex-la
 
 High przed zmianą: obejrzano clear i overcast. Przy hali trawa zamiast utwardzonego placu z ortofoto. Dodany pas paved_area.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-latwe-rampy-s25/build.py dw678-06
+
+Etap2-tam, prywatny High po utwardzeniu, PlayMode 3/3 na wstecznym z 15 m. Obejrzane clear i overcast przed i po.
+Następny krok: pwsh artifacts/codex-latwe-rampy-s25/import.ps1 tykocin before
