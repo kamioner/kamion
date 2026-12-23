@@ -141,7 +141,7 @@ ax.set_title('Zielony - projekt obnizenia progu - GUGiK')
 fig.savefig(out/'project.png')
 
 for suffix in ['.glb','.low.glb']:
-    tris=dict(mesh(Path('artifacts/private/world/chunk_4_5'+suffix)))['collision_curb']
+    tris=dict(mesh(Path('artifacts/apron/world/chunk_4_5'+suffix)))['collision_curb']
     vertices=tris[:,:,[0,2]]
     walls=np.linalg.norm(vertices-np.roll(vertices,1,1),axis=2)<.01
     rises=np.where(walls,abs(tris[:,:,1]-np.roll(tris[:,:,1],1,1)),0).max(1)
@@ -153,7 +153,7 @@ for suffix in ['.glb','.low.glb']:
         ax.add_collection(PolyCollection(vertices[(rises>.02)&(near<4)],facecolor='red',edgecolor='red',linewidth=1))
         fig.savefig(out/'after.png')
 # Reverse feedback reference for the PlayMode probe. WORKING_VALUE weights.
-P=np.diag([20.,50.,500.])
+P=np.diag([0.,5.,5000.])+500*np.outer([1,0,-4.5],[1,0,-4.5])
 rows=[]
 for i in range(len(p)):
     k=res.x[min(i//20,15)]
@@ -170,3 +170,16 @@ yard=sh.Polygon(np.array(next(i for i in yaml.safe_load(Path('Data/Regions/dw669
 asphalt=sh.union_all(sh.polygons(np.array(obs['collision_asphalt'])[:,:,[0,2]]))
 print('yard',yard.is_valid, yard.area,'uncovered wheel m',wheel.difference(yard.union(asphalt).buffer(.05)).length,'uncovered body m2',sweep.difference(yard.union(asphalt).buffer(.05)).area)
 print('contact inside yard',yard.contains(sh.Point(253.42,-445.52)))
+
+for trace in out.glob('actual*.csv'):
+    _,x,z,alpha,tx,tz,beta=np.loadtxt(trace,delimiter=',').T
+    tractor=np.stack([x,z],1)
+    trailer=np.stack([tx,tz],1)
+    tv=unit(np.radians(alpha))
+    sv=unit(np.radians(beta))
+    actual=sh.union_all(np.r_[rect(tractor,tv,-.8,5.15),rect(trailer,sv,-11.978,1.622)])
+    print(trace.name, 'articulation', abs((alpha-beta+180)%360-180).max())
+    for name in ('collision_fence','collision_building'):
+        shapes=sh.convex_hull(sh.multipoints(np.array(obs[name])[:,:,[0,2]]))
+        print(name,sh.distance(actual,shapes).min(),sh.area(sh.intersection(actual,sh.union_all(shapes))))
+    print('bin centers',sh.distance(actual,sh.points([[252.59,-435.59],[251.68,-434.53]])))

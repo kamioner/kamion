@@ -76,6 +76,8 @@ overrides:
     kind: paved_area
     material: yard_asphalt
     join_road: true
+    # Oba pojemniki przy biurze przecinały tor każdej z trzech prób PlayMode.
+    keep_clear: true
     parking: false
     polygon_epsg2180: [[776179, 589634], [776189, 589629], [776199, 589630],
                        [776207, 589634], [776210, 589638], [776195, 589653],

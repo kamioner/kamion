@@ -9556,3 +9556,5 @@ Plac S25. Testy budżetowe GIS 77/77. Następny krok: pwsh scripts/unity-slot.ps
 Plac S25. High przed clear/overcast po 2 PNG. PlayMode przed, cofanie stanęło na próbce 187/320. Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-plac-magazynu-s25
 
 Plac S25. Próba po obniżeniu progu stanęła na 143/320, zmiana wysokości kontaktu 151,14 → 150,76. Paved area + droga pokrywają tor z tolerancją 5 cm. Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/apron.py
+
+Plac S25. PlayMode Cargo24t 3/3 Fits(0), od płotu ≥0,624 m, od hali ≥0,436 m. Wykluczone dwa pojemniki na torze. Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/final_s25.py

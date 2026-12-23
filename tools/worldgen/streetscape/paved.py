@@ -96,6 +96,7 @@ def collect(src, origin, overrides, docks, roads_poly, buildings_poly, report, t
     # the concrete restraint and deep yard flange. Existing surfaces are unchanged.
     flush_ids = {o["id"] for o in overrides if o.get("kind") == "paved_area" and o.get("park_flush") is True}
     yard_joins = {o["id"] for o in overrides if o.get("kind") == "paved_area" and o.get("join_road") is True}
+    keep_clear = {o["id"] for o in overrides if o.get("kind") == "paved_area" and o.get("keep_clear") is True}
     battered = {src for o in overrides if o.get("kind") == "yard_batter" for src in o["sources"]}
     tile_edges = {o["id"]: o["tile_edge"] for o in overrides if o.get("kind") == "paved_area" and "tile_edge" in o}
     if any(edge not in ("east", "west") for edge in tile_edges.values()):
@@ -191,6 +192,8 @@ def collect(src, origin, overrides, docks, roads_poly, buildings_poly, report, t
             if p.is_empty or p.area <= 3.0 or p.geom_type != "Polygon":
                 continue
             item = {"id": f"{cid}#{k}", "poly": p, "mat": mat, "source": srcname, "parking": is_parking}
+            if cid in keep_clear:
+                item["keep_clear"] = True
             if cid in yard_joins:
                 item["join_road"] = True
                 item["yard_join"] = True
