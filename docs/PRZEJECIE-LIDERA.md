@@ -9,6 +9,7 @@ Dla nowej sesji (dowolny model lub konto). Sekcja „Stan teraz” jest aktualiz
 4. Automaty: `pwsh artifacts/lead-s25/start-daemons.ps1` uruchamia tylko brakujące, działających nie rusza.
 5. Zlecenia: ostatnia linia `artifacts/<nazwa>/cli.status` (`started…` albo `exit=N czas`), wynik w `artifacts/<nazwa>/WYNIKI.md`.
 6. Dopisz w HANDOVER, że przejmujesz.
+7. Ustaw własną kontrolę co 30 minut. Wiadomości „BUDZIK” i stary tekst o 40–50 zleceniach są nieaktualne.
 
 ## Zasady właściciela
 - Odpowiadaj po polsku, prosto i krótko. Pytania tylko klikalne, nigdy w nocy.
@@ -32,17 +33,17 @@ Dla nowej sesji (dowolny model lub konto). Sekcja „Stan teraz” jest aktualiz
 - Python, worldgen i pytest tylko przez `scripts/cli-jobs/wgpy.cmd`. Unity tylko pod slotem heavy (`artifacts/locks/heavy-slots`).
 - Konto Codex: `artifacts/lead-s25/codex-home.txt` (teraz ula.chrzwska, `C:\Users\matma\.codex`). Test po awarii: `codex exec -m gpt-6.2-sol --skip-git-repo-check "ok"`. Logowanie robi właściciel.
 
-## Stan teraz (23.12.2026, 10:48)
-Poprzedni lider (Claude) ma 95% limitu tygodniowego, odnowienie 24.12 o 16:00. Kolejka i automaty pracują bez niego.
+## Stan teraz (23.12.2026, 11:55, przekazanie innej sesji)
+Właściciel 23.12 zdecydował: pracę lokalnie przejmuje inna sesja na innym koncie. Poprzedni lider (s25) już nie prowadzi, nie czekaj 45 minut. Kolejka i automaty pracują dalej same. Pamięć poprzedniej sesji: `C:\Users\matma\.claude\projects\C--KAMION-PRZENOSINY\memory\MEMORY.md` (ten sam komputer).
 
 **Cel najbliższy: pełny kurs do wypłaty w playerze Win64, potem decyzja właściciela o buildzie #13.**
-- `codex-wyplata-player-s25` (działa): **PIERWSZA WYPŁATA W PLAYERZE Win64 High, 23.12 ok. 10:45, etap2-powrot, 0 → 246 PLN**, po nawrocie i cofaniu do rampy (sterownik testowy, wg raportu Codexa). Teraz saldo po restarcie i kurs etap2-tam. HUD pokazywał „Jazda swobodna” mimo aktywnego zlecenia, sprawdzić, czy naprawione.
-- `codex-oferty-przebudowa-s25` (działa): 7 kafli zmierzonych, Industrial-C nie zbudował się, Bacieczki i Starosielce mają nowe zakończenia pasów.
-- `codex-latwe-rampy-s25` (działa): decyzja właściciela „Tak, ułatw”, 4 z 5 ramp.
+- `codex-wyplata-player-s25` (działa): **pierwsza wypłata w playerze Win64 High, 23.12 ok. 10:45, etap2-powrot, 0 → 246 PLN** (sterownik testowy, wg raportu Codexa, lider nie sprawdził dowodów). Teraz etap2-tam: zestaw uderzył w zaporę Closure_19_secondary na dw678-05, bo importer zapisywał tylko pierwsze z dwóch przecięć granicy przez drogę w556063115. Poprawka napisana, EditMode 3/3, trwa ponowny import i próba. Sprawdzić też: saldo po restarcie, HUD „Jazda swobodna” przy aktywnym zleceniu, uskok linii GPS przy słupku i barierze.
+- `codex-oferty-przebudowa-s25` (działa od 04:57, buduje w partiach, log milczy godzinami): postęp w .claude/worktrees/codex-oferty-przebudowa-s25/artifacts/codex-oferty-przebudowa-s25/*.log. Industrial-C nie zbudował się, Bacieczki i Starosielce mają nowe zakończenia pasów.
+- `codex-latwe-rampy-s25` (działa): decyzja właściciela „Tak, ułatw”, 4 z 5 ramp. dw678-06 zbudowany prywatnie, próg 13 → 1 cm; tykocin i wiadukt czekają na koniec oferty-przebudowa.
 - `codex-ktl-profile-drog-s25` (działa): podnoszenie dróg KTL dało asfalt ponad 0,5 m nad gruntem w wielu miejscach, pełnego eksportu nie robić.
-- `codex-ktl-q16-zimny-start-s25` (działa): płynność etapu 3, na bazie q15.
-- `mistral-place-odbioru-s25` (działa): prawdziwe place przy odbiorach na orto, tylko propozycje.
-- W kolejce: `codex-disk-cleanup76-s25`, `codex-kafle-komplet-s25` (czeka na oferty i rampy), `codex-odbior-kursow-s25` (czeka na wypłatę i komplet kafli).
+- `codex-ktl-q16-zimny-start-s25`: exit=0, wczytywanie lasu 26 → 1,3 ms, zostały 2 klatki powyżej 33 ms na przejazd, BEZ zgody na włączenie etapu 3. Niescalone, nieprzejrzane na obrazach.
+- `mistral-place-odbioru-s25`: exit=0, przy 5 z 5 firm jest prawdziwy plac, w kaflach brakuje go 4 razy. `propozycje.yaml` i obrazy do obejrzenia, nic nie wdrożone. Właściciel jeszcze nie pytany.
+- `codex-kafle-komplet-s25` (działa, czeka na oferty i rampy). W kolejce: `codex-odbior-kursow-s25` (czeka na wypłatę i komplet kafli).
 - Scalone dziś: start gry w strefie odbioru, GPS bez fałszywego „lekko w lewo”, groty strzałek (potrzebna przebudowa kafli), testy GIS, plac DW669. Main: EditMode 3065/0, PlayMode 4 znane błędy KTL, player Win64 działa.
 
 **Do zrobienia przez lidera**
@@ -51,7 +52,7 @@ Poprzedni lider (Claude) ma 95% limitu tygodniowego, odnowienie 24.12 o 16:00. K
 3. Nie usuwać D:/kamion-wt/codex-plac-magazynu-s25 (jedyny pełny wynik placu).
 4. Etap 3 (KTL) wyłączony, gałęzie q12–q16 niescalone. Zostaje: drogi pod terenem, wygląd wsi i lasu, płynność.
 5. Bojary i Mickiewicza: nowe wersje wstrzymane.
-6. Dyski: C 94, D 79, E 78 GB; poniżej ok. 50 GB pilne porządki.
+6. Dyski: C 106, D 82, E 65 GB; poniżej ok. 50 GB pilne porządki.
 7. Codex: gdy zlecenia padają z „spend cap”, zrób test z sekcji wyżej. Po odnowieniu dopisz przerwane nazwy do queue.txt.
 8. Grok wraca 29.12 o 16:18: w `artifacts/lead-s25/grok-odczyt2.ps1` zmień datę końca i uruchom (115 zadań, 5 naraz). Gemini 2%, odnawia się 26.12 ok. 18:55.
 
