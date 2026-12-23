@@ -200,17 +200,16 @@ namespace Game.Gameplay
             var right = heading * Vector3.right;
             bool Surface(Vector3 p, out float y)
             {
-                y = 0;
+                y = float.NegativeInfinity;
                 foreach (var hit in Physics.RaycastAll(p + Vector3.up * 100, Vector3.down, 200,
                              ~0, QueryTriggerInteraction.Ignore))
                 {
                     if (!(hit.collider is MeshCollider) || IsUnder(hit.transform, ignore)) continue;
                     string name = hit.collider.name;
                     if (!name.StartsWith("col_asphalt") && !name.StartsWith("col_paving")) continue;
-                    y = hit.point.y;
-                    return true;
+                    y = Mathf.Max(y, hit.point.y);
                 }
-                return false;
+                return !float.IsNegativeInfinity(y);
             }
             if (!Surface(point, out float ground) ||
                 !Surface(point - forward * rear, out float back) ||

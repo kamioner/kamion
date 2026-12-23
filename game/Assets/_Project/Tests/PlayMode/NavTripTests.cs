@@ -46,6 +46,8 @@ namespace Game.Tests
             var angle = job.startYawDeg * Mathf.Deg2Rad;
             var forward = new Vector2(Mathf.Sin(angle), Mathf.Cos(angle));
             Assert.Greater(path.Count, 1);
+            for (int i = 0; i < path.ManCount; i++)
+                Assert.AreNotEqual(Maneuver.UTurn, path.ManType[i], id);
             for (int i = 1; i < path.Count && path.S[i - 1] < 16.5f; i++)
             {
                 var delta = path.Points[i] - path.Points[i - 1];
@@ -59,7 +61,7 @@ namespace Game.Tests
         {
             var data = JsonUtility.FromJson<NavTripsData>(Resources.Load<TextAsset>("Nav/cargo_trips.authored").text);
             foreach (var (id, yaw) in new[] { ("dw669-palety", 67.2f), ("jezewo-materialy", 208.4f),
-                ("jezewo-powrot", 188.6f), ("etap2-tam", 157.7f), ("etap2-powrot", 78.9f) })
+                ("jezewo-powrot", 188.6f), ("etap2-tam", 337.7f), ("etap2-powrot", 78.9f) })
             {
                 var job = data.Find(id);
                 Assert.IsTrue(job.AtPickup(job.tiles[0], job.startX, job.startY), id);
