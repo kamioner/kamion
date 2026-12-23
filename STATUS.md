@@ -9619,3 +9619,6 @@ Lider: przebudować dw669-wiadukt z prywatnym TEMP (weryfikacja terrain_walls 24
 
 - GOTOWE (mistral-gps-lekko-lewo-s25): fix ADR 1078 w RoutePlanner.cs, 12 nowych testów zielonych, nav-runner 231/232 (1 pre-existing), controls 25/25, GIS 77/77, test-offline.ps1 uruchomiony (logi w artifacts). Dump przed/po + manewry_diff.md + WYNIKI.md w artifacts/mistral-gps-lekko-lewo-s25/ (worktree + główne artifacts). Brak zmian ProjectSettings/Packages/asmdef/HANDOVER/Data.
 - Lider: git merge --no-ff mistral-gps-lekko-lewo-s25 (commity 20bc1c12ba + 5a747ab0a6); raport artifacts/mistral-gps-lekko-lewo-s25/WYNIKI.md.
+
+## codex-szersze-drogi-s25 — pomiar
+HEAD = main 9f7579dc. 642 rekordy, 6058,781 m odcinków z minimum <3,25. Najwięcej dw669-wiadukt i dw669-bacieczki. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-szersze-drogi-s25
