@@ -223,7 +223,17 @@ namespace Game.UI.Navigation
 
             d.Begin();
             if (m_Under != null) d.DrawUnderlay(xf.Matrix(), m_Zoom * d.Scale);
-            if (route)
+            if (m_Nav.ReverseStart is Vector2 start)
+            {
+                // WORKING_VALUE: last 25 m show the desired heading, not a path across the yard.
+                float yaw = m_Nav.ReverseHeadingDeg * Mathf.Deg2Rad;
+                Vector2 a = xf.ToScreen(start - 25f * new Vector2(Mathf.Sin(yaw), Mathf.Cos(yaw)));
+                Vector2 b = xf.ToScreen(start);
+                d.Line(a.x, a.y, b.x, b.y, 13f, pal.RouteCasing, false);
+                d.Line(a.x, a.y, b.x, b.y, 9f, pal.Route, false);
+                NavDraw.Flag(d, b.x, b.y, 30f, terrain.Arrow, P.TellRed);
+            }
+            else if (route)
             {
                 Vector2 from = g.Segment >= 1 ? Vector2.Lerp(path.Points[g.Segment - 1], path.Points[g.Segment],
                     SegT(path, g.Segment, g.RouteS)) : path.Points[0];
@@ -281,7 +291,7 @@ namespace Game.UI.Navigation
             if (m_Nav.DeliveryDock.HasValue || g.Arrived)
             {
                 NavDraw.ManeuverIcon(d, 54f, BannerH * 0.5f, 84f, Maneuver.Arrive, 0f, pal.BoxText, pal.Box);
-                d.Text(m_Nav.DeliveryDock.HasValue ? NavText.DockTarget : NavText.Arrived, 104f, 62f, 23f, pal.BoxText);
+                d.Text(m_Nav.ReverseStart.HasValue ? NavText.ReverseStart : m_Nav.DeliveryDock.HasValue ? NavText.DockTarget : NavText.Arrived, 104f, 62f, 23f, pal.BoxText);
                 return;
             }
             if (!g.OnRoute || g.Next < 0)
