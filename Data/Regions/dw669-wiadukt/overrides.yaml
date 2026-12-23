@@ -95,3 +95,14 @@ overrides:
     reason: "WORKING_VALUE. Zjazd przez południowo-zachodnią krawędź drogi przy paletach, collision_curb Low i ortofoto GUGiK 2024."
     confidence: medium
     verify: "Próg do 2 cm na śladzie kół zestawu."
+  - id: dw669-palety-plac
+    kind: paved_area
+    material: yard_asphalt
+    join_road: true
+    keep_clear: true
+    parking: false
+    polygon_epsg2180: [[775544, 589598], [775546, 589612], [775563, 589616],
+                       [775570, 589608], [775564, 589594], [775556, 589592]]
+    reason: "GUGiK 2024. Utwardzony plac na SW od zakrętu, w High trawa. Zasięg pasa manewru WORKING_VALUE."
+    confidence: medium
+    verify: "Przejazd wzdłuż hali bez przeszkód i uskoku na połączeniu z drogą."

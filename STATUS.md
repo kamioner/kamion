@@ -9635,3 +9635,6 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 Etap2-tam, prywatny High po utwardzeniu, PlayMode 3/3 na wstecznym z 15 m. Obejrzane clear i overcast przed i po.
 Następny krok: pwsh artifacts/codex-latwe-rampy-s25/import.ps1 tykocin before
+
+Oględziny 6 PNG przed na pozostałych placach. Dodano utwardzenie przy paletach. Wznowienie przez NavStreamFollower wyszukuje definicję po ID i sprawdza kafle i ładunek, bez porównania pozycji doku.
+Następny krok: Get-Content scripts/yard_s25.py
