@@ -9701,3 +9701,6 @@ Następny krok: git diff --check ae704b3deb6f
 
 codex-b163-s25 — Porządek na końcu pliku regresji ustawień
 Następny krok: git diff --check ae704b3deb6f
+
+codex-przenies-galezie-s25 — 11 źródeł, 9 z kodem lub testami. 145/145 EditMode, 5 OK + 4 skipped PlayMode, GIS 96 + 91 OK. Parser v4 FAIL również na bazie. Library w Koszu, dowody w artifacts/codex-przenies-galezie-s25.
+Następny krok: git diff --stat ae704b3deb6f..codex-przenies-galezie-s25
