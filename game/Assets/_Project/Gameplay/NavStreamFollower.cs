@@ -67,6 +67,9 @@ namespace Game.Gameplay
         // Always compare to the scan origin so small steps cannot accumulate into a departure.
         const float OfferPositionToleranceM = 0.02f;
         const float OfferHeadingToleranceDeg = 0.1f;
+        readonly List<NavTripData> m_OfferCandidates = new List<NavTripData>();
+        double m_OfferAnchorX, m_OfferAnchorY;
+        string m_OfferTrailer;
         Vector2 m_OfferStart;
         string m_OfferRegion, m_OfferPreset;
         float m_OfferHeading;
@@ -411,7 +414,8 @@ namespace Game.Gameplay
             try
             {
                 EnsureDispatch();
-                Offers.Begin(CoupledTrailerId());
+                m_OfferTrailer = CoupledTrailerId();
+                Offers.Begin(m_OfferTrailer);
             }
             catch (System.Exception ex)
             {
@@ -420,11 +424,13 @@ namespace Game.Gameplay
                 return;
             }
             var eligible = new List<NavTripData>();
+            m_OfferAnchorX = anchorX;
+            m_OfferAnchorY = anchorY;
             nav.OfferX = anchorX + nav.Position.x;
             nav.OfferY = anchorY + nav.Position.y;
             nav.CargoOfferStatus = m_Jobs?.QualifyOffers(built,
                 nav.HasPosition, m_OfferRegion, nav.OfferX, nav.OfferY,
-                m_OfferPreset, eligible) ?? NavText.CargoAbsent;
+                m_OfferPreset, eligible, m_OfferCandidates) ?? NavText.CargoAbsent;
             m_OfferStart = nav.Position;
             m_OfferHeading = nav.HeadingDeg;
             m_OfferLimits = nav.CurrentTruckLimits();
@@ -450,7 +456,10 @@ namespace Game.Gameplay
             CoupledPreset() == m_OfferPreset &&
             (nav.Position - m_OfferStart).sqrMagnitude <= OfferPositionToleranceM * OfferPositionToleranceM &&
             Mathf.Abs(Mathf.DeltaAngle(m_OfferHeading, nav.HeadingDeg)) <= OfferHeadingToleranceDeg &&
-            nav.CurrentTruckLimits().SameAs(m_OfferLimits);
+            nav.CurrentTruckLimits().SameAs(m_OfferLimits) && CoupledTrailerId() == m_OfferTrailer &&
+            NavTripsData.SamePickupAvailability(m_OfferCandidates, m_OfferRegion,
+                m_OfferAnchorX + m_OfferStart.x, m_OfferAnchorY + m_OfferStart.y,
+                m_OfferAnchorX + nav.Position.x, m_OfferAnchorY + nav.Position.y);
 
         void StepChoices()
         {

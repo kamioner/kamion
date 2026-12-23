@@ -83,15 +83,18 @@ namespace Game.UI.Navigation
         }
 
         public string QualifyOffers(Func<string, bool> built, bool positioned, string region,
-            double x, double y, string preset, List<NavTripData> eligible)
+            double x, double y, string preset, List<NavTripData> eligible, List<NavTripData> candidates = null)
         {
             eligible.Clear();
+            candidates?.Clear();
             bool packaged = false, atPickup = false;
             foreach (var job in trips ?? Array.Empty<NavTripData>())
             {
                 if (job?.tiles == null || job.tiles.Length == 0 || !DeliveryAvailable(job, job.tiles[0], built) ||
                     !job.ValidJoins() || !job.ValidDeliveryTerms()) continue;
                 packaged = true;
+                if (job.tiles[0] == region && CanLoadOfferPreset(preset, job.cargoPreset))
+                    candidates?.Add(job);
                 if (!positioned || !job.AtPickup(region, x, y)) continue;
                 atPickup = true;
                 if (CanLoadOfferPreset(preset, job.cargoPreset)) eligible.Add(job);
@@ -103,6 +106,14 @@ namespace Game.UI.Navigation
         }
 
         /// <summary>Coupled standard trailers (Empty/Cargo24t/Gross40t) can be loaded/reloaded at pickup for loadable offers.</summary>
+        public static bool SamePickupAvailability(List<NavTripData> candidates, string region,
+            double startX, double startY, double x, double y)
+        {
+            foreach (var job in candidates)
+                if (job.AtPickup(region, startX, startY) != job.AtPickup(region, x, y)) return false;
+            return true;
+        }
+
         public static bool CanLoadOfferPreset(string currentPreset, string requiredPreset) =>
             !string.IsNullOrEmpty(currentPreset) &&
             (currentPreset == requiredPreset ||

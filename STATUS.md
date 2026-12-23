@@ -9677,3 +9677,6 @@ Następny krok: dotnet test tools/nav-runner/Tests
 
 codex-b157fix-s25 — Rozróżnienie szwów A-B-A, NavTrip 29/29, pełny nav 261/262 (parser v4)
 Następny krok: dotnet test tools/nav-runner/Tests --filter FullyQualifiedName~Offer
+
+codex-b156fix-s25 — Granica odbioru dostępnych ofert i identyfikacja naczepy, 49/49
+Następny krok: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Streaming
