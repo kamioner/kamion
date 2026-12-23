@@ -9666,3 +9666,6 @@ Następny krok lidera po integracji: git branch --merged main --list 'tile-podla
 ### codex-przeglad-dnia-s25
 Odtworzono blokadę przy limicie 3 kafli. Decide zwraca 0 zamiast 1.
 Następnie uruchom git diff -- game/Assets/_Project/World/Runtime/Streaming/StreamingPolicy.cs
+
+Wznowienie może zwolnić kafel pobrany na zapas. 5/5 testów logiki C# poza Unity przeszło.
+Następnie uruchom pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-przeglad-dnia-s25

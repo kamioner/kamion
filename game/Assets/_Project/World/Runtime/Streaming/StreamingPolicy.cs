@@ -176,7 +176,7 @@ namespace Game.World.Streaming
         public void SetScenery(int tile, bool optional = true) => m_Scenery[tile] = optional;
 
         bool Optional(int tile) => m_Scenery[tile] && tile != Current && tile != Pinned
-            && Axles?.IsProtected(tile) != true;
+            && !ResumeTiles[tile] && Axles?.IsProtected(tile) != true;
         readonly bool[] m_Unavailable;  // tile scene not in this build: never wanted (its seam stays closed)
         readonly int[] m_Order;         // candidate indices sorted by score
 
@@ -395,7 +395,7 @@ namespace Game.World.Streaming
             if (tile < 0 || tile >= m_State.Length) return false;
             if (m_Layer[tile] == (byte)StreamLayer.Lane) return true;
             if (tile == Current || tile == Pinned) return true;
-            if (Axles?.IsProtected(tile) == true) return true;
+            if (ResumeTiles[tile] || Axles?.IsProtected(tile) == true) return true;
             // Scene tiles keep ADR 0235 eviction: a wanted scenery neighbour may still yield.
             return AnyKtlConfigured() && EdgeNeighborOfCurrent(tile, Current) && m_Wanted[tile];
         }
@@ -541,11 +541,15 @@ namespace Game.World.Streaming
                     return count;
                 }
             // 3. Evict details first, then view, then unwanted tiles in the hysteresis band. Never the driving lane.
+            // A stationary spawn can keep every slot wanted until resume times out.
+            // Let prefetch yield to the saved rig, one completed unload at a time.
+            bool restoring = ResumeTiles[best];
+            if (restoring && CountState(TileState.Unloading) != 0) return count;
             int evict = -1;
             for (int i = 0; i < n; i++)
             {
                 if (i == cur || i == Pinned || IsLane(i)) continue;
-                if (m_Wanted[i] && LayerOf(i) != StreamLayer.Detail) continue;
+                if (!restoring && m_Wanted[i] && LayerOf(i) != StreamLayer.Detail) continue;
                 if (m_State[i] != TileState.Ready) continue;
                 if (evict < 0 || BetterEvict(i, evict)) evict = i;
             }
