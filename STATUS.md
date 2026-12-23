@@ -9680,3 +9680,6 @@ Następny krok: dotnet test tools/nav-runner/Tests --filter FullyQualifiedName~O
 
 codex-b156fix-s25 — Granica odbioru dostępnych ofert i identyfikacja naczepy, 49/49
 Następny krok: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Streaming
+
+codex-b158fix-s25 — Popraw GUID 33 na 32 znaki, Unity EditMode 145/145
+Następny krok: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter WorldStreamingPlayModeTests
