@@ -224,3 +224,9 @@ W izolowanym projekcie odbiorowym odtwórz `Data/raw/derived/<kafel>` i `Data/Re
 ## Odbiór po rundzie 46 (20.12.2026)
 
 Runda 46 nie dodała paczek. Dla kafla z kilkoma dostawami przejdź przez junction `artifacts/produkty-podlasie/<kafel>` na F i sprawdź pole `commit` w wybranym manifeście. Jeśli odbierasz konkretną rewizję, a manifest w katalogu głównym wskazuje inną, sprawdź `revisions`. Przy braku zgodnej paczki wstrzymaj import. Status `exit=0` zadania nie potwierdza scalenia ani dostępności produktów.
+
+## Odbiór 068-116 po rundzie 47
+
+Przez junction `artifacts/produkty-podlasie/podlaskie-068-116` otwórz `manifest.json` na F. Wymagany commit to `bc057bcf3921899522368e3597b33892c4661491`, a SHA-256 manifestu to `747E9CAEEDAAECB0E665B32493DC4E343F7ADB7C494C50BBF5FD74A0F1616488`. Dla każdego wpisu w `files` licz `path` od korzenia paczki i sprawdź `bytes` oraz `sha256`. Przy rozbieżności wstrzymaj import.
+
+W izolowanym projekcie odbiorowym odtwórz prywatne `Data/raw/derived/podlaskie-068-116` i `Data/Regions/podlaskie-068-116/generated`. Według `generated/world_manifest.json` zaimportuj 130 GLB z `world`. Model z `props` jest pomocniczy. Trasę KRTG pobierz z `evidence/podlaskie-068-116_route.bytes`. Wejścia etapu stage są w `artifacts/tile-podlaskie-068-116-s25/cache`, dodatkowe pliki w `Data/raw`. Przed aktywacją sprawdź warunki z karty 440 w raporcie źródłowym kafla.
