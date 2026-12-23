@@ -29,7 +29,7 @@ namespace Game.UI.Navigation
         public const string AlreadyThere = "Jesteś już w tym miejscu";
         public const string DockApproach = "Jedź do rampy";
         public const string ConfirmUnload = "Potwierdź rozładunek";
-        public const string ReverseTrailer = "Ustaw naczepę tyłem do rampy.";
+        public const string ReverseTrailer = "Zawróć i cofnij naczepę do rampy.";
         public const string FitTrailer = "Naczepa wystaje poza pole. Ustaw ją w całości w polu.";
         public const string StopRig = "Zatrzymaj ciągnik i naczepę.";
         public const string ApplyBrake = "Włącz hamulec postojowy.";
