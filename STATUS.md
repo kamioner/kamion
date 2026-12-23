@@ -9562,3 +9562,6 @@ Plac S25. PlayMode Cargo24t 3/3 Fits(0), od płotu ≥0,624 m, od hali ≥0,436 
 Plac S25. Finalna prywatna budowa 5480,4 s, High clear/overcast po 2 PNG. PlayMode 3/3 i przegląd 5 doków, przed-po.png. Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 
 Plac S25. Budżety końcowe 77/77. Dwa testy styku mesh/collider 2/2. Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_yard_s25.py tests/gis/test_depot_yard.py
+
+Plac S25. Finalne 94/94 GIS, PlayMode 3/3. Dowody przed-po.png i WYNIKI.md. Weryfikacja ręczna i j:n5882095986 przed publikacją.
+Następny krok: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-plac-magazynu-s25/WYNIKI.md'
