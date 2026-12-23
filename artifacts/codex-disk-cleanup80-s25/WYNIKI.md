@@ -154,3 +154,6 @@ Wolne przed pomiarem w GB dziesiętnych — C 80,836 / D 82,737 / E 75,500. Rozm
 - 1.5572 GB — E:\kamion-wt\codex-ktl-q14-knyszyn-s25\artifacts\iso\game\Library
 - 0.581 GB — C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a1e9a7a0a869fb425\game\Library
 
+- Usunięto przez rmwt.ps1 po dry run i is-ancestor main — D:\kamion-wt\codex-licencje-build13-s25, 6303526180 B.
+- Usunięto przez rmwt.ps1 po dry run i is-ancestor main — D:\kamion-wt\helium-przeglad-szersze-drogi-s25, 6300965700 B.
+Gałęzie zachowane. Lokalny STATUS z helium skopiowany obok raportu lidera jako helium-przeglad-szersze-drogi-s25-STATUS.md.
