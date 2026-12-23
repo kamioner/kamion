@@ -1,0 +1,43 @@
+{
+  "file": "STATUS.md",
+  "blocks": [
+    {
+      "start_line": 8509,
+      "mid_line": 8586,
+      "end_line": 8595,
+      "label_start": "<<<<<<< HEAD",
+      "label_end": ">>>>>>> codex-g55-b3112-s25",
+      "side_a_lines": 76,
+      "side_b_lines": 8,
+      "resolved_lines": 83,
+      "unique_lines_before": 66,
+      "unique_lines_after": 66,
+      "missing_unique_lines": [],
+      "duplicates_collapsed": [
+        {
+          "line": "Dalej: cmd /c C:\\Users\\matma\\Documents\\Claude\\kamion\\scripts\\cli-jobs\\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py",
+          "count_before": 2,
+          "count_after": 1
+        }
+      ],
+      "blank_collapses": 0
+    },
+    {
+      "start_line": 9308,
+      "mid_line": 9311,
+      "end_line": 9320,
+      "label_start": "<<<<<<< HEAD",
+      "label_end": ">>>>>>> codex-ktl-q9-16-s25",
+      "side_a_lines": 2,
+      "side_b_lines": 8,
+      "resolved_lines": 10,
+      "unique_lines_before": 9,
+      "unique_lines_after": 9,
+      "missing_unique_lines": [],
+      "duplicates_collapsed": [],
+      "blank_collapses": 0
+    }
+  ],
+  "ok": true,
+  "global_lost_unique_lines": []
+}

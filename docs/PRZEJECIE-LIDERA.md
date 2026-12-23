@@ -32,13 +32,17 @@ Dla nowej sesji (dowolny model lub konto). Sekcja „Stan teraz” jest aktualiz
 - Python, worldgen i pytest tylko przez `scripts/cli-jobs/wgpy.cmd`. Unity tylko pod slotem heavy (`artifacts/locks/heavy-slots`).
 - Konto Codex: `artifacts/lead-s25/codex-home.txt` (teraz ula.chrzwska, `C:\Users\matma\.codex`). Test po awarii: `codex exec -m gpt-6.2-sol --skip-git-repo-check "ok"`. Logowanie robi właściciel.
 
-## Stan teraz (23.12.2026, 07:20)
+## Stan teraz (23.12.2026, 08:22)
+**Codex stoi: limit wydatków na obu kontach.** Przerwane, do wznowienia przez dopisanie do queue.txt: codex-wyplata-player-s25, codex-main-unity2-s25, codex-start-kursu-s25, codex-ktl-profile-drog-s25, codex-ktl-q16-zimny-start-s25. Ich worktree zostawić. Działa tylko Mistral, Helium ma 2% do 26.12.
+
 **Cel najbliższy: pełny kurs do wypłaty w playerze Win64.**
 - Pierwsza wypłata 246 PLN była w PlayMode, od zapisu na ostatnim kaflu, sterownikiem testowym. Player: jeszcze nie.
 - `codex-wyplata-player-s25` (działa): start DW678-06 poza placem odbioru; przy `-route_s 1148` ofertę da się przyjąć, ale zestaw stoi tyłem do trasy i nawrót utknął. Używa starszego kafla wiaduktu, bez nowego placu.
 - `codex-oferty-przebudowa-s25` (działa): przebudowa kafli 5 tras ze znakami, limitem 80 na S8 i 25 poprawkami budynków. Jeroniki i Paderewskiego dobre, Bacieczki wstrzymane (2 nowe lane_blind_end), wiadukt na końcu z placem.
 - `codex-main-unity2-s25` (działa): kontrola main po nocnych scaleniach; także strzałki pasów niezgodne z GPS na ul. Maczka.
 - `codex-ktl-profile-drog-s25` (czeka na wyplata-player): 3647 z 3684 kafli KTL z drogami ma asfalt miejscami pod terenem; wybór naprawy u źródła. Pełny eksport tylko za zgodą lidera.
+
+- Dodane 23.12 rano, wszystkie w merge-skip (przegląd i scalenie ręczne): codex-start-kursu, codex-ktl-q16-zimny-start, helium-starty-ofert, helium-strzalki-pasow, helium-ktl-092-092, mistral-limity-tras, mistral-gis-11, mistral-status-znaczniki.
 
 **Do zrobienia przez lidera**
 1. Publikacja 5 kafli: `pwsh artifacts/lead-s25/publikuj13.ps1 -Tiles "bialystok-industrial-c,bialystok-kleeberga,bialystok-porosly,bialystok-starosielce-zachod,dw669-bacieczki" -Go`, dopiero gdy nie działa żaden build_world ani import; w tle, trwa kilka minut. Porosły i Starosielce-Zachód razem. Jeśli oferty-przebudowa da nowszy kafel, użyj nowszego. Potem commit `Data/Regions/<kafel>/generated`. 8 z 13 jest już opublikowanych.
