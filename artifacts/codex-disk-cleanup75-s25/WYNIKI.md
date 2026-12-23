@@ -81,3 +81,13 @@ Suma długości plików bez punktów ponownej analizy. Aliasy liczone na dysku d
 ## Usunięte worktree
 - 6,305 GB  D:\kamion-wt\codex-znaki-pobocze-s25
 - 6,300 GB  REPO\.claude\worktrees\helium-doki-sciana-s25
+## Katalogi bez rejestracji i cache
+Nie usunięto żadnej sieroty. codex-game-triage126-s25 ma niescaloną gałąź i pliki projektu. tile-bialystok-dojlidy-gorne-s25 jest chroniony.
+Po rmwt i git worktree prune zachowano gałęzie. Pliki przebudowa.txt, tiles.tsv, WYNIKI.md i zmiany.txt z D: zabezpieczono w podkatalogu codex-znaki-pobocze-s25 przy raporcie centralnym.
+Automatyczna kontrola odrzuciła usuwanie cache Unity i pytest zarówno katalogami, jak i plikami (blocked by policy, bez szczegółów). Bez zmian w pozostałych cache. Brak kwalifikujących się __pycache__, Temp i obj w skanie. uv cache prune nie znalazł zbędnych wpisów. Brak cli-try*.log powyżej 50 MB w skanie artefaktów.
+D:/kamion-archive i D:/kamion-backup nie znaleziono. Wykluczenia obejmują listy lidera, status started i wskazane projekty. Brak zmian gry, bez Unity, visual-qa i testów GIS.
+## Do decyzji lidera
+1. Sprawdzić lokalne zmiany w scalonych codex-plac-magazynu-s25 (nieśledzone .meta) oraz codex-petla-odbior3-s25 (zmiany JSON i .meta). Rozmiary przed, obejmują Library.
+- 24,759 GB  E:\kamion-wt\codex-petla-odbior3-s25
+- 16,739 GB  D:\kamion-wt\codex-plac-magazynu-s25
+2. Sprawdzić możliwość czyszczenia Library poza PackageCache w zakończonych projektach oraz retencję artefaktów codex-kafle-przebudowa12-s25. Zachować produkty do odbioru.
