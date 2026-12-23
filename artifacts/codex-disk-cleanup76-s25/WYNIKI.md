@@ -88,3 +88,9 @@ Stan przed od 10:54 czasu lokalnego. GB dziesiętne, rozmiary logiczne. Pominię
 Gałęzie zachowano. Dowody z dwóch zleceń porównano z artifacts, z mistral-status-znaczniki-s25 skopiowano do zabezpieczone/ w katalogu raportu i porównano SHA-256. Dla kopii zasobów sprawdzono nazwy i długości.
 ## Osierocone katalogi
 Nie usunięto żadnego. codex-game-triage126-s25 ma exit=0, lecz nie jest przodkiem main. tile-bialystok-dojlidy-gorne-s25 chroniony. grok-odczyt, grok-przeglad-tekstury-s25 i mistral-gps-lekko-lewo-s25 są zarejestrowane bez gałęzi.
+## Cache
+- Usunięto D:\kamion-wt\codex-start-kursu-s25\game\Library — 2927630980 B
+- Usunięto D:\kamion-wt\codex-start-kursu-s25\.pytest_cache — 7158 B
+- Usunięto E:\kamion-wt\codex-petla-odbior3-s25\game\Library — 1451405803 B
+- uv cache prune (kod 0) — Pruning cache at: C:\Users\matma\AppData\Local\uv\cache No unused entries found
+Brak cli-try*.log powyżej 50 MB w skanie. Brak osobnych Temp, obj lub __pycache__ do usunięcia w dwóch pozostawionych kandydatach. Zachowano lokalne zmiany .meta w obu oraz JSON w codex-petla-odbior3-s25.
