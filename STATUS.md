@@ -9566,3 +9566,5 @@ Build Win64 High c2286ad35527, 0 błędów i 9 ostrzeżeń. Sonda tylko w lokaln
 Dalej pod slotem heavy: & ./artifacts/codex-wyplata-player-s25/run-player.ps1 p1 profil1
 p1 poza placem. p2–4 postój. p5 start -route_s 1148, nawrót po terenie, Driving 3/6 DW678-03 po 593 s, kopia half.
 Dalej pod slotem heavy: & ./artifacts/codex-wyplata-player-s25/run-player.ps1 p6 profilp5 etap2-powrot dw678-03 clear 0
+p6 ten sam profil 3/6 → 6/6, Driving, postój (94,96; -284,02), p7 bez ruszenia. Zapis arrival.
+Dalej pod slotem heavy: & ./artifacts/codex-wyplata-player-s25/run-player.ps1 p8 resume etap2-powrot dw678-03 clear 0
