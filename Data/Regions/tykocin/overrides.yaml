@@ -412,3 +412,13 @@ overrides:
     near_en: [715.57, -217.47]
     exclude: true
     reason: "Parking stalls along the approach, local ortho_0p25m.tif (WORKING_VALUE)"
+  - id: tykocin-jezewo-materialy-plac
+    kind: paved_area
+    material: yard_asphalt
+    join_road: true
+    keep_clear: true
+    parking: false
+    polygon_epsg2180: [[751330, 599640], [751357, 599635], [751358, 599641], [751331, 599646]]
+    reason: "WORKING_VALUE. Pas cofania przy hali po śladzie utwardzonego placu na ortofoto GUGiK 2024."
+    confidence: medium
+    verify: "Bez zaparkowanych pojazdów w obrysie jezewo-materialy."

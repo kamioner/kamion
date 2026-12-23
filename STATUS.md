@@ -9626,3 +9626,6 @@ Następny krok: Get-Content Data/Regions/dw678-06/overrides.yaml
 
 etap2-tam 2,5 m na wschód bez obrotu, zjazd wzdłuż hali. Slot oferty zajęty, najpierw osobny kafel.
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-latwe-rampy-s25
+
+Prywatny dw678-06 gotowy (964 s, 64 GLB, 7 lane_blind_end jak przed). PBR lokalnie. Pozostałe źródła zmienione, wskazówka GPS 45 → 49 m. Oferta nadal ma slot heavy.
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool unity -Owner codex-latwe-rampy-s25
