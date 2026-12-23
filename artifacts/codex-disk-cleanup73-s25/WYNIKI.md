@@ -86,3 +86,9 @@ Błędy odczytu: 2. Duże logi: 0.
 ## Pozostałości
 - 4959669390 B E:\kamion-wt\codex-dziury-naprawa-s25 • usunięto katalog bez .git i bez linków oraz jego alias. exit=0, wynik 08c63ef904 w main (cf15b299dc). Kopia QA poza Library i _Generated w lokalne/codex-dziury-naprawa-s25 • 202 plików, SHA-256.
 - Zachowano codex-game-triage126-s25 (483346342 B, niescalony) i chroniony tile-bialystok-dojlidy-gorne-s25.
+## Usunięte cache • bajty
+- 16997 C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\helium-znaki-miejsca-s25\.pytest_cache
+- 10785 C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\helium-znaki-naprawa-s25\.pytest_cache
+- 17076 C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\mistral-znaki-poprawki-s25\.pytest_cache
+- 7158 E:\kamion-wt\codex-ktl-q13-player-s25\.pytest_cache
+uv cache prune • Cache is currently in-use, waiting for other uv processes to finish (use `--force` to override) Pruning cache at: C:\Users\matma\AppData\Local\uv\cache No unused entries found
