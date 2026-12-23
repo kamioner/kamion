@@ -9606,3 +9606,4 @@ S25 p30 zlecenie tam, zapis w dw678-03 3/6, 5077 m. Dalej: & ./artifacts/codex-w
 S25 p31: trafienie Closure_19_secondary. Poprawka obu końców krawędzi i HUD placu. EditMode 3/3. Dalej: & ./artifacts/codex-wyplata-player-s25/import.ps1 4 4
 DW678-04 po imporcie zawiera oba klucze w556063115. Podpowiedź dla przeciwnego kierunku precyzuje nawrót i cofanie. Dalej: pwsh scripts/build-windows.ps1 -RegionsFile Data/build_regions.etap2-trasa.json
 S25 p32 po poprawce przekroczono ostatnią granicę. p34 potwierdzenie rozładunku 246 → 497 PLN, p35 restart 497. Dalej: & ./artifacts/codex-wyplata-player-s25/latest.ps1 p36 profile36 etap2-tam dw678-03 clear 0
+p38/p40/p41 powrót i restart potwierdzone. p36/p37 od połowy tam do 497. Kontakt z zaporą przy zapisie na szwie. Sonda zachowana w dowodach. Dalej: git merge --no-edit main
