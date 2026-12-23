@@ -112,3 +112,50 @@ Pomiar przed od 17:35. GB dziesiętne, rozmiary logiczne bez przechodzenia przez
 ## STATUS
 Pomiar i próba -DryRun zakończone. Następnie pwsh scripts/cli-jobs/rmwt.ps1 -Names mistral-gps-lekko-lewo-s25 po ponownej kontroli.
 Usunięto przez rmwt.ps1 mistral-gps-lekko-lewo-s25 (C, 6 312 500 379 B, exit=0, czysty, HEAD 36aa0e28fc i gałąź w main). Gałąź zachowana. Jedyny sierota codex-game-triage126-s25 (483 346 342 B) ma niescaloną gałąź i exit=0, pozostawiony. Następnie uv cache prune.
+## Wyczyszczone cache (bajty)
+Zachowano PackageCache z plikami .meta. Pominięto aktywne procesy i chronione katalogi. uv cache prune bez zbędnych wpisów. Brak cli-try*.log powyżej 50 MB. Następnie Get-PSDrive C,D,E.
+- 7425 · C:\kamion-wt\codex-ktl-profile-drog-s25\.pytest_cache
+- 9890 · .\.claude\worktrees\helium-ktl-092-092-s25\.pytest_cache
+- 7158 · .\.claude\worktrees\mistral-domy-na-drodze-s25\.pytest_cache
+- 7158 · .\.claude\worktrees\mistral-limity-tras-s25\.pytest_cache
+- 7158 · .\.claude\worktrees\mistral-place-odbioru-s25\.pytest_cache
+- 5644 · .\.claude\worktrees\mistral-start-kursu-przeglad-s25\.pytest_cache
+- 7158 · E:\kamion-wt\codex-ktl-q16-zimny-start-s25\.pytest_cache
+- 1009101272 · C:\kamion-wt\codex-ktl-profile-drog-s25\artifacts\iso\game\Library\Artifacts
+- 289842564 · C:\kamion-wt\codex-ktl-profile-drog-s25\artifacts\iso\game\Library\Bee
+- 25848864 · C:\kamion-wt\codex-ktl-profile-drog-s25\artifacts\iso\game\Library\ShaderCache
+- 175801127 · C:\kamion-wt\codex-ktl-profile-drog-s25\artifacts\iso\game\Library\BurstCache
+- 35482752 · C:\kamion-wt\codex-ktl-profile-drog-s25\artifacts\iso\game\Library\ScriptAssemblies
+- 462749073 · C:\kamion-wt\codex-ktl-profile-drog-s25\artifacts\iso\game\Library\PlayerDataCache
+- 0 · C:\kamion-wt\codex-ktl-profile-drog-s25\artifacts\iso\game\Library\TempArtifacts
+- 2810324 · C:\kamion-wt\codex-ktl-profile-drog-s25\artifacts\iso\game\Library\SplashScreenCache
+- 1011547112 · D:\kamion-wt\codex-ktl-q15-ladowanie-s25\artifacts\iso\game\Library\Artifacts
+- 286451203 · D:\kamion-wt\codex-ktl-q15-ladowanie-s25\artifacts\iso\game\Library\Bee
+- 25850384 · D:\kamion-wt\codex-ktl-q15-ladowanie-s25\artifacts\iso\game\Library\ShaderCache
+- 183544112 · D:\kamion-wt\codex-ktl-q15-ladowanie-s25\artifacts\iso\game\Library\BurstCache
+- 35506612 · D:\kamion-wt\codex-ktl-q15-ladowanie-s25\artifacts\iso\game\Library\ScriptAssemblies
+- 463651039 · D:\kamion-wt\codex-ktl-q15-ladowanie-s25\artifacts\iso\game\Library\PlayerDataCache
+- 0 · D:\kamion-wt\codex-ktl-q15-ladowanie-s25\artifacts\iso\game\Library\TempArtifacts
+- 2810324 · D:\kamion-wt\codex-ktl-q15-ladowanie-s25\artifacts\iso\game\Library\SplashScreenCache
+- 1033541932 · D:\kamion-wt\codex-publikacja13-s25\artifacts\q\game\Library\Artifacts
+- 160492389 · D:\kamion-wt\codex-publikacja13-s25\artifacts\q\game\Library\Bee
+- 4145364 · D:\kamion-wt\codex-publikacja13-s25\artifacts\q\game\Library\ShaderCache
+- 105681001 · D:\kamion-wt\codex-publikacja13-s25\artifacts\q\game\Library\BurstCache
+- 35473196 · D:\kamion-wt\codex-publikacja13-s25\artifacts\q\game\Library\ScriptAssemblies
+- 0 · D:\kamion-wt\codex-publikacja13-s25\artifacts\q\game\Library\TempArtifacts
+- 1011322228 · E:\kamion-wt\codex-ktl-q14-knyszyn-s25\artifacts\iso\game\Library\Artifacts
+- 281472468 · E:\kamion-wt\codex-ktl-q14-knyszyn-s25\artifacts\iso\game\Library\Bee
+- 25850368 · E:\kamion-wt\codex-ktl-q14-knyszyn-s25\artifacts\iso\game\Library\ShaderCache
+- 176704227 · E:\kamion-wt\codex-ktl-q14-knyszyn-s25\artifacts\iso\game\Library\BurstCache
+- 31914488 · E:\kamion-wt\codex-ktl-q14-knyszyn-s25\artifacts\iso\game\Library\ScriptAssemblies
+- 463319005 · E:\kamion-wt\codex-ktl-q14-knyszyn-s25\artifacts\iso\game\Library\PlayerDataCache
+- 0 · E:\kamion-wt\codex-ktl-q14-knyszyn-s25\artifacts\iso\game\Library\TempArtifacts
+- 2810324 · E:\kamion-wt\codex-ktl-q14-knyszyn-s25\artifacts\iso\game\Library\SplashScreenCache
+- 1011182600 · E:\kamion-wt\codex-ktl-q16-zimny-start-s25\artifacts\iso\game\Library\Artifacts
+- 286748679 · E:\kamion-wt\codex-ktl-q16-zimny-start-s25\artifacts\iso\game\Library\Bee
+- 25819932 · E:\kamion-wt\codex-ktl-q16-zimny-start-s25\artifacts\iso\game\Library\ShaderCache
+- 178713204 · E:\kamion-wt\codex-ktl-q16-zimny-start-s25\artifacts\iso\game\Library\BurstCache
+- 35508640 · E:\kamion-wt\codex-ktl-q16-zimny-start-s25\artifacts\iso\game\Library\ScriptAssemblies
+- 470720828 · E:\kamion-wt\codex-ktl-q16-zimny-start-s25\artifacts\iso\game\Library\PlayerDataCache
+- 0 · E:\kamion-wt\codex-ktl-q16-zimny-start-s25\artifacts\iso\game\Library\TempArtifacts
+- 2810324 · E:\kamion-wt\codex-ktl-q16-zimny-start-s25\artifacts\iso\game\Library\SplashScreenCache
