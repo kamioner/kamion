@@ -434,6 +434,11 @@ def _place(pl, c, s, dn, code, src, codes, rep, net=None):
     kind, _h, w, ext = FU.side_surface_offset(c, side, s)
     off = float(c.hw_at(s)) + (S.KERB_TOP_W + S.SIGN_LATERAL if kind != RURAL else ext + 0.5)
     p = c.line.offset_point(s, -dn * off)
+    if hasattr(pl, "priority") and isinstance(code, list) and "A-7" in code:
+        site = pl.priority.find(pl, c, s, dn, src, advance=True)
+        if site is None:
+            return None
+        p, _, w, s = site
     if pl.near("sign", p, 1.5):
         rep["skipped_near_sign"] = rep.get("skipped_near_sign", 0) + 1
         return None
@@ -490,7 +495,7 @@ def advance_signs(pl, net, juncs, zone, rep, codes):
             arm = j.arms[arm_i]
             c = arm.chain
             trim = c.t_a if arm.end == "a" else c.t_b
-            d_sign = trim + 3.0                     # station of the junction sign (junction_signs.put)
+            d_sign = getattr(j, "priority_distances", {}).get(arm_i, trim + 3.0)
             ok = False
             why = "approach shorter than 150 m or no clear post"
             for extra in np.arange(lo, hi + 1e-6, 10.0):

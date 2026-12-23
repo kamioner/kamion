@@ -1031,6 +1031,13 @@ def junction_signs(pl, net, juncs, ctx_points, report, codes):
         off = S.KERB_TOP_W + S.SIGN_LATERAL if kind != RURAL else ext + 0.5
         p = arm.gutter(d, +1, extra=off if extra is None else extra)
         face = arm.direction(d)
+        if hasattr(pl, "priority") and plates[0] in ("A-7", "B-20"):
+            site = pl.priority.find(pl, c, s, -1 if arm.end == "a" else 1, src)
+            if site is None:
+                return
+            p, face, w, s = site
+            j.priority_distances = getattr(j, "priority_distances", {})
+            j.priority_distances[j.arms.index(arm)] = abs(s - arm.s(0))
         if pl.near("sign", p, 1.5):
             return
         z = None

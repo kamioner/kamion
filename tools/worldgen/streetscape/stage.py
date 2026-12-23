@@ -429,6 +429,11 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     pl = FU.Placer(zsurf, zground_col, surf=FU.SurfaceTop(w.buf.parts),
                    col=FU.SurfaceTop(w.buf.parts, collision=True), zvis=zground, road_surface=signal_road,
                    sidewalk_surface=sidewalk)
+    from .priority_sites import PrioritySites
+    road_triangles = [part.V[part.T, :2] for part in w.buf.parts
+                      if part.layer in ("road", "bridge") and part.mat.startswith("road_")]
+    roads = shapely.STRtree(shapely.polygons(np.concatenate(road_triangles)) if road_triangles else [])
+    pl.priority = PrioritySites(roads, w.junctions, w.gore_plan.islands, w.ctx["points"])
     codes, boards = set(), {}
     frep = {}
     attrs = {e["id"]: e["attrs"] for e in graph["edges"]}
@@ -504,6 +509,8 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     FU.clear_level_carriageways(pl, w.buf.parts, frep)
     pl.refit_moved_signal_masts()
     pl.refit_sign_clearance()
+    pl.priority.verify(pl.items)
+    frep["priority_dropped"] = pl.priority.dropped
     FU.lamp_rows(pl, w.buf.parts, pipeline.REGIONS / rid / "lamp_rows.json", frep)   # ADR 0133: authored rows
     CB.apply(pl, overrides, origin, frep)                        # ADR 0183: authored rows of chain posts
     frep["poles_reseated"] = pl.reseated

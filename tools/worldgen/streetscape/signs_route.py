@@ -257,7 +257,14 @@ def osm_signs(pl, net, src, origin, juncs, report, codes):
         kind, h, w, ext = FU.side_surface_offset(c, "R" if dn > 0 else "L", s)
         off = float(c.hw_at(s)) + (S.KERB_TOP_W + S.SIGN_LATERAL if kind != RURAL else ext + 0.5)
         p = c.line.offset_point(s, side_sgn * off)
-        if is_gw and _on_other_carriageway(net, c, p):
+        if hasattr(pl, "priority") and any(cd in ("A-7", "B-20") for cd in known):
+            site = pl.priority.find(pl, c, s, dn, f"osm:node/{nd['osm_node']}")
+            if site is None:
+                rep["skipped_carriageway"] += 1
+                continue
+            p, face, w, s = site
+            travel = -face
+        elif is_gw and _on_other_carriageway(net, c, p):
             rep["skipped_carriageway"] += 1
             continue
         # No second A-7 / B-20 within 25 m facing roughly the same approach (< 40 deg); opposite or

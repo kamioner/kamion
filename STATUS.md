@@ -9551,3 +9551,6 @@ Następny krok — git diff main codex-petla-odbior3-s25 -- Data/Regions/dw669-w
 
 ## codex-znaki-pobocze-s25 · baza źródeł i testów helium 41534f38d5 bez merge
 Dalej: rg 'osm_signs|junction_signs' tools/worldgen
+
+WIP: wspólny wybór pobocza w stage, trójkąty road/bridge, tarcze i wyspy, kontrola po korektach.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/priority_sites_s25.py
