@@ -9686,3 +9686,6 @@ Następny krok: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Fil
 
 codex-b175-s25 — PendingLoad.Retire już obsługuje zamknięcie, PlayMode 5 OK, 4 bez scen DK65
 Następny krok: pwsh scripts/test.ps1 -Platform EditMode -Filter FullMapEtaTests -BuildTarget Win64
+
+codex-b231-s25 — RefreshTripProgress już działa, FullMapEta 5/5, oceniono 6 PNG
+Następny krok: dotnet test tools/physics-runner/Tests --filter FullyQualifiedName~Rollback
