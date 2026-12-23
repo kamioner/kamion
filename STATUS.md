@@ -1,5 +1,11 @@
 ## mistral-grot-strzalki-s25 · P0-G1: grot strzałek P-8 przy long=True
 
+- Stan: fix + test zielone (113 passed), budżetowe zielone (0221=7, 0238=34, v31=21, hero_bridge=15), markings/junctions/fidelity zielone oprócz 2 PRE-EXISTING failure (test_report_not_stale — stale też na HEAD~1; test_qa_tools_0219 PRG — pada też na HEAD~1). Lista kafli: `artifacts/mistral-grot-strzalki-s25/kafle_do_przebudowy.tsv` (**83 kafle** z krawędziami >70 + skręt boczny). WYNIKI.md w `artifacts/mistral-grot-strzalki-s25/WYNIKI.md`.
+- W TOKU: `test_world_roads.py` (proces `python -m pytest -q tests/gis/test_world_roads.py`, ~2 h, fixture buduje świat na współdzielonej maszynie; CPU rośnie). Wynik dopiszę do WYNIKI.md sekcja 4.
+- NASTĘPNY KROK: `pwsh -NoProfile -Command "& 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_world_roads.py"` (czekać do końca, nawet 40+ min) i dopisać wynik; potem skopiować `artifacts/mistral-grot-strzalki-s25/` do głównego `C:\Users\matma\Documents\Claude\kamion\artifacts\mistral-grot-strzalki-s25\` i skończyć (nie pushować, nie scalać).
+
+## mistral-grot-strzalki-s25 · P0-G1: grot strzałek P-8 przy long=True
+
 - FIX w `tools/worldgen/roads/markings.py` `arrow_glyph()`: ramię skrętu zaczyna się teraz 0,2 m wewnątrz trzonu, a podstawa grotu 0,25 m wewnątrz ramienia (zasięg grotu i wymiary z rozporządzenia bez zmian) — unia daje zawsze JEDEN wielokąt; dodatkowo wypełniane ewentualne "oczko" unii (polygon_mark i tak tnie tylko exterior). Wynik: wszystkie 18 kombinacji x 2 długości = pojedynczy walidny Polygon z grotem (np. `['left'], long=True`: pole 0,669→1,360 m², gw 0,99→2,373 m). PNG przed/po + tabela: `artifacts/mistral-grot-strzalki-s25/arrows_{before,after}.{png,md}`.
 - Nowy test `tests/gis/test_grot_strzalki_s25.py`: **113 passed, 8 skipped** (wszystkie kombinacje skrętów x obie długości: jeden spójny wielokąt, grot boczny obecny, długość wprost = 5,00/7,50 m, symetria L/R, P-9 bez zmian). Kąt/długość ramienia (60°/45°, 1,1 m) = UNVERIFIED (brak źródła w rozporządzeniu).
 - NASTĘPNY KROK: testy w częściach — `test_markings_pl_standards.py`, `test_junctions_r4.py`, `test_world_roads.py`, `test_road_fidelity.py`, potem budżetowe `test_budget_0221.py`, `test_typology_0238.py`, `test_world_v31.py`, `test_hero_bridge.py`; potem lista kafli do przebudowy + WYNIKI.md.
