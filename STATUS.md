@@ -9656,3 +9656,6 @@ Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-la
 
 Wiadukt High 6/6. Przy bramie korekta toru zwiększyła najgorszy zapas z 1,337 do 1,636 m, maksimum przegubu 43,28°, próg 1 cm. Obejrzano oba stany w obu pogodach. Oferty wykonują QA Unity, bez aktywnego generatora.
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-latwe-rampy-s25
+
+Tykocin Gross40t 3/3, razem 12/12 High. Min. prześwit siatek 1,6355 m, maks. 43,28°, próg ok. 1 cm. Obejrzano komplet clear/overcast. Raport i dowody skopiowane. Przywrócono sondę, importer i ustawienia. Pozostało 15 nieśledzonych .meta.
+Lider przed integracją: Compare-Object (Get-Content artifacts/codex-latwe-rampy-s25/dw669-wiadukt-before.json -Raw | ConvertFrom-Json).cases (Get-Content artifacts/codex-latwe-rampy-s25/dw669-wiadukt-after.json -Raw | ConvertFrom-Json).cases -Property chain,kind,lane
