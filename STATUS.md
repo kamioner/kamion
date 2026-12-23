@@ -9650,3 +9650,4 @@ p38/p40/p41 powrót i restart potwierdzone. p36/p37 od połowy tam do 497. Konta
 - Lider: git merge --no-ff mistral-gps-lekko-lewo-s25 (commity 20bc1c12ba + 5a747ab0a6); raport artifacts/mistral-gps-lekko-lewo-s25/WYNIKI.md.
 
 S25 aktualizacja o start przy odbiorze. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-wyplata-player-s25
+S25 main 6d665b4375, p42–44 start domyślny bez route_s, 5063,7 m zapis, p43 rozładunek, restart. Dalej: & ./artifacts/codex-wyplata-player-s25/final-run.ps1 p45 profile42 etap2-tam dw669-wiadukt overcast 1
