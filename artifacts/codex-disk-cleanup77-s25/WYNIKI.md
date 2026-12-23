@@ -94,3 +94,8 @@ Wszystkie miały exit=0, potwierdzony is-ancestor main i sprawdzony plan DryRun.
 ## Katalogi bez rejestracji Git
 
 Usunięto 0 z 2. tile-bialystok-dojlidy-gorne-s25 jest chroniony. codex-game-triage126-s25 ma exit=0, niescaloną gałąź i lokalne pliki. Lider powinien porównać zawartość przed odbiorem. git worktree prune wykonano, ponowny dry-run bez wpisów.
+
+## Cache i logi
+
+Wraz z worktree usunięto trzy Library po 1 451 405 803 B oraz lokalne cache testów. W skanie nie znaleziono cli-try*.log powyżej 50 MB do spakowania. uv cache prune nie znalazł zbędnych wpisów. Kontrola wykonania zablokowała zbiorcze usuwanie pozostałych __pycache__ i .pytest_cache. Pozostawiono je.
+
