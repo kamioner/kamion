@@ -79,3 +79,6 @@ Rozmiary logiczne w bajtach bez punktów ponownej analizy. C zewnętrzne przez a
 - 625309668 E:\kamion-wt\codex-przeglad-szerokosci3-s25\artifacts\qa3\game\Library
 - 580964730 C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a1e9a7a0a869fb425\game\Library
 Błędy odczytu: 2. Duże logi: 0.
+## Usunięte worktree
+- 6647832879 B C:\kamion-wt\codex-zapis-kursu-unity-s25 • exit, is-ancestor main, DryRun, rmwt, kopie lokalnych zmian w lokalne/codex-zapis-kursu-unity-s25 (SHA-256).
+- 6296202076 B C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\mistral-stare-galezie-s25 • exit, is-ancestor main, DryRun, rmwt, kopie lokalnych zmian w lokalne/mistral-stare-galezie-s25 (SHA-256).
