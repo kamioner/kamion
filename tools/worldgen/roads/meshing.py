@@ -1596,6 +1596,7 @@ def build_patch(buf, net, j, coarse=False, stats=None):
             res = _repair_fill(poly, zb, ph, S.PATCH_COLLISION_SPACING_M if coarse else 2.5)
             if res is not None:
                 V, T = res
+                T = _drop_collinear_tris(V[:, :2], T)
                 buf.add(layer, mat, V, V[:, :2].copy(), T, footprint=(layer == "road" and not coarse), src=j.id,
                 UV1=None if coarse else _patch_uv1(net, j, V, poly))
                 if stats is not None:
@@ -1621,6 +1622,7 @@ def build_patch(buf, net, j, coarse=False, stats=None):
                 T = np.array(ear_clip(poly))
                 kind = "earclip"
             V = np.column_stack([poly, zb])
+        T = _drop_collinear_tris(V[:, :2], T)
         buf.add(layer, mat, V, V[:, :2].copy(), T, footprint=(layer == "road" and not coarse), src=j.id,
                 UV1=None if coarse else _patch_uv1(net, j, V, poly))
         if stats is not None:
@@ -1629,6 +1631,25 @@ def build_patch(buf, net, j, coarse=False, stats=None):
                 stats.setdefault("earclip_ids", []).append(j.id)
     # kerb corner strips
     build_corner_strips(buf, net, j, bnd, zb, coarse)
+
+
+COLLINEAR_2D_MIN_M = 1e-3    # WORKING_VALUE: 2 * area2D / longest_edge below 1 mm is a degenerate line triangle
+
+
+def _drop_collinear_tris(P2, T, min_h=COLLINEAR_2D_MIN_M):
+    """Drop patch triangles collapsed to a line in plan (2 * area2D / longest_edge < min_h).
+
+    Near-collinear outline vertices at different heights (e.g. a make_valid intersection point on a
+    self-intersecting junction patch like j:n5882095986 in dw669-wiadukt) otherwise form vertical
+    zero-plan fins (h2d 0.06-0.45 mm, dz 0.218 m, reported as 6.899 m above the lower cutting).
+    """
+    T = np.asarray(T)
+    if len(T) == 0:
+        return T
+    a, b, c = P2[T[:, 0]], P2[T[:, 1]], P2[T[:, 2]]
+    cr2 = np.abs((b[:, 0] - a[:, 0]) * (c[:, 1] - a[:, 1]) - (b[:, 1] - a[:, 1]) * (c[:, 0] - a[:, 0]))
+    lmax = np.max(np.stack([np.hypot(*(b - a).T), np.hypot(*(c - b).T), np.hypot(*(a - c).T)]), axis=0)
+    return T[cr2 >= min_h * np.maximum(lmax, 1e-9)]
 
 
 def _delaunay_fill(poly, spacing):
