@@ -36,8 +36,8 @@ overrides:
     kind: open_sliding_gate
     osm_way: 646816263
     osm_node: 12625969946
-    # WORKING_VALUE. Wzdłuż collision_fence o 2 m na NW i 1 m na SE.
-    opening_epsg2180: [[776191.92, 589634.35], [776195.80, 589625.33]]
+    # WORKING_VALUE. Wzdłuż collision_fence o 2,5 m na NW i 1 m na SE.
+    opening_epsg2180: [[776191.72, 589634.81], [776195.80, 589625.33]]
     setback_m: 0.35
     sources: ["OSM way 646816263, node 12625969946", "dw669-wiadukt Low, chunk_4_5"]
     reason: >-
@@ -101,8 +101,8 @@ overrides:
     join_road: true
     keep_clear: true
     parking: false
-    polygon_epsg2180: [[775544, 589598], [775546, 589612], [775563, 589616],
-                       [775570, 589608], [775564, 589594], [775556, 589592]]
+    polygon_epsg2180: [[775544, 589587], [775546, 589612], [775569, 589617],
+                       [775572, 589608], [775564, 589594], [775553, 589590]]
     reason: "GUGiK 2024. Utwardzony plac na SW od zakrętu, w High trawa. Zasięg pasa manewru WORKING_VALUE."
     confidence: medium
     verify: "Przejazd wzdłuż hali bez przeszkód i uskoku na połączeniu z drogą."

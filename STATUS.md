@@ -9638,3 +9638,6 @@ Następny krok: pwsh artifacts/codex-latwe-rampy-s25/import.ps1 tykocin before
 
 Oględziny 6 PNG przed na pozostałych placach. Dodano utwardzenie przy paletach. Wznowienie przez NavStreamFollower wyszukuje definicję po ID i sprawdza kafle i ładunek, bez porównania pozycji doku.
 Następny krok: Get-Content scripts/yard_s25.py
+
+Osiem testów geometrii zielonych. Wstępny tor od południa przez bramę 10,32 m: kinematycznie 40,06°, 1,77 m bez potwierdzenia po budowie. Poszerzono strefę przy paletach po wykryciu rogu naczepy poza nią.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_dock_s25.py
