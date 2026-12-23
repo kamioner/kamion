@@ -4,8 +4,8 @@ Automatycznie generowany przez `tools/docs/adr_index.py` — nie edytuj ręcznie
 Uruchom `uv run --no-project python tools/docs/adr_index.py` z katalogu głównego repo.
 Opcja `--check` sprawdza aktualność indeksu i wyświetla audyt.
 
-Liczba dokumentów ADR: **1050**. Zakres numerów: **0001–1075**. Szkice bez numeru: **15**.
-Brakujące rodziny numerów w zakresie: **41**. Powtórzone numery: **brak**.
+Liczba dokumentów ADR: **1054**. Zakres numerów: **0001–1078**. Szkice bez numeru: **15**.
+Brakujące rodziny numerów w zakresie: **41**. Powtórzone numery: **1071**.
 Rodziny z dokumentami tylko z sufiksem (0): **brak**.
 Kolumna Status przytacza deklaracje z dokumentów źródłowych.
 
@@ -802,6 +802,7 @@ Kolumna Status przytacza deklaracje z dokumentów źródłowych.
 | 0823 | podlaskie-067-114 | ⚠ brak statusu | — | [0823-podlaskie-067-114.md](0823-podlaskie-067-114.md) |
 | 0824 | podlaskie-068-114, karta 438 | ⚠ brak statusu | — | [0824-podlaskie-068-114.md](0824-podlaskie-068-114.md) |
 | 0825 | podlaskie-068-115, karta 439 | ⚠ brak statusu | — | [0825-podlaskie-068-115.md](0825-podlaskie-068-115.md) |
+| 0826 | Podlaskie 068-116, karta 440 | ⚠ brak statusu | — | [0826-podlaskie-068-116.md](0826-podlaskie-068-116.md) |
 | 0827 | podlaskie-069-116, karta 441 | ⚠ brak statusu | — | [0827-podlaskie-069-116.md](0827-podlaskie-069-116.md) |
 | 0828 | podlaskie-069-117, karta 442 | ⚠ brak statusu | — | [0828-podlaskie-069-117.md](0828-podlaskie-069-117.md) |
 | 0829 | Wojsławy, podlaskie-069-118 | ⚠ brak statusu | — | [0829-podlaskie-069-118.md](0829-podlaskie-069-118.md) |
@@ -1040,12 +1041,15 @@ Kolumna Status przytacza deklaracje z dokumentów źródłowych.
 | 1067 | region `dk19-sokolka-04`: DK19 Wasilków – Sokółka, odcinek 4 | Proposed (agent `tile-dk19-sokolka-04-s25`, gałąź `tile-dk19-sokolka-04-s25`, 2026-12-20). Do scalenia i odbioru Win64 przez lidera. | 2026-12-20 | [1067-region-dk19-sokolka-04.md](1067-region-dk19-sokolka-04.md) |
 | 1068 | region `dk19-sokolka-05`: DK19 Wasilków – Sokółka, odcinek 5 | Proposed (agent `tile-dk19-sokolka-05-s25`, gałąź `tile-dk19-sokolka-05-s25`, 2026-12-20). Do scalenia i odbioru Win64 przez lidera. | 2026-12-20 | [1068-region-dk19-sokolka-05.md](1068-region-dk19-sokolka-05.md) |
 | 1069 | DK19 Wasilków – Sokółka, odcinek 6 | ⚠ brak statusu | — | [1069-dk19-sokolka-06.md](1069-dk19-sokolka-06.md) |
-| 1070 | Zatrzymanie fal gry i archiwizacja K-02 | ⚠ brak statusu | — | [1070-gameplay-k02.md](1070-gameplay-k02.md) |
+| 1071 | Zatrzymanie fal gry i archiwizacja K-02 | ⚠ brak statusu | — | [1071-gameplay-k02.md](1071-gameplay-k02.md) |
 | 1071 | region `dk19-sokolka-08`: DK19 Wasilków – Sokółka, odcinek 8 | Proposed (agent `tile-dk19-sokolka-08-s25`, gałąź `tile-dk19-sokolka-08-s25`, 2026-12-20). Do scalenia i odbioru Win64 przez lidera. | 2026-12-20 | [1071-region-dk19-sokolka-08.md](1071-region-dk19-sokolka-08.md) |
 | 1072 | kafel `dk19-sokolka-09` (DK19 Wasilków – Sokółka, odcinek 9, plan d67-etap9) | przyjęty do odbioru GIS (ten agent, gałąź `tile-dk19-sokolka-09-s25`, 2026-12-20); odbiór playera (import Win64 + `visual-qa` High clear/overcast) **oczekuje na uzgodnienie z liderem**. Bez zmian w `ProjectSettings/`, `Packages/`, `.asmdef`. | 2026-12-20 | [1072-region-dk19-sokolka-09.md](1072-region-dk19-sokolka-09.md) |
 | 1073 | region `dw670-16`: DW670 (Goniądz → okolice Suchowoli, odcinek 16) | Proposed (agent `tile-dw670-16-s25`, gałąź `tile-dw670-16-s25`, 2026-12-20). Do scalenia i odbioru Win64 przez lidera. | 2026-12-20 | [1073-region-dw670-16.md](1073-region-dw670-16.md) |
 | 1074 | DK19 Wasilków – Sokółka, odcinek 7 | ⚠ brak statusu | — | [1074-dk19-sokolka-07.md](1074-dk19-sokolka-07.md) |
 | 1075 | Audyt 20.12, TOP 6: podpory naczepy po rebase i styk dk65-01 z sąsiadami | przyjęta (zmiana na gałęzi `codex-audyt-fix-dk65-s25`, 2026-12-20); dziura na szwie S dk65-01 otwarta jako karta `artifacts/codex-audyt-fix-dk65-s25/KARTA-dk65-01-seam-w310634008.md` | 2026-12-20 | [1075-audyt-2012-top6-podpory-rebase-styk-dk65-01.md](1075-audyt-2012-top6-podpory-rebase-styk-dk65-01.md) |
+| 1076 | Ciągła maska brzegu wody KTL na szwie kafli | Proposed (agent `grok-woda-szew-s25`, 2026-12-22). Odbiór playera i PNG High: `UNVERIFIED` (karta bez Unity). | 2026-12-22 | [1076-ktl-woda-szew-maski-brzegu.md](1076-ktl-woda-szew-maski-brzegu.md) |
+| 1077 | Porcje uploadu i attach `ContactStrip` | Proposed (agent `grok-woda-szew-s25`, 2026-12-22). Czas `Publication.Ms` w playerze: `UNVERIFIED` (karta bez Unity). | 2026-12-22 | [1077-ktl-contactstrip-porcje-uploadu.md](1077-ktl-contactstrip-porcje-uploadu.md) |
+| 1078 | Nawigacja: jazda prosto po tej samej drodze nie jest manewrem „lekko” (Slight) | do odbioru przez lidera, 2026-12-06, zadanie `mistral-gps-lekko-lewo-s25`. Powiązane: ADR 0150 (GPS/minimapa), | 2026-12-06 | [1078-nav-slight-straight-same-road.md](1078-nav-slight-straight-same-road.md) |
 | DRAFT | DRAFT B-018 — Świerk ogrodowy z konarami | propozycja, 2026-12-02. Numer po odbiorze lidera. Powiązane ADR 0124, 0132, 0163, 0170, 0187, 0308. | 2026-12-02 | [DRAFT-b018-swierk-ogrodowy.md](DRAFT-b018-swierk-ogrodowy.md) |
 | DRAFT | B-037 — Równoległe parkowanie z osi drogi i sylwetki LOD2 | ⚠ brak statusu | — | [DRAFT-b037-parkowanie-przykraweznikowe.md](DRAFT-b037-parkowanie-przykraweznikowe.md) |
 | DRAFT | ADR draft — Oznakowanie zamknięć krawędzi świata (B-038) | propozycja po odbiorze offline, do sprawdzenia w Win64 High po przebudowie #12. Powiązane ADR 0082, 0141, 0169 i 0353. | — | [DRAFT-b038-oznakowanie-zamkniec.md](DRAFT-b038-oznakowanie-zamkniec.md) |
