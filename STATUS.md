@@ -9677,3 +9677,6 @@ Następny krok: `pwsh scripts/cab-lod0.ps1`
 
 ### codex-main-unity3-s25 — Win64 CompilePlayerScripts exit 0, 44 zestawy
 Następny krok: `pwsh scripts/cab-lod0.ps1`
+
+### codex-main-unity3-s25 — Odtworzono lokalny prefab ciągnika, TRUCK_RESULT OK
+Następny krok: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64 -Tier High -Pc -Lighting clear -Cameras trailer-wheels`
