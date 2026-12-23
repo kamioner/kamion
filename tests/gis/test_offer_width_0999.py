@@ -78,3 +78,7 @@ def test_limited_widening_keeps_all_lanes(monkeypatch):
     assert (sec.width, sec.lane_w) == (5.2, 2.6)
     assert sec.lanes_at(2.6) == 2
     assert sec.lane_w_at(2.6) == pytest.approx(2.6)
+def test_paint_runs_at_lane_gain_and_section_boundary():
+    sec = section(True, 3)
+    N.gameplay_widen(route(sec), .25)
+    assert markings.lane_run_cuts([0, 0, 0, 1], [4.1, 4.5, 4.6, 3.0], [sec, section()]) == [0, 1, 3, 4]
