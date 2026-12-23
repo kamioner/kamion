@@ -28,3 +28,13 @@ overrides:
     reason: "GUGiK 2024. Utwardzone przedpole hali widoczne na ortofoto, w High trawa. Granice pasa manewru WORKING_VALUE."
     confidence: medium
     verify: "High clear i overcast, połączenie z jezdnią."
+
+  - id: dw678-06-offer-w1349789694-12486609526-12486609530
+    target: {edge: "w1349789694:12486609526-12486609530"}
+    reason: Trasa oferty s25, D94 WORKING_VALUE
+    set: {offer_route: true}
+
+  - id: dw678-06-offer-w1349789694-12486609530-12486609531
+    target: {edge: "w1349789694:12486609530-12486609531"}
+    reason: Trasa oferty s25, D94 WORKING_VALUE
+    set: {offer_route: true}

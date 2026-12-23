@@ -168,8 +168,9 @@ def lane_layout(sec, hw, dirn):
         centres = [d * (hw - 0.5 * (a + b)) for a, b in zip(le, le[1:])]
         return None, bounds, {"fwd": centres, "bwd": []}
     if sec.oneway:
-        bounds = [hw - e - k * lw for k in range(1, sec.lanes)]
-        centres = [dirn * (hw - e - (i + 0.5) * lw) for i in range(sec.lanes)]
+        n = sec.lanes_at(hw) if hasattr(sec, "lanes_at") else sec.lanes
+        bounds = [hw - e - k * lw for k in range(1, n)]
+        centres = [dirn * (hw - e - (i + 0.5) * lw) for i in range(n)]
         return None, bounds, {"fwd": centres, "bwd": []}
     lat_c = -hw + e + sec.lanes_fwd * lw
     bounds = [lat_c - k * lw for k in range(1, sec.lanes_fwd)] + [lat_c + k * lw for k in range(1, sec.lanes_bwd)]
@@ -187,6 +188,9 @@ def follow_edge(sec, lat, hw_mid, hw_s, dirn):
         edges = sec.lane_edges_at(hw_mid)
         lane = np.interp(from_left, edges, np.arange(len(edges)))
         from_left += lane * (sec.lane_w_at(hw_s) - sec.lane_w_at(hw_mid))
+    elif hasattr(sec, "offer_taper") and sec.offer_taper():
+        lane = (from_left - sec.edge_strip) / sec.lane_w_at(hw_mid)
+        from_left = sec.edge_strip + lane * sec.lane_w_at(hw_s)
     return sg * (hw_s - from_left)
 
 
@@ -623,6 +627,13 @@ def _build_markings(buf: MeshBuf, net, juncs, ctx_points, report: dict):
         # piecewise by section
         sidx = c.sec_idx
         cuts = [0] + [k for k in range(1, len(sidx)) if sidx[k] != sidx[k - 1]] + [len(sidx)]
+        # Split paint runs at lane-gain thresholds as well as section boundaries.
+        for start, stop in list(zip(cuts, cuts[1:])):
+            section = secs[int(sidx[start])]
+            if section.offer_taper():
+                counts = [section.lanes_at(h) for h in c.hw[start:stop]]
+                cuts.extend(start + i + 1 for i in np.flatnonzero(np.diff(counts)))
+        cuts.sort()
         appr = approach_ends(c, arm_info, secs)   # stations of junction approaches for P-2a
         # seams-fix-s23: the rest of a P-2a approach of the neighbouring tile that its seam cut (net.seam_p2a)
         seam_cont = [(s0, s0 + L_) if end == "a" else (s1 - L_, s1)

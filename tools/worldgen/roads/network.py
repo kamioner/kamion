@@ -130,11 +130,25 @@ class EdgeSection:
     lanes_both_ways: int = 0
     turn_both_ways: list[str] | None = None
 
+    def offer_taper(self):
+        return bool(self.oneway and not self.lane_edges and "offer_lane_min_m" in self.provenance
+                    and "gameplay_widen_m" in self.provenance)
+
+    def lanes_at(self, hw):
+        """Only complete lanes at a route fork. The remaining wedge belongs to the outer lane."""
+        if self.offer_taper():
+            available = 2 * (hw - self.edge_strip)
+            return max(1, min(self.lanes, int((available + 1e-8) / self.provenance["offer_lane_min_m"])))
+        return self.lanes
+
     def lane_w_at(self, hw):
         """Lane width at half-width hw (scalar or array): `lane_w`, or the local share of the carriageway where the
         section is authored with `lanes_follow_width` (ADR 0233)."""
         if self.lane_edges_follow_width:
             return self.lane_w + self._lane_edge_delta(hw)
+        if self.offer_taper():
+            share = 2 * (np.asarray(hw, float) - self.edge_strip) / self.lanes
+            return np.clip(share, self.provenance["offer_lane_min_m"], self.lane_w)
         if not self.lane_follow or self.lanes < 1 or self.lane_edges:
             return self.lane_w
         return np.maximum((2.0 * np.asarray(hw, float) - 2.0 * self.edge_strip) / self.lanes, 2.0)
@@ -569,6 +583,10 @@ def widening_clearance(net: Network, edges: dict) -> dict:
                 surplus = 0.0 if median else max(0.0, gap - S.WIDEN_SEPARATOR_RESERVE_M)
                 # Both roads may grow into this gap. Each owns at most half the available surplus.
                 room[side] = min(room[side], surplus / 2)
+        # Authored side limits from building/fence survey, measured from the base gutter.
+        for side, limit in enumerate(sec.provenance.get("offer_clearance_m", ())):
+            if limit is not None:
+                room[side] = min(room[side], max(0.0, float(limit)))
         result[eid] = room
     return result
 
@@ -585,8 +603,11 @@ def gameplay_widen(net: Network, d: float, edges: dict | None = None) -> None:
         if "gameplay_widen_m" in sec.provenance:
             continue
         n = max(int(sec.lanes), 1)
-        dl = d
-        add = n * dl
+        floor = sec.provenance.get("offer_lane_min_m", 0.0)
+        dl = max(d, floor - sec.lane_w)
+        if floor:
+            sec.lane_follow = True
+        add = requested = n * dl
         shift = 0.0
         if not sec.roundabout:
             left, right = clearance.get(sec.edge_id, [float("inf"), float("inf")])
@@ -603,7 +624,7 @@ def gameplay_widen(net: Network, d: float, edges: dict | None = None) -> None:
             dl = add / n
             shift = (grow_l - grow_r) / 2
             sec.provenance["gameplay_clearance_m"] = [None if math.isinf(v) else round(v, 3) for v in (left, right)]
-            sec.provenance["gameplay_widen_limited_m"] = round(n * d - add, 3)
+            sec.provenance["gameplay_widen_limited_m"] = round(requested - add, 3)
         if sec.lane_edges:
             le = [float(v) for v in sec.lane_edges]
             sec.gameplay_lane_base = (sec.width, *le)
@@ -685,6 +706,12 @@ def apply_edge_overrides(net: Network, edges, overrides):
                 sec.width = float(st["width"])
                 sec.lane_w = round((sec.width - 2 * sec.edge_strip) / max(sec.lanes, 1), 3)
                 sec.width_src = f"authored_override:{ov['id']}"
+            # Explicit route edges only. Keep the measured cross-section when D94 is disabled.
+            if st.get("offer_route") and not sec.roundabout and not sec.construction:
+                if sec.oneway or sec.lanes == 2:
+                    sec.provenance["offer_lane_min_m"] = 3.0 if sec.oneway else 3.25  # WORKING_VALUE
+                    if "offer_clearance_m" in st:
+                        sec.provenance["offer_clearance_m"] = st["offer_clearance_m"]
             if "lanes_follow_width" in st:
                 sec.lane_follow = bool(st["lanes_follow_width"])      # ADR 0233
             if "lane_edges" in st:
@@ -971,7 +998,7 @@ def curve_widen(c: Chain, net: Network) -> None:
     if c.closed or c.roundabout or len(c.line.s) < 8 or not S.GAMEPLAY_LANE_WIDEN_M:
         return                           # GAMEPLAY_LANE_WIDEN_M = 0 switches every D94 rule off (measured geometry)
     secs = [net.sec_list[int(i)] for i in np.unique(c.sec_idx)]
-    ok = {id(s_) for s_ in secs if not s_.oneway and s_.lanes == 2 and not s_.lane_edges and s_.cls in ("GP", "G", "Z")
+    ok = {id(s_) for s_ in secs if not s_.oneway and s_.lanes == 2 and not s_.lane_edges and (s_.cls in ("GP", "G", "Z") or s_.provenance.get("offer_lane_min_m"))
           and not s_.construction}
     if not ok:
         return
@@ -990,6 +1017,19 @@ def curve_widen(c: Chain, net: Network) -> None:
     if not add.any():
         return
     add = smooth_1d(add, 10.0 / DENSE)           # ramps in and out over ~20 m (PTB2022 § 17 ust. 6: smooth changes)
+    if any("offer_lane_min_m" in sec.provenance for sec in secs):
+        for idx in np.unique(c.sec_idx):
+            sec = net.sec_list[int(idx)]
+            if "offer_lane_min_m" not in sec.provenance:
+                continue
+            prov = sec.provenance
+            grow = prov["gameplay_widen_m"] / 2
+            shift = prov["gameplay_shift_left_m"]
+            mask = c.sec_idx == idx
+            for room, used in zip(prov["gameplay_clearance_m"], (grow + shift, grow - shift)):
+                if room is not None:
+                    add[mask] = np.minimum(add[mask], max(0., room - used))
+            prov["offer_curve_shortfall_m"] = round(float(np.maximum(need - lw - add, 0)[mask].max()), 3)
     c.hw = c.hw + add                              # 2 lanes x add / 2
     for s_ in secs:
         if id(s_) in ok:
@@ -1032,6 +1072,14 @@ def taper_forks(net: Network, report: list | None = None):
                 if si.cls != sj.cls or si.oneway != sj.oneway or si.highway.endswith("_link") != sj.highway.endswith("_link"):
                     continue                     # a real diverge / merge, not one road changing width
                 (cw, ew, hw_w), hn = ((ci, ei, hi_), hj_) if hi_ > hj_ else ((cj, ej, hj_), hi_)
+                wide = si if hi_ > hj_ else sj
+                if S.GAMEPLAY_LANE_WIDEN_M and "offer_lane_min_m" in wide.provenance:
+                    # End the taper before it consumes a through lane. Never grow beyond the resolved width.
+                    floor = wide.provenance["offer_lane_min_m"]
+                    minimum = wide.width if wide.lane_edges else wide.lanes * floor + 2 * wide.edge_strip
+                    hn = max(hn, min(hw_w, minimum / 2))
+                    if hn >= hw_w:
+                        continue
                 L = max(S.TAPER_MIN_M, S.TAPER_RATIO * (hw_w - hn) * 2)
                 L = min(L, 0.6 * cw.length)
                 d = cw.line.s if ew == "a" else cw.length - cw.line.s

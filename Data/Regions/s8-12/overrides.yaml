@@ -110,3 +110,8 @@ overrides:
     confidence: "WORKING_VALUE (continuity datum from GLB/NMT)"
     verify: "seam_z.py s8-12:s8-11 --ways 536432108; inspect grades and clearance"
     set: {z: 130.177, seam_z_lock: true}
+
+  - id: s8-12-offer-w623717486-4165961462-4165961460
+    target: {edge: "w623717486:4165961462-4165961460"}
+    reason: Trasa oferty s25, D94 WORKING_VALUE
+    set: {offer_route: true}

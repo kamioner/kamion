@@ -23,3 +23,43 @@ overrides:
       Odsunięcie skrzydła 0,25 m jest WORKING_VALUE, jak przy kuronia3-west-open-gate.
     confidence: medium
     verify: "Po przebudowie kafla: brak zamkniętej bramy na osi wyjazdu; High clear/overcast."
+
+  - id: dw669-bacieczki-offer-w226930232-2264914476-2356666266
+    target: {edge: "w226930232:2264914476-2356666266"}
+    reason: Trasa oferty s25, D94 WORKING_VALUE
+    set: {offer_route: true}
+
+  - id: dw669-bacieczki-offer-w249634246-5685492461-288807277
+    target: {edge: "w249634246:5685492461-288807277"}
+    reason: Trasa oferty s25, D94 WORKING_VALUE
+    set: {offer_route: true}
+
+  - id: dw669-bacieczki-offer-w257267602-288807277-260019854
+    target: {edge: "w257267602:288807277-260019854"}
+    reason: Trasa oferty s25, D94 WORKING_VALUE
+    set: {offer_route: true}
+
+  - id: dw669-bacieczki-offer-w596997130-476388336-5685492461
+    target: {edge: "w596997130:476388336-5685492461"}
+    reason: Trasa oferty s25, D94 WORKING_VALUE
+    set: {offer_route: true}
+
+  - id: dw669-bacieczki-offer-w599366962-2356666249-2356666225
+    target: {edge: "w599366962:2356666249-2356666225"}
+    reason: Trasa oferty s25, D94 WORKING_VALUE
+    set: {offer_route: true}
+
+  - id: dw669-bacieczki-offer-w599366962-2356666258-2356666249
+    target: {edge: "w599366962:2356666258-2356666249"}
+    reason: Trasa oferty s25, D94 WORKING_VALUE
+    set: {offer_route: true, offer_clearance_m: [1.1, 1.1]}
+
+  - id: dw669-bacieczki-offer-w599366962-2356666266-2356666258
+    target: {edge: "w599366962:2356666266-2356666258"}
+    reason: Trasa oferty s25, D94 WORKING_VALUE
+    set: {offer_route: true}
+
+  - id: dw669-bacieczki-offer-w683694226-6753867958-6404131332
+    target: {edge: "w683694226:6753867958-6404131332"}
+    reason: Trasa oferty s25, D94 WORKING_VALUE
+    set: {offer_route: true}

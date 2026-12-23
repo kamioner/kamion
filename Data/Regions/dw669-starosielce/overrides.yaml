@@ -21,3 +21,8 @@ overrides:
     near_en: [300.06, 89.94]
     extra_m: 1.0
     reason: "Set back from the flared roundabout entry, local ortho_0p25m.tif (WORKING_VALUE)"
+
+  - id: dw669-starosielce-offer-w626486940-3245142142-2370286280
+    target: {edge: "w626486940:3245142142-2370286280"}
+    reason: Trasa oferty s25, D94 WORKING_VALUE
+    set: {offer_route: true}
