@@ -9671,3 +9671,6 @@ Dalej: git diff HEAD~1 HEAD -- Data/Regions
 
 WIP codex-waskie-miejsca-s25 — po filtrze grafu 128 nowych, odrzucono Kolejową (off-reach). Pozostały 2 korekty, 70 urwanych pasów przed i po, 77 PASS.
 Dalej: Get-Content artifacts/codex-waskie-miejsca-s25/mesh.log
+
+WIP codex-waskie-miejsca-s25 — raport, odczyty i PNG skopiowane do artifacts/codex-waskie-miejsca-s25. High clear/overcast UNVERIFIED do przebudowy.
+Dalej: Get-Content artifacts/codex-waskie-miejsca-s25/WYNIKI.md
