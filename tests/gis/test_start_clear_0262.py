@@ -66,7 +66,9 @@ def test_catalog_has_all_regions():
     catalog_ids = set(REGION_IDS)
     route_ids = {path.parent.name for path in REGIONS.glob("*/route_start.json")}
     assert len(catalog_ids) == len(REGION_IDS), "Duplicate region IDs in the catalog"
-    pending = {r["id"] for r in json.loads(CATALOG.read_text(encoding="utf8"))["candidates"]}
+    # pending = the exporter's own pending set (candidates + unregistered stage queues + podlasie coverage cards),
+    # not only catalog candidates: GIS cards carry control routes before menu registration (commit 28ce111f70)
+    pending = _exporter().pending_ids(json.loads(CATALOG.read_text(encoding="utf8")))
     assert catalog_ids == route_ids - pending, (
         f"Missing from catalog: {sorted(route_ids - catalog_ids)}; "
         f"Catalog entries without a start route: {sorted(catalog_ids - route_ids)}"

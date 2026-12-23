@@ -19,10 +19,20 @@ LIMITS = {
 }
 
 
+def _pending():
+    # the exporter's pending set (candidates + unregistered stage queues + podlasie coverage cards),
+    # not only catalog candidates: GIS cards carry control routes before menu registration (commit 28ce111f70)
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("export_region_catalog", ROOT / "scripts/export-region-catalog.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.pending_ids(json.loads(CATALOG.read_text(encoding="utf8")))
+
+
 def test_catalog_covers_generated_tiles():
     reports = (ROOT / "Data/Regions").glob("*/generated/streetscape_qa.json")
     assert len(REGIONS) == len(set(REGIONS)) >= 54
-    pending = {r["id"] for r in json.loads(CATALOG.read_text(encoding="utf8"))["candidates"]}
+    pending = _pending()
     assert set(REGIONS) == {path.parents[1].name for path in reports} - pending
 
 
