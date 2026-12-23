@@ -35,7 +35,7 @@ Dla nowej sesji (dowolny model lub konto). Sekcja „Stan teraz” jest aktualiz
 
 ## Stan teraz (23.12.2026, 12:10, prowadzi lider s26)
 **20:15, właściciel: Antigravity na maksa.** Zlecenia po resecie czekają w artifacts/lead-s25/queue-helium-po-resecie.list, dokłada je automat heliumreset.
-**19:10:** kod szerszych dróg jest w main (do ee41888dc6), żeby kafle-komplet od razu z niego budował; dowodu z kafli jeszcze nie ma, nie publikować przed raportem codex-szersze-drogi. Resztę tej gałęzi (test, ADR) scalić po przeglądzie. Przed #13 zmierzyć zatrzymania obrazu na wolnej maszynie.
+**19:10:** kod szerszych dróg jest w main (do 549a388f2f plus poprawka linii d0b6d1ba2a), żeby kafle-komplet od razu z niego budował; dowodu z kafli jeszcze nie ma, nie publikować przed raportem codex-szersze-drogi. Resztę tej gałęzi (test, ADR) scalić po przeglądzie. Przed #13 zmierzyć zatrzymania obrazu na wolnej maszynie.
 **16:40:** wypłata i 4 łatwiejsze rampy są w main; doki pasują tylko do nowych kafli, nie budować gry na starych. codex-szersze-drogi działa. Zatrzymania obrazu do 19 s bada mistral-zatrzymania-obrazu. KTL: eksport profili wstrzymany.
 **15:20, PRIORYTET WŁAŚCICIELA: szersze drogi dla TIR-a.** Pomiar gotowy (artifacts/mistral-waskie-drogi-pomiar-s25, gałęzi nie scalać), poprawka codex-szersze-drogi pierwsza w kolejce; po nich przebudowa kafli tras. Komplet budowany teraz ma stare szerokości. E ok. 69 GB.
 **15:00:** oba kursy etapu 2 od nowej gry na jednym profilu: 0 → 246 → 497 PLN, z zapisami i restartami (p42–p47), na starych kaflach; wyplata-player robi testy końcowe, potem przegląd i ręczne scalenie.
