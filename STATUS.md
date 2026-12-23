@@ -9680,3 +9680,6 @@ Następny krok: `pwsh scripts/cab-lod0.ps1`
 
 ### codex-main-unity3-s25 — Odtworzono lokalny prefab ciągnika, TRUCK_RESULT OK
 Następny krok: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64 -Tier High -Pc -Lighting clear -Cameras trailer-wheels`
+
+### codex-main-unity3-s25 — DrivingLab High przed regeneracją naczepy, 2 PNG
+Następny krok: `rg BuildBatch game/Assets -g TrailerAssetBuilder.cs`
