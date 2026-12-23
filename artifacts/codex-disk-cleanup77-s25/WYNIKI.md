@@ -90,3 +90,7 @@ Wszystkie miały exit=0, potwierdzony is-ancestor main i sprawdzony plan DryRun.
 | D:\kamion-wt\codex-plac-magazynu-s25 | 14686572915 | D 83.2108 GiB → D 97.0174 GiB |
 | D:\kamion-wt\codex-start-kursu-s25 | 7091158272 | D 97.0174 GiB → D 103.7165 GiB |
 | C:\kamion-wt\codex-latwe-rampy-s25 | 14508332874 | C 91.0305 GiB → C 104.6927 GiB |
+
+## Katalogi bez rejestracji Git
+
+Usunięto 0 z 2. tile-bialystok-dojlidy-gorne-s25 jest chroniony. codex-game-triage126-s25 ma exit=0, niescaloną gałąź i lokalne pliki. Lider powinien porównać zawartość przed odbiorem. git worktree prune wykonano, ponowny dry-run bez wpisów.
