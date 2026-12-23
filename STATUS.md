@@ -9689,3 +9689,6 @@ Następny krok: pwsh scripts/test.ps1 -Platform EditMode -Filter FullMapEtaTests
 
 codex-b231-s25 — RefreshTripProgress już działa, FullMapEta 5/5, oceniono 6 PNG
 Następny krok: dotnet test tools/physics-runner/Tests --filter FullyQualifiedName~Rollback
+
+codex-b246-s25 — Przypadki osi początkowej dla launch_rollback_m, zachowana metryka historyczna
+Następny krok: git diff main...688da350fcd0 -- tools/worldgen
