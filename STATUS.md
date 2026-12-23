@@ -9584,3 +9584,12 @@ Lider: przebudować dw669-wiadukt z prywatnym TEMP (weryfikacja terrain_walls 24
 - Baseline testów (przed zmianą): nav-runner 219/220 (1 pre-existing failure: NavTruckLimitsTests.Parse_V1AndV2_BackwardCompatible — EndOfStreamException zamiast FormatException na runtime .NET 10, pliki identyczne z main), controls-runner 25/25.
 - Dodany tools/nav-runner/Tests/NavLekkoLewoS25Tests.cs: dump manewrów 5 ofert (Offers_DumpManeuvers), 4 miejsca Maczka (Maczka_Junction_DrivingStraightIsStraight), testy reguły na grafie syntetycznym, inwarianty ofert.
 - Dalej: dump PRZED fixem (KAMION_NAV_DUMP=artifacts/mistral-gps-lekko-lewo-s25/maneuvers_przed.json dotnet test ... --filter Offers_DumpManeuvers), potem fix w RoutePlanner.cs BuildManeuvers.
+
+- FIX (ADR 1078): RoutePlanner.cs BuildManeuvers — gdy |skręt| < 10° (StraightOnSameRoadDeg) i trasa zostaje na tej samej drodze (SameRoad: ta sama nazwa, albo bez nazwy: ta sama klasa i nie link), nie emituj SlightLeft/Right. Prawdziwe rozwidlenia (≥10°) i zjazdy na inną drogę/link zachowane.
+- Wynik na 5 ofertach (dump maneuvers_przed/po): 139 -> 101 manewrów; usunięte 38, wszystkie Slight z |t| ≤ 6,5° na tej samej drodze (w tym 4× SlightLeft na Maczka: -0,18..-0,56°); 0 dodanych, 0 zmienionych. Zachowane m.in. s8-11 SlightRight 13,3/15,5°, etap2-powrot dw669-wiadukt SlightRight 19,8° (Wiadukt→Paderewskiego), jezewo-powrot industrial-c SlightRight 14,9° (Andersa→bez nazwy), dw669-palety wiadukt SlightRight 4,0° (Paderewskiego→bez nazwy — zmiana nazwy = prawdziwy zjazd).
+- golden_routes.json: ręcznie usunięte 7 fałszywych SlightRight (G05/G24/G29: 6,3° Tysiąclecia; G25/G26/G27/G36: 0,4° Andersa) — diff 49 linii usuniętych, 0 dodanych; reszta pliku nietknięta (re-record wprowadziłby pre-existing drift costS na 31 trasach).
+- Testy: NavLekkoLewoS25Tests 12/12 zielone; nav-runner 231/232 (jedyny fail = pre-existing Parse_V1AndV2_BackwardCompatible, identyczny na main, zależny od runtime .NET 10).
+- Dalej: ADR 1078 + indeks ADR, testy budżetowe GIS przez wgpy.cmd, pełny scripts/test-offline.ps1, WYNIKI.md + kopiowanie artifacts do głównego repo.
+
+- ADR 1078 (docs/adr/1078-nav-slight-straight-same-road.md) + zregenerowany indeks ADR (tools/docs/adr_index.py); numery w komentarzach poprawione na 1078.
+- Dalej: testy budżetowe GIS (wgpy.cmd, osobne części), pełny pwsh scripts/test-offline.ps1, raport manewrów przed/po do artifacts, WYNIKI.md + kopia do głównego artifacts/.

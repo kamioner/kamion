@@ -2,7 +2,7 @@
 // junctions at the route edges w257357743:2629158252-2357583392, w257355873:1889474201-2357579520,
 // w257357907:5837318149-2357570527, w606396474:282520087-1847317032 — route turn -0.18..-0.56 deg, a shallow
 // trunk_link exit beside it). RoutePlanner.BuildManeuvers emitted SlightLeft/Right whenever the straightest other
-// choice sat within 20 deg of a near-straight leg. The fixed rule (ADR 1076): staying on the same road while
+// choice sat within 20 deg of a near-straight leg. The fixed rule (ADR 1078): staying on the same road while
 // driving nearly straight is NOT a "slight" manoeuvre; real forks (branch >= 10 deg) and real exits onto another
 // road / link keep their side indication.
 using System;
@@ -155,28 +155,37 @@ namespace NavRunner.Tests
                 if (d2 < best) { best = d2; node = i; }
             }
             Assert.True(best < 4f, $"{osmNode}: junction node in graph (dist {Mathf.Sqrt(best):F2} m)");
-            // Maczka edges at the node: in-edge from the east, out-edge to the west (oneway westbound).
-            int inE = -1, outE = -1;
-            for (int i = 0; i < g.EdgeCount; i++)
+            // All Maczka directed edges arriving at / leaving the node; take the straightest in->out pair
+            // (the way the route continues through the junction - direction differs per carriageway).
+            var ins = new List<int>(); var outs = new List<int>();
+            for (int ed = 0; ed < g.EdgeCount; ed++)
             {
-                if (g.EdgeFrom[i] != node && g.EdgeTo[i] != node) continue;
-                if (!g.Names[g.EdgeName[i]].Contains("Maczka")) continue;
-                int other = g.EdgeFrom[i] == node ? g.EdgeTo[i] : g.EdgeFrom[i];
-                if (g.NodePos[other].x > g.NodePos[node].x + 5f) inE = i;
-                else if (g.NodePos[other].x < g.NodePos[node].x - 5f) outE = i;
+                if (!g.Names[g.EdgeName[ed]].Contains("Maczka")) continue;
+                if (g.EdgeTo[ed] == node) ins.Add(ed * 2);
+                else if (g.EdgeFrom[ed] == node && !g.IsOneway(ed)) ins.Add(ed * 2 + 1);
+                if (g.EdgeFrom[ed] == node) outs.Add(ed * 2);
+                else if (g.EdgeTo[ed] == node && !g.IsOneway(ed)) outs.Add(ed * 2 + 1);
             }
-            Assert.True(inE >= 0 && outE >= 0, $"{osmNode}: found Maczka in/out edges at the node");
-            int inD = g.EdgeTo[inE] == node ? inE * 2 : inE * 2 + 1;
-            int outD = g.EdgeFrom[outE] == node ? outE * 2 : outE * 2 + 1;
-            Vector2 inDir = g.DirectionAt(inD, g.GeomLength(inE) - 8f, 8f);
-            float hdg = Mathf.Atan2(inDir.x, inDir.y) * Mathf.Rad2Deg;
+            int inD = -1, outD = -1; float bestTurn = 180f;
+            foreach (int di in ins) foreach (int dou in outs)
+            {
+                Vector2 iDir = g.DirectionAt(di, g.GeomLength(di >> 1) - 8f, 8f);
+                float turn = Mathf.Abs(Vector2.SignedAngle(g.DirectionAt(dou, 8f, 8f), iDir));
+                if (turn < bestTurn) { bestTurn = turn; inD = di; outD = dou; }
+            }
+            Assert.True(inD >= 0 && outD >= 0 && bestTurn < 25f,
+                $"{osmNode}: straight Maczka continuation through the node (best turn {bestTurn:F1} deg)");
+            int inE = inD >> 1, outE = outD >> 1;
+            Vector2 inDir2 = g.DirectionAt(inD, g.GeomLength(inE) - 8f, 8f);
+            float hdg = Mathf.Atan2(inDir2.x, inDir2.y) * Mathf.Rad2Deg;
             Vector2 start = g.PointAlong(inD, g.GeomLength(inE) - 40f);
             Vector2 goal = g.PointAlong(outD, Mathf.Min(25f, g.GeomLength(outE) * 0.8f));
             var p = RoutePath.For(g);
             Assert.Equal(PlanStatus.Ok, new RoutePlanner(g) { AllowTileExit = true }.Plan(start, hdg, goal, p));
             bool passes = false;
-            for (int i = 0; i < p.Count; i++) if (Vector2.Distance(p.Points[i], g.NodePos[node]) < 3f) passes = true;
-            Assert.True(passes, $"{osmNode}: the planned route passes the junction");
+            for (int i = 0; i < p.DirectedCount; i++)
+                if (p.Directed[i] == inD || p.Directed[i] == outD) passes = true;
+            Assert.True(passes, $"{osmNode}: the planned route drives the in/out Maczka edges through the junction");
             for (int k = 0; k < p.ManCount; k++)
             {
                 if (p.ManType[k] == Maneuver.Arrive) continue;
@@ -365,7 +374,7 @@ namespace NavRunner.Tests
                 Assert.True(all.Any(m => m.trip == trip && m.region == region && m.type == type && m.turnDeg >= lo && m.turnDeg <= hi),
                     $"missing kept manoeuvre {trip}/{region} {type} {lo}..{hi} deg");
             Kept("jezewo-materialy", "s8-11", "SlightRight", 12f, 17f);            // fork on S8, unnamed, branch ~13-16 deg
-            Kept("jezewo-powrot", "dw669-wiadukt", "SlightRight", 18f, 21f);       // Wiadukt -> Paderewskiego, real exit ~19.8 deg
+            Kept("etap2-powrot", "dw669-wiadukt", "SlightRight", 18f, 21f);        // Wiadukt -> Paderewskiego, real exit ~19.8 deg
             Kept("jezewo-powrot", "bialystok-industrial-c", "SlightRight", 13f, 16f); // Andersa -> unnamed exit ~14.9 deg
             Kept("dw669-palety", "dw669-wiadukt", "SlightRight", 3f, 5f);          // Paderewskiego -> unnamed shallow exit ~4 deg (name changes!)
         }

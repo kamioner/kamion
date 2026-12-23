@@ -525,6 +525,22 @@ namespace Game.Core.Navigation
         /// <summary>Two turns closer than this [m] in the same direction merge into one (dual carriageway crossings). WORKING_VALUE.</summary>
         public const float MergeTurnsM = 30f;
 
+        /// <summary>A leg that stays on the same road counts as driving straight below this turn [deg] (ADR 1078):
+        /// no SlightLeft/Right callout, even with a shallow side exit next to it. Measured on the 5 accepted offer
+        /// routes: spurious Slight callouts sat at |turn| &lt;= 6.5 deg with the same street on both edges, real
+        /// forks at &gt;= 13 deg — 10 deg sits in the gap. WORKING_VALUE.</summary>
+        public const float StraightOnSameRoadDeg = 10f;
+
+        /// <summary>Do <paramref name="eIn"/> and <paramref name="eOut"/> continue the same road (ADR 1078)? Same street
+        /// name — a link/ramp never continues the road; unnamed roads: same class and not a link.</summary>
+        static bool SameRoad(RouteGraph g, int eIn, int eOut)
+        {
+            if ((g.EdgeFlags[eOut] & RouteGraph.FlagLink) != 0) return false;
+            if (g.EdgeName[eIn] != g.EdgeName[eOut]) return false;
+            if (g.EdgeName[eIn] != 0) return true;
+            return g.EdgeClass[eIn] == g.EdgeClass[eOut];
+        }
+
         void BuildManeuvers(RouteGraph g, RoutePath p)
         {
             int m = p.DirectedCount;
@@ -573,6 +589,9 @@ namespace Game.Core.Navigation
                 if (at < 25f)
                 {
                     if (straightestOther > at + 20f) continue;   // the obvious way on
+                    // ADR 1078: nearly straight AND still on the same road = driving straight, not a "slight"
+                    // turn (ul. Maczka: SlightLeft at -0.2..-0.6 deg with a shallow trunk_link exit beside it).
+                    if (at < StraightOnSameRoadDeg && SameRoad(g, ep, ec)) continue;
                     type = t >= 0f ? Maneuver.SlightRight : Maneuver.SlightLeft;   // fork: keep right / left
                 }
                 else type = RoutePath.Classify(t);
