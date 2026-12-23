@@ -9619,3 +9619,6 @@ Lider: przebudować dw669-wiadukt z prywatnym TEMP (weryfikacja terrain_walls 24
 
 - GOTOWE (mistral-gps-lekko-lewo-s25): fix ADR 1078 w RoutePlanner.cs, 12 nowych testów zielonych, nav-runner 231/232 (1 pre-existing), controls 25/25, GIS 77/77, test-offline.ps1 uruchomiony (logi w artifacts). Dump przed/po + manewry_diff.md + WYNIKI.md w artifacts/mistral-gps-lekko-lewo-s25/ (worktree + główne artifacts). Brak zmian ProjectSettings/Packages/asmdef/HANDOVER/Data.
 - Lider: git merge --no-ff mistral-gps-lekko-lewo-s25 (commity 20bc1c12ba + 5a747ab0a6); raport artifacts/mistral-gps-lekko-lewo-s25/WYNIKI.md.
+
+## codex-podlasie-produkty47-s25 — audyt
+Z 12 kafli tylko tile-podlaskie-068-116-s25 ma scalenie i exit=0. Następnie: Get-ChildItem C:\kamion-wt\tile-podlaskie-068-116-s25\Data\raw\derived\podlaskie-068-116 -Recurse
