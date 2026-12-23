@@ -9580,3 +9580,5 @@ GOTOWE (helium-doki-sciana-s25): poprawka _drop_collinear_tris w meshing.py + te
 Lider: przebudować dw669-wiadukt z prywatnym TEMP (weryfikacja terrain_walls 24/6,899 m -> 22/~3,18 m) i przejrzeć WYNIKI.md pod kątem ułatwień etap2-powrot, etap2-tam i dw669-palety.
 
 WIP (codex-main-unity2-s25) baza 553e5ac2a2, poprzedni raport 3064/0 i 743/4. Dalej po zajęciu heavy z KAMION_DATA_DIR w artefaktach: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+WIP (codex-main-unity2-s25) EditMode Win64 3024/1/199, stary prefab naczepy. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd art-source/world/materials/_src/build_all.py
