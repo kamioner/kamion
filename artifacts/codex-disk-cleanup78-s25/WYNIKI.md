@@ -111,3 +111,4 @@ Pomiar przed od 17:35. GB dziesiętne, rozmiary logiczne bez przechodzenia przez
 - 580964730 · .\.claude\worktrees\agent-a1e9a7a0a869fb425\game\Library
 ## STATUS
 Pomiar i próba -DryRun zakończone. Następnie pwsh scripts/cli-jobs/rmwt.ps1 -Names mistral-gps-lekko-lewo-s25 po ponownej kontroli.
+Usunięto przez rmwt.ps1 mistral-gps-lekko-lewo-s25 (C, 6 312 500 379 B, exit=0, czysty, HEAD 36aa0e28fc i gałąź w main). Gałąź zachowana. Jedyny sierota codex-game-triage126-s25 (483 346 342 B) ma niescaloną gałąź i exit=0, pozostawiony. Następnie uv cache prune.
