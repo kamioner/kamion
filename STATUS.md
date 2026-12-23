@@ -9650,3 +9650,6 @@ Następny krok: pwsh scripts/unity-slot.ps1 -Status -Pool heavy -Owner codex-lat
 
 Skopiowano częściowy WYNIKI.md, XML, CSV i 10 PNG High do artifacts/codex-latwe-rampy-s25 lidera. Budowa ofert nadal aktywna.
 Następny krok: pwsh scripts/unity-slot.ps1 -Status -Pool heavy -Owner codex-latwe-rampy-s25
+
+Wiadukt zbudowany raz, 64 GLB, ściany 22 max 3,182 m. Tor w prywatnym High i Low: 1,697 m, 40,055°, próg 1 cm. Palety 4,466 m.
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-latwe-rampy-s25
