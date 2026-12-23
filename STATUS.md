@@ -9598,3 +9598,4 @@ Lider: przebudować dw669-wiadukt z prywatnym TEMP (weryfikacja terrain_walls 24
 - NASTĘPNY KROK dla lidera: `git merge --no-ff mistral-status-znaczniki-s25` — czyści konflikt scalania w STATUS.md zgłoszony w przeglądzie helium-przeglad-szerokosci2-s25.
 
 Wyplata S25: scalono main, oba cli.status exit=0. Dalej: Get-Content artifacts/codex-wyplata-player-s25/p8/player.log -Tail 100
+S25 p8: w646816248, brak asfaltu na 16,83 m osi, final_s25 0 m. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-wyplata-player-s25
