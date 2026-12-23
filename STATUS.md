@@ -9671,3 +9671,6 @@ Następny krok: dotnet test tools/settings-runner/Tests
 
 codex-b163-s25 — Test odmowy atomowej podmiany i odzyskania .bak 3/3
 Następny krok: dotnet test tools/controls-runner/Tests
+
+codex-b191-s25 — Kalibracja osi bez przepełnień, 35/35
+Następny krok: dotnet test tools/nav-runner/Tests
