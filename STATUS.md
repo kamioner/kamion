@@ -9582,3 +9582,5 @@ Lider: przebudować dw669-wiadukt z prywatnym TEMP (weryfikacja terrain_walls 24
 WIP (codex-main-unity2-s25) baza 553e5ac2a2, poprzedni raport 3064/0 i 743/4. Dalej po zajęciu heavy z KAMION_DATA_DIR w artefaktach: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 WIP (codex-main-unity2-s25) EditMode Win64 3024/1/199, stary prefab naczepy. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd art-source/world/materials/_src/build_all.py
+
+WIP (codex-main-unity2-s25) Materiały wygenerowane bez asphalt_detail_photo. Dalej: uv pip install --target artifacts/audio-deps --python 3.12 soundfile cffi pycparser typing_extensions --no-deps
