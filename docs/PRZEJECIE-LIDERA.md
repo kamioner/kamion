@@ -34,6 +34,7 @@ Dla nowej sesji (dowolny model lub konto). Sekcja „Stan teraz” jest aktualiz
 - Konto Codex: `artifacts/lead-s25/codex-home.txt` (teraz ula.chrzwska, `C:\Users\matma\.codex`). Test po awarii: `codex exec -m gpt-6.2-sol --skip-git-repo-check "ok"`. Logowanie robi właściciel.
 
 ## Stan teraz (23.12.2026, 12:10, prowadzi lider s26)
+**14:30:** etap2-powrot ze startu w strefie odbioru do 246 PLN i restartu przy rampie przeszedł (p42–p44), etap2-tam w toku; kafle 31 z 31 zbudowane, trwają testy i szwy; E 52 GB.
 **14:05:** kafle 30 z 31 (Industrial-C w toku), ale zbudowane bez poprawki _drop_collinear_tris, dw669-wiadukt trzeba zbudować z main; nowy player jedzie kurs od zera; E 53 GB.
 **13:30:** etap2-powrot od nowej gry do 246 PLN i restartu przeszedł (p38–p41, logi); player buduje się ponownie ze startem przy odbiorze.
 **13:00:** oba kursy etapu 2 wypłacone w playerze (246 + 251 = 497 PLN, saldo po restarcie OK, sprawdzone na zrzutach); trwa przejazd od nowej gry na jednym profilu (p38). Kafle 29 z 31, przed publikacją obejrzeć nowe ślepe pasy: bacieczki 2, starosielce 1, s8-01 1, s8-03 1. Industrial-C padł na strażniku ścieżek E: w build.py. E 57 GB.
