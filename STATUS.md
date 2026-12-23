@@ -9558,3 +9558,5 @@ SHA High 896/896 zgodnych ze śledzonymi manifestami przed publikacją. Bez impo
 Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts/codex-plac-magazynu-s25/cli.status,C:\Users\matma\Documents\Claude\kamion\artifacts/codex-publikacja13-s25/cli.status
 Oba exit=0. Kod game zgodny z main 09a70b5b50. Plac przekazał 2/64 GLB, wybór spójnej wersji kontakt-plac. Materiały wygenerowane w 1228 s.
 Dalej pod slotem heavy: pwsh scripts/import-region.ps1 -Region dw669-wiadukt -BuildTarget Win64 -MaterialTier High
+DW669 import Win64 Low+High OK 64 fragmenty, 37 w korytarzu. Nowe .meta bez commitu.
+Dalej pod slotem heavy: & ./artifacts/codex-wyplata-player-s25/import.ps1 1 13
