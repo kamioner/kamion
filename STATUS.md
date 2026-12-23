@@ -9698,3 +9698,6 @@ Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\
 
 ### codex-main-unity3-s25 — Budżety GIS 77 na 77 OK
 Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool unity -Owner codex-main-unity3-s25`
+
+### codex-main-unity3-s25 — Win64 ponownie 44 zestawy, usunięto Library, opublikowano WYNIKI.md
+Następny krok: `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64`
