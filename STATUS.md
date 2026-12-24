@@ -9697,3 +9697,6 @@ Następny krok: Import-Csv artifacts/codex-podlasie-produkty54-s25/before.csv | 
 ### Produkty 54 — wynik
 Ponownie 0/11 scalonych. Library zawiera tylko 13 031 plików .meta. Odzyskano 0 GB. GIS 77/77. Raport w artifacts/codex-podlasie-produkty54-s25/WYNIKI.md.
 Następny krok lidera po integracji: git branch --merged main --list 'tile-podlaskie-*-s25'
+
+## codex-podlasie-produkty56-s25 — kontrola 24.12
+11 niescalonych kafli, bez usuwania. Library zawiera tylko .meta. Dalej `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
