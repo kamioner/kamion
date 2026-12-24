@@ -9820,3 +9820,7 @@ Po integracji — pwsh -File artifacts/codex-podlasie-produkty80-s25/audit.ps1 r
 ### codex-podlasie-produkty83-s25 — kontrola wstępna
 107 worktree w zakresie. 11 kafli z exit=0, wszystkie niescalone. Jedyna Library przy started.
 Następny krok — pwsh -File artifacts/codex-podlasie-produkty83-s25/audit.ps1 after
+
+### codex-podlasie-produkty83-s25 — wynik
+77 testów przeszło. Ponowna kontrola 107 wpisów, 0 scalonych kafli, 0 GB odzyskanych. Dowody w artifacts/codex-podlasie-produkty83-s25/WYNIKI.md.
+Po scaleniu kafli — pwsh -File artifacts/codex-podlasie-produkty83-s25/audit.ps1 recheck
