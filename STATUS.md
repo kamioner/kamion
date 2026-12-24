@@ -9674,3 +9674,6 @@ Następnie pod heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-
 
 DW669 s25 — prywatnie wyeksportowane 2 × 64 GLB High, ściana od 0,59 zamiast 11,45 m w przód od s0157. W wycinku s0164 zniknął osobny paved/verge_grass.
 Następnie: pwsh artifacts/codex-dwie-usterki-widoku-s25/po.ps1
+
+DW669 s25 — obejrzane 8 PNG High, obie usterki usunięte. Blokada usuwania Library, cache przeniesiony do lokalnego UnityCache. Dwa dodatkowe ostrzeżenia przy wschodniej granicy Bacieczek.
+Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-dwie-usterki-widoku-s25\WYNIKI.md
