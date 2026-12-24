@@ -9725,3 +9725,5 @@ codex-main-unity4-s25 — Pomiar sworznia 48,9682–58,3241 kN. Dalej pwsh scrip
 codex-main-unity4-s25 — Retest PlayMode GPS, oferty, sworzeń. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-main-unity4-s25
 
 codex-main-unity4-s25 — GIS exit 0, PlayMode retest 94/0/1. Dalej git status --short
+
+codex-main-unity4-s25 — GIS 77/77, runnery 986/986, usunięto Library, metadane importu w artefaktach. Dalej git diff --check 1486a77905 HEAD
