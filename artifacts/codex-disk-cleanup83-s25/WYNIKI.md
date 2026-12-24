@@ -96,3 +96,7 @@ Rozmiar logiczny w GB bez junctionów. C/repo oznacza .claude/worktrees, sama li
 ## Usuwanie worktree
 
 0 kwalifikujących się zakończonych i scalonych. Zachowano wszystkie gałęzie. Próbne git worktree prune nie wskazało pozostałości. Brak D:/kamion-archive i D:/kamion-backup.
+
+## Osierocone katalogi
+
+Usunięto 0. Na C pozostają chroniony tile-bialystok-dojlidy-gorne-s25 i codex-game-triage126-s25 (0,483 GB, exit=0, niescalony, 85 plików bez zgodnego odpowiednika w drzewie gałęzi po sprawdzeniu także LF). Lider powinien ocenić różnice przed usunięciem. Nowy codex-podlasie-produkty51-s25 potwierdzony jako zarejestrowany i rozpoczęty. Na D i E brak sierot podczas pomiaru.
