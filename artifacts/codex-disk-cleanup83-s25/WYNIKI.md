@@ -92,3 +92,7 @@ Rozmiar logiczny w GB bez junctionów. C/repo oznacza .claude/worktrees, sama li
 | 1.4514 | `D/codex-publikacja13-s25/artifacts/q/game/Library` |
 | 1.4514 | `E/codex-ktl-q14-knyszyn-s25/artifacts/iso/game/Library` |
 | 0.5810 | `C/repo/agent-a1e9a7a0a869fb425/game/Library` |
+
+## Usuwanie worktree
+
+0 kwalifikujących się zakończonych i scalonych. Zachowano wszystkie gałęzie. Próbne git worktree prune nie wskazało pozostałości. Brak D:/kamion-archive i D:/kamion-backup.
