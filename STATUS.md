@@ -9627,3 +9627,4 @@ s25: D94 ograniczony do krawędzi ofert, próg i opóźnienie dodatkowego pasa. 
 s25: testy 121 passed. Prywatne buildy bazowe Wiadukt 5694,6 s i Bacieczki 2199,6 s, High clear i overcast obejrzane. Korekta strony płotu w220167930. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-szersze-drogi-s25
 s25: wydzielono lane_run_cuts po błędzie kolizji z licznikiem oznakowania. 4 testy zielone. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-szersze-drogi-s25
 s25: pierwsza para buildów po zmianie wykazała 3 nowe lane_blind_end na Wiadukcie. Ograniczenia przy dwóch węzłach i profil powrotu do D94, 5 testów zielonych. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-szersze-drogi-s25
+s25: kontrola samej sieci po objęciu ograniczeniem całego dojazdu do j:n2292951691 bez nowych ślepych pasów na obu węzłach. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-szersze-drogi-s25
