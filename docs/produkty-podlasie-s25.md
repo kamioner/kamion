@@ -2,6 +2,8 @@
 
 Przy odbiorze nowych dostaw otwórz junction `artifacts/produkty-podlasie/<kafel>` prowadzący do `F:\kamion-archiwum\produkty-podlasie\<kafel>`. Wybierz manifest z korzenia lub z `revisions/<SHA>` zgodny ze scalonym commitem. Świat i trasę KRTG wczytuj względem katalogu tego samego manifestu po kontroli z punktu 2. Jeśli raport zawiera wyłącznie niescalone rewizje, zachowaj dotychczasową dostawę.
 
+W raportach z kontroli SSD kolumna tile zawiera nazwę zadania, np. tile-podlaskie-062-099-r2-s25. Dla tej rewizji otwórz junction podlaskie-062-099 i dopasuj pole commit manifestu do kolumny sha. Zachowaj oznaczenie wariantu r2 w protokole odbioru.
+
 Katalog odbioru to C:\Users\matma\Documents\Claude\kamion\artifacts\produkty-podlasie\podlaskie-XXX-YYY. Każdy kafel ma manifest.json. Pole commit identyfikuje scaloną rewizję. Klucze files są względnymi ścieżkami w paczce. Wartości zawierają kolejno bajty, SHA-256 i historyczną ścieżkę źródłową. Ta ostatnia może już nie istnieć. Pole total obejmuje także wejścia i dowody.
 
 1. Wybierz kafel ze 130 plikami GLB w katalogu world i niepustymi routes, worlds oraz manifests. glb równe 0 oznacza brak świata. Takie archiwa służą tylko do wznowienia pracy. Nie aktywuj ich w grze.
