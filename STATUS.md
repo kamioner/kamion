@@ -9826,3 +9826,5 @@ Następny krok po scaleniu: pwsh -File artifacts\codex-podlasie-produkty82-s25\a
 ## codex-podlasie-produkty84-s25
 Sprawdzono 108 worktree. Wszystkie 11 kafli poza main. Jedyna Library należy do zadania started.
 Następny krok: pwsh -File artifacts/codex-podlasie-produkty84-s25/audit.ps1 after
+Ponowna kontrola potwierdziła 0 scalonych kafli i 0 GB zwolnionych. 77 testów przeszło. Kopie dowodów w artifacts/codex-podlasie-produkty84-s25 zgodne z SHA-256 źródeł.
+Następny krok po scaleniu: pwsh -File artifacts/codex-podlasie-produkty84-s25/audit.ps1 recheck
