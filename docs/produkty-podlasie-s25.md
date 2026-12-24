@@ -283,3 +283,5 @@ Z katalogu worktree rundy 73 uruchom `pwsh -File artifacts/codex-podlasie-produk
 ### Odbiór po zmianie main
 
 Jeśli kolumna main różni się między before.csv i after.csv, do oceny scalenia użyj końcowego pomiaru dla tej samej pary branch i sha. Gdy gałąź zmieniła się od pomiaru, ponów kontrolę jej bieżącego commitu przed wyborem manifestu z magazynu na F.
+
+Przy odbiorze sprawdź w raporcie nazwę kolumny z bajtami. Zero skopiowanych bajtów opisuje tylko daną rundę. Aby ustalić rozmiar wcześniejszej dostawy, zsumuj rozmiary plików z manifestu odpowiadającego wybranej rewizji.
