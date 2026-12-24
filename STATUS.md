@@ -9822,3 +9822,5 @@ Sprawdzono 109 worktree. Wszystkie 11 kafli ma exit=0 i pozostaje poza main. Jed
 Następny krok: pwsh -File artifacts\codex-podlasie-produkty82-s25\audit.ps1 after
 Kontrola końcowa potwierdziła 0 scalonych kafli i 0 GB zwolnionych. WYNIKI.md i dowody skopiowane do C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-produkty82-s25, SHA zgodne.
 Następny krok po scaleniu: pwsh -File artifacts\codex-podlasie-produkty82-s25\audit.ps1 recheck
+ 
+24.12 | codex-podlasie-produkty85-s25 | 11 kafli exit=0 poza main. Jedyna Library w aktywnym zadaniu. Następnie pwsh -File artifacts/codex-podlasie-produkty85-s25/audit.ps1 after
