@@ -9671,3 +9671,6 @@ Następnie: rg -n 'retaining_osm_ways|_is_verge' Data/Regions/dw669-starosielce/
 
 DW669 s25 — dwie północne linie muru w road_cutting, trawiaste obrzeża DDR w siatce terenu. 146 testów zielonych, w tym cztery budżety.
 Następnie pod heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-dwie-usterki-widoku-s25/private.py
+
+DW669 s25 — prywatnie wyeksportowane 2 × 64 GLB High, ściana od 0,59 zamiast 11,45 m w przód od s0157. W wycinku s0164 zniknął osobny paved/verge_grass.
+Następnie: pwsh artifacts/codex-dwie-usterki-widoku-s25/po.ps1
