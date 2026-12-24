@@ -1,5 +1,17 @@
 # Porządki 24.12.2026 • codex-disk-cleanup91-s25
 
+## Bilans w GB
+
+| Dysk | Przed | Po | Zmiana wolnego miejsca |
+|---|---:|---:|---:|
+| C | 60.019724288 | 59.799035904 | -0.220688384 |
+| D | 71.492734976 | 71.485886464 | -0.006848512 |
+| E | 67.576041472 | 65.407459328 | -2.168582144 |
+
+Odzysk potwierdzony na każdym dysku wynosi 0 GB. Pomiary obejmują równoległe zapisy. Wśród 222 niescalonych gałęzi z końcowym statusem 218 ma exit=0.
+
+Lider może po odbiorze wyników rozważyć archiwizację win-build (C, 67,42 GB), codex-publikacja13-s25 (D, 27,15 GB) i build12-s25 (E, 203,84 GB). Rozmiary logiczne obejmują również możliwe hardlinki. Wymagana decyzja lidera i zachowanie produktów. Bez zmian gry, Unity, testów GIS i visual-qa. Dowody obok raportu w before.json oraz uv.txt. Lokalny indeks pomocniczy idx pozostał w ignorowanych artefaktach po blokadzie usuwania.
+
 Wolne przed pracą w GB dziesiętnych — C 60,019724288 • D 71,492734976 • E 67,576041472.
 
 ## Największe katalogi przed pracą
