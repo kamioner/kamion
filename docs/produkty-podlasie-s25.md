@@ -263,3 +263,5 @@ W raportach rundy 56 kolumna `ancestor` w `after.csv` zawiera kod wyjścia Git. 
 Przy ponownym odbiorze porównaj SHA z raportu z aktualnym wynikiem `git rev-parse <gałąź>`. Jeżeli gałąź przesunęła się od kontroli, sprawdź scalenie nowej rewizji i dobierz do niej manifest przez junction. W protokole odbioru zapisz SHA importowanej rewizji i ścieżkę manifestu, aby można było odtworzyć wybór po usunięciu worktree.
 
 W rundzie 58 żadna z 11 rewizji nie weszła do main. Przy odbiorze użyj kolumny tile z after.csv do identyfikacji zadania. Kolumna path wskazuje źródłowy worktree, który po archiwizacji może już nie istnieć. Do importu otwórz manifest przez artifacts/produkty-podlasie/<kafel> na F i porównaj commit z kolumną sha. Przy braku zgodnej, scalonej i zweryfikowanej paczki wstrzymaj import.
+
+Przy odbiorze oddziel kontrolę cache Unity od kontroli dostawy. Pliki `*-cache.json` w raporcie rundy 59 rejestrują obecność Library i Temp. Zniknięcie Temp przy statusie started nie potwierdza zakończenia zadania. Do importu użyj wyłącznie zweryfikowanej paczki z manifestem zgodnym ze scaloną rewizją przez junction kafla na F.

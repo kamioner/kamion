@@ -9715,3 +9715,5 @@ Następny krok lidera po integracji — git branch --merged main --list 'tile-po
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 Kontrola końcowa bez zmian, 0 B skopiowanych i zwolnionych. GIS 77/77. Raport artifacts/codex-podlasie-produkty58-s25/WYNIKI.md.
 Po integracji lider sprawdza: git branch --merged main --list 'tile-podlaskie-*-s25'
+2026-12-24 codex-podlasie-produkty59-s25 WIP. 11 niescalonych kafli, cache tylko w zadaniu started poza wyłączeniami. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+2026-12-24 codex-podlasie-produkty59-s25. GIS 77/77, nadal 0/11 scalonych, 0 GB odzyskanych. Raport artifacts/codex-podlasie-produkty59-s25/WYNIKI.md. Po integracji: git branch --merged main --list 'tile-podlaskie-*-s25'
