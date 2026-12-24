@@ -73,3 +73,5 @@ Błędy odczytu 0. D:/kamion-archive i D:/kamion-backup nie znaleziono.
 - 6882529 D codex-publikacja13-s25
 - 6882529 E codex-ktl-q14-knyszyn-s25
 - 6882529 E codex-ktl-q16-zimny-start-s25
+## Porządki
+- E codex-main-unity4-s25 usunięto przez rmwt.ps1 po dry run, exit=0 i is-ancestor main. 7046235588 bajtów. Gałąź zachowana, wykonano prune.
