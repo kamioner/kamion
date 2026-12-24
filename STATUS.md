@@ -9832,3 +9832,5 @@ Następny krok po scaleniu: pwsh -File artifacts/codex-podlasie-produkty84-s25/a
 ## codex-podlasie-produkty87-s25
 Audyt 113 worktree. Wszystkie 11 kafli ma exit=0 i pozostaje poza main. Jedna Library do kontroli w D:/kamion-wt/codex-kafle-poprawki-s25.
 Następny krok: git -C D:/kamion-wt/codex-kafle-poprawki-s25 ls-files game/Library
+Po kontroli 0 scalonych, 0 GB zwolnionych. Automatyczna blokada usunięcia Library na D (3 507 716 135 B). 77 testów OK. Raport w C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-produkty87-s25\WYNIKI.md.
+Następny krok po scaleniu: pwsh -File artifacts\codex-podlasie-produkty87-s25\audit.ps1 recheck
