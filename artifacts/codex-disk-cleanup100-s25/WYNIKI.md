@@ -86,3 +86,19 @@ Wolne przed (GB dziesiętne) C 79,482 / D 54,735 / E 69,334. Rozmiary logiczne w
 ## Kwalifikacja
 Na main ac22f24be5 brak zakończonych zarejestrowanych worktree ze scaloną gałęzią. Usunięto 0 worktree i 0 gałęzi. git worktree prune -n -v bez wpisów.
 Poza rejestrem na C pozostały chronione tile-bialystok-dojlidy-gorne-s25 i codex-game-triage126-s25 (483346342 B, exit=0, merge-base zwrócił 1). D i E bez sierot.
+
+## Usunięte pliki cache
+Bajty usunięte i bajty pozostałe po kontroli. Zachowano .meta i strukturę katalogów.
+
+    usunięto | pozostało | katalog
+    0 | 6882529 | D:\kamion-wt\codex-ktl-q15-ladowanie-s25\artifacts\iso\game\Library
+    0 | 6882529 | D:\kamion-wt\codex-publikacja13-s25\artifacts\q\game\Library
+    0 | 6882529 | E:\kamion-wt\codex-ktl-q14-knyszyn-s25\artifacts\iso\game\Library
+    0 | 6882529 | E:\kamion-wt\codex-ktl-q16-zimny-start-s25\artifacts\iso\game\Library
+    7158 | 0 | E:\kamion-wt\codex-odbior-nowe-kafle-s25\.pytest_cache
+    5535672716 | 6882529 | E:\kamion-wt\codex-odbior-nowe-kafle-s25\artifacts\q\game\Library
+    7158 | 0 | E:\kamion-wt\codex-podlasie-produkty74-s25\.pytest_cache
+    7158 | 0 | C:\kamion-wt\codex-kafle-ogon-s25\.pytest_cache
+    2863372085 | 6882529 | C:\kamion-wt\codex-kafle-ogon-s25\artifacts\q\game\Library
+    0 | 6882529 | C:\kamion-wt\codex-ktl-profile-drog-s25\artifacts\iso\game\Library
+Brak cli-try*.log powyżej 50 MB w skanowanych katalogach artifacts. Nie było kwalifikujących się __pycache__, Temp ani obj. Globalny uv cache znajduje się poza repo w AppData, więc pominięto prune zgodnie z ochroną katalogów użytkownika.
