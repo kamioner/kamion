@@ -157,7 +157,9 @@ namespace Game.Tests
         string m_PreviousTrip;
 
         [TestCase("ABCDBE", "012345", "BCDBE-", false)]
-        [TestCase("ABCCBBE", "0122445", "BCDDEE-", false)]
+        // C -> B crosses back to the adjacent first B. Only D -> B enters the second visit.
+        [TestCase("ABCCBBE", "0122115", "BCDDCC-", false)]
+        [TestCase("ABCCDBBE", "01223445", "BCDDBEE-", false)]
         [TestCase("ABCXXBE", "012--45", "BCD--E-", false)]
         [TestCase("ABCDBXBE", "01234-45", "BCDBE-E-", false)]
         [TestCase("ABCDBED", "0123453", "BCDBE-B", false)]
