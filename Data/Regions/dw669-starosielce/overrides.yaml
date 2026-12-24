@@ -1,7 +1,10 @@
 overrides:
   - id: dw669-niepodleglosci-cutting
     kind: road_cutting
-    retaining_osm_ways: [863559080, 863559081, 863559082, 863559083, 863559084, 863559085, 863559086, 863559087, 863559088]
+    # Northern portal at route_s0157: both banks continue up to the crossing
+    # (local ortho and NMT). Plan clipping against the upper road opens the cut.
+    retaining_osm_ways: [863559080, 863559081, 863559082, 863559083, 863559084, 863559085, 863559086, 863559087, 863559088,
+                         863559095, 863559096]
     portals:
       - id: niepodleglosci-south
         # WORKING_VALUE: cover both lower carriageways across the upper roundabout.
