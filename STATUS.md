@@ -9756,3 +9756,7 @@ Następny krok po integracji — git branch --merged main --list 'tile-podlaskie
 ### codex-podlasie-produkty66-s25 — kontrola SSD
 11 zakończonych kafli poza main. Brak cache do usunięcia. Następnie `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
 Runda 66 zakończona. 77 testów OK, 0 GB odzyskanych. Raport artifacts/codex-podlasie-produkty66-s25/WYNIKI.md. Po integracji ponów `git branch --merged main --list "tile-podlaskie-*-s25"`.
+
+### codex-podlasie-produkty67-s25 — kontrola SSD
+11 kafli z exit=0 poza main. Library na D ma status started.
+Następnie `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
