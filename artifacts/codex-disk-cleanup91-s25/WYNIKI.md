@@ -309,3 +309,6 @@ Kod wyjścia nie przesądza o jakości wyniku. Lista obejmuje również gałęzi
 - tile-podlaskie-090-138-s25 (exit=0)
 - tile-podlaskie-091-136-s25 (exit=0)
 - tile-podlaskie-104-151-r2-s25 (exit=0)
+
+## Pozostałości poza rejestrem
+C: codex-game-triage126-s25 (exit=0) — 483346342 B. Automatyczna kontrola odrzuciła usunięcie kopii zgodnych z 50264e17dd (blocked by policy). Pozostawiono całość. HANDOVER.md, STATUS.md i scripts/cli-jobs/start-job.ps1 różnią się od gałęzi, game zawiera Packages i ProjectSettings. Pozostałe niezarejestrowane katalogi tile-bialystok-dojlidy-gorne-s25 oraz codex-szersze-drogi-s25 chronione. D:\kamion-archive i D:\kamion-backup nie istnieją.
