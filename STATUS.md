@@ -9841,3 +9841,6 @@ Dalej: Get-Item 'D:/kamion-wt/codex-kafle-poprawki-s25/game/Library' | Format-Li
 
 Pomiar D: Library zawiera 13031 .meta w PackageCache. Kontrola odrzuciła czyszczenie, bez zmian na D.
 Dalej: pwsh -File artifacts/codex-podlasie-produkty88-s25/audit.ps1 after
+
+codex-podlasie-produkty88-s25 — 77 testów OK, 0/11 scalonych, 0 GB zwolnionych. Raport w artifacts/codex-podlasie-produkty88-s25/WYNIKI.md.
+Po scaleniu: pwsh -File artifacts/codex-podlasie-produkty88-s25/audit.ps1 recheck
