@@ -87,3 +87,6 @@ Brak zakończonych scalonych worktree do usunięcia. Obie scalone gałęzie agen
 
 ## Pozostałości
 Na C pozostawiono chroniony tile-bialystok-dojlidy-gorne-s25 oraz codex-game-triage126-s25 (0,483 GB). W drugim 85 z 4969 plików różni się od niescalonej gałęzi nawet po normalizacji CRLF. Lider powinien porównać zmiany przed usunięciem. Na D i E bez osieroconych katalogów w pomiarze.
+
+## Cache i logi
+uv cache prune — brak nieużywanych wpisów. Brak cli-try*.log powyżej 50 MB. Library, Temp i obj tylko w chronionych katalogach lub w codex-kafle-poprawki-s25 (merge-skip, prywatne buildy do odbioru). W przeszukanych zakończonych katalogach poza ochroną wykryto .pytest_cache w codex-podlasie-produkty86-s25 (7158 B). Automatyczna kontrola odrzuciła usunięcie ze względu na politykę. Skan plików Python pomijał środowiska .venv.
