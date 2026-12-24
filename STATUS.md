@@ -9788,3 +9788,5 @@ Po integracji wykonaj git branch --merged main --list 'tile-podlaskie-*-s25'
 ### codex-podlasie-produkty72-s25 — kontrola 24.12
 90 wpisów, 11 kafli exit=0, 0 scalonych. Jedyna Library na D należy do zadania started.
 Następnie: git branch --merged main --list 'tile-podlaskie-*-s25'
+Runda 72 zamknięta. Ponownie 0 scalonych, 0 GB zwolnionych, 77 testów GIS zaliczonych. Raport w artifacts/codex-podlasie-produkty72-s25/WYNIKI.md.
+Po scaleniu kafli: git branch --merged main --list 'tile-podlaskie-*-s25'
