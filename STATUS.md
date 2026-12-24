@@ -9674,3 +9674,6 @@ Runda 50. 11 kafli exit=0, żaden nie jest przodkiem main ac50073da0d73e920bc13e
 
 Runda 50. 0 GB odzyskanych. Library na C zawiera .meta, kontrola odrzuciła usuwanie. 77 testów GIS OK. Raport artifacts/codex-podlasie-produkty50-s25/WYNIKI.md.
 Następny krok lidera — git branch --merged main --list 'tile-podlaskie-*-s25'
+
+## codex-podlasie-produkty51-s25 — audyt
+11 kafli z exit=0, wszystkie poza main 1a0ed9c112. Bez usuwania worktree. Dalej: Get-ChildItem -LiteralPath 'C:\kamion-wt\codex-playmode-ktl-s25\game\Library' -Force
