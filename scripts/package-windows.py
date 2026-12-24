@@ -723,7 +723,7 @@ def _write_zip(plan: Plan, tmp: Path, extra: dict[str, bytes], compresslevel: in
             entries.append({"path": arc, "bytes": size, "sha256": digest})
         if remaining:
             raise PackageError(f"{next(iter(remaining))}: missing entry for the planned build")
-        listing = "".join(f"{d}  {a}\n" for d, a in sums).encode("ascii", "backslashreplace")
+        listing = "".join(f"{d}  {a}\n" for d, a in sums).encode("utf-8")
         zf.writestr(_zinfo(f"{root}/{SUMS_NAME}", len(listing), compresslevel), listing)
     return entries
 
