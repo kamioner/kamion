@@ -62,7 +62,7 @@ Przed pracami wolne C 62,965055488 GB, D 64,821448704 GB, E 73,916751872 GB. GB 
 - 0.206299 GB  C:\Users\matma\Documents\Claude\kamion\artifacts\fields2-s24
 - 0.202978 GB  C:\Users\matma\Documents\Claude\kamion\artifacts\codex-odbior-g39-g41-s25
 - 0.198532 GB  C:\Users\matma\Documents\Claude\kamion\artifacts\neon-farfield-s24
-## game/Library w worktree, rozmiary dodatnie
+## game/Library także w podkatalogach worktree, rozmiary dodatnie
 - 48.942055 GB  E:\kamion-wt\build12-s25
 - 18.830891 GB  C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\win-build
 - 3.502369 GB  D:\kamion-wt\codex-kafle-poprawki-s25
@@ -77,3 +77,106 @@ Przed pracami wolne C 62,965055488 GB, D 64,821448704 GB, E 73,916751872 GB. GB 
 - 0.006883 GB  E:\kamion-wt\codex-ktl-q16-zimny-start-s25
 ## STATUS 1
 Pomiar zakończony. Dalej git worktree list --porcelain.
+## STATUS 2
+Brak zarejestrowanych worktree do usunięcia przez rmwt.ps1. Scalone poza main tylko dwa chronione agent-*. Gałęzie zachowane. Dalej git worktree prune --dry-run -v.
+## Niescalone gałęzie zarejestrowanych worktree z exit (kody niezerowe wymagają weryfikacji)
+- codex-etap3-plan-s25 • exit=0 2026-12-19T19:06:15
+- codex-g63-b3903-s25 • exit=0 2026-12-17T23:10:03
+- codex-g63-b3907-s25 • exit=0 2026-12-17T23:15:37
+- codex-g70-b4614-s25 • exit=0 2026-12-18T11:08:50
+- codex-g80-b5601-s25 • exit=0 2026-12-18T18:57:10
+- codex-ktl-profile-drog-s25 • exit=0 2026-12-23T16:15:10
+- codex-ktl-q11-las-szwy-s25 • exit=0 2026-12-22T19:07:44
+- codex-petla-fix-01-s25 • exit=0 2026-12-20T12:35:39
+- tile-podlaskie-062-099-r2-s25 • exit=0 2026-12-18T23:33:29
+- tile-podlaskie-062-099-s25 • exit=0 2026-12-18T09:28:08
+- tile-podlaskie-069-118-s25 • exit=0 2026-12-18T12:33:34
+- tile-podlaskie-088-151-s25 • exit=0 2026-12-18T10:14:50
+- tile-podlaskie-104-151-r2-s25 • exit=0 2026-12-19T00:02:59
+- codex-g121-b9712-s25 • exit=0 2026-12-19T20:07:14
+- codex-g50-b2609-s25 • exit=0 2026-12-17T08:10:21
+- codex-g51-b2701-s25 • exit=0 2026-12-17T08:25:46
+- codex-g51-b2702-s25 • exit=0 2026-12-17T08:26:31
+- codex-g51-b2715-s25 • exit=0 2026-12-17T08:36:45
+- codex-g54-b3001-s25 • exit=0 2026-12-17T11:27:53
+- codex-g56-b3207-s25 • exit=0 2026-12-17T14:43:14
+- codex-g56-b3210-s25 • exit=0 2026-12-17T14:46:15
+- codex-g56-b3214-s25 • exit=0 2026-12-17T14:49:19
+- codex-ktl-eksport-002-s25 • exit=0 2026-12-20T00:30:15
+- codex-ktl-eksport-004-s25 • exit=0 2026-12-19T23:23:49
+- codex-ktl-eksport-007-s25 • exit=0 2026-12-19T23:18:43
+- codex-ktl-eksport-008-s25 • exit=0 2026-12-20T00:23:48
+- codex-ktl-eksport-010-s25 • exit=0 2026-12-19T23:36:54
+- codex-ktl-eksport-012-s25 • exit=0 2026-12-20T08:54:07
+- codex-ktl-eksport-014-s25 • exit=0 2026-12-20T08:55:13
+- codex-ktl-eksport-016-s25 • exit=0 2026-12-20T08:59:16
+- codex-ktl-eksport-018-s25 • exit=0 2026-12-20T08:53:35
+- codex-ktl-eksport-020-s25 • exit=0 2026-12-20T08:55:02
+- codex-ktl-eksport-030-s25 • exit=0 2026-12-20T10:36:59
+- codex-ktl-eksport-031-s25 • exit=0 2026-12-20T11:04:39
+- codex-ktl-eksport-032-s25 • exit=0 2026-12-20T11:12:05
+- codex-ktl-eksport-033-s25 • exit=0 2026-12-20T11:05:19
+- codex-ktl-eksport-034-s25 • exit=0 2026-12-20T11:05:41
+- codex-ktl-eksport-035-s25 • exit=0 2026-12-20T11:08:57
+- codex-ktl-eksport-036-s25 • exit=0 2026-12-20T11:20:55
+- codex-ktl-eksport-037-s25 • exit=0 2026-12-20T11:21:22
+- codex-ktl-eksport-038-s25 • exit=0 2026-12-20T11:20:42
+- codex-ktl-eksport-039-s25 • exit=0 2026-12-20T11:21:29
+- codex-ktl-eksport-040-s25 • exit=0 2026-12-20T11:27:23
+- codex-ktl-eksport-042-s25 • exit=0 2026-12-20T11:36:39
+- helium-budynki-na-jezdni-s25 • exit=0 2026-12-22T16:02:40
+- helium-dzialki-szybkosc-s25 • exit=0 2026-12-22T15:40:56
+- helium-ktl-092-092-s25 • exit=0 2026-12-23T08:01:52
+- helium-ktl-droga-teren-s25 • exit=0 2026-12-23T02:06:32
+- helium-starty-ofert-s25 • exit=0 2026-12-23T07:58:53
+- helium-strzalki-pasow-s25 • exit=0 2026-12-23T07:58:48
+- helium-znaki-miejsca-s25 • exit=0 2026-12-22T23:38:57
+- helium-znaki-naprawa-s25 • exit=0 2026-12-23T00:28:27
+- mistral-backlog-stan-s25 • exit=0 2026-12-22T04:10:41
+- mistral-domy-na-drodze-s25 • exit=0 2026-12-23T03:48:10
+- mistral-limity-tras-s25 • exit=0 2026-12-23T08:16:41
+- mistral-place-odbioru-s25 • exit=0 2026-12-23T11:21:04
+- mistral-runnery-net-s25 • exit=0 2026-12-21T23:52:52
+- mistral-start-kursu-przeglad-s25 • exit=0 2026-12-23T08:52:55
+- mistral-szerokosc-poprawki-s25 • exit=0 2026-12-22T19:38:44
+- mistral-szerokosc-poprawki2-s25 • exit=0 2026-12-22T21:16:42
+- mistral-waskie-drogi-pomiar-s25 • exit=0 2026-12-23T15:47:54
+- mistral-zatrzymania-obrazu-s25 • exit=0 2026-12-23T16:48:40
+- mistral-znaki-oferty-s25 • exit=3 2026-12-22T21:20:37
+- mistral-znaki-poprawki-s25 • exit=0 2026-12-22T23:14:00
+- opus-przeglad-dzialki-s25 • exit=3 2026-12-22T16:58:02
+- tile-dk65-grajewo-22-s25 • exit=0 2026-12-20T01:25:21
+- tile-dk65-grajewo-23-s25 • exit=3 2026-12-20T02:51:05
+- tile-podlaskie-090-138-s25 • exit=0 2026-12-18T16:52:40
+- codex-g56-b3201-s25 • exit=0 2026-12-17T14:30:01
+- codex-g91-b6703-s25 • exit=0 2026-12-19T02:25:38
+- codex-ktl-eksport-001-s25 • exit=0 2026-12-20T00:06:13
+- codex-ktl-odbior-unity-s25 • exit=0 2026-12-21T13:31:52
+- codex-ktl-q15-ladowanie-s25 • exit=0 2026-12-23T03:35:52
+- codex-ktl-q5-19-s25 • exit=0 2026-12-21T15:26:34
+- codex-post12-integ3-s25 • exit=0 2026-12-04T03:30:48
+- codex-post12-integ4-s25 • exit=0 2026-12-04T05:34:49
+- codex-publikacja13-s25 • exit=0 2026-12-23T03:59:23
+- codex-siatki-pomiar-s25 • exit=0 2026-12-22T13:01:23
+- mistral-zdjecia-kafli-a-s25 • exit=0 2026-12-23T21:13:21
+- mistral-zdjecia-kafli-b-s25 • exit=0 2026-12-23T21:12:00
+- mistral-zdjecia-kafli-c-s25 • exit=0 2026-12-23T21:37:34
+- tile-podlaskie-063-107-r2-s25 • exit=0 2026-12-18T23:20:14
+- tile-podlaskie-067-106-r2-s25 • exit=0 2026-12-18T23:32:17
+- tile-podlaskie-079-085-r2-s25 • exit=0 2026-12-18T23:41:20
+- codex-g11-polskie-nazwy-s25 • exit=0 2026-12-12T14:57:09
+- codex-g71-b4703-s25 • exit=0 2026-12-18T11:33:42
+- codex-grajewo-build-s25 • exit=0 2026-12-22T03:01:51
+- codex-ktl-eksport-027-s25 • exit=0 2026-12-20T10:20:42
+- codex-ktl-luki-naprawa-s25 • exit=1 2026-12-22T03:43:38
+- codex-ktl-q12-obraz-s25 • exit=0 2026-12-22T20:47:45
+- codex-ktl-q13-player-s25 • exit=0 2026-12-23T00:11:47
+- codex-ktl-q14-knyszyn-s25 • exit=0 2026-12-23T01:19:38
+- codex-ktl-q16-zimny-start-s25 • exit=0 2026-12-23T10:47:54
+- codex-oferty-przebudowa-s25 • exit=0 2026-12-24T03:18:06
+- codex-podlasie-produkty58-s25 • exit=0 2026-12-24T09:20:45
+- codex-siatki-wspolne-s25 • exit=0 2026-12-22T08:32:17
+- codex-slepe-pasy-s25 • exit=0 2026-12-24T04:26:41
+- tile-podlaskie-089-153-s25 • exit=0 2026-12-18T09:40:41
+- tile-podlaskie-091-136-s25 • exit=0 2026-12-18T18:23:06
+- codex-game-triage126-s25 • exit=0, poza rejestrem, 483346342 B, niescalona
