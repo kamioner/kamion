@@ -248,3 +248,7 @@ Runda 52 nie dostarczyła paczek. Przy ponownym użyciu nazwy kafla sprawdź pol
 ### Jak odczytać raport rundy 53
 
 Kolumna „Nowe produkty B” podaje liczbę skopiowanych bajtów. Zero przy niescalonej gałęzi nie określa rozmiaru istniejącej paczki. Po scaleniu sprawdź SHA rewizji w manifeście przez junction kafla na F. Przed importem zweryfikuj pliki zgodnie z punktami 1–3. Sama obecność junctionu nie potwierdza dostawy danej rewizji.
+
+### Warianty tego samego kafla w rundzie 55
+
+Dla 062-099 istnieją osobne gałęzie podstawowa i r2. Obie pozostają poza main w chwili kontroli. Po integracji odczytaj SHA wybranej gałęzi z kolumny `sha` w `artifacts/codex-podlasie-produkty55-s25/after.csv` i potwierdź, że nadal wskazuje tę samą rewizję. Przez junction kafla na F wybierz manifest z takim samym polem `commit`. Jeżeli żadna paczka nie pasuje, wstrzymaj import. Po weryfikacji SHA-256 i glTF 2 pobierz świat i trasę z jednej dostawy zgodnie z procedurą na początku dokumentu.
