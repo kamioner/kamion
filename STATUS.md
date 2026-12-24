@@ -9790,3 +9790,7 @@ Po integracji wykonaj git branch --merged main --list 'tile-podlaskie-*-s25'
 Następnie: git branch --merged main --list 'tile-podlaskie-*-s25'
 Runda 72 zamknięta. Ponownie 0 scalonych, 0 GB zwolnionych, 77 testów GIS zaliczonych. Raport w artifacts/codex-podlasie-produkty72-s25/WYNIKI.md.
 Po scaleniu kafli: git branch --merged main --list 'tile-podlaskie-*-s25'
+
+### Podlasie, runda 75
+108 worktree, 11 kafli niescalonych, jedyna Library przy started.
+Dalej po testach uruchom `pwsh -File artifacts/codex-podlasie-produkty75-s25/audit.ps1 after`.
