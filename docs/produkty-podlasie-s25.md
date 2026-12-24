@@ -160,10 +160,7 @@ Get-Content -LiteralPath "$($link.FullName)/manifest.json" -Raw -ErrorAction Sto
 W raporcie rundy 6 plik junctions.csv potwierdza zgodność celu junctionu z nazwą kafla i obecność głównego manifestu w chwili pomiaru. Przed importem sprawdź ponownie cel przez (Get-Item -LiteralPath $katalogKafla).Target. Następnie wybierz manifest zgodny z rewizją regionu i zweryfikuj pliki według punktu 2. Sam wpis w CSV nie potwierdza integralności produktów ani kompletności świata.
 ## Odbiór po usunięciu worktree
 
-Brak lokalnej gałęzi kafla nie przesądza o braku produktu. Listę dostaw odczytaj z magazynu, uwzględniając również revisions. Dla wybranej dostawy sprawdź w repozytorium pole commit poleceniem `git merge-base --is-ancestor <SHA> main`. Tylko kod 0 potwierdza scalenie. Następnie sprawdź zgodność z rewizją do importu i wykonaj kontrole plików opisane powyżej.
-## Odbiór po usunięciu worktree
-
-Jeśli gałąź kafla została już usunięta, sprawdź obecność rewizji z manifestu przez `git merge-base --is-ancestor <commit> main`. Wynik 0 potwierdza scalenie. Pobierz pliki regionu z tej rewizji w izolowanej kopii, a binaria z odpowiadającej jej paczki na F zgodnie z krokami 1–5. Przy braku rewizji lub błędzie Git wstrzymaj odbiór i sprawdź historię z liderem.
+Z raportu archiwizacji odczytaj SHA dostawy. Przez junction kafla na C wybierz na F manifest w korzeniu lub w revisions zgodny z tym SHA. Sprawdź pole commit poleceniem `git merge-base --is-ancestor <commit> main`. Przy wyniku innym niż 0 wstrzymaj import i sprawdź historię z liderem. Po potwierdzeniu scalenia pobierz pliki regionu z tej rewizji Git do izolowanego projektu, a binaria z wybranej paczki według punktów 1–5.
 
 ## Odbiór R3 z rundy 35
 
