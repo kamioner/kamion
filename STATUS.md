@@ -9729,3 +9729,5 @@ Następny krok po integracji: git branch --merged main --list 'tile-podlaskie-*-
 ### produkty61 — 24.12.2026
 Sprawdzono 112 wpisów Git. 11 kafli z exit=0 poza main. Jedyna wykryta Library należy do zadania started.
 Następny krok — git branch --merged main --list 'tile-podlaskie-*'
+Runda 61 zakończona. Drugi audyt bez zmian, zwolniono 0 GB. 77 testów GIS przeszło. Raport w artifacts/codex-podlasie-produkty61-s25/WYNIKI.md.
+Następny krok lidera po integracji — git branch --merged main --list 'tile-podlaskie-*'
