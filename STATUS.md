@@ -9788,3 +9788,6 @@ Po integracji wykonaj git branch --merged main --list 'tile-podlaskie-*-s25'
 ### codex-podlasie-produkty73-s25
 Kontrola 1. Wszystkie 11 kafli poza main. Jedyna Library na D należy do zadania started.
 Następny krok `pwsh -File artifacts/codex-podlasie-produkty73-s25/audit.ps1 after`
+
+Runda 73. Ponownie 0/11 scalonych, 0 B skopiowanych i 0 GB zwolnionych. 77 testów zaliczonych. Raport w artifacts/codex-podlasie-produkty73-s25/WYNIKI.md.
+Po zmianie main lub zakończeniu zadania na D uruchom `pwsh -File artifacts/codex-podlasie-produkty73-s25/audit.ps1 recheck`.

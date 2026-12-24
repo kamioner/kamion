@@ -276,3 +276,7 @@ Przed odbiorem porównaj kolumnę `main` z `after.csv` z wynikiem `git rev-parse
 W raportach z kolumną name (np. runda 65) traktuj ją jak tile. Wiersz z ancestor=1 pomiń przy imporcie. Po scaleniu dopasuj pole commit manifestu na F do sha z aktualnej kontroli i zweryfikuj paczkę według punktu 2.
 
 Przed importem porównaj cel junctionu z F:\kamion-archiwum\produkty-podlasie\<kafel>. Gdy link jest zerwany lub prowadzi do innego kafla, wstrzymaj import i zgłoś ścieżkę liderowi.
+
+### Ponowna kontrola przed odbiorem
+
+Z katalogu worktree rundy 73 uruchom `pwsh -File artifacts/codex-podlasie-produkty73-s25/audit.ps1 recheck`. Skrypt zapisuje stan Git i cache w recheck.csv. Po archiwizacji dla wierszy z ancestor=0 i status=exit=0 porównaj sha z polem commit manifestu przez junction na F. Importuj świat i trasę z tej samej paczki po sprawdzeniu rozmiarów, SHA-256 i nagłówków. Zachowaj CSV sprzed usunięcia worktree, bo kolejny skan pominie usunięte wpisy.
