@@ -118,7 +118,9 @@ namespace Game.Tests
         [TestCase("etap2-tam", 0)]
         [TestCase("etap2-tam", 1)]
         [TestCase("etap2-powrot", 26.77)] // p40 first tractor sample in dw678-03
-        public void ResumeSeam(string id, double progress)
+        [TestCase("etap2-powrot", 1, true)]
+        [TestCase("etap2-tam", 1, true)]
+        public void ResumeSeam(string id, double progress, bool slow = false)
         {
             var graph = TileGraph.LoadDefault();
             var job = Array.Find(JsonUtility.FromJson<Catalog>(
@@ -189,7 +191,30 @@ namespace Game.Tests
             Assert.IsFalse(stream.PrepareResume(point));
             stream.Policy.SetState(other, TileState.Activating);
             Assert.IsFalse(stream.PrepareResume(point));
-            stream.AdoptVisualQaTile(TileRoot(graph.Tiles[other]));
+            var neighbour = TileRoot(graph.Tiles[other]);
+            if (slow)
+            {
+                var chunk = Make("Chunk_0");
+                chunk.transform.SetParent(neighbour.transform, false);
+                chunk.SetActive(false);
+                stream.activationBudgetMs = 0f; // Force the last chunk and Ready into separate updates.
+                const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+                var type = typeof(WorldStreamer);
+                var tiles = (Array)type.GetField("m_Tiles", flags).GetValue(stream);
+                var tile = tiles.GetValue(other);
+                type.GetMethod("Register", flags).Invoke(stream, new object[] { tile, neighbour, null });
+                type.GetMethod("Place", flags).Invoke(stream, new[] { tile });
+                var step = type.GetMethod("ProgressActivation", flags);
+                step.Invoke(stream, null);
+                Assert.IsTrue(chunk.activeInHierarchy);
+                Assert.AreEqual(TileState.Activating, stream.Policy.StateOf(other));
+                Assert.IsFalse(stream.PrepareResume(point));
+                Assert.IsNull(stream.FrameOf(other));
+                Assert.IsTrue(TouchesBarrier());
+                step.Invoke(stream, null);
+                Assert.AreEqual(TileState.Ready, stream.Policy.StateOf(other));
+            }
+            else stream.AdoptVisualQaTile(neighbour);
             Assert.IsTrue(stream.PrepareResume(point));
             Assert.IsFalse(barrier.activeInHierarchy);
             Assert.IsTrue(point.TryRestore(origin, out var a, out var b));
