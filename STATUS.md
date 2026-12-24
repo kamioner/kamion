@@ -9727,3 +9727,5 @@ codex-main-unity4-s25 — Retest PlayMode GPS, oferty, sworzeń. Dalej pwsh scri
 codex-main-unity4-s25 — GIS exit 0, PlayMode retest 94/0/1. Dalej git status --short
 
 codex-main-unity4-s25 — GIS 77/77, runnery 986/986, usunięto Library, metadane importu w artefaktach. Dalej git diff --check 1486a77905 HEAD
+
+codex-main-unity4-s25 — WYNIKI.md i dowody zapisane. Lider po weryfikacji danych pod slotem unity: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
