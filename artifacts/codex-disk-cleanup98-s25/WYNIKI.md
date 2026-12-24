@@ -369,3 +369,8 @@ Brak zakończonych i scalonych do usunięcia. 100 zarejestrowanych worktree z ex
 - tile-podlaskie-090-138-s25  exit=0 2026-12-18T16:52:40
 - tile-podlaskie-091-136-s25  exit=0 2026-12-18T18:23:06
 - tile-podlaskie-104-151-r2-s25  exit=0 2026-12-19T00:02:59
+
+## Osierocone katalogi
+D i E bez sierot. Na C zachowano chroniony tile-bialystok-dojlidy-gorne-s25 oraz codex-game-triage126-s25 (483 346 342 B). Gałąź 50264e17dd nie jest przodkiem main mimo wcześniejszego scalenia 573051c10a. Porównanie 4969 plików przez osobny indeks Git wykazało różnice w HANDOVER.md, STATUS.md i scripts/cli-jobs/start-job.ps1. Do sprawdzenia przez lidera przed usunięciem.
+
+## Cache
