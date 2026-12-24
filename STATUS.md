@@ -9801,3 +9801,6 @@ git branch --merged main --list "tile-podlaskie-*-s25"
 ## codex-podlasie-produkty77-s25
 108 worktree w audycie, 11 kafli poza main. Jedyna Library w zadaniu started.
 Dalej: pwsh -File artifacts/codex-podlasie-produkty77-s25/audit.ps1 after
+
+codex-podlasie-produkty77-s25 — 77 testów GIS OK. Nadal 0 scalonych z 11, zwolniono 0 B. Raport artifacts/codex-podlasie-produkty77-s25/WYNIKI.md.
+Po scaleniu kafli: pwsh -File artifacts/codex-podlasie-produkty77-s25/audit.ps1 recheck
