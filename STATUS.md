@@ -9809,3 +9809,6 @@ git branch --merged main --list "tile-podlaskie-*-s25"
 
 ### codex-podlasie-produkty78-s25 — wynik
 0 GB odzyskanych, 77 testów zaliczonych. Po scaleniu — pwsh -File artifacts/codex-podlasie-produkty78-s25/audit.ps1 recheck
+
+### codex-podlasie-produkty80-s25 — pomiar początkowy
+11 rewizji z exit=0 poza main. Jedyna Library w zadaniu started. Następny krok — pwsh -File artifacts/codex-podlasie-produkty80-s25/audit.ps1 after
