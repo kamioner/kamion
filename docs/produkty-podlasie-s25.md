@@ -292,3 +292,7 @@ Przy odbiorze wariantów takich jak 062-099 i 062-099-r2 zachowaj pełną nazwę
 
 Gdy w raporcie występują równocześnie wariant podstawowy i r2 (np. 062-099 w rundzie 78), sprawdź scalenie każdego osobno. We wspólnym junctionie podlaskie-062-099 wybierz manifest po pełnym SHA odbieranej rewizji. Kolejność wierszy CSV nie określa wersji do importu.
 Jeśli after.csv zawiera wyłącznie niescalone kafle, jak w rundzie 82, po scaleniu uruchom z worktree tej rundy `pwsh -File artifacts/codex-podlasie-produkty82-s25/audit.ps1 recheck`. W recheck.csv sprawdź status, ancestor i sha przed archiwizacją. Do importu wybierz przez junction manifest dla tego SHA dopiero po potwierdzeniu kopii na F.
+
+## Odbiór po rundzie 85
+
+Żadna z 11 rewizji w artifacts/codex-podlasie-produkty85-s25/after.csv z nazwą tile-podlaskie-*-s25 nie była scalona. Jeśli junction już istnieje, przed importem porównaj sha z kolumny audytu z polem commit w manifest.json w katalogu kafla lub revisions/<SHA>. Przy braku zgodnej paczki odłóż import tej rewizji do czasu scalenia i weryfikacji kopii na F.
