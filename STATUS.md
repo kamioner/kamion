@@ -9700,3 +9700,5 @@ Następny krok lidera po integracji: git branch --merged main --list 'tile-podla
 
 ## codex-podlasie-produkty56-s25 — kontrola 24.12
 11 niescalonych kafli, bez usuwania. Library zawiera tylko .meta. Dalej `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+Runda 56 zakończona. GIS 77/77. Ponownie 0/11 scalonych, 0 GB do odzyskania. Raport artifacts/codex-podlasie-produkty56-s25/WYNIKI.md. Po integracji `git branch --merged main --list "tile-podlaskie-*-s25"`.
