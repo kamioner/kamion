@@ -529,6 +529,7 @@ aw\derived\<kafel> /MIR` dla każdego przebudowanego kafla; przed reimportem spr
 - 22.11 01:2x (s24) :17 — 4 agentów wznowionych po limicie pracuje.
 - 22.11 :xx (s24) **Scalony monuments-s24 (ADR 0325)**: figura Zygmunta Augusta (2380 tris, kryza/korona/łańcuchy/płaszcz bez rąk — jak rzeźba; twarz toporna, w cieniu ciemna), bruk Placu Czarnieckiego: granit w romby z czerwonymi pasami (krata 2,255 m / 53,75° z ortofoto), tekstury +16,6 MB High; EditMode 1412/0. Kafle NIE synchronizowane (fala 6 przebudowuje bez tego kodu → knyszyn/tykocin do przebudowy po fali). Do usunięcia ręcznie: C:\artifacts\monuments-s24 (rendery Blendera poza repo, blokada zabezpieczeń). Pozostali: regen-wave-6, road-surface, banks-verges.
 - 22.11 :17 (s24) — 3 agentów w toku (fala 6/build #4, road-surface, banks-verges).
+- **24.12 12:13 (auto-merge)** scalono 1, pominięto 0 (konflikty).
 - **24.12 11:52 (lider s26): 31 Z 31 KAFLI ZBUDOWANYCH.** kafle-komplet robi zdjęcia i trasy, ma manifest.json i publikuj.ps1 (jego wiadukt wstrzymany: 57 urwanych pasów, zastępuje go wersja z kafle-poprawki). kafle-poprawki ma prywatny zestaw 27 + 4 ze sprawdzonymi sumami. Decyzja lidera: pozostałych 27 kafli NIE przebudowywać dla samej zmiany edge_batter (tylko wygląd brzegu trawy), wejdzie przy następnej budowie. Poprzednia paczka ofert: worktree z E usuwany, kopia z C przenoszona na F:/kamion-archiwum/codex-oferty-przebudowa-s25. C 47, D 46, E 77 GB.
 - **24.12 11:27 (auto-merge)** scalono 3, pominięto 0 (konflikty).
 - **24.12 11:00 (auto-merge)** scalono 1, pominięto 0 (konflikty).
