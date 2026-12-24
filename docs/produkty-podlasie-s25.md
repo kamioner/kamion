@@ -242,3 +242,5 @@ Jeśli raport rundy podaje 0 skopiowanych bajtów i „nie dotyczy” w kolumnie
 Przy odbiorze z F odróżniaj wynik Git od wyniku kopiowania. W before.csv i after.csv rundy 50 kolumna ancestor zawiera kod wyjścia git merge-base --is-ancestor. Wartość 1 oznacza, że gałąź nie weszła do main. Dla tych wierszy nie powstała nowa paczka do importu.
 
 Przed importem sprawdź nazwę kolumny z rozmiarem. W rundzie 51 „Skopiowane B” mierzy wyłącznie nowe kopie. Dla każdej gałęzi z kodem 1 w before.csv wstrzymaj odbiór tej rewizji do scalenia i weryfikacji dostawy na F.
+
+Runda 52 nie dostarczyła paczek. Przy ponownym użyciu nazwy kafla sprawdź pole commit w manifest.json przez junction w artifacts/produkty-podlasie. Jeśli katalog główny wskazuje starszy commit, szukaj właściwej paczki w revisions/<SHA> i sprawdź jej własny manifest przed importem. Brak zgodnej rewizji wstrzymuje import.
