@@ -312,4 +312,13 @@ exit=0 oznacza poprawne zakończenie procesu. Pozostałe wymagają sprawdzenia. 
 - codex-tykocin-obrys-s25 · exit=0 · poza zestawieniem katalogów
 - mistral-review-integration2-s25 · exit=0 · poza zestawieniem katalogów
 - mistral-review-w20-vqa-s25 · exit=0 · poza zestawieniem katalogów
-Następny krok — Get-PSDrive C,D,E
+## Cache i logi
+Sprawdzono queue.txt, research-pending.txt, dostępne pliki p i p2, merge-skip i przekazanie lidera. Duże Library są chronione lub aktywne. Kopie w artifacts/iso i artifacts/q zawierają .meta. Brak dostępnych do usunięcia Temp, obj i __pycache__. Automatyczna kontrola odrzuciła usunięcie E:\kamion-wt\codex-podlasie-produkty80-s25\.pytest_cache (7158 B, blokada zasad). Globalny cache uv leży w profilu poza repo, więc pominięto uv cache prune. Brak cli-try*.log powyżej 50 MB w skanowanych katalogach artifacts.
+## Wolne miejsce po kontroli
+GB dziesiętne. Różnice wynikają z równoległych operacji. Odzysk z usuwania na każdym dysku wyniósł 0 B.
+- D 48.334921728 → 48.334626816 GB (zmiana -0 GB)
+- C 87.052152832 → 80.627462144 GB (zmiana -6.425 GB)
+- E 74.72611328 → 74.622345216 GB (zmiana -0.104 GB)
+## Decyzja lidera
+Najpierw ocenić codex-publikacja13-s25 (27,15 GB na D) oraz codex-ktl-q15-ladowanie-s25 (11,46 GB). Zachować produkty prywatne przed ewentualnym scaleniem i usunięciem. Rozmiary logiczne nie gwarantują takiego odzysku. Nie uruchamiano Unity, visual-qa ani testów GIS. Zgodnie z instrukcją commit obejmuje tylko raport, który zawiera też zapis etapów.
+Następny krok — git log --oneline main..codex-publikacja13-s25
