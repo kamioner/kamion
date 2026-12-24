@@ -267,3 +267,7 @@ Przy ponownym odbiorze porównaj SHA z raportu z aktualnym wynikiem `git rev-par
 W rundzie 58 żadna z 11 rewizji nie weszła do main. Przy odbiorze użyj kolumny tile z after.csv do identyfikacji zadania. Kolumna path wskazuje źródłowy worktree, który po archiwizacji może już nie istnieć. Do importu otwórz manifest przez artifacts/produkty-podlasie/<kafel> na F i porównaj commit z kolumną sha. Przy braku zgodnej, scalonej i zweryfikowanej paczki wstrzymaj import.
 
 Przy odbiorze oddziel kontrolę cache Unity od kontroli dostawy. Pliki `*-cache.json` w raporcie rundy 59 rejestrują obecność Library i Temp. Zniknięcie Temp przy statusie started nie potwierdza zakończenia zadania. Do importu użyj wyłącznie zweryfikowanej paczki z manifestem zgodnym ze scaloną rewizją przez junction kafla na F.
+
+### Kontrola po zmianie main
+
+Przed odbiorem porównaj kolumnę `main` z `after.csv` z wynikiem `git rev-parse main`. Jeśli identyfikatory się różnią, ponów `git merge-base --is-ancestor <sha> main` dla wartości z kolumny `sha`. Po potwierdzeniu scalenia i dostawy wybierz przez junction manifest zgodny z rewizją produktu. Wykonaj kroki 1–5. W rundzie 61 żaden z 11 wierszy kafli nie potwierdza nowej dostawy.

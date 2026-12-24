@@ -9725,3 +9725,9 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 ### codex-podlasie-produkty60-s25 — wynik
 77 testów GIS przeszło. Ponownie 0/11 scalonych, 0 GB zwolnionych. Raport w artifacts/codex-podlasie-produkty60-s25/WYNIKI.md.
 Następny krok po integracji: git branch --merged main --list 'tile-podlaskie-*-s25'
+
+### produkty61 — 24.12.2026
+Sprawdzono 112 wpisów Git. 11 kafli z exit=0 poza main. Jedyna wykryta Library należy do zadania started.
+Następny krok — git branch --merged main --list 'tile-podlaskie-*'
+Runda 61 zakończona. Drugi audyt bez zmian, zwolniono 0 GB. 77 testów GIS przeszło. Raport w artifacts/codex-podlasie-produkty61-s25/WYNIKI.md.
+Następny krok lidera po integracji — git branch --merged main --list 'tile-podlaskie-*'
