@@ -9816,3 +9816,7 @@ git branch --merged main --list "tile-podlaskie-*-s25"
 ### codex-podlasie-produkty80-s25 — wynik
 Ponowna kontrola 92 wpisów, 0 scalonych kafli, 0 GB odzyskanych, 77 testów zaliczonych. Raport w artifacts/codex-podlasie-produkty80-s25/WYNIKI.md.
 Po integracji — pwsh -File artifacts/codex-podlasie-produkty80-s25/audit.ps1 recheck
+
+### codex-podlasie-produkty83-s25 — kontrola wstępna
+107 worktree w zakresie. 11 kafli z exit=0, wszystkie niescalone. Jedyna Library przy started.
+Następny krok — pwsh -File artifacts/codex-podlasie-produkty83-s25/audit.ps1 after
