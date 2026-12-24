@@ -374,3 +374,15 @@ Brak zakończonych i scalonych do usunięcia. 100 zarejestrowanych worktree z ex
 D i E bez sierot. Na C zachowano chroniony tile-bialystok-dojlidy-gorne-s25 oraz codex-game-triage126-s25 (483 346 342 B). Gałąź 50264e17dd nie jest przodkiem main mimo wcześniejszego scalenia 573051c10a. Porównanie 4969 plików przez osobny indeks Git wykazało różnice w HANDOVER.md, STATUS.md i scripts/cli-jobs/start-job.ps1. Do sprawdzenia przez lidera przed usunięciem.
 
 ## Cache
+
+Dwa .pytest_cache po 7158 B (codex-kafle-ogon-s25, codex-podlasie-produkty72-s25) pozostały. Automatyczna kontrola odrzuciła usuwanie katalogów i osobnych plików (blocked by policy). Brak pozostałych kandydatów w skanowanych zakończonych zleceniach. Niepuste Library wyłącznie chronione lub started. Nie znaleziono cli-try*.log powyżej 50 MiB. Cache uv w AppData poza repo, więc zgodnie z ograniczeniem katalogów użytkownika pominięty.
+
+## Wynik
+Usunięto 0 worktree, 0 gałęzi, 0 B na każdym dysku. Zmiana wolnego miejsca obejmuje równoległą pracę. Nowy codex-podlasie-produkty73-s25 bez statusu, locked. Bez zmian projektu, Unity, visual-qa i testów GIS. Zgodnie z poleceniem commit tylko raportu, wpisy postępu tutaj zamiast STATUS.md.
+
+- C po 73,106 GB, zmiana -0,029 GB
+- D po 54,735 GB, zmiana 0,000 GB
+- E po 72,933 GB, zmiana -5,954 GB
+
+## Następny krok lidera
+Najpierw git log --oneline main..codex-publikacja13-s25 i odbiór produktów na D (27,148 GB logicznie). Po akceptacji i scaleniu ponownie sprawdzić status, kolejki oraz git merge-base --is-ancestor codex-publikacja13-s25 main. Na E decyzja o retencji build12-s25 wyłącznie po zmianie ochrony przez właściciela. Wielkość katalogu nie gwarantuje tyle samo odzyskanego miejsca.
