@@ -189,3 +189,13 @@ Usunięto tylko nieśledzone .pytest_cache zakończonych zleceń (potwierdzono b
 - E codex-podlasie-produkty58-s25 7158 B
 
 Brak kwalifikujących się głównych game/Library, Temp, obj, __pycache__ i cli-try*.log >50 MB. Zagnieżdżonych kopii projektów nie czyszczono. Pominięto 99 linków artifacts, w tym archiwa F. Globalny cache uv w AppData jest poza repo, więc zgodnie z zakazem czyszczenia katalogów użytkownika pominięto uv cache prune. Dalej Get-PSDrive C,D,E.
+## STATUS 5 • Wynik
+| Dysk | Przed GB | Po GB | Zmiana wolnego GB | Usunięte B logiczne |
+|---|---:|---:|---:|---:|
+| C | 62,965 | 62,246 | −0,719 | 7158 |
+| D | 64,821 | 72,204 | +7,382 | 8886421360 |
+| E | 73,917 | 65,191 | −8,726 | 15898 |
+
+Zmiana netto obejmuje równoległe zapisy i usunięcia. Lista gałęzi to stan podczas kontroli, 95 exit=0 oraz 4 błędy w rejestrze, dodatkowo jeden niescalony katalog poza rejestrem. Bez zmian gry, Unity, testów GIS i visual-qa. Statusy umieszczono w raporcie zgodnie z wymogiem commitu tylko raportu.
+
+Lider może sprawdzić przydatność archiwizacji artifacts/codex-kafle-przebudowa12-s25 (13,50 GB na C) i po odbiorze rozważyć scalenie codex-publikacja13-s25 (27,15 GB na D). Najpierw git log --oneline main..codex-publikacja13-s25. Chronione buildy i prywatne produkty pozostają wyłączone.
