@@ -9691,3 +9691,5 @@ Runda 53 zamknięta. GIS 77/77, brak dostaw. Raport w artifacts/codex-podlasie-p
 Dalej po integracji: git branch --merged main --list 'tile-podlaskie-*-s25'
 
 codex-main-unity4-s25 — Fast-forward 1486a77905. Dalej dotnet run --project tools/nav-runner
+
+codex-main-unity4-s25 — DrivingLab High clear i overcast przed zmianą. Dalej dotnet test tools/nav-runner/Tests
