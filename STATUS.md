@@ -9809,3 +9809,6 @@ git branch --merged main --list "tile-podlaskie-*-s25"
 
 ### codex-podlasie-produkty78-s25 — wynik
 0 GB odzyskanych, 77 testów zaliczonych. Po scaleniu — pwsh -File artifacts/codex-podlasie-produkty78-s25/audit.ps1 recheck
+
+### codex-podlasie-produkty81-s25 — audyt
+109 wpisów, 11 niescalonych kafli, brak cache do usunięcia. Następnie wykonaj pwsh -File artifacts/codex-podlasie-produkty81-s25/audit.ps1 after
