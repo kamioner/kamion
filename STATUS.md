@@ -9669,3 +9669,8 @@ Następny krok — `Get-Item C:\kamion-wt\codex-playmode-ktl-s25\game\Library -F
 
 Runda 49 zakończona. 77 testów GIS OK, 0 GB odzyskanych. Usunięcie Library na C zablokowane przez kontrolę wykonania. Raport w artifacts/codex-podlasie-produkty49-s25/WYNIKI.md.
 Następny krok lidera po integracji — `git branch --merged main --list 'tile-podlaskie-*-s25'`
+
+Runda 50. 11 kafli exit=0, żaden nie jest przodkiem main ac50073da0d73e920bc13eac3eda33f8df178e8f. D ma aktywne zadanie. Kolejny krok — Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts/codex-playmode-ktl-s25/cli.status'
+
+Runda 50. 0 GB odzyskanych. Library na C zawiera .meta, kontrola odrzuciła usuwanie. 77 testów GIS OK. Raport artifacts/codex-podlasie-produkty50-s25/WYNIKI.md.
+Następny krok lidera — git branch --merged main --list 'tile-podlaskie-*-s25'
