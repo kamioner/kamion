@@ -9677,3 +9677,5 @@ Następny krok lidera — git branch --merged main --list 'tile-podlaskie-*-s25'
 
 ## codex-podlasie-produkty51-s25 — audyt
 11 kafli z exit=0, wszystkie poza main 1a0ed9c112. Bez usuwania worktree. Dalej: Get-ChildItem -LiteralPath 'C:\kamion-wt\codex-playmode-ktl-s25\game\Library' -Force
+
+codex-podlasie-produkty51-s25 — 0 B, blokada usunięcia cache, raport w artifacts\codex-podlasie-produkty51-s25. Po scaleniu: git branch --merged main --list 'tile-podlaskie-*-s25'
