@@ -308,3 +308,10 @@ Poza rejestrem pozostają chronione tile-bialystok-dojlidy-gorne-s25 i codex-sze
 ## STATUS 3 — dalej uv cache dir
 Główne game/Library, Temp, obj oraz cache Pythona o dodatnim rozmiarze występowały wyłącznie w chronionych lub działających katalogach. Zachowano kopie projektów w artifacts niescalonych zadań. Nie znaleziono cli-try*.log > 50 MB w skanowanych katalogach artifacts. Cache uv jest w AppData poza repo, więc pominięto prune. D:/kamion-archive i D:/kamion-backup nie znaleziono.
 ## STATUS 4 — dalej Get-PSDrive C,D,E
+## Wynik
+Usunięto 0 katalogów, odzyskano 0 GB. Zmiany wolnego miejsca obejmują równoległą pracę. Wśród 223 niescalonych gałęzi z exit jest 219 z kodem 0 i 4 z błędem.
+- C wolne po 61.227610112 GB, zmiana -0.013295616 GB
+- D wolne po 65.152970752 GB, zmiana -0.098095104 GB
+- E wolne po 69.575430144 GB, zmiana -2.015514624 GB
+Lider może sprawdzić, czy po odbiorze można zarchiwizować artifacts/codex-kafle-przebudowa12-s25 (13,50 GB na C) i produkty codex-publikacja13-s25 (worktree 27,15 GB na D). Na E zachować build12 i prywatne kafle. Najpierw przegląd niescalonych wyników.
+## STATUS 5 — dalej git log --oneline main..codex-publikacja13-s25
