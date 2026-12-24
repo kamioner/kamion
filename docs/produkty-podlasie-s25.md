@@ -252,3 +252,6 @@ Kolumna „Nowe produkty B” podaje liczbę skopiowanych bajtów. Zero przy nie
 ### Warianty tego samego kafla
 
 W rundzie 54 gałęzie 062-099 i 062-099-r2 mają osobne rewizje. Przed odbiorem odczytaj pełny SHA poleceniem `git rev-parse tile-podlaskie-062-099-r2-s25` i zapisz go przed usunięciem gałęzi. Dla tego wariantu wybierz przez junction na F tylko manifest z tym SHA w polu `commit`. Po weryfikacji z punktu 2 pobieraj wszystkie składniki względem katalogu wybranego manifestu.
+### Warianty tego samego kafla w rundzie 55
+
+Dla 062-099 istnieją osobne gałęzie podstawowa i r2. Obie pozostają poza main w chwili kontroli. Po integracji odczytaj SHA wybranej gałęzi z kolumny `sha` w `artifacts/codex-podlasie-produkty55-s25/after.csv` i potwierdź, że nadal wskazuje tę samą rewizję. Przez junction kafla na F wybierz manifest z takim samym polem `commit`. Jeżeli żadna paczka nie pasuje, wstrzymaj import. Po weryfikacji SHA-256 i glTF 2 pobierz świat i trasę z jednej dostawy zgodnie z procedurą na początku dokumentu.
