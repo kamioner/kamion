@@ -9697,3 +9697,5 @@ codex-main-unity4-s25 — DrivingLab High clear i overcast przed zmianą. Dalej 
 codex-main-unity4-s25 — KRTG v4 test kierunków, v5 odrzucany. Dalej pwsh scripts/test.ps1 -BuildTarget Win64
 
 codex-main-unity4-s25 — EditMode passed 3043 failed 5 skipped 199. Dalej pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+codex-main-unity4-s25 — PlayMode passed 714 failed 39 skipped 52. Dalej pwsh scripts/build-windows.ps1
