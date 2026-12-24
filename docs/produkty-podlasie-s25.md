@@ -2,7 +2,7 @@
 
 Przy odbiorze nowych dostaw otwórz junction `artifacts/produkty-podlasie/<kafel>` prowadzący do `F:\kamion-archiwum\produkty-podlasie\<kafel>`. Wybierz manifest z korzenia lub z `revisions/<SHA>` zgodny ze scalonym commitem. Świat i trasę KRTG wczytuj względem katalogu tego samego manifestu po kontroli z punktu 2. Jeśli raport zawiera wyłącznie niescalone rewizje, zachowaj dotychczasową dostawę.
 
-Jeśli w after.csv wszystkie kafle mają ancestor=1, pomiń tę rundę przy imporcie. Zero skopiowanych bajtów w raporcie nie określa rozmiaru wcześniejszych dostaw na F.
+W `after.csv` filtruj wiersze `tile-podlaskie-*-s25`. Puste pole `ancestor` przy innych zadaniach dotyczy kontroli cache SSD. Jeśli wszystkie kafle mają `ancestor=1`, pomiń tę rundę przy imporcie. Zero skopiowanych bajtów w raporcie nie określa rozmiaru wcześniejszych dostaw na F.
 
 W plikach before.csv i after.csv z kontroli SSD wybierz do odbioru tylko wiersze z ancestor=0 i statusem exit=0. Wynik kontroli nie potwierdza jeszcze skopiowania paczki. Kolumna tile zawiera nazwę zadania, np. tile-podlaskie-062-099-r2-s25. Dla tej rewizji otwórz junction podlaskie-062-099 i dopasuj pole commit manifestu do kolumny sha. Zachowaj oznaczenie wariantu r2 w protokole odbioru.
 
