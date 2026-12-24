@@ -9685,3 +9685,5 @@ Runda 52 zamknięta. 0 kopii, blokada usunięcia Library na C, D nadal started. 
 ### codex-podlasie-produkty53-s25
 11 kafli z exit=0, wszystkie poza main. Dwa katalogi Library, na D zadanie trwa.
 Dalej: Get-Item C:\kamion-wt\codex-playmode-ktl-s25\game\Library
+Usunięto 29 plików cache na C (661827 B), pozostało 13031 .meta. D pominięty (started).
+Dalej: Import-Csv artifacts/codex-podlasie-produkty53-s25/after.csv
