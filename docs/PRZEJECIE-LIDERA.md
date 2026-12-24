@@ -34,6 +34,7 @@ Dla nowej sesji (dowolny model lub konto). Sekcja „Stan teraz” jest aktualiz
 - Konto Codex: `artifacts/lead-s25/codex-home.txt` (od 23.12 22:12 nowe zlecenia: info@communica.be, `C:\Users\matma\.codex-3`; ula.chrzwska = `.codex`, limit się kończy; matmaxalez94 = `.codex-2`, limit). Test po awarii: `codex exec -m gpt-6.2-sol --skip-git-repo-check "ok"` z ustawionym CODEX_HOME. Logowanie robi właściciel (artifacts/lead-s25/codex3-login.ps1).
 
 ## Stan teraz (23.12.2026, 12:10, prowadzi lider s26)
+**24.12 4:00:** kafle-komplet buduje 31 kafli (od 3:31), codex-kafle-poprawki 4 kafle z najnowszymi poprawkami; publikować tylko wspólny manifest 27 + 4 po obejrzeniu. Potem codex-odbior-kursow i pomiar na wolnej maszynie, potem pytanie o #13.
 **23:05:** scalone zapis-na-szwie, zaciecia-kafli, podejscie-rampa; sprawdza je codex-main-unity3. rozwidlenia-znak trzymać na gałęzi do po #13. Codex ula 98%, nowe zlecenia na .codex-3. Antigravity na maksa po resecie (właściciel).
 
 **19:10:** kod szerszych dróg jest w main (do 549a388f2f plus poprawka linii d0b6d1ba2a), żeby kafle-komplet od razu z niego budował; dowodu z kafli jeszcze nie ma, nie publikować przed raportem codex-szersze-drogi. Resztę tej gałęzi (test, ADR) scalić po przeglądzie. Przed #13 zmierzyć zatrzymania obrazu na wolnej maszynie.
