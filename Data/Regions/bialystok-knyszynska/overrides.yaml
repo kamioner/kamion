@@ -112,3 +112,11 @@ overrides:
     confidence: "WORKING_VALUE (continuity datum from GLB/NMT)"
     verify: "seam_z.py bialystok-knyszynska:dk65-01 --ways 196779645; inspect grades and clearance"
     set: {z: 140.110, seam_z_lock: true}
+
+  - id: narrow-s25-bialystok-knyszynska-25
+    target: {edge: "w166873821:13269002747-1782932323"}
+    reason: >-
+      GUGiK ortho_0p25m, survey 25 (25/50/75 percent and full strip).
+      Conservative inner carriageway excluding parking, driveways and sidewalks.
+      D94 adds 0.25 m per lane. WORKING_VALUE, see qa/narrow_s25.py.
+    set: {lane_width: 3.00}
