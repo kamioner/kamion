@@ -32,7 +32,7 @@ namespace Game.Tests
             Func<string, (bool, double, double)> anchor = _ => (true, 0d, 0d);
             var type = Ui("NavTrip");
             var trip = Activator.CreateInstance(type, data, anchor, false);
-            type.GetMethod("SetCurrent").Invoke(trip, new object[] { "Maczka" });
+            type.GetMethod("SetCurrent").Invoke(trip, new object[] { "Maczka", null });
             var path = new RoutePath(2, 1);
             path.Add(Vector2.zero, 0, 40);
             path.Add(Vector2.up * 1000, 0, 40);
