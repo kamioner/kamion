@@ -9797,3 +9797,7 @@ Następny krok
 Runda 74 zakończona. 77 testów GIS zaliczonych. Po zmianie main nadal 0 scalonych kafli i 0 GB zwolnionych. Dowody w artifacts/codex-podlasie-produkty74-s25/WYNIKI.md.
 Następny krok lidera po scaleniu
 git branch --merged main --list "tile-podlaskie-*-s25"
+
+## codex-podlasie-produkty77-s25
+108 worktree w audycie, 11 kafli poza main. Jedyna Library w zadaniu started.
+Dalej: pwsh -File artifacts/codex-podlasie-produkty77-s25/audit.ps1 after
