@@ -105,3 +105,119 @@ Brak cli-try*.log powyżej 50 MB w skanowanych katalogach artifacts. Nie było k
 
 ## Ponowna kontrola po zmianie main
 Usunięto przez rmwt.ps1 po DryRun jeden scalony worktree E:/kamion-wt/codex-podlasie-produkty74-s25 (exit=0, merge-base 0, czysty Git, 6301943864 B przed, w tym 7158 B już policzone w cache). Gałąź została. git worktree prune bez dodatkowych wpisów. Równoległy proces usunął codex-disk-cleanup99-s25, poza wynikiem tego zadania.
+
+## Wynik końcowy
+Wolne miejsce zmieniały też inne procesy. Suma usuniętych plików to rozmiar logiczny, zajętość fizyczna zależy m.in. od dowiązań twardych.
+
+Dysk | Przed GB | Po GB | Zmiana GB | Usunięto logicznie GB
+---|---:|---:|---:|---:
+C | 79,482 | 81,148 | 1,666 | 2,863
+D | 54,735 | 54,735 | 0,000 | 0,000
+E | 69,334 | 80,619 | 11,285 | 11,838
+
+Na D lider może najpierw sprawdzić wyniki codex-publikacja13-s25 (27,15 GB) i codex-ktl-q15-ladowanie-s25 (11,46 GB). Po odbiorze i scaleniu ponowić kwalifikację. Poza worktree do decyzji archiwizacja artifacts/codex-kafle-przebudowa12-s25 (13,50 GB). Bez zmian gry, Unity, visual-qa i testów GIS.
+
+## Zakończone niescalone w rejestrze (101) względem 0c14e6cf67
+Stan cli.status, bez oceny jakości wyników. Sieroty opisano osobno.
+
+    C - exit=0
+    C codex-etap3-plan-s25 exit=0
+    C codex-g121-b9712-s25 exit=0
+    C codex-g50-b2609-s25 exit=0
+    C codex-g51-b2701-s25 exit=0
+    C codex-g51-b2702-s25 exit=0
+    C codex-g51-b2715-s25 exit=0
+    C codex-g54-b3001-s25 exit=0
+    C codex-g56-b3207-s25 exit=0
+    C codex-g56-b3210-s25 exit=0
+    C codex-g56-b3214-s25 exit=0
+    C codex-g63-b3903-s25 exit=0
+    C codex-g63-b3907-s25 exit=0
+    C codex-g70-b4614-s25 exit=0
+    C codex-g80-b5601-s25 exit=0
+    C codex-kafle-ogon-s25 exit=0
+    C codex-ktl-eksport-002-s25 exit=0
+    C codex-ktl-eksport-004-s25 exit=0
+    C codex-ktl-eksport-007-s25 exit=0
+    C codex-ktl-eksport-008-s25 exit=0
+    C codex-ktl-eksport-010-s25 exit=0
+    C codex-ktl-eksport-012-s25 exit=0
+    C codex-ktl-eksport-014-s25 exit=0
+    C codex-ktl-eksport-016-s25 exit=0
+    C codex-ktl-eksport-018-s25 exit=0
+    C codex-ktl-eksport-020-s25 exit=0
+    C codex-ktl-eksport-030-s25 exit=0
+    C codex-ktl-eksport-031-s25 exit=0
+    C codex-ktl-eksport-032-s25 exit=0
+    C codex-ktl-eksport-033-s25 exit=0
+    C codex-ktl-eksport-034-s25 exit=0
+    C codex-ktl-eksport-035-s25 exit=0
+    C codex-ktl-eksport-036-s25 exit=0
+    C codex-ktl-eksport-037-s25 exit=0
+    C codex-ktl-eksport-038-s25 exit=0
+    C codex-ktl-eksport-039-s25 exit=0
+    C codex-ktl-eksport-040-s25 exit=0
+    C codex-ktl-eksport-042-s25 exit=0
+    C codex-ktl-profile-drog-s25 exit=0
+    C codex-ktl-q11-las-szwy-s25 exit=0
+    C codex-petla-fix-01-s25 exit=0
+    C helium-budynki-na-jezdni-s25 exit=0
+    C helium-dzialki-szybkosc-s25 exit=0
+    C helium-ktl-092-092-s25 exit=0
+    C helium-ktl-droga-teren-s25 exit=0
+    C helium-starty-ofert-s25 exit=0
+    C helium-strzalki-pasow-s25 exit=0
+    C helium-znaki-miejsca-s25 exit=0
+    C helium-znaki-naprawa-s25 exit=0
+    C mistral-backlog-stan-s25 exit=0
+    C mistral-domy-na-drodze-s25 exit=0
+    C mistral-limity-tras-s25 exit=0
+    C mistral-place-odbioru-s25 exit=0
+    C mistral-runnery-net-s25 exit=0
+    C mistral-start-kursu-przeglad-s25 exit=0
+    C mistral-szerokosc-poprawki-s25 exit=0
+    C mistral-szerokosc-poprawki2-s25 exit=0
+    C mistral-waskie-drogi-pomiar-s25 exit=0
+    C mistral-zatrzymania-obrazu-s25 exit=0
+    C mistral-znaki-oferty-s25 exit=3
+    C mistral-znaki-poprawki-s25 exit=0
+    C opus-przeglad-dzialki-s25 exit=3
+    C tile-dk65-grajewo-22-s25 exit=0
+    C tile-dk65-grajewo-23-s25 exit=3
+    C tile-podlaskie-062-099-r2-s25 exit=0
+    C tile-podlaskie-062-099-s25 exit=0
+    C tile-podlaskie-069-118-s25 exit=0
+    C tile-podlaskie-088-151-s25 exit=0
+    C tile-podlaskie-090-138-s25 exit=0
+    C tile-podlaskie-104-151-r2-s25 exit=0
+    D codex-g56-b3201-s25 exit=0
+    D codex-g91-b6703-s25 exit=0
+    D codex-ktl-eksport-001-s25 exit=0
+    D codex-ktl-odbior-unity-s25 exit=0
+    D codex-ktl-q15-ladowanie-s25 exit=0
+    D codex-ktl-q5-19-s25 exit=0
+    D codex-post12-integ3-s25 exit=0
+    D codex-post12-integ4-s25 exit=0
+    D codex-publikacja13-s25 exit=0
+    D codex-siatki-pomiar-s25 exit=0
+    D mistral-zdjecia-kafli-a-s25 exit=0
+    D mistral-zdjecia-kafli-b-s25 exit=0
+    D mistral-zdjecia-kafli-c-s25 exit=0
+    D tile-podlaskie-063-107-r2-s25 exit=0
+    D tile-podlaskie-067-106-r2-s25 exit=0
+    D tile-podlaskie-079-085-r2-s25 exit=0
+    E codex-g11-polskie-nazwy-s25 exit=0
+    E codex-g71-b4703-s25 exit=0
+    E codex-grajewo-build-s25 exit=0
+    E codex-ktl-eksport-027-s25 exit=0
+    E codex-ktl-luki-naprawa-s25 exit=1
+    E codex-ktl-q12-obraz-s25 exit=0
+    E codex-ktl-q13-player-s25 exit=0
+    E codex-ktl-q14-knyszyn-s25 exit=0
+    E codex-ktl-q16-zimny-start-s25 exit=0
+    E codex-odbior-nowe-kafle-s25 exit=0
+    E codex-podlasie-produkty75-s25 exit=0
+    E codex-siatki-wspolne-s25 exit=0
+    E codex-slepe-pasy-s25 exit=0
+    E tile-podlaskie-089-153-s25 exit=0
+    E tile-podlaskie-091-136-s25 exit=0
