@@ -9825,3 +9825,4 @@ Następny krok po scaleniu: pwsh -File artifacts\codex-podlasie-produkty82-s25\a
  
 24.12 | codex-podlasie-produkty85-s25 | 11 kafli exit=0 poza main. Jedyna Library w aktywnym zadaniu. Następnie pwsh -File artifacts/codex-podlasie-produkty85-s25/audit.ps1 after
 24.12 | codex-podlasie-produkty85-s25 | 77 testów OK, 0 B odzyskanych. Raport artifacts/codex-podlasie-produkty85-s25/WYNIKI.md. Po scaleniu: pwsh -File artifacts/codex-podlasie-produkty85-s25/audit.ps1 recheck
+Audyt #85 obejmował 108 worktree przed testami i 106 po nich. Ponowna kontrola: pwsh -File artifacts/codex-podlasie-produkty85-s25/audit.ps1 recheck
