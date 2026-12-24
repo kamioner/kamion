@@ -280,3 +280,6 @@ Przed importem porównaj cel junctionu z F:\kamion-archiwum\produkty-podlasie\<k
 ### Ponowna kontrola przed odbiorem
 
 Z katalogu worktree rundy 73 uruchom `pwsh -File artifacts/codex-podlasie-produkty73-s25/audit.ps1 recheck`. Skrypt zapisuje stan Git i cache w recheck.csv. Po archiwizacji dla wierszy z ancestor=0 i status=exit=0 porównaj sha z polem commit manifestu przez junction na F. Importuj świat i trasę z tej samej paczki po sprawdzeniu rozmiarów, SHA-256 i nagłówków. Zachowaj CSV sprzed usunięcia worktree, bo kolejny skan pominie usunięte wpisy.
+### Odbiór po zmianie main
+
+Jeśli kolumna main różni się między before.csv i after.csv, do oceny scalenia użyj końcowego pomiaru dla tej samej pary branch i sha. Gdy gałąź zmieniła się od pomiaru, ponów kontrolę jej bieżącego commitu przed wyborem manifestu z magazynu na F.
