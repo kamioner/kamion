@@ -9721,3 +9721,5 @@ codex-main-unity4-s25 — Runnery Release i CLI wykonane. Dalej pwsh scripts/uni
 codex-main-unity4-s25 — Sky runner 7/7 z pustą listą kamer. Dalej dotnet test tools/physics-runner/Tests -c Release
 
 codex-main-unity4-s25 — Pomiar sworznia 48,9682–58,3241 kN. Dalej pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter KerbStrikeParityTests
+
+codex-main-unity4-s25 — Retest PlayMode GPS, oferty, sworzeń. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-main-unity4-s25
