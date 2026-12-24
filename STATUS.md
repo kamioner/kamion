@@ -9828,3 +9828,7 @@ Sprawdzono 108 worktree. Wszystkie 11 kafli poza main. Jedyna Library należy do
 Następny krok: pwsh -File artifacts/codex-podlasie-produkty84-s25/audit.ps1 after
 Ponowna kontrola potwierdziła 0 scalonych kafli i 0 GB zwolnionych. 77 testów przeszło. Kopie dowodów w artifacts/codex-podlasie-produkty84-s25 zgodne z SHA-256 źródeł.
 Następny krok po scaleniu: pwsh -File artifacts/codex-podlasie-produkty84-s25/audit.ps1 recheck
+
+## codex-podlasie-produkty87-s25
+Audyt 113 worktree. Wszystkie 11 kafli ma exit=0 i pozostaje poza main. Jedna Library do kontroli w D:/kamion-wt/codex-kafle-poprawki-s25.
+Następny krok: git -C D:/kamion-wt/codex-kafle-poprawki-s25 ls-files game/Library
