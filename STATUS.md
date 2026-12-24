@@ -9778,3 +9778,9 @@ Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m
 ### codex-podlasie-produkty69-s25 — wynik
 77 testów GIS OK. Nadal 0/11 scalonych, odzyskano 0 B. Raport artifacts/codex-podlasie-produkty69-s25/WYNIKI.md.
 Po integracji wykonaj git branch --merged main --list 'tile-podlaskie-*-s25'
+
+### codex-podlasie-produkty70-s25
+11/11 kafli z exit=0 poza main c993d997bb. Library na D u codex-kafle-poprawki-s25 ma status started.
+Następny krok → cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+77 testów GIS OK. Przed i po 0/11 scalonych, 0 B odzyskanych. Raport artifacts/codex-podlasie-produkty70-s25/WYNIKI.md.
+Po integracji wykonaj git branch --merged main --list 'tile-podlaskie-*-s25'
