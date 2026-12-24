@@ -9803,3 +9803,7 @@ cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytes
 
 Runda 76 zakończona. 77 testów GIS zaliczonych. Ponownie 0 scalonych kafli, 0 GB odzysku. Raport artifacts/codex-podlasie-produkty76-s25/WYNIKI.md. Następny krok lidera po scaleniu
 git branch --merged main --list "tile-podlaskie-*-s25"
+
+### codex-podlasie-produkty79-s25
+109 worktree w zakresie, 11 kafli exit=0, 0 scalonych. Library tylko w codex-kafle-poprawki-s25 (started).
+Następny krok — git branch --merged main --list "tile-podlaskie-*-s25"
