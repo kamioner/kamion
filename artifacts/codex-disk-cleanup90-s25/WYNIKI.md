@@ -306,3 +306,5 @@ Brak zakończonych, scalonych i niechronionych worktree. Dwa scalone katalogi ag
 ## STATUS 2 — dalej git worktree prune -n -v
 Poza rejestrem pozostają chronione tile-bialystok-dojlidy-gorne-s25 i codex-szersze-drogi-s25 oraz codex-game-triage126-s25 (exit=0, merge-base --is-ancestor zwrócił 1). Próbne prune nic nie wskazało.
 ## STATUS 3 — dalej uv cache dir
+Główne game/Library, Temp, obj oraz cache Pythona o dodatnim rozmiarze występowały wyłącznie w chronionych lub działających katalogach. Zachowano kopie projektów w artifacts niescalonych zadań. Nie znaleziono cli-try*.log > 50 MB w skanowanych katalogach artifacts. Cache uv jest w AppData poza repo, więc pominięto prune. D:/kamion-archive i D:/kamion-backup nie znaleziono.
+## STATUS 4 — dalej Get-PSDrive C,D,E
