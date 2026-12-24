@@ -9628,3 +9628,4 @@ s25: testy 121 passed. Prywatne buildy bazowe Wiadukt 5694,6 s i Bacieczki 2199,
 s25: wydzielono lane_run_cuts po błędzie kolizji z licznikiem oznakowania. 4 testy zielone. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-szersze-drogi-s25
 s25: pierwsza para buildów po zmianie wykazała 3 nowe lane_blind_end na Wiadukcie. Ograniczenia przy dwóch węzłach i profil powrotu do D94, 5 testów zielonych. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-szersze-drogi-s25
 s25: kontrola samej sieci po objęciu ograniczeniem całego dojazdu do j:n2292951691 bez nowych ślepych pasów na obu węzłach. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-szersze-drogi-s25
+s25: ADR 0999, 123 passed. S8-12 to odcinek dwukierunkowy trzypasowy bez aktywnej reguły, usunięto martwy wpis. Build i PlayMode dwóch kafli przed/po zakończone. Dalej: Get-Content artifacts/codex-szersze-drogi-s25/comparison.csv
