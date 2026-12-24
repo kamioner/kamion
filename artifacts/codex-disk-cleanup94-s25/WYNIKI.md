@@ -17,3 +17,4 @@ Sprawdziłem listy z lead-s25, pliki p i p2 w lokalizacjach tymczasowych, dokume
 ## Osierocone katalogi
 
 - Usunąłem E:\kamion-wt\codex-disk-cleanup92-s25 i alias. Rozmiar 1 697 473 573 B. Zweryfikowałem exit=0, merge-base --is-ancestor względem main, brak wpisu Git, pliku .git, aktywnego procesu z nazwą zadania i wewnętrznych linków.
+- Usunąłem pozostałość E:\kamion-wt\codex-podlasie-produkty62-s25 i alias po tych samych kontrolach. Zmierzyłem 4 334 357 168 B bezpośrednio przed usunięciem. Niescalony codex-game-triage126-s25 pozostawiłem mimo braku rejestracji.
