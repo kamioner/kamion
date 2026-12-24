@@ -9695,3 +9695,5 @@ codex-main-unity4-s25 — Fast-forward 1486a77905. Dalej dotnet run --project to
 codex-main-unity4-s25 — DrivingLab High clear i overcast przed zmianą. Dalej dotnet test tools/nav-runner/Tests
 
 codex-main-unity4-s25 — KRTG v4 test kierunków, v5 odrzucany. Dalej pwsh scripts/test.ps1 -BuildTarget Win64
+
+codex-main-unity4-s25 — EditMode passed 3043 failed 5 skipped 199. Dalej pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
