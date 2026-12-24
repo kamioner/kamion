@@ -9715,3 +9715,5 @@ codex-main-unity4-s25 — PlayMode passed 753 failed 4 skipped 51. Dalej pwsh sc
 codex-main-unity4-s25 — build-windows exit 0. Dalej pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Lighting clear -BuildTarget Win64
 
 codex-main-unity4-s25 — QA po regeneracji, slot unity zwolniony. Dalej dotnet test tools/loop-runner/Tests
+
+codex-main-unity4-s25 — Runnery Release i CLI wykonane. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-main-unity4-s25
