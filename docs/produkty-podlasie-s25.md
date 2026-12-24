@@ -273,3 +273,5 @@ Przy odbiorze oddziel kontrolę cache Unity od kontroli dostawy. Pliki `*-cache.
 ### Kontrola po zmianie main
 
 Przed odbiorem porównaj kolumnę `main` z `after.csv` z wynikiem `git rev-parse main`. Jeśli identyfikatory się różnią, ponów `git merge-base --is-ancestor <sha> main` dla wartości z kolumny `sha`. Po potwierdzeniu scalenia i dostawy wybierz przez junction manifest zgodny z rewizją produktu. Wykonaj kroki 1–5. W rundzie 61 żaden z 11 wierszy kafli nie potwierdza nowej dostawy.
+
+W raportach z kolumną name (np. runda 65) traktuj ją jak tile. Wiersz z ancestor=1 pomiń przy imporcie. Po scaleniu dopasuj pole commit manifestu na F do sha z aktualnej kontroli i zweryfikuj paczkę według punktu 2.
