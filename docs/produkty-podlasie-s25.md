@@ -259,3 +259,5 @@ Dla 062-099 istnieją osobne gałęzie podstawowa i r2. Obie pozostają poza mai
 ### Kontrola dostawy przed importem
 
 W raportach rundy 56 kolumna `ancestor` w `after.csv` zawiera kod wyjścia Git. Wartość 1 wyklucza dostawę nawet przy `exit=0` w `cli.status`. Po zmianie main ponów `git merge-base --is-ancestor <sha> main` dla rewizji z manifestu. Dopiero kod 0 pozwala przejść do kontroli plików przez junction kafla w `artifacts/produkty-podlasie`. Samo istnienie katalogu na F nie potwierdza scalenia.
+
+Przy ponownym odbiorze porównaj SHA z raportu z aktualnym wynikiem `git rev-parse <gałąź>`. Jeżeli gałąź przesunęła się od kontroli, sprawdź scalenie nowej rewizji i dobierz do niej manifest przez junction. W protokole odbioru zapisz SHA importowanej rewizji i ścieżkę manifestu, aby można było odtworzyć wybór po usunięciu worktree.

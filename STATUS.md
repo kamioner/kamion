@@ -9702,3 +9702,10 @@ Następny krok lidera po integracji: git branch --merged main --list 'tile-podla
 11 niescalonych kafli, bez usuwania. Library zawiera tylko .meta. Dalej `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 
 Runda 56 zakończona. GIS 77/77. Ponownie 0/11 scalonych, 0 GB do odzyskania. Raport artifacts/codex-podlasie-produkty56-s25/WYNIKI.md. Po integracji `git branch --merged main --list "tile-podlaskie-*-s25"`.
+
+### codex-podlasie-produkty57-s25 — 24.12.2026
+11 gałęzi z exit=0, żadna scalona z main 6222b6ca. Bez kopiowania i usuwania. Na SSD wykryto jedną Library poza wyłączeniami.
+Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+Runda 57 zakończona. GIS 77/77, nadal 0/11 scalonych. Jedyna Library zawierała wyłącznie .meta, a jej worktree zniknęło niezależnie podczas testów. Odzyskano 0 GB. Raport w artifacts/codex-podlasie-produkty57-s25/WYNIKI.md.
+Następny krok lidera po integracji — git branch --merged main --list 'tile-podlaskie-*-s25'
