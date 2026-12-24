@@ -176,3 +176,21 @@ Kod wyjścia oznacza zakończenie procesu. Lider musi ocenić wynik.
 - tile-dk65-grajewo-22-s25 exit=0
 - tile-dk65-grajewo-23-s25 exit=3
 - tile-podlaskie-090-138-s25 exit=0
+
+## Wynik kontroli
+
+| Dysk | Wolne przed (GB) | Wolne po (GB) | Zmiana (GB) | Odzyskane (GB) |
+|---|---:|---:|---:|---:|
+| D | 54,735 | 54,735 | 0,000 | 0 |
+| C | 80,636 | 80,652 | +0,016 | 0 |
+| E | 75,672 | 75,323 | −0,349 | 0 |
+
+GB = 10⁹ B. Zmiany w tle są niezależne od sprzątania. Przy pierwszym rozpoznaniu C miał 66,265 GB. D:/kamion-archive i D:/kamion-backup nie znaleziono.
+
+- 113 worktree poza main. Kontrola HEAD przez git merge-base --is-ancestor dała 0 dozwolonych usunięć. 101 zakończonych gałęzi powyżej, 5 started, 6 bez statusu i zablokowany grok-przeglad-tekstury-s25 bez gałęzi. Bez rmwt i prune.
+- Poza rejestrem pozostają chronione tile-bialystok-dojlidy-gorne-s25 oraz codex-game-triage126-s25 (exit=0, 483346342 B, gałąź niescalona). Brak usunięć.
+- Uwzględniono kolejki, merge-skip i przekazanie lidera. Wszystkie znalezione cache Unity są chronione lub aktywne. Zero logów cli-try*.log powyżej 50 MB. Wśród dopuszczonych katalogów brak __pycache__. Automatyczna kontrola odrzuciła usunięcie .pytest_cache w codex-podlasie-produkty79-s25 (7158 B). Globalny cache uv pozostawiony zgodnie z zakazem czyszczenia profilu poza repo.
+- Tylko raport zgodnie z zakresem commitu. Bez Unity, visual-qa i testów GIS. Pomiary pomijają niedostępne ścieżki.
+- Do oceny przez lidera produkty codex-publikacja13-s25 na D (27,15 GB) i codex-kafle-ogon-s25 na C (26,39 GB). Przed ponowną kwalifikacją potrzebne są odbiór, scalenie i ponowna kontrola ochrony.
+
+Następny krok lidera — git diff --stat main...codex-publikacja13-s25
