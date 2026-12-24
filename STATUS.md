@@ -9705,3 +9705,5 @@ codex-main-unity4-s25 — SetCurrent z jawnym null w testach GPS. Dalej pwsh scr
 codex-main-unity4-s25 — Truck i Trailer BuildBatch OK. Dalej pwsh scripts/test.ps1 -BuildTarget Win64
 
 codex-main-unity4-s25 — EditMode passed 3078 failed 0 skipped 169. Dalej pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+codex-main-unity4-s25 — PlayMode passed 751 failed 5 skipped 51. Dalej pwsh scripts/build-windows.ps1
