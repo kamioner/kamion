@@ -283,3 +283,4 @@ Z katalogu worktree rundy 73 uruchom `pwsh -File artifacts/codex-podlasie-produk
 ### Odbiór po zmianie main
 
 Jeśli kolumna main różni się między before.csv i after.csv, do oceny scalenia użyj końcowego pomiaru dla tej samej pary branch i sha. Gdy gałąź zmieniła się od pomiaru, ponów kontrolę jej bieżącego commitu przed wyborem manifestu z magazynu na F.
+Z katalogu worktree danej rundy uruchom `pwsh -File artifacts/<nazwa-zadania>/audit.ps1 recheck`, jeśli do raportu dołączono ten skrypt. W rundzie 75 użyj nazwy `codex-podlasie-produkty75-s25`. Skrypt zapisuje stan Git i cache w recheck.csv. Po archiwizacji dla wierszy z ancestor=0 i status=exit=0 porównaj sha z polem commit manifestu przez junction na F. Importuj świat i trasę z tej samej paczki po sprawdzeniu rozmiarów, SHA-256 i nagłówków. Zachowaj CSV sprzed usunięcia worktree, bo kolejny skan pominie usunięte wpisy.
