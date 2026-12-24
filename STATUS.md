@@ -9805,3 +9805,4 @@ Runda 76 zakończona. 77 testów GIS zaliczonych. Ponownie 0 scalonych kafli, 0 
 git branch --merged main --list "tile-podlaskie-*-s25"
 2026-12-24 pomiar S25. Obce Unity PID 25060 o 18.57. Kopia Mono w artifacts/m, lokalna kompilacja World i Gameplay bez zdjęć. Dalej Get-Process Unity
 S25 testy budżetowe 77/77, monitor CPU/RAM/I/O/GPU 45 ms w drugiej próbce. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool unity -Owner codex-pomiar-bez-zdjec-s25
+S25 przygotowano ślad obrysów z BoxCollider i geometrię High. r2–r4 mają stuck.png z gałęzi limitu. Dalej pwsh artifacts/m/slot.ps1
