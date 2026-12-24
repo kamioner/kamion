@@ -523,6 +523,7 @@ namespace NavRunner.Tests
                 w.Write(g.EdgeFlags[e]); w.Write(g.EdgeName[e]); w.Write(g.EdgeMaxSpeed[e]); w.Write((byte)(g.EdgeMaxSpeedOsm[e] ? 1 : 0));
                 w.Write((ushort)(g.EdgeStart[e + 1] - g.EdgeStart[e]));
                 if (version >= 2) { w.Write((ushort)0); w.Write((ushort)0); w.Write((ushort)0); w.Write((ushort)0); }
+                if (version >= 4) { w.Write((byte)50); w.Write((byte)70); }
                 for (int k = g.EdgeStart[e]; k < g.EdgeStart[e + 1]; k++) { w.Write(g.Points[k].x); w.Write(g.Points[k].y); }
             }
             w.Write((ushort)g.RestrFrom.Length);
@@ -542,7 +543,7 @@ namespace NavRunner.Tests
                     if (b != null) foreach (var m in b) w.Write(m);
                 }
             }
-            if (version == 3)
+            if (version >= 3)
             {
                 w.Write((uint)viaWay.Length);
                 foreach (var (kind, path) in viaWay)
@@ -557,7 +558,7 @@ namespace NavRunner.Tests
         }
 
         [Fact]
-        public void Parse_KrtgV2AndV3LaneBlocks_V1Empty_V4Rejected()
+        public void Parse_KrtgV1Empty_V2ThroughV4LaneBlocks_V4DirectedLimits()
         {
             var g = Square(0);
             var fwd = new byte[g.EdgeCount][]; var bwd = new byte[g.EdgeCount][];
@@ -576,7 +577,12 @@ namespace NavRunner.Tests
             var g3 = RouteGraph.Parse(SerializeKrtg(g, 3, fwd, bwd, (0, new[] { 0, 2, 4 })));
             Assert.Equal(3, g3.Version);
             Assert.Equal(3, g3.LaneCount(0, false));
-            Assert.Throws<System.FormatException>(() => RouteGraph.Parse(SerializeKrtg(g, 4, fwd, bwd)));
+            var g4 = RouteGraph.Parse(SerializeKrtg(g, 4, fwd, bwd));
+            Assert.Equal(4, g4.Version);
+            Assert.Equal(3, g4.LaneCount(0, false));
+            Assert.Equal(50, g4.SpeedLimit(0));
+            Assert.Equal(70, g4.SpeedLimit(1));
+            Assert.Throws<System.FormatException>(() => RouteGraph.Parse(SerializeKrtg(g, 5, fwd, bwd)));
         }
 
         static RouteGraph ViaWayGraph()
