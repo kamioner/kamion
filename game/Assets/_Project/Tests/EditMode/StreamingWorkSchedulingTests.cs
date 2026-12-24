@@ -110,6 +110,30 @@ namespace Game.Tests
         }
 
         [Test]
+        public void ResumeCanReplacePrefetchButNeverAnOccupiedTile()
+        {
+            var policy = Corner(maxTiles: 3);
+            var commands = new StreamCommand[8];
+            policy.SetState(1, TileState.Ready);
+            policy.SetState(2, TileState.Ready);
+            policy.Axles = new AxleResidency(policy.Graph);
+            policy.Axles.Update(new[] { (2047d, 2047d) }, new[] { (2049d, 2047d) });
+            var resume = (bool[])typeof(StreamingPolicy).GetField("ResumeTiles",
+                BindingFlags.Instance | BindingFlags.NonPublic).GetValue(policy);
+            Assert.AreEqual(0, policy.Decide(2047, 2047, 0, 0, commands));
+            resume[3] = true;
+            Assert.AreEqual(1, policy.Decide(2047, 2047, 0, 0, commands), "resume stalled");
+            Assert.AreEqual(StreamOp.Unload, commands[0].op);
+            Assert.AreEqual(2, commands[0].tile);
+            policy.SetState(2, TileState.Unloaded);
+            Assert.AreEqual(1, policy.Decide(2047, 2047, 0, 0, commands));
+            Assert.AreEqual(StreamOp.Load, commands[0].op);
+            Assert.AreEqual(3, commands[0].tile);
+            policy.SetState(3, TileState.Ready);
+            Assert.AreEqual(0, policy.Decide(2047, 2047, 0, 0, commands));
+        }
+
+        [Test]
         public void ActivationHoldsLoadSlotUntilReady()
         {
             var policy = Corner();
