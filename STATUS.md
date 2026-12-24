@@ -9807,3 +9807,5 @@ git branch --merged main --list "tile-podlaskie-*-s25"
 ### codex-podlasie-produkty79-s25
 109 worktree w zakresie, 11 kafli exit=0, 0 scalonych. Library tylko w codex-kafle-poprawki-s25 (started).
 Następny krok — git branch --merged main --list "tile-podlaskie-*-s25"
+Powtórny pomiar bez kwalifikujących się kafli i cache. Zwolniono 0 B. Testy budżetowe 77/77. Raport w artifacts/codex-podlasie-produkty79-s25/WYNIKI.md.
+Następny krok lidera po scaleniu kafli — git branch --merged main --list "tile-podlaskie-*-s25"
