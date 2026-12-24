@@ -9790,3 +9790,7 @@ Po integracji wykonaj git branch --merged main --list 'tile-podlaskie-*-s25'
 Następnie: git branch --merged main --list 'tile-podlaskie-*-s25'
 Runda 72 zamknięta. Ponownie 0 scalonych, 0 GB zwolnionych, 77 testów GIS zaliczonych. Raport w artifacts/codex-podlasie-produkty72-s25/WYNIKI.md.
 Po scaleniu kafli: git branch --merged main --list 'tile-podlaskie-*-s25'
+
+Runda 74. Wśród 106 sprawdzonych worktree wszystkie 11 kafli Podlasia poza main. Jedyna Library należy do zadania started.
+Następny krok
+`cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
