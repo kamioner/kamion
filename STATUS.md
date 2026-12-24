@@ -9709,3 +9709,5 @@ codex-main-unity4-s25 — EditMode passed 3078 failed 0 skipped 169. Dalej pwsh 
 codex-main-unity4-s25 — PlayMode passed 751 failed 5 skipped 51. Dalej pwsh scripts/build-windows.ps1
 
 codex-main-unity4-s25 — GPS test powrotu C-B i drugiej wizyty D-B. Dalej pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+codex-main-unity4-s25 — PlayMode passed 753 failed 4 skipped 51. Dalej pwsh scripts/build-windows.ps1
