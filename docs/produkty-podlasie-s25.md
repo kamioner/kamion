@@ -255,3 +255,7 @@ W rundzie 54 gałęzie 062-099 i 062-099-r2 mają osobne rewizje. Przed odbiorem
 ### Warianty tego samego kafla w rundzie 55
 
 Dla 062-099 istnieją osobne gałęzie podstawowa i r2. Obie pozostają poza main w chwili kontroli. Po integracji odczytaj SHA wybranej gałęzi z kolumny `sha` w `artifacts/codex-podlasie-produkty55-s25/after.csv` i potwierdź, że nadal wskazuje tę samą rewizję. Przez junction kafla na F wybierz manifest z takim samym polem `commit`. Jeżeli żadna paczka nie pasuje, wstrzymaj import. Po weryfikacji SHA-256 i glTF 2 pobierz świat i trasę z jednej dostawy zgodnie z procedurą na początku dokumentu.
+
+### Kontrola dostawy przed importem
+
+W raportach rundy 56 kolumna `ancestor` w `after.csv` zawiera kod wyjścia Git. Wartość 1 wyklucza dostawę nawet przy `exit=0` w `cli.status`. Po zmianie main ponów `git merge-base --is-ancestor <sha> main` dla rewizji z manifestu. Dopiero kod 0 pozwala przejść do kontroli plików przez junction kafla w `artifacts/produkty-podlasie`. Samo istnienie katalogu na F nie potwierdza scalenia.
