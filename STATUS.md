@@ -9762,3 +9762,7 @@ Runda 66 zakończona. 77 testów OK, 0 GB odzyskanych. Raport artifacts/codex-po
 Następnie `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
 Runda 67 zakończona. 77 testów OK, 0 GB odzyskanych. Dowody w artifacts/codex-podlasie-produkty67-s25/WYNIKI.md.
 Po integracji sprawdź `git branch --merged main --list "tile-podlaskie-*-s25"`.
+
+### codex-podlasie-produkty68-s25 — kontrola SSD
+11 kafli z exit=0, wszystkie niescalone. Na D: Library tylko przy started.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
