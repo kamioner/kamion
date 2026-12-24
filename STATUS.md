@@ -9693,3 +9693,7 @@ Dalej po integracji: git branch --merged main --list 'tile-podlaskie-*-s25'
 ### Produkty Podlasia 54
 11 gałęzi z exit=0, wszystkie poza main. Bez kopiowania i usuwania.
 Następny krok: Import-Csv artifacts/codex-podlasie-produkty54-s25/before.csv | Where-Object Library -eq True
+
+### Produkty 54 — wynik
+Ponownie 0/11 scalonych. Library zawiera tylko 13 031 plików .meta. Odzyskano 0 GB. GIS 77/77. Raport w artifacts/codex-podlasie-produkty54-s25/WYNIKI.md.
+Następny krok lidera po integracji: git branch --merged main --list 'tile-podlaskie-*-s25'

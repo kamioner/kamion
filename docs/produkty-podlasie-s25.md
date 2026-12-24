@@ -248,3 +248,7 @@ Runda 52 nie dostarczyła paczek. Przy ponownym użyciu nazwy kafla sprawdź pol
 ### Jak odczytać raport rundy 53
 
 Kolumna „Nowe produkty B” podaje liczbę skopiowanych bajtów. Zero przy niescalonej gałęzi nie określa rozmiaru istniejącej paczki. Po scaleniu sprawdź SHA rewizji w manifeście przez junction kafla na F. Przed importem zweryfikuj pliki zgodnie z punktami 1–3. Sama obecność junctionu nie potwierdza dostawy danej rewizji.
+
+### Warianty tego samego kafla
+
+W rundzie 54 gałęzie 062-099 i 062-099-r2 mają osobne rewizje. Przed odbiorem odczytaj pełny SHA poleceniem `git rev-parse tile-podlaskie-062-099-r2-s25` i zapisz go przed usunięciem gałęzi. Dla tego wariantu wybierz przez junction na F tylko manifest z tym SHA w polu `commit`. Po weryfikacji z punktu 2 pobieraj wszystkie składniki względem katalogu wybranego manifestu.
