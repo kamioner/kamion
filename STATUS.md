@@ -9828,3 +9828,6 @@ Sprawdzono 108 worktree. Wszystkie 11 kafli poza main. Jedyna Library należy do
 Następny krok: pwsh -File artifacts/codex-podlasie-produkty84-s25/audit.ps1 after
 Ponowna kontrola potwierdziła 0 scalonych kafli i 0 GB zwolnionych. 77 testów przeszło. Kopie dowodów w artifacts/codex-podlasie-produkty84-s25 zgodne z SHA-256 źródeł.
 Następny krok po scaleniu: pwsh -File artifacts/codex-podlasie-produkty84-s25/audit.ps1 recheck
+
+## codex-podlasie-produkty86-s25 — audyt
+11 kafli z exit=0, wszystkie niescalone. Następny krok po kontroli cache SSD — pwsh -File artifacts/codex-podlasie-produkty86-s25/audit.ps1 after
