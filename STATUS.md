@@ -9784,3 +9784,7 @@ Po integracji wykonaj git branch --merged main --list 'tile-podlaskie-*-s25'
 Następny krok → cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 77 testów GIS OK. Przed i po 0/11 scalonych, 0 B odzyskanych. Raport artifacts/codex-podlasie-produkty70-s25/WYNIKI.md.
 Po integracji wykonaj git branch --merged main --list 'tile-podlaskie-*-s25'
+
+### codex-podlasie-produkty72-s25 — kontrola 24.12
+90 wpisów, 11 kafli exit=0, 0 scalonych. Jedyna Library na D należy do zadania started.
+Następnie: git branch --merged main --list 'tile-podlaskie-*-s25'
