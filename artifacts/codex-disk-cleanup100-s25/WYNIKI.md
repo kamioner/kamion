@@ -102,3 +102,6 @@ Bajty usunięte i bajty pozostałe po kontroli. Zachowano .meta i strukturę kat
     2863372085 | 6882529 | C:\kamion-wt\codex-kafle-ogon-s25\artifacts\q\game\Library
     0 | 6882529 | C:\kamion-wt\codex-ktl-profile-drog-s25\artifacts\iso\game\Library
 Brak cli-try*.log powyżej 50 MB w skanowanych katalogach artifacts. Nie było kwalifikujących się __pycache__, Temp ani obj. Globalny uv cache znajduje się poza repo w AppData, więc pominięto prune zgodnie z ochroną katalogów użytkownika.
+
+## Ponowna kontrola po zmianie main
+Usunięto przez rmwt.ps1 po DryRun jeden scalony worktree E:/kamion-wt/codex-podlasie-produkty74-s25 (exit=0, merge-base 0, czysty Git, 6301943864 B przed, w tym 7158 B już policzone w cache). Gałąź została. git worktree prune bez dodatkowych wpisów. Równoległy proces usunął codex-disk-cleanup99-s25, poza wynikiem tego zadania.
