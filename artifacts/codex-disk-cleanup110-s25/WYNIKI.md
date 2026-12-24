@@ -84,3 +84,6 @@ Wolne przed pomiarem w GB dziesiętnych (C, D, E) — 57,058 / 54,733 / 65,402. 
 
 ## Weryfikacja Git
 Brak zakończonych scalonych worktree do usunięcia. Obie scalone gałęzie agentów są chronione. Bez usuwania gałęzi i worktree. git worktree prune -n -v nie wykazał wpisów.
+
+## Pozostałości
+Na C pozostawiono chroniony tile-bialystok-dojlidy-gorne-s25 oraz codex-game-triage126-s25 (0,483 GB). W drugim 85 z 4969 plików różni się od niescalonej gałęzi nawet po normalizacji CRLF. Lider powinien porównać zmiany przed usunięciem. Na D i E bez osieroconych katalogów w pomiarze.
