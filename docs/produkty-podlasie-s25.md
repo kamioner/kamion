@@ -297,3 +297,5 @@ Jeśli after.csv zawiera wyłącznie niescalone kafle, jak w rundzie 82, po scal
 ## Odbiór po rundzie 85
 
 Żadna z 11 rewizji w artifacts/codex-podlasie-produkty85-s25/after.csv z nazwą tile-podlaskie-*-s25 nie była scalona. Jeśli junction już istnieje, przed importem porównaj sha z kolumny audytu z polem commit w manifest.json w katalogu kafla lub revisions/<SHA>. Przy braku zgodnej paczki odłóż import tej rewizji do czasu scalenia i weryfikacji kopii na F.
+
+Przy odbiorze filtruj after.csv po branch zgodnym z tile-podlaskie-*-s25 przed sprawdzeniem statusu i scalenia. Wpisy innych zadań z Library=True (np. codex-kafle-poprawki-s25 w rundzie 89) pomiń przy wyborze manifestu z magazynu na F.

@@ -9838,3 +9838,7 @@ Następny krok po scaleniu: pwsh -File artifacts/codex-podlasie-produkty84-s25/a
 ## codex-podlasie-produkty89-s25 — audyt SSD
 113 wpisów po wyłączeniach, 11 kafli exit=0, wszystkie niescalone. Jedna Library do sprawdzenia (codex-kafle-poprawki-s25).
 Dalej uruchom pwsh -File artifacts/codex-podlasie-produkty89-s25/audit.ps1 after po kontroli cache.
+
+### codex-podlasie-produkty89-s25 — wynik
+0 scalonych kafli, 0 B zwolnionych. Blokada usuwania cache na D. Raport artifacts/codex-podlasie-produkty89-s25/WYNIKI.md.
+Po scaleniu uruchom pwsh -File artifacts/codex-podlasie-produkty89-s25/audit.ps1 recheck.
