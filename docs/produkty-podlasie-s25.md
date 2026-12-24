@@ -244,3 +244,7 @@ Przy odbiorze z F odróżniaj wynik Git od wyniku kopiowania. W before.csv i aft
 Przed importem sprawdź nazwę kolumny z rozmiarem. W rundzie 51 „Skopiowane B” mierzy wyłącznie nowe kopie. Dla każdej gałęzi z kodem 1 w before.csv wstrzymaj odbiór tej rewizji do scalenia i weryfikacji dostawy na F.
 
 Runda 52 nie dostarczyła paczek. Przy ponownym użyciu nazwy kafla sprawdź pole commit w manifest.json przez junction w artifacts/produkty-podlasie. Jeśli katalog główny wskazuje starszy commit, szukaj właściwej paczki w revisions/<SHA> i sprawdź jej własny manifest przed importem. Brak zgodnej rewizji wstrzymuje import.
+
+### Jak odczytać raport rundy 53
+
+Kolumna „Nowe produkty B” podaje liczbę skopiowanych bajtów. Zero przy niescalonej gałęzi nie określa rozmiaru istniejącej paczki. Po scaleniu sprawdź SHA rewizji w manifeście przez junction kafla na F. Przed importem zweryfikuj pliki zgodnie z punktami 1–3. Sama obecność junctionu nie potwierdza dostawy danej rewizji.
