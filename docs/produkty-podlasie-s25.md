@@ -287,3 +287,5 @@ Z katalogu worktree danej rundy uruchom `pwsh -File artifacts/<nazwa-zadania>/au
 
 Przy odbiorze sprawdź w raporcie nazwę kolumny z bajtami. Zero skopiowanych bajtów opisuje tylko daną rundę. Aby ustalić rozmiar wcześniejszej dostawy, zsumuj rozmiary plików z manifestu odpowiadającego wybranej rewizji.
 Przy odbiorze wariantów takich jak 062-099 i 062-099-r2 zachowaj pełną nazwę gałęzi wraz z SHA w protokole. Oba warianty korzystają z junctionu artifacts/produkty-podlasie/podlaskie-062-099 na F. Po archiwizacji wybierz manifest po polu commit i sprawdź pliki według punktu 2. Żadna z tych dwóch rewizji z after.csv rundy 77 nie była scalona w chwili pomiaru.
+
+Gdy w raporcie występują równocześnie wariant podstawowy i r2 (np. 062-099 w rundzie 78), sprawdź scalenie każdego osobno. We wspólnym junctionie podlaskie-062-099 wybierz manifest po pełnym SHA odbieranej rewizji. Kolejność wierszy CSV nie określa wersji do importu.
