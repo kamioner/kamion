@@ -18,3 +18,176 @@ Sprawdziłem listy z lead-s25, pliki p i p2 w lokalizacjach tymczasowych, dokume
 
 - Usunąłem E:\kamion-wt\codex-disk-cleanup92-s25 i alias. Rozmiar 1 697 473 573 B. Zweryfikowałem exit=0, merge-base --is-ancestor względem main, brak wpisu Git, pliku .git, aktywnego procesu z nazwą zadania i wewnętrznych linków.
 - Usunąłem pozostałość E:\kamion-wt\codex-podlasie-produkty62-s25 i alias po tych samych kontrolach. Zmierzyłem 4 334 357 168 B bezpośrednio przed usunięciem. Niescalony codex-game-triage126-s25 pozostawiłem mimo braku rejestracji.
+
+Po zniknięciu wpisów ponowiłem próbę prune. Wynik był pusty, więc uruchomiłem git worktree prune. Nie usunąłem żadnej gałęzi.
+
+## Cache i logi
+
+uv cache prune nie znalazł zbędnych wpisów. Nie znalazłem __pycache__ ani .pytest_cache do usunięcia. Trzy zagnieżdżone Library w artifacts kopii roboczych q15-ladowanie, publikacja13 i q14-knyszyn zawierały .meta. Pozostawiłem je. Podczas skanu cache zniknął katalog codex-podlasie-produkty63-s25. Główne Library należały do chronionych lub działających zleceń. W skanowanych katalogach brak cli-try*.log powyżej 50 MiB, więc nie powstały ZIP-y.
+
+## Inwentaryzacja rozpoczęta przed sprzątaniem
+
+Rozmiary logiczne w GiB bez przechodzenia przez junctiony i dowiązania. Pomiar trwał równolegle z cudzymi operacjami, więc wiersze pochodzą z różnych chwil. Library wchodzi w rozmiar worktree. W skanie 116 katalogów worktree uwzględniłem też fizyczne ścieżki C:\kamion-wt. Dla 5994 katalogów artifacts pominąłem linki oraz build11-s25, build12-s25, record, codex-redo-runner-s25 i codex-plac-magazynu-s25.
+
+### Największe katalogi — razem
+
+| GiB | Katalog |
+|---:|---|
+| 189,837 | `E:\kamion-wt\build12-s25` |
+| 62,787 | `REPO\.claude\worktrees\win-build` |
+| 45,581 | `E:\kamion-wt\build12-s25\game\Library` |
+| 40,822 | `D:\kamion-wt\codex-kafle-poprawki-s25` |
+| 37,661 | `E:\kamion-wt\codex-kafle-komplet-s25` |
+| 27,248 | `C:\kamion-wt\codex-kafle-ogon-s25` |
+| 25,284 | `D:\kamion-wt\codex-publikacja13-s25` |
+| 17,538 | `REPO\.claude\worktrees\win-build\game\Library` |
+| 16,401 | `E:\kamion-wt\codex-ktl-q13-player-s25` |
+| 12,587 | `E:\kamion-wt\codex-grajewo-build-s25` |
+| 12,574 | `REPO\artifacts\codex-kafle-przebudowa12-s25` |
+| 12,277 | `E:\kamion-wt\codex-ktl-q16-zimny-start-s25` |
+| 11,012 | `REPO\.claude\worktrees\agent-a492e5af856a32ed3` |
+| 10,677 | `D:\kamion-wt\codex-ktl-q15-ladowanie-s25` |
+| 10,675 | `E:\kamion-wt\codex-ktl-q14-knyszyn-s25` |
+| 10,506 | `D:\kamion-wt\codex-ktl-odbior-unity-s25` |
+| 9,605 | `REPO\.claude\worktrees\mistral-runnery-net-s25` |
+| 9,501 | `D:\kamion-wt\codex-siatki-pomiar-s25` |
+| 8,751 | `D:\kamion-wt\codex-ktl-q5-19-s25` |
+| 8,167 | `E:\kamion-wt\codex-ktl-q12-obraz-s25` |
+| 7,901 | `REPO\.claude\worktrees\agent-a1e9a7a0a869fb425` |
+| 7,780 | `C:\kamion-wt\codex-ktl-profile-drog-s25` |
+| 7,474 | `C:\kamion-wt\tile-podlaskie-062-099-s25` |
+| 7,418 | `REPO\.claude\worktrees\tile-podlaskie-090-138-s25` |
+| 7,354 | `E:\kamion-wt\tile-podlaskie-089-153-s25` |
+| 7,221 | `C:\kamion-wt\tile-podlaskie-088-151-s25` |
+| 7,213 | `E:\kamion-wt\tile-podlaskie-091-136-s25` |
+| 7,109 | `C:\kamion-wt\tile-podlaskie-062-099-r2-s25` |
+| 6,878 | `REPO\.claude\worktrees\tile-dk65-grajewo-22-s25` |
+| 6,867 | `D:\kamion-wt\tile-podlaskie-067-106-r2-s25` |
+
+### Największe katalogi — C
+
+| GiB | Katalog |
+|---:|---|
+| 62,787 | `REPO\.claude\worktrees\win-build` |
+| 27,248 | `C:\kamion-wt\codex-kafle-ogon-s25` |
+| 11,012 | `REPO\.claude\worktrees\agent-a492e5af856a32ed3` |
+| 9,605 | `REPO\.claude\worktrees\mistral-runnery-net-s25` |
+| 7,901 | `REPO\.claude\worktrees\agent-a1e9a7a0a869fb425` |
+| 7,780 | `C:\kamion-wt\codex-ktl-profile-drog-s25` |
+| 7,474 | `C:\kamion-wt\tile-podlaskie-062-099-s25` |
+| 7,418 | `REPO\.claude\worktrees\tile-podlaskie-090-138-s25` |
+| 7,221 | `C:\kamion-wt\tile-podlaskie-088-151-s25` |
+| 7,109 | `C:\kamion-wt\tile-podlaskie-062-099-r2-s25` |
+| 6,878 | `REPO\.claude\worktrees\tile-dk65-grajewo-22-s25` |
+| 6,421 | `REPO\.claude\worktrees\tile-dk65-grajewo-23-s25` |
+| 6,335 | `REPO\.claude\worktrees\mistral-waskie-drogi-pomiar-s25` |
+| 6,301 | `REPO\.claude\worktrees\mistral-domy-na-drodze-s25` |
+| 6,274 | `C:\kamion-wt\codex-petla-fix-01-s25` |
+| 5,907 | `REPO\.claude\worktrees\mistral-place-odbioru-s25` |
+| 5,883 | `C:\kamion-wt\codex-ktl-q11-las-szwy-s25` |
+| 5,883 | `REPO\.claude\worktrees\helium-starty-ofert-s25` |
+| 5,871 | `REPO\.claude\worktrees\helium-ktl-droga-teren-s25` |
+| 5,870 | `REPO\.claude\worktrees\mistral-limity-tras-s25` |
+| 5,870 | `REPO\.claude\worktrees\helium-strzalki-pasow-s25` |
+| 5,868 | `REPO\.claude\worktrees\helium-znaki-miejsca-s25` |
+| 5,868 | `REPO\.claude\worktrees\mistral-zatrzymania-obrazu-s25` |
+| 5,868 | `REPO\.claude\worktrees\mistral-start-kursu-przeglad-s25` |
+| 5,868 | `C:\kamion-wt\codex-odbior-kursow-s25` |
+| 5,868 | `REPO\.claude\worktrees\helium-ktl-092-092-s25` |
+| 5,867 | `REPO\.claude\worktrees\helium-znaki-naprawa-s25` |
+| 5,866 | `REPO\.claude\worktrees\mistral-znaki-poprawki-s25` |
+| 5,866 | `REPO\.claude\worktrees\mistral-znaki-oferty-s25` |
+| 5,866 | `REPO\.claude\worktrees\mistral-szerokosc-poprawki2-s25` |
+
+### Największe katalogi — D
+
+| GiB | Katalog |
+|---:|---|
+| 40,822 | `D:\kamion-wt\codex-kafle-poprawki-s25` |
+| 25,284 | `D:\kamion-wt\codex-publikacja13-s25` |
+| 10,677 | `D:\kamion-wt\codex-ktl-q15-ladowanie-s25` |
+| 10,506 | `D:\kamion-wt\codex-ktl-odbior-unity-s25` |
+| 9,501 | `D:\kamion-wt\codex-siatki-pomiar-s25` |
+| 8,751 | `D:\kamion-wt\codex-ktl-q5-19-s25` |
+| 6,867 | `D:\kamion-wt\tile-podlaskie-067-106-r2-s25` |
+| 6,828 | `D:\kamion-wt\tile-podlaskie-079-085-r2-s25` |
+| 6,683 | `D:\kamion-wt\tile-podlaskie-063-107-r2-s25` |
+| 5,878 | `D:\kamion-wt\mistral-zdjecia-kafli-b-s25` |
+| 5,876 | `D:\kamion-wt\mistral-zdjecia-kafli-c-s25` |
+| 5,869 | `D:\kamion-wt\codex-disk-cleanup94-s25` |
+| 5,868 | `D:\kamion-wt\mistral-zdjecia-kafli-a-s25` |
+| 5,709 | `D:\kamion-wt\codex-ktl-eksport-001-s25` |
+| 5,660 | `D:\kamion-wt\codex-g91-b6703-s25` |
+| 5,416 | `D:\kamion-wt\codex-g56-b3201-s25` |
+| 4,428 | `D:\kamion-wt\codex-post12-integ4-s25` |
+| 4,420 | `D:\kamion-wt\codex-post12-integ3-s25` |
+
+### Największe katalogi — E
+
+| GiB | Katalog |
+|---:|---|
+| 189,837 | `E:\kamion-wt\build12-s25` |
+| 37,661 | `E:\kamion-wt\codex-kafle-komplet-s25` |
+| 16,401 | `E:\kamion-wt\codex-ktl-q13-player-s25` |
+| 12,587 | `E:\kamion-wt\codex-grajewo-build-s25` |
+| 12,277 | `E:\kamion-wt\codex-ktl-q16-zimny-start-s25` |
+| 10,675 | `E:\kamion-wt\codex-ktl-q14-knyszyn-s25` |
+| 8,167 | `E:\kamion-wt\codex-ktl-q12-obraz-s25` |
+| 7,354 | `E:\kamion-wt\tile-podlaskie-089-153-s25` |
+| 7,213 | `E:\kamion-wt\tile-podlaskie-091-136-s25` |
+| 5,881 | `E:\kamion-wt\codex-siatki-wspolne-s25` |
+| 5,874 | `E:\kamion-wt\codex-slepe-pasy-s25` |
+| 5,869 | `E:\kamion-wt\codex-podlasie-produkty62-s25` |
+| 5,849 | `E:\kamion-wt\codex-ktl-luki-naprawa-s25` |
+| 5,798 | `E:\kamion-wt\codex-ktl-eksport-027-s25` |
+| 5,580 | `E:\kamion-wt\codex-g71-b4703-s25` |
+| 5,495 | `E:\kamion-wt\codex-oferty-przebudowa-s25` |
+| 4,609 | `E:\kamion-wt\codex-g11-polskie-nazwy-s25` |
+| 1,877 | `E:\kamion-wt\grok-odczyt` |
+| 1,581 | `E:\kamion-wt\codex-disk-cleanup92-s25` |
+| 0,449 | `E:\kamion-wt\codex-podlasie-produkty63-s25` |
+
+### Największe katalogi — art
+
+| GiB | Katalog |
+|---:|---|
+| 12,574 | `REPO\artifacts\codex-kafle-przebudowa12-s25` |
+| 4,596 | `REPO\artifacts\codex-dw669-publikacja-s25` |
+| 4,271 | `REPO\artifacts\codex-main-unity-s25` |
+| 2,941 | `REPO\artifacts\codex-przeglad-szerokosci3-s25` |
+| 2,683 | `REPO\artifacts\codex-siatki-integracja-s25` |
+| 2,572 | `REPO\artifacts\codex-main-unity4-s25` |
+| 2,262 | `REPO\artifacts\codex-bramy-dw669-s25` |
+| 2,252 | `REPO\artifacts\codex-main-unity2-s25` |
+| 2,072 | `REPO\artifacts\codex-petla-odbior3-s25` |
+| 1,700 | `REPO\artifacts\codex-limity-predkosci-s25` |
+| 1,001 | `REPO\artifacts\codex-tekstury-wspolne-s25` |
+| 0,912 | `REPO\artifacts\tile-podlaskie-115-077-s25` |
+| 0,842 | `REPO\artifacts\codex-ktl-q10-odbior-s25` |
+| 0,705 | `REPO\artifacts\codex-ktl-q5-02-s25` |
+| 0,703 | `REPO\artifacts\codex-dojazd-do-doku-s25` |
+| 0,674 | `REPO\artifacts\codex-siatki-pomiar-s25` |
+| 0,602 | `REPO\artifacts\tile-podlaskie-097-122-r2-s25` |
+| 0,461 | `REPO\artifacts\tile-podlaskie-072-101-s25` |
+| 0,446 | `REPO\artifacts\tile-podlaskie-086-136-s25` |
+| 0,341 | `REPO\artifacts\codex-ktl-q4-05-s25` |
+| 0,330 | `REPO\artifacts\lead-s25` |
+| 0,293 | `REPO\artifacts\codex-grajewo-naprawa-s25` |
+| 0,217 | `REPO\artifacts\codex-ktl-q15-ladowanie-s25` |
+| 0,199 | `REPO\artifacts\codex-disk-cleanup73-s25` |
+| 0,194 | `REPO\artifacts\codex-truck-merge-s25` |
+| 0,192 | `REPO\artifacts\neon-paving-s24-out` |
+| 0,192 | `REPO\artifacts\fields2-s24` |
+| 0,189 | `REPO\artifacts\codex-odbior-g39-g41-s25` |
+| 0,185 | `REPO\artifacts\neon-farfield-s24` |
+| 0,184 | `REPO\artifacts\codex-b268-s25` |
+
+### Największe katalogi — Library
+
+| GiB | Katalog |
+|---:|---|
+| 45,581 | `E:\kamion-wt\build12-s25\game\Library` |
+| 17,538 | `REPO\.claude\worktrees\win-build\game\Library` |
+| 3,267 | `D:\kamion-wt\codex-kafle-poprawki-s25\game\Library` |
+| 2,681 | `REPO\.claude\worktrees\agent-a492e5af856a32ed3\game\Library` |
+| 0,541 | `REPO\.claude\worktrees\agent-a1e9a7a0a869fb425\game\Library` |
