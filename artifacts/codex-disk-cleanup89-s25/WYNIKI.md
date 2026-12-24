@@ -182,3 +182,10 @@ Brak zarejestrowanych worktree do usunięcia przez rmwt.ps1. Scalone poza main t
 - codex-game-triage126-s25 • exit=0, poza rejestrem, 483346342 B, niescalona
 ## STATUS 3
 Usunięto osierocony D:\kamion-wt\codex-dwie-usterki-widoku-s25 (8 886 421 360 B) i jego junction z C. Brak .git i wpisu w rejestrze, exit=0, merge-base --is-ancestor zwrócił 0. Kopie WYNIKI.md zgodne SHA256. Po operacji ścieżka nie istnieje. Zachowano chronione codex-szersze-drogi-s25 i tile-bialystok-dojlidy-gorne-s25. Dalej Get-PSDrive C,D,E.
+## STATUS 4
+Usunięto tylko nieśledzone .pytest_cache zakończonych zleceń (potwierdzono brak po operacji).
+- C mistral-waskie-drogi-pomiar-s25 7158 B
+- E codex-slepe-pasy-s25 8740 B
+- E codex-podlasie-produkty58-s25 7158 B
+
+Brak kwalifikujących się głównych game/Library, Temp, obj, __pycache__ i cli-try*.log >50 MB. Zagnieżdżonych kopii projektów nie czyszczono. Pominięto 99 linków artifacts, w tym archiwa F. Globalny cache uv w AppData jest poza repo, więc zgodnie z zakazem czyszczenia katalogów użytkownika pominięto uv cache prune. Dalej Get-PSDrive C,D,E.
