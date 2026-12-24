@@ -75,7 +75,7 @@ Wolne przed pomiarem w GiB według Get-PSDrive (C 52,49 · D 66,58 · E 56,97). 
 - 0.1921  fields2-s24
 - 0.189  codex-odbior-g39-g41-s25
 - 0.1849  neon-farfield-s24
- 
+
 ## Wynik
 
 | Dysk | Przed GiB | Po GiB | Zmiana wolnego GiB | Odzysk z usuwania GiB |
