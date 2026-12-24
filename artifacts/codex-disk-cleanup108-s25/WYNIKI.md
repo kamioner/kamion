@@ -312,3 +312,21 @@ Lista do przeglądu, uwzględnia też błędy i gałęzie bez worktree. Rozmiar 
 - tile-podlaskie-090-138-s25 exit=0 C 7965309538 B
 - tile-podlaskie-091-136-s25 exit=0 E 7744861082 B
 - tile-podlaskie-104-151-r2-s25 exit=0 C 6062054148 B
+
+## Cache i logi
+
+Sprawdzono queue.txt, research-pending.txt, merge-skip.txt, /tmp/p i przekazanie lidera. /tmp/p2 brak. W zakończonych worktree brak danych w game/Library, Temp i obj. W dostępnych zakończonych worktree poza Data i .git nie znaleziono __pycache__ ani .pytest_cache. Cache uv jest w AppData poza repo, więc pominięto prune. Brak cli-try*.log powyżej 50 MB. Podczas kontroli pojawił się codex-podlasie-produkty83-s25 na E bez statusu, poza pomiarem, pozostawiony.
+
+## Bilans
+
+Odzyskano 0 B. Różnice wynikają z innych operacji na dyskach. GB dziesiętne.
+
+| Dysk | Przed GB | Po GB | Zmiana GB |
+|---|---:|---:|---:|
+| C | 68,229 | 66,109 | -2,121 |
+| D | 54,735 | 54,735 | 0,000 |
+| E | 81,104 | 78,915 | -2,189 |
+
+## Decyzja lidera
+
+Najpierw sprawdzić wynik na D poleceniem `git log --oneline main..codex-publikacja13-s25` i potwierdzić odbiór prywatnych produktów (katalog 27,15 GB). Na C analogicznie codex-kafle-ogon-s25 (26,39 GB). To rozmiary logiczne, bez gwarancji odzysku. Po integracji ponowić kontrolę statusu, ochrony i pochodzenia gałęzi. Aktywny codex-kafle-poprawki-s25 zostawić.
