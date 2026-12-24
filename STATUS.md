@@ -9834,3 +9834,13 @@ Następny krok po scaleniu: pwsh -File artifacts/codex-podlasie-produkty84-s25/a
 
 ## codex-podlasie-produkty86-s25 — wynik
 0 scalonych, 0 GB zwolnionych. Blokada usuwania Library na D. 77 testów przeszło. Raport artifacts/codex-podlasie-produkty86-s25/WYNIKI.md. Po scaleniu kafli uruchom pwsh -File artifacts/codex-podlasie-produkty86-s25/audit.ps1 recheck
+
+## codex-podlasie-produkty88-s25 — audyt
+111 worktree w zakresie, 11 niescalonych kafli, 1 Library do kontroli.
+Dalej: Get-Item 'D:/kamion-wt/codex-kafle-poprawki-s25/game/Library' | Format-List FullName,LinkType,Target
+
+Pomiar D: Library zawiera 13031 .meta w PackageCache. Kontrola odrzuciła czyszczenie, bez zmian na D.
+Dalej: pwsh -File artifacts/codex-podlasie-produkty88-s25/audit.ps1 after
+
+codex-podlasie-produkty88-s25 — 77 testów OK, 0/11 scalonych, 0 GB zwolnionych. Raport w artifacts/codex-podlasie-produkty88-s25/WYNIKI.md.
+Po scaleniu: pwsh -File artifacts/codex-podlasie-produkty88-s25/audit.ps1 recheck
