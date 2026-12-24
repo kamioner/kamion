@@ -180,3 +180,5 @@ Brak zarejestrowanych worktree do usunięcia przez rmwt.ps1. Scalone poza main t
 - tile-podlaskie-089-153-s25 • exit=0 2026-12-18T09:40:41
 - tile-podlaskie-091-136-s25 • exit=0 2026-12-18T18:23:06
 - codex-game-triage126-s25 • exit=0, poza rejestrem, 483346342 B, niescalona
+## STATUS 3
+Usunięto osierocony D:\kamion-wt\codex-dwie-usterki-widoku-s25 (8 886 421 360 B) i jego junction z C. Brak .git i wpisu w rejestrze, exit=0, merge-base --is-ancestor zwrócił 0. Kopie WYNIKI.md zgodne SHA256. Po operacji ścieżka nie istnieje. Zachowano chronione codex-szersze-drogi-s25 i tile-bialystok-dojlidy-gorne-s25. Dalej Get-PSDrive C,D,E.
