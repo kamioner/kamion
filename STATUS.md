@@ -9808,3 +9808,4 @@ S25 testy budżetowe 77/77, monitor CPU/RAM/I/O/GPU 45 ms w drugiej próbce. Dal
 S25 przygotowano ślad obrysów z BoxCollider i geometrię High. r2–r4 mają stuck.png z gałęzi limitu. Dalej pwsh artifacts/m/slot.ps1
 S25 r1 nowa gra rozładunek +246, 19 klatek >100 ms z rozruchem. Dalej pwsh artifacts/m/run.ps1 t1 etap2-tam dw669-wiadukt 2400
 S25 t1 nowa gra rozładunek +251, 2 klatki jazdy >100 ms. Dalej pwsh artifacts/m/run.ps1 r2 etap2-powrot dw678-06 2400
+S25 powtórzenie r2, wyniki artifacts/m/r2. Dalej Import-Csv artifacts/m/r2/hits.csv
