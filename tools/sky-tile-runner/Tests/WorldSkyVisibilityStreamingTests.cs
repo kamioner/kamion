@@ -42,6 +42,29 @@ namespace SkyTileRunner.Tests
         static void RaiseFrame(Camera cam) => RenderPipelineManager.RaiseBeginFrame(new List<Camera> { cam });
 
         [Fact]
+        public void EmptyRenderList_UsesMainCameraToSelectTile()
+        {
+            var previous = Camera.main;
+            var goA = new GameObject("tileA");
+            var goB = new GameObject("tileB");
+            var cam = CamAt(1050f, 50f);
+            try
+            {
+                var b = MakeTile(goB, 1000f, 0f, 100, 100);
+                MakeTile(goA, 0f, 0f, 100, 100);
+                RenderPipelineManager.RaiseBeginFrame(new List<Camera>());
+                Assert.Same(b, WorldSkyVisibility.Active);
+            }
+            finally
+            {
+                Camera.main = previous;
+                Object.DestroyImmediate(cam.gameObject);
+                Object.DestroyImmediate(goA);
+                Object.DestroyImmediate(goB);
+            }
+        }
+
+        [Fact]
         public void TileStreamedInLater_DoesNotOverwriteMapOfDrivenTile()
         {
             var goA = new GameObject("tileA"); var a = MakeTile(goA, 0f, 0f, 100, 100);       // world [0,100]x[0,100]

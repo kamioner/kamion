@@ -349,7 +349,7 @@ namespace Game.Tests
         // The bumper event is at 2.84–2.87 s in the runner. Include the three preceding samples
         // to allow for phase differences between the rigid-body integrators.
         const int KingpinFirstStep = 281, KingpinLastStep = 287;
-        const double Step27KingpinMin = 48.93, Step27KingpinPeak = 58.23;
+        const double Step27KingpinMin = 48.97, Step27KingpinPeak = 58.32;
         // WORKING_VALUE: 10 kN covers the largest one-step change (7.2 kN) in the runner event.
         const double KingpinToleranceKn = 10;
 

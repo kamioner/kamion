@@ -1,0 +1,3 @@
+Po aktualizacji do 1486a77905, regeneracji pojazdów i poprawkach testów EditMode Win64 przeszedł z 3043/5/199 do 3078/0/169, a PlayMode z 714/39/52 do 753/4/51 (zaliczone/błędy/pominięte), więc pełna bramka pozostaje czerwona przez cztery znane błędy KTL.
+Player Win64 zbudował się bez błędów z 8 ostrzeżeniami, runnery zaliczyły 986/986 testów i 170 scenariuszy fizyki, GIS 77/77, a dodatkowy PlayMode dla ofert, wznowień, GPS i sworznia dał 94/0/1 (dowody w XML, focus.csv, build.txt i qa.png).
+Lider powinien sprawdzić dane KTL dla lasu, instancji, maski terenu i szwu Q10 oraz powtórzyć PickupDepartureDw678 po imporcie DW678-06 High, ponieważ ten start pozostaje UNVERIFIED.

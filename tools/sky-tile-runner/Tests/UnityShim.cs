@@ -165,6 +165,13 @@ namespace UnityEngine.Rendering
 
 namespace Game.Rendering
 {
+    // The standalone harness registers only the main camera, without a URP camera stack.
+    public static class ViewCameraResolver
+    {
+        public static UnityEngine.Camera Resolve(UnityEngine.Camera explicitCamera) =>
+            explicitCamera != null && explicitCamera.isActiveAndEnabled ? explicitCamera : UnityEngine.Camera.main;
+    }
+
     public class QualityProfile
     {
         public struct Tier
