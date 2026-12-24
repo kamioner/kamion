@@ -304,3 +304,5 @@ Kod różny od zera wymaga sprawdzenia. Dopasowanie po nazwie gałęzi i ostatni
 - tile-podlaskie-104-151-r2-s25 • exit=0
 Brak zakończonych, scalonych i niechronionych worktree. Dwa scalone katalogi agentów są chronione, nowy codex-podlasie-produkty59-s25 podczas kontroli był zablokowany bez exit. Bez rmwt i usuwania gałęzi.
 ## STATUS 2 — dalej git worktree prune -n -v
+Poza rejestrem pozostają chronione tile-bialystok-dojlidy-gorne-s25 i codex-szersze-drogi-s25 oraz codex-game-triage126-s25 (exit=0, merge-base --is-ancestor zwrócił 1). Próbne prune nic nie wskazało.
+## STATUS 3 — dalej uv cache dir
