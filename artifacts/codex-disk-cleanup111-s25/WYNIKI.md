@@ -195,3 +195,23 @@ Wolne przed pracą w GB dziesiętnych — C 67,547502, D 48,332624, E 59,680547.
 - tile-podlaskie-069-118-s25 — exit=0 2026-12-18T12:33:34
 - tile-podlaskie-088-151-s25 — exit=0 2026-12-18T10:14:50
 - tile-podlaskie-104-151-r2-s25 — exit=0 2026-12-19T00:02:59
+
+## Wynik kontroli
+
+| Dysk | Przed GB | Po GB | Zmiana wolnego GB |
+|---|---:|---:|---:|
+| C | 67,548 | 67,068 | −0,480 |
+| D | 48,333 | 48,333 | 0,000 |
+| E | 59,681 | 72,480 | +12,800 |
+
+Odzysk potwierdzony własnymi operacjami wynosi 0 B. Nie usunąłem worktree, gałęzi ani osieroconych katalogów. Podczas pracy zniknęły z rejestru i dysku E codex-disk-cleanup110-s25 (6,302 GB) i codex-podlasie-produkty86-s25. Ponowny przegląd nie wykazał pozostałych zakończonych i scalonych kandydatów z pomiaru. Git worktree prune -nv bez wpisów. Lista powyżej dotyczy nazw katalogów z pomiaru i stanu gałęzi w chwili kontroli.
+
+Osierocone na C — codex-game-triage126-s25 (0,483 GB, niescalona gałąź) i chroniony tile-bialystok-dojlidy-gorne-s25. Zostają do odbioru.
+
+Brak dostępnej do usunięcia Library, Temp, obj lub __pycache__ w kwalifikujących się katalogach. Automatyczna kontrola odrzuciła rekurencyjne usunięcie dwóch .pytest_cache jako zablokowane przez politykę (codex-podlasie-produkty87-s25 na D, 7158 B plików, codex-kafle-ogon-s25 na C, puste podkatalogi). uv cache prune nie znalazł zbędnych wpisów. Brak kwalifikujących się cli-try*.log powyżej 50 MB. Bez zmian w grze, bez Unity, visual-qa i testów GIS.
+
+## STATUS i decyzja lidera
+
+Najpierw sprawdzić wynik codex-publikacja13-s25 na D (27,148 GB brutto). Przed scaleniem zweryfikować prywatne produkty. Chroniony codex-kafle-poprawki-s25 (43,839 GB) pozostaje do osobnej decyzji po publikacji. Następna komenda dla lidera
+
+    git log --oneline main..codex-publikacja13-s25
