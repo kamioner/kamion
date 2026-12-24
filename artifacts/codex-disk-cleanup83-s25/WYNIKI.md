@@ -100,3 +100,21 @@ Rozmiar logiczny w GB bez junctionów. C/repo oznacza .claude/worktrees, sama li
 ## Osierocone katalogi
 
 Usunięto 0. Na C pozostają chroniony tile-bialystok-dojlidy-gorne-s25 i codex-game-triage126-s25 (0,483 GB, exit=0, niescalony, 85 plików bez zgodnego odpowiednika w drzewie gałęzi po sprawdzeniu także LF). Lider powinien ocenić różnice przed usunięciem. Nowy codex-podlasie-produkty51-s25 potwierdzony jako zarejestrowany i rozpoczęty. Na D i E brak sierot podczas pomiaru.
+
+## Usunięte cache
+
+Łącznie 836064090 bajtów logicznych na C. Potwierdzono brak każdej ścieżki po operacji.
+
+- 7158 B • `C:\kamion-wt\codex-main-unity3-s25\.pytest_cache`
+- 7158 B • `C:\kamion-wt\codex-playmode-ktl-s25\.pytest_cache`
+- 444089452 B • `C:\kamion-wt\codex-playmode-ktl-s25\game\Library\Artifacts`
+- 163184707 B • `C:\kamion-wt\codex-playmode-ktl-s25\game\Library\Bee`
+- 106542967 B • `C:\kamion-wt\codex-playmode-ktl-s25\game\Library\BurstCache`
+- 35484784 B • `C:\kamion-wt\codex-playmode-ktl-s25\game\Library\ScriptAssemblies`
+- 2833676 B • `C:\kamion-wt\codex-playmode-ktl-s25\game\Library\ShaderCache`
+- 67108864 B • `C:\kamion-wt\codex-playmode-ktl-s25\game\Library\ArtifactDB`
+- 16777216 B • `C:\kamion-wt\codex-playmode-ktl-s25\game\Library\SourceAssetDB`
+- 20950 B • `C:\kamion-wt\codex-przeglad-dnia-s25\.pytest_cache`
+- 7158 B • `C:\kamion-wt\codex-szerokosci-reszta-s25\.pytest_cache`
+
+Brak cli-try*.log powyżej 50 MB. Cache uv jest poza repo w AppData, więc nie uruchamiano prune. Pozostawiono pakiety Unity z .meta, chronione środowiska Python i kopie testowe w artifacts. Nie znaleziono dużych Temp ani obj do usunięcia.
