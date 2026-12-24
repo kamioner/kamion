@@ -276,3 +276,7 @@ Przed odbiorem porównaj kolumnę `main` z `after.csv` z wynikiem `git rev-parse
 W raportach z kolumną name (np. runda 65) traktuj ją jak tile. Wiersz z ancestor=1 pomiń przy imporcie. Po scaleniu dopasuj pole commit manifestu na F do sha z aktualnej kontroli i zweryfikuj paczkę według punktu 2.
 
 Przed importem porównaj cel junctionu z F:\kamion-archiwum\produkty-podlasie\<kafel>. Gdy link jest zerwany lub prowadzi do innego kafla, wstrzymaj import i zgłoś ścieżkę liderowi.
+
+### Odbiór po zmianie main
+
+Jeśli kolumna main różni się między before.csv i after.csv, do oceny scalenia użyj końcowego pomiaru dla tej samej pary branch i sha. Gdy gałąź zmieniła się od pomiaru, ponów kontrolę jej bieżącego commitu przed wyborem manifestu z magazynu na F.
