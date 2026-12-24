@@ -6,7 +6,7 @@ W `after.csv` filtruj wiersze `tile-podlaskie-*-s25`. Puste pole `ancestor` przy
 
 W plikach before.csv i after.csv z kontroli SSD wybierz do odbioru tylko wiersze z ancestor=0 i statusem exit=0. Wynik kontroli nie potwierdza jeszcze skopiowania paczki. Kolumna tile zawiera nazwę zadania, np. tile-podlaskie-062-099-r2-s25. Dla tej rewizji otwórz junction podlaskie-062-099 i dopasuj pole commit manifestu do kolumny sha. Zachowaj oznaczenie wariantu r2 w protokole odbioru.
 
-Katalog odbioru to C:\Users\matma\Documents\Claude\kamion\artifacts\produkty-podlasie\podlaskie-XXX-YYY. Każdy kafel ma manifest.json. Pole commit identyfikuje scaloną rewizję. Klucze files są względnymi ścieżkami w paczce. Wartości zawierają kolejno bajty, SHA-256 i historyczną ścieżkę źródłową. Ta ostatnia może już nie istnieć. Pole total obejmuje także wejścia i dowody.
+Katalog odbioru to C:\Users\matma\Documents\Claude\kamion\artifacts\produkty-podlasie\podlaskie-XXX-YYY. Każdy kafel ma manifest.json. Pole commit identyfikuje scaloną rewizję. Klucze files są względnymi ścieżkami w paczce. Wartości zawierają kolejno bajty, SHA-256 i historyczną ścieżkę źródłową. Przy imporcie dołącz klucz pliku do katalogu wybranego manifestu, również gdy manifest leży w revisions/<SHA>. Ta ostatnia może już nie istnieć. Pole total obejmuje także wejścia i dowody.
 
 1. Wybierz kafel ze 130 plikami GLB w katalogu world i niepustymi routes, worlds oraz manifests. glb równe 0 oznacza brak świata. Takie archiwa służą tylko do wznowienia pracy. Nie aktywuj ich w grze.
 2. Przed importem sprawdź każdy plik z files względem rozmiaru i SHA-256. W GLB wymagaj magic glTF, wersji 2 i długości zgodnej z plikiem. KRTG musi zaczynać się od czterech bajtów ASCII KRTG. Zatrzymaj odbiór przy różnicy.
