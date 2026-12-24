@@ -82,3 +82,6 @@ Wolne przed (GB dziesiętne) C 79,482 / D 54,735 / E 69,334. Rozmiary logiczne w
     6882529|E:\kamion-wt\codex-ktl-q14-knyszyn-s25\artifacts\iso\game\Library
     6882529|E:\kamion-wt\codex-ktl-q16-zimny-start-s25\artifacts\iso\game\Library
     6882529|C:\kamion-wt\codex-ktl-profile-drog-s25\artifacts\iso\game\Library
+
+## Kwalifikacja
+Na main ac22f24be5 brak zakończonych zarejestrowanych worktree ze scaloną gałęzią. Usunięto 0 worktree i 0 gałęzi. git worktree prune -n -v bez wpisów.
