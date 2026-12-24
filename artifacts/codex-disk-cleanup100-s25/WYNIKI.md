@@ -85,3 +85,4 @@ Wolne przed (GB dziesiętne) C 79,482 / D 54,735 / E 69,334. Rozmiary logiczne w
 
 ## Kwalifikacja
 Na main ac22f24be5 brak zakończonych zarejestrowanych worktree ze scaloną gałęzią. Usunięto 0 worktree i 0 gałęzi. git worktree prune -n -v bez wpisów.
+Poza rejestrem na C pozostały chronione tile-bialystok-dojlidy-gorne-s25 i codex-game-triage126-s25 (483346342 B, exit=0, merge-base zwrócił 1). D i E bez sierot.
