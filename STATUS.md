@@ -9794,3 +9794,6 @@ Po scaleniu kafli: git branch --merged main --list 'tile-podlaskie-*-s25'
 ### Podlasie, runda 75
 108 worktree, 11 kafli niescalonych, jedyna Library przy started.
 Dalej po testach uruchom `pwsh -File artifacts/codex-podlasie-produkty75-s25/audit.ps1 after`.
+
+Runda 75 zakończona. 77 testów OK, nadal 0 scalonych kafli, zwolniono 0 GB. Raport i CSV w artifacts/codex-podlasie-produkty75-s25.
+Po scaleniu sprawdź `git branch --merged main --list "tile-podlaskie-*-s25"`.
