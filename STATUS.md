@@ -9689,3 +9689,5 @@ Usunięto 29 plików cache na C (661827 B), pozostało 13031 .meta. D pominięty
 Dalej: Import-Csv artifacts/codex-podlasie-produkty53-s25/after.csv
 Runda 53 zamknięta. GIS 77/77, brak dostaw. Raport w artifacts/codex-podlasie-produkty53-s25/WYNIKI.md.
 Dalej po integracji: git branch --merged main --list 'tile-podlaskie-*-s25'
+
+codex-main-unity4-s25 — Fast-forward 1486a77905. Dalej dotnet run --project tools/nav-runner
