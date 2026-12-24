@@ -81,3 +81,6 @@ Wolne przed pomiarem w GB dziesiętnych (C, D, E) — 57,058 / 54,733 / 65,402. 
 ## Archiwa — do 30 największych
 | GB | Katalog |
 |---:|---|
+
+## Weryfikacja Git
+Brak zakończonych scalonych worktree do usunięcia. Obie scalone gałęzie agentów są chronione. Bez usuwania gałęzi i worktree. git worktree prune -n -v nie wykazał wpisów.
