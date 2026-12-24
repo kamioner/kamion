@@ -650,6 +650,15 @@ def gameplay_widen(net: Network, d: float, edges: dict | None = None) -> None:
             if sec.center_offset_profile:
                 sec.center_offset_profile = [(t, round(v - sh, 3)) for t, v in sec.center_offset_profile]
             sec.provenance["gameplay_shift_left_m"] = round(shift, 3)
+            if "offer_taper_end" in sec.provenance and add > n * d:
+                # Restore ordinary D94 at a constrained junction, along the same allocation side.
+                start, end = sec.provenance["offer_taper_end"]
+                if not 0 < start < end < 1 or sec.width_profile or sec.center_offset_profile or sec.center_offset_end is not None:
+                    raise ValueError(f"{sec.edge_id}: offer_taper_end requires a constant section and 0 < start < end < 1")
+                extra = add - n * d
+                offset = sec.center_offset - shift * extra / add
+                sec.width_profile = [(0., sec.width), (start, sec.width), (end, sec.width - extra), (1., sec.width - extra)]
+                sec.center_offset_profile = [(0., sec.center_offset), (start, sec.center_offset), (end, offset), (1., offset)]
 
 
 def apply_edge_overrides(net: Network, edges, overrides):
@@ -714,6 +723,8 @@ def apply_edge_overrides(net: Network, edges, overrides):
             if st.get("offer_route") and not sec.roundabout and not sec.construction:
                 if sec.oneway or sec.lanes == 2:
                     sec.provenance["offer_lane_min_m"] = 3.0 if sec.oneway else 3.25  # WORKING_VALUE
+                    if "offer_taper_end" in st:
+                        sec.provenance["offer_taper_end"] = st["offer_taper_end"]
                     if "offer_clearance_m" in st:
                         sec.provenance["offer_clearance_m"] = st["offer_clearance_m"]
             if "lanes_follow_width" in st:

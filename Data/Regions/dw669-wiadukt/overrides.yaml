@@ -114,8 +114,8 @@ overrides:
 
   - id: dw669-wiadukt-offer-w1486291636-703431402-2292951686
     target: {edge: "w1486291636:703431402-2292951686"}
-    reason: Trasa oferty s25, D94 WORKING_VALUE
-    set: {offer_route: true}
+    reason: D94 WORKING_VALUE, zachowaj przekrój całego dojazdu do j:n2292951691 (lane_blind_end).
+    set: {offer_route: true, offer_clearance_m: [0.5, 0]}
 
   - id: dw669-wiadukt-offer-w181492561-4219990267-6680659622
     target: {edge: "w181492561:4219990267-6680659622"}
@@ -129,13 +129,13 @@ overrides:
 
   - id: dw669-wiadukt-offer-w220167930-2292951686-2292951691
     target: {edge: "w220167930:2292951686-2292951691"}
-    reason: Trasa oferty s25, D94 WORKING_VALUE
-    set: {offer_route: true}
+    reason: D94 WORKING_VALUE, zachowaj przekrój przy j:n2292951691 (dwa nowe lane_blind_end przy pełnej szerokości).
+    set: {offer_route: true, offer_clearance_m: [0.5, 0]}
 
   - id: dw669-wiadukt-offer-w220167930-2292951691-905395968
     target: {edge: "w220167930:2292951691-905395968"}
-    reason: Trasa oferty s25, D94 WORKING_VALUE
-    set: {offer_route: true, offer_clearance_m: [null, 0.75]}
+    reason: D94 WORKING_VALUE, zachowaj przekrój przy j:n2292951691 (dwa nowe lane_blind_end przy pełnej szerokości).
+    set: {offer_route: true, offer_clearance_m: [0.5, 0]}
 
   - id: dw669-wiadukt-offer-w220167930-2292951704-905395965
     target: {edge: "w220167930:2292951704-905395965"}
@@ -144,8 +144,8 @@ overrides:
 
   - id: dw669-wiadukt-offer-w220167930-905395968-2292951704
     target: {edge: "w220167930:905395968-2292951704"}
-    reason: Trasa oferty s25, D94 WORKING_VALUE
-    set: {offer_route: true}
+    reason: D94 WORKING_VALUE, zachowaj przekrój przy j:n2292951691 (dwa nowe lane_blind_end przy pełnej szerokości).
+    set: {offer_route: true, offer_clearance_m: [0.25, 0.25]}
 
   - id: dw669-wiadukt-offer-w55798404-700912988-699708729
     target: {edge: "w55798404:700912988-699708729"}
@@ -184,8 +184,8 @@ overrides:
 
   - id: dw669-wiadukt-offer-w967906969-6076046143-6076046101
     target: {edge: "w967906969:6076046143-6076046101"}
-    reason: Trasa oferty s25, D94 WORKING_VALUE
-    set: {offer_route: true}
+    reason: D94 WORKING_VALUE, wygaszenie dodatkowego poszerzenia przed j:n6076046101 (lane_blind_end).
+    set: {offer_route: true, offer_taper_end: [0.75, 0.85]}
 
   - id: narrow-s25-dw669-wiadukt-11
     target: {edge: "w217593798:718888901-718888891"}
