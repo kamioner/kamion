@@ -9745,3 +9745,6 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 ## codex-podlasie-produkty63-s25 — wynik
 77 testów GIS OK. Nadal 0 scalonych, 0 GB odzyskanych. Dowody w artifacts/codex-podlasie-produkty63-s25/WYNIKI.md.
 Następny krok po integracji: git branch --merged main --list 'tile-podlaskie-*-s25'
+
+## codex-podlasie-produkty65-s25 — kontrola SSD
+11 kafli z exit=0, wszystkie poza main. Brak cache do usunięcia. Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
