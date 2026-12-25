@@ -9860,3 +9860,5 @@ Plan na dysku, kopie, intencje, kontrola SHA i miejsca, Resume/Rollback. Testy j
 Następnie: uv run --no-project python -B tests/scripts/test_publikuj_kafle.py
 9/9 testów syntetycznych, w tym wyjście procesu po 62/124 zmianach i niezależne Resume/Rollback.
 Następnie: pwsh scripts/cli-jobs/publikuj-kafle.ps1 -Root C:/Users/matma/Documents/Claude/kamion -Bundle C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-kafle-poprawki-s25/artifacts/codex-kafle-poprawki-s25
+Dry-run 8312 SHA, 4215 zmian, 339 EXTRA, 30 BLOCK. Stop Unity PID 21312. Budżety 77/77. Dowody dry.log, budzety.txt, audyt.txt.
+Następnie: uv run --no-project python -B tests/scripts/test_publikuj_kafle.py
