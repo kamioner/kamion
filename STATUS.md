@@ -9871,3 +9871,6 @@ Następnie $ dotnet test tools/loop-runner/Tests -c Release
 
 codex-integ-gra-s25 — kurs 01-powrot-po-wyplacie.
 Następnie $ dotnet test tools/loop-runner/Tests -c Release
+
+codex-integ-gra-s25 — kurs 02-ponowienie-gps.
+Następnie $ dotnet test tools/loop-runner/Tests -c Release

@@ -581,6 +581,19 @@ namespace Game.Tests
             var ordinary = NavTripsData.LoadDefault().trips.Select(t => t.id).ToArray();
             full.Close();
 
+            // WORKING_VALUE: simulate a temporary start far from every road, then return to pickup.
+            var interrupted = nav.Trip;
+            interrupted.ReplanRemaining(nav.CurrentTruckLimits());
+            interrupted.StepPlan(new Vector2(100000f, 100000f), heading);
+            Assert.IsTrue(interrupted.Failed);
+            Assert.AreEqual(PlanStatus.StartOffRoad, interrupted.Legs[interrupted.Current].Status);
+            nav.EndTrip(false);
+            nav.SetPoseForTest(pickup, heading, 0f);
+            nav.RestoreCargoRoute();
+            Assert.AreSame(interrupted, nav.Trip);
+            nav.StepTripForTest();
+            Assert.IsTrue(nav.Path.HasRoute);
+
             var flow = follower.Offers.Active;
             if (stage != DeliveryFlow.Stage.AwaitingCoupling)
                 Assert.IsTrue(flow.TryApply(flow.DeliveryId, 1, DeliveryFlow.Event.Coupled));
