@@ -17,7 +17,7 @@ Te same dane były czytane kilka razy w jednej klatce: graf dróg 2 razy, mapa n
 - Powrót do menu jest wczytaniem w jednej klatce.
 
 ## Co grozi zapisowi
-- Po błędzie wznowienia (`m_ResumeError`) gra **nie zapisuje już nic do końca sesji**, a gracz widzi to tylko na karcie zlecenia. Najpoważniejsze.
+- Po błędzie wznowienia (`m_ResumeError`) gra **przestaje zapisywać kurs do końca sesji** (chyba że gracz go porzuci), a widać to tylko na karcie zlecenia. Najpoważniejsze.
 - Gdy brakuje głównego pliku kursu, a jest `.bak`, gra odmawia odczytu i zapisu zamiast odtworzyć kopię (`DeliveryRecovery`).
 - Zapis na dysk idzie w głównym wątku z pełnym opróżnieniem bufora: możliwe przycięcie co 30 s na wolnym dysku. UNVERIFIED.
 - Dobrze: zapis przez plik tymczasowy, suma kontrolna, blokada, brak zapisu w trakcie wznawiania. `codex-integ-gra-s25` poprawia kopię księgi, więc tych plików nie ruszałem.
@@ -86,7 +86,7 @@ Astra nie odczytała kodu, oceniała same obrazy.
 |---|---|
 | Brak „Kontynuuj” w menu | Przyjęta, dla działu `interfejs`. Na `menu.jpg` przycisku nie ma; zapis wznawia się sam po starcie. |
 | Ucięty wiersz zlecenia, mapa bez relacji, mała prędkość | Poza działem: `interfejs`, `kariera`. |
-| „Zapisano” po udanym zapisie | Przyjęta do wybranego 3. W kodzie nie ma takiego napisu. |
+| „Zapisano” po udanym zapisie | Przyjęta do wybranego 3. Napis „Zapisano kurs” jest tylko w panelu zapisu; zapis samoczynny i wypłata niczego nie pokazują. |
 | Próba drogowa wydajności | Przyjęta jako pomysł 8. Pomiar klatek i autopilot już są, brakuje pełnego kursu z cofaniem i wypłatą. |
 | Pamięć drogi powrotnej | Odrzucona na teraz: kafel zostaje w pamięci jeszcze 300 m za progiem wczytania. Wrócić, jeśli log pokaże ponowne wczytania. |
 | Punkt odtworzenia przed bramą | Odrzucona: zapis jest już przy każdej zmianie etapu i co 30 s. |
