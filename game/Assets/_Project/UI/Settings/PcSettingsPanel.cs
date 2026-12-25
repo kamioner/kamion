@@ -124,6 +124,8 @@ namespace Game.UI.Settings
                     break;
                 case T.TabGameplay:
                     m_Skin.Default();
+                    Pending.traffic = d.traffic;
+                    m_HudPending.HintsOff = h.HintsOff;
                     Pending.hudScale = d.hudScale; m_HudPending.Detail = h.Detail; m_HudPending.Cab = h.Cab; m_TouchPending = TouchControlsMode.Auto;
                     break;
                 case T.TabMirrors:

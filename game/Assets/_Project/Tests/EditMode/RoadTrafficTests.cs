@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using Game.Core.Settings;
 using Game.Gameplay.Traffic;
-using Game.UI.Navigation;
 using Game.World.Streaming;
 using NUnit.Framework;
 using UnityEngine;
@@ -15,13 +14,13 @@ namespace Game.Tests.EditMode
         public void ResourcesGiveStraightsInBothDirections()
         {
             var config = JsonUtility.FromJson<RoadTrafficConfig>(Resources.Load<TextAsset>(RoadTrafficConfig.ResourcePath).text);
-            var trips = JsonUtility.FromJson<NavTripsData>(Resources.Load<TextAsset>("Nav/cargo_trips.authored").text);
+            var trips = Resources.Load<TextAsset>("Nav/cargo_trips.authored").text;
             var tiles = TileGraph.LoadDefault();
             Assert.IsTrue(config.Valid);
             Assert.AreEqual(2, config.routes.Length);
             foreach (var route in config.routes)
             {
-                var plan = new RoadTrafficPlan(trips.Find(route.trip), tiles);
+                var plan = RoadTrafficPlan.FromJson(trips, route.trip, tiles);
                 while (!plan.Step()) { }
                 Assert.IsTrue(plan.Ok, plan.Problem);
                 var sections = new List<RoadTrafficSection>();
@@ -36,10 +35,10 @@ namespace Game.Tests.EditMode
         public void SwitchIsOnByDefault_AlsoForOlderSettingsFiles()
         {
             Assert.IsTrue(PcSettingsData.Defaults().traffic);
-            Assert.IsTrue(JsonUtility.FromJson<PcSettingsData>("{\"schemaVersion\":1}").traffic);
+            Assert.IsTrue(PcSettingsJson.TryParse("{\"schemaVersion\":1}", null).traffic);
             var off = PcSettingsData.Defaults(); off.traffic = false;
             Assert.IsFalse(off.SameAs(PcSettingsData.Defaults()));
-            Assert.IsFalse(JsonUtility.FromJson<PcSettingsData>(JsonUtility.ToJson(off)).traffic);
+            Assert.IsFalse(PcSettingsJson.TryParse(PcSettingsJson.ToJson(off), null).traffic);
         }
     }
 }

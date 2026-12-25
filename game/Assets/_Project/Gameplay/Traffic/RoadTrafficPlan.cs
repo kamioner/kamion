@@ -19,6 +19,10 @@ namespace Game.Gameplay.Traffic
         public string Problem { get; private set; } = "";
         public bool Ok => Problem.Length == 0 && m_Trip != null && m_Next >= m_Trip.Legs.Length;
 
+        // Callers outside the navigation assembly can plan a single route straight from the packed catalog.
+        public static RoadTrafficPlan FromJson(string catalog, string tripId, TileGraph tiles) =>
+            new RoadTrafficPlan(JsonUtility.FromJson<NavTripsData>(catalog)?.Find(tripId), tiles);
+
         public RoadTrafficPlan(NavTripData trip, TileGraph tiles)
         {
             if (trip == null || tiles == null) { Problem = "no such trip"; return; }
