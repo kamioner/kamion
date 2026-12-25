@@ -286,6 +286,7 @@ namespace Game.Gameplay
             if (m_Main == null) return;
             m_Main.gameObject.SetActive(false);
             Destroy(m_Main.gameObject);
+            m_Main = null;
         }
 
         /// <summary>Hidden tools for the makers: F9 in the main menu or the launch argument -creator_menu 1.</summary>
