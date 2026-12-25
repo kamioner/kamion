@@ -107,6 +107,11 @@ namespace Game.World
             m_WearBatch = new Vector4[slots][];
             m_HasWear = new bool[set.prototypes.Length];
             m_WearMpb ??= new MaterialPropertyBlock();
+            // The procedural renderer can reuse another tile's prototype library.
+            // Count local runs once. Each instance enters a given LOD at most once per camera.
+            var localCounts = new int[set.prototypes.Length];
+            if (set.runs != null)
+                foreach (var run in set.runs) localCounts[run.prototype] += run.count;
             m_Thin = new bool[set.prototypes.Length];
             m_ThinCaster = new bool[set.prototypes.Length];
             m_FixedCull = new bool[set.prototypes.Length];
@@ -115,8 +120,10 @@ namespace Game.World
             for (int p = 0; p < set.prototypes.Length; p++)
             {
                 var pr = set.prototypes[p];
-                // Extended variants are sparse. Allocate only as many matrices as they can submit.
-                int capacity = pr.groundBaseDepth > 0f ? Mathf.Clamp(pr.count, 1, BatchSize) : BatchSize;
+                // Keep the existing flush order. An ordinary sparse batch must not fill up
+                // on the last Append, or it would draw before the final prototype/LOD loop.
+                int capacity = pr.groundBaseDepth > 0f ? Mathf.Clamp(pr.count, 1, BatchSize)
+                    : Mathf.Min(localCounts[p], BatchSize - 1) + 1;
                 for (int l = 0; l < pr.lods.Length; l++) m_Batch[m_BatchOffset[p] + l] = new Matrix4x4[capacity];
                 bool hw = set.HasWear && (pr.name == "sign_post" || pr.name.StartsWith("plate_", StringComparison.Ordinal) || pr.name.StartsWith("board_", StringComparison.Ordinal));
                 m_HasWear[p] = hw;

@@ -9970,3 +9970,6 @@ Następnie $ dotnet test tools/loop-runner/Tests -c Release
 
 codex-integ-gra-s25 — dzwiek 03-gwizd-turbo.
 Następnie $ dotnet test tools/loop-runner/Tests -c Release
+
+codex-integ-gra-s25 — rozmiar 01-bufory-instancji.
+Następnie $ dotnet test tools/sky-tile-runner/Tests -c Release
