@@ -41,6 +41,7 @@ namespace Game.Gameplay
         {
             if (guide == text) return;
             guide = text;
+            if (navigation && navigation.nav) navigation.nav.GuideVisible = text != null;
             if (view == null && text == null) return;
             (view ??= new DeliveryReceiptView(Confirm)).SetGuide(text);
         }
@@ -81,6 +82,7 @@ namespace Game.Gameplay
         void OnDestroy() => view?.Dispose();
         void OnDisable()
         {
+            ShowGuide(null);
             view?.Hide();
             visible = initialized = retryPrompt = false;
             ClearDock();
@@ -189,6 +191,7 @@ namespace Game.Gameplay
             }
             if (nav)
             {
+                if (!nav.DeliveryDock.HasValue && nav.VoicePlayer) nav.VoicePlayer.Stop();
                 nav.DeliveryDock = new Vector2((float)(dock.X - nav.AnchorX), (float)(dock.Z - nav.AnchorY));
                 nav.ReverseStart = null;
             }

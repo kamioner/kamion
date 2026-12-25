@@ -27,6 +27,18 @@ namespace FirstCourseRunner.Tests
             new G.Observation { Course = true, Dock = dock, SpeedKmh = kmh, Reverse = reverse, Drive = !reverse, ParkingBrake = parking };
         static G Learning(G.Learnt done) => new G(G.Status.InProgress, done);
 
+        [Theory]
+        [InlineData(S.SwingWide, false, false, 101, S.SwingWide)]
+        [InlineData(S.SwingWide, false, false, 100, S.None)]
+        [InlineData(S.BrakeEarly, false, true, 250, S.None)]
+        [InlineData(S.FollowGps, false, false, 25, S.None)]
+        [InlineData(S.ReleaseBrake, false, false, 25, S.ReleaseBrake)]
+        [InlineData(S.SelectReverse, true, true, 0, S.SelectReverse)]
+        public void One_instruction_when_a_turn_or_dock_is_near(S step, bool dock, bool speaking, float metres, S expected)
+        {
+            Assert.Equal(expected, G.VisibleStep(step, dock, speaking, true, metres, 20f));
+        }
+
         [Fact]
         public void Whole_course_shows_every_hint_once_in_order()
         {

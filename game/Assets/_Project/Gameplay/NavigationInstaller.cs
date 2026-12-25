@@ -27,7 +27,7 @@ namespace Game.Gameplay
             // ADR 0307 (D91): road limits are compared with the real mass of the combination (tractor + trailer + cargo)
             nav.WeightKgSource = () => vehicle.Model != null ? vehicle.Model.TotalMass : RoutePlanner.TruckMaxWeightCt * 10.0;
             hud.Nav = nav;
-            var voice = NavVoicePlayer.Install(host, nav.Voice);   // ADR 0328: GPS voice "Kamion GPS" (silent + warning without the bank)
+            nav.VoicePlayer = NavVoicePlayer.Install(host, nav.Voice);   // ADR 0328
             var screens = vehicle.GetComponent<CabScreens>();
             var follower = NavStreamFollower.Install(host, nav, screens, vehicle.transform);   // ADR 0300: GPS follows the streamed tile
             if (!nav.Ready) return nav;
@@ -41,7 +41,7 @@ namespace Game.Gameplay
             var mini = MiniMapView.Create(hud, nav);
             mini.OnOpenMap = full.Open;
             var dispatch = host.AddComponent<ReturnDispatcher>();
-            dispatch.Initialize(follower, mini, voice, vehicle);
+            dispatch.Initialize(follower, mini, vehicle);
             return nav;
         }
     }

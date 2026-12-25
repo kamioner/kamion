@@ -1,5 +1,4 @@
 using Game.Controls;
-using Game.Core.Navigation;
 using Game.UI.Layout;
 using Game.UI.Navigation;
 using Game.Vehicle.Runtime;
@@ -13,17 +12,15 @@ namespace Game.Gameplay
     {
         NavStreamFollower follower;
         MiniMapView map;
-        NavVoicePlayer voice;
         VehicleBody truck;
         DeliveryDockAdapter dock;
         DeliveryRecovery.Binding course;
         ReturnLandmarks hints;
 
-        internal void Initialize(NavStreamFollower navigation, MiniMapView mini, NavVoicePlayer player, VehicleBody vehicle)
+        internal void Initialize(NavStreamFollower navigation, MiniMapView mini, VehicleBody vehicle)
         {
             follower = navigation;
             map = mini;
-            voice = player;
             truck = vehicle;
         }
 
@@ -49,8 +46,7 @@ namespace Game.Gameplay
             }
 
             var gps = nav.Guidance;
-            bool speaking = voice && (voice.Speaking || voice.Pending || voice.Queue.Count > 0 || voice.Duck01 > 0f);
-            bool busy = speaking || dock.GuideActive || nav.DeliveryDock.HasValue || nav.Restriction.Active ||
+            bool busy = nav.VoiceBusy || dock.GuideActive || nav.DeliveryDock.HasValue || nav.Restriction.Active || nav.ShowNoReturnWarning ||
                 HudPreferences.Current.HintsOff || FullMapView.IsOpen || UiFocus.HasModal;
             if (!busy && gps.HasRoute && gps.Segment > 0)
             {

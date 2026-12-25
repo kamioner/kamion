@@ -81,6 +81,7 @@ namespace Game.UI.Navigation
         int m_UnderVer = -1;
         readonly TextBuffer m_B = new TextBuffer(48), m_Fit = new TextBuffer(96);
         string m_LastDispatcher;
+        bool m_LastLocalInstruction;
         public bool CanShowDispatcher => isActiveAndEnabled && Visible && m_HudCanvas != null && m_HudCanvas.isActiveAndEnabled;
 
         int m_Refreshes;
@@ -198,8 +199,9 @@ namespace Game.UI.Navigation
             journey?.Tick(m_Hud.Layout.Desktop && m_HudCanvas.enabled);
             float dt = Time.unscaledDeltaTime;
             m_T += dt;
-            if (m_T < 1f / Hz && m_LastDispatcher == m_Nav.DispatcherLine) return;
+            if (m_T < 1f / Hz && m_LastDispatcher == m_Nav.DispatcherLine && m_LastLocalInstruction == m_Nav.LocalInstruction) return;
             m_LastDispatcher = m_Nav.DispatcherLine;
+            m_LastLocalInstruction = m_Nav.LocalInstruction;
             float step = m_T < 1f ? m_T : 0f;
             m_T = 0f;
             Draw(step);
@@ -245,12 +247,13 @@ namespace Game.UI.Navigation
             var g = m_Nav.Guidance;
             var path = m_Nav.Path;
             bool route = g.HasRoute;
+            bool banner = route && !m_Nav.LocalInstruction;
             // Lane bar under the banner when the next manoeuvre has lane data with turn directions.
-            float laneBar = route && m_Nav.DispatcherLine == null && g.OnRoute && !g.Arrived && g.Next >= 0 && g.NextLaneCount > 0 && g.NextLanesAllowed != 0 && g.NextLaneSrc >= 0 ? LaneBarH : 0f;
+            float laneBar = route && m_Nav.ShowTurn && g.OnRoute && !g.Arrived && g.Next >= 0 && g.NextLaneCount > 0 && g.NextLanesAllowed != 0 && g.NextLaneSrc >= 0 ? LaneBarH : 0f;
             var restr = m_Nav.Restriction;                      // ADR 0307: limit below the combination within 500 m
             float restrH = restr.Active ? RestrH : 0f;
             bool noReturn = m_Nav.ShowNoReturnWarning;
-            float top = (route ? BannerH + laneBar : 0f) + restrH + (noReturn ? StreetH : 0f);
+            float top = (banner ? BannerH + laneBar : 0f) + restrH + (noReturn ? StreetH : 0f);
             float mapH = H - top - StreetH;
 
             float kmh = Mathf.Abs(m_Nav.SpeedMs) * 3.6f;
@@ -304,7 +307,7 @@ namespace Game.UI.Navigation
             }
             else if (street.Length > 0) NavDraw.FitText(d, m_Fit, NavLayout.Abbreviate(street), W * 0.5f, H - 11f, 19f, W - 16f, pal.BarText, DisplayCanvas.Align.Center);
 
-            if (route) Banner(d, g, path, W, laneBar, pal);
+            if (banner) Banner(d, g, path, W, laneBar, pal);
             if (noReturn)
             {
                 d.Rect(0f, 0f, W, StreetH, pal.Bar);
@@ -327,10 +330,10 @@ namespace Game.UI.Navigation
         void Banner(DisplayCanvas d, in NavGuidance g, RoutePath p, float W, float laneBar, in P.Nav pal)
         {
             d.Rect(0f, 0f, W, BannerH, pal.Box);
-            if (m_Nav.DeliveryDock.HasValue || g.Arrived)
+            if (g.Arrived)
             {
                 NavDraw.ManeuverIcon(d, 54f, BannerH * 0.5f, 84f, Maneuver.Arrive, 0f, pal.BoxText, pal.Box);
-                d.Text(m_Nav.ReverseStart.HasValue ? NavText.ReverseStart : m_Nav.DeliveryDock.HasValue ? NavText.DockTarget : NavText.Arrived, 104f, 62f, 23f, pal.BoxText);
+                d.Text(NavText.Arrived, 104f, 62f, 23f, pal.BoxText);
                 return;
             }
             if (!g.OnRoute || g.Next < 0)

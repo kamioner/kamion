@@ -68,6 +68,16 @@ namespace Game.Gameplay
         /// <summary>Still something to teach (menu entry, observation of the drive).</summary>
         public bool Pending => State == Status.New || State == Status.InProgress;
 
+        // The dock owns its own line. On the road, finish the voice announcement and
+        // keep the final approach to a turn clear (WORKING_VALUE: at least 50 m or 5 s).
+        public static Step VisibleStep(Step step, bool atDock, bool speaking, bool turnAhead, float metres, float speedMs)
+        {
+            if (atDock) return step;
+            if (speaking) return Step.None;
+            bool driving = step == Step.FollowGps || step == Step.BrakeEarly || step == Step.SwingWide;
+            return driving && turnAhead && metres <= Math.Max(50f, speedMs * 5f) ? Step.None : step;
+        }
+
         /// <summary>A save that already has deliveries but no guide progress belongs to an experienced player.</summary>
         public void SkipIfExperienced(int deliveries)
         {
@@ -268,7 +278,7 @@ namespace Game.Gameplay
                 case Step.Welcome: return "Dyspozytor: Zestaw jest Twój. Jedź spokojnie, nikt Cię nie goni.";
                 case Step.SelectDrive: return "Włącz bieg do jazdy: " + Name(c.Drive);
                 case Step.DriveOff: return "Ruszaj powoli. Gaz: " + Name(c.Throttle);
-                case Step.FollowGps: return "Jedź żółtą trasą na małej mapie. Strzałka nad nią pokazuje następny skręt.";
+                case Step.FollowGps: return "Jedź żółtą trasą na małej mapie.";
                 case Step.BrakeEarly: return "Zbliża się skręt. Z ładunkiem hamujesz dłużej, zwolnij już teraz: " + Name(c.Brake);
                 case Step.SwingWide: return "Wyjedź szeroko, naczepa zetnie zakręt.";
                 case Step.StopAtReverseStart: return "Podjedź do flagi na małej mapie i zatrzymaj się";

@@ -36,6 +36,9 @@ namespace Game.UI.Navigation
         NavGuidance m_Guide;
         /// <summary>GPS voice announcements + the NAVVOICE evidence log (on with launch argument <c>-nav_log &lt;s&gt;</c>).</summary>
         public readonly NavVoiceAnnouncer Voice = new NavVoiceAnnouncer();
+        public NavVoicePlayer VoicePlayer { get; set; }
+        public bool VoiceBusy => VoicePlayer && (VoicePlayer.Speaking || VoicePlayer.Pending ||
+            VoicePlayer.Queue.Count > 0 || VoicePlayer.Duck01 > 0f);
         NavMapData m_Map;
         readonly System.Collections.Generic.List<NavMapData> m_Drawn = new System.Collections.Generic.List<NavMapData>();
         NavMapData[] m_Neighbours = System.Array.Empty<NavMapData>();
@@ -79,6 +82,9 @@ namespace Game.UI.Navigation
         public string ActiveCargoId;
         /// <summary>Short landmark line taking the place of a distant turn until the next announcement.</summary>
         public string DispatcherLine { get; set; }
+        public bool GuideVisible { get; set; }
+        public bool LocalInstruction => DeliveryDock.HasValue || GuideVisible;
+        public bool ShowTurn => !WithoutGps && !LocalInstruction && DispatcherLine == null;
 
         /// <summary>ADR 0307 (D91): the combination the road limits are compared with. The weight follows
         /// <see cref="WeightKgSource"/> (mass of the vehicle model) when set; height / length / axle load = constants.</summary>
@@ -299,7 +305,8 @@ namespace Game.UI.Navigation
                 if (!m_Work.Pending) BeginReroute();
                 m_Tracker.ClearOffRoute();
             }
-            if (!WithoutGps && Voice.Active && m_Guide.HasRoute && m_Guide.OnRoute) Voice.Update(m_Trip != null && m_Trip.Combined != null ? m_Trip.NamesGraph : m_Graph, Path, ref m_Guide, SpeedMs, Time.unscaledTime);
+            if (!WithoutGps && !DeliveryDock.HasValue && Voice.Active && m_Guide.HasRoute && m_Guide.OnRoute)
+                Voice.Update(m_Trip != null && m_Trip.Combined != null ? m_Trip.NamesGraph : m_Graph, Path, ref m_Guide, SpeedMs, Time.unscaledTime);
             UpdateRestriction(Time.unscaledDeltaTime);
             m_StreetT -= Time.unscaledDeltaTime;
             int e = -1;

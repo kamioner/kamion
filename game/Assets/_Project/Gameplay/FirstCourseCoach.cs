@@ -176,6 +176,8 @@ namespace Game.Gameplay
             }, Time.deltaTime);
             Save();
             bool labels = ReadControls();
+            step = FirstCourseGuide.VisibleStep(step, dock.Phase != FirstCourseGuide.Dock.None, nav.VoiceBusy,
+                gps.HasRoute && gps.OnRoute && gps.Next >= 0, gps.NextM, nav.SpeedMs);
             Show(HudPreferences.Current.HintsOff ? FirstCourseGuide.Step.None : step, labels);
             if (!guide.Pending && step == FirstCourseGuide.Step.None) enabled = false;   // nothing more to teach
         }

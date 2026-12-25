@@ -159,14 +159,14 @@ namespace Game.UI.CabDisplays
             TruckArrow(d, pal);
             RouteIndex = -1; RouteDistance = g.OffRouteM;
             const float bh = 130f;
-            if (route && g.Arrived)
+            if (!Live.ShowTurn) NextManeuverM = float.NaN;
+            else if (route && g.Arrived)
             {
                 d.Rect(0f, 0f, 460f, bh, pal.Box);
                 Game.UI.Navigation.NavDraw.ManeuverIcon(d, 75f, 65f, 110f, Game.Core.Navigation.Maneuver.Arrive, 0f, pal.BoxText, pal.Box);
                 d.Text(Game.UI.Navigation.NavText.Arrived, 150f, 80f, 32f, pal.BoxText);
                 NextManeuverM = 0f; NextTurnDeg = 0f;
             }
-            else if (route && Live.DispatcherLine != null) NextManeuverM = float.NaN;
             else if (route && g.OnRoute && g.Next >= 0)
             {
                 int k = g.Next;
