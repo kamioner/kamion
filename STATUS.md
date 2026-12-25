@@ -9961,3 +9961,6 @@ Następnie $ dotnet test tools/physics-runner/Tests -c Release
 
 codex-integ-gra-s25 — odrzucono fizyka 03, regresja ciśnień golden 35,7% i 35,0%.
 Następnie $ dotnet test tools/physics-runner/Tests -c Release
+
+codex-integ-gra-s25 — dzwiek 01-warstwy-silnika.
+Następnie $ dotnet test tools/loop-runner/Tests -c Release
