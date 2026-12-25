@@ -9901,3 +9901,6 @@ Następnie $ dotnet test tools/nav-runner/Tests -c Release
 
 codex-integ-gra-s25 — gps 07-obcy-kafel.
 Następnie $ dotnet test tools/nav-runner/Tests -c Release
+
+codex-integ-gra-s25 — zapis 02 sprawdzenie obu ID po odzyskaniu.
+Następnie $ dotnet test tools/loop-runner/Tests -c Release
