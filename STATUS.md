@@ -10004,3 +10004,5 @@ codex-integ-gra-s25 — EditMode po synchronizacji exit 0. Następnie $ pwsh scr
 codex-integ-gra-s25 — player Win64 exit 0. Następnie $ pwsh scripts/build-windows.ps1 -SkipBuild -Run -Scene DrivingLab -Autopilot straight080
 
 codex-integ-gra-s25 — DrivingLab straight080 exit 0. Następnie $ Get-Content artifacts/Check.cs
+
+codex-integ-gra-s25 — zakończono Win64, QA i test kopii #13, GIS 77/77. PlayMode 4 znane KTL, recenzje 429. Następnie $ Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-integ-gra-s25/WYNIKI.md'
