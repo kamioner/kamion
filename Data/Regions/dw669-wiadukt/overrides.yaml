@@ -184,8 +184,23 @@ overrides:
 
   - id: dw669-wiadukt-offer-w967906969-6076046143-6076046101
     target: {edge: "w967906969:6076046143-6076046101"}
-    reason: D94 WORKING_VALUE, wygaszenie dodatkowego poszerzenia przed j:n6076046101 (lane_blind_end).
-    set: {offer_route: true, offer_taper_end: [0.75, 0.85]}
+    reason: >-
+      WORKING_VALUE. Tor 16,47 m przy n6076046101 ścinał łuk o 2,72 m
+      i przecinał lampę przy (109,35, -276,38). Utrzymać przekrój do węzła.
+    set:
+      offer_route: true
+      offer_turn_width_m: [[0, 8], [0.08, 8], [0.18, 6.5], [0.64, 6.5], [0.83, 8], [0.93, 10.5], [1, 10.5]]
+
+  - id: dw669-wiadukt-offer-gate
+    target: {edge: "w1363615465:12625969946-6076046143"}
+    reason: WORKING_VALUE. Najazd naczepy na S przed otwartą bramą magazynu.
+    set: {offer_route: true, offer_turn_width_m: [[0, 8], [1, 8]]}
+
+  - id: dw669-wiadukt-offer-yard
+    target: {edge: "w646816239:2375813546-12625969946"}
+    reason: WORKING_VALUE. Tor powrotny ścinał wewnętrzną krawędź o 2,49 m za bramą.
+    set: {offer_route: true, offer_turn_width_m: [[0, 6.5], [0.38, 9], [0.72, 9], [1, 8]]}
+
 
   - id: narrow-s25-dw669-wiadukt-11
     target: {edge: "w217593798:718888901-718888891"}

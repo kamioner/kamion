@@ -9855,3 +9855,5 @@ Następny krok po scaleniu: pwsh -File artifacts/codex-podlasie-produkty90-s25/a
 codex-luk-wiadukt-s25 | Odtworzono Helium 16,47 m: powrót -2,723 i -2,486 m, gt3/gr/gr2 -0,967/-1,306/-1,751 m (inny tor i siatka). Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_offer_turn.py
 
 codex-luk-wiadukt-s25 | Test regresji przed zmianą w red.txt. Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_offer_turn.py
+
+codex-luk-wiadukt-s25 | Pierwsza próba profilu, 55/22/7, blokada całej krawędzi i latarnia nadal w torze. Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' artifacts/luk/net.py
