@@ -9857,3 +9857,5 @@ codex-main-unity5-s25 — git merge main bez zmian (b7e51f5295). Następny krok:
 codex-main-unity5-s25 — dodano dwa przypadki macierzy i zużycia. Następny krok pod slotem unity: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 codex-main-unity5-s25 — EditMode 3050/1/199, brak ContactShadowCaster. Następny krok pod slotem unity: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Lighting clear -BuildTarget Win64
+
+codex-main-unity5-s25 — przebieg before-clear, log artifacts/codex-main-unity5-s25/before-clear.txt. Następny krok pod slotem unity: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-main-unity5-s25/before-clear.txt
