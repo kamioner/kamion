@@ -9864,3 +9864,4 @@ codex-odbior-13-s25 t2 Unloaded +251. Dalej pwsh drive.ps1 restart check dw678-0
 codex-odbior-13-s25 Restart 497 PLN. Dalej wgpy.cmd mesh.py game/Assets/_Generated/World/dw669-wiadukt
 codex-odbior-13-s25 Przy bramie −0,395 m. Dalej Import-Csv r3/margin.csv
 codex-odbior-13-s25 Czysty player, przyjęto etap2-powrot. Dalej pwsh drive.ps1 picRclear etap2-powrot dw678-03 0 clear photoRclear
+codex-odbior-13-s25 Zdjęcia High clear i overcast, oględziny photos.png. Dalej wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
