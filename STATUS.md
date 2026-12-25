@@ -9984,3 +9984,5 @@ codex-integ-gra-s25 — raport WYNIKI.md, 35 zmian, 992 testy, Unity 198 UNVERIF
 Następnie $ pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-integ-gra-s25
 
 codex-integ-gra-s25 — scalono main bez konfliktów na polecenie lidera. Następnie $ pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-integ-gra-s25
+
+codex-integ-gra-s25 — generacja Trailer Win64 OK. Następnie $ Unity.exe -executeMethod Game.Editor.Setup.TruckAssetBuilder.BuildBatch
