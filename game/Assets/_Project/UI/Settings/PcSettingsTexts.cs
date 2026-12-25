@@ -59,6 +59,7 @@ namespace Game.UI.Settings
 
         // ---- gameplay / HUD
         public const string HudDetail = "Tryb HUD";
+        public const string FirstCourseHints = "Podpowiedzi pierwszego kursu";
         public static readonly string[] HudDetailLabels = { "podstawowy", "rozszerzony" };
         public const string HudDetailNote = "Domyślnie tryb HUD przełącza klawisz I.";
         public const string CabHud = "HUD w kabinie";

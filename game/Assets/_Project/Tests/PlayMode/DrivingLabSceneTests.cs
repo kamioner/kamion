@@ -43,7 +43,7 @@ namespace Game.Tests
                 lab.ReturnToMenu();
                 yield return null;
                 yield return null;
-                Assert.IsNotNull(Object.FindAnyObjectByType<GameBootstrap>().Menu);
+                Assert.IsNotNull(Object.FindAnyObjectByType<GameBootstrap>().MainMenu);
             }
             finally
             {

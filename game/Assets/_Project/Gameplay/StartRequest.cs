@@ -32,6 +32,22 @@ namespace Game.Gameplay
             Region = region ?? "";
         }
 
+        /// <summary>The menu entry "Pierwszy kurs" was chosen: propose the course after the start. Read once.</summary>
+        public static bool FirstCourse { get; private set; }
+
+        /// <summary>No route distance: a start with one would skip the pickup yard, where the offer is.</summary>
+        public static void SetFirstCourse(string region, string lighting = "")
+        {
+            SetRegion("first course", region, -1f, lighting);
+            FirstCourse = true;
+        }
+
+        public static bool ConsumeFirstCourse()
+        {
+            bool f = FirstCourse; FirstCourse = false;
+            return f;
+        }
+
         /// <summary>Returns the menu's region choice once and clears it.</summary>
         public static string ConsumeRegion()
         {
@@ -41,7 +57,7 @@ namespace Game.Gameplay
 
         public static void Set(string label, float routeS, float routeEndS, string lighting = "")
         {
-            Pending = true; Label = label; RouteS = routeS; RouteEndS = routeEndS; Lighting = lighting ?? ""; Region = "";
+            Pending = true; Label = label; RouteS = routeS; RouteEndS = routeEndS; Lighting = lighting ?? ""; Region = ""; FirstCourse = false;
             Debug.Log($"[START] menu choice '{label}' route_s={routeS} route_end={routeEndS} lighting={Lighting}");
         }
 

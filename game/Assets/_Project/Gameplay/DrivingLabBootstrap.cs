@@ -416,7 +416,11 @@ namespace Game.Gameplay
             if (root == null || root.gameObject.scene != gameObject.scene) return false;
             var catalog = Resources.Load<TextAsset>("Nav/cargo_trips.authored");
             if (catalog == null) return false;
-            foreach (var job in JsonUtility.FromJson<Game.UI.Navigation.NavTripsData>(catalog.text).trips)
+            var jobs = JsonUtility.FromJson<Game.UI.Navigation.NavTripsData>(catalog.text).trips;
+            // Several courses may start in one region. The first course has its own place.
+            string first = FirstCourseCoach.Requested ? FirstCourseCoach.StartCourse?.id : null;
+            if (first != null) System.Array.Sort(System.Array.ConvertAll(jobs, j => j.id == first ? 0 : 1), jobs);
+            foreach (var job in jobs)
             {
                 if (!job.surveyAccepted || job.startX <= 0 || job.startY <= 0 ||
                     job.tiles == null || job.tiles.Length == 0 ||

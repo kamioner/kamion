@@ -34,6 +34,10 @@ namespace Game.UI.Skins
     {
         static readonly System.Globalization.CultureInfo Polish = System.Globalization.CultureInfo.GetCultureInfo("pl-PL");
 
+        /// <summary>Amount for headings and lists: grosze only when there are any.</summary>
+        public static string Amount(decimal pln) =>
+            pln.ToString(pln == decimal.Truncate(pln) ? "N0" : "N2", Polish) + " zł";
+
         public static string Line(System.Guid id, decimal payment, decimal balance, string course = null) =>
             "Pokwitowanie " + (string.IsNullOrWhiteSpace(course) ? id.ToString("N") : course) + "\nWypłacono " + payment.ToString("N2", Polish) +
             " PLN    Saldo " + balance.ToString("N2", Polish) + " PLN";

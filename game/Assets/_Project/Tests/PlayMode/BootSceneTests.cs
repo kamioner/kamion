@@ -23,7 +23,7 @@ namespace Game.Tests
             var boot = Object.FindAnyObjectByType<GameBootstrap>();
             Assert.IsNotNull(boot);
             Assert.IsNull(Object.FindAnyObjectByType<PcInputBridge>(), "Boot has no driving input bridge");
-            var entry = boot.Menu.GetComponentsInChildren<Button>().Single(b => b.name == BootMenu.PcSettingsName);
+            var entry = boot.OpenCreatorMenu().GetComponentsInChildren<Button>().Single(b => b.name == BootMenu.PcSettingsName);
             Assert.IsTrue(entry.interactable);
             entry.onClick.Invoke();
             var settings = Object.FindAnyObjectByType<PcSettingsPanel>();

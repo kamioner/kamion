@@ -459,6 +459,7 @@ namespace Game.UI.Settings
             Note(c, ref y, T.HudDetailNote);
             Segments(c, ref y, T.CabHud, T.CabHudLabels, () => (int)m_HudPending.Cab, i => m_HudPending.Cab = (CabHudMode)i);
             Note(c, ref y, T.CabHudNote);
+            Segments(c, ref y, T.FirstCourseHints, T.OffOnPlural, () => m_HudPending.HintsOff ? 0 : 1, i => m_HudPending.HintsOff = i == 0);
             y += 18f;
             Header(c, T.SectionInterface, ref y);
             Segments(c, ref y, T.TouchControls, T.TouchControlsLabels, () => (int)m_TouchPending, i => m_TouchPending = UiPreferences.ParseTouchControls(i));

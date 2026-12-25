@@ -73,12 +73,7 @@ namespace Game.UI.Skins
         public NavTripData Job(string id) => jobs.Find(id);
         public NavTripData Route(string id) => Job(id) ?? routes.Find(id);
         public static string TimeText(int minutes) => $"{minutes / 60:00}:{minutes % 60:00}";
-        public static string Place(string tile)
-        {
-            if (string.IsNullOrEmpty(tile)) return "—";
-            string place = tile.Replace('-', ' ').Replace("bialystok", "Białystok");
-            return char.ToUpperInvariant(place[0]) + place.Substring(1);
-        }
+        public static string Place(string tile) => PlaceCatalog.Current.Place(tile);
 
         static Bounds BodyBounds(Transform body, BodyBoxDefinition[] boxes)
         {

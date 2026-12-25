@@ -6,6 +6,7 @@ using Game.Platform;
 using Game.Rendering;
 using Game.Telemetry;
 using Game.UI;
+using Game.UI.Skins.MainMenu;
 using Game.World;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -158,16 +159,16 @@ namespace Game.Gameplay
             ControlSettings.Load().Log("boot");
             // Evidence runs (int-ui-s23): -ui_touch / -ui_hud / -ui_mirror / -ui_settings_tab, session only, never stored.
             Game.UI.UiCaptureArgs.Apply(Platform.GetLaunchArgument);
-            m_Menu = BootMenu.Create(Camera.main, options, entries, OpenControlSettings, OpenAbout, regions,
-                Application.isMobilePlatform ? null : (System.Action)OpenPcSettings);
-            m_Menu.transform.SetParent(transform, false);
+            m_Options = options;
+            m_Entries = entries;
+            m_Regions = regions;
+            m_Session = new MainMenuSession(regions, options, id => LoadAfterFrame(RegionSceneForTier(id)),
+                () => LoadAfterFrame(DrivingLabLayout.SceneName));
             // ADR 0277: a region start that found no free place for the combination came back here; say why, once.
-            string failure = StartRequest.ConsumeStartFailure();
-            if (!string.IsNullOrEmpty(failure))
-            {
-                m_Menu.ShowNotice(failure);
-                Debug.LogWarning("[START] start menu notice: start failed, no free place (ADR 0277)");
-            }
+            m_Notice = StartRequest.ConsumeStartFailure();
+            if (!string.IsNullOrEmpty(m_Notice)) Debug.LogWarning("[START] start menu notice: start failed, no free place (ADR 0277)");
+            OpenMainMenu();
+            if (Platform.GetLaunchArgument("creator_menu") == "1") OpenCreatorMenu();
             Debug.Log("[CONTROLS] menu shown light=" + options.LightingId + " tier=" + options.Tier + " fps=" + options.Fps);
 
             // Launch argument "scene" (adb: -e scene DrivingLab) jumps straight into a scene; the remaining
@@ -258,8 +259,84 @@ namespace Game.Gameplay
         ControlSettingsPanel m_Settings;
         AboutPanel m_About;
         BootMenu m_Menu;
+        MainMenuScreen m_Main;
+        MainMenuSession m_Session;
+        StartMenuOptions m_Options;
+        System.Collections.Generic.List<(string, System.Action)> m_Entries;
+        System.Collections.Generic.List<BootRegionChoice> m_Regions;
+        string m_Notice;
 
+        /// <summary>The creator menu (region picker, test yard, lighting, tier, frame cap); null while it is closed.</summary>
         public BootMenu Menu => m_Menu;
+        /// <summary>The main menu of the player; null while the creator menu is open.</summary>
+        public MainMenuScreen MainMenu => m_Main;
+
+        void OpenMainMenu()
+        {
+            System.Action settings = Application.isMobilePlatform ? OpenControlSettings : (System.Action)OpenPcSettings;
+            var model = m_Session.Build(settings, OpenAbout, Quit, CloseMainMenu);
+            if (!string.IsNullOrEmpty(m_Notice)) model.ShowNotice(m_Notice);
+            m_Main = MainMenuScreen.Create(model);
+            m_Main.transform.SetParent(transform, false);
+        }
+
+        // Update opens it again with the new state.
+        void CloseMainMenu()
+        {
+            if (m_Main == null) return;
+            m_Main.gameObject.SetActive(false);
+            Destroy(m_Main.gameObject);
+        }
+
+        /// <summary>Hidden tools for the makers: F9 in the main menu or the launch argument -creator_menu 1.</summary>
+        public BootMenu OpenCreatorMenu()
+        {
+            if (m_Menu != null) return m_Menu;
+            CloseMainMenu();
+            m_Menu = BootMenu.Create(Camera.main, m_Options, m_Entries, OpenControlSettings, OpenAbout, m_Regions,
+                Application.isMobilePlatform ? null : (System.Action)OpenPcSettings);
+            m_Menu.transform.SetParent(transform, false);
+            m_Menu.ShowNotice(string.IsNullOrEmpty(m_Notice) ? "Menu twórców. F9 lub Esc: wróć do menu gry." : m_Notice);
+            Debug.Log("[MENU] creator menu open");
+            return m_Menu;
+        }
+
+        void Update()
+        {
+            var keys = UnityEngine.InputSystem.Keyboard.current;
+            bool toggle = keys != null && keys.f9Key.wasPressedThisFrame;
+            bool panel = m_Settings != null || m_PcSettings != null || m_About != null;
+            if (m_Menu != null)
+            {
+                if (!panel && (toggle || (keys != null && keys.escapeKey.wasPressedThisFrame))) Destroy(m_Menu.gameObject);
+                return;
+            }
+            if (m_Main == null) OpenMainMenu();
+            else if (toggle && !panel) OpenCreatorMenu();
+            else m_Main.SetCovered(panel);
+        }
+
+        static void Quit()
+        {
+            Debug.Log("[MENU] quit");
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
+        }
+
+        // Loading blocks the game for a while. Two frames let the menu show "Wczytywanie…" first.
+        void LoadAfterFrame(string scene)
+        {
+            StartCoroutine(Load());
+            System.Collections.IEnumerator Load()
+            {
+                yield return null;
+                yield return null;
+                SceneManager.LoadScene(scene);
+            }
+        }
 
         void OpenControlSettings()
         {
@@ -274,7 +351,8 @@ namespace Game.Gameplay
         void OpenPcSettings()
         {
             if (m_PcSettings != null) return;
-            m_PcSettings = Game.UI.Settings.PcSettingsPanel.Create(null, () => m_Menu?.RefreshNow());
+            m_PcSettings = Game.UI.Settings.PcSettingsPanel.Create(null, () => { if (m_Menu != null) m_Menu.RefreshNow(); });
+            Game.UI.Settings.PcSettingsPanel.OpenControlSettings = OpenControlSettings;
             m_PcSettings.transform.SetParent(transform, false);
         }
 

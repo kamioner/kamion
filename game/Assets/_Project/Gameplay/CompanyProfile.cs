@@ -209,16 +209,9 @@ namespace Game.Gameplay
                 if (Active?.Id == id) return Active;
                 var next = Open(id);
                 EnsureCanChange();
-                var temp = Selection + "." + Guid.NewGuid().ToString("N");
-                try
-                {
-                    File.WriteAllText(temp, id.ToString("N"));
-                    if (File.Exists(Selection)) File.Replace(temp, Selection, null);
-                    else File.Move(temp, Selection);
-                    Active = next;
-                    return next;
-                }
-                finally { File.Delete(temp); }
+                CompanyFiles.Publish(root, id);
+                Active = next;
+                return next;
             }
         }
     }

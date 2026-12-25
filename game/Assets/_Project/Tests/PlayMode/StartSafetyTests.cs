@@ -284,8 +284,8 @@ namespace Game.Tests
             for (int i = 0; i < 30 && SceneManager.GetActiveScene().name != StartSafetyTexts.MenuScene; i++) yield return null;
             Assert.AreEqual(StartSafetyTexts.MenuScene, SceneManager.GetActiveScene().name, "back to the start menu");
             yield return null;
-            var menu = Object.FindAnyObjectByType<GameBootstrap>().Menu;
-            Assert.AreEqual(StartSafetyTexts.NoSpaceMessage, menu.NoticeText, "the menu says why");
+            var menu = Object.FindAnyObjectByType<GameBootstrap>().MainMenu.Model;
+            Assert.AreEqual(StartSafetyTexts.NoSpaceMessage, menu.Notice, "the menu says why");
             Assert.AreEqual("", StartRequest.StartFailure, "shown once");
             Assert.IsTrue(block == null && boundary == null, "the lab scene with its test objects is gone");
         }

@@ -26,6 +26,38 @@ namespace Game.Gameplay
         string lastCorrection;
         bool initialized, visible;
         CompanyProfile.Store store;
+        string guide;
+        FirstCourseGuide.Dock previous;
+
+        // The phase of the last frame is enough for counting metres.
+        void Track() => Attempts.Tick(previous, truck.SpeedKmh / 3.6f * Time.deltaTime);
+
+        /// <summary>What the player has to do at the dock now (first-course hints).</summary>
+        public FirstCourseGuide.Dock Phase { get; private set; }
+        /// <summary>Replaces the instruction of the live dock line while set. The clock bearing and distance stay.</summary>
+        public string Instruction { get; set; }
+
+        /// <summary>Tries of the current manoeuvre, for every course.</summary>
+        public readonly DockAttempts Attempts = new DockAttempts();
+        /// <summary>Set by the driving department: put the combination at the start of the manoeuvre / into the dock, stopped.
+        /// Return false when the place is not free. While null, the matching way out is not offered.</summary>
+        public Func<bool> PlaceAtReverseStart, PlaceInDock;
+        public bool CanRetry => settlement != null && !settlement.PaidReceipt.HasValue && PlaceAtReverseStart != null && Attempts.CanRetry;
+        public bool CanHandOver => settlement != null && !settlement.PaidReceipt.HasValue && PlaceInDock != null && Attempts.CanHandOver;
+
+        /// <summary>"Spróbuj od nowa".</summary>
+        public bool TryAgain() => CanRetry && PlaceAtReverseStart() && Attempts.Retried();
+        /// <summary>"Oddaj placowemu". The unload is still confirmed by the player; no manoeuvre bonus.</summary>
+        public bool HandOver() => CanHandOver && PlaceInDock() && Attempts.GivenAway();
+
+        /// <summary>One hint line in the same place as the dock messages. Null hides it.</summary>
+        public void ShowGuide(string text)
+        {
+            if (guide == text) return;
+            guide = text;
+            if (view == null && text == null) return;
+            (view ??= new DeliveryReceiptView(Confirm)).SetGuide(text);
+        }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         static void Register()
@@ -52,6 +84,7 @@ namespace Game.Gameplay
             view?.Hide();
             visible = initialized = false;
             ClearDock();
+            ReleaseKeys();
         }
 
         CompanyProfile Active => (store ?? new CompanyProfile.Store()).Active;
@@ -101,16 +134,20 @@ namespace Game.Gameplay
             key = region + "/" + accepted.companyId + "/" + accepted.gateId;
             dock = new Footprint(accepted.dockX, accepted.dockY, accepted.dockYawRad,
                 accepted.dockWidthM, accepted.dockLengthM);
+            Attempts.Reset();
             settlement = new RampSettlement(profile.Ledger, navigation, truck, key,
                 accepted.companyId, payment);
         }
 
         void LateUpdate()
         {
+            previous = Phase;
+            Phase = FirstCourseGuide.Dock.None;
             if (!navigation || !truck) return;
             if (!initialized || flow != navigation.Offers?.Active || (store != null && profile != store.Active))
                 Bind(store, null);
             if (settlement == null) return;
+            Track();
             if (settlement.PaidReceipt.HasValue)
             {
                 if ((store ?? navigation.Companies)?.Active?.Id != profile.Id) return;
@@ -145,6 +182,7 @@ namespace Game.Gameplay
             bool ready = settlement.CanConfirm(key, dock, box, 0);
             if (ready)
             {
+                Phase = FirstCourseGuide.Dock.Ready;
                 Present(true, null);
                 return;
             }
@@ -177,7 +215,15 @@ namespace Game.Gameplay
                 }
             }
             if (positioned && result == UnloadGate.Result.OutsideEnvelope && distance > dock.Length / 2)
+            {
                 correction = NavText.BackToDock;
+                Phase = FirstCourseGuide.Dock.BackUp;
+            }
+            else Phase = setup ? FirstCourseGuide.Dock.Setup
+                : result == UnloadGate.Result.Moving ? FirstCourseGuide.Dock.Stop
+                : result == UnloadGate.Result.ParkingBrakeReleased ? FirstCourseGuide.Dock.Park
+                : FirstCourseGuide.Dock.Adjust;
+            correction = Instruction ?? correction;
             int hour = ClockHour(dx, dz, truck.Body.rotation * Vector3.forward);
             int metres = (int)Math.Round(distance);
             if (hint != null && hour == lastHour && metres == lastMetres && correction == lastCorrection) return;
@@ -210,12 +256,51 @@ namespace Game.Gameplay
             }
         }
 
+        Action confirm, nextJob, openJobs;
+        PcInputBridge input;
+
+        // The whole course works without a mouse: the same key confirms the unload and then opens the next jobs.
+        void Update()
+        {
+            if (openFrame >= 0 && Time.frameCount >= openFrame) ShowJobs();
+            confirm ??= Confirm;
+            nextJob ??= NextJob;
+            openJobs ??= OpenJobs;
+            PcInputBridge.Confirm = visible ? confirm : view != null && view.Paid ? nextJob : null;
+            PcInputBridge.OpenJobs = openJobs;
+        }
+
+        void ReleaseKeys() => PcInputBridge.Confirm = PcInputBridge.OpenJobs = null;
+
+        string Key => input || TryGetComponent(out input) ? input.ConfirmLabel : "Enter";
+
+        void NextJob()
+        {
+            view?.Hide();
+            OpenJobs();
+        }
+
+        // Not in the same frame: the Enter that opens the board must not also press a button on it.
+        void OpenJobs() => openFrame = Time.frameCount + 2;
+        int openFrame = -1;
+
+        void ShowJobs()
+        {
+            openFrame = -1;
+            var map = GetComponentInChildren<FullMapView>(true);
+            if (!map) return;
+            var active = navigation ? navigation.Offers?.Active : null;
+            bool driving = active != null && active.Current != DeliveryFlow.Stage.Unloaded && active.Current != DeliveryFlow.Stage.Abandoned;
+            if (driving) map.Open();
+            else map.OpenOffer(null);
+        }
+
         void Present(bool ready, string reason)
         {
             if (ready == visible && hint == reason) return;
             visible = ready;
             hint = reason;
-            if (ready) (view ??= new DeliveryReceiptView(Confirm)).ShowReady();
+            if (ready) (view ??= new DeliveryReceiptView(Confirm)).ShowReady(Key);
             else if (reason != null) (view ??= new DeliveryReceiptView(Confirm)).ShowReason(reason);
             else view?.Hide();
         }
@@ -268,6 +353,6 @@ namespace Game.Gameplay
 
         void Show(DeliveryReceipt receipt) =>
             (view ??= new DeliveryReceiptView(Confirm)).ShowPaid(receipt.DeliveryId,
-                receipt.Payment.Value, profile.Balance, courseLabel);
+                receipt.Payment.Value, profile.Balance, courseLabel, NextJob, Key);
     }
 }

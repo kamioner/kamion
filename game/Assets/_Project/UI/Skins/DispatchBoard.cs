@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -14,12 +15,10 @@ namespace Game.UI.Skins
             public readonly string Client, Destination, Freight, Amount;
             public Offer(string client, string destination, string freight, decimal? paymentPln)
             {
-                Client = string.IsNullOrWhiteSpace(client) ? "brak danych" : client;
+                Client = string.IsNullOrWhiteSpace(client) ? "" : client;
                 Destination = destination;
                 Freight = freight;
-                Amount = paymentPln.HasValue
-                    ? paymentPln.Value.ToString("N2", System.Globalization.CultureInfo.GetCultureInfo("pl-PL")) + " zł"
-                    : "brak danych";
+                Amount = paymentPln.HasValue ? ReceiptMoney.Amount(paymentPln.Value) : "";
             }
         }
 
@@ -134,6 +133,16 @@ namespace Game.UI.Skins
 
         public void ShowOffers() { offers = true; Refresh(); }
 
+        /// <summary>Selects an offer and puts the focus on "Jadę": one press takes the course.</summary>
+        public bool Propose(string id)
+        {
+            model.Select(id);
+            if (model.Selected != id) return false;
+            offers = true;
+            Refresh();
+            return true;
+        }
+
         void BindStation(VisualElement view)
         {
             if (station == null) return;
@@ -157,28 +166,62 @@ namespace Game.UI.Skins
             var job = station.Job(id);
             if (job == null) return null;
             var quote = terms?.Invoke(id);
-            var client = DispatchClient.Label(quote?.client, job.companyId);
+            var client = DispatchClient.Label(quote?.client ?? PlaceCatalog.Current.Client(job.companyId), job.companyId);
             var payment = quote?.paymentPln ?? (job.agreedGrosz > 0 ? (decimal?)job.AgreedPln : null);
             var freight = Enum.TryParse<Game.Vehicle.Runtime.CargoPreset>(job.cargoPreset, out var preset)
-                ? Game.Vehicle.Runtime.CargoPresets.DisplayNamePl(preset) : job.cargoPreset;
+                ? Game.Vehicle.Runtime.CargoPresets.DisplayNamePl(preset) : "Ładunek";
             return new DispatchModel.Offer(client, Station.Place(job.goalTile), freight, payment);
+        }
+
+        CourseCard Card(int index)
+        {
+            var id = model.Ids[index];
+            var label = index < model.Labels.Length ? model.Labels[index] : null;
+            var offer = model.ReadOffer?.Invoke(id);
+            if (!offer.HasValue)
+                return CourseCard.Route(label, station?.Region, Station.Place(station?.Route(id)?.goalTile));
+            var tiles = station?.Job(id)?.tiles;
+            return CourseCard.Job(label, tiles?.Length > 0 ? Station.Place(tiles[0]) : station?.Region,
+                offer.Value.Destination, offer.Value.Freight, offer.Value.Client, offer.Value.Amount,
+                PlaceCatalog.Previews.Find(id)?.Text);
         }
 
         void Detail(VisualElement view, int index)
         {
-            var id = model.Ids[index];
-            var offer = model.ReadOffer?.Invoke(id);
-            var cargo = station?.Job(id);
-            view.Q<Label>("number").text = id.ToUpperInvariant();
-            view.Q<Label>("kind").text = offer.HasValue ? "Zlecenie przewozu" : "Karta trasy";
-            view.Q<Label>("from").text = cargo?.tiles?.Length > 0 ? Station.Place(cargo.tiles[0]) : station?.Region;
-            view.Q<Label>("to").text = index < model.Labels.Length ? model.Labels[index] : id;
-            view.Q<Label>("freight").text = offer?.Freight ?? "Przejazd bez zlecenia";
-            view.Q<Label>("end").text = offer?.Destination ?? Station.Place(station?.Route(id)?.goalTile);
-            view.Q<Button>("confirm").text = offer.HasValue ? "Przyjmij zlecenie" : "Wyznacz trasę";
+            var card = Card(index);
+            view.Q<Label>("amount").text = card.Amount;
+            view.Q<Label>("kind").text = card.Heading;
+            view.Q<Label>("from").text = card.From;
+            view.Q<Label>("to").text = card.To;
+            view.Q<Label>("freight").text = card.Freight;
+            view.Q<Label>("road").text = card.Road;
+            view.Q<Label>("road-caption").style.display = view.Q<Label>("road").style.display =
+                card.Road.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+            ShowRoute(view, PlaceCatalog.Previews.Find(model.Ids[index]));
+            view.Q<Button>("confirm").text = model.ReadOffer?.Invoke(model.Ids[index]) != null ? "Jadę" : "Wyznacz trasę";
             var termsLabel = view.Q<Label>("terms");
-            termsLabel.style.display = offer.HasValue ? DisplayStyle.Flex : DisplayStyle.None;
-            if (offer.HasValue) termsLabel.text = $"Klient: {offer.Value.Client}   ·   Kwota: {offer.Value.Amount}";
+            termsLabel.style.display = card.Client.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+            termsLabel.text = "Klient: " + card.Client;
+        }
+
+        // The whole route from A to B replaces the map of the surroundings when it is known.
+        void ShowRoute(VisualElement view, CoursePreview preview)
+        {
+            var around = view.Q<Image>("map");
+            around.parent.Q<RouteMap>()?.RemoveFromHierarchy();
+            around.style.display = preview == null && map ? DisplayStyle.Flex : DisplayStyle.None;
+            view.Q<Label>("map-title").text = preview == null ? "Mapa okolicy" : "Trasa kursu";
+            if (preview != null) around.parent.Add(new RouteMap(preview, SkinCatalog.Current));
+        }
+
+        // Plain routes are not work, so they show only when there is no job. The GPS map still offers them.
+        List<int> Order()
+        {
+            var jobs = new List<int>();
+            var routes = new List<int>();
+            for (int i = 0; i < model.Ids.Length; i++)
+                (model.ReadOffer?.Invoke(model.Ids[i]) != null ? jobs : routes).Add(i);
+            return jobs.Count > 0 ? jobs : routes;
         }
 
         public void Refresh()
@@ -237,17 +280,27 @@ namespace Game.UI.Skins
             };
             confirm.SetEnabled(CanAccept());
             int previewIndex = Array.IndexOf(model.Ids, model.Selected);
-            if (model.Ids.Length > 0) Detail(view, Math.Max(0, previewIndex));
-            Button selected = null;
-            for (int i = 0; i < model.Ids.Length; i++)
+            var order = Order();
+            // One job is always marked, so a single press on "Jadę" is enough.
+            if (previewIndex < 0 && order.Count > 0 && model.ReadOffer?.Invoke(model.Ids[order[0]]) != null)
             {
-                string id = model.Ids[i];
-                int index = i;
+                model.Select(model.Ids[order[0]]);
+                previewIndex = Array.IndexOf(model.Ids, model.Selected);
+                view.Q<Label>("status").text = model.Status;
+                confirm.SetEnabled(CanAccept());
+            }
+            if (order.Count > 0) Detail(view, previewIndex >= 0 ? previewIndex : order[0]);
+            Button selected = null;
+            for (int i = 0; i < order.Count; i++)
+            {
+                int index = order[i];
+                string id = model.Ids[index];
+                var card = Card(index);
                 var b = new Button();
                 var row = SkinCatalog.Current.Fragment("Departure");
                 row.Q<Label>("order").text = (i + 1).ToString("00");
-                row.Q<Label>("direction").text = i < model.Labels.Length ? model.Labels[i] : id;
-                row.Q<Label>("service").text = model.ReadOffer?.Invoke(id) != null ? "Przewóz" : "Trasa";
+                row.Q<Label>("direction").text = card.Row;
+                row.Q<Label>("service").text = card.RowNote;
                 b.Add(row);
                 choices.Add(b);
                 if (id == model.Selected) { selected = b; b.AddToClassList("selected"); }
@@ -263,7 +316,13 @@ namespace Game.UI.Skins
                 };
             }
             if (model.Ids.Length == 0) choices.Add(new Label("Brak dostępnych kursów"));
-            (selected ?? choices.Q<Button>() ?? view.Q<Button>("back")).Focus();
+            (selected != null && confirm.enabledSelf ? confirm : selected ?? choices.Q<Button>() ?? view.Q<Button>("back")).Focus();
+            if (selected != null)
+            {
+                // Show the whole selected row once the list has its size.
+                var target = selected;
+                choices.schedule.Execute(() => { if (target.panel != null) choices.ScrollTo(target); }).StartingIn(50);
+            }
         }
 
         void BindAbandon(VisualElement view)

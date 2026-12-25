@@ -18,13 +18,13 @@ namespace NavRunner.Tests
 
         static string Root => Path.GetFullPath(Path.Combine(Application.dataPath, "..", ".."));
 
-        static NavTripsData LoadCatalog()
+        internal static NavTripsData LoadCatalog()
         {
             string path = Path.Combine(Root, "game", "Assets", "_Project", "Gameplay", "Resources", "Nav", "cargo_trips.authored.json");
             return JsonUtility.FromJson<NavTripsData>(File.ReadAllText(path));
         }
 
-        static Dictionary<string, (double ax, double ay)> LoadAnchors()
+        internal static Dictionary<string, (double ax, double ay)> LoadAnchors()
         {
             var dict = new Dictionary<string, (double, double)>(StringComparer.OrdinalIgnoreCase);
             string regDir = Path.Combine(Root, "Data", "Regions");

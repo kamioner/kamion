@@ -71,7 +71,7 @@ namespace Game.Tests
                     document.rootVisualElement.Clear();
                     document.rootVisualElement.Add(view);
                     view.Q<Label>("kind").text = "Karta trasy";
-                    view.Q<Label>("number").text = model.Selected;
+                    view.Q<Label>("amount").text = model.Selected;
                     yield return null;
                     yield return null;
                     Capture(id + "-before", target);

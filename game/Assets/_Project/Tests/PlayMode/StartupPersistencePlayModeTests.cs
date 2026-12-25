@@ -82,7 +82,7 @@ namespace Game.Tests
 
                 SceneManager.LoadScene("Boot", LoadSceneMode.Single);
                 yield return null;
-                Assert.IsNotNull(Object.FindAnyObjectByType<GameBootstrap>()?.Menu);
+                Assert.IsNotNull(Object.FindAnyObjectByType<GameBootstrap>()?.MainMenu);
                 Assert.AreEqual(custom ? 0.5f : 1f, AudioListener.volume);
                 Assert.IsTrue(PcSettingsRuntime.Current.volumes.gpsVoice);
                 Assert.AreEqual(PcSettingsData.DefaultFpsCap, PcSettingsRuntime.Current.fpsCap);
