@@ -9858,3 +9858,4 @@ codex-odbior-13-s25 Win64 High bez sondy 6486baa31b9d, 0 błędów, 8 ostrzeże�
 codex-odbior-13-s25 Sonda tylko w artifacts/probe. Dalej pwsh drive.ps1 r1
 codex-odbior-13-s25 Powrót 5064 m, saldo 0. Dalej pwsh drive.ps1 r2 etap2-powrot dw678-03 0
 codex-odbior-13-s25 r2 błędne połączenie GPS i najazdu sondy. Dalej pwsh drive.ps1 r3 etap2-powrot dw678-03 0 clear profile
+codex-odbior-13-s25 r3 Unloaded 246 PLN. Dalej pwsh drive.ps1 t1 etap2-tam dw669-wiadukt 1 clear profile
