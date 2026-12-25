@@ -184,8 +184,45 @@ overrides:
 
   - id: dw669-wiadukt-offer-w967906969-6076046143-6076046101
     target: {edge: "w967906969:6076046143-6076046101"}
-    reason: D94 WORKING_VALUE, wygaszenie dodatkowego poszerzenia przed j:n6076046101 (lane_blind_end).
-    set: {offer_route: true, offer_taper_end: [0.75, 0.85]}
+    reason: >-
+      WORKING_VALUE. Tor 16,47 m przy n6076046101 ścinał łuk o 2,72 m
+      i przecinał lampę przy (109,35, -276,38). Utrzymać przekrój do węzła.
+    set:
+      offer_route: true
+      center_offset: [[0, 0], [0.64, 0], [0.84, 0.75], [1, 0.75]]
+      offer_turn_width_m: [[0, 8], [0.05, 8], [0.08, 6.5], [0.64, 6.5], [0.83, 8], [0.93, 10.5], [1, 10.5]]
+
+  - id: dw669-wiadukt-offer-gate
+    target: {edge: "w1363615465:12625969946-6076046143"}
+    reason: WORKING_VALUE. Najazd naczepy na S przed otwartą bramą magazynu.
+    set: {offer_route: true, offer_turn_width_m: [[0, 8], [1, 8]], center_offset: 0.75}
+
+  - id: dw669-wiadukt-offer-yard
+    target: {edge: "w646816239:2375813546-12625969946"}
+    reason: WORKING_VALUE. Tor powrotny ścinał wewnętrzną krawędź o 2,49 m za bramą.
+    set:
+      offer_route: true
+      # WORKING_VALUE. Zostawić pełną rezerwę dla równoległej w55801516.
+      center_offset: [[0, 0.38], [0.46, 0.38], [0.72, 0.75], [1, 0.75]]
+      offer_turn_width_m: [[0, 6.5], [0.35, 7], [0.62, 6.5], [0.80, 8], [1, 8]]
+
+  - id: dw669-wiadukt-offer-approach
+    target: {edge: "w646816248:6076046100-6076046101"}
+    reason: WORKING_VALUE. Wjazd na łuk, obrys gr2 przekracza krawędź o 1,75 m.
+    set: {offer_route: true, offer_turn_width_m: [[0, 7], [0.45, 9.5], [1, 9.5]]}
+
+  - id: dw669-wiadukt-offer-exit
+    target: {edge: "w646816246:6076046101-6076046145"}
+    reason: WORKING_VALUE. Wyjście z łuku, obrys gt3 przekracza krawędź o 0,97 m.
+    set: {offer_route: true, offer_turn_width_m: [[0, 9], [0.7, 8], [1, 8]]}
+
+  - id: dw669-wiadukt-offer-no-apron-through-fence
+    target: {building: "bdot:2BE4B431-7A7B-1BF0-E053-CC2BA8C0D140"}
+    reason: >-
+      Poszerzony dojazd przekracza próg powierzchni placu dla docks_for.
+      Trzy dodatkowe doki generują płytę przez płot przy otwartej bramie
+      w (251, -460). Zachować ścianę bez doków jak w serii 70af56b8d4.
+    set: {hero: true, max_docks_per_facade: 0, hall_sign: false}
 
   - id: narrow-s25-dw669-wiadukt-11
     target: {edge: "w217593798:718888901-718888891"}

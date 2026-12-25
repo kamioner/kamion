@@ -541,6 +541,7 @@ def widening_clearance(net: Network, edges: dict) -> dict:
             continue
         line = lines[i]
         room = [float("inf"), float("inf")]  # left, right
+        local = []
         for s in np.linspace(min(3.0, line.length / 4), max(line.length - 3.0, line.length * .75),
                              max(3, int(line.length / 8) + 1)):
             q = line.interpolate(s)
@@ -579,6 +580,7 @@ def widening_clearance(net: Network, edges: dict) -> dict:
                     nearest[side] = (gap, median)
                 elif gap == nearest[side][0]:
                     nearest[side] = (gap, median or nearest[side][1])
+            station_room = [float("inf"), float("inf")]
             for side, (gap, median) in enumerate(nearest):
                 if math.isinf(gap):
                     continue
@@ -587,6 +589,16 @@ def widening_clearance(net: Network, edges: dict) -> dict:
                 surplus = 0.0 if median else max(0.0, gap - S.WIDEN_SEPARATOR_RESERVE_M)
                 # Both roads may grow into this gap. Each owns at most half the available surplus.
                 room[side] = min(room[side], surplus / 2)
+                station_room[side] = surplus / 2
+            if "offer_turn_width_m" in sec.provenance:
+                # The closest parallel road may only border a short part of the edge.
+                # Preserve authored limits, even where no neighbour is in range.
+                for side, limit in enumerate(sec.provenance.get("offer_clearance_m", ())):
+                    if limit is not None:
+                        station_room[side] = min(station_room[side], max(0., float(limit)))
+                local.append([s / line.length, *[min(r, S.WIDEN_NEIGHBOUR_SEARCH_M) for r in station_room]])
+        if local:
+            sec.provenance["offer_turn_room_m"] = local
         # Authored side limits from building/fence survey, measured from the base gutter.
         for side, limit in enumerate(sec.provenance.get("offer_clearance_m", ())):
             if limit is not None:
@@ -723,6 +735,14 @@ def apply_edge_overrides(net: Network, edges, overrides):
             if st.get("offer_route") and not sec.roundabout and not sec.construction:
                 if sec.oneway or sec.lanes == 2:
                     sec.provenance["offer_lane_min_m"] = 3.0 if sec.oneway else 3.25  # WORKING_VALUE
+                    if "offer_turn_width_m" in st:
+                        profile = np.asarray(st["offer_turn_width_m"], dtype=float)
+                        if (profile.ndim != 2 or profile.shape[1] != 2 or len(profile) < 2
+                                or not np.isfinite(profile).all() or np.any(profile[:, 1] <= 0)
+                                or profile[0, 0] != 0 or profile[-1, 0] != 1
+                                or np.any(np.diff(profile[:, 0]) <= 0) or "offer_taper_end" in st):
+                            raise ValueError(f"{eid}: invalid offer_turn_width_m")
+                        sec.provenance["offer_turn_width_m"] = profile.tolist()
                     if "offer_taper_end" in st:
                         sec.provenance["offer_taper_end"] = st["offer_taper_end"]
                     if "offer_clearance_m" in st:
@@ -988,7 +1008,17 @@ def prepare_chain(c: Chain, net: Network, sec_index: dict):
             t = np.clip(d / min(2 * width_sigma_m, c.length / 2), 0.0, 1.0)
             c.hw += delta * (1.0 - t * t * (3.0 - 2.0 * t))
     c.meta["rev"] = rev
+    base_hw = c.hw
     curve_widen(c, net)                  # D94 / ADR 0306: two-way lanes wider on tight bends (semitrailer off-tracking)
+    if S.GAMEPLAY_LANE_WIDEN_M and not c.closed:
+        for i_sp, (a0, a1, eid, rv) in enumerate(c.raw_spans):
+            prov = net.sections[eid].provenance
+            if "offer_turn_width_m" not in prov:
+                continue
+            mask = k == i_sp
+            t = (s_raw[mask] - a0) / max(a1 - a0, 1e-6)
+            floor = offer_turn_floor(prov, 1 - t if rv else t, base_hw[mask])
+            c.hw[mask] = np.maximum(c.hw[mask], floor)
     m = max(2, int(math.ceil(2 * float(c.hw.max()) / 1.75)))
     c.m_lat = m + (m % 2)          # even -> the crown (lat 0) is always a vertex
 
@@ -1001,6 +1031,22 @@ def offtrack_ss(R: float) -> float:
     r1 = R * R - v.L1 * v.L1
     rk2 = r1 + v.c * v.c
     return R - math.sqrt(max(rk2 - v.l2 * v.l2, 0.0))
+
+
+def offer_turn_floor(prov, t, half_width):
+    """Minimum width along the directed edge, limited by the remaining D94 clearance on both sides."""
+    stations, widths = zip(*prov["offer_turn_width_m"])
+    extra = np.maximum(0., np.interp(t, stations, widths) / 2 - half_width)
+    grow = prov["gameplay_widen_m"] / 2
+    shift = prov["gameplay_shift_left_m"]
+    for side, used in enumerate((grow + shift, grow - shift)):
+        room = prov["gameplay_clearance_m"][side]
+        if "offer_turn_room_m" in prov:
+            samples = np.asarray(prov["offer_turn_room_m"])
+            room = np.interp(t, samples[:, 0], samples[:, side + 1])
+        if room is not None:
+            extra = np.minimum(extra, np.maximum(0., room - used))
+    return half_width + extra
 
 
 def curve_widen(c: Chain, net: Network) -> None:
