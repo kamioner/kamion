@@ -1734,6 +1734,16 @@ namespace Game.World.Streaming
                 double distance = Graph.SegmentDistanceTo(i, point.tractor.east, point.tractor.north,
                     point.trailer.east, point.trailer.north);
                 if (distance > settings.marginM) continue;
+                // A remote spawn plus four corner tiles cannot fit in four slots.
+                // Keep both facing seams. The diagonal has no shared edge with this
+                // tile and can wait for normal streaming if the rig is clear of it.
+                var side = Graph.SideOf(tile, i);
+                const double rigClearanceM = 30; // WORKING_VALUE: clearance for rig overhang
+                if ((side == TileSide.NE || side == TileSide.SE || side == TileSide.SW || side == TileSide.NW) &&
+                    distance > rigClearanceM && Policy.Current >= 0 &&
+                    Graph.DistanceTo(Policy.Current, point.tractor.east, point.tractor.north) > settings.marginM &&
+                    Graph.Contains(tile, point.tractor.east, point.tractor.north) &&
+                    Graph.Contains(tile, point.trailer.east, point.trailer.north)) continue;
                 Policy.ResumeTiles[i] = true;
                 ready &= FrameOf(i) != null;
             }

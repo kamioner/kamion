@@ -9904,3 +9904,6 @@ Następnie $ dotnet test tools/nav-runner/Tests -c Release
 
 codex-integ-gra-s25 — zapis 02 sprawdzenie obu ID po odzyskaniu.
 Następnie $ dotnet test tools/loop-runner/Tests -c Release
+
+codex-integ-gra-s25 — streaming 01-wznowienie-przy-narozniku.
+Następnie $ dotnet test tools/spawn-runner/Tests -c Release

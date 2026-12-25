@@ -227,6 +227,45 @@ namespace Game.Tests
             Assert.AreEqual(other, commands[0].tile);
         }
 
+        [Test]
+        public void S26RemoteCornerResumeFitsFourSlots()
+        {
+            var graph = TileGraph.LoadDefault();
+            int start = graph.IndexOf("dw678-06");
+            var stream = Make("Streamer").AddComponent<WorldStreamer>();
+            stream.vehicle = Make("Vehicle").transform;
+            stream.settings.memoryBudgetMB = StreamingSettings.BudgetForTier("Low", true);
+            stream.source = new BuildTileSource(_ => true);
+            stream.Init(graph, start, TileRoot(graph.Tiles[start]));
+            stream.enabled = false;
+            // w696350310:6539244909-6539244908. Second pose interpolated on the same edge.
+            var point = new DriveCheckpoint {
+                version = DriveCheckpoint.CurrentVersion, regionId = "dw678-01",
+                roadId = "etap2-powrot", tripId = "test",
+                tractor = new DriveCheckpoint.Member { east = 774981.98, north = 589012.357 },
+                trailer = new DriveCheckpoint.Member { east = 774984.3272, north = 589005.5148 }
+            };
+            var commands = new StreamCommand[8];
+            bool restored = false;
+            for (int step = 0; step < 120; step++)
+            {
+                if (stream.PrepareResume(point)) { restored = true; break; }
+                int n = stream.Policy.Decide(769701, 584212, 0, 0, commands);
+                for (int k = 0; k < n; k++)
+                {
+                    Assert.AreEqual(StreamOp.Load, commands[k].op);
+                    TestContext.WriteLine($"step {step}: {commands[k].op} {graph.Tiles[commands[k].tile].id}");
+                    stream.AdoptVisualQaTile(TileRoot(graph.Tiles[commands[k].tile]));
+                }
+                Assert.LessOrEqual(stream.Policy.ResidentCount(), stream.settings.maxTiles);
+            }
+            Assert.IsTrue(restored, $"Resume stalled with {stream.Policy.ResidentCount()} tiles");
+            foreach (string id in new[] { "dw678-06", "dw678-01", "dw669-wiadukt", "dw678-02" })
+                Assert.IsNotNull(stream.FrameOf(graph.IndexOf(id)), id);
+            point.trailer = new DriveCheckpoint.Member { east = 774922, north = 589056 };
+            Assert.IsFalse(stream.PrepareResume(point), "never skip ground under a member");
+        }
+
         static TileGraph Row3()
         {
             var tiles = new List<TileData>();
