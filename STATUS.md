@@ -9988,3 +9988,5 @@ codex-integ-gra-s25 — scalono main bez konfliktów na polecenie lidera. Nastę
 codex-integ-gra-s25 — generacja Trailer Win64 OK. Następnie $ Unity.exe -executeMethod Game.Editor.Setup.TruckAssetBuilder.BuildBatch
 
 codex-integ-gra-s25 — generacja Truck Win64 OK. Następnie $ pwsh scripts/test.ps1 -BuildTarget Win64
+
+codex-integ-gra-s25 — EditMode Win64 exit 1. Następnie $ pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
