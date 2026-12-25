@@ -41,3 +41,22 @@ Bez zakupów i publikowania bez zgody właściciela. Bez Google Maps, Street Vie
 
 ## Rozmowa z właścicielem
 Po polsku, prosto, krótko. Pytania tylko klikalne i tylko o wygląd całości, wydatki, nazwę i treści wrażliwe. Nigdy w nocy. Rano raport: co nowego, co obejrzeć, co się nie udało, co kliknąć. Zużycie limitów w każdej wiadomości.
+
+## Jak pracuje dział, krok po kroku
+1. Ogląda grę własnymi oczami (uruchomiony player, zrzuty z pierwszych minut i z trasy), zapisuje diagnozę.
+2. Zapisuje 10 pomysłów z oceną: radość gracza, praca, ryzyko. Wybiera 3.
+3. Kończy jedną rzecz według zasady odbioru, ogląda efekt i poprawia go co najmniej raz.
+4. Oddaje małą porcję ze zrzutem, rozmawia wprost z innymi działami.
+5. Wraca do początku. Nie pyta, co dalej.
+
+Każdy dział to osobna sesja Claude Opus na własnej gałęzi (`start_session`, worktree) albo agent, gdy sesji nie da się założyć. Zaczynamy od 5–7 działów; o większy skład producent pyta właściciela raz. Dalsze możliwe działy: scenarzysta, dźwiękowiec, grafik otoczenia, animator, konsultant, czyli zawodowy kierowca.
+
+## Pętla producenta
+- Obchód: stan działów i zleceń, zrzuty, łączenie gałęzi partiami, kolejka w `docs/PLAN.md`, wpis w `HANDOVER.md`, commit i push, następny obchód. Odstęp ustala `docs/DECISIONS.md`.
+- Zrzuty ogląda surowo i odrzuca słabe rzeczy. Po każdej większej zmianie nowa runda Astry ocenia to, co zbudowano (`artifacts/studio/astra/`).
+- Wydanie tylko z głównej gałęzi, tylko gdy właściciel chce build, i tylko po automatycznej próbie gotowej gry: start, nowa gra, zapis, wczytanie, stary zapis, pełny kurs do wypłaty.
+- Astra: `codex exec --skip-git-repo-check -s read-only -m gpt-6.3-astra -i zrzut.png -o wynik.md - < polecenie.txt`. Prosi o 5 rzeczy poniżej poziomu najlepszych gier z dowodem i receptą, 3 nieoczywiste pomysły, 1 rzecz do wycięcia i to, z czym się nie zgadza.
+- Większe rzeczy do wyboru właściciel dostaje jako stronę z przyciskami Tak/Nie i zdjęciami prawdziwej gry.
+
+## Badania
+`docs/research/`: czego chcą gracze symulatorów ciężarówek, co wciąga, dlaczego odchodzą, co robi konkurencja i co wychodzi. Zawsze link i oznaczenie: pewne albo pojedynczy głos. Wnioski zamieniamy na zadania w `docs/PLAN.md`. Strony, które odmawiają zwykłemu narzędziu, czytamy przez Webclaw w Composio.
