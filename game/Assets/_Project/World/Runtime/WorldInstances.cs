@@ -220,7 +220,7 @@ namespace Game.World
             bool simple = ok && t.simpleFoliage;
             // Hero LOD0 can also be selected close to the site on Low. Gate thin-leaf lighting by the actual
             // active quality profile, never by LOD distance (including temporary mirror/extra-view bias).
-            bool heroLeafHigh = QualityProfileApplier.HasCurrent && (t.name == "High" || t.name == "Ultra");   // review s10-0087-0090: Ultra too
+            bool heroLeafHigh = UseHeroLeaf();
             // crown-lod-s24: the tier's A2C before the runtime copies are built (they copy m_LeafA2C; rq_a2c 0 was ignored in
             // edit-mode visual QA, where SetLeafAlphaToCoverage leaves the assets alone).
             bool a2cChanged = a2c != m_LeafA2C;
@@ -257,11 +257,14 @@ namespace Game.World
             m != null && m.IsKeywordEnabled("_ALPHATEST_ON") && m.HasProperty("_Cull") && m.GetFloat("_Cull") == 0f &&
             (m.name.StartsWith("M_leaves_") || m.name.StartsWith("M_impostor_") || m.name.StartsWith("M_forest_edge_") || m.name.StartsWith("M_fab_"));
 
+        static bool UseHeroLeaf() => QualityProfileApplier.HasCurrent &&
+            (QualityProfileApplier.Current.name == "High" || QualityProfileApplier.Current.name == "Ultra");
+
         void BuildMaterials(bool simple)
         {
             ReleaseMaterials();
             m_SimpleFoliage = simple;
-            m_HeroLeafHigh = QualityProfileApplier.HasCurrent && QualityProfileApplier.Current.name == "High";
+            m_HeroLeafHigh = UseHeroLeaf();
             var src = set != null ? set.materials : null;
             if (src == null) { m_Mats = Array.Empty<Material>(); return; }
             m_Mats = (Material[])src.Clone();
