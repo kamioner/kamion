@@ -4,9 +4,9 @@ using System.Text;
 
 namespace Game.UI.Skins.MainMenu
 {
-    public enum MenuPage { Home, NewGame, FreeDrive, Companies }
+    public enum MenuPage { Home, NewGame, FreeDrive, Companies, Keys }
 
-    public enum MenuCommand { Continue, FirstCourse, NewGame, FreeDrive, Companies, Settings, About, Quit }
+    public enum MenuCommand { Continue, FirstCourse, NewGame, FreeDrive, Companies, Settings, About, Quit, Resume, Keys, Exit }
 
     /// <summary>What the menu shows about the active company.</summary>
     public sealed class SavedGame
@@ -46,11 +46,12 @@ namespace Game.UI.Skins.MainMenu
         public static readonly MenuCommand[] Order =
         {
             MenuCommand.Continue, MenuCommand.FirstCourse, MenuCommand.NewGame, MenuCommand.FreeDrive,
-            MenuCommand.Companies, MenuCommand.Settings, MenuCommand.About, MenuCommand.Quit
+            MenuCommand.Companies, MenuCommand.Resume, MenuCommand.Keys, MenuCommand.Settings, MenuCommand.About, MenuCommand.Quit, MenuCommand.Exit
         };
 
         readonly string readError;
         string notice = "";
+        public PauseState Pause { get; }
         public SavedGame Save { get; }
         public IReadOnlyList<CompanyChoice> Companies { get; }
         public IReadOnlyList<PlaceChoice> Places = Array.Empty<PlaceChoice>();
@@ -73,16 +74,20 @@ namespace Game.UI.Skins.MainMenu
 
         /// <param name="save">null = nothing to continue yet.</param>
         /// <param name="readError">Message when the saved games could not be read.</param>
-        public MainMenuModel(SavedGame save = null, IReadOnlyList<CompanyChoice> companies = null, string readError = null)
+        public MainMenuModel(SavedGame save = null, IReadOnlyList<CompanyChoice> companies = null, string readError = null, PauseState pause = null)
         {
+            Pause = pause;
             Save = save;
             Companies = companies ?? Array.Empty<CompanyChoice>();
             this.readError = readError;
             DraftName = FreeName();
         }
 
-        public bool Shows(MenuCommand command) => command switch
+        public bool Shows(MenuCommand command) => Pause != null
+            ? command == MenuCommand.Resume || command == MenuCommand.Keys || command == MenuCommand.Settings || command == MenuCommand.Exit
+            : command switch
         {
+            MenuCommand.Resume or MenuCommand.Keys or MenuCommand.Exit => false,
             MenuCommand.Continue => Save != null,
             MenuCommand.FirstCourse => Save == null,
             MenuCommand.NewGame => Save != null,
@@ -97,7 +102,7 @@ namespace Game.UI.Skins.MainMenu
             (command != MenuCommand.FreeDrive || Save?.Destination == null);
 
         /// <summary>The command that has the focus when the menu opens.</summary>
-        public MenuCommand First => Enabled(MenuCommand.Continue) ? MenuCommand.Continue
+        public MenuCommand First => Pause != null ? MenuCommand.Resume : Enabled(MenuCommand.Continue) ? MenuCommand.Continue
             : Save == null ? MenuCommand.FirstCourse : MenuCommand.NewGame;
 
         public string Detail(MenuCommand command) => command switch
@@ -126,12 +131,22 @@ namespace Game.UI.Skins.MainMenu
             Error = notice = "";
             switch (command)
             {
+                case MenuCommand.Resume: Loading = true; Pause.Resume(); break;
+                case MenuCommand.Keys: Page = Page == MenuPage.Keys ? MenuPage.Home : MenuPage.Keys; break;
+                case MenuCommand.Exit:
+                    if (Pause.Save())
+                    {
+                        Loading = true;
+                        Pause.Exit();
+                    }
+                    else notice = "Nie udało się zapisać. Spróbuj ponownie.";
+                    break;
                 case MenuCommand.Continue: Loading = Continue != null; Continue?.Invoke(); break;
                 case MenuCommand.FirstCourse: Start(Clean(DraftName)); break;
                 case MenuCommand.NewGame: Page = MenuPage.NewGame; break;
                 case MenuCommand.FreeDrive: Page = MenuPage.FreeDrive; break;
                 case MenuCommand.Companies: Page = MenuPage.Companies; break;
-                case MenuCommand.Settings: Settings?.Invoke(); break;
+                case MenuCommand.Settings: Page = MenuPage.Home; Settings?.Invoke(); break;
                 case MenuCommand.About: About?.Invoke(); break;
                 case MenuCommand.Quit: Quit?.Invoke(); break;
             }
@@ -140,7 +155,13 @@ namespace Game.UI.Skins.MainMenu
         /// <summary>Esc / pad B. False on the first page.</summary>
         public bool Back()
         {
-            if (Loading || Page == MenuPage.Home) return false;
+            if (Loading) return false;
+            if (Page == MenuPage.Home)
+            {
+                if (Pause == null) return false;
+                Run(MenuCommand.Resume);
+                return true;
+            }
             Page = MenuPage.Home;
             Error = "";
             return true;
