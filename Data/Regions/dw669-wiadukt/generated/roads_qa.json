@@ -974,7 +974,7 @@
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 1.14,
+   "axis_smoothing_dev_max_m": 1.22,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -984,13 +984,16 @@
    "lanes": [
     2
    ],
-   "length_m": 41.4,
-   "max_grade": 0.0418,
-   "overrides": [],
-   "profile_rms_vs_nmt_m": 0.041,
+   "length_m": 41.0,
+   "max_grade": 0.042,
+   "overrides": [
+    "dw669-wiadukt-offer-gate",
+    "dw669-wiadukt-offer-yard"
+   ],
+   "profile_rms_vs_nmt_m": 0.04,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -1847,16 +1850,19 @@
    "lanes": [
     2
    ],
-   "length_m": 52.9,
+   "length_m": 53.0,
    "max_grade": 0.0443,
-   "overrides": [],
+   "overrides": [
+    "dw669-wiadukt-gre-w1475280262-13534387321-13534387323"
+   ],
    "profile_rms_vs_nmt_m": 0.022,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.5
    ],
    "width_src": [
-    "PTB2022 §17 ust.1 standard"
+    "PTB2022 §17 ust.1 standard",
+    "authored_override:dw669-wiadukt-gre-w1475280262-13534387321-13534387323 (profile)"
    ]
   },
   {
@@ -1873,7 +1879,7 @@
    "length_m": 10.6,
    "max_grade": 0.0232,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.028,
+   "profile_rms_vs_nmt_m": 0.029,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.5
@@ -2367,7 +2373,7 @@
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.15,
+   "axis_smoothing_dev_max_m": 0.16,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -2378,12 +2384,14 @@
     2
    ],
    "length_m": 40.3,
-   "max_grade": 0.031,
-   "overrides": [],
-   "profile_rms_vs_nmt_m": 0.017,
+   "max_grade": 0.0301,
+   "overrides": [
+    "dw669-wiadukt-offer-w1486291636-702778994-703431402"
+   ],
+   "profile_rms_vs_nmt_m": 0.021,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -2402,7 +2410,10 @@
    ],
    "length_m": 58.2,
    "max_grade": 0.032,
-   "overrides": [],
+   "overrides": [
+    "dw669-wiadukt-offer-w1486291636-703431402-2292951686",
+    "dw669-wiadukt-offer-w220167930-2292951686-2292951691"
+   ],
    "profile_rms_vs_nmt_m": 0.022,
    "sidewalk_frac": 0.0,
    "width_m": [
@@ -2575,7 +2586,7 @@
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.17,
+   "axis_smoothing_dev_max_m": 0.18,
    "bridge_m": 0.0,
    "grade_limit": 0.11,
    "highway": [
@@ -2586,12 +2597,14 @@
     2
    ],
    "length_m": 142.9,
-   "max_grade": 0.0264,
-   "overrides": [],
+   "max_grade": 0.0265,
+   "overrides": [
+    "dw669-wiadukt-offer-w181492561-4219990267-6680659622"
+   ],
    "profile_rms_vs_nmt_m": 0.007,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
     "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
@@ -2609,12 +2622,14 @@
     2
    ],
    "length_m": 179.1,
-   "max_grade": 0.0252,
-   "overrides": [],
+   "max_grade": 0.0253,
+   "overrides": [
+    "dw669-wiadukt-offer-w181492561-6680659622-699708729"
+   ],
    "profile_rms_vs_nmt_m": 0.006,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
     "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
@@ -3219,6 +3234,29 @@
    ],
    "width_src": [
     "bdot10k (clamped 3.50-5.50)"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.35,
+   "bridge_m": 0.0,
+   "grade_limit": 0.12,
+   "highway": [
+    "service"
+   ],
+   "id": "c:w203161582:2131383316-2131383330",
+   "lanes": [
+    1
+   ],
+   "length_m": 20.7,
+   "max_grade": 0.0306,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.017,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    4.25
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.3 (>=3.50) + WORKING_VALUE"
    ]
   },
   {
@@ -4498,15 +4536,17 @@
     2
    ],
    "length_m": 241.1,
-   "max_grade": 0.0234,
-   "overrides": [],
-   "profile_rms_vs_nmt_m": 0.011,
+   "max_grade": 0.0233,
+   "overrides": [
+    "narrow-s25-dw669-wiadukt-11"
+   ],
+   "profile_rms_vs_nmt_m": 0.01,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+    "authored_override:narrow-s25-dw669-wiadukt-11"
    ]
   },
   {
@@ -4533,7 +4573,7 @@
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.71,
+   "axis_smoothing_dev_max_m": 0.76,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -4544,14 +4584,16 @@
     1,
     2
    ],
-   "length_m": 172.5,
+   "length_m": 172.4,
    "max_grade": 0.0196,
-   "overrides": [],
+   "overrides": [
+    "dw669-wiadukt-offer-w220167930-2292951704-905395965"
+   ],
    "profile_rms_vs_nmt_m": 0.006,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.25,
-    5.5
+    6.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard",
@@ -4571,7 +4613,9 @@
    ],
    "length_m": 12.1,
    "max_grade": 0.0116,
-   "overrides": [],
+   "overrides": [
+    "dw669-wiadukt-offer-w220167930-2292951691-905395968"
+   ],
    "profile_rms_vs_nmt_m": 0.006,
    "sidewalk_frac": 0.0,
    "width_m": [
@@ -4594,7 +4638,9 @@
    ],
    "length_m": 29.7,
    "max_grade": 0.0096,
-   "overrides": [],
+   "overrides": [
+    "dw669-wiadukt-offer-w220167930-905395968-2292951704"
+   ],
    "profile_rms_vs_nmt_m": 0.008,
    "sidewalk_frac": 0.0,
    "width_m": [
@@ -4720,7 +4766,7 @@
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 1.18,
+   "axis_smoothing_dev_max_m": 1.19,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -4779,7 +4825,9 @@
    ],
    "length_m": 175.6,
    "max_grade": 0.0364,
-   "overrides": [],
+   "overrides": [
+    "dw669-wiadukt-gre-w646816231-2314096652-2314096649"
+   ],
    "profile_rms_vs_nmt_m": 0.009,
    "sidewalk_frac": 0.0,
    "width_m": [
@@ -4787,7 +4835,8 @@
     6.0
    ],
    "width_src": [
-    "PTB2022 §17 ust.1 standard"
+    "PTB2022 §17 ust.1 standard",
+    "authored_override:dw669-wiadukt-gre-w646816231-2314096652-2314096649 (profile)"
    ]
   },
   {
@@ -8303,7 +8352,9 @@
    ],
    "length_m": 267.2,
    "max_grade": 0.0433,
-   "overrides": [],
+   "overrides": [
+    "dw669-wiadukt-offer-w627612317-5924604850-2768221230"
+   ],
    "profile_rms_vs_nmt_m": 0.01,
    "sidewalk_frac": 0.0,
    "width_m": [
@@ -8934,16 +8985,19 @@
    "lanes": [
     2
    ],
-   "length_m": 199.6,
-   "max_grade": 0.0235,
-   "overrides": [],
+   "length_m": 199.9,
+   "max_grade": 0.0229,
+   "overrides": [
+    "dw669-wiadukt-gre-w338366520-5865511544-6709956648"
+   ],
    "profile_rms_vs_nmt_m": 0.007,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.5
    ],
    "width_src": [
-    "PTB2022 §17 ust.1 standard"
+    "PTB2022 §17 ust.1 standard",
+    "authored_override:dw669-wiadukt-gre-w338366520-5865511544-6709956648 (profile)"
    ]
   },
   {
@@ -8970,7 +9024,7 @@
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.58,
+   "axis_smoothing_dev_max_m": 0.57,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -8980,16 +9034,18 @@
    "lanes": [
     2
    ],
-   "length_m": 58.6,
-   "max_grade": 0.0258,
-   "overrides": [],
-   "profile_rms_vs_nmt_m": 0.003,
+   "length_m": 59.0,
+   "max_grade": 0.0264,
+   "overrides": [
+    "dw669-wiadukt-gre-w338366520-6709956648-6864284042"
+   ],
+   "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.5
    ],
    "width_src": [
-    "PTB2022 §17 ust.1 standard"
+    "authored_override:dw669-wiadukt-gre-w338366520-6709956648-6864284042 (profile)"
    ]
   },
   {
@@ -9315,6 +9371,29 @@
    ]
   },
   {
+   "axis_smoothing_dev_max_m": 0.31,
+   "bridge_m": 0.0,
+   "grade_limit": 0.12,
+   "highway": [
+    "service"
+   ],
+   "id": "c:w349657621:2131383316-2131383368",
+   "lanes": [
+    1
+   ],
+   "length_m": 26.1,
+   "max_grade": 0.0555,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.009,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    4.25
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.3 (>=3.50) + WORKING_VALUE"
+   ]
+  },
+  {
    "axis_smoothing_dev_max_m": 0.09,
    "bridge_m": 0.0,
    "grade_limit": 0.11,
@@ -9384,7 +9463,7 @@
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.0,
+   "axis_smoothing_dev_max_m": 0.01,
    "bridge_m": 0.0,
    "grade_limit": 0.11,
    "highway": [
@@ -9395,9 +9474,9 @@
     2
    ],
    "length_m": 1.7,
-   "max_grade": 0.0053,
+   "max_grade": 0.0051,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.002,
+   "profile_rms_vs_nmt_m": 0.001,
    "sidewalk_frac": 0.0,
    "width_m": [
     6.5
@@ -10887,6 +10966,29 @@
    ]
   },
   {
+   "axis_smoothing_dev_max_m": 0.0,
+   "bridge_m": 0.0,
+   "grade_limit": 0.11,
+   "highway": [
+    "tertiary"
+   ],
+   "id": "c:w536419683:2131383368-2131383330",
+   "lanes": [
+    2
+   ],
+   "length_m": 26.2,
+   "max_grade": 0.06,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.01,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    7.5
+   ],
+   "width_src": [
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+   ]
+  },
+  {
    "axis_smoothing_dev_max_m": 1.11,
    "bridge_m": 0.0,
    "grade_limit": 0.11,
@@ -11543,11 +11645,13 @@
    ],
    "length_m": 115.3,
    "max_grade": 0.0189,
-   "overrides": [],
-   "profile_rms_vs_nmt_m": 0.006,
+   "overrides": [
+    "dw669-wiadukt-offer-w55798404-700912988-699708729"
+   ],
+   "profile_rms_vs_nmt_m": 0.007,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
     "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
@@ -11910,12 +12014,14 @@
     2
    ],
    "length_m": 22.5,
-   "max_grade": 0.0337,
-   "overrides": [],
-   "profile_rms_vs_nmt_m": 0.005,
+   "max_grade": 0.0323,
+   "overrides": [
+    "dw669-wiadukt-offer-w55801516-3245115914-6076046143"
+   ],
+   "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.5,
    "width_m": [
-    5.5
+    6.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -12474,7 +12580,7 @@
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.14,
+   "axis_smoothing_dev_max_m": 0.15,
    "bridge_m": 0.0,
    "grade_limit": 0.11,
    "highway": [
@@ -12484,13 +12590,15 @@
    "lanes": [
     2
    ],
-   "length_m": 54.6,
-   "max_grade": 0.0175,
-   "overrides": [],
-   "profile_rms_vs_nmt_m": 0.004,
+   "length_m": 54.7,
+   "max_grade": 0.0189,
+   "overrides": [
+    "dw669-wiadukt-offer-w55986487-702779000-702778994"
+   ],
+   "profile_rms_vs_nmt_m": 0.006,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.5
    ],
    "width_src": [
     "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
@@ -12508,12 +12616,14 @@
     2
    ],
    "length_m": 11.0,
-   "max_grade": 0.0063,
-   "overrides": [],
-   "profile_rms_vs_nmt_m": 0.007,
+   "max_grade": 0.0061,
+   "overrides": [
+    "dw669-wiadukt-offer-w55986487-702779002-702779000"
+   ],
+   "profile_rms_vs_nmt_m": 0.006,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.5
    ],
    "width_src": [
     "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
@@ -13180,7 +13290,7 @@
     2
    ],
    "length_m": 38.9,
-   "max_grade": 0.0063,
+   "max_grade": 0.0062,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.5,
@@ -14304,6 +14414,56 @@
    ]
   },
   {
+   "axis_smoothing_dev_max_m": 0.0,
+   "bridge_m": 0.0,
+   "grade_limit": 0.12,
+   "highway": [
+    "service"
+   ],
+   "id": "c:w646816246:6076046101-6076046145",
+   "lanes": [
+    1
+   ],
+   "length_m": 23.9,
+   "max_grade": 0.034,
+   "overrides": [
+    "dw669-wiadukt-offer-exit"
+   ],
+   "profile_rms_vs_nmt_m": 0.035,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.25
+   ],
+   "width_src": [
+    "bdot10k (clamped 3.50-5.50)"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.0,
+   "bridge_m": 0.0,
+   "grade_limit": 0.12,
+   "highway": [
+    "service"
+   ],
+   "id": "c:w646816248:6076046100-6076046101",
+   "lanes": [
+    1
+   ],
+   "length_m": 24.5,
+   "max_grade": 0.0452,
+   "overrides": [
+    "dw669-wiadukt-offer-approach"
+   ],
+   "profile_rms_vs_nmt_m": 0.008,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.25
+   ],
+   "width_src": [
+    "bdot10k (clamped 3.50-5.50)"
+   ]
+  },
+  {
    "axis_smoothing_dev_max_m": 1.06,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
@@ -14408,7 +14568,9 @@
    ],
    "length_m": 17.5,
    "max_grade": 0.0287,
-   "overrides": [],
+   "overrides": [
+    "dw669-wiadukt-offer-w665616297-2430623269-4219990267"
+   ],
    "profile_rms_vs_nmt_m": 0.009,
    "sidewalk_frac": 0.0,
    "width_m": [
@@ -14430,9 +14592,9 @@
     2
    ],
    "length_m": 7.1,
-   "max_grade": 0.0073,
+   "max_grade": 0.0069,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.006,
+   "profile_rms_vs_nmt_m": 0.007,
    "sidewalk_frac": 0.0,
    "width_m": [
     7.0
@@ -16497,7 +16659,7 @@
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 1.16,
+   "axis_smoothing_dev_max_m": 1.17,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -16507,13 +16669,13 @@
    "lanes": [
     2
    ],
-   "length_m": 69.6,
-   "max_grade": 0.0417,
+   "length_m": 69.5,
+   "max_grade": 0.0415,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.019,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.043
+    5.148
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -17154,7 +17316,7 @@
    "length_m": 9.8,
    "max_grade": 0.0155,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.006,
+   "profile_rms_vs_nmt_m": 0.007,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.75
@@ -17276,6 +17438,29 @@
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.0,
+   "bridge_m": 0.0,
+   "grade_limit": 0.12,
+   "highway": [
+    "primary"
+   ],
+   "id": "c:w785459843:6076046100-6076046145",
+   "lanes": [
+    2
+   ],
+   "length_m": 22.9,
+   "max_grade": 0.0239,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.011,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    8.5
+   ],
+   "width_src": [
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -18141,9 +18326,9 @@
     2
    ],
    "length_m": 7.1,
-   "max_grade": 0.0147,
+   "max_grade": 0.0146,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.004,
+   "profile_rms_vs_nmt_m": 0.005,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.5
@@ -18153,7 +18338,7 @@
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.0,
+   "axis_smoothing_dev_max_m": 0.01,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -18164,7 +18349,7 @@
     2
    ],
    "length_m": 3.7,
-   "max_grade": 0.0156,
+   "max_grade": 0.0153,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.0,
@@ -18383,7 +18568,7 @@
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.52,
+   "axis_smoothing_dev_max_m": 0.56,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -18393,13 +18578,15 @@
    "lanes": [
     2
    ],
-   "length_m": 238.9,
-   "max_grade": 0.0523,
-   "overrides": [],
+   "length_m": 238.6,
+   "max_grade": 0.0521,
+   "overrides": [
+    "dw669-wiadukt-offer-w967906969-6076046143-6076046101"
+   ],
    "profile_rms_vs_nmt_m": 0.007,
    "sidewalk_frac": 0.5,
    "width_m": [
-    5.5
+    6.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -19413,6 +19600,14 @@
   "j:n1932138197": [
    "corner 2-0: kerb line continued to the emerging lane edge (gate-type split)"
   ],
+  "j:n2131383330": [
+   "corner 2-0: kerb line continued to the emerging lane edge (gate-type split)"
+  ],
+  "j:n2131383368": [
+   "corner 0-1: no fillet fits (alpha 30 deg) -> sharp",
+   "corner 1-2: no fillet fits (alpha 150 deg) -> sharp",
+   "corner 1-2: kerb line continued to the emerging lane edge (gate-type split)"
+  ],
   "j:n2131383397": [
    "corner 0-1: kerb line continued to the emerging lane edge (gate-type split)"
   ],
@@ -19444,6 +19639,9 @@
   "j:n2374659907": [
    "corner 0-1: kerb chamfer 1:4 over 12.6 m (width step 3.16 m)"
   ],
+  "j:n2375813546": [
+   "corner 0-1: kerb line continued to the emerging lane edge (gate-type split)"
+  ],
   "j:n2377860398": [
    "boundary orientation CW (unexpected)"
   ],
@@ -19466,13 +19664,15 @@
    "corner 4-0: kerb chamfer 1:4 over 13.8 m (width step 3.44 m)"
   ],
   "j:n2502188346": [
-   "corner 3-4: no fillet fits (alpha 29 deg) -> sharp"
+   "corner 3-4: no fillet fits (alpha 29 deg) -> sharp",
+   "STOP 3215471503: UNVERIFIED approach (0 inbound matches)"
   ],
   "j:n258382848": [
    "corner 4-5: kerb chamfer 1:4 over 4.9 m (width step 1.21 m)"
   ],
   "j:n2895224313": [
-   "corner 1-2: arms touch (gap -4.23 m) -> no nose"
+   "corner 1-2: arms touch (gap -4.21 m) -> no nose",
+   "corner 1-2: kerb chamfer 1:4 over -0.5 m (width step 3.82 m)"
   ],
   "j:n3008642524": [
    "corner 0-1: no fillet fits (alpha 69 deg) -> sharp"
@@ -19498,6 +19698,9 @@
   ],
   "j:n5924583575": [
    "corner 2-0: kerb chamfer 1:4 over 11.9 m (width step 2.98 m)"
+  ],
+  "j:n6076046100": [
+   "corner 2-0: kerb chamfer 1:4 over 11.2 m (width step 3.85 m)"
   ],
   "j:n6405266746": [
    "corner 2-0: kerb line continued to the emerging lane edge (gate-type split)"
@@ -19539,10 +19742,10 @@
    "corner 0-1: no fillet fits (alpha 56 deg) -> sharp"
   ],
   "j:n8607385750": [
-   "corner 2-3: no fillet fits (alpha 90 deg) -> sharp"
+   "corner 2-3: no fillet fits (alpha 89 deg) -> sharp"
   ],
   "j:n8794995167": [
-   "corner 2-0: no fillet fits (alpha 88 deg) -> sharp",
+   "corner 2-0: no fillet fits (alpha 92 deg) -> sharp",
    "corner 2-0: kerb line continued to the emerging lane edge (gate-type split)"
   ],
   "j:n905395968": [
@@ -19559,7 +19762,7 @@
   "axis_smoothing_deviation_m": {
    "max": 6.945,
    "p50": 0.0,
-   "p95": 0.205
+   "p95": 0.206
   },
   "bridges": [
    {
@@ -19663,7 +19866,7 @@
     "span_m": 20.7
    }
   ],
-  "chains": 838,
+  "chains": 844,
   "clearance_by_class_m": {
    "A": 5.0,
    "D": 4.5,
@@ -19806,17 +20009,17 @@
   ],
   "crossings_snapped": 181,
   "decals": {
-   "gullies": 1949,
-   "oil": 526,
-   "patches": 1258,
+   "gullies": 1946,
+   "oil": 522,
+   "patches": 1269,
    "seal_cracks": {
-    "longitudinal": 714,
-    "transverse": 1499,
-    "tris": 30866
+    "longitudinal": 713,
+    "transverse": 1498,
+    "tris": 31048
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 1121449,
+  "footprint_nodes": 1123694,
   "fork_abreast": [
    {
     "beside": "c:w525178667:1919089957-1919090104",
@@ -20374,6 +20577,13 @@
     "to_hw": 5.5
    },
    {
+    "chain": "c:w220167927:905395965-2292951683",
+    "from_hw": 3.27,
+    "node": "n2292951704",
+    "taper_m": 15.0,
+    "to_hw": 3.25
+   },
+   {
     "chain": "c:w242872090:2185488174-2308447621",
     "from_hw": 3.25,
     "node": "n2308447621",
@@ -20486,13 +20696,6 @@
     "to_hw": 2.13
    },
    {
-    "chain": "c:w665616297:2430623269-4219990267",
-    "from_hw": 3.25,
-    "node": "n4219990267",
-    "taper_m": 10.5,
-    "to_hw": 3.0
-   },
-   {
     "chain": "c:w422260527:2314096649-4219990267",
     "from_hw": 3.25,
     "node": "n4219990267",
@@ -20547,6 +20750,27 @@
     "node": "n6076046100",
     "taper_m": 13.7,
     "to_hw": 3.75
+   },
+   {
+    "chain": "c:w646816248:6076046100-6076046101",
+    "from_hw": 4.75,
+    "node": "n6076046101",
+    "taper_m": 14.7,
+    "to_hw": 4.5
+   },
+   {
+    "chain": "c:w1363615465:12625969946-6076046143",
+    "from_hw": 4.0,
+    "node": "n6076046143",
+    "taper_m": 15.0,
+    "to_hw": 3.25
+   },
+   {
+    "chain": "c:w967906969:6076046143-6076046101",
+    "from_hw": 4.0,
+    "node": "n6076046143",
+    "taper_m": 15.0,
+    "to_hw": 3.25
    },
    {
     "chain": "c:w330617196:10296668350-618685400",
@@ -21560,11 +21784,11 @@
    "c:w318135587:3245115898-3245115892"
   ],
   "junction_patches": {
-   "delaunay": 42,
-   "polar": 350,
-   "repaired": 24
+   "delaunay": 41,
+   "polar": 354,
+   "repaired": 25
   },
-  "junctions": 416,
+  "junctions": 420,
   "junctions_earclip": [],
   "junctions_repaired": [
    "j:n12843240932",
@@ -21575,6 +21799,7 @@
    "j:n2377860423",
    "j:n2205040571",
    "j:n2423368077",
+   "j:n2895224313",
    "j:n2131383227",
    "j:n2377860398",
    "j:n6587364044",
@@ -21599,25 +21824,194 @@
    "carriageway width: BDOT10k clamped to PTB2022 §17 ranges, else class standard"
   ],
   "markings": {
-   "P-1 centre line": 53,
-   "P-1 lane line": 129,
-   "P-10 crossing": 133,
+   "P-1 centre line": 54,
+   "P-1 lane line": 130,
+   "P-10 crossing": 132,
    "P-10 crossing in junction": 90,
    "P-11 cycle crossing": 39,
    "P-11 cycle crossing in junction": 26,
-   "P-12": 3,
+   "P-12": 6,
    "P-13": 17,
    "P-14": 33,
    "P-4 double centre line": 9,
-   "P-8 arrow": 60,
-   "P-8 skipped (lane too narrow)": 13,
+   "P-8 arrow": 58,
+   "P-8 skipped (lane too narrow)": 15,
    "P-8 skipped (lanes continue)": 5,
    "P-8 skipped (off carriageway)": 66
   },
-  "markings_overlap_removed_tris": 5,
+  "markings_overlap_removed_tris": 4,
   "median_fills": [],
   "nmt_nodes_replaced_under_decks": 3219,
-  "overrides_applied": [],
+  "overrides_applied": [
+   {
+    "id": "dw669-wiadukt-magazyn-6076046100",
+    "targets": [
+     "n6076046100"
+    ]
+   },
+   {
+    "id": "dw669-wiadukt-magazyn-6076046101",
+    "targets": [
+     "n6076046101"
+    ]
+   },
+   {
+    "id": "dw669-wiadukt-magazyn-6076046145",
+    "targets": [
+     "n6076046145"
+    ]
+   },
+   {
+    "id": "dw669-wiadukt-offer-w1486291636-702778994-703431402",
+    "targets": [
+     "w1486291636:702778994-703431402"
+    ]
+   },
+   {
+    "id": "dw669-wiadukt-offer-w1486291636-703431402-2292951686",
+    "targets": [
+     "w1486291636:703431402-2292951686"
+    ]
+   },
+   {
+    "id": "dw669-wiadukt-offer-w181492561-4219990267-6680659622",
+    "targets": [
+     "w181492561:4219990267-6680659622"
+    ]
+   },
+   {
+    "id": "dw669-wiadukt-offer-w181492561-6680659622-699708729",
+    "targets": [
+     "w181492561:6680659622-699708729"
+    ]
+   },
+   {
+    "id": "dw669-wiadukt-offer-w220167930-2292951686-2292951691",
+    "targets": [
+     "w220167930:2292951686-2292951691"
+    ]
+   },
+   {
+    "id": "dw669-wiadukt-offer-w220167930-2292951691-905395968",
+    "targets": [
+     "w220167930:2292951691-905395968"
+    ]
+   },
+   {
+    "id": "dw669-wiadukt-offer-w220167930-2292951704-905395965",
+    "targets": [
+     "w220167930:2292951704-905395965"
+    ]
+   },
+   {
+    "id": "dw669-wiadukt-offer-w220167930-905395968-2292951704",
+    "targets": [
+     "w220167930:905395968-2292951704"
+    ]
+   },
+   {
+    "id": "dw669-wiadukt-offer-w55798404-700912988-699708729",
+    "targets": [
+     "w55798404:700912988-699708729"
+    ]
+   },
+   {
+    "id": "dw669-wiadukt-offer-w55801516-3245115914-6076046143",
+    "targets": [
+     "w55801516:3245115914-6076046143"
+    ]
+   },
+   {
+    "id": "dw669-wiadukt-offer-w55986487-700912988-702779002",
+    "targets": [
+     "w55986487:700912988-702779002"
+    ]
+   },
+   {
+    "id": "dw669-wiadukt-offer-w55986487-702779000-702778994",
+    "targets": [
+     "w55986487:702779000-702778994"
+    ]
+   },
+   {
+    "id": "dw669-wiadukt-offer-w55986487-702779002-702779000",
+    "targets": [
+     "w55986487:702779002-702779000"
+    ]
+   },
+   {
+    "id": "dw669-wiadukt-offer-w627612317-5924604850-2768221230",
+    "targets": [
+     "w627612317:5924604850-2768221230"
+    ]
+   },
+   {
+    "id": "dw669-wiadukt-offer-w665616297-2430623269-4219990267",
+    "targets": [
+     "w665616297:2430623269-4219990267"
+    ]
+   },
+   {
+    "id": "dw669-wiadukt-offer-w967906969-6076046143-6076046101",
+    "targets": [
+     "w967906969:6076046143-6076046101"
+    ]
+   },
+   {
+    "id": "dw669-wiadukt-offer-gate",
+    "targets": [
+     "w1363615465:12625969946-6076046143"
+    ]
+   },
+   {
+    "id": "dw669-wiadukt-offer-yard",
+    "targets": [
+     "w646816239:2375813546-12625969946"
+    ]
+   },
+   {
+    "id": "dw669-wiadukt-offer-approach",
+    "targets": [
+     "w646816248:6076046100-6076046101"
+    ]
+   },
+   {
+    "id": "dw669-wiadukt-offer-exit",
+    "targets": [
+     "w646816246:6076046101-6076046145"
+    ]
+   },
+   {
+    "id": "narrow-s25-dw669-wiadukt-11",
+    "targets": [
+     "w217593798:718888901-718888891"
+    ]
+   },
+   {
+    "id": "dw669-wiadukt-gre-w338366520-6709956648-6864284042",
+    "targets": [
+     "w338366520:6709956648-6864284042"
+    ]
+   },
+   {
+    "id": "dw669-wiadukt-gre-w1475280262-13534387321-13534387323",
+    "targets": [
+     "w1475280262:13534387321-13534387323"
+    ]
+   },
+   {
+    "id": "dw669-wiadukt-gre-w646816231-2314096652-2314096649",
+    "targets": [
+     "w646816231:2314096652-2314096649"
+    ]
+   },
+   {
+    "id": "dw669-wiadukt-gre-w338366520-5865511544-6709956648",
+    "targets": [
+     "w338366520:5865511544-6709956648"
+    ]
+   }
+  ],
   "overrides_stale": [],
   "paint_clear_tris": {},
   "paint_erased_in_zones_tris": 0,
@@ -21642,6 +22036,30 @@
     "width_seam": 4.388
    },
    {
+    "axis_offset_m": 0.046,
+    "chain": "c:w1373868791:2367137090-2262542318",
+    "end": "a",
+    "in_tile_m": 10.0,
+    "length_m": 20.0,
+    "neighbour": "bialystok-bema",
+    "step_m": 0.046,
+    "width_other": 15.5,
+    "width_own": 15.5,
+    "width_seam": 15.5
+   },
+   {
+    "axis_offset_m": 0.008,
+    "chain": "c:w1462657061:6777057206-2212140938",
+    "end": "a",
+    "in_tile_m": 10.0,
+    "length_m": 20.0,
+    "neighbour": "bialystok-bema",
+    "step_m": 0.008,
+    "width_other": 5.5,
+    "width_own": 5.5,
+    "width_seam": 5.5
+   },
+   {
     "chain": "c:w1472755371:2377860451-2370286274",
     "end": "a",
     "in_tile_m": 12.5,
@@ -21653,6 +22071,18 @@
     "width_seam": 8.25
    },
    {
+    "axis_offset_m": 0.188,
+    "chain": "c:w1475280265:13534387330-13534387332",
+    "end": "a",
+    "in_tile_m": 10.0,
+    "length_m": 20.0,
+    "neighbour": "bialystok-bema",
+    "step_m": 0.188,
+    "width_other": 5.5,
+    "width_own": 5.5,
+    "width_seam": 5.5
+   },
+   {
     "chain": "c:w181492567:1919089957-1919090104",
     "end": "a",
     "in_tile_m": 3.07,
@@ -21662,6 +22092,29 @@
     "width_other": 4.25,
     "width_own": 5.75,
     "width_seam": 5.0
+   },
+   {
+    "chain": "c:w182849940:2708003873-1932138197",
+    "end": "a",
+    "in_tile_m": 10.0,
+    "length_m": 20.0,
+    "neighbour": "bialystok-bema",
+    "step_m": 0.125,
+    "width_other": 5.25,
+    "width_own": 5.5,
+    "width_seam": 5.375
+   },
+   {
+    "axis_offset_m": 0.018,
+    "chain": "c:w182849941:1932138197-3867825075",
+    "end": "a",
+    "in_tile_m": 3.38,
+    "length_m": 6.76,
+    "neighbour": "bialystok-bema",
+    "step_m": 0.018,
+    "width_other": 9.75,
+    "width_own": 9.75,
+    "width_seam": 9.75
    },
    {
     "axis_offset_m": 0.25,
@@ -21706,6 +22159,42 @@
     "in_tile_m": 12.42,
     "length_m": 24.85,
     "neighbour": "dw678-01",
+    "step_m": 0.25,
+    "width_other": 5.5,
+    "width_own": 5.5,
+    "width_seam": 5.5
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w220329056:2294610377-2294610377",
+    "end": "b",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "bialystok-bema",
+    "step_m": 0.25,
+    "width_other": 5.5,
+    "width_own": 5.5,
+    "width_seam": 5.5
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w220329056:2294610377-2294610377",
+    "end": "a",
+    "in_tile_m": 8.96,
+    "length_m": 17.92,
+    "neighbour": "bialystok-bema",
+    "step_m": 0.25,
+    "width_other": 5.5,
+    "width_own": 5.5,
+    "width_seam": 5.5
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w228067295:2367137100-3660642929",
+    "end": "a",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "bialystok-bema",
     "step_m": 0.25,
     "width_other": 5.5,
     "width_own": 5.5,
@@ -21769,6 +22258,18 @@
    },
    {
     "axis_offset_m": 0.25,
+    "chain": "c:w355151588:1932138206-8794995167",
+    "end": "a",
+    "in_tile_m": 1.73,
+    "length_m": 3.47,
+    "neighbour": "bialystok-bema",
+    "step_m": 0.25,
+    "width_other": 6.5,
+    "width_own": 6.5,
+    "width_seam": 6.5
+   },
+   {
+    "axis_offset_m": 0.25,
     "chain": "c:w438422450:7856808617-4408194642",
     "end": "a",
     "in_tile_m": 0.03,
@@ -21817,6 +22318,30 @@
    },
    {
     "axis_offset_m": 0.25,
+    "chain": "c:w57110357:8607385755-3133457261",
+    "end": "a",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "bialystok-bema",
+    "step_m": 0.25,
+    "width_other": 6.5,
+    "width_own": 6.5,
+    "width_seam": 6.5
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w665678895:2639085744-2895224313",
+    "end": "a",
+    "in_tile_m": 7.13,
+    "length_m": 14.26,
+    "neighbour": "bialystok-bema",
+    "step_m": 0.25,
+    "width_other": 7.0,
+    "width_own": 7.0,
+    "width_seam": 7.0
+   },
+   {
+    "axis_offset_m": 0.25,
     "chain": "c:w667842763:5937684365-2377860445",
     "end": "a",
     "in_tile_m": 12.5,
@@ -21826,27 +22351,63 @@
     "width_other": 7.5,
     "width_own": 7.5,
     "width_seam": 7.5
+   },
+   {
+    "axis_offset_m": 0.125,
+    "chain": "c:w779078909:3867825075-2895224313",
+    "end": "a",
+    "in_tile_m": 9.77,
+    "length_m": 19.55,
+    "neighbour": "bialystok-bema",
+    "step_m": 0.625,
+    "width_other": 4.75,
+    "width_own": 5.75,
+    "width_seam": 5.25
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w927797813:8607385750-8607385749",
+    "end": "a",
+    "in_tile_m": 7.12,
+    "length_m": 14.24,
+    "neighbour": "bialystok-bema",
+    "step_m": 0.25,
+    "width_other": 5.5,
+    "width_own": 5.5,
+    "width_seam": 5.5
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w927797815:8607385750-8607385752",
+    "end": "a",
+    "in_tile_m": 3.72,
+    "length_m": 7.44,
+    "neighbour": "bialystok-bema",
+    "step_m": 0.25,
+    "width_other": 5.5,
+    "width_own": 5.5,
+    "width_seam": 5.5
    }
   ],
   "sides_on_carriageway_culled": {
-   "kerb_tris": 6297,
-   "parts": 888,
-   "side_tris": 1021
+   "kerb_tris": 6273,
+   "parts": 886,
+   "side_tris": 1027
   },
   "signalised_junctions": 12,
   "through_lines": {
    "crossing_pairs_skipped": 152,
-   "junctions": 60,
+   "junctions": 62,
    "lines": {
     "P-4": 6,
-    "lane": 91
+    "lane": 93
    },
-   "pairs": 421,
+   "pairs": 425,
    "unmatched": 46
   },
   "verge_strips": {
    "chunks": 58,
-   "tris": 128051
+   "tris": 134119
   },
   "walled_ramps": [
    {

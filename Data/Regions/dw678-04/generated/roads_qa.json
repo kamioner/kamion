@@ -3066,6 +3066,29 @@
    ]
   },
   {
+   "axis_smoothing_dev_max_m": 0.31,
+   "bridge_m": 0.0,
+   "grade_limit": 0.12,
+   "highway": [
+    "service"
+   ],
+   "id": "c:w624110221:5893250497-5893250495",
+   "lanes": [
+    1
+   ],
+   "length_m": 21.9,
+   "max_grade": 0.042,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.01,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    4.25
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.3 (>=3.50) + WORKING_VALUE"
+   ]
+  },
+  {
    "axis_smoothing_dev_max_m": 0.54,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
@@ -3441,6 +3464,14 @@
   "j:n5893213420": [
    "corner 1-2: arms touch (gap -3.85 m) -> no nose",
    "corner 0-1: kerb chamfer 1:4 over 6.3 m (width step 1.57 m)"
+  ],
+  "j:n5893250495": [
+   "corner 0-1: no fillet fits (alpha 31 deg) -> sharp",
+   "corner 1-2: no fillet fits (alpha 148 deg) -> sharp",
+   "corner 1-2: kerb line continued to the emerging lane edge (gate-type split)"
+  ],
+  "j:n5893250497": [
+   "corner 2-0: kerb line continued to the emerging lane edge (gate-type split)"
   ]
  },
  "region": "dw678-04",
@@ -3450,7 +3481,7 @@
   "axis_smoothing_deviation_m": {
    "max": 1.197,
    "p50": 0.0,
-   "p95": 0.02
+   "p95": 0.021
   },
   "bridges": [
    {
@@ -3461,7 +3492,7 @@
     "span_m": 8.5
    }
   ],
-  "chains": 149,
+  "chains": 150,
   "clearance_by_class_m": {
    "A": 5.0,
    "D": 4.5,
@@ -3485,16 +3516,16 @@
   "crossings_snapped": 5,
   "decals": {
    "gullies": 948,
-   "oil": 85,
+   "oil": 84,
    "patches": 447,
    "seal_cracks": {
-    "longitudinal": 262,
-    "transverse": 557,
-    "tris": 10840
+    "longitudinal": 260,
+    "transverse": 555,
+    "tris": 10796
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 409340,
+  "footprint_nodes": 409353,
   "fork_abreast": [
    {
     "beside": "c:w196969698:5893213420-5893250495",
@@ -3541,17 +3572,6 @@
   "gores": {
    "gores": [
     {
-     "area_m2": 5.2,
-     "built": true,
-     "hatch": false,
-     "note": "",
-     "why": "merge",
-     "xy": [
-      701.7,
-      -550.0
-     ]
-    },
-    {
      "area_m2": 20.9,
      "built": true,
      "hatch": false,
@@ -3563,27 +3583,23 @@
      ]
     },
     {
-     "area_m2": 2.4,
+     "area_m2": 1.6,
      "built": true,
      "hatch": false,
      "note": "",
      "why": "sliver",
      "xy": [
-      709.7,
-      -544.2
+      700.6,
+      -550.3
      ]
     }
    ],
    "islands": [],
-   "kerb_dropped_m": 41.0,
+   "kerb_dropped_m": 31.5,
    "kerb_tris_in_fill": 0,
    "paved": {
-    "merge": {
-     "area_m2": 5.2,
-     "count": 1
-    },
     "sliver": {
-     "area_m2": 23.3,
+     "area_m2": 22.5,
      "count": 2
     }
    },
@@ -3599,14 +3615,13 @@
   "grade_over_limit": [],
   "junction_patches": {
    "delaunay": 3,
-   "polar": 66,
-   "repaired": 3
+   "polar": 68,
+   "repaired": 2
   },
-  "junctions": 72,
+  "junctions": 73,
   "junctions_earclip": [],
   "junctions_repaired": [
    "j:n5893213420",
-   "j:n5893250495",
    "j:n7589434406"
   ],
   "low_confidence": [
@@ -3620,7 +3635,7 @@
    "P-1 lane line": 6,
    "P-10 crossing": 2,
    "P-10 crossing in junction": 1,
-   "P-8 arrow": 2
+   "P-8 skipped (off carriageway)": 2
   },
   "markings_overlap_removed_tris": 0,
   "median_fills": [],
@@ -3686,9 +3701,9 @@
    }
   ],
   "sides_on_carriageway_culled": {
-   "kerb_tris": 288,
-   "parts": 52,
-   "side_tris": 34
+   "kerb_tris": 191,
+   "parts": 55,
+   "side_tris": 56
   },
   "signalised_junctions": 0,
   "through_lines": {
@@ -3702,7 +3717,7 @@
   },
   "verge_strips": {
    "chunks": 43,
-   "tris": 40599
+   "tris": 40573
   },
   "walled_ramps": []
  }

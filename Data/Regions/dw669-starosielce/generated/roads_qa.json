@@ -80,16 +80,18 @@
    "lanes": [
     2
    ],
-   "length_m": 56.2,
-   "max_grade": 0.0243,
-   "overrides": [],
+   "length_m": 56.3,
+   "max_grade": 0.0244,
+   "overrides": [
+    "dw669-starosielce-gre-w1092596613-10006297089-10006297090"
+   ],
    "profile_rms_vs_nmt_m": 0.017,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.5
    ],
    "width_src": [
-    "PTB2022 §17 ust.1 standard"
+    "authored_override:dw669-starosielce-gre-w1092596613-10006297089-10006297090 (profile)"
    ]
   },
   {
@@ -311,15 +313,18 @@
     2
    ],
    "length_m": 18.3,
-   "max_grade": 0.0148,
-   "overrides": [],
+   "max_grade": 0.0152,
+   "overrides": [
+    "dw669-starosielce-gre-w894023920-8309359636-8309359638"
+   ],
    "profile_rms_vs_nmt_m": 0.024,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.5
    ],
    "width_src": [
-    "PTB2022 §17 ust.1 standard"
+    "PTB2022 §17 ust.1 standard",
+    "authored_override:dw669-starosielce-gre-w894023920-8309359636-8309359638 (profile)"
    ]
   },
   {
@@ -1398,14 +1403,16 @@
    ],
    "length_m": 77.1,
    "max_grade": 0.0192,
-   "overrides": [],
+   "overrides": [
+    "dw669-starosielce-gre-w1302266048-12061154858-12061154859"
+   ],
    "profile_rms_vs_nmt_m": 0.013,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.5
    ],
    "width_src": [
-    "PTB2022 §17 ust.1 standard"
+    "authored_override:dw669-starosielce-gre-w1302266048-12061154858-12061154859 (profile)"
    ]
   },
   {
@@ -1633,6 +1640,29 @@
    "sidewalk_frac": 0.0,
    "width_m": [
     5.25
+   ],
+   "width_src": [
+    "bdot10k (clamped 3.50-5.50)"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.29,
+   "bridge_m": 0.0,
+   "grade_limit": 0.12,
+   "highway": [
+    "service"
+   ],
+   "id": "c:w1348408843:2232514093-2232514113",
+   "lanes": [
+    1
+   ],
+   "length_m": 24.5,
+   "max_grade": 0.0405,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.012,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    4.25
    ],
    "width_src": [
     "bdot10k (clamped 3.50-5.50)"
@@ -2072,16 +2102,18 @@
    "lanes": [
     2
    ],
-   "length_m": 32.1,
+   "length_m": 32.2,
    "max_grade": 0.0172,
-   "overrides": [],
-   "profile_rms_vs_nmt_m": 0.011,
+   "overrides": [
+    "dw669-starosielce-gre-w1465207193-13438762195-13438762193"
+   ],
+   "profile_rms_vs_nmt_m": 0.013,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.5
    ],
    "width_src": [
-    "PTB2022 §17 ust.1 standard"
+    "authored_override:dw669-starosielce-gre-w1465207193-13438762195-13438762193 (profile)"
    ]
   },
   {
@@ -2555,16 +2587,18 @@
    "lanes": [
     2
    ],
-   "length_m": 46.4,
-   "max_grade": 0.0213,
-   "overrides": [],
+   "length_m": 46.9,
+   "max_grade": 0.0214,
+   "overrides": [
+    "dw669-starosielce-gre-w1466588504-13451308330-13451308324"
+   ],
    "profile_rms_vs_nmt_m": 0.007,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.5
    ],
    "width_src": [
-    "PTB2022 §17 ust.1 standard"
+    "authored_override:dw669-starosielce-gre-w1466588504-13451308330-13451308324 (profile)"
    ]
   },
   {
@@ -2926,16 +2960,18 @@
    "lanes": [
     2
    ],
-   "length_m": 56.3,
-   "max_grade": 0.0134,
-   "overrides": [],
+   "length_m": 56.4,
+   "max_grade": 0.0145,
+   "overrides": [
+    "dw669-starosielce-gre-w1475307339-13534554867-13543199576"
+   ],
    "profile_rms_vs_nmt_m": 0.024,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.5
    ],
    "width_src": [
-    "PTB2022 §17 ust.1 standard"
+    "authored_override:dw669-starosielce-gre-w1475307339-13534554867-13543199576 (profile)"
    ]
   },
   {
@@ -2995,20 +3031,23 @@
    "lanes": [
     2
    ],
-   "length_m": 51.1,
+   "length_m": 51.2,
    "max_grade": 0.0368,
-   "overrides": [],
+   "overrides": [
+    "dw669-starosielce-gre-w1478776613-13566305917-13566305916"
+   ],
    "profile_rms_vs_nmt_m": 0.02,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.5
    ],
    "width_src": [
-    "PTB2022 §17 ust.1 standard"
+    "PTB2022 §17 ust.1 standard",
+    "authored_override:dw669-starosielce-gre-w1478776613-13566305917-13566305916 (profile)"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.15,
+   "axis_smoothing_dev_max_m": 0.14,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -3018,16 +3057,19 @@
    "lanes": [
     2
    ],
-   "length_m": 41.4,
-   "max_grade": 0.0306,
-   "overrides": [],
-   "profile_rms_vs_nmt_m": 0.019,
+   "length_m": 41.5,
+   "max_grade": 0.0305,
+   "overrides": [
+    "dw669-starosielce-gre-w1478776616-13566305922-13566305925"
+   ],
+   "profile_rms_vs_nmt_m": 0.022,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.5
    ],
    "width_src": [
-    "PTB2022 §17 ust.1 standard"
+    "PTB2022 §17 ust.1 standard",
+    "authored_override:dw669-starosielce-gre-w1478776616-13566305922-13566305925 (profile)"
    ]
   },
   {
@@ -6903,14 +6945,17 @@
    ],
    "length_m": 219.9,
    "max_grade": 0.0907,
-   "overrides": [],
+   "overrides": [
+    "dw669-starosielce-gre-w221018992-2300715965-2300715957"
+   ],
    "profile_rms_vs_nmt_m": 0.021,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.5
    ],
    "width_src": [
-    "PTB2022 §17 ust.1 standard"
+    "PTB2022 §17 ust.1 standard",
+    "authored_override:dw669-starosielce-gre-w221018992-2300715965-2300715957 (profile)"
    ]
   },
   {
@@ -7689,7 +7734,9 @@
    ],
    "length_m": 226.3,
    "max_grade": 0.0354,
-   "overrides": [],
+   "overrides": [
+    "dw669-starosielce-offer-w626486940-3245142142-2370286280"
+   ],
    "profile_rms_vs_nmt_m": 2.251,
    "sidewalk_frac": 1.0,
    "width_m": [
@@ -11909,15 +11956,17 @@
     2
    ],
    "length_m": 102.4,
-   "max_grade": 0.0095,
-   "overrides": [],
-   "profile_rms_vs_nmt_m": 0.003,
+   "max_grade": 0.0082,
+   "overrides": [
+    "dw669-starosielce-gre-w286480502-469056956-6225988748"
+   ],
+   "profile_rms_vs_nmt_m": 0.005,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.5
    ],
    "width_src": [
-    "PTB2022 §17 ust.1 standard"
+    "authored_override:dw669-starosielce-gre-w286480502-469056956-6225988748 (profile)"
    ]
   },
   {
@@ -12656,7 +12705,7 @@
    "length_m": 486.7,
    "max_grade": 0.0455,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 1.77,
+   "profile_rms_vs_nmt_m": 1.771,
    "sidewalk_frac": 0.0,
    "width_m": [
     8.0,
@@ -17433,15 +17482,17 @@
     2
    ],
    "length_m": 116.2,
-   "max_grade": 0.0475,
-   "overrides": [],
+   "max_grade": 0.0474,
+   "overrides": [
+    "dw669-starosielce-gre-w39743482-476473116-6413938702"
+   ],
    "profile_rms_vs_nmt_m": 0.035,
    "sidewalk_frac": 0.0,
    "width_m": [
     6.0
    ],
    "width_src": [
-    "PTB2022 §17 ust.1 standard"
+    "authored_override:dw669-starosielce-gre-w39743482-476473116-6413938702 (profile)"
    ]
   },
   {
@@ -18909,9 +18960,9 @@
     1
    ],
    "length_m": 255.4,
-   "max_grade": 0.1405,
+   "max_grade": 0.14,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 4.45,
+   "profile_rms_vs_nmt_m": 4.437,
    "sidewalk_frac": 0.5,
    "width_m": [
     5.75
@@ -18967,7 +19018,7 @@
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 4.75,
+   "axis_smoothing_dev_max_m": 3.38,
    "bridge_m": 0.0,
    "grade_limit": 0.07,
    "highway": [
@@ -18977,11 +19028,11 @@
    "lanes": [
     1
    ],
-   "length_m": 204.3,
-   "max_grade": 0.0754,
+   "length_m": 204.2,
+   "max_grade": 0.075,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.078,
-   "sidewalk_frac": 0.5,
+   "profile_rms_vs_nmt_m": 0.074,
+   "sidewalk_frac": 0.0,
    "width_m": [
     4.5
    ],
@@ -20722,6 +20773,29 @@
    ]
   },
   {
+   "axis_smoothing_dev_max_m": 1.75,
+   "bridge_m": 0.0,
+   "grade_limit": 0.07,
+   "highway": [
+    "primary_link"
+   ],
+   "id": "c:w665678064:6760759962-6621112653",
+   "lanes": [
+    1
+   ],
+   "length_m": 18.4,
+   "max_grade": 0.065,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.052,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    4.75
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.3 (>=3.50) + WORKING_VALUE"
+   ]
+  },
+  {
    "axis_smoothing_dev_max_m": 0.75,
    "bridge_m": 0.0,
    "grade_limit": 0.11,
@@ -21343,6 +21417,29 @@
    ]
   },
   {
+   "axis_smoothing_dev_max_m": 0.22,
+   "bridge_m": 0.0,
+   "grade_limit": 0.12,
+   "highway": [
+    "service"
+   ],
+   "id": "c:w704963118:6760759963-6621112653",
+   "lanes": [
+    1
+   ],
+   "length_m": 10.2,
+   "max_grade": 0.0605,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.029,
+   "sidewalk_frac": 0.5,
+   "width_m": [
+    4.25
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.3 (>=3.50) + WORKING_VALUE"
+   ]
+  },
+  {
    "axis_smoothing_dev_max_m": 1.82,
    "bridge_m": 0.0,
    "grade_limit": 0.07,
@@ -21687,6 +21784,29 @@
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 2.35,
+   "bridge_m": 0.0,
+   "grade_limit": 0.12,
+   "highway": [
+    "service"
+   ],
+   "id": "c:w720375908:6760759962-6760759963",
+   "lanes": [
+    1
+   ],
+   "length_m": 12.5,
+   "max_grade": 0.0411,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.013,
+   "sidewalk_frac": 0.5,
+   "width_m": [
+    4.25
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.3 (>=3.50) + WORKING_VALUE"
    ]
   },
   {
@@ -22764,6 +22884,10 @@
   "j:n2211986086": [
    "corner 2-3: kerb line continued to the emerging lane edge (gate-type split)"
   ],
+  "j:n2232499946": [
+   "STOP 6772383832: UNVERIFIED approach (0 inbound matches)",
+   "STOP 6772383833: UNVERIFIED approach (0 inbound matches)"
+  ],
   "j:n2232513955": [
    "corner 2-3: no fillet fits (alpha 85 deg) -> sharp"
   ],
@@ -22820,6 +22944,10 @@
   "j:n2503273249": [
    "corner 2-3: kerb line continued to the emerging lane edge (gate-type split)"
   ],
+  "j:n2628775718": [
+   "STOP 6772383830: UNVERIFIED approach (0 inbound matches)",
+   "STOP 6772383831: UNVERIFIED approach (0 inbound matches)"
+  ],
   "j:n2628800047": [
    "corner 2-0: no fillet fits (alpha 92 deg) -> sharp",
    "corner 2-0: kerb line continued to the emerging lane edge (gate-type split)"
@@ -22835,6 +22963,9 @@
   ],
   "j:n2902748076": [
    "corner 2-0: kerb line continued to the emerging lane edge (gate-type split)"
+  ],
+  "j:n442731755": [
+   "STOP 6041535229: UNVERIFIED approach (0 inbound matches)"
   ],
   "j:n444964358": [
    "corner 2-3: no fillet fits (alpha 89 deg) -> sharp"
@@ -22896,8 +23027,15 @@
   "j:n6413938706": [
    "corner 0-1: kerb line continued to the emerging lane edge (gate-type split)"
   ],
+  "j:n6621112653": [
+   "corner 0-1: no fillet fits (alpha 59 deg) -> sharp"
+  ],
   "j:n6753867963": [
    "corner 0-1: kerb line continued to the emerging lane edge (gate-type split)"
+  ],
+  "j:n6760759962": [
+   "corner 1-2: no fillet fits (alpha 25 deg) -> sharp",
+   "corner 2-0: kerb chamfer 1:4 over 9.4 m (width step 2.36 m)"
   ]
  },
  "region": "dw669-starosielce",
@@ -22907,7 +23045,7 @@
   "axis_smoothing_deviation_m": {
    "max": 4.75,
    "p50": 0.0,
-   "p95": 0.355
+   "p95": 0.359
   },
   "bridges": [
    {
@@ -22976,7 +23114,7 @@
     "span_m": 15.9
    }
   ],
-  "chains": 983,
+  "chains": 987,
   "clearance_by_class_m": {
    "A": 5.0,
    "D": 4.5,
@@ -23184,6 +23322,7 @@
    11786729353,
    11786766591,
    11786766592,
+   3867825144,
    13698514958,
    13698514931,
    13698514928,
@@ -23195,17 +23334,17 @@
   ],
   "crossings_snapped": 301,
   "decals": {
-   "gullies": 2132,
-   "oil": 742,
-   "patches": 1520,
+   "gullies": 2133,
+   "oil": 752,
+   "patches": 1506,
    "seal_cracks": {
-    "longitudinal": 804,
+    "longitudinal": 802,
     "transverse": 1713,
-    "tris": 34038
+    "tris": 33890
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 1339882,
+  "footprint_nodes": 1339684,
   "fork_abreast": [
    {
     "alongside_run_m": 31.5,
@@ -23264,12 +23403,12 @@
     "to_m": 18.5
    },
    {
-    "alongside_run_m": 16.0,
+    "alongside_run_m": 17.5,
     "beside": "c:w318134432:3245093822-2284375187",
     "chain": "c:w529031337:5376277532-5376257111",
     "node": "n3245142142",
     "shift_max_m": 0.0,
-    "to_m": 16.5
+    "to_m": 18.0
    },
    {
     "alongside_run_m": 29.5,
@@ -23492,14 +23631,25 @@
     "taper_m": 78.8
    },
    {
+    "chain": "c:w318134432:3245093822-2284375187",
+    "hold_m": 40.0,
+    "lanes": [
+     3.0,
+     0.0
+    ],
+    "node": "n3245142142",
+    "shift_m": 1.12,
+    "taper_m": 40.0
+   },
+   {
     "chain": "c:w529031337:5376277532-5376257111",
     "hold_m": 40.0,
     "lanes": [
-     -4.37
+     -3.0
     ],
     "node": "n3245142142",
-    "shift_m": -4.75,
-    "taper_m": 95.0
+    "shift_m": -3.38,
+    "taper_m": 67.5
    },
    {
     "chain": "c:w706153505:5904500717-5376277526",
@@ -23955,8 +24105,8 @@
     "chain": "c:w228641542:2370286280-6539681499",
     "from_hw": 5.12,
     "node": "n3245142142",
-    "taper_m": 22.5,
-    "to_hw": 4.0
+    "taper_m": 15.0,
+    "to_hw": 4.75
    },
    {
     "chain": "c:w37747988:7852319200-442712768",
@@ -24189,14 +24339,14 @@
      ]
     },
     {
-     "area_m2": 45.6,
+     "area_m2": 45.8,
      "built": true,
      "hatch": false,
      "note": "",
      "why": "merge",
      "xy": [
-      378.2,
-      -874.6
+      377.5,
+      -872.7
      ]
     },
     {
@@ -24343,6 +24493,17 @@
      ]
     },
     {
+     "area_m2": 5.4,
+     "built": true,
+     "hatch": false,
+     "note": "",
+     "why": "sliver",
+     "xy": [
+      150.8,
+      -679.9
+     ]
+    },
+    {
      "area_m2": 4.5,
      "built": true,
      "hatch": false,
@@ -24432,7 +24593,7 @@
     }
    ],
    "islands": [],
-   "kerb_dropped_m": 613.5,
+   "kerb_dropped_m": 628.0,
    "kerb_tris_in_fill": 0,
    "paved": {
     "hole": {
@@ -24440,12 +24601,12 @@
      "count": 1
     },
     "merge": {
-     "area_m2": 319.6,
+     "area_m2": 319.8,
      "count": 8
     },
     "sliver": {
-     "area_m2": 152.1,
-     "count": 17
+     "area_m2": 157.5,
+     "count": 18
     }
    },
    "rejected": [
@@ -24470,23 +24631,33 @@
      ]
     },
     {
-     "area_m2": 200.2,
+     "area_m2": 193.5,
      "reason": "carriageways at different heights",
-     "step_m": 4.25,
+     "step_m": 3.96,
      "why": "merge",
      "xy": [
-      117.8,
-      -664.6
+      116.8,
+      -663.9
      ]
     },
     {
      "area_m2": 180.6,
      "reason": "carriageways at different heights",
-     "step_m": 2.73,
+     "step_m": 2.7,
      "why": "merge",
      "xy": [
       94.8,
       -676.1
+     ]
+    },
+    {
+     "area_m2": 146.6,
+     "reason": "carriageways at different heights",
+     "step_m": 1.66,
+     "why": "merge",
+     "xy": [
+      327.5,
+      -836.4
      ]
     },
     {
@@ -24612,7 +24783,7 @@
     {
      "area_m2": 46.1,
      "reason": "carriageways at different heights",
-     "step_m": 0.6,
+     "step_m": 0.63,
      "why": "merge",
      "xy": [
       18.3,
@@ -24627,16 +24798,6 @@
      "xy": [
       -487.4,
       660.4
-     ]
-    },
-    {
-     "area_m2": 44.7,
-     "reason": "carriageways at different heights",
-     "step_m": 1.66,
-     "why": "merge",
-     "xy": [
-      311.4,
-      -825.2
      ]
     },
     {
@@ -24700,6 +24861,16 @@
      ]
     },
     {
+     "area_m2": 15.2,
+     "reason": "carriageways at different heights",
+     "step_m": 0.18,
+     "why": "merge",
+     "xy": [
+      148.7,
+      -678.3
+     ]
+    },
+    {
      "area_m2": 8.0,
      "reason": "carriageways at different heights",
      "step_m": 3.66,
@@ -24712,7 +24883,7 @@
     {
      "area_m2": 6.0,
      "reason": "carriageways at different heights",
-     "step_m": 1.17,
+     "step_m": 1.18,
      "why": "merge",
      "xy": [
       192.2,
@@ -24732,7 +24903,7 @@
     {
      "area_m2": 77.9,
      "reason": "carriageways at different heights",
-     "step_m": 2.85,
+     "step_m": 2.84,
      "why": "sliver",
      "xy": [
       115.2,
@@ -24912,7 +25083,7 @@
     {
      "area_m2": 11.4,
      "reason": "carriageways at different heights",
-     "step_m": 0.24,
+     "step_m": 0.26,
      "why": "sliver",
      "xy": [
       11.9,
@@ -24937,6 +25108,16 @@
      "xy": [
       -513.3,
       679.7
+     ]
+    },
+    {
+     "area_m2": 10.1,
+     "reason": "carriageways at different heights",
+     "step_m": 3.96,
+     "why": "sliver",
+     "xy": [
+      144.8,
+      -683.6
      ]
     },
     {
@@ -25002,7 +25183,7 @@
     {
      "area_m2": 5.3,
      "reason": "carriageways at different heights",
-     "step_m": 1.17,
+     "step_m": 1.18,
      "why": "sliver",
      "xy": [
       192.5,
@@ -25152,17 +25333,16 @@
   ],
   "junction_patches": {
    "delaunay": 51,
-   "polar": 399,
+   "polar": 402,
    "repaired": 33
   },
-  "junctions": 483,
+  "junctions": 486,
   "junctions_earclip": [],
   "junctions_repaired": [
    "j:n13534387262",
    "j:n1777383003",
    "j:n2232499948",
    "j:n2232513955",
-   "j:n2232514093",
    "j:n2211986086",
    "j:n2300715970",
    "j:n2300715977",
@@ -25190,6 +25370,7 @@
    "j:n2628608073",
    "j:n1151897097",
    "j:n5914469592",
+   "j:n6621112653",
    "j:n2423372086"
   ],
   "low_confidence": [
@@ -25201,22 +25382,95 @@
   "markings": {
    "P-1 centre line": 49,
    "P-1 lane line": 245,
-   "P-10 crossing": 214,
+   "P-10 crossing": 213,
    "P-10 crossing in junction": 132,
    "P-11 cycle crossing": 72,
    "P-11 cycle crossing in junction": 54,
-   "P-12": 5,
+   "P-12": 6,
    "P-13": 41,
    "P-14": 57,
    "P-8 arrow": 77,
-   "P-8 skipped (lane too narrow)": 28,
+   "P-8 skipped (lane too narrow)": 27,
    "P-8 skipped (lanes continue)": 16,
-   "P-8 skipped (off carriageway)": 104
+   "P-8 skipped (off carriageway)": 102
   },
   "markings_overlap_removed_tris": 0,
   "median_fills": [],
-  "nmt_nodes_replaced_under_decks": 8005,
-  "overrides_applied": [],
+  "nmt_nodes_replaced_under_decks": 7993,
+  "overrides_applied": [
+   {
+    "id": "dw669-starosielce-offer-w626486940-3245142142-2370286280",
+    "targets": [
+     "w626486940:3245142142-2370286280"
+    ]
+   },
+   {
+    "id": "dw669-starosielce-gre-w1478776616-13566305922-13566305925",
+    "targets": [
+     "w1478776616:13566305922-13566305925"
+    ]
+   },
+   {
+    "id": "dw669-starosielce-gre-w1465207193-13438762195-13438762193",
+    "targets": [
+     "w1465207193:13438762195-13438762193"
+    ]
+   },
+   {
+    "id": "dw669-starosielce-gre-w286480502-469056956-6225988748",
+    "targets": [
+     "w286480502:469056956-6225988748"
+    ]
+   },
+   {
+    "id": "dw669-starosielce-gre-w221018992-2300715965-2300715957",
+    "targets": [
+     "w221018992:2300715965-2300715957"
+    ]
+   },
+   {
+    "id": "dw669-starosielce-gre-w1475307339-13534554867-13543199576",
+    "targets": [
+     "w1475307339:13534554867-13543199576"
+    ]
+   },
+   {
+    "id": "dw669-starosielce-gre-w39743482-476473116-6413938702",
+    "targets": [
+     "w39743482:476473116-6413938702"
+    ]
+   },
+   {
+    "id": "dw669-starosielce-gre-w1092596613-10006297089-10006297090",
+    "targets": [
+     "w1092596613:10006297089-10006297090"
+    ]
+   },
+   {
+    "id": "dw669-starosielce-gre-w1478776613-13566305917-13566305916",
+    "targets": [
+     "w1478776613:13566305917-13566305916"
+    ]
+   },
+   {
+    "id": "dw669-starosielce-gre-w1466588504-13451308330-13451308324",
+    "targets": [
+     "w1466588504:13451308330-13451308324"
+    ]
+   },
+   {
+    "id": "dw669-starosielce-gre-w1302266048-12061154858-12061154859",
+    "targets": [
+     "w1302266048:12061154858-12061154859"
+    ]
+   },
+   {
+    "id": "dw669-starosielce-gre-w894023920-8309359636-8309359638",
+    "targets": [
+     "w894023920:8309359636-8309359638"
+    ]
+   }
+  ],
   "overrides_stale": [],
   "paint_clear_tris": {},
   "paint_erased_in_zones_tris": 0,
@@ -25241,6 +25495,18 @@
     "width_seam": 5.5
    },
    {
+    "axis_offset_m": 0.191,
+    "chain": "c:w1377364077:3772992848-469056922",
+    "end": "a",
+    "in_tile_m": 10.0,
+    "length_m": 20.0,
+    "neighbour": "bialystok-bema",
+    "step_m": 0.191,
+    "width_other": 10.75,
+    "width_own": 10.75,
+    "width_seam": 10.75
+   },
+   {
     "axis_offset_m": 0.214,
     "chain": "c:w228641539:2370286274-6539681503",
     "end": "a",
@@ -25263,6 +25529,30 @@
     "width_other": 8.5,
     "width_own": 8.5,
     "width_seam": 8.5
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w241714230:2151182655-2493050419#0",
+    "end": "a",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "bialystok-starosielce-zachod",
+    "step_m": 0.25,
+    "width_other": 5.5,
+    "width_own": 5.5,
+    "width_seam": 5.5
+   },
+   {
+    "axis_offset_m": 0.293,
+    "chain": "c:w263565368:2503251537-2027952356",
+    "end": "a",
+    "in_tile_m": 14.64,
+    "length_m": 29.28,
+    "neighbour": "bialystok-bema",
+    "step_m": 0.293,
+    "width_other": 10.75,
+    "width_own": 10.75,
+    "width_seam": 10.75
    },
    {
     "axis_offset_m": 0.25,
@@ -25323,26 +25613,37 @@
     "width_other": 5.5,
     "width_own": 5.5,
     "width_seam": 5.5
+   },
+   {
+    "chain": "c:w822802138:2460796503-7682316788",
+    "end": "a",
+    "in_tile_m": 10.0,
+    "length_m": 20.0,
+    "neighbour": "bialystok-bema",
+    "step_m": 0.039,
+    "width_other": 7.5,
+    "width_own": 7.578,
+    "width_seam": 7.539
    }
   ],
   "sides_on_carriageway_culled": {
-   "kerb_tris": 4044,
-   "parts": 808,
-   "side_tris": 1222
+   "kerb_tris": 4189,
+   "parts": 839,
+   "side_tris": 1253
   },
   "signalised_junctions": 21,
   "through_lines": {
    "crossing_pairs_skipped": 163,
    "junctions": 104,
    "lines": {
-    "lane": 162
+    "lane": 161
    },
-   "pairs": 500,
+   "pairs": 502,
    "unmatched": 61
   },
   "verge_strips": {
    "chunks": 64,
-   "tris": 167072
+   "tris": 175967
   },
   "walled_ramps": [
    {
@@ -25376,9 +25677,9 @@
    {
     "chain": "c:w318134432:3245093822-2284375187",
     "confidence": "medium",
-    "max_wall_h_m": 3.58,
+    "max_wall_h_m": 3.57,
     "nmt_fill_max_m": 0.42,
-    "walled_m": 122.9
+    "walled_m": 123.4
    },
    {
     "chain": "c:w318134438:2284375312-3245093855",

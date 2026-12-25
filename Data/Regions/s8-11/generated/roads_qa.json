@@ -399,7 +399,7 @@
     1
    ],
    "length_m": 281.2,
-   "max_grade": 0.028,
+   "max_grade": 0.0279,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.288,
    "sidewalk_frac": 0.0,
@@ -2660,6 +2660,18 @@
     "width_seam": 6.0
    },
    {
+    "axis_offset_m": 0.014,
+    "chain": "c:w183381874:1937517118-2315329143",
+    "end": "a",
+    "in_tile_m": 10.0,
+    "length_m": 20.0,
+    "neighbour": "s8-12",
+    "step_m": 0.014,
+    "width_other": 5.75,
+    "width_own": 5.75,
+    "width_seam": 5.75
+   },
+   {
     "chain": "c:w204028140:1960298303-4165907074",
     "end": "a",
     "in_tile_m": 12.5,
@@ -2720,7 +2732,7 @@
    }
   ],
   "sides_on_carriageway_culled": {
-   "kerb_tris": 8838,
+   "kerb_tris": 8839,
    "parts": 177,
    "side_tris": 56
   },
@@ -2738,7 +2750,7 @@
   },
   "verge_strips": {
    "chunks": 36,
-   "tris": 31332
+   "tris": 31348
   },
   "walled_ramps": []
  }

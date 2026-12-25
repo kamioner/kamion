@@ -29,8 +29,8 @@
    "e": -1010.71,
    "junction": "j:n3688193114",
    "kind": "lane_blind_end",
-   "lane": 0,
-   "lanes_in": 1,
+   "lane": 1,
+   "lanes_in": 2,
    "lanes_out": 1,
    "lat": 53.1642189,
    "lon": 22.9306447,
@@ -41,7 +41,7 @@
     623772955
    ],
    "to_chain": "c:w623772956:3778812792-3688193114",
-   "turn_lanes": null,
+   "turn_lanes": "",
    "what": "kerb"
   },
   {
@@ -168,12 +168,12 @@
  ],
  "schema": "truck-sim-pl/road-consistency-qa/1",
  "stats": {
-  "approach_lanes": 118,
+  "approach_lanes": 119,
   "kerb_tris": 32888,
   "lane_samples": 45886,
   "lane_samples_beyond_tile": 19,
   "lane_samples_in_taper": 17,
-  "marking_tris": 14893,
+  "marking_tris": 14947,
   "props_checked": 448
  }
 }

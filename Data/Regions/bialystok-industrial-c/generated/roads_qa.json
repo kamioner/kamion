@@ -1636,7 +1636,7 @@
     2
    ],
    "length_m": 22.7,
-   "max_grade": 0.0203,
+   "max_grade": 0.0204,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.006,
    "sidewalk_frac": 0.0,
@@ -2321,6 +2321,52 @@
    "highway": [
     "service"
    ],
+   "id": "c:w177719992:1882690822-1881569076",
+   "lanes": [
+    1
+   ],
+   "length_m": 22.8,
+   "max_grade": 0.0188,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.008,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    4.25
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.3 (>=3.50) + WORKING_VALUE"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.0,
+   "bridge_m": 0.0,
+   "grade_limit": 0.12,
+   "highway": [
+    "service"
+   ],
+   "id": "c:w177719995:1881569076-1881569071",
+   "lanes": [
+    1
+   ],
+   "length_m": 22.7,
+   "max_grade": 0.0059,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.006,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.25
+   ],
+   "width_src": [
+    "bdot10k (clamped 3.50-5.50)"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.0,
+   "bridge_m": 0.0,
+   "grade_limit": 0.12,
+   "highway": [
+    "service"
+   ],
    "id": "c:w177719996:1881569102-1881569035",
    "lanes": [
     1
@@ -2475,12 +2521,14 @@
     2
    ],
    "length_m": 27.1,
-   "max_grade": 0.0091,
-   "overrides": [],
+   "max_grade": 0.0092,
+   "overrides": [
+    "bialystok-industrial-c-offer-w177895178-1882953869-1882953937"
+   ],
    "profile_rms_vs_nmt_m": 0.005,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -2589,12 +2637,12 @@
    "lanes": [
     1
    ],
-   "length_m": 26.8,
-   "max_grade": 0.0121,
+   "length_m": 26.9,
+   "max_grade": 0.0131,
    "overrides": [
     "ec-west-carriageway-ortho"
    ],
-   "profile_rms_vs_nmt_m": 0.011,
+   "profile_rms_vs_nmt_m": 0.01,
    "sidewalk_frac": 0.0,
    "width_m": [
     7.5
@@ -2637,12 +2685,12 @@
    "lanes": [
     2
    ],
-   "length_m": 26.3,
-   "max_grade": 0.0172,
+   "length_m": 26.2,
+   "max_grade": 0.0171,
    "overrides": [
     "ec-east-carriageway-ortho"
    ],
-   "profile_rms_vs_nmt_m": 0.008,
+   "profile_rms_vs_nmt_m": 0.009,
    "sidewalk_frac": 0.0,
    "width_m": [
     8.65
@@ -2801,9 +2849,9 @@
     2
    ],
    "length_m": 7.1,
-   "max_grade": 0.0137,
+   "max_grade": 0.0143,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.015,
+   "profile_rms_vs_nmt_m": 0.019,
    "sidewalk_frac": 0.0,
    "width_m": [
     6.5
@@ -3036,12 +3084,14 @@
     2
    ],
    "length_m": 39.1,
-   "max_grade": 0.0175,
-   "overrides": [],
+   "max_grade": 0.0176,
+   "overrides": [
+    "bialystok-industrial-c-offer-w188397871-1882953937-1882954015"
+   ],
    "profile_rms_vs_nmt_m": 0.006,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -3059,12 +3109,14 @@
     2
    ],
    "length_m": 26.7,
-   "max_grade": 0.0111,
-   "overrides": [],
+   "max_grade": 0.0105,
+   "overrides": [
+    "bialystok-industrial-c-offer-w188397875-1882953956-1882953898"
+   ],
    "profile_rms_vs_nmt_m": 0.009,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -5324,7 +5376,7 @@
    "lanes": [
     2
    ],
-   "length_m": 33.8,
+   "length_m": 33.9,
    "max_grade": 0.0239,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.01,
@@ -6805,7 +6857,7 @@
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.89,
+   "axis_smoothing_dev_max_m": 0.9,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -6816,7 +6868,7 @@
     2
    ],
    "length_m": 23.4,
-   "max_grade": 0.0143,
+   "max_grade": 0.0144,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.006,
    "sidewalk_frac": 0.0,
@@ -7736,7 +7788,7 @@
    "lanes": [
     2
    ],
-   "length_m": 76.0,
+   "length_m": 75.9,
    "max_grade": 0.0232,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.009,
@@ -8507,6 +8559,29 @@
    ],
    "width_src": [
     "authored_override:andersa-se-xsec-w560802656 (lane_edges, orthophoto)"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.0,
+   "bridge_m": 0.0,
+   "grade_limit": 0.08,
+   "highway": [
+    "trunk"
+   ],
+   "id": "c:w560802657:1882690822-1881569071",
+   "lanes": [
+    2
+   ],
+   "length_m": 20.1,
+   "max_grade": 0.0207,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.013,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    8.0
+   ],
+   "width_src": [
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -10562,6 +10637,7 @@
    "corner 2-0: kerb line continued to the emerging lane edge (gate-type split)"
   ],
   "j:n1882954015": [
+   "corner 1-2: kerb chamfer 1:4 over 10.3 m (width step 2.57 m)",
    "corner 3-0: kerb chamfer 1:4 over 12.8 m (width step 3.21 m)"
   ],
   "j:n1883483212": [
@@ -10583,9 +10659,6 @@
   ],
   "j:n2274001289": [
    "corner 1-2: kerb line continued to the emerging lane edge (gate-type split)"
-  ],
-  "j:n2284431973": [
-   "corner 0-1: kerb line continued to the emerging lane edge (gate-type split)"
   ],
   "j:n2441701440": [
    "corner 1-2: no fillet fits (alpha 63 deg) -> sharp",
@@ -10645,6 +10718,9 @@
   "j:n9224916300": [
    "corner 1-2: kerb line continued to the emerging lane edge (gate-type split)",
    "corner 2-0: kerb line continued to the emerging lane edge (gate-type split)"
+  ],
+  "j:n9224961524": [
+   "STOP 4332889394: UNVERIFIED approach (0 inbound matches)"
   ]
  },
  "region": "bialystok-industrial-c",
@@ -10795,78 +10871,78 @@
     "built": true,
     "id": "putry-link-p8-0l",
     "kind": "painted_arrow",
-    "tris": 40,
+    "tris": 42,
     "tris_off_carriageway": 0
    },
    {
     "built": true,
     "id": "putry-link-p8-0r",
     "kind": "painted_arrow",
-    "tris": 39,
+    "tris": 42,
     "tris_off_carriageway": 0
    },
    {
     "built": true,
     "id": "putry-link-p8-1l",
     "kind": "painted_arrow",
-    "tris": 40,
+    "tris": 42,
     "tris_off_carriageway": 0
    },
    {
     "built": true,
     "id": "putry-link-p8-1r",
     "kind": "painted_arrow",
-    "tris": 40,
+    "tris": 42,
     "tris_off_carriageway": 0
    },
    {
     "built": true,
     "id": "putry-link-p8-2l",
     "kind": "painted_arrow",
-    "tris": 40,
+    "tris": 42,
     "tris_off_carriageway": 0
    },
    {
     "built": true,
     "id": "putry-link-p8-2r",
     "kind": "painted_arrow",
-    "tris": 38,
+    "tris": 41,
     "tris_off_carriageway": 1
    },
    {
     "built": true,
     "id": "putry-link-p8-3l",
     "kind": "painted_arrow",
-    "tris": 40,
+    "tris": 42,
     "tris_off_carriageway": 0
    },
    {
     "built": true,
     "id": "putry-link-p8-3r",
     "kind": "painted_arrow",
-    "tris": 36,
+    "tris": 39,
     "tris_off_carriageway": 3
    },
    {
     "built": true,
     "id": "putry-link-p8-4l",
     "kind": "painted_arrow",
-    "tris": 40,
+    "tris": 42,
     "tris_off_carriageway": 0
    },
    {
     "built": true,
     "id": "putry-link-p8-4r",
     "kind": "painted_arrow",
-    "tris": 35,
+    "tris": 38,
     "tris_off_carriageway": 4
    },
    {
     "built": true,
     "id": "putry-link-p8-5r",
     "kind": "painted_arrow",
-    "tris": 31,
-    "tris_off_carriageway": 8
+    "tris": 37,
+    "tris_off_carriageway": 5
    },
    {
     "built": true,
@@ -10879,14 +10955,14 @@
     "built": true,
     "id": "putry-ring-s-p8-left",
     "kind": "painted_arrow",
-    "tris": 22,
+    "tris": 30,
     "tris_off_carriageway": 0
    },
    {
     "built": true,
     "id": "putry-ring-s-p8-middle",
     "kind": "painted_arrow",
-    "tris": 40,
+    "tris": 42,
     "tris_off_carriageway": 0
    },
    {
@@ -10900,7 +10976,7 @@
   "axis_smoothing_deviation_m": {
    "max": 6.326,
    "p50": 0.0,
-   "p95": 0.28
+   "p95": 0.279
   },
   "bridges": [
    {
@@ -10939,7 +11015,7 @@
     "span_m": 11.5
    }
   ],
-  "chains": 450,
+  "chains": 453,
   "clearance_by_class_m": {
    "A": 5.0,
    "D": 4.5,
@@ -10963,6 +11039,8 @@
    2882674820,
    2882674819,
    3097201643,
+   1881569059,
+   1881569067,
    1882953931,
    3021817550,
    3021817549,
@@ -11017,15 +11095,15 @@
   "crossings_skipped": [
    3954799590
   ],
-  "crossings_snapped": 88,
+  "crossings_snapped": 90,
   "decals": {
    "gullies": 787,
    "oil": 282,
-   "patches": 567,
+   "patches": 556,
    "seal_cracks": {
-    "longitudinal": 341,
-    "transverse": 704,
-    "tris": 15492
+    "longitudinal": 340,
+    "transverse": 700,
+    "tris": 15536
    }
   },
   "emergency_signal_junctions": [
@@ -11033,7 +11111,7 @@
    "j:n1847044938",
    "j:n2840742308"
   ],
-  "footprint_nodes": 582276,
+  "footprint_nodes": 582247,
   "fork_abreast": [
    {
     "alongside_run_m": 125.5,
@@ -11444,20 +11522,6 @@
     "to_hw": 2.13
    },
    {
-    "chain": "c:w188397875:1882953956-1882953898",
-    "from_hw": 2.75,
-    "node": "n1882953956",
-    "taper_m": 15.0,
-    "to_hw": 2.13
-   },
-   {
-    "chain": "c:w188397871:1882953937-1882954015",
-    "from_hw": 2.75,
-    "node": "n1882954015",
-    "taper_m": 15.0,
-    "to_hw": 2.13
-   },
-   {
     "chain": "c:w177903962:1883043012-1882953792",
     "from_hw": 3.69,
     "node": "n1883043012",
@@ -11798,14 +11862,14 @@
      ]
     },
     {
-     "area_m2": 39.1,
+     "area_m2": 52.4,
      "built": true,
      "hatch": false,
      "note": "",
      "why": "override:ec-refuge-roadbed",
      "xy": [
       538.6,
-      -744.1
+      -744.3
      ]
     },
     {
@@ -12065,8 +12129,10 @@
    "islands": [
     {
      "area_m2": 36.9,
+     "asphalt_tris_cut": 163,
      "built": true,
      "id": "biezenstwa-n-slip-nose",
+     "kerb_drop_m": 0.02,
      "note": "z 139.58",
      "surface": "island_gravel"
     },
@@ -12128,15 +12194,15 @@
     },
     {
      "area_m2": 59.5,
-     "asphalt_tris_cut": 175,
+     "asphalt_tris_cut": 123,
      "built": true,
      "id": "ec-refuge",
      "kerb_drop_m": 0.02,
-     "note": "z 139.30",
+     "note": "z 139.32",
      "surface": "sidewalk_paving_red"
     }
    ],
-   "kerb_dropped_m": 725.5,
+   "kerb_dropped_m": 728.0,
    "kerb_tris_in_fill": 0,
    "paved": {
     "merge": {
@@ -12144,7 +12210,7 @@
      "count": 5
     },
     "override": {
-     "area_m2": 401.8,
+     "area_m2": 415.1,
      "count": 8
     },
     "sliver": {
@@ -12295,10 +12361,10 @@
   "grade_over_limit": [],
   "junction_patches": {
    "delaunay": 28,
-   "polar": 175,
+   "polar": 177,
    "repaired": 19
   },
-  "junctions": 222,
+  "junctions": 224,
   "junctions_earclip": [],
   "junctions_repaired": [
    "j:n12620261934",
@@ -12328,19 +12394,19 @@
    "carriageway width: BDOT10k clamped to PTB2022 §17 ranges, else class standard"
   ],
   "markings": {
-   "P-1 centre line": 4,
-   "P-1 lane line": 167,
-   "P-10 crossing": 62,
-   "P-10 crossing in junction": 40,
+   "P-1 centre line": 5,
+   "P-1 lane line": 170,
+   "P-10 crossing": 64,
+   "P-10 crossing in junction": 42,
    "P-11 cycle crossing": 25,
    "P-11 cycle crossing in junction": 20,
    "P-11 red surfacing": 14,
    "P-13": 15,
    "P-14": 22,
-   "P-7b edge line": 157,
+   "P-7b edge line": 159,
    "P-8 arrow": 75,
    "P-8 skipped (lane too narrow)": 12,
-   "P-8 skipped (lanes continue)": 6,
+   "P-8 skipped (lanes continue)": 7,
    "P-8 skipped (off carriageway)": 67
   },
   "markings_overlap_removed_tris": 217,
@@ -12617,6 +12683,24 @@
     ]
    },
    {
+    "id": "bialystok-industrial-c-offer-w177895178-1882953869-1882953937",
+    "targets": [
+     "w177895178:1882953869-1882953937"
+    ]
+   },
+   {
+    "id": "bialystok-industrial-c-offer-w188397871-1882953937-1882954015",
+    "targets": [
+     "w188397871:1882953937-1882954015"
+    ]
+   },
+   {
+    "id": "bialystok-industrial-c-offer-w188397875-1882953956-1882953898",
+    "targets": [
+     "w188397875:1882953956-1882953898"
+    ]
+   },
+   {
     "id": "andersa-viaduct-biezenstwa-style",
     "targets": [
      "w175157461",
@@ -12755,7 +12839,7 @@
    {
     "id": "andersa-bay-apron-east",
     "targets": [
-     "apron@-55,-359"
+     "apron@-55,-360"
     ]
    },
    {
@@ -13201,7 +13285,7 @@
    "n100-se-arrows-clear-4": 5,
    "n10015785253-edge-line-clear": 63
   },
-  "paint_erased_in_zones_tris": 171,
+  "paint_erased_in_zones_tris": 146,
   "painted_zones": [
    {
     "area_m2": 159.3,
@@ -13543,6 +13627,30 @@
   },
   "seam_tapers": [
    {
+    "axis_offset_m": 0.25,
+    "chain": "c:w163070528:2677018264-2677018257",
+    "end": "a",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "bialystok-sienkiewicza",
+    "step_m": 0.25,
+    "width_other": 6.5,
+    "width_own": 6.5,
+    "width_seam": 6.5
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w178208423:1825428967-2284431973",
+    "end": "a",
+    "in_tile_m": 7.14,
+    "length_m": 14.28,
+    "neighbour": "bialystok-sienkiewicza",
+    "step_m": 0.25,
+    "width_other": 6.5,
+    "width_own": 6.5,
+    "width_seam": 6.5
+   },
+   {
     "axis_offset_m": 0.375,
     "chain": "c:w23982184:1847317040-1847317043",
     "end": "a",
@@ -13567,6 +13675,102 @@
     "width_seam": 8.742
    },
    {
+    "axis_offset_m": 0.25,
+    "chain": "c:w262057907:2705942292-2705942225",
+    "end": "a",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "bialystok-sienkiewicza",
+    "step_m": 0.25,
+    "width_other": 5.5,
+    "width_own": 5.5,
+    "width_seam": 5.5
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w262057909:2677018251-2677018247",
+    "end": "b",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "bialystok-sienkiewicza",
+    "step_m": 0.25,
+    "width_other": 5.5,
+    "width_own": 5.5,
+    "width_seam": 5.5
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w262057909:2677018251-2677018247",
+    "end": "a",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "bialystok-sienkiewicza",
+    "step_m": 0.25,
+    "width_other": 5.5,
+    "width_own": 5.5,
+    "width_seam": 5.5
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w262057910:2677018258-2677018257",
+    "end": "a",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "bialystok-sienkiewicza",
+    "step_m": 0.25,
+    "width_other": 5.5,
+    "width_own": 5.5,
+    "width_seam": 5.5
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w264567311:2702319726-2702319727#1",
+    "end": "a",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "bialystok-sienkiewicza",
+    "step_m": 0.25,
+    "width_other": 5.5,
+    "width_own": 5.5,
+    "width_seam": 5.5
+   },
+   {
+    "axis_offset_m": 0.5,
+    "chain": "c:w302318842:3664178876-2274001289",
+    "end": "a",
+    "in_tile_m": 9.77,
+    "length_m": 19.54,
+    "neighbour": "bialystok-sienkiewicza",
+    "step_m": 0.5,
+    "width_other": 6.5,
+    "width_own": 6.5,
+    "width_seam": 6.5
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w362028538:3664178876-3664178933",
+    "end": "a",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "bialystok-sienkiewicza",
+    "step_m": 0.25,
+    "width_other": 5.5,
+    "width_own": 5.5,
+    "width_seam": 5.5
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w490655651:4828366714-13358260889",
+    "end": "a",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "bialystok-sienkiewicza",
+    "step_m": 0.25,
+    "width_other": 5.5,
+    "width_own": 5.5,
+    "width_seam": 5.5
+   },
+   {
     "axis_offset_m": 0.058,
     "chain": "c:w606396469:1847317049-1847317056",
     "end": "a",
@@ -13577,28 +13781,40 @@
     "width_other": 5.5,
     "width_own": 5.616,
     "width_seam": 5.558
+   },
+   {
+    "axis_offset_m": 0.139,
+    "chain": "c:w999223599:9224916304-2229796375",
+    "end": "a",
+    "in_tile_m": 12.14,
+    "length_m": 24.27,
+    "neighbour": "bialystok-sienkiewicza",
+    "step_m": 0.302,
+    "width_other": 15.023,
+    "width_own": 15.35,
+    "width_seam": 15.186
    }
   ],
   "sides_on_carriageway_culled": {
-   "kerb_tris": 4795,
-   "parts": 635,
-   "side_tris": 669
+   "kerb_tris": 4827,
+   "parts": 641,
+   "side_tris": 667
   },
   "signalised_junctions": 10,
   "through_lines": {
    "crossing_pairs_skipped": 83,
-   "junctions": 60,
+   "junctions": 61,
    "lines": {
     "P-7a": 9,
-    "P-7b": 26,
-    "lane": 103
+    "P-7b": 27,
+    "lane": 105
    },
-   "pairs": 248,
+   "pairs": 251,
    "unmatched": 58
   },
   "verge_strips": {
    "chunks": 37,
-   "tris": 69601
+   "tris": 69709
   },
   "walled_ramps": [
    {

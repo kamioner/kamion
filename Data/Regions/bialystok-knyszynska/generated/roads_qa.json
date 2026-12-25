@@ -331,6 +331,29 @@
    ]
   },
   {
+   "axis_smoothing_dev_max_m": 0.0,
+   "bridge_m": 0.0,
+   "grade_limit": 0.12,
+   "highway": [
+    "service"
+   ],
+   "id": "c:w1155416609:10745096310-10745096311",
+   "lanes": [
+    1
+   ],
+   "length_m": 8.7,
+   "max_grade": 0.0386,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.003,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    4.25
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.3 (>=3.50) + WORKING_VALUE"
+   ]
+  },
+  {
    "axis_smoothing_dev_max_m": 0.84,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
@@ -1912,15 +1935,17 @@
     2
    ],
    "length_m": 92.5,
-   "max_grade": 0.0397,
-   "overrides": [],
+   "max_grade": 0.0398,
+   "overrides": [
+    "narrow-s25-bialystok-knyszynska-25"
+   ],
    "profile_rms_vs_nmt_m": 0.013,
    "sidewalk_frac": 0.5,
    "width_m": [
-    5.5
+    6.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+    "authored_override:narrow-s25-bialystok-knyszynska-25"
    ]
   },
   {
@@ -3113,6 +3138,29 @@
    "max_grade": 0.0167,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.004,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.5
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.1 standard"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.0,
+   "bridge_m": 0.0,
+   "grade_limit": 0.12,
+   "highway": [
+    "service"
+   ],
+   "id": "c:w222615993:2315670031-2315670004",
+   "lanes": [
+    2
+   ],
+   "length_m": 11.1,
+   "max_grade": 0.0121,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.003,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.5
@@ -6717,6 +6765,29 @@
    ]
   },
   {
+   "axis_smoothing_dev_max_m": 0.12,
+   "bridge_m": 0.0,
+   "grade_limit": 0.12,
+   "highway": [
+    "service"
+   ],
+   "id": "c:w635196439:5992509662-5992509659",
+   "lanes": [
+    2
+   ],
+   "length_m": 13.4,
+   "max_grade": 0.0581,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.056,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.5
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.1 standard"
+   ]
+  },
+  {
    "axis_smoothing_dev_max_m": 0.0,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
@@ -8673,6 +8744,9 @@
   }
  ],
  "junction_notes": {
+  "j:n10745096310": [
+   "corner 1-2: no fillet fits (alpha 68 deg) -> sharp"
+  ],
   "j:n11762371678": [
    "corner 1-2: kerb line continued to the emerging lane edge (gate-type split)"
   ],
@@ -8734,7 +8808,7 @@
   "axis_smoothing_deviation_m": {
    "max": 3.125,
    "p50": 0.0,
-   "p95": 0.155
+   "p95": 0.154
   },
   "bridges": [
    {
@@ -8752,7 +8826,7 @@
     "span_m": 169.9
    }
   ],
-  "chains": 375,
+  "chains": 378,
   "clearance_by_class_m": {
    "A": 5.0,
    "D": 4.5,
@@ -8802,17 +8876,17 @@
   ],
   "crossings_snapped": 55,
   "decals": {
-   "gullies": 1277,
-   "oil": 272,
-   "patches": 626,
+   "gullies": 1278,
+   "oil": 267,
+   "patches": 624,
    "seal_cracks": {
-    "longitudinal": 347,
+    "longitudinal": 343,
     "transverse": 700,
-    "tris": 13444
+    "tris": 13404
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 676805,
+  "footprint_nodes": 676720,
   "fork_abreast": [
    {
     "beside": "c:w261104557:2927425559-2504239797",
@@ -8866,6 +8940,13 @@
   ],
   "fork_tapers": [
    {
+    "chain": "c:w166873821:13269002747-1782932323",
+    "from_hw": 3.25,
+    "node": "n13269002747",
+    "taper_m": 15.0,
+    "to_hw": 2.75
+   },
+   {
     "chain": "c:w659412402:3160866532-1782932321",
     "from_hw": 3.25,
     "node": "n1782932321",
@@ -8874,6 +8955,13 @@
    },
    {
     "chain": "c:w166873819:1782932323-12107687133",
+    "from_hw": 3.25,
+    "node": "n1782932323",
+    "taper_m": 15.0,
+    "to_hw": 3.0
+   },
+   {
+    "chain": "c:w166873821:13269002747-1782932323",
     "from_hw": 3.25,
     "node": "n1782932323",
     "taper_m": 15.0,
@@ -9159,11 +9247,11 @@
    "c:w769648927:5133969514-13269002744"
   ],
   "junction_patches": {
-   "delaunay": 22,
-   "polar": 142,
-   "repaired": 11
+   "delaunay": 21,
+   "polar": 147,
+   "repaired": 10
   },
-  "junctions": 175,
+  "junctions": 178,
   "junctions_earclip": [],
   "junctions_repaired": [
    "j:n2315670004",
@@ -9173,7 +9261,6 @@
    "j:n486724229",
    "j:n5137694874",
    "j:n2315344437",
-   "j:n5992509659",
    "j:n2268776079",
    "j:n7274191909",
    "j:n4152871156"
@@ -9194,10 +9281,10 @@
    "P-12": 2,
    "P-13": 10,
    "P-7b edge line": 48,
-   "P-8 arrow": 7,
+   "P-8 arrow": 5,
    "P-8 skipped (lane too narrow)": 4,
    "P-8 skipped (lanes continue)": 1,
-   "P-8 skipped (off carriageway)": 13
+   "P-8 skipped (off carriageway)": 15
   },
   "markings_overlap_removed_tris": 58,
   "median_fills": [],
@@ -9253,6 +9340,12 @@
     "id": "build12-seam-z-w196779645-596415",
     "targets": [
      "Bw196779645:2268776060-2070722587:0e"
+    ]
+   },
+   {
+    "id": "narrow-s25-bialystok-knyszynska-25",
+    "targets": [
+     "w166873821:13269002747-1782932323"
     ]
    }
   ],
@@ -9422,12 +9515,13 @@
     "width_seam": 6.5
    },
    {
+    "axis_offset_m": 0.014,
     "chain": "c:w561326924:3626955261-2504239797",
     "end": "a",
-    "in_tile_m": 12.5,
-    "length_m": 25.0,
+    "in_tile_m": 13.22,
+    "length_m": 26.44,
     "neighbour": "bialystok-kleeberga",
-    "step_m": 0.25,
+    "step_m": 0.264,
     "width_other": 5.75,
     "width_own": 6.25,
     "width_seam": 6.0
@@ -9447,8 +9541,8 @@
   ],
   "sides_on_carriageway_culled": {
    "kerb_tris": 1373,
-   "parts": 223,
-   "side_tris": 158
+   "parts": 221,
+   "side_tris": 154
   },
   "signalised_junctions": 0,
   "through_lines": {
@@ -9464,7 +9558,7 @@
   },
   "verge_strips": {
    "chunks": 59,
-   "tris": 67603
+   "tris": 68573
   },
   "walled_ramps": [
    {

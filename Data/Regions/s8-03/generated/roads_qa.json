@@ -1515,7 +1515,7 @@
    "lanes": [
     2
    ],
-   "length_m": 45.0,
+   "length_m": 44.9,
    "max_grade": 0.0808,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.203,
@@ -2662,7 +2662,7 @@
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 242606,
+  "footprint_nodes": 242597,
   "fork_abreast": [
    {
     "alongside_run_m": 22.0,
@@ -4118,6 +4118,18 @@
     "length_m": 23.88,
     "neighbour": "s8-04",
     "step_m": 0.25,
+    "width_other": 5.5,
+    "width_own": 5.5,
+    "width_seam": 5.5
+   },
+   {
+    "axis_offset_m": 0.094,
+    "chain": "c:w364773483:3688193113-3688193108",
+    "end": "a",
+    "in_tile_m": 10.0,
+    "length_m": 20.0,
+    "neighbour": "s8-04",
+    "step_m": 0.094,
     "width_other": 5.5,
     "width_own": 5.5,
     "width_seam": 5.5

@@ -2087,6 +2087,13 @@
   },
   "bridges": [
    {
+    "chain": "c:w183381854:2123987073-4165907432",
+    "confidence": "low",
+    "note": "deck height interpolated between abutments; piers placed by rule (no data)",
+    "piers": 0,
+    "span_m": 0.5
+   },
+   {
     "chain": "c:w183381859:1937517282-1937517267",
     "confidence": "low",
     "note": "deck height interpolated between abutments; piers placed by rule (no data)",
@@ -2130,7 +2137,7 @@
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 233560,
+  "footprint_nodes": 233550,
   "fork_abreast": [
    {
     "alongside_run_m": 22.0,
@@ -2797,7 +2804,7 @@
   },
   "verge_strips": {
    "chunks": 33,
-   "tris": 33507
+   "tris": 33495
   },
   "walled_ramps": []
  }

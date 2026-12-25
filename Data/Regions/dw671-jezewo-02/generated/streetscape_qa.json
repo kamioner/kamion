@@ -87,7 +87,7 @@
      "e": -173.5,
      "junction": "j:n2123956639",
      "kerbed": true,
-     "n": 631.6,
+     "n": 631.7,
      "plate": "T-1_150",
      "v_kmh": 90.0
     },
@@ -95,10 +95,10 @@
      "chain": "c:w99623162:2123983855-1151901353",
      "code": "A-7",
      "d_m": 167.1,
-     "e": -423.4,
+     "e": -423.5,
      "junction": "j:n2123983855",
      "kerbed": true,
-     "n": -59.8,
+     "n": -59.9,
      "plate": "T-1_150",
      "v_kmh": 90.0
     }
@@ -448,9 +448,13 @@
   },
   "noise_barriers_m": 0,
   "osm_signs": {
+   "dup_skipped": 0,
    "give_way_stop": 0,
+   "hgv_no": 0,
    "placed": {},
+   "skipped_carriageway": 0,
    "skipped_far": 0,
+   "skipped_uncertain": 0,
    "unknown": {}
   },
   "points": {
@@ -592,6 +596,7 @@
   },
   "power_lines": 6,
   "power_supports_added": 61,
+  "priority_dropped": [],
   "props_off_carriageway": {
    "moved": 0,
    "removed": [

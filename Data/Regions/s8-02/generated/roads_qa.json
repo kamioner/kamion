@@ -928,6 +928,29 @@
    "highway": [
     "service"
    ],
+   "id": "c:w536222203:5195111689-5195111688",
+   "lanes": [
+    2
+   ],
+   "length_m": 19.2,
+   "max_grade": 0.0053,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.024,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.5
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.1 standard"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.0,
+   "bridge_m": 0.0,
+   "grade_limit": 0.12,
+   "highway": [
+    "service"
+   ],
    "id": "c:w536222204:3137555337-5195111690",
    "lanes": [
     2
@@ -2004,7 +2027,7 @@
     "span_m": 48.0
    }
   ],
-  "chains": 84,
+  "chains": 85,
   "clearance_by_class_m": {
    "A": 5.0,
    "D": 4.5,
@@ -2024,17 +2047,17 @@
   "crossings_skipped": [],
   "crossings_snapped": 3,
   "decals": {
-   "gullies": 635,
-   "oil": 37,
+   "gullies": 634,
+   "oil": 35,
    "patches": 335,
    "seal_cracks": {
     "longitudinal": 221,
     "transverse": 431,
-    "tris": 9832
+    "tris": 9830
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 262436,
+  "footprint_nodes": 262442,
   "fork_abreast": [],
   "fork_shifts": [],
   "fork_tapers": [
@@ -2121,14 +2144,13 @@
   "grade_over_limit": [],
   "junction_patches": {
    "delaunay": 3,
-   "polar": 31,
-   "repaired": 2
+   "polar": 33,
+   "repaired": 1
   },
-  "junctions": 36,
+  "junctions": 37,
   "junctions_earclip": [],
   "junctions_repaired": [
-   "j:n10973802053",
-   "j:n5195111688"
+   "j:n10973802053"
   ],
   "low_confidence": [
    "bridge deck heights interpolated between abutments (NMT = ground under deck); piers by rule",
@@ -2233,6 +2255,30 @@
   },
   "seam_tapers": [
    {
+    "axis_offset_m": 0.027,
+    "chain": "c:w1527436047:13919340572-13919340575",
+    "end": "a",
+    "in_tile_m": 10.0,
+    "length_m": 20.0,
+    "neighbour": "podlaskie-094-099",
+    "step_m": 0.027,
+    "width_other": 5.5,
+    "width_own": 5.5,
+    "width_seam": 5.5
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w297364286:3012386822-3012386830",
+    "end": "a",
+    "in_tile_m": 12.15,
+    "length_m": 24.29,
+    "neighbour": "podlaskie-094-099",
+    "step_m": 0.25,
+    "width_other": 5.5,
+    "width_own": 5.5,
+    "width_seam": 5.5
+   },
+   {
     "axis_offset_m": 0.25,
     "chain": "c:w995612402:13850590511-9193597283",
     "end": "a",
@@ -2247,8 +2293,8 @@
   ],
   "sides_on_carriageway_culled": {
    "kerb_tris": 1,
-   "parts": 5,
-   "side_tris": 7
+   "parts": 2,
+   "side_tris": 2
   },
   "signalised_junctions": 0,
   "through_lines": {
@@ -2262,7 +2308,7 @@
   },
   "verge_strips": {
    "chunks": 37,
-   "tris": 36314
+   "tris": 36399
   },
   "walled_ramps": []
  }

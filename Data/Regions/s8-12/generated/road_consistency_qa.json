@@ -2,7 +2,7 @@
  "by_kind": {
   "arrow_no_exit": 2,
   "lane_blind_end": 5,
-  "marking_off_carriageway": 2,
+  "marking_off_carriageway": 1,
   "obstacle_in_lane": 2
  },
  "cases": [
@@ -145,21 +145,6 @@
    "what": "kerb"
   },
   {
-   "chain": "c:w536436347:5196568893-5196568869",
-   "e": -1023.75,
-   "junction": null,
-   "kind": "marking_off_carriageway",
-   "lat": 53.1303429,
-   "lon": 22.7128909,
-   "n": -683.44,
-   "on_route": false,
-   "osm_ways": [
-    536436347
-   ],
-   "surface": "none",
-   "what": "P-7b"
-  },
-  {
    "chain": "c:w251431130:1937517091-8860869970",
    "e": 1023.76,
    "junction": null,
@@ -177,13 +162,13 @@
   },
   {
    "chain": "c:w536436347:5196568893-5196568869",
-   "e": -1023.74,
+   "e": -1023.83,
    "junction": null,
    "kind": "obstacle_in_lane",
    "lane": 0,
-   "lat": 53.1303152,
-   "lon": 22.7128887,
-   "n": -686.52,
+   "lat": 53.1303186,
+   "lon": 22.7128876,
+   "n": -686.15,
    "on_route": false,
    "osm_ways": [
     536436347
@@ -209,7 +194,7 @@
    "what": "none"
   }
  ],
- "count": 11,
+ "count": 10,
  "frame": "e, n = local metres (EPSG:2180 minus region origin); lat, lon = WGS84",
  "on_route": {},
  "params": {
@@ -233,11 +218,11 @@
  "schema": "truck-sim-pl/road-consistency-qa/1",
  "stats": {
   "approach_lanes": 166,
-  "kerb_tris": 43375,
+  "kerb_tris": 43412,
   "lane_samples": 62516,
   "lane_samples_beyond_tile": 45,
   "lane_samples_in_taper": 16,
-  "marking_tris": 14913,
-  "props_checked": 756
+  "marking_tris": 14922,
+  "props_checked": 759
  }
 }

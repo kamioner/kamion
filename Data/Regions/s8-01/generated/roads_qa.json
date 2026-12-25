@@ -5576,7 +5576,7 @@
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 348647,
+  "footprint_nodes": 348621,
   "fork_abreast": [
    {
     "alongside_run_m": 37.5,
@@ -6726,6 +6726,18 @@
    },
    {
     "axis_offset_m": 0.25,
+    "chain": "c:w1151531614:10712325755-467973133",
+    "end": "a",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "podlaskie-095-099",
+    "step_m": 0.25,
+    "width_other": 5.5,
+    "width_own": 5.5,
+    "width_seam": 5.5
+   },
+   {
+    "axis_offset_m": 0.25,
     "chain": "c:w305330775:13551257365-2070721981",
     "end": "a",
     "in_tile_m": 12.5,
@@ -6779,7 +6791,7 @@
   },
   "verge_strips": {
    "chunks": 44,
-   "tris": 51698
+   "tris": 51650
   },
   "walled_ramps": []
  }

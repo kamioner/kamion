@@ -1043,6 +1043,29 @@
    ]
   },
   {
+   "axis_smoothing_dev_max_m": 1.16,
+   "bridge_m": 0.0,
+   "grade_limit": 0.12,
+   "highway": [
+    "service"
+   ],
+   "id": "c:w1370878498:12696647325-12696647327",
+   "lanes": [
+    2
+   ],
+   "length_m": 35.3,
+   "max_grade": 0.0124,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.009,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.5
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.1 standard"
+   ]
+  },
+  {
    "axis_smoothing_dev_max_m": 0.0,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
@@ -2490,6 +2513,29 @@
    "sidewalk_frac": 0.0,
    "width_m": [
     5.5
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.1 standard"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.0,
+   "bridge_m": 0.0,
+   "grade_limit": 0.11,
+   "highway": [
+    "residential"
+   ],
+   "id": "c:w173803311:12696647324-12696647327",
+   "lanes": [
+    2
+   ],
+   "length_m": 18.2,
+   "max_grade": 0.0018,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.006,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -4582,7 +4628,7 @@
    "lanes": [
     2
    ],
-   "length_m": 82.8,
+   "length_m": 82.7,
    "max_grade": 0.0413,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.032,
@@ -5068,7 +5114,9 @@
    ],
    "length_m": 547.2,
    "max_grade": 0.0392,
-   "overrides": [],
+   "overrides": [
+    "dw678-01-offer-w263731779-2560794006-2628540493"
+   ],
    "profile_rms_vs_nmt_m": 0.009,
    "sidewalk_frac": 0.0,
    "width_m": [
@@ -5903,6 +5951,29 @@
    "max_grade": 0.0386,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.027,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.5
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.1 standard"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.0,
+   "bridge_m": 0.0,
+   "grade_limit": 0.12,
+   "highway": [
+    "service"
+   ],
+   "id": "c:w347903845:12696647324-12696647325",
+   "lanes": [
+    2
+   ],
+   "length_m": 20.6,
+   "max_grade": 0.0053,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.01,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.5
@@ -9560,7 +9631,7 @@
     "span_m": 34.5
    }
   ],
-  "chains": 409,
+  "chains": 412,
   "clearance_by_class_m": {
    "A": 5.0,
    "D": 4.5,
@@ -9609,17 +9680,17 @@
   "crossings_skipped": [],
   "crossings_snapped": 46,
   "decals": {
-   "gullies": 1241,
-   "oil": 256,
-   "patches": 538,
+   "gullies": 1240,
+   "oil": 257,
+   "patches": 537,
    "seal_cracks": {
     "longitudinal": 340,
     "transverse": 728,
-    "tris": 14968
+    "tris": 14956
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 701491,
+  "footprint_nodes": 701602,
   "fork_abreast": [],
   "fork_shifts": [
    {
@@ -10137,10 +10208,10 @@
   ],
   "junction_patches": {
    "delaunay": 16,
-   "polar": 167,
+   "polar": 169,
    "repaired": 10
   },
-  "junctions": 193,
+  "junctions": 195,
   "junctions_earclip": [],
   "junctions_repaired": [
    "j:n12016558526",
@@ -10162,12 +10233,12 @@
   ],
   "markings": {
    "P-1 centre line": 52,
-   "P-1 lane line": 34,
+   "P-1 lane line": 35,
    "P-10 crossing": 39,
    "P-10 crossing in junction": 27,
    "P-11 cycle crossing": 7,
    "P-11 cycle crossing in junction": 4,
-   "P-12": 3,
+   "P-12": 5,
    "P-13": 4,
    "P-14": 12,
    "P-8 arrow": 4,
@@ -10177,7 +10248,14 @@
   "markings_overlap_removed_tris": 0,
   "median_fills": [],
   "nmt_nodes_replaced_under_decks": 2108,
-  "overrides_applied": [],
+  "overrides_applied": [
+   {
+    "id": "dw678-01-offer-w263731779-2560794006-2628540493",
+    "targets": [
+     "w263731779:2560794006-2628540493"
+    ]
+   }
+  ],
   "overrides_stale": [],
   "paint_clear_tris": {},
   "paint_erased_in_zones_tris": 0,
@@ -10223,6 +10301,18 @@
     "width_other": 5.75,
     "width_own": 4.25,
     "width_seam": 5.0
+   },
+   {
+    "axis_offset_m": 0.044,
+    "chain": "c:w214454245:2239978779-610438901",
+    "end": "a",
+    "in_tile_m": 10.0,
+    "length_m": 20.0,
+    "neighbour": "bialystok-krywlany-olmonty",
+    "step_m": 0.044,
+    "width_other": 6.0,
+    "width_own": 6.0,
+    "width_seam": 6.0
    },
    {
     "axis_offset_m": 0.25,
@@ -10321,12 +10411,12 @@
    "lines": {
     "lane": 39
    },
-   "pairs": 172,
+   "pairs": 174,
    "unmatched": 24
   },
   "verge_strips": {
    "chunks": 54,
-   "tris": 84137
+   "tris": 84381
   },
   "walled_ramps": [
    {

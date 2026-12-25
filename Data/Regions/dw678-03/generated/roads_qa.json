@@ -7571,7 +7571,7 @@
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 614408,
+  "footprint_nodes": 614347,
   "fork_abreast": [],
   "fork_shifts": [
    {
@@ -7946,10 +7946,10 @@
    "P-11 cycle crossing": 6,
    "P-11 cycle crossing in junction": 2,
    "P-12": 1,
-   "P-13": 18,
-   "P-8 arrow": 6,
+   "P-13": 19,
+   "P-8 arrow": 3,
    "P-8 skipped (lanes continue)": 8,
-   "P-8 skipped (off carriageway)": 25
+   "P-8 skipped (off carriageway)": 28
   },
   "markings_overlap_removed_tris": 0,
   "median_fills": [],
@@ -8007,6 +8007,18 @@
     "width_other": 7.162,
     "width_own": 7.5,
     "width_seam": 7.331
+   },
+   {
+    "axis_offset_m": 0.009,
+    "chain": "c:w485120680:5927200735-5758792168",
+    "end": "a",
+    "in_tile_m": 10.0,
+    "length_m": 20.0,
+    "neighbour": "dw678-02",
+    "step_m": 0.009,
+    "width_other": 7.5,
+    "width_own": 7.5,
+    "width_seam": 7.5
    },
    {
     "axis_offset_m": 0.125,
@@ -8086,7 +8098,7 @@
   },
   "verge_strips": {
    "chunks": 56,
-   "tris": 67199
+   "tris": 67195
   },
   "walled_ramps": []
  }

@@ -402,7 +402,7 @@
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.19,
+   "axis_smoothing_dev_max_m": 0.2,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -412,8 +412,8 @@
    "lanes": [
     2
    ],
-   "length_m": 66.7,
-   "max_grade": 0.035,
+   "length_m": 66.6,
+   "max_grade": 0.0351,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.122,
    "sidewalk_frac": 0.0,
@@ -778,7 +778,7 @@
   "axis_smoothing_deviation_m": {
    "max": 1.14,
    "p50": 0.0,
-   "p95": 0.186
+   "p95": 0.188
   },
   "bridges": [
    {
@@ -818,7 +818,7 @@
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 165994,
+  "footprint_nodes": 165998,
   "fork_abreast": [],
   "fork_shifts": [],
   "fork_tapers": [
@@ -971,6 +971,18 @@
     "length_m": 23.88,
     "neighbour": "s8-03",
     "step_m": 0.25,
+    "width_other": 5.5,
+    "width_own": 5.5,
+    "width_seam": 5.5
+   },
+   {
+    "axis_offset_m": 0.094,
+    "chain": "c:w364773483:3688193113-3688193108",
+    "end": "a",
+    "in_tile_m": 10.0,
+    "length_m": 20.0,
+    "neighbour": "s8-03",
+    "step_m": 0.094,
     "width_other": 5.5,
     "width_own": 5.5,
     "width_seam": 5.5

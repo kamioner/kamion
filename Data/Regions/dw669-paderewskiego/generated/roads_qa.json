@@ -1004,7 +1004,7 @@
    "lanes": [
     2
    ],
-   "length_m": 33.4,
+   "length_m": 33.5,
    "max_grade": 0.0219,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.015,
@@ -2080,7 +2080,7 @@
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.0,
+   "axis_smoothing_dev_max_m": 0.01,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -2091,7 +2091,7 @@
     2
    ],
    "length_m": 2.5,
-   "max_grade": 0.0155,
+   "max_grade": 0.0153,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.0,
@@ -2390,7 +2390,7 @@
     2
    ],
    "length_m": 13.5,
-   "max_grade": 0.0061,
+   "max_grade": 0.006,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.014,
    "sidewalk_frac": 0.0,
@@ -3931,15 +3931,17 @@
     2
    ],
    "length_m": 110.5,
-   "max_grade": 0.0105,
-   "overrides": [],
-   "profile_rms_vs_nmt_m": 0.013,
+   "max_grade": 0.0106,
+   "overrides": [
+    "dw669-paderewskiego-gre-w624255975-5894860549-5894860548"
+   ],
+   "profile_rms_vs_nmt_m": 0.012,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.5
    ],
    "width_src": [
-    "PTB2022 §17 ust.1 standard"
+    "authored_override:dw669-paderewskiego-gre-w624255975-5894860549-5894860548 (profile)"
    ]
   },
   {
@@ -5268,9 +5270,9 @@
    "corner 0-1: kerb line continued to the emerging lane edge (gate-type split)"
   ],
   "j:n2618873644": [
-   "corner 0-1: no fillet fits (alpha 90 deg) -> sharp",
-   "corner 2-0: no fillet fits (alpha 88 deg) -> sharp",
-   "corner 0-1: kerb chamfer 1:4 over 5.2 m (width step 1.31 m)"
+   "corner 0-1: no fillet fits (alpha 87 deg) -> sharp",
+   "corner 2-0: no fillet fits (alpha 91 deg) -> sharp",
+   "corner 0-1: kerb chamfer 1:4 over 6.0 m (width step 1.49 m)"
   ],
   "j:n442584075": [
    "corner 1-2: no fillet fits (alpha 81 deg) -> sharp",
@@ -5382,11 +5384,11 @@
    "seal_cracks": {
     "longitudinal": 157,
     "transverse": 335,
-    "tris": 6348
+    "tris": 6346
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 368368,
+  "footprint_nodes": 368324,
   "fork_abreast": [],
   "fork_shifts": [
    {
@@ -5506,7 +5508,7 @@
      "built": true,
      "hatch": false,
      "note": "",
-     "why": "hole",
+     "why": "sliver",
      "xy": [
       -301.4,
       912.3
@@ -5528,13 +5530,9 @@
    "kerb_dropped_m": 82.5,
    "kerb_tris_in_fill": 0,
    "paved": {
-    "hole": {
-     "area_m2": 3.4,
-     "count": 1
-    },
     "sliver": {
-     "area_m2": 29.7,
-     "count": 3
+     "area_m2": 33.1,
+     "count": 4
     }
    },
    "rejected": [],
@@ -5577,7 +5575,7 @@
    "P-10 crossing in junction": 19,
    "P-11 cycle crossing": 4,
    "P-11 cycle crossing in junction": 4,
-   "P-12": 3,
+   "P-12": 2,
    "P-8 arrow": 8,
    "P-8 skipped (lane too narrow)": 2,
    "P-8 skipped (off carriageway)": 2
@@ -5585,7 +5583,14 @@
   "markings_overlap_removed_tris": 2,
   "median_fills": [],
   "nmt_nodes_replaced_under_decks": 781,
-  "overrides_applied": [],
+  "overrides_applied": [
+   {
+    "id": "dw669-paderewskiego-gre-w624255975-5894860549-5894860548",
+    "targets": [
+     "w624255975:5894860549-5894860548"
+    ]
+   }
+  ],
   "overrides_stale": [],
   "paint_clear_tris": {},
   "paint_erased_in_zones_tris": 0,
@@ -5604,6 +5609,18 @@
     "in_tile_m": 12.5,
     "length_m": 25.0,
     "neighbour": "dw669-starosielce",
+    "step_m": 0.25,
+    "width_other": 5.5,
+    "width_own": 5.5,
+    "width_seam": 5.5
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w1415453434:13007066178-13007066179",
+    "end": "a",
+    "in_tile_m": 3.06,
+    "length_m": 6.12,
+    "neighbour": "bialystok-starosielce-klepacze",
     "step_m": 0.25,
     "width_other": 5.5,
     "width_own": 5.5,
@@ -5653,6 +5670,42 @@
     "step_m": 0.25,
     "width_other": 5.25,
     "width_own": 5.75,
+    "width_seam": 5.5
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w256206799:2618873576-2618873644",
+    "end": "a",
+    "in_tile_m": 2.46,
+    "length_m": 4.92,
+    "neighbour": "bialystok-starosielce-klepacze",
+    "step_m": 0.25,
+    "width_other": 5.5,
+    "width_own": 5.5,
+    "width_seam": 5.5
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w256206800:2618873181-2618873262",
+    "end": "a",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "bialystok-starosielce-klepacze",
+    "step_m": 0.25,
+    "width_other": 5.5,
+    "width_own": 5.5,
+    "width_seam": 5.5
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w350284856:3560259020-3560259022#1",
+    "end": "a",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "bialystok-starosielce-klepacze",
+    "step_m": 0.25,
+    "width_other": 5.5,
+    "width_own": 5.5,
     "width_seam": 5.5
    },
    {
@@ -5733,7 +5786,7 @@
   },
   "verge_strips": {
    "chunks": 38,
-   "tris": 41811
+   "tris": 41883
   },
   "walled_ramps": []
  }

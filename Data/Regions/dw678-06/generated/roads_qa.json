@@ -370,7 +370,7 @@
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.61,
+   "axis_smoothing_dev_max_m": 0.65,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -382,11 +382,13 @@
    ],
    "length_m": 135.8,
    "max_grade": 0.0279,
-   "overrides": [],
-   "profile_rms_vs_nmt_m": 0.014,
+   "overrides": [
+    "dw678-06-offer-w1349789694-12486609526-12486609530"
+   ],
+   "profile_rms_vs_nmt_m": 0.013,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -1261,7 +1263,7 @@
     2
    ],
    "length_m": 236.8,
-   "max_grade": 0.0208,
+   "max_grade": 0.0209,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.013,
    "sidewalk_frac": 0.0,
@@ -2436,7 +2438,12 @@
    "corner 2-0: kerb line continued to the emerging lane edge (gate-type split)"
   ],
   "j:n12843920403": [
-   "corner 0-1: no fillet fits (alpha 29 deg) -> sharp"
+   "corner 0-1: no fillet fits (alpha 29 deg) -> sharp",
+   "STOP 13259761260: UNVERIFIED approach (2 inbound matches)"
+  ],
+  "j:n2295110166": [
+   "STOP 13259761260: UNVERIFIED approach (2 inbound matches)",
+   "STOP 13259761261: UNVERIFIED approach (0 inbound matches)"
   ],
   "j:n2503273154": [
    "corner 1-2: no fillet fits (alpha 84 deg) -> sharp"
@@ -2519,17 +2526,17 @@
   "crossings_skipped": [],
   "crossings_snapped": 11,
   "decals": {
-   "gullies": 595,
+   "gullies": 593,
    "oil": 77,
-   "patches": 368,
+   "patches": 367,
    "seal_cracks": {
-    "longitudinal": 252,
+    "longitudinal": 251,
     "transverse": 498,
-    "tris": 10854
+    "tris": 10878
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 209343,
+  "footprint_nodes": 210310,
   "fork_abreast": [],
   "fork_shifts": [
    {
@@ -2610,6 +2617,13 @@
     "node": "n12097463181",
     "taper_m": 15.0,
     "to_hw": 3.0
+   },
+   {
+    "chain": "c:w1349789694:12486609526-12486609530",
+    "from_hw": 3.31,
+    "node": "n12486609530",
+    "taper_m": 15.0,
+    "to_hw": 3.25
    }
   ],
   "gore_p21": {},
@@ -2701,7 +2715,20 @@
   "markings_overlap_removed_tris": 0,
   "median_fills": [],
   "nmt_nodes_replaced_under_decks": 573,
-  "overrides_applied": [],
+  "overrides_applied": [
+   {
+    "id": "dw678-06-offer-w1349789694-12486609526-12486609530",
+    "targets": [
+     "w1349789694:12486609526-12486609530"
+    ]
+   },
+   {
+    "id": "dw678-06-offer-w1349789694-12486609530-12486609531",
+    "targets": [
+     "w1349789694:12486609530-12486609531"
+    ]
+   }
+  ],
   "overrides_stale": [],
   "paint_clear_tris": {},
   "paint_erased_in_zones_tris": 0,
@@ -2736,6 +2763,18 @@
     "width_other": 6.0,
     "width_own": 6.0,
     "width_seam": 6.0
+   },
+   {
+    "axis_offset_m": 0.023,
+    "chain": "c:w513702014:5410114382-5280572409#1",
+    "end": "a",
+    "in_tile_m": 10.0,
+    "length_m": 20.0,
+    "neighbour": "dw678-05",
+    "step_m": 0.023,
+    "width_other": 7.5,
+    "width_own": 7.5,
+    "width_seam": 7.5
    },
    {
     "axis_offset_m": 0.25,
@@ -2820,6 +2859,18 @@
     "width_other": 5.5,
     "width_own": 5.5,
     "width_seam": 5.5
+   },
+   {
+    "axis_offset_m": 0.019,
+    "chain": "c:w703356184:5888837596-6605130116",
+    "end": "a",
+    "in_tile_m": 10.0,
+    "length_m": 20.0,
+    "neighbour": "dw678-05",
+    "step_m": 0.019,
+    "width_other": 5.5,
+    "width_own": 5.5,
+    "width_seam": 5.5
    }
   ],
   "sides_on_carriageway_culled": {
@@ -2839,7 +2890,7 @@
   },
   "verge_strips": {
    "chunks": 40,
-   "tris": 29704
+   "tris": 29736
   },
   "walled_ramps": []
  }

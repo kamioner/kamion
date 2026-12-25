@@ -1046,7 +1046,7 @@
    "lanes": [
     1
    ],
-   "length_m": 20.3,
+   "length_m": 20.4,
    "max_grade": 0.0518,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.045,
@@ -2380,7 +2380,7 @@
    "lanes": [
     2
    ],
-   "length_m": 688.6,
+   "length_m": 688.7,
    "max_grade": 0.0219,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.016,
@@ -2502,7 +2502,8 @@
    "length_m": 230.0,
    "max_grade": 0.0116,
    "overrides": [
-    "dw671-jezewo-ground-shoulder-w97647194"
+    "dw671-jezewo-ground-shoulder-w97647194",
+    "s8-12-offer-w623717486-4165961462-4165961460"
    ],
    "profile_rms_vs_nmt_m": 0.007,
    "sidewalk_frac": 0.0,
@@ -3050,11 +3051,11 @@
    "seal_cracks": {
     "longitudinal": 284,
     "transverse": 580,
-    "tris": 12758
+    "tris": 12762
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 238463,
+  "footprint_nodes": 238451,
   "fork_abreast": [
    {
     "alongside_run_m": 34.5,
@@ -3267,7 +3268,7 @@
    }
   ],
   "gore_p21": {
-   "area_m2": 2292.4,
+   "area_m2": 2294.9,
    "built": 7,
    "paint_erased_tris": 1,
    "zones": 7
@@ -3699,7 +3700,7 @@
      "note": "",
      "why": "express",
      "xy": [
-      -983.6,
+      -983.7,
       -682.1
      ]
     },
@@ -3715,7 +3716,7 @@
      ]
     },
     {
-     "area_m2": 31.6,
+     "area_m2": 31.9,
      "built": true,
      "hatch": true,
      "note": "",
@@ -3803,14 +3804,14 @@
      ]
     },
     {
-     "area_m2": 27.8,
+     "area_m2": 28.2,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      -1006.3,
-      -689.2
+      -1006.4,
+      -689.0
      ]
     },
     {
@@ -4100,14 +4101,14 @@
      ]
     },
     {
-     "area_m2": 10.6,
+     "area_m2": 10.9,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      -1016.7,
-      -691.8
+      -1016.8,
+      -691.5
      ]
     },
     {
@@ -4215,7 +4216,7 @@
    "kerb_tris_in_fill": 0,
    "paved": {
     "express": {
-     "area_m2": 2288.9,
+     "area_m2": 2289.9,
      "count": 73
     },
     "hole": {
@@ -4299,8 +4300,8 @@
    "P-10 crossing in junction": 2,
    "P-11 cycle crossing": 5,
    "P-11 cycle crossing in junction": 1,
-   "P-12": 4,
-   "P-13": 11,
+   "P-12": 3,
+   "P-13": 12,
    "P-7b edge line": 58,
    "P-8 arrow": 10,
    "P-8 skipped (lane too narrow)": 3,
@@ -4393,6 +4394,12 @@
     "targets": [
      "Bw536432108:2315329101-5196536161:0e"
     ]
+   },
+   {
+    "id": "s8-12-offer-w623717486-4165961462-4165961460",
+    "targets": [
+     "w623717486:4165961462-4165961460"
+    ]
    }
   ],
   "overrides_stale": [],
@@ -4403,7 +4410,7 @@
   "roundabout_junctions": 8,
   "seam_shoulders": {
    "in_chain_ramps": 0,
-   "seam_sides": 0
+   "seam_sides": 2
   },
   "seam_tapers": [
    {
@@ -4419,6 +4426,18 @@
     "width_seam": 6.0
    },
    {
+    "axis_offset_m": 0.014,
+    "chain": "c:w183381874:1937517118-2315329143",
+    "end": "a",
+    "in_tile_m": 10.0,
+    "length_m": 20.0,
+    "neighbour": "s8-11",
+    "step_m": 0.014,
+    "width_other": 5.75,
+    "width_own": 5.75,
+    "width_seam": 5.75
+   },
+   {
     "axis_offset_m": 0.125,
     "chain": "c:w222577649:2315329138-2315329143",
     "end": "a",
@@ -4431,6 +4450,18 @@
     "width_seam": 5.625
    },
    {
+    "axis_offset_m": 0.018,
+    "chain": "c:w415548600:4957176567-1937467583",
+    "end": "a",
+    "in_tile_m": 10.0,
+    "length_m": 20.0,
+    "neighbour": "s8-zambrow-01",
+    "step_m": 0.018,
+    "width_other": 6.0,
+    "width_own": 6.0,
+    "width_seam": 6.0
+   },
+   {
     "chain": "c:w536432108:2315329101-5196536161",
     "end": "a",
     "in_tile_m": 10.0,
@@ -4440,6 +4471,88 @@
     "width_other": 9.505,
     "width_own": 9.5,
     "width_seam": 9.502
+   },
+   {
+    "axis_offset_m": 0.125,
+    "chain": "c:w536436345:5196568893-5196568869",
+    "end": "a",
+    "in_tile_m": 40.0,
+    "length_m": 80.0,
+    "neighbour": "s8-zambrow-01",
+    "step_m": 1.0,
+    "width_other": 5.75,
+    "width_own": 4.0,
+    "width_seam": 4.875
+   },
+   {
+    "axis_offset_m": 0.775,
+    "chain": "c:w536436347:5196568893-5196568869",
+    "end": "a",
+    "in_tile_m": 40.0,
+    "length_m": 80.0,
+    "neighbour": "s8-zambrow-01",
+    "shoulder_cm": {
+     "R": {
+      "other": [
+       100,
+       75
+      ],
+      "own": [
+       5,
+       100
+      ],
+      "seam": [
+       53,
+       88
+      ]
+     }
+    },
+    "skipped": "lane_edges / width profile without lanes_follow_width on the end section (ADR 0095)",
+    "step_m": 1.725,
+    "width_other": 10.0,
+    "width_own": 9.95,
+    "width_seam": 9.95
+   },
+   {
+    "axis_offset_m": 1.025,
+    "chain": "c:w536436352:1937517100-5196568919",
+    "end": "a",
+    "in_tile_m": 40.0,
+    "length_m": 80.0,
+    "neighbour": "s8-zambrow-01",
+    "shoulder_cm": {
+     "L": {
+      "other": [
+       100,
+       75
+      ],
+      "own": [
+       5,
+       100
+      ],
+      "seam": [
+       53,
+       88
+      ]
+     }
+    },
+    "skipped": "lane_edges / width profile without lanes_follow_width on the end section (ADR 0095)",
+    "step_m": 1.975,
+    "width_other": 9.5,
+    "width_own": 9.95,
+    "width_seam": 9.95
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w543211023:1900412028-5196568873",
+    "end": "a",
+    "in_tile_m": 1.48,
+    "length_m": 2.95,
+    "neighbour": "s8-zambrow-01",
+    "step_m": 0.25,
+    "width_other": 6.5,
+    "width_own": 6.5,
+    "width_seam": 6.5
    },
    {
     "axis_offset_m": 0.25,
@@ -4456,8 +4569,8 @@
   ],
   "sides_on_carriageway_culled": {
    "kerb_tris": 10257,
-   "parts": 333,
-   "side_tris": 116
+   "parts": 336,
+   "side_tris": 120
   },
   "signalised_junctions": 0,
   "through_lines": {
@@ -4472,7 +4585,7 @@
   },
   "verge_strips": {
    "chunks": 38,
-   "tris": 39184
+   "tris": 39228
   },
   "walled_ramps": []
  }

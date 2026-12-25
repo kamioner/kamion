@@ -4889,7 +4889,7 @@
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 425416,
+  "footprint_nodes": 425387,
   "fork_abreast": [],
   "fork_shifts": [],
   "fork_tapers": [
@@ -5105,6 +5105,18 @@
     "width_other": 5.5,
     "width_own": 5.5,
     "width_seam": 5.5
+   },
+   {
+    "axis_offset_m": 0.009,
+    "chain": "c:w220392587:4779007907-4779007908",
+    "end": "b",
+    "in_tile_m": 10.0,
+    "length_m": 20.0,
+    "neighbour": "dw678-03",
+    "step_m": 0.009,
+    "width_other": 7.5,
+    "width_own": 7.5,
+    "width_seam": 7.5
    },
    {
     "axis_offset_m": 0.169,
