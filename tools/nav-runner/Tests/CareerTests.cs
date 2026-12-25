@@ -39,7 +39,7 @@ namespace NavRunner.Tests
             return result;
         }
 
-        static NavTrip Plan(NavTripData job, TileGraph graph, double x, double y)
+        static NavTrip Plan(NavTripData job, TileGraph graph, double x, double y, float heading = float.NaN)
         {
             var trip = new NavTrip(job, id =>
             {
@@ -53,7 +53,7 @@ namespace NavRunner.Tests
             trip.SetCurrent(job.tiles[0]);
             var first = graph.Tiles[graph.IndexOf(job.tiles[0])];
             for (int i = 0; i < job.tiles.Length + 2 && !trip.PlanDone; i++)
-                trip.StepPlan(new Vector2((float)(x - first.anchorX), (float)(y - first.anchorY)), float.NaN);
+                trip.StepPlan(new Vector2((float)(x - first.anchorX), (float)(y - first.anchorY)), heading);
             Assert.True(trip.PlanDone && !trip.Failed, trip.FailReason);
             Assert.Equal(job.tiles.Length, trip.Compose(first.anchorX, first.anchorY));
             Assert.Equal(0, trip.RelaxedCount);
@@ -112,9 +112,14 @@ namespace NavRunner.Tests
             var takeover = Assert.Single(Career().takeovers);
             Assert.False(takeover.enabled);
             Assert.Null(Extended().Find(takeover.id));
+            using var first = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Nav("first_course.authored.json")));
+            Assert.Equal("etap2-powrot", first.RootElement.GetProperty("courseId").GetString());
 
             var full = Trips().Find(takeover.basedOn);
             var trip = CareerCatalog.Shorten(Trips(), takeover);
+            Assert.Equal((773333.1, 586126.1, 41.3f), (trip.startX, trip.startY, trip.startYawDeg));
+            Assert.Equal((trip.startX, trip.startY), (trip.pickupX, trip.pickupY));
+            Assert.True(trip.AtPickup("dw678-03", trip.startX, trip.startY));
             Assert.Equal(new[] { "dw678-03", "dw678-02", "dw678-01", "dw669-wiadukt" }, trip.tiles);
             Assert.Equal(3, trip.joins.Length);
             Assert.Equal((full.dockX, full.dockY, full.dockYawRad), (trip.dockX, trip.dockY, trip.dockYawRad));
@@ -122,9 +127,9 @@ namespace NavRunner.Tests
             Assert.Equal(7, full.tiles.Length);
 
             // Length along the real route graph, not between seam points.
-            var length = Plan(trip, Graph(), trip.pickupX, trip.pickupY).Combined.Length;
+            var length = Plan(trip, Graph(), trip.startX, trip.startY, trip.startYawDeg).Combined.Length;
             output.WriteLine($"{trip.id}: {length:F0} m, {trip.AgreedPln} PLN");
-            Assert.InRange(length, 4000, 5000);
+            Assert.InRange(length, 5680, 5780);
 
             // Switched on, it is an ordinary course.
             var catalog = Trips();
