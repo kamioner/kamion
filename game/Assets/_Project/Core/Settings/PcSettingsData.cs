@@ -113,6 +113,8 @@ namespace Game.Core.Settings
         public float hudScale = 1f;
         public string speedUnits = SpeedUnits.Metric;
         public PcVolumeSettings volumes = new PcVolumeSettings();
+        /// <summary>Street traffic (D103) on / off. A field missing in an older file keeps true (schema 1 unchanged).</summary>
+        public bool traffic = true;
 
         public static PcSettingsData Defaults() => new PcSettingsData();
 
@@ -132,7 +134,7 @@ namespace Game.Core.Settings
             return (display ?? new PcDisplaySettings()).SameAs(o.display ?? new PcDisplaySettings()) && vsync == o.vsync && fpsCap == o.fpsCap &&
                    graphicsTier == o.graphicsTier && Mathf.Approximately(hudScale, o.hudScale) && speedUnits == o.speedUnits &&
                    Mathf.Approximately(a.master, b.master) && Mathf.Approximately(a.engine, b.engine) &&
-                   Mathf.Approximately(a.ambient, b.ambient) && Mathf.Approximately(a.ui, b.ui) && a.gpsVoice == b.gpsVoice;
+                   Mathf.Approximately(a.ambient, b.ambient) && Mathf.Approximately(a.ui, b.ui) && a.gpsVoice == b.gpsVoice && traffic == o.traffic;
         }
 
         public static bool IsAllowedFpsCap(int cap) => Array.IndexOf(FpsCaps, cap) >= 0;

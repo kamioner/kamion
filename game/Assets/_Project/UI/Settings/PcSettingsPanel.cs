@@ -464,6 +464,9 @@ namespace Game.UI.Settings
             Segments(c, ref y, T.TouchControls, T.TouchControlsLabels, () => (int)m_TouchPending, i => m_TouchPending = UiPreferences.ParseTouchControls(i));
             // Units: the HUD and the cab displays render km/h only (ADR 0270 section Jednostki) - shown, not editable.
             Stepper(c, ref y, T.Units, () => T.UnitsMetric, null, null);
+            y += 18f;
+            Header(c, T.SectionTraffic, ref y);
+            Segments(c, ref y, T.Traffic, T.OffOnPlural, () => Pending.traffic ? 1 : 0, i => Pending.traffic = i == 1);
         }
 
         void BuildMirrors(ref float y)

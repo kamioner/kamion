@@ -9,8 +9,8 @@ namespace Game.Gameplay.Traffic
     /// no physics, so the same code runs in Unity and in tools/traffic-runner.
     /// Rules that hold by construction:
     /// - a car is created and removed only where the player cannot see it (<see cref="Hidden"/>);
-    /// - a car in the player's direction is released only if it will be out of sight at the end of its section even when
-    ///   the truck speeds up to its limiter, so it never waits in front of the player;
+    /// - a car in the player's direction is released only if it will be out of sight at the end of its section, also when
+    ///   the truck speeds up meanwhile, and it never waits in front of the player;
     /// - every step a car can still stop behind whatever is ahead, also when that brakes at full force;
     /// - a car the player hits is handed over to physics (<see cref="Phase.Loose"/>) and cleared away later.
     /// <see cref="Step"/> allocates nothing.
@@ -57,14 +57,16 @@ namespace Game.Gameplay.Traffic
         }
 
         // Car size: generic C / D segment car (TrafficProfiles, ADR 0073). WORKING_VALUE like the rest of this block.
-        public const float CarHalfLength = 2.3f, CarHalfWidth = 0.92f;
+        public const float CarHalfLength = 2.35f, CarHalfWidth = 0.92f;
         const float Wheelbase = 2.7f;
-        const float Accel = 1.8f, Comfort = 3f, Emergency = 7.5f, LeaderBraking = 8f;
+        const float Accel = 1.8f, Comfort = 3f, Emergency = 7.5f;
+        const float EarlyBraking = 2.2f, SafeBraking = 6f, LeaderBraking = 8f, ReactionS = 0.35f;
         const float StandGap = 4f, SideMargin = 0.45f, SideLookS = 1.2f;
-        const float TruckLimiter = 25f, TruckAccel = 0.5f;       // 90 km/h; a loaded truck picks up less than this
-        const float LaneMoveMs = 0.9f, LaneReturnGapM = 30f;
-        const float StuckClearS = 40f, LooseClearS = 20f, LooseForceS = 90f, TeleportM = 25f;
-        const float NearLateralM = 45f, NearEndM = 500f, SampleStepM = 1.5f;
+        // How far the truck may get while a car drives away: it picks up slowly and gains at most this much speed.
+        const float TruckLimiter = 25f, TruckSettled = 20f, TruckGain = 3f, TruckAccel = 0.35f;
+        const float PassDecidedM = 80f, PassSlackM = 100f, LaneMoveMs = 0.9f, LaneReturnGapM = 30f;
+        const float BlockingClearS = 40f, StuckClearS = 300f, LooseClearS = 20f, LooseForceS = 90f, TeleportM = 25f;
+        const float NearLateralM = 45f, WrongSideM = 5.5f, NearEndM = 500f, SampleStepM = 1.5f;
         const int SamplesPerBox = 28;
 
         readonly RoadTrafficSection[] m_Sections;
@@ -97,8 +99,13 @@ namespace Game.Gameplay.Traffic
         public int MetOncoming { get; private set; }
         public int MetSameWay { get; private set; }
         public int Contacts { get; private set; }
+        public int Discarded { get; private set; }
         /// <summary>Cars removed while the player could see them. Must stay 0 in normal driving.</summary>
         public int VisibleRemovals { get; private set; }
+        /// <summary>Where the last visible removal happened (diagnostics).</summary>
+        public int LastRemovalSection { get; private set; }
+        public float LastRemovalS { get; private set; }
+        public float LastRemovalStuckS { get; private set; }
 
         public RoadTrafficSim(RoadTrafficSection[] sections, RoadTrafficConfig config, uint seed, IWorld world = null)
         {
@@ -127,6 +134,18 @@ namespace Game.Gameplay.Traffic
             for (int i = 0; i < m_Cars.Length; i++) m_Cars[i].Phase = Phase.Free;
             ActiveCount = 0;
         }
+
+        /// <summary>The scene has no road under this new car: take it back and wait a moment before the next one.</summary>
+        public void Discard(int slot)
+        {
+            if (m_Cars[slot].Phase == Phase.Free) return;
+            m_Cars[slot].Phase = Phase.Free;
+            ActiveCount--; Discarded++;
+            m_Oncoming = Mathf.Max(m_Oncoming, 2f); m_Ahead = Mathf.Max(m_Ahead, 2f); m_Overtake = Mathf.Max(m_Overtake, 2f);
+        }
+
+        /// <summary>Station of the player on a section as seen in the last step; false = the player is elsewhere.</summary>
+        public bool PlayerStation(int section, out float s) { s = m_PlayerS[section]; return m_Near[section]; }
 
         /// <summary>Physics owns a loose car; its pose comes back here so that the others stop behind it.</summary>
         public void SetLoosePose(int slot, in Box pose)
@@ -163,12 +182,15 @@ namespace Game.Gameplay.Traffic
                 var section = m_Sections[k];
                 section.Project(view.Tractor.X, view.Tractor.Y, out float s, out float lateral, out int segment);
                 m_PlayerS[k] = s; m_PlayerLateral[k] = lateral;
+                bool wasNear = m_Near[k];
                 m_Near[k] = Mathf.Abs(lateral) < NearLateralM && s > -NearEndM && s < section.Length + NearEndM;
                 m_SampleCount[k] = 0;
                 if (!m_Near[k]) continue;
                 int hint = segment;
                 section.Point(s, 0f, ref hint, out _, out _, out float dx, out float dy);
-                m_Own[k] = dx * view.Tractor.Dx + dy * view.Tractor.Dy > 0f;
+                // The truck turns by up to 90 degrees on a roundabout: only a clear direction changes the side.
+                float same = dx * view.Tractor.Dx + dy * view.Tractor.Dy;
+                if (!wasNear || same > 0.7f || same < -0.7f) m_Own[k] = same > 0f;
                 for (int b = 0; b < m_BoxCount; b++) Sample(k, section, m_Boxes[b], segment, b >= 2 || b == 1 && !view.HasTrailer);
             }
         }
@@ -206,7 +228,7 @@ namespace Game.Gameplay.Traffic
             float target = car.Factor * section.SpeedAt(car.S, ref car.Hint);
             float left = Mathf.Min(car.Lateral, car.TargetLateral) - CarHalfWidth - SideMargin;
             float right = Mathf.Max(car.Lateral, car.TargetLateral) + CarHalfWidth + SideMargin;
-            float safe = float.MaxValue;
+            float safe = float.MaxValue, early = float.MaxValue;
 
             for (int i = 0; i < m_Cars.Length; i++)
             {
@@ -214,7 +236,7 @@ namespace Game.Gameplay.Traffic
                 if (other == car || other.Phase != Phase.Driving || other.Section != car.Section || other.S <= car.S) continue;
                 if (Mathf.Max(other.Lateral, other.TargetLateral) + CarHalfWidth < left ||
                     Mathf.Min(other.Lateral, other.TargetLateral) - CarHalfWidth > right) continue;
-                safe = Mathf.Min(safe, SafeSpeed(other.S - CarHalfLength - front, other.Speed, dt));
+                Follow(other.S - CarHalfLength - front, other.Speed, dt, ref safe, ref early);
             }
 
             if (m_Near[car.Section])
@@ -230,52 +252,64 @@ namespace Game.Gameplay.Traffic
                     float a = m_SampleLateral[k][i], b = m_SampleFuture[k][i];
                     bool inWay = Mathf.Max(a, b) > left && Mathf.Min(a, b) < right;
                     if (!inWay && !(wholeRoad && s > front && Mathf.Abs(a) < 7f)) continue;
-                    safe = Mathf.Min(safe, SafeSpeed(s - front, m_SampleSpeed[k][i], dt));
+                    Follow(s - front, m_SampleSpeed[k][i], dt, ref safe, ref early);
                 }
             }
 
             // End of the section still in sight: wait there like at a give-way line (never in front of the player's truck).
             float rest = section.Length - front;
-            if (rest < 160f && !AheadOfPlayer(car) && !HiddenAtEnd(section, view)) safe = Mathf.Min(safe, SafeSpeed(rest + StandGap - 1f, 0f, dt));
+            if (rest < 160f && !AheadOfPlayer(car) && !HiddenAtEnd(section, view)) Follow(rest + StandGap - 1f, 0f, dt, ref safe, ref early);
 
+            target = Mathf.Min(target, early);
             float wanted = Mathf.Min(car.Speed + Accel * dt, target);
             if (target < car.Speed) wanted = Mathf.Max(target, car.Speed - Comfort * dt);
             if (safe < wanted) wanted = Mathf.Max(safe, car.Speed - Emergency * dt);
             return wanted < 0.02f ? 0f : wanted;
         }
 
-        /// <summary>Highest speed from which the car still stops behind a leader that brakes harder than it does.</summary>
-        static float SafeSpeed(float gap, float leader, float dt)
+        /// <summary>
+        /// Limits from one obstacle ahead: <paramref name="early"/> = braking gently from far away,
+        /// <paramref name="safe"/> = the car still stops in time when the one ahead brakes at full force.
+        /// </summary>
+        static void Follow(float gap, float leader, float dt, ref float safe, ref float early)
         {
-            float bt = Comfort * (dt + 0.35f);
-            float l = Mathf.Max(0f, leader);
-            float room = gap - StandGap + Mathf.Min(0f, leader) * 1.5f;
-            if (room <= 0f) return 0f;
-            return Mathf.Max(0f, -bt + Mathf.Sqrt(bt * bt + 2f * Comfort * (room + l * l / (2f * LeaderBraking))));
+            float room = gap - StandGap + Mathf.Min(0f, leader) * 1.5f, l = Mathf.Max(0f, leader);
+            if (room <= 0f) { safe = early = 0f; return; }
+            early = Mathf.Min(early, Mathf.Sqrt(l * l + 2f * EarlyBraking * room));
+            float bt = SafeBraking * (dt + ReactionS);
+            safe = Mathf.Min(safe, Mathf.Max(0f, -bt + Mathf.Sqrt(bt * bt + 2f * SafeBraking * (room + l * l / (2f * LeaderBraking)))));
         }
 
         bool AheadOfPlayer(Car car) => m_Near[car.Section] && m_Own[car.Section] && car.S > m_PlayerS[car.Section];
 
-        /// <summary>Distance the truck can cover in t seconds when it picks up to its limiter.</summary>
+        /// <summary>Distance the truck is expected to cover at most in t seconds.</summary>
         static float TruckReach(float speed, float t)
         {
-            float v = Mathf.Clamp(speed, 0f, TruckLimiter), up = (TruckLimiter - v) / TruckAccel;
-            return t <= up ? v * t + 0.5f * TruckAccel * t * t : v * up + 0.5f * TruckAccel * up * up + TruckLimiter * (t - up);
+            float v = Mathf.Clamp(speed, 0f, TruckLimiter), top = Mathf.Min(TruckLimiter, Mathf.Max(TruckSettled, v + TruckGain));
+            float up = (top - v) / TruckAccel;
+            return t <= up ? v * t + 0.5f * TruckAccel * t * t : v * up + 0.5f * TruckAccel * up * up + top * (t - up);
         }
 
         /// <summary>Will a car that starts at s now be out of the player's sight when it reaches the end of the section?</summary>
-        bool LeavesUnseen(int k, float s, float factor)
+        bool LeavesUnseen(int k, float s, float factor, float slack = 0f, float lostS = 0f)
         {
             var section = m_Sections[k];
             int hint = 0;
-            float t = (section.TimeAt(section.Length, ref hint) - section.TimeAt(s, ref hint)) / factor;
+            float t = (section.TimeAt(section.Length, ref hint) - section.TimeAt(s, ref hint)) / factor + lostS;
             float speed = Mathf.Sqrt(m_Boxes[0].Vx * m_Boxes[0].Vx + m_Boxes[0].Vy * m_Boxes[0].Vy);
-            if (m_Own[k]) return section.Length - (m_PlayerS[k] + TruckReach(speed, t)) >= m_Config.hideM;
+            if (m_Own[k]) return section.Length - (m_PlayerS[k] + TruckReach(speed, t)) >= m_Config.hideM - slack;
             // Oncoming: the truck moves towards s = 0. It must be well past the end; a truck that stops is handled in Decide.
             return section.Length - (m_PlayerS[k] - speed * t) >= m_Config.hideBehindM;
         }
 
-        bool MayPass(Car car) => LeavesUnseen(car.Section, Mathf.Max(0f, car.S), car.Factor);
+        // Close behind the truck the decision stands unless the way really became too short (no late hard braking).
+        bool MayPass(Car car)
+        {
+            float s = Mathf.Max(0f, car.S), free = car.Factor * m_Sections[car.Section].SpeedAt(s, ref car.Hint);
+            float slower = Mathf.Max(0f, free - car.Speed);      // time lost while it picks up speed again
+            return LeavesUnseen(car.Section, s, car.Factor, m_PlayerS[car.Section] - car.S < PassDecidedM ? PassSlackM : 0f,
+                slower * slower / (2f * Accel * free));
+        }
 
         void Advance(Car car, float dt, in View view)
         {
@@ -314,7 +348,17 @@ namespace Game.Gameplay.Traffic
             if (car.S + CarHalfLength >= section.Length - 1.5f && (hidden || AheadOfPlayer(car))) Remove(car, view);
             // Out of sight now but not at the end of the section any more: leave while nobody looks.
             else if (hidden && AheadOfPlayer(car) && !LeavesUnseen(car.Section, car.S, car.Factor)) Remove(car, view);
-            else if (car.StuckS > 5f && hidden || car.StuckS > StuckClearS) Remove(car, view);
+            // Nothing may stay for good: least of all something standing in front of the player.
+            else if (car.StuckS > 5f && hidden || car.StuckS > StuckClearS || car.StuckS > BlockingClearS && BlocksPlayer(car)) Remove(car, view);
+        }
+
+        /// <summary>Stands ahead of the truck in its direction, or faces a truck that drives against the traffic.</summary>
+        bool BlocksPlayer(Car car)
+        {
+            int k = car.Section;
+            if (!m_Near[k]) return false;
+            return m_Own[k] ? car.S > m_PlayerS[k]
+                            : car.S < m_PlayerS[k] && m_PlayerS[k] < m_Sections[k].Length && Mathf.Abs(m_PlayerLateral[k]) < WrongSideM;
         }
 
         void ReturnToRightLane(Car car, RoadTrafficSection section, float dt)
@@ -355,7 +399,7 @@ namespace Game.Gameplay.Traffic
 
         void Remove(Car car, in View view)
         {
-            if (!Hidden(car.Pose.X, car.Pose.Y, view)) VisibleRemovals++;
+            if (!Hidden(car.Pose.X, car.Pose.Y, view)) { VisibleRemovals++; LastRemovalSection = car.Section; LastRemovalS = car.S; LastRemovalStuckS = car.StuckS; }
             car.Phase = Phase.Free;
             ActiveCount--;
         }
@@ -409,6 +453,8 @@ namespace Game.Gameplay.Traffic
                 var section = m_Sections[k];
                 if (!m_Own[k])
                 {
+                    // Nobody new towards a truck that is driving on the wrong carriageway.
+                    if (Mathf.Abs(m_PlayerLateral[k]) < WrongSideM && m_PlayerS[k] > 0f && m_PlayerS[k] < section.Length) continue;
                     // From the far end, at the latest when that end is still out of sight.
                     if (m_Oncoming <= 0f && Try(k, Mathf.Max(CarHalfLength, m_PlayerS[k] - Range(480f, 620f)), section.RightLane, Range(0.88f, 1f), view))
                         m_Oncoming = Range(m_Config.oncomingMinS, m_Config.oncomingMaxS);

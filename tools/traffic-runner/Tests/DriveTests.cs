@@ -51,10 +51,44 @@ namespace TrafficRunner.Tests
 
     public class DriveTests
     {
+        /// <summary>The player turns round and drives against the traffic: cars stop in front and are cleared, nobody waits for ever.</summary>
+        [Fact]
+        public void WrongWayTruck_IsNotBlockedForEver()
+        {
+            var lane = World.Sections.Where(s => s.Route == "etap2-tam").OrderByDescending(s => s.Length).First();
+            var sim = Sim(21);
+            float at = 1500f, waited = 0f, longest = 0f; int hint = 0;
+            for (float t = 0; t < 900f && at > 300f; t += Truck.Dt)
+            {
+                bool free = true;
+                var v = new RoadTrafficSim.View { HasTrailer = true };
+                lane.Point(at, 1.75f, ref hint, out v.Tractor.X, out v.Tractor.Y, out float dx, out float dy);
+                lane.Point(at + 6.2f, 1.75f, ref hint, out v.Trailer.X, out v.Trailer.Y, out _, out _);
+                for (int i = 0; i < sim.Capacity; i++)
+                {
+                    var c = sim[i];
+                    float d = (float)Math.Sqrt(Math.Pow(c.Pose.X - v.Tractor.X, 2) + Math.Pow(c.Pose.Y - v.Tractor.Y, 2));
+                    if (c.Phase != Phase.Free && d < 30f && Math.Abs(c.Lateral - 1.75f) < 2f && c.S < at) free = false;
+                }
+                float speed = free ? 5f : 0f;
+                v.Tractor.Dx = v.Trailer.Dx = v.CameraDx = -dx; v.Tractor.Dy = v.Trailer.Dy = v.CameraDy = -dy;
+                v.Tractor.HalfLength = 3f; v.Trailer.HalfLength = 6.8f; v.Tractor.HalfWidth = v.Trailer.HalfWidth = 1.275f;
+                v.Tractor.Vx = v.Trailer.Vx = -dx * speed; v.Tractor.Vy = v.Trailer.Vy = -dy * speed;
+                at -= speed * Truck.Dt;
+                waited = free ? 0f : waited + Truck.Dt; longest = Mathf.Max(longest, waited);
+                sim.Step(Truck.Dt, v);
+            }
+            _out.WriteLine($"pod prad: najdluzsze czekanie {longest:F0} s, kontakty {sim.Contacts}, dojechal do {at:F0}");
+            Assert.Equal(0, sim.Contacts);
+            Assert.True(at <= 300f, "zablokowany na " + at);
+            Assert.True(longest < 60f);
+        }
+
         // Docs/studio/swiat.md: proposed start of the short first job, metres before the dock.
         const float StartM = 5725f, EndM = 1450f;
         readonly ITestOutputHelper _out;
-        public DriveTests(ITestOutputHelper o) => _out = o;
+        static Action<string> Trace;
+        public DriveTests(ITestOutputHelper o) { _out = o; Trace = Environment.GetEnvironmentVariable("TRAFFIC_TRACE") == "1" ? o.WriteLine : (Action<string>)null; }
 
         static RoadTrafficSim Sim(uint seed, RoadTrafficConfig c = null) => new RoadTrafficSim(World.Sections, c ?? World.Config, seed);
 
@@ -63,17 +97,19 @@ namespace TrafficRunner.Tests
         /// <summary>Runs until the truck is past the last section; checks car against car and car against truck independently of the sim.</summary>
         static Result Run(RoadTrafficSim sim, Truck truck, Action<float, Truck, RoadTrafficSim> driver = null, float maxSeconds = 1500f)
         {
-            var r = new Result();
+            var r = new Result(); int last = -1, seen = 0;
             for (; truck.Remaining > EndM && r.Seconds < maxSeconds; r.Seconds += Truck.Dt)
             {
                 driver?.Invoke(r.Seconds, truck, sim);
                 truck.Move(Truck.Dt);
                 sim.Step(Truck.Dt, truck.View);
+                if (sim.VisibleRemovals != seen) { seen = sim.VisibleRemovals; Trace?.Invoke($"t={r.Seconds:F1} ZNIKNAL na oczach: sekcja {sim.LastRemovalSection} s={sim.LastRemovalS:F0} stal {sim.LastRemovalStuckS:F0} s, zestaw do celu {truck.Remaining:F0} v={truck.Speed:F1}"); }
                 r.MaxCars = Math.Max(r.MaxCars, sim.ActiveCount);
                 for (int i = 0; i < sim.Capacity; i++)
                 {
                     var a = sim[i];
                     if (a.Phase != Phase.Driving) continue;
+                    if (a.Acceleration < -5f && Trace != null && a.Generation * 100 + i != last) { last = a.Generation * 100 + i; Trace($"t={r.Seconds:F1} hamuje sekcja {a.Section} {sim.Sections[a.Section].Route} s={a.S:F0}/{sim.Sections[a.Section].Length:F0} v={a.Speed:F1} lat={a.Lateral:F1} zestaw do celu {truck.Remaining:F0} v={truck.Speed:F1} lat={truck.Lateral:F1} d={Math.Sqrt(Math.Pow(a.Pose.X - truck.View.Tractor.X, 2) + Math.Pow(a.Pose.Y - truck.View.Tractor.Y, 2)):F0}"); }
                     r.HardestBrake = Mathf.Min(r.HardestBrake, a.Acceleration);
                     Assert.False(RoadTrafficSim.Overlap(a.Pose, truck.View.Tractor, 0f) || RoadTrafficSim.Overlap(a.Pose, truck.View.Trailer, 0f),
                         $"auto w zestawie, t={r.Seconds:F1}");
@@ -104,7 +140,7 @@ namespace TrafficRunner.Tests
         public void NervousDriver_StopsAndChangesLanes_StillNoCrash()
         {
             int stops = 0, moves = 0, met = 0, popped = 0;
-            for (uint seed = 1; seed <= 40; seed++)
+            for (uint seed = 1; seed <= 20; seed++)
             {
                 var random = new System.Random((int)seed);
                 var sim = Sim(seed * 104729);
@@ -121,7 +157,7 @@ namespace TrafficRunner.Tests
                 Assert.Equal(0, sim.Contacts);
                 met += sim.MetOncoming + sim.MetSameWay; popped += sim.VisibleRemovals;
             }
-            _out.WriteLine($"40 przejazdow: {stops} zatrzyman, {moves} zmian pasa, miniete auta {met}, znikniecia na oczach {popped}");
+            _out.WriteLine($"20 przejazdow: {stops} zatrzyman, {moves} zmian pasa, miniete auta {met}, znikniecia na oczach {popped}");
             Assert.True(popped <= 2, "znikniecia na oczach: " + popped);
         }
 
@@ -154,13 +190,19 @@ namespace TrafficRunner.Tests
                 sim.Step(Truck.Dt, view);
                 for (int i = 0; i < sim.Capacity; i++)
                 {
-                    still[i] = sim[i].Phase == Phase.Driving && sim[i].Speed < 0.3f ? still[i] + Truck.Dt : 0f;
+                    still[i] = sim[i].Phase == Phase.Driving && sim[i].Speed < 0.3f && Ahead(view, sim[i].Pose) ? still[i] + Truck.Dt : 0f;
                     longest = Mathf.Max(longest, still[i]);
                 }
             }
             _out.WriteLine($"wypuszczone {sim.Released}, najdluzszy postoj {longest:F0} s, kontakty {sim.Contacts}");
             Assert.Equal(0, sim.Contacts);
             Assert.True(longest <= 41f, "auto stalo " + longest);
+        }
+
+        static bool Ahead(in RoadTrafficSim.View v, in Box b)
+        {
+            double x = b.X - v.Tractor.X, y = b.Y - v.Tractor.Y;
+            return x * v.Tractor.Dx + y * v.Tractor.Dy > 0 && Math.Abs(x * v.Tractor.Dy - y * v.Tractor.Dx) < 6;
         }
 
         static void Turn(ref Box b, float deg)

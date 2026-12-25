@@ -58,6 +58,8 @@ namespace Game.UI.Settings
         public const string GpsVoiceNote = "Nawigacja zapowiada manewry. W tym czasie dźwięki silnika i otoczenia cichną.";
 
         // ---- gameplay / HUD
+        public const string SectionTraffic = "RUCH NA DROGACH";
+        public const string Traffic = "Inne samochody";
         public const string HudDetail = "Tryb HUD";
         public static readonly string[] HudDetailLabels = { "podstawowy", "rozszerzony" };
         public const string HudDetailNote = "Domyślnie tryb HUD przełącza klawisz I.";
