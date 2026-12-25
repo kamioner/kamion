@@ -9866,3 +9866,4 @@ codex-odbior-13-s25 Przy bramie −0,395 m. Dalej Import-Csv r3/margin.csv
 codex-odbior-13-s25 Czysty player, przyjęto etap2-powrot. Dalej pwsh drive.ps1 picRclear etap2-powrot dw678-03 0 clear photoRclear
 codex-odbior-13-s25 Zdjęcia High clear i overcast, oględziny photos.png. Dalej wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 codex-odbior-13-s25 Budżety 76/77, stary model Bieżeństwa. Dalej blender -b --factory-startup -P tools/blender/world/landmarks/make_viaduct.py -- --spec Data/Regions/bialystok-industrial-c/generated/landmarks/viaduct_biezenstwa.spec.json
+codex-odbior-13-s25 Blender odtworzył identyczny GLB, zmieniony tylko SHA specyfikacji. Dalej wgpy.cmd -m pytest -q tests/gis/test_hero_bridge.py
