@@ -514,10 +514,6 @@ namespace Game.Gameplay
             if (stage == DeliveryFlow.Stage.Unloaded || stage == DeliveryFlow.Stage.Abandoned) return;
             int cur = ws.Graph.IndexOf(nav.regionId);
             if (cur < 0) return;
-            m_CargoTrip.SetCurrent(nav.regionId);
-            // A previous planning failure is sticky. Retry from the current pose on explicit restore.
-            if (m_CargoTrip.Failed && m_CargoTrip.Current >= 0)
-                m_CargoTrip.ReplanRemaining(nav.CurrentTruckLimits());
             nav.StartTrip(m_CargoTrip, ws.Graph.Tiles[cur].anchorX, ws.Graph.Tiles[cur].anchorY, remember: false);
             ClearPlan();
         }
