@@ -215,7 +215,7 @@ namespace Game.UI
             Header(content, "PRZYPISANIA", colW, ref y);
             foreach (var def in DrivingActionCatalog.All)
             {
-                if (!def.Visible) continue;
+                if (!def.VisibleOn(m_GamepadPage)) continue;
                 var action = set.Map.FindAction(def.Name, true);
                 BindingRow(content, colW, ref y, def, action);
             }

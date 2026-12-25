@@ -27,6 +27,29 @@ namespace Game.Tests
                     .Invoke(null, new[] { device });
         }
 
+        [Test]
+        public void LookHasOnlyAPadRow()
+        {
+            var owner = new GameObject("Look");
+            using var actions = new DrivingActions();
+            var panel = InputBindingsPanel.Create(owner.transform, actions, InputBindingsStore.Defaults(null),
+                null, null, null);
+            try
+            {
+                const string row = "Viewport/Content/Row Rozglądanie/Binding";
+                panel.PanelRect.Find("Pad").GetComponent<Button>().onClick.Invoke();
+                Assert.IsNotNull(panel.PanelRect.Find(row));
+                panel.PanelRect.Find("Klawiatura").GetComponent<Button>().onClick.Invoke();
+                Assert.IsNotNull(panel.PanelRect.Find("Viewport/Content/Row Klakson/Binding"));
+                Assert.IsNull(panel.PanelRect.Find(row), "Klawiatura nie obsługuje akcji Vector2");
+            }
+            finally
+            {
+                panel.Close();
+                UnityEngine.Object.Destroy(owner);
+            }
+        }
+
         static void Queue(object device, bool pad, string button)
         {
             var type = InputType(pad ? "LowLevel.GamepadState" : "LowLevel.KeyboardState");
