@@ -9931,3 +9931,6 @@ Następnie $ dotnet test tools/controls-runner/Tests -c Release
 
 codex-integ-gra-s25 — pad 06-fps-po-zmianie-dzwieku.
 Następnie $ dotnet test tools/controls-runner/Tests -c Release
+
+codex-integ-gra-s25 — hud 01-powrot-minimapy.
+Następnie $ dotnet test tools/hud-runner/Tests -c Release
