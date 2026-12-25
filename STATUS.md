@@ -9990,3 +9990,5 @@ codex-integ-gra-s25 — generacja Trailer Win64 OK. Następnie $ Unity.exe -exec
 codex-integ-gra-s25 — generacja Truck Win64 OK. Następnie $ pwsh scripts/test.ps1 -BuildTarget Win64
 
 codex-integ-gra-s25 — EditMode Win64 exit 1. Następnie $ pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+codex-integ-gra-s25 — PlayMode Win64 exit 1. Następnie $ pwsh scripts/build-windows.ps1
