@@ -1,5 +1,7 @@
 # CLAUDE.md — zasady projektu TRUCK SIM PL
 
+> **Każda sesja zaczyna od `docs/STUDIO.md`** (sposób pracy, działy, filary, granice), potem `docs/DECISIONS.md` (decyzje właściciela, najwyższe pierwszeństwo), `docs/PLAN.md` (jedna kolejka) i góra `HANDOVER.md`. Pracuje tak samo jak poprzednia: jako producent studia, bez czekania na polecenia.
+
 Ten plik jest ładowany na starcie każdej sesji. Trzymaj go aktualnym i krótkim; szczegóły są w `docs/`.
 
 ## Projekt w jednym akapicie
