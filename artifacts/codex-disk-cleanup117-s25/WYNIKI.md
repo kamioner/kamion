@@ -362,3 +362,7 @@ Stan względem main cb960c4165. Kod oznacza zakończenie procesu, wynik wymaga p
 - tile-podlaskie-090-138-s25 (exit=0)
 - tile-podlaskie-091-136-s25 (exit=0)
 - tile-podlaskie-104-151-r2-s25 (exit=0)
+
+## Usuwanie
+E — usunięto codex-publikuj-bezpiecznie-s25 (6 302 249 169 B plików). Ostatni status exit=0, czysty Git, c3c3212205 jest przodkiem main. Po próbie rmwt.ps1 -DryRun wykonano rmwt.ps1 i git worktree prune. Brak katalogu, aliasu i rejestracji, gałąź zachowana. Wolne bezpośrednio przed i po 58 268 512 256 → 64 668 942 336 B.
+C — oba osierocone katalogi pozostawiono. tile-bialystok-dojlidy-gorne-s25 jest chroniony, codex-game-triage126-s25 (0,483 GB) ma niescalony wynik exit=0. Na D i E nie znaleziono osieroconych katalogów fizycznych.
