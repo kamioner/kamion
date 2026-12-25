@@ -9949,3 +9949,6 @@ Następnie $ dotnet test tools/nav-runner/Tests
 
 codex-integ-gra-s25 — fizyka 01-luz.
 Następnie $ dotnet test tools/physics-runner/Tests -c Release
+
+codex-integ-gra-s25 — fizyka 02-kierunek.
+Następnie $ dotnet test tools/physics-runner/Tests -c Release

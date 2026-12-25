@@ -88,6 +88,16 @@ namespace Game.Vehicle.Physics
         GearSelector _rejectedSelector;
         const double SelectorEngageSpeed = 1.0;
 
+        /// <summary>Filter one button edge before the cab latches a direction for the HUD, cameras and driveline.</summary>
+        public static GearSelector CabSelector(GearSelector current, GearSelector requested, double speed)
+        {
+            // The AMT can re-engage a road gear after an accidental N while rolling forward.
+            if (current == GearSelector.Neutral && requested == GearSelector.Drive
+                && speed >= -SelectorEngageSpeed && !double.IsInfinity(speed))
+                return requested;
+            return DirectionRequest.Evaluate(current, requested, true, speed, SelectorEngageSpeed).Command ?? current;
+        }
+
         public AmtController(GearboxDefinition def, double finalDrive)
         {
             def.Validate();

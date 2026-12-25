@@ -1026,9 +1026,13 @@ namespace Game.Gameplay
         {
             switch (intent.Selector)
             {
-                case SelectorRequest.Drive: m_Selector = GearSelector.Drive; break;
+                case SelectorRequest.Drive:
+                    m_Selector = AmtController.CabSelector(m_Selector, GearSelector.Drive, vehicle.Model.SpeedForward);
+                    break;
                 case SelectorRequest.Neutral: m_Selector = GearSelector.Neutral; break;
-                case SelectorRequest.Reverse: m_Selector = GearSelector.Reverse; break;
+                case SelectorRequest.Reverse:
+                    m_Selector = AmtController.CabSelector(m_Selector, GearSelector.Reverse, vehicle.Model.SpeedForward);
+                    break;
             }
             if (intent.ToggleParkingBrake) { m_Parking = !m_Parking; Flash(m_Parking ? "Hamulec postojowy: ZACIĄGNIĘTY" : "Hamulec postojowy: zwolniony"); }
             if (intent.ToggleManual && m_Selector == GearSelector.Drive) { m_Manual = !m_Manual; Flash(m_Manual ? "Skrzynia: tryb ręczny (−/+)" : "Skrzynia: tryb automatyczny"); }
