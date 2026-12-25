@@ -51,9 +51,9 @@ namespace Game.Gameplay
             {
                 if (start != null) return start;
                 var chosen = Resources.Load<TextAsset>("Nav/first_course.authored");
-                var trips = Resources.Load<TextAsset>("Nav/cargo_trips.authored");
+                var trips = CareerCatalog.LoadTrips();
                 if (chosen == null || trips == null) return null;
-                var trip = JsonUtility.FromJson<NavTripsData>(trips.text).Find(JsonUtility.FromJson<StartData>(chosen.text).courseId);
+                var trip = trips.Find(JsonUtility.FromJson<StartData>(chosen.text).courseId);
                 if (trip == null || !trip.surveyAccepted || trip.tiles == null || trip.tiles.Length == 0)
                 {
                     Debug.LogWarning("[GUIDE] start course missing or not accepted");

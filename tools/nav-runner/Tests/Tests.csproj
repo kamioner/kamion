@@ -30,6 +30,7 @@
     <Compile Include="../../../game/Assets/_Project/UI/Skins/CoursePreview.cs" Link="Skins/CoursePreview.cs" />
     <Compile Include="../../../game/Assets/_Project/Vehicle/Runtime/CargoPreset.cs" Link="Navigation/CargoPreset.cs" />
     <Compile Include="../../../game/Assets/_Project/World/Runtime/Streaming/TileGraph.cs" Link="Navigation/TileGraph.cs" />
+    <Compile Include="../../../game/Assets/_Project/Gameplay/CareerProgress.cs;../../../game/Assets/_Project/Gameplay/NextCourse.cs;../../../game/Assets/_Project/Gameplay/PaidClients.cs;../../../game/Assets/_Project/Gameplay/DeliveryLedger.cs" LinkBase="Gameplay" />
     <None Include="../Golden/golden_routes.json" CopyToOutputDirectory="PreserveNewest" Link="golden_routes.json" />
   </ItemGroup>
 

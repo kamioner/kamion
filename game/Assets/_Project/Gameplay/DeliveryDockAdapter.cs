@@ -75,7 +75,21 @@ namespace Game.Gameplay
                     var adapter = lab.gameObject.AddComponent<DeliveryDockAdapter>();
                     adapter.navigation = follower;
                     adapter.truck = lab.vehicle;
+                    _ = adapter.Finale;
                 }
+        }
+
+        CourseFinale finale;
+        // Installed with the adapter: it has to measure the drive from the acceptance on.
+        CourseFinale Finale
+        {
+            get
+            {
+                if (finale != null) return finale;
+                finale = gameObject.AddComponent<CourseFinale>();
+                finale.Initialize(navigation, truck);
+                return finale;
+            }
         }
 
         void OnDestroy() => view?.Dispose();
@@ -110,10 +124,10 @@ namespace Game.Gameplay
             var receipt = DeliveryReceipt.Find(snapshot, last.Id);
             if (accepted == null || (receipt.State == DeliveryReceipt.Status.Paid && accepted.id != last.DefinitionId))
             {
-                var asset = Resources.Load<TextAsset>("Nav/cargo_trips.authored");
-                accepted = asset ? JsonUtility.FromJson<NavTripsData>(asset.text)?.Find(last.DefinitionId) : null;
+                accepted = CareerCatalog.LoadTrips()?.Find(last.DefinitionId);
             }
             courseLabel = accepted?.label;
+            trip = accepted;
             if (receipt.State == DeliveryReceipt.Status.Paid)
             {
                 Show(receipt);
@@ -256,7 +270,7 @@ namespace Game.Gameplay
             }
         }
 
-        Action confirm, nextJob, openJobs;
+        Action confirm, openJobs;
         PcInputBridge input;
 
         // The whole course works without a mouse: the same key confirms the unload and then opens the next jobs.
@@ -264,21 +278,14 @@ namespace Game.Gameplay
         {
             if (openFrame >= 0 && Time.frameCount >= openFrame) ShowJobs();
             confirm ??= Confirm;
-            nextJob ??= NextJob;
             openJobs ??= OpenJobs;
-            PcInputBridge.Confirm = visible ? confirm : view != null && view.Paid ? nextJob : null;
+            PcInputBridge.Confirm = visible ? confirm : Finale.Waiting ? Finale.Confirm : null;
             PcInputBridge.OpenJobs = openJobs;
         }
 
         void ReleaseKeys() => PcInputBridge.Confirm = PcInputBridge.OpenJobs = null;
 
         string Key => input || TryGetComponent(out input) ? input.ConfirmLabel : "Enter";
-
-        void NextJob()
-        {
-            view?.Hide();
-            OpenJobs();
-        }
 
         // Not in the same frame: the Enter that opens the board must not also press a button on it.
         void OpenJobs() => openFrame = Time.frameCount + 2;
@@ -351,8 +358,10 @@ namespace Game.Gameplay
             Show(result.Value.Entry);
         }
 
-        void Show(DeliveryReceipt receipt) =>
-            (view ??= new DeliveryReceiptView(Confirm)).ShowPaid(receipt.DeliveryId,
-                receipt.Payment.Value, profile.Balance, courseLabel, NextJob, Key);
+        void Show(DeliveryReceipt receipt)
+        {
+            view?.Hide();
+            Finale.Show(profile, receipt, trip, courseLabel);
+        }
     }
 }

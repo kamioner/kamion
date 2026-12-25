@@ -414,9 +414,9 @@ namespace Game.Gameplay
             heading = Quaternion.identity;
             var root = FindAnyObjectByType<Game.World.WorldRegionRoot>();
             if (root == null || root.gameObject.scene != gameObject.scene) return false;
-            var catalog = Resources.Load<TextAsset>("Nav/cargo_trips.authored");
+            var catalog = Game.UI.Navigation.CareerCatalog.LoadTrips();
             if (catalog == null) return false;
-            var jobs = JsonUtility.FromJson<Game.UI.Navigation.NavTripsData>(catalog.text).trips;
+            var jobs = catalog.trips;
             // Several courses may start in one region. The first course has its own place.
             string first = FirstCourseCoach.Requested ? FirstCourseCoach.StartCourse?.id : null;
             if (first != null) System.Array.Sort(System.Array.ConvertAll(jobs, j => j.id == first ? 0 : 1), jobs);

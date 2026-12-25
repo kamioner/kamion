@@ -14,7 +14,15 @@ namespace UnityEngine
     {
         static readonly JsonSerializerOptions Options = new() { IncludeFields = true, IgnoreReadOnlyProperties = true };
         public static string ToJson(object value, bool pretty = false) => JsonSerializer.Serialize(value, Options);
-        public static T FromJson<T>(string text) => JsonSerializer.Deserialize<T>(text, Options);
+        public static T FromJson<T>(string text)
+        {
+            var value = JsonSerializer.Deserialize<T>(text, Options);
+            using var doc = JsonDocument.Parse(text);
+            foreach (var field in typeof(T).GetFields(System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic))
+                if (field.IsDefined(typeof(SerializeField), false) && doc.RootElement.TryGetProperty(field.Name, out var data))
+                    field.SetValue(value, data.Deserialize(field.FieldType, Options));
+            return value;
+        }
         public static void FromJsonOverwrite(string text, object target)
         {
             using var doc = JsonDocument.Parse(text);
@@ -22,6 +30,21 @@ namespace UnityEngine
                 if (!field.IsStatic && doc.RootElement.TryGetProperty(field.Name, out var value))
                     field.SetValue(target, value.Deserialize(field.FieldType, Options));
         }
+    }
+
+    [AttributeUsage(AttributeTargets.Field)]
+    public sealed class SerializeField : Attribute { }
+
+    public sealed class TextAsset { public string text; }
+
+    public static class Resources
+    {
+        public static T Load<T>(string path) where T : class => null;
+    }
+
+    public static class Application
+    {
+        public static string persistentDataPath => System.IO.Path.GetTempPath();
     }
 
     public static class PlayerPrefs

@@ -92,7 +92,7 @@ namespace Game.UI.Navigation
         Skins.DispatchBoard m_Board;
         readonly Skins.DispatchModel m_Dispatch = new Skins.DispatchModel();
 
-        public Func<string, (string client, decimal? paymentPln)> OfferTerms { get; set; }
+        public Func<string, (string client, decimal? paymentPln)> OfferTerms { get; set; } = CareerCatalog.Terms;
 
         bool SyncDispatch() => m_Dispatch.Sync(m_Nav.TripIds, m_Nav.TripLabels, m_Nav.Trip?.Id,
             m_Nav.CargoOfferStatus ?? m_Nav.Trip?.Label ?? NavText.TripNone, m_Nav.RequestTrip);

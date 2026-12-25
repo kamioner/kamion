@@ -91,6 +91,14 @@ namespace UnityEngine
 
     public class Object { }
 
+    public enum RuntimeInitializeLoadType { SubsystemRegistration }
+
+    [AttributeUsage(AttributeTargets.Method)]
+    public sealed class RuntimeInitializeOnLoadMethodAttribute : Attribute
+    {
+        public RuntimeInitializeOnLoadMethodAttribute(RuntimeInitializeLoadType type) { }
+    }
+
     public class TextAsset : Object
     {
         public byte[] bytes = Array.Empty<byte>();
