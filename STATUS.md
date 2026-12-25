@@ -9851,3 +9851,6 @@ Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\cod
 
 codex-podlasie-produkty90-s25 — 0 kopii, 0 GB, blokada czyszczenia Library na D, 77 testów GIS OK. Raport artifacts/codex-podlasie-produkty90-s25/WYNIKI.md.
 Następny krok po scaleniu: pwsh -File artifacts/codex-podlasie-produkty90-s25/audit.ps1 recheck
+
+codex-podlasie-produkty91-s25 — 11 kafli exit=0, 0 scalonych. Kontrola cache SSD.
+Dalej: Import-Csv artifacts/codex-podlasie-produkty91-s25/before.csv | Where-Object Library -eq True
