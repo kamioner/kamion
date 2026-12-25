@@ -17,6 +17,7 @@ namespace Game.Gameplay
         DeliveryFlow flow;
         CompanyProfile profile;
         RampSettlement settlement;
+        readonly DockTrailRecorder recorder = new DockTrailRecorder();
         DeliveryReceiptView view;
         Footprint dock;
         string region, key, gateId, courseLabel;
@@ -90,6 +91,7 @@ namespace Game.Gameplay
         // Acceptance/recovery can supply the original terms and the live profile selection.
         public void Bind(CompanyProfile.Store profiles, NavTripData accepted)
         {
+            recorder.Clear();
             ClearDock();
             store = profiles;
             initialized = true;
@@ -134,6 +136,12 @@ namespace Game.Gameplay
                 accepted.dockWidthM, accepted.dockLengthM);
             settlement = new RampSettlement(profile.Ledger, navigation, truck, key,
                 accepted.companyId, payment);
+        }
+
+        void FixedUpdate()
+        {
+            if (settlement != null && !settlement.PaidReceipt.HasValue)
+                recorder.Observe(truck, dock);
         }
 
         void LateUpdate()
@@ -382,6 +390,7 @@ namespace Game.Gameplay
             }
             visible = false;
             settlement = null;
+            recorder.Observe(truck, dock, last: true);
             Show(result.Value.Entry);
         }
 
