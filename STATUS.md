@@ -9856,3 +9856,5 @@ codex-publikuj-bezpiecznie-s25 — przegląd publikuj/check/manifest, 31 zgodnyc
 Następnie: pwsh -NoProfile -File scripts/cli-jobs/publikuj-kafle.ps1 -?
 Walidacja zestawu 27+4, jawne Replace/Accept, ścieżki i kontrola procesów. Sprawdzono składnię parametrów PS7.
 Następnie: Get-Content scripts/cli-jobs/publikuj_kafle.py -Tail 10
+Plan na dysku, kopie, intencje, kontrola SHA i miejsca, Resume/Rollback. Testy jeszcze UNVERIFIED.
+Następnie: uv run --no-project python -B tests/scripts/test_publikuj_kafle.py

@@ -167,3 +167,168 @@ def space(cost):
         free = shutil.disk_usage(drive).free
         print("Dysk", drive, "wymagane B", need, "wolne B", free)
         require(free >= need, f"Brak miejsca {drive}")
+
+
+def record(path, value):
+    tmp = path.with_suffix(".tmp")
+    check_path(tmp)
+    with tmp.open("w", encoding="utf8") as f:
+        json.dump(value, f, ensure_ascii=False)
+        f.flush()
+        os.fsync(f.fileno())
+    tmp.replace(path)
+
+
+def install(source, dest, before, after, token):
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.with_name(f".{token}.tmp")
+    check_path(tmp)
+    with source.open("rb") as src, tmp.open("wb") as out:
+        shutil.copyfileobj(src, out)
+        out.flush()
+        os.fsync(out.fileno())
+    verify(tmp, after)
+    verify(dest, before)
+    if before is None:
+        tmp.rename(dest)  # Windows refuses to overwrite a newly appeared file
+    else:
+        tmp.replace(dest)
+    verify(dest, after)
+
+
+def run(args):
+    root = args.root.resolve(strict=True)
+    raw = layout(root)
+    journal = args.journal.absolute()
+    check_path(journal)
+    require(not any(journal.is_relative_to(p) for p in (raw, root/"Data", root/"game")),
+            "Kopia w celu")
+    manifest = journal / "plan.json"
+    state = journal / "state.json"
+    recovery = args.resume or args.rollback
+    if recovery:
+        check_path(manifest)
+        check_path(state)
+        doc = read(manifest)
+        require(doc["root"] == str(root) and doc["raw"] == str(raw) and doc["pin"] == PIN
+                and re.fullmatch("[a-f0-9]{32}", doc["id"]), "Obcy plan")
+        status = read(state) if state.exists() else {"phase": "backup", "index": -1}
+        require(args.rollback or status["phase"] in ("backup", "apply", "done"),
+                "Trwa cofanie")
+    else:
+        require(args.bundle and not journal.exists(), "Podaj Bundle i nowy Journal")
+        doc = plan(args)
+        doc.update(root=str(root), raw=str(raw))
+        status = {"phase": "backup", "index": -1}
+    ready = status["phase"] != "backup"
+    limit = status["index"]
+    token = doc["id"]
+    # WORKING_VALUE: journal metadata and filesystem allocation margin.
+    cost = {journal.anchor: 16 * 1024**2}
+    changes, keys = [], set()
+    added = nav = size = backup_size = 0
+    for tile, key, old, new in doc["files"]:
+        validate(tile, key)
+        for sha in [new] + ([old] if old is not None else []):
+            require(re.fullmatch("[a-f0-9]{64}", sha), f"SHA {key}")
+        dst = target(root, raw, key)
+        src = Path(doc["sources"][tile]) / key
+        saved = journal / "backup" / key
+        require(dst not in keys, f"Duplikat {key}")
+        keys.add(dst)
+        if not args.rollback:
+            verify(src, new)
+        current = digest(dst)
+        started = ready and len(changes) <= limit
+        require(current == old or (started and current == new), f"SHA celu {dst}")
+        if old == new:
+            continue
+        if ready and old:
+            verify(saved, old)
+        if old and not ready and not args.rollback:
+            backup_size += dst.stat().st_size
+            cost[journal.anchor] += dst.stat().st_size + 4096
+        if not args.rollback:
+            size += src.stat().st_size
+        desired = old if args.rollback else new
+        if current != desired:
+            incoming = (saved if args.rollback and old else src)
+            length = incoming.stat().st_size if desired else dst.stat().st_size
+            drive = dst.anchor if desired else journal.anchor
+            cost[drive] = cost.get(drive, 0) + length + 4096
+        changes.append((src, dst, saved, old, new, current))
+        added += old is None
+        nav += key.startswith(NAV) or key.endswith("/route_start.json")
+
+    extras(root, raw, doc["sources"], keys)
+    print(f"Pliki={len(keys)} zmiany={len(changes)} nowe={added} nav={nav} "
+          f"zestaw_B={size} kopia_B={backup_size}")
+    space(cost)
+    idle()
+    missing = doc["blocks"].keys() - set(doc["accepted"])
+    if not args.rollback:
+        require(not missing, f"BLOCK bez Accept: {sorted(missing)}")
+        require(not doc["accepted"] or doc["reason"].strip(), "Brak Reason")
+    if not args.go:
+        print("DRY RUN")
+        return
+
+    if not recovery:
+        journal.mkdir(parents=True)
+        record(manifest, doc)
+    if not ready:
+        if args.rollback:
+            record(state, dict(phase="rolled_back", index=-1))
+            return
+        for _, dst, saved, old, _, _ in changes:
+            if old:
+                if not saved.exists():
+                    install(dst, saved, None, old, token)
+                verify(saved, old)
+        idle()
+        record(state, dict(phase="apply", index=-1))
+
+    for i, (src, dst, saved, old, new, current) in enumerate(changes):
+        desired = old if args.rollback else new
+        if current == desired:
+            continue
+        if not args.rollback:
+            limit = max(i, limit)
+        record(state, dict(phase="rollback" if args.rollback else "apply", index=limit, intent=i))
+        if desired is None:
+            # Preserve even a newly added file before removing it during rollback.
+            archive = journal / "added" / str(i)
+            if not archive.exists():
+                install(dst, archive, None, new, token)
+            verify(archive, new)
+            verify(dst, new)
+            dst.unlink()
+            verify(dst, None)
+        else:
+            install(saved if args.rollback else src, dst, current, desired, token)
+    record(state, dict(phase="rolled_back" if args.rollback else "done", index=limit))
+    print("OK", journal)
+
+
+def main():
+    parser = argparse.ArgumentParser(allow_abbrev=False)
+    for name in ("root", "journal", "bundle"):
+        parser.add_argument("--" + name, type=Path, required=name != "bundle")
+    for name in ("accept", "replace"):
+        parser.add_argument("--" + name, action="append", default=[])
+    parser.add_argument("--reason", default="")
+    parser.add_argument("--go", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--resume", action="store_true")
+    mode.add_argument("--rollback", action="store_true")
+    args = parser.parse_args()
+    if args.go:
+        kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+        kernel.CreateMutexW.restype = ctypes.c_void_p
+        mutex = kernel.CreateMutexW(None, True, r"Global\KamionPublishS25")
+        require(mutex and ctypes.get_last_error() != 183, "Blokada publikacji")
+    run(args)
+
+
+if __name__ == "__main__":
+    main()
