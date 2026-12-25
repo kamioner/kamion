@@ -408,20 +408,30 @@ namespace Game.UI.Navigation
                 int me = m_Graph.Snap(p, RoutePlanner.SnapGoalM, out _, out Vector2 mOn, out _, mainComponentOnly: true);
                 if (me >= 0)
                 {
-                    HasPin = true; Pin = p; PinOnRoad = mOn; PinName = m_Graph.EdgeName[me];
-                    LastStatus = PlanStatus.GoalOffReach;
-                    return true;
+                    return AcceptPin(p, mOn, m_Graph.EdgeName[me], PlanStatus.GoalOffReach);
                 }
                 int n = m_Graph.NearestMainNode(p);
                 if (n < 0) { LastStatus = PlanStatus.GoalOffRoad; return false; }
-                HasPin = true; Pin = p; PinOnRoad = m_Graph.NodePos[n]; PinName = m_Graph.MainNameAt(n);
-                LastStatus = PlanStatus.GoalOffReach;
-                return true;
+                return AcceptPin(p, m_Graph.NodePos[n], m_Graph.MainNameAt(n), PlanStatus.GoalOffReach);
             }
             int e = m_Graph.Snap(p, RoutePlanner.SnapGoalM, out _, out Vector2 on, out _, mainComponentOnly: true);
             if (e < 0) { LastStatus = PlanStatus.GoalOffRoad; return false; }
-            HasPin = true; Pin = p; PinOnRoad = on; PinName = m_Graph.EdgeName[e];
-            LastStatus = PlanStatus.Ok;
+            return AcceptPin(p, on, m_Graph.EdgeName[e], PlanStatus.Ok);
+        }
+
+        bool AcceptPin(Vector2 pin, Vector2 onRoad, ushort name, PlanStatus status)
+        {
+            if (m_Path != null && m_Path.HasRoute && PinOnRoad != onRoad)
+            {
+                m_Path.Clear();
+                m_Tracker.Reset();
+                m_Guide = default;
+                m_Guide.Next = m_Guide.Then = -1;
+                m_Restr = default;
+                m_ScoutT = 0f;
+            }
+            HasPin = true; Pin = pin; PinOnRoad = onRoad; PinName = name;
+            LastStatus = status;
             return true;
         }
 

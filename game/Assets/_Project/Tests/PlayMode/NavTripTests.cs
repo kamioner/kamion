@@ -861,6 +861,31 @@ namespace Game.Tests
             full.Close();
         }
 
+        [Test]
+        public void NewLocalPinRemovesGuidanceToThePreviousDestination()
+        {
+            // WORKING_VALUE: synthetic tile coordinates in metres and heading in degrees.
+            var nav = New("Pin").AddComponent<NavigationService>();
+            nav.regionId = A;
+            var first = Road(Vector2.zero, new Vector2(50, 0), new Vector2(100, 0));
+            first.NodeFlags = new byte[3];
+            first.BuildAdjacency();
+            nav.SetGraphForTest(first);
+            nav.SetPoseForTest(new Vector2(25, 0), 90, 0);
+            Assert.IsTrue(nav.SetPin(new Vector2(90, 0)));
+            var planner = new RoutePlanner(first);
+            Assert.AreEqual(PlanStatus.Ok, planner.Plan(nav.Position, 90, nav.PinOnRoad, nav.Path));
+            nav.SendMessage("Update");
+            Assert.IsTrue(nav.Guidance.HasRoute);
+            Assert.IsTrue(nav.SetPin(new Vector2(55, 0)));
+            Assert.IsTrue(nav.HasPin);
+            Assert.AreEqual(new Vector2(55, 0), nav.PinOnRoad);
+            Assert.IsFalse(nav.Path.HasRoute, $"pin={nav.PinOnRoad}, path={nav.Path.Destination}");
+            Assert.IsFalse(nav.Guidance.HasRoute);
+            nav.SendMessage("Update");
+            Assert.IsFalse(nav.Guidance.HasRoute);
+        }
+
         [TestCase(RouteGraph.FlagNoTruck, PlanStatus.NoPath)]
         [TestCase(RouteGraph.FlagHgvDestination, PlanStatus.Ok)]
         public void CargoEndObeysAbsoluteAccessAndAllowsDeliveryOnlyAccess(byte restriction, PlanStatus expected)
