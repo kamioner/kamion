@@ -1,4 +1,4 @@
-"""Windows, Python >= 3.12. All paths in the plan are logical manifest keys."""
+"""Windows, Python >= 3.13. All paths in the plan are logical manifest keys."""
 import argparse
 import ctypes
 import hashlib
@@ -82,7 +82,7 @@ def validate(tile, key):
     require(key.startswith((f"Data/Regions/{tile}/generated/", f"Data/raw/derived/{tile}/"))
             and not key.lower().endswith(".meta")
             and all(re.fullmatch(r"[a-zA-Z0-9_-][a-zA-Z0-9_.-]*", part)
-                    and not part.endswith(".") and not Path(part).is_reserved()
+                    and not part.endswith(".") and not os.path.isreserved(part)
                     for part in key.split("/")), f"Ścieżka {key}")
 
 
@@ -327,8 +327,14 @@ def main():
         kernel.CreateMutexW.restype = ctypes.c_void_p
         mutex = kernel.CreateMutexW(None, True, r"Global\KamionPublishS25")
         require(mutex and ctypes.get_last_error() != 183, "Blokada publikacji")
-    run(args)
+    try:
+        run(args)
+    finally:
+        if args.go:
+            kernel.ReleaseMutex(ctypes.c_void_p(mutex))
+            kernel.CloseHandle(ctypes.c_void_p(mutex))
 
 
 if __name__ == "__main__":
     main()
+

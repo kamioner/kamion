@@ -9858,3 +9858,5 @@ Walidacja zestawu 27+4, jawne Replace/Accept, ścieżki i kontrola procesów. Sp
 Następnie: Get-Content scripts/cli-jobs/publikuj_kafle.py -Tail 10
 Plan na dysku, kopie, intencje, kontrola SHA i miejsca, Resume/Rollback. Testy jeszcze UNVERIFIED.
 Następnie: uv run --no-project python -B tests/scripts/test_publikuj_kafle.py
+9/9 testów syntetycznych, w tym wyjście procesu po 62/124 zmianach i niezależne Resume/Rollback.
+Następnie: pwsh scripts/cli-jobs/publikuj-kafle.ps1 -Root C:/Users/matma/Documents/Claude/kamion -Bundle C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-kafle-poprawki-s25/artifacts/codex-kafle-poprawki-s25
