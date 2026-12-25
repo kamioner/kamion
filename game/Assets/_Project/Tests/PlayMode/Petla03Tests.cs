@@ -128,7 +128,7 @@ namespace Game.Tests.PlayMode
                 board.ShowOffers();
                 yield return null;
                 var root = GameObject.Find("Dispatch").GetComponent<UIDocument>().rootVisualElement;
-                Submit(root.Q<ScrollView>("choices").Query<Button>().ToList()[1]);
+                Submit(root.Q<ScrollView>("choices").Query<Button>().ToList()[0]);
                 foreach (var skin in new[] { "dysp", "list" })
                 {
                     SkinCatalog.Select(skin, false);
@@ -137,7 +137,7 @@ namespace Game.Tests.PlayMode
                     Assert.AreEqual("Cel", root.Q<Label>("end").text);
                     Assert.AreEqual("Palety", root.Q<Label>("freight").text);
                     StringAssert.Contains("Test", root.Q<Label>("terms").text);
-                    StringAssert.Contains("12,34 zł", root.Q<Label>("terms").text);
+                    Assert.AreEqual("12,34 zł", root.Q<Label>("amount").text);
                 }
                 Assert.IsEmpty(requests);
                 Submit(root.Q<Button>("confirm"));

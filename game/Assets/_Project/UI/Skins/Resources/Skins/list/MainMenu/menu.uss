@@ -1,0 +1,31 @@
+.mainmenu { flex-grow: 1; flex-direction: row; background-color: var(--row); color: var(--ink); font-size: 24px; }
+.mainmenu .rail { width: 560px; flex-shrink: 0; padding: 60px 48px 36px 48px; background-color: var(--panel); }
+.mainmenu .photo { flex-grow: 1; -unity-background-scale-mode: scale-and-crop; }
+.mainmenu Label { color: var(--ink); margin: 0; padding: 0; white-space: normal; }
+.mainmenu .brand { font-size: 68px; letter-spacing: 4px; margin-left: 16px; }
+.mainmenu .place { font-size: 24px; color: var(--muted); margin-left: 16px; }
+.mainmenu .page { margin-top: 36px; flex-shrink: 1; }
+.mainmenu .save { margin: 0 16px 24px 16px; padding: 16px 0; border-top-width: 1px; border-bottom-width: 1px; border-color: var(--button); }
+.mainmenu .company { font-size: 28px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mainmenu .balance { font-size: 40px; color: var(--accent); }
+.mainmenu .notice { color: var(--accent); margin: 0 16px 14px 16px; }
+.mainmenu .note { color: var(--muted); margin: 0 16px 20px 16px; }
+.mainmenu .head { font-size: 34px; margin: 0 16px 18px 16px; }
+.mainmenu .item { background-image: none; background-color: rgba(0, 0, 0, 0); border-width: 0; border-radius: var(--radius);
+    min-height: 58px; margin: 0 0 4px 0; padding: 8px 16px; align-items: stretch; justify-content: center; flex-shrink: 0; }
+.mainmenu .item .title { font-size: 30px; -unity-text-align: middle-left; }
+.mainmenu .item .detail { font-size: 22px; color: var(--muted); -unity-text-align: middle-left; }
+.mainmenu .item:hover { background-color: var(--button); }
+.mainmenu .item:focus { background-color: var(--accent); }
+.mainmenu .item:focus .title, .mainmenu .item:focus .detail { color: var(--on-accent); }
+.mainmenu .item:disabled { opacity: 0.5; }
+.mainmenu #company-list { max-height: 480px; margin-bottom: 18px; flex-shrink: 1; }
+.mainmenu TextField { margin: 0 16px 18px 16px; flex-direction: column; align-items: stretch; }
+.mainmenu TextField Label { color: var(--muted); margin-bottom: 8px; }
+.mainmenu .unity-text-field__input { background-color: var(--button); color: var(--ink); font-size: 28px; padding: 12px;
+    border-width: 2px; border-color: var(--button); border-radius: var(--radius); --unity-cursor-color: var(--ink); }
+.mainmenu TextField:focus .unity-text-field__input { border-color: var(--accent); }
+.mainmenu .foot { margin-top: auto; margin-left: 16px; padding-top: 12px; flex-shrink: 0; }
+.mainmenu .hint { font-size: 20px; color: var(--muted); }
+.mainmenu .rail { border-right-width: 9px; border-right-color: var(--accent); }
+.mainmenu .save { border-color: var(--ink); }

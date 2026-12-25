@@ -303,7 +303,7 @@ namespace Game.Gameplay
                     if (Time.unscaledTime < m_WaitUntil) return;
                     if (!paid && ws.FrameOf(tile) == null && !string.IsNullOrEmpty(m_Point.regionId))
                     {
-                        string hint = $"Zapisany kurs znajduje się w regionie „{m_Point.regionId}”. Uruchom ten region.";
+                        string hint = $"Zapisany kurs czeka w miejscu „{Game.UI.Skins.PlaceCatalog.Current.Place(m_Point.regionId)}”. Wróć do menu i wybierz „Kontynuuj”.";
                         ResumeError(new System.IO.InvalidDataException("Brak regionu " + m_Point.regionId), hint);
                         return;
                     }

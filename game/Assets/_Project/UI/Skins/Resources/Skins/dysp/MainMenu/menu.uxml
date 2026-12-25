@@ -1,0 +1,46 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:VisualElement class="sheet mainmenu">
+    <ui:VisualElement name="rail" class="rail">
+      <ui:Label text="KAMION" class="brand strong" />
+      <ui:Label text="Białystok i Podlasie" class="place" />
+      <ui:VisualElement name="page-home" class="page">
+        <ui:VisualElement name="save" class="save">
+          <ui:Label name="company" class="company strong" />
+          <ui:Label name="balance" class="balance strong" />
+        </ui:VisualElement>
+        <ui:Label name="notice" class="notice" />
+        <ui:Button name="action-continue" class="item">
+          <ui:Label text="Kontynuuj" class="title strong" picking-mode="Ignore" />
+          <ui:Label class="detail" picking-mode="Ignore" />
+        </ui:Button>
+        <ui:Button name="action-new" class="item">
+          <ui:Label text="Nowa gra" class="title strong" picking-mode="Ignore" />
+          <ui:Label class="detail" picking-mode="Ignore" />
+        </ui:Button>
+        <ui:Button name="action-companies" class="item"><ui:Label text="Zmień firmę" class="title strong" picking-mode="Ignore" /></ui:Button>
+        <ui:Button name="action-settings" class="item"><ui:Label text="Ustawienia" class="title strong" picking-mode="Ignore" /></ui:Button>
+        <ui:Button name="action-about" class="item"><ui:Label text="Informacje" class="title strong" picking-mode="Ignore" /></ui:Button>
+        <ui:Button name="action-quit" class="item"><ui:Label text="Wyjście" class="title strong" picking-mode="Ignore" /></ui:Button>
+      </ui:VisualElement>
+      <ui:VisualElement name="page-new" class="page">
+        <ui:Label text="Nowa gra" class="head strong" />
+        <ui:TextField name="company-name" label="Nazwa firmy" />
+        <ui:Label name="new-error" class="notice" />
+        <ui:Label name="new-note" class="note" />
+        <ui:Button name="action-start" class="item"><ui:Label text="Rozpocznij" class="title strong" picking-mode="Ignore" /></ui:Button>
+        <ui:Button name="action-cancel" class="item"><ui:Label text="Wróć" class="title strong" picking-mode="Ignore" /></ui:Button>
+      </ui:VisualElement>
+      <ui:VisualElement name="page-companies" class="page">
+        <ui:Label text="Wybierz firmę" class="head strong" />
+        <ui:Label name="companies-error" class="notice" />
+        <ui:ScrollView name="company-list" />
+        <ui:Button name="action-back" class="item"><ui:Label text="Wróć" class="title strong" picking-mode="Ignore" /></ui:Button>
+      </ui:VisualElement>
+      <ui:VisualElement class="foot">
+        <ui:Label text="Enter lub A: wybierz   ·   Esc lub B: wróć" class="hint" />
+        <ui:Label name="version" class="hint" />
+      </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="photo" class="photo" picking-mode="Ignore" />
+  </ui:VisualElement>
+</ui:UXML>
