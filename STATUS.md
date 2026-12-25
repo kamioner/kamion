@@ -9898,3 +9898,6 @@ Następnie $ dotnet test tools/nav-runner/Tests -c Release
 
 codex-integ-gra-s25 — gps 06-nowa-trasa.
 Następnie $ dotnet test tools/nav-runner/Tests -c Release
+
+codex-integ-gra-s25 — gps 07-obcy-kafel.
+Następnie $ dotnet test tools/nav-runner/Tests -c Release

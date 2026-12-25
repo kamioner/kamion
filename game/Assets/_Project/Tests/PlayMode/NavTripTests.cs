@@ -1029,6 +1029,35 @@ namespace Game.Tests
             Assert.IsTrue(trip.Failed);
         }
 
+        [Test]
+        public void TruckOutsideTripCannotStartOnRoadWithMatchingLocalCoordinates()
+        {
+            // WORKING_VALUE: both tiles have identical local roads, 2048 m apart.
+            var nav = New("Outside").AddComponent<NavigationService>();
+            nav.regionId = B;
+            nav.SetGraphForTest(Eastbound());
+            nav.SetPoseForTest(new Vector2(25, 0), 90, 0);
+            var data = new NavTripData {
+                id = "outside", tiles = new[] { A }, goalTile = A, goalX = 75,
+                joins = new NavTripJoin[0]
+            };
+            var trip = new NavTrip(data, _ => (true, 0d, 0d));
+            trip.Legs[0].Graph = Eastbound();
+            nav.StartTrip(trip, 2048, 0, remember: false);
+            nav.StepTripForTest();
+            Assert.AreEqual(-1, trip.Current);
+            Assert.IsFalse(nav.Guidance.HasRoute,
+                $"truck={nav.Position}, start={nav.Path.Points[0]}, distance={nav.Guidance.OffRouteM}");
+            Assert.AreEqual(PlanStatus.NoPath, nav.LastStatus);
+
+            // A valid visit in the same trip still starts from the truck.
+            nav.regionId = A;
+            nav.StartTrip(trip, 0, 0, remember: false);
+            nav.StepTripForTest();
+            Assert.IsTrue(nav.Guidance.HasRoute);
+            Assert.AreEqual(nav.Position, nav.Path.Points[0]);
+        }
+
         [UnityTest]
         public IEnumerator LiveMassChangeReplansTheRemainingCargoAndPreservesOrdinaryChoice()
         {

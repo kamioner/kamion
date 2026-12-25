@@ -238,6 +238,7 @@ namespace Game.UI.Navigation
                     return true;
                 }
                 SetTripPin();
+                if (m_Trip.Current >= 0 && !m_Trip.Failed && m_Trip.StepCount == 0) m_TripPlanning = true;
                 RefreshTripLimits();
                 // recomposed in the new frame (off the corridor too: the route stays drawn where it is)
                 if (m_Trip.Combined != null && (!m_Trip.Strict || !m_TripPlanning)) m_Trip.Compose(AnchorX, AnchorY);
@@ -599,6 +600,14 @@ namespace Game.UI.Navigation
         void StepTrip()
         {
             var t = m_Trip;
+            // A fresh trip has no entry portal for leg zero. The truck position is local to its own tile.
+            if (t.StepCount == 0 && t.Current < 0)
+            {
+                m_TripPlanning = false;
+                if (t.Strict) InterruptCargo(NavText.CargoOffCorridor);
+                else LastStatus = PlanStatus.NoPath;
+                return;
+            }
             int before = t.PlannedCount;
             bool done = t.StepPlan(Position, HasPosition ? HeadingDeg : float.NaN);
             int after = t.PlannedCount;
