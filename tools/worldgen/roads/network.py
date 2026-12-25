@@ -541,6 +541,7 @@ def widening_clearance(net: Network, edges: dict) -> dict:
             continue
         line = lines[i]
         room = [float("inf"), float("inf")]  # left, right
+        local = []
         for s in np.linspace(min(3.0, line.length / 4), max(line.length - 3.0, line.length * .75),
                              max(3, int(line.length / 8) + 1)):
             q = line.interpolate(s)
@@ -579,6 +580,7 @@ def widening_clearance(net: Network, edges: dict) -> dict:
                     nearest[side] = (gap, median)
                 elif gap == nearest[side][0]:
                     nearest[side] = (gap, median or nearest[side][1])
+            station_room = [float("inf"), float("inf")]
             for side, (gap, median) in enumerate(nearest):
                 if math.isinf(gap):
                     continue
@@ -587,6 +589,16 @@ def widening_clearance(net: Network, edges: dict) -> dict:
                 surplus = 0.0 if median else max(0.0, gap - S.WIDEN_SEPARATOR_RESERVE_M)
                 # Both roads may grow into this gap. Each owns at most half the available surplus.
                 room[side] = min(room[side], surplus / 2)
+                station_room[side] = surplus / 2
+            if "offer_turn_width_m" in sec.provenance:
+                # The closest parallel road may only border a short part of the edge.
+                # Preserve authored limits, even where no neighbour is in range.
+                for side, limit in enumerate(sec.provenance.get("offer_clearance_m", ())):
+                    if limit is not None:
+                        station_room[side] = min(station_room[side], max(0., float(limit)))
+                local.append([s / line.length, *[min(r, S.WIDEN_NEIGHBOUR_SEARCH_M) for r in station_room]])
+        if local:
+            sec.provenance["offer_turn_room_m"] = local
         # Authored side limits from building/fence survey, measured from the base gutter.
         for side, limit in enumerate(sec.provenance.get("offer_clearance_m", ())):
             if limit is not None:
@@ -1027,9 +1039,13 @@ def offer_turn_floor(prov, t, half_width):
     extra = np.maximum(0., np.interp(t, stations, widths) / 2 - half_width)
     grow = prov["gameplay_widen_m"] / 2
     shift = prov["gameplay_shift_left_m"]
-    for room, used in zip(prov["gameplay_clearance_m"], (grow + shift, grow - shift)):
+    for side, used in enumerate((grow + shift, grow - shift)):
+        room = prov["gameplay_clearance_m"][side]
+        if "offer_turn_room_m" in prov:
+            samples = np.asarray(prov["offer_turn_room_m"])
+            room = np.interp(t, samples[:, 0], samples[:, side + 1])
         if room is not None:
-            extra = np.minimum(extra, max(0., room - used))
+            extra = np.minimum(extra, np.maximum(0., room - used))
     return half_width + extra
 
 

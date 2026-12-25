@@ -9857,3 +9857,5 @@ codex-luk-wiadukt-s25 | Odtworzono Helium 16,47 m: powrót -2,723 i -2,486 m, gt
 codex-luk-wiadukt-s25 | Test regresji przed zmianą w red.txt. Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_offer_turn.py
 
 codex-luk-wiadukt-s25 | Pierwsza próba profilu, 55/22/7, blokada całej krawędzi i latarnia nadal w torze. Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' artifacts/luk/net.py
+
+codex-luk-wiadukt-s25 | Lokalny zapas D94 i profile na obu łącznikach, kontrola ID w prywatnym skrypcie. Dalej: pwsh artifacts/luk/build.ps1
