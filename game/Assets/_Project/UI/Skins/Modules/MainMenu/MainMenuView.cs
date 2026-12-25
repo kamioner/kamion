@@ -12,7 +12,8 @@ namespace Game.UI.Skins.MainMenu
         {
             (MenuCommand.Continue, "action-continue"), (MenuCommand.FirstCourse, "action-first"),
             (MenuCommand.NewGame, "action-new"), (MenuCommand.FreeDrive, "action-free"),
-            (MenuCommand.Companies, "action-companies"), (MenuCommand.Settings, "action-settings"),
+            (MenuCommand.Companies, "action-companies"), (MenuCommand.Resume, "action-resume"),
+            (MenuCommand.Keys, "action-keys"), (MenuCommand.Settings, "action-settings"), (MenuCommand.Exit, "action-exit"),
             (MenuCommand.About, "action-about"), (MenuCommand.Quit, "action-quit")
         };
 
@@ -28,6 +29,7 @@ namespace Game.UI.Skins.MainMenu
         {
             root = container;
             model = data;
+            if (model.Pause != null) changedFrame = Time.frameCount;
             photo = background;
             root.RegisterCallback<NavigationCancelEvent>(OnCancel, TrickleDown.TrickleDown);
             SkinCatalog.Changed += Rebuild;
@@ -130,14 +132,17 @@ namespace Game.UI.Skins.MainMenu
             var page = model.Page;
             action();
             if (tree == null) return; // The host closed the menu.
-            if (page != model.Page) changedFrame = Time.frameCount;
+            if (model.Loading && model.Pause != null) return;
+            if (page != model.Page || model.Pause != null) changedFrame = Time.frameCount;
             Refresh();
         }
+
+        public void Back() => Act(() => model.Back());
 
         void OnCancel(NavigationCancelEvent e)
         {
             if (covered || Time.frameCount == changedFrame) return;
-            if (model.Page == MenuPage.Home) tree?.Q<Button>("action-quit").Focus();
+            if (model.Page == MenuPage.Home && model.Pause == null) tree?.Q<Button>("action-quit").Focus();
             else Act(() => model.Back());
             e.StopPropagation();
         }
@@ -150,7 +155,11 @@ namespace Game.UI.Skins.MainMenu
             changedFrame = Time.frameCount;
             if (tree == null) return;
             tree.Q("rail").style.visibility = value ? Visibility.Hidden : StyleKeyword.Null;
-            if (value) focused = null;
+            if (value)
+            {
+                focused = null;
+                Show(tree.Q("keys"), false);
+            }
             else Refresh();
         }
 
@@ -190,6 +199,9 @@ namespace Game.UI.Skins.MainMenu
                 var detail = button.Q<Label>(className: "detail");
                 if (detail != null) SetText(detail, model.Detail(command));
             }
+            Show(tree.Q("course"), model.Pause != null);
+            Show(tree.Q("keys"), !covered && model.Page == MenuPage.Keys);
+            if (model.Pause != null) RefreshPause(model.Pause);
             Show(tree.Q("save"), model.Save != null);
             SetText(tree.Q<Label>("company"), model.Save?.Company);
             SetText(tree.Q<Label>("balance"), model.Balance);
@@ -197,7 +209,7 @@ namespace Game.UI.Skins.MainMenu
             SetText(tree.Q<Label>("new-note"), model.NewGameNote);
             SetText(tree.Q<Label>("new-error"), model.Error);
             SetText(tree.Q<Label>("companies-error"), model.Error);
-            Show(tree.Q("page-home"), model.Page == MenuPage.Home);
+            Show(tree.Q("page-home"), model.Page == MenuPage.Home || model.Page == MenuPage.Keys);
             Page("page-new", MenuPage.NewGame);
             Page("page-places", MenuPage.FreeDrive);
             Page("page-companies", MenuPage.Companies);
@@ -206,6 +218,35 @@ namespace Game.UI.Skins.MainMenu
             string list = model.Page == MenuPage.Companies ? "company-list" : model.Page == MenuPage.FreeDrive ? "place-list" : null;
             focused = (list == null ? null : tree.Q(list).Q<Button>()) ?? Default();
             focused.Focus();
+        }
+
+        void RefreshPause(PauseState state)
+        {
+            SetText(tree.Q<Label>(className: "place"), "Pauza");
+            SetText(tree.Q<Label>("cargo"), state.Cargo);
+            SetText(tree.Q<Label>("destination"), state.Destination);
+            SetText(tree.Q<Label>("remaining"), state.Remaining);
+            SetText(tree.Q<Label>("checkpoint"), state.Checkpoint);
+            SetText(tree.Q<Label>("keys-label"), model.Page == MenuPage.Keys ? "Ukryj klawisze" : "Klawisze");
+            if (model.Page != MenuPage.Keys || covered) return;
+            var keys = tree.Q("keys");
+            keys.Clear();
+            AddKeys("Sterowanie", "Klawiatura", "Pad");
+            foreach (var binding in state.Bindings()) AddKeys(binding.action, binding.keyboard, binding.pad);
+
+            void AddKeys(string title, string keyboard, string pad)
+            {
+                var row = new VisualElement();
+                row.AddToClassList("key-row");
+                if (keys.childCount == 0) row.AddToClassList("header");
+                else if (keys.childCount % 2 == 0) row.AddToClassList("alt");
+                row.Add(Line(title, "action"));
+                var key = Line(keyboard, "binding");
+                key.AddToClassList("keyboard");
+                row.Add(key);
+                row.Add(Line(pad, "binding"));
+                keys.Add(row);
+            }
         }
 
         void Page(string name, MenuPage page)

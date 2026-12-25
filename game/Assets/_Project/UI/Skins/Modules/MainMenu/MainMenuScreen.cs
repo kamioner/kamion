@@ -1,5 +1,6 @@
 using Game.UI.Layout;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UIElements;
 
 namespace Game.UI.Skins.MainMenu
@@ -9,12 +10,19 @@ namespace Game.UI.Skins.MainMenu
     {
         PanelSettings panel;
         MainMenuView view;
+        float previousScale;
+        bool previousAudio, ownsPause;
+        GameObject previousSelection, previousFirst;
+        public static bool Paused { get; private set; }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetPause() => Paused = false;
         public MainMenuModel Model { get; private set; }
 
         public static MainMenuScreen Create(MainMenuModel model)
         {
             UiFocus.EnsureEventSystem();
-            var go = new GameObject("MainMenu");
+            var go = new GameObject(model.Pause == null ? "MainMenu" : "PauseMenu");
             go.SetActive(false);
             var screen = go.AddComponent<MainMenuScreen>();
             screen.Model = model;
@@ -30,8 +38,47 @@ namespace Game.UI.Skins.MainMenu
             // Loading a scene releases the photo, the menu holds the only reference.
             var photo = Resources.Load<Texture2D>(BootMenu.BackgroundResource);
             screen.view = new MainMenuView(document.rootVisualElement, model, photo);
+            if (model.Pause != null) screen.Freeze();
             return screen;
         }
+
+        void Freeze()
+        {
+            previousScale = Time.timeScale;
+            previousAudio = AudioListener.pause;
+            Time.timeScale = 0f;
+            AudioListener.pause = true;
+            ownsPause = Paused = true;
+            UiFocus.Push(this, null, false);
+            var events = EventSystem.current;
+            if (events == null) return;
+            previousSelection = events.currentSelectedGameObject;
+            previousFirst = events.firstSelectedGameObject;
+            events.firstSelectedGameObject = null;
+            events.SetSelectedGameObject(null);
+        }
+
+        public void ClosePause()
+        {
+            if (!ownsPause) return;
+            ReleasePause();
+            Destroy(gameObject);
+        }
+
+        void ReleasePause()
+        {
+            if (!ownsPause) return;
+            ownsPause = Paused = false;
+            Time.timeScale = previousScale;
+            AudioListener.pause = previousAudio;
+            UiFocus.Pop(this, false);
+            var events = EventSystem.current;
+            if (events == null || events.alreadySelecting) return;
+            events.firstSelectedGameObject = previousFirst;
+            events.SetSelectedGameObject(previousSelection);
+        }
+
+        public void Back() => view.Back();
 
         public void SetCovered(bool covered) => view.SetCovered(covered);
 
@@ -39,6 +86,7 @@ namespace Game.UI.Skins.MainMenu
 
         void OnDestroy()
         {
+            ReleasePause();
             view?.Dispose();
             view = null;
             if (panel) Destroy(panel);
