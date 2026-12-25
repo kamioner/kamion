@@ -9859,3 +9859,6 @@ Następnie $ git apply --check C:/Users/matma/Documents/Claude/kamion/artifacts/
 
 codex-integ-gra-s25 — zapis 01-migracja-wyplat.
 Następnie $ dotnet test tools/loop-runner/Tests -c Release
+
+codex-integ-gra-s25 — zapis 02-kopia-przyjecia.
+Następnie $ dotnet test tools/loop-runner/Tests -c Release
