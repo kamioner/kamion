@@ -9853,3 +9853,4 @@ codex-podlasie-produkty90-s25 — 0 kopii, 0 GB, blokada czyszczenia Library na 
 Następny krok po scaleniu: pwsh -File artifacts/codex-podlasie-produkty90-s25/audit.ps1 recheck
 
 codex-podlasie-produkty92-s25 — audyt 11 kafli, wszystkie niescalone. Następny krok: Get-ChildItem C:/kamion-wt/codex-integ-gra-s25/game/Library -Force
+codex-podlasie-produkty92-s25 — usunięto 3143584343 B cache C, zachowano .meta. Następny krok: pwsh -File artifacts/codex-podlasie-produkty92-s25/audit.ps1 after
