@@ -302,3 +302,5 @@ Przy imporcie rozróżniaj kod wyjścia zadania od wyniku Git. W CSV rundy 88 st
 Przy odbiorze filtruj after.csv po branch zgodnym z tile-podlaskie-*-s25 przed sprawdzeniem statusu i scalenia. Wpisy innych zadań z Library=True (np. codex-kafle-poprawki-s25 w rundzie 89) pomiń przy wyborze manifestu z magazynu na F.
 
 Gdy worktree audytu już nie istnieje, odczytaj branch i sha z kopii after.csv w centralnym katalogu artifacts danej rundy. Przed importem sprawdź git merge-base --is-ancestor <sha> main i wymagaj kodu 0. Przez junction kafla na F wybierz manifest z commit równym temu sha i zweryfikuj paczkę według punktu 2.
+
+Przy odbiorze z magazynu na F pomiń kolumny Library i Temp. Mogą mieć wartość True nawet po wyczyszczeniu cache, gdy pozostały pliki .meta. Kompletność importu sprawdzaj według wykazu produktów w manifeście wybranej rewizji.
