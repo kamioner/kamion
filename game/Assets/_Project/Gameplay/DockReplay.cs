@@ -13,7 +13,7 @@ using UnityEngine.UIElements;
 namespace Game.Gameplay
 {
     /// <summary>Short, skippable use of the driving camera after settlement. No new camera or audio listener.</summary>
-    sealed class DockReplay : IDisposable
+    public sealed class DockReplay : IDisposable
     {
         readonly CourseFinale owner;
         readonly Camera camera;
@@ -118,11 +118,11 @@ namespace Game.Gameplay
             focus - angle * Vector3.forward * (distance * zoom), angle);
 
         // LateUpdate: the press has already passed through the input mixer and UI with the payout hidden.
-        public bool Continue()
+        public bool Continue() => Continue(Time.unscaledTimeAsDouble - started, Time.frameCount != firstFrame && Pressed());
+
+        public bool Continue(double seconds, bool skip)
         {
-            if (!camera || !camera.isActiveAndEnabled) return false;
-            double seconds = Time.unscaledTimeAsDouble - started;
-            bool skip = Time.frameCount != firstFrame && Pressed();
+            if (stopped || !camera || !camera.isActiveAndEnabled) return false;
             var shot = DockSequence.At(seconds, skip, overlay.HasTrail);
             if (shot == DockSequence.Shot.Payout) return false;
             if (!above && shot == DockSequence.Shot.Trail)

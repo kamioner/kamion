@@ -6,7 +6,7 @@ using UnityEngine;
 namespace Game.Gameplay
 {
     /// <summary>Called after VehicleBody's fixed step. Neither the predicted path nor the camera drives these points.</summary>
-    sealed class DockTrailRecorder
+    public sealed class DockTrailRecorder
     {
         public readonly DockTrail Trail = new DockTrail();
         readonly RaycastHit[] hits = new RaycastHit[16];
