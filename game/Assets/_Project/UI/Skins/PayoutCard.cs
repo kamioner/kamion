@@ -16,6 +16,7 @@ namespace Game.UI.Skins
         public bool JustPaid;
         public string Course, Freight, DockResult;
         public decimal Payment;
+        public decimal? MemoryBonus;
         /// <summary>Null when no fuel was booked for the course.</summary>
         public decimal? FuelCost;
         public decimal? FuelLitres;
@@ -37,6 +38,7 @@ namespace Game.UI.Skins
         // ---- next course ----
         public string NextTitle, NextClient, NextAbout;
         public decimal? NextPay;
+        public decimal? NextLastPayment, NextBonus;
         public double NextMetres;
         public bool NextRegular, WayBack;
 
@@ -48,6 +50,8 @@ namespace Game.UI.Skins
             get
             {
                 var lines = new List<(string, string)>();
+                if (MemoryBonus > 0) lines.Add(("W tym premia za kurs z pamięci", Money(MemoryBonus.Value)));
+                else if (MemoryBonus == 0) lines.Add(("Kurs z pamięci", "GPS włączony · bez premii"));
                 if (!string.IsNullOrWhiteSpace(Freight)) lines.Add(("Dostarczono", Freight));
                 if (FuelCost.HasValue)
                 {
@@ -96,9 +100,12 @@ namespace Game.UI.Skins
                 var parts = new List<string>();
                 if (!string.IsNullOrWhiteSpace(NextClient))
                     parts.Add((NextRegular ? "Stały klient: " : "Klient: ") + NextClient + ".");
-                if (!string.IsNullOrWhiteSpace(NextAbout)) parts.Add(NextAbout.Trim());
+                if (NextLastPayment.HasValue && !string.IsNullOrWhiteSpace(NextClient))
+                    parts.Add(ReceiptMoney.LastDelivery(NextLastPayment));
+                else if (!string.IsNullOrWhiteSpace(NextAbout)) parts.Add(NextAbout.Trim());
                 parts.Add(NextMetres <= 0 ? "Załadunek w tym miejscu." : "Załadunek " + Metres(NextMetres) + " dalej.");
-                if (WayBack) parts.Add("Wracasz drogą, którą już znasz.");
+                if (NextBonus > 0) parts.Add(ReceiptMoney.MemoryRule);
+                else if (WayBack) parts.Add("Wracasz drogą, którą już znasz.");
                 return string.Join(" ", parts);
             }
         }

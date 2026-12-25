@@ -82,7 +82,7 @@ namespace Game.Gameplay
             bool justPaid = meter.DeliveryId == receipt.DeliveryId;
             var paid = new PayoutCard
             {
-                JustPaid = justPaid, Payment = receipt.Payment.Value, Company = profile.DisplayName,
+                JustPaid = justPaid, Payment = receipt.Payment.Value, MemoryBonus = receipt.MemoryBonus, Company = profile.DisplayName,
                 Course = label, Whole = !justPaid || meter.FromStart
             };
             if (trip != null && Enum.TryParse<CargoPreset>(trip.cargoPreset, out var preset))
@@ -97,7 +97,7 @@ namespace Game.Gameplay
             }
             Book(paid, profile, receipt);
             card = paid;
-            (view ??= new PayoutView(Take, Close, Cancel)).ShowCard(card);
+            (view ??= new PayoutView(Take, Close, Cancel, TakeFromMemory)).ShowCard(card);
             searchIn = 0;
         }
 
@@ -150,6 +150,9 @@ namespace Game.Gameplay
             card.NextPay = next.AgreedPln;
             card.NextClient = client?.name;
             card.NextAbout = client?.about;
+            var history = navigation.nav.OfferHistory?.Invoke(next.id) ?? default;
+            card.NextLastPayment = history.lastPayment;
+            card.NextBonus = history.bonus;
             card.NextRegular = next.regular;
             card.NextMetres = metres - next.pickupRadiusM;
             card.WayBack = NextCourse.IsWayBack(done, next);
@@ -164,13 +167,15 @@ namespace Game.Gameplay
         public void Confirm()
         {
             if (!Waiting) return;
-            if (next != null) Take();
-            else Close();
+            view.ConfirmFocused();
         }
 
-        void Take()
+        void Take() => Take(false);
+        void TakeFromMemory() => Take(true);
+
+        void Take(bool fromMemory)
         {
-            if (!course.Take()) return;
+            if (!course.Take(fromMemory)) return;
             card = null;
             navigation.GuideToPickup(next);
             Lead();
@@ -202,7 +207,9 @@ namespace Game.Gameplay
                 Array.IndexOf(nav.TripIds, next.id) >= 0, nav.ActiveCargoId))
             {
                 case NextCourse.Command.Scan: nav.RefreshTripChoices?.Invoke(); break;
-                case NextCourse.Command.Request: nav.RequestTrip?.Invoke(next.id); break;
+                case NextCourse.Command.Request:
+                    (course.FromMemory ? nav.RequestMemoryTrip : nav.RequestTrip)?.Invoke(next.id);
+                    break;
                 case NextCourse.Command.CancelScan:
                     refusal = nav.CargoOfferStatus;
                     if (string.IsNullOrEmpty(refusal) || refusal == NavText.CargoReady) refusal = "Przestaw zestaw o kilka metrów.";

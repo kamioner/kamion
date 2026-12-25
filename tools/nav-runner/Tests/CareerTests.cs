@@ -261,6 +261,25 @@ namespace NavRunner.Tests
         }
 
         [Fact]
+        public void PickupRetryKeepsMemoryChoiceButTheNextOfferDefaultsToGps()
+        {
+            var course = new NextCourse();
+            course.Offer("job");
+            Assert.True(course.Take(true));
+            Assert.Equal(NextCourse.Command.Scan, course.Tick(0, 0, 1, false, false, null));
+            course.Interrupt();
+            Assert.Equal(NextCourse.Command.Scan, course.Tick(0, 0, 1, false, false, null));
+            Assert.Equal(NextCourse.Command.CancelScan, course.Tick(0, 0, 1, false, false, null));
+            Assert.True(course.Take());
+            Assert.Equal(NextCourse.Command.Scan, course.Tick(0, 0, 1, false, false, null));
+            Assert.Equal(NextCourse.Command.Request, course.Tick(0, 0, 1, false, true, null));
+            Assert.True(course.FromMemory);
+            course.Offer("job");
+            Assert.True(course.Take());
+            Assert.False(course.FromMemory);
+        }
+
+        [Fact]
         public void RequestsOnlyWhenTheRigStandsAtThePickup()
         {
             var course = Taken();

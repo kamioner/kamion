@@ -125,6 +125,25 @@ namespace LoopRunner.Tests
         }
 
         [Fact]
+        public void PayoutExplainsBonusWithoutCountingItTwiceAndOffersTheReturn()
+        {
+            var card = Card();
+            card.Payment = 276m;
+            card.MemoryBonus = 30m;
+            card.NextLastPayment = 251m;
+            card.NextBonus = 30m;
+            Assert.Equal("+276,00 zł", card.Amount);
+            Assert.Contains(("W tym premia za kurs z pamięci", "30,00 zł"), card.Lines);
+            Assert.Contains(("Zysk", "248,70 zł"), card.Lines);
+            Assert.Contains("zapłaciliśmy 251 zł", card.NextNote);
+            Assert.Contains("stracisz tylko premię", card.NextNote);
+            card.MemoryBonus = 0;
+            card.Payment = 246m;
+            Assert.Contains(("Kurs z pamięci", "GPS włączony · bez premii"), card.Lines);
+            Assert.Contains(("Zysk", "218,70 zł"), card.Lines);
+        }
+
+        [Fact]
         public void CardShowsTheWholeCourse()
         {
             var card = Card();

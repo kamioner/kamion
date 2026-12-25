@@ -20,6 +20,7 @@ namespace Game.Gameplay
 
         public Step Current { get; private set; }
         public string Id { get; private set; }
+        public bool FromMemory { get; private set; }
         float still;
         bool requested;
 
@@ -31,9 +32,11 @@ namespace Game.Gameplay
             Current = Step.Offered;
         }
 
-        public bool Take()
+        public bool Take(bool fromMemory = false)
         {
             if (Current != Step.Offered && Current != Step.Refused) return false;
+            // A retry after a refused scan keeps the driver's original choice.
+            if (Current == Step.Offered) FromMemory = fromMemory;
             Current = Step.Drive;
             still = 0;
             requested = false;
@@ -52,6 +55,7 @@ namespace Game.Gameplay
         public void Reset()
         {
             Id = null;
+            FromMemory = false;
             Current = Step.None;
             still = 0;
             requested = false;
