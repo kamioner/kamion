@@ -80,6 +80,7 @@ namespace HudRunner.Tests
                     string what = $"{m.name} size {ms} drop {d} inset {ins} flags {flags}";
                     for (int i = 0; i < DesktopHudResult.ZoneCount; i++)
                     {
+                        Assert.NotEqual("Horn", DesktopHudResult.ZoneName(i));
                         if (!r.Zone(i, out Rect a)) continue;
                         Assert.True(DesktopHudLayout.Inside(a, content), $"{what}: {DesktopHudResult.ZoneName(i)} {a} outside {content}");
                         Assert.True(a.width > 0f, what + " " + DesktopHudResult.ZoneName(i));

@@ -979,7 +979,6 @@ namespace Game.UI.Driving
         void OnDestroy()
         {
             Skins.SkinCatalog.Changed -= ApplyStripSkin;
-            if (m_DesktopApplied) Game.Core.AudioCues.HornHudHeld = false;
         }
 
         public void RefreshNow()
