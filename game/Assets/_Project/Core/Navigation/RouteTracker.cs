@@ -56,11 +56,12 @@ namespace Game.Core.Navigation
         RoutePath m_Path;
         float m_EtaT, m_Eta;
         bool m_EtaValid;
+        bool m_ConfirmedOffRoute;
 
         /// <summary>Number of full ETA computations since construction (diagnostics / throttling test).</summary>
         public int EtaComputations { get; private set; }
 
-        public void Reset() { m_Seg = -1; m_OffT = 0f; m_Version = -1; m_Path = null; m_EtaValid = false; m_EtaT = 0f; }
+        public void Reset() { m_Seg = -1; m_OffT = 0f; m_ConfirmedOffRoute = false; m_Version = -1; m_Path = null; m_EtaValid = false; m_EtaT = 0f; }
 
         /// <param name="headingDeg">Truck heading clockwise from north.</param>
         /// <param name="speedMs">Forward speed (driving against the route counts only when moving).</param>
@@ -80,7 +81,7 @@ namespace Game.Core.Navigation
             g.HasRoute = p != null && p.HasRoute;
             if (!g.HasRoute) { g.OnRoute = false; g.Arrived = false; g.RemainingM = 0f; g.NextM = float.NaN; m_Seg = -1; m_EtaValid = false; return; }
             if (p.Version != m_Version || !ReferenceEquals(p, m_Path))
-            { m_Version = p.Version; m_Path = p; m_Seg = -1; m_OffT = 0f; m_EtaValid = false; }
+            { m_Version = p.Version; m_Path = p; m_Seg = -1; m_OffT = 0f; m_ConfirmedOffRoute = false; m_EtaValid = false; }
 
             int n = p.Count;
             int a = 1, b = n - 1;
@@ -110,7 +111,9 @@ namespace Game.Core.Navigation
             bool against = sl > 1e-3f && speedMs > 3f && Vector2.Dot(segDir / sl, hd) < -0.3f;
             bool offNow = off > OffRouteM || against;
             m_OffT = offNow ? m_OffT + dt : 0f;
-            g.OnRoute = !offNow || m_OffT < RerouteHoldS;
+            // ClearOffRoute re-arms the retry timer. Only a rejoin or a new path restores guidance.
+            m_ConfirmedOffRoute = offNow && (m_ConfirmedOffRoute || m_OffT >= RerouteHoldS);
+            g.OnRoute = !m_ConfirmedOffRoute;
             g.Arrived = atDestinationVisit && (!ordered || !against) && g.RemainingM <= ArriveM && off <= OffRouteM;
             g.NeedsReroute = !g.Arrived && m_OffT >= RerouteHoldS;
 

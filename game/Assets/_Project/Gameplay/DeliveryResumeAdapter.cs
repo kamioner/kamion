@@ -36,7 +36,13 @@ namespace Game.Gameplay
 
         public bool Read(out DriveCheckpoint point, out DeliveryFlow flow, out DeliveryRecovery.Binding binding)
         {
-            var result = profile.Recovery.Inspect(profile.Id, out point, out flow, out binding);
+            return ReadCore(out point, out flow, out binding, null);
+        }
+
+        bool ReadCore(out DriveCheckpoint point, out DeliveryFlow flow, out DeliveryRecovery.Binding binding,
+            FileStream dispatchLock)
+        {
+            var result = profile.Recovery.Inspect(profile.Id, out point, out flow, out binding, dispatchLock);
             if (result == Gate.Missing) return false;
             if (result != Gate.Allowed) throw new InvalidDataException("Stan kursu: " + result);
             return true;
@@ -93,7 +99,7 @@ namespace Game.Gameplay
             // Serialize read + Accept + first save across sessions of this company.
             using var guard = new FileStream(Path.Combine(profile.DirectoryPath, "dispatch.lock"),
                 FileMode.OpenOrCreate, FileAccess.Write, FileShare.None);
-            if (Read(out _, out var existing, out _) &&
+            if (ReadCore(out _, out var existing, out _, guard) &&
                 existing.Current != DeliveryFlow.Stage.Unloaded && existing.Current != DeliveryFlow.Stage.Abandoned)
                 throw new InvalidDataException("Firma ma otwarty kurs.");
             var binding = new DeliveryRecovery.Binding

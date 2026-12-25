@@ -116,7 +116,8 @@ namespace Game.Gameplay
         {
             Time.fixedDeltaTime = 0.01f;     // 100 Hz (also in ProjectSettings/TimeManager.asset)
             Time.maximumDeltaTime = 0.1f;    // at most 10 physics steps per rendered frame
-            if (Application.targetFrameRate <= 0) QualityTiers.SetTargetFrameRate(QualityTiers.SavedFrameRate > 0 ? QualityTiers.SavedFrameRate : 30);
+            if (Game.Core.Settings.FramePacing.NeedsDrivingFallback(Game.UI.Settings.PcSettingsRuntime.IsDesktopPlayer, Application.targetFrameRate))
+                QualityTiers.SetTargetFrameRate(QualityTiers.SavedFrameRate > 0 ? QualityTiers.SavedFrameRate : 30);
             Screen.sleepTimeout = SleepTimeout.NeverSleep;
 
             ResolveSceneVehicles();
@@ -308,7 +309,8 @@ namespace Game.Gameplay
                 SafetyNet.vehicle = vehicle;
                 SafetyNet.region = regionRoot;
                 // ADR 0235/0273 §10: the ONLY streaming hook here - additive tile streaming, opt-in with launch argument stream=1.
-                Game.World.Streaming.WorldStreamer.TryInstallFromLaunch(gameObject, regionRoot, vehicle.transform, vehicle.Body, platform.GetLaunchArgument("stream"), SafetyNet.SafePoses, SafetyNet.safeMinAge, RouteDriver.Offset);
+                var streamer = Game.World.Streaming.WorldStreamer.TryInstallFromLaunch(gameObject, regionRoot, vehicle.transform, vehicle.Body, platform.GetLaunchArgument("stream"), SafetyNet.SafePoses, SafetyNet.safeMinAge, RouteDriver.Offset);
+                if (streamer != null && trailer != null) streamer.trailer = trailer.transform;
             }
             m_StartRegion = regionRoot;
         }
@@ -1076,9 +1078,13 @@ namespace Game.Gameplay
         {
             switch (intent.Selector)
             {
-                case SelectorRequest.Drive: m_Selector = GearSelector.Drive; break;
+                case SelectorRequest.Drive:
+                    m_Selector = AmtController.CabSelector(m_Selector, GearSelector.Drive, vehicle.Model.SpeedForward);
+                    break;
                 case SelectorRequest.Neutral: m_Selector = GearSelector.Neutral; break;
-                case SelectorRequest.Reverse: m_Selector = GearSelector.Reverse; break;
+                case SelectorRequest.Reverse:
+                    m_Selector = AmtController.CabSelector(m_Selector, GearSelector.Reverse, vehicle.Model.SpeedForward);
+                    break;
             }
             if (intent.ToggleParkingBrake) { m_Parking = !m_Parking; Flash(m_Parking ? "Hamulec postojowy: ZACIĄGNIĘTY" : "Hamulec postojowy: zwolniony"); }
             if (intent.ToggleManual && m_Selector == GearSelector.Drive) { m_Manual = !m_Manual; Flash(m_Manual ? "Skrzynia: tryb ręczny (−/+)" : "Skrzynia: tryb automatyczny"); }
@@ -1109,7 +1115,7 @@ namespace Game.Gameplay
             if (c.Coupled)
             {
                 if (c.Uncouple()) { Flash("Siodło otwarte, naczepa odpięta (hamulec naczepy zaciągnięty)"); m_Rig.SetCombination(false); }
-                else Flash("Najpierw opuść podpory naczepy.");
+                else Flash(c.CanReleaseAtSpeed ? "Najpierw opuść podpory naczepy." : "Zatrzymaj zestaw przed odpięciem naczepy.");
                 return;
             }
             c.CouplingArmed = !c.CouplingArmed;

@@ -195,6 +195,10 @@ namespace Game.Core.Settings
     /// </summary>
     public static class FramePacing
     {
+        // Desktop uses -1 deliberately for both VSync and uncapped rendering.
+        public static bool NeedsDrivingFallback(bool desktop, int targetFrameRate) =>
+            !desktop && targetFrameRate <= 0;
+
         public static void Map(bool vsync, int fpsCap, out int vSyncCount, out int targetFrameRate)
         {
             if (vsync) { vSyncCount = 1; targetFrameRate = -1; return; }

@@ -68,6 +68,7 @@ namespace Game.UI.Navigation
         DrivingHud m_Hud;
         UnityEngine.Canvas m_HudCanvas;
         RectTransform m_Rt;
+        Image m_Frame;
         RawImage m_Image;
         DisplayCanvas m_Canvas;
         Vector2 m_Size;
@@ -84,7 +85,7 @@ namespace Game.UI.Navigation
         [Tooltip("-1 = from the quality tier (Low 15 Hz, else 30 Hz)")] public float hz = -1f;
 
         public DisplayCanvas Canvas => m_Canvas;
-        public bool Visible => m_Rt != null && m_Rt.gameObject.activeSelf;
+        public bool Visible => m_Frame != null && m_Frame.enabled && m_Rt.gameObject.activeSelf;
         public Rect Zone { get; private set; }
         public double LastCpuMs { get; private set; }
         public double AverageCpuMs => m_Refreshes > 0 ? m_CpuSum / m_Refreshes : 0;
@@ -106,6 +107,7 @@ namespace Game.UI.Navigation
             irt.anchorMin = Vector2.zero; irt.anchorMax = Vector2.one;
             irt.offsetMin = new Vector2(3f, 3f); irt.offsetMax = new Vector2(-3f, -3f);
             var v = go.AddComponent<MiniMapView>();
+            v.m_Frame = frame;
             v.m_Image = img.AddComponent<RawImage>();
             v.m_Image.raycastTarget = false;   // the frame (parent) takes the tap
             v.m_Nav = nav; v.m_Hud = hud; v.m_Rt = rt; v.m_HudCanvas = hud.GetComponent<UnityEngine.Canvas>();
@@ -131,9 +133,15 @@ namespace Game.UI.Navigation
             if (m_Hud == null) return;
             var size = m_Hud.SafeSizeUnits;
             bool show = m_Nav != null && m_Nav.Ready && NavHudLayout.Solve(m_Hud.Layout, size.x, size.y, m_Hud.TelemetryVisible, out Rect z);
-            if (!show) { if (m_Rt.gameObject.activeSelf) m_Rt.gameObject.SetActive(false); return; }
+            // Keep the host running so LateUpdate can detect that the GPS fits again.
+            if (m_Frame.enabled != show)
+            {
+                m_Frame.enabled = m_Image.enabled = show;
+                if (!show) journey?.Tick(false);
+                else m_T = float.MaxValue;
+            }
+            if (!show) return;
             NavHudLayout.Solve(m_Hud.Layout, size.x, size.y, m_Hud.TelemetryVisible, out z);
-            if (!m_Rt.gameObject.activeSelf) m_Rt.gameObject.SetActive(true);
             float ppu = m_HudCanvas != null ? m_HudCanvas.scaleFactor : 1f;   // UiViewport keeps canvas scale = pixels per unit
             if (!force && z == Zone && Mathf.Approximately(ppu, m_Ppu) && m_Canvas != null) return;
             Zone = z;

@@ -126,7 +126,8 @@ namespace Game.Gameplay
                 throw new InvalidDataException("Delivery limit exceeded.");
             var id = Guid.NewGuid();
             state.Entries.Add(new Delivery(id, definitionId, null));
-            Save(state, exists);
+            // A checkpoint will refer to this ID. Recovery must also find it in the backup.
+            Save(state, exists, settlement: true);
             return id;
         }
 
@@ -165,7 +166,7 @@ namespace Game.Gameplay
         }
 
         // Replay in settlement order so reopening uses the same decimal arithmetic.
-        internal void AbandonPending()
+        internal void AbandonPending(bool migratingV1 = false)
         {
             using var guard = LockProfile();
             var state = Load();
@@ -177,7 +178,8 @@ namespace Game.Gameplay
                 state.Entries[i] = new Delivery(item.Id, item.DefinitionId, null, abandoned: true);
                 changed = true;
             }
-            if (changed) Save(state, true, settlement: true);
+            // Also publish a checksummed ledger and matching backup for a fully paid v1 file.
+            if (changed || migratingV1) Save(state, true, settlement: true);
         }
 
         Snapshot Load()

@@ -120,6 +120,11 @@ namespace Game.Gameplay
             if (flow.Current != DeliveryFlow.Stage.AtDock || !manifest.TryUnload(id)) return null;
             flow.TryApply(id, pickup.NextSequence(), DeliveryFlow.Event.UnloadConfirmed);
             pickup.Observe(offers);
+            // The board uses the current GPS trip to guard against a second acceptance.
+            var nav = navigation.nav;
+            if (flow.Current == DeliveryFlow.Stage.Unloaded && nav != null &&
+                nav.Trip != null && nav.Trip.Strict && nav.Trip.Id == flow.DefinitionId)
+                nav.EndTrip(false);
             return PaidReceipt;
         }
     }

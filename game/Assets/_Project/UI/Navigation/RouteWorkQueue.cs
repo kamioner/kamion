@@ -21,7 +21,7 @@ namespace Game.UI.Navigation
         public double WorkMs { get; private set; }
         public readonly int Limit;
         int frame = -1;
-        bool waiting, tile, strict, delivery;
+        bool waiting, tile, strict, delivery, triedShortExit;
         Vector2 start, goal;
         float heading;
         Vector2? exit;
@@ -87,6 +87,7 @@ namespace Game.UI.Navigation
             search.StrictCargo = strict;
             search.CargoGoalIsDelivery = delivery;
             search.RelaxTruckLimits = false;
+            triedShortExit = false;
             steps = search.Run(start, heading, goal, search.Path, null, exit);
             return true;
         }
@@ -115,6 +116,15 @@ namespace Game.UI.Navigation
                     Status = steps.Current.Value;
                     steps.Dispose();
                     steps = null;
+                    // Same strict portal retry as NavTrip.PlanLeg, within this frame's remaining budget.
+                    if (Status == PlanStatus.NoPath && tile && strict && !delivery && exit.HasValue && !triedShortExit)
+                    {
+                        triedShortExit = true;
+                        Vector2 dir = (exit.Value - goal).normalized;
+                        Vector2 nearExit = dir != Vector2.zero ? exit.Value - dir * NavTrip.ShortInsetM : goal;
+                        steps = search.Run(start, heading, nearExit, search.Path, null, exit);
+                        continue;
+                    }
                     if (Status == PlanStatus.NoPath && tile && !strict && !search.RelaxTruckLimits)
                     {
                         search.RelaxTruckLimits = true;

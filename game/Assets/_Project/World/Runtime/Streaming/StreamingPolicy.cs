@@ -171,12 +171,13 @@ namespace Game.World.Streaming
 
         /// <summary>Optional live sample from this graph. Update before Decide.</summary>
         public AxleResidency Axles { get; set; }
+        internal int TrailerTile { get; set; } = -1;
 
         /// <summary>Opt in only for optional scenery tiles. Ordinary road tiles retain their budget exception.</summary>
         public void SetScenery(int tile, bool optional = true) => m_Scenery[tile] = optional;
 
         bool Optional(int tile) => m_Scenery[tile] && tile != Current && tile != Pinned
-            && !ResumeTiles[tile] && Axles?.IsProtected(tile) != true;
+            && tile != TrailerTile && !ResumeTiles[tile] && Axles?.IsProtected(tile) != true;
         readonly bool[] m_Unavailable;  // tile scene not in this build: never wanted (its seam stays closed)
         readonly int[] m_Order;         // candidate indices sorted by score
 
@@ -395,7 +396,7 @@ namespace Game.World.Streaming
             if (tile < 0 || tile >= m_State.Length) return false;
             if (m_Layer[tile] == (byte)StreamLayer.Lane) return true;
             if (tile == Current || tile == Pinned) return true;
-            if (ResumeTiles[tile] || Axles?.IsProtected(tile) == true) return true;
+            if (tile == TrailerTile || ResumeTiles[tile] || Axles?.IsProtected(tile) == true) return true;
             // Scene tiles keep ADR 0235 eviction: a wanted scenery neighbour may still yield.
             return AnyKtlConfigured() && EdgeNeighborOfCurrent(tile, Current) && m_Wanted[tile];
         }
@@ -482,7 +483,7 @@ namespace Game.World.Streaming
             // Occupied tiles can be outside the current neighbourhood (e.g. a long trailer).
             for (int i = 0; i < n; i++)
             {
-                if (!m_Unavailable[i] && (ResumeTiles[i] || Axles?.IsProtected(i) == true))
+                if (!m_Unavailable[i] && (i == TrailerTile || ResumeTiles[i] || Axles?.IsProtected(i) == true))
                 {
                     m_Wanted[i] = true;
                     if (i != cur) m_Score[i] = -0.5;

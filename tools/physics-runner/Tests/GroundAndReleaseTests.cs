@@ -77,8 +77,20 @@ public class GroundAndReleaseTests
         b.LinearVelocity = new Vec3(trailer, 0, 0);
         s.Combo.Trailer.SetLandingGear(true);
         s.Combo.Step(0.01, a, b, default, s.Ground);
+        Assert.Equal(allowed, s.Combo.CanReleaseAtSpeed);
         Assert.Equal(allowed, s.Combo.Uncouple());
         Assert.Equal(!allowed, s.Combo.Coupled);
+    }
+
+    [Fact]
+    public void RaisedLegsAtRestAreNotASpeedRefusal()
+    {
+        var s = ScenarioRunner.Setup(Suites.Find("park_flat_5min_comb@laden40"), new RunOptions());
+        s.Combo.Trailer.SetLandingGear(false);
+        s.Combo.Step(0.01, s.Body.State, s.TrailerBody.State, default, s.Ground);
+        Assert.False(s.Combo.Uncouple());
+        Assert.True(s.Combo.CanReleaseAtSpeed);
+        Assert.True(s.Combo.Coupled);
     }
 
     [Fact]

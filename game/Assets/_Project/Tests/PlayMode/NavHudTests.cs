@@ -82,6 +82,33 @@ namespace Game.Tests
             }
         }
 
+        [UnityTest]
+        public IEnumerator MiniMapReturnsWithoutManualRelayout()
+        {
+            var cam = new GameObject("MapCamera");
+            var hud = DrivingHud.Create(cam.AddComponent<Camera>(), new DrivingHudContext(), overlay: true);
+            var nav = MakeService(out var host);
+            try
+            {
+                hud.OverrideScreen(new Vector2(1920, 1080), new Rect(0, 0, 1920, 1080), 96f, true);
+                var mini = MiniMapView.Create(hud, nav);
+                Assert.IsTrue(mini.Visible);
+                hud.SetTelemetryVisible(true);
+                yield return null;
+                Assert.IsFalse(mini.Visible);
+                Assert.IsTrue(mini.isActiveAndEnabled);
+                hud.SetTelemetryVisible(false);
+                yield return null;
+                Assert.IsTrue(mini.Visible);
+            }
+            finally
+            {
+                Object.Destroy(hud.gameObject);
+                Object.Destroy(host);
+                Object.Destroy(cam);
+            }
+        }
+
         static NavigationService MakeService(out GameObject go)
         {
             go = new GameObject("NavTest");

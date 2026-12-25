@@ -214,6 +214,8 @@ namespace Game.Core.Navigation
             if (!AudioMixLevels.GpsVoice && (m_Src.isPlaying || m_Pending != null || Queue.Count > 0)) Stop();   // switched off while speaking
             float voiceVolume = Muted ? 0f : Volume * AudioMixLevels.Ui;
             m_Src.volume = voiceVolume;
+            // FullMapView pauses the listener. Preserve the remaining gap and the engine/ambient mix.
+            if (AudioListener.pause) return;
             bool busy = m_Src.isPlaying;
             bool voiceAudible = voiceVolume > 0f && AudioMixLevels.Master > 0f;
             float duckTarget = voiceAudible && (busy || m_Pending != null || Queue.Count > 0) ? 1f : 0f;

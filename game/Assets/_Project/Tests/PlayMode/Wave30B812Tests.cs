@@ -8,6 +8,44 @@ namespace Game.Tests
 {
     public sealed class Wave30B812Tests
     {
+        [TestCase(6)]
+        [TestCase(4)]
+        public void RpmAndLoadDrop_KeepAllFourRequestedLayers(int pool)
+        {
+            var root = new GameObject("engine-layers");
+            var bank = ScriptableObject.CreateInstance<EngineSoundBank>();
+            bank.rpmPoints = new[] { 1100f, 1200f, 1300f };
+            bank.loadPoints = new[] { 0f, 0.4f, 1f };
+            bank.clips = new AudioClip[9];
+            bank.clipRpmExact = new float[9];
+            bank.clipCycles = new int[9];
+            try
+            {
+                for (int i = 0; i < 9; i++)
+                {
+                    bank.clips[i] = AudioClip.Create("layer" + i, 4800, 1, 48000, false);
+                    bank.clipRpmExact[i] = bank.rpmPoints[i % 3];
+                    bank.clipCycles[i] = 1;
+                }
+                var grid = new EngineLayerGrid(bank, root.transform, pool, null, 1u, "test");
+                // With four voices, also force reuse of the outgoing phase reference.
+                grid.Tick(pool == 4 ? 1260f : 1250f, 0.5f, 1f, 0.1f);
+                grid.Tick(1110f, 0.1f, 1f, 0.1f);
+                var gains = new float[9];
+                foreach (var src in root.GetComponentsInChildren<AudioSource>())
+                    if (src.clip != null) gains[System.Array.IndexOf(bank.clips, src.clip)] += src.volume;
+                TestContext.WriteLine($"pool={pool} active={grid.ActiveVoices} off1100={gains[0]} off1200={gains[1]} mid1100={gains[3]} mid1200={gains[4]}");
+                Assert.AreEqual(4, grid.ActiveVoices);
+                foreach (var i in new[] { 0, 1, 3, 4 }) Assert.Greater(gains[i], 0f, "layer " + i);
+            }
+            finally
+            {
+                Object.DestroyImmediate(root);
+                foreach (var clip in bank.clips) Object.DestroyImmediate(clip);
+                Object.DestroyImmediate(bank);
+            }
+        }
+
         [Test]
         public void TorqueCutAndReturn_ComparedWithSteadyDrive()
         {

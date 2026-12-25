@@ -31,6 +31,50 @@ namespace Game.Tests
         }
 
         [Test]
+        public void UltraReusesFoliageCopiesAcrossHighAndRepeatedTierReads()
+        {
+            var oldTier = QualityProfileApplier.Current;
+            bool oldHas = QualityProfileApplier.HasCurrent;
+            float oldBlend = Shader.GetGlobalFloat("_KamionImpostorBlend");
+            var go = new GameObject("Ultra tile materials");
+            var set = ScriptableObject.CreateInstance<WorldInstanceSet>();
+            var hero = new Material(Shader.Find("Universal Render Pipeline/Lit")) { name = "M_fire_station_thuja_shell" };
+            try
+            {
+                var world = go.AddComponent<WorldInstances>();
+                set.materials = new[] { hero };
+                world.set = set;
+                var read = typeof(WorldInstances).GetMethod("ReadTier", PrivateInstance);
+                var tier = new QualityProfile.Tier { name = "Ultra", simpleFoliage = true,
+                    leafAlphaToCoverage = true, treeCullM = 600f };
+                SetTier(tier, true);
+                read.Invoke(world, null);
+                var first = Bound(world);
+                read.Invoke(world, null);
+                Assert.That(Bound(world), Is.SameAs(first));
+                Assert.That(first[0].shader.name, Is.EqualTo("Kamion/Vegetation"));
+                tier.name = "High";
+                SetTier(tier, true);
+                read.Invoke(world, null);
+                Assert.That(Bound(world), Is.SameAs(first));
+                tier.name = "Low";
+                SetTier(tier, true);
+                read.Invoke(world, null);
+                Assert.That(Bound(world), Is.Not.SameAs(first));
+                Assert.That(Bound(world)[0].shader, Is.SameAs(hero.shader));
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(go);
+                UnityEngine.Object.DestroyImmediate(set);
+                UnityEngine.Object.DestroyImmediate(hero);
+                SetTier(oldTier, oldHas);
+                Shader.SetGlobalFloat("_KamionImpostorBlend", oldBlend);
+            }
+        }
+
+
+        [Test]
         public void HeroRuntimeCopyTracksHighLowWithSameSimpleFlagAndNeverMutatesSharedAssets()
         {
             var oldTier=QualityProfileApplier.Current;bool oldHas=QualityProfileApplier.HasCurrent;
