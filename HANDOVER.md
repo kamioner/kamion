@@ -529,6 +529,7 @@ aw\derived\<kafel> /MIR` dla każdego przebudowanego kafla; przed reimportem spr
 - 22.11 01:2x (s24) :17 — 4 agentów wznowionych po limicie pracuje.
 - 22.11 :xx (s24) **Scalony monuments-s24 (ADR 0325)**: figura Zygmunta Augusta (2380 tris, kryza/korona/łańcuchy/płaszcz bez rąk — jak rzeźba; twarz toporna, w cieniu ciemna), bruk Placu Czarnieckiego: granit w romby z czerwonymi pasami (krata 2,255 m / 53,75° z ortofoto), tekstury +16,6 MB High; EditMode 1412/0. Kafle NIE synchronizowane (fala 6 przebudowuje bez tego kodu → knyszyn/tykocin do przebudowy po fali). Do usunięcia ręcznie: C:\artifacts\monuments-s24 (rendery Blendera poza repo, blokada zabezpieczeń). Pozostali: regen-wave-6, road-surface, banks-verges.
 - 22.11 :17 (s24) — 3 agentów w toku (fala 6/build #4, road-surface, banks-verges).
+- **25.12 12:01 (auto-merge)** scalono 0, pominięto 0 (konflikty).
 - **25.12 11:35 (auto-merge)** scalono 0, pominięto 0 (konflikty).
 - **25.12 11:20 (lider)** codex-luk-wiadukt-s25: kod przejrzany (offer_turn_width_m działa tylko tam, gdzie wpisano override; 5 odcinków przy wiadukcie), zdjęcia przed i po obejrzane, według obliczenia zapas min. 0,35 m w obu kierunkach, bez kolizji z korytarzem. Trwa ostatnia budowa kafla (przywrócona szerokość równoległej w55801516). Przygotowane zlecenie **codex-odbior-13-s25** (artifacts/…/task.md, jeszcze NIE w kolejce): wstawić po publikacji kafli. Kolejność: odbiór łuku → scalenie → publikuj-kafle.ps1 na sucho, potem -Go → odbior-13 → pytanie o #13.
 - **25.12 11:09 (auto-merge)** scalono 0, pominięto 0 (konflikty).
