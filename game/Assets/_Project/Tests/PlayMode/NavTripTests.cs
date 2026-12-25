@@ -705,6 +705,25 @@ namespace Game.Tests
             Road(new Vector2(0, y), new Vector2(50, y), new Vector2(100, y),
                 (byte)(RouteGraph.FlagOneway | first), (byte)(RouteGraph.FlagOneway | second));
 
+        [Test]
+        public void RejectedMapTapPreservesCargoGuidance()
+        {
+            var nav = Setup(Graph(), out _, out _, out _, out _);
+            var first = Eastbound();
+            nav.SetGraphForTest(first);
+            nav.SetPoseForTest(new Vector2(25, 0), 90, 0);
+            var cargo = SyntheticCargo(first, Eastbound());
+            nav.StartTrip(cargo, 0, 0, remember: false);
+            nav.StepTripForTest();
+            Assert.IsTrue(nav.Path.HasRoute);
+            Assert.IsFalse(nav.SetPin(new Vector2(75, 200)));
+            Assert.AreEqual(PlanStatus.GoalOffRoad, nav.LastStatus);
+            Assert.AreSame(cargo, nav.Trip);
+            Assert.IsTrue(nav.HasPin && nav.Path.HasRoute);
+            Assert.IsTrue(nav.SetPin(new Vector2(75, 0)));
+            Assert.IsNull(nav.Trip);
+        }
+
         static NavTrip SyntheticCargo(RouteGraph first, RouteGraph second)
         {
             var offer = new NavTripData

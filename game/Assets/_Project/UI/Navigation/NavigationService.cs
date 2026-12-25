@@ -399,9 +399,6 @@ namespace Game.UI.Navigation
         public bool SetPin(Vector2 p)
         {
             if (m_Graph == null) return false;
-            m_Work.Cancel();
-            TripNotice = null;
-            if (m_Trip != null) EndTrip(false);   // a pin from the map replaces the trip (ADR 0302)
             int any = m_Graph.Snap(p, RoutePlanner.SnapGoalM, out _, out _, out _);
             if (any >= 0 && m_Graph.EdgeNotDestination(any))   // M27 off-reach or ADR 0168 no-return zone
             {
@@ -422,6 +419,9 @@ namespace Game.UI.Navigation
 
         bool AcceptPin(Vector2 pin, Vector2 onRoad, ushort name, PlanStatus status)
         {
+            m_Work.Cancel();
+            TripNotice = null;
+            if (m_Trip != null) EndTrip(false);   // a pin from the map replaces the trip (ADR 0302)
             if (m_Path != null && m_Path.HasRoute && PinOnRoad != onRoad)
             {
                 m_Path.Clear();
