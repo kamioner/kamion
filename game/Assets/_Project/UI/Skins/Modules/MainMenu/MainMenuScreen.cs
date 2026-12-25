@@ -1,4 +1,3 @@
-using Game.Core;
 using Game.UI.Layout;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -30,7 +29,7 @@ namespace Game.UI.Skins.MainMenu
             go.SetActive(true);
             // Loading a scene releases the photo, the menu holds the only reference.
             var photo = Resources.Load<Texture2D>(BootMenu.BackgroundResource);
-            screen.view = new MainMenuView(document.rootVisualElement, model, photo, "Wersja " + BuildInfo.Current.version);
+            screen.view = new MainMenuView(document.rootVisualElement, model, photo);
             return screen;
         }
 

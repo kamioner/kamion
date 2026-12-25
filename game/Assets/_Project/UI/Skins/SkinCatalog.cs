@@ -128,7 +128,7 @@ namespace Game.UI.Skins
             else
             {
                 Require<Image>(tree, "map");
-                foreach (var field in new[] { "amount", "kind", "from", "to", "freight", "end" })
+                foreach (var field in new[] { "amount", "kind", "from", "to", "freight", "road", "road-caption", "map-title" })
                     Require<Label>(tree, field);
             }
             Require<Label>(tree, "status");

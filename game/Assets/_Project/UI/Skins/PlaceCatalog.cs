@@ -10,14 +10,25 @@ namespace Game.UI.Skins
 
         public static PlaceNames Current => current ??= Load();
 
+        static CoursePreviewData previews;
+        /// <summary>Length, time and map line of the jobs.</summary>
+        public static CoursePreviewData Previews => previews ??= Read<CoursePreviewData>("Nav/course_previews") ?? new CoursePreviewData();
+
+        public static FirstCourseData FirstCourse() => Read<FirstCourseData>("Nav/first_course.authored") ?? new FirstCourseData();
+
+        static T Read<T>(string path) where T : class
+        {
+            var file = Resources.Load<TextAsset>(path);
+            if (!file) Debug.LogWarning("[UI] Resources/" + path + " missing");
+            return file ? JsonUtility.FromJson<T>(file.text) : null;
+        }
+
         static PlaceNames Load()
         {
-            var file = Resources.Load<TextAsset>(ResourcePath);
-            if (!file) Debug.LogWarning("[UI] Resources/" + ResourcePath + " missing, places show as " + PlaceNames.Unknown);
-            return new PlaceNames(file ? JsonUtility.FromJson<PlaceNamesData>(file.text) : null);
+            return new PlaceNames(Read<PlaceNamesData>(ResourcePath));
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void Reset() => current = null;
+        static void Reset() { current = null; previews = null; }
     }
 }

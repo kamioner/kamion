@@ -13,7 +13,8 @@ namespace Game.UI.Skins
         public string Heading { get; private set; }
         public string From { get; private set; }
         public string To { get; private set; }
-        public string Area { get; private set; }
+        /// <summary>Distance and time, "" when the route is not known yet.</summary>
+        public string Road { get; private set; }
         public string Freight { get; private set; }
         public string Client { get; private set; }
         /// <summary>Payment, "" when there is none.</summary>
@@ -24,17 +25,17 @@ namespace Game.UI.Skins
         public string RowNote { get; private set; }
 
         /// <summary>Everything a player can read, for the raw-id test.</summary>
-        public IEnumerable<string> Texts => new[] { Heading, From, To, Area, Freight, Client, Amount, Row, RowNote };
+        public IEnumerable<string> Texts => new[] { Heading, From, To, Road, Freight, Client, Amount, Row, RowNote };
 
-        public static CourseCard Job(string label, string fromPlace, string toPlace, string weight, string client, string amount)
+        public static CourseCard Job(string label, string fromPlace, string toPlace, string weight, string client, string amount, string road = null)
         {
             Split(label, out var cargo, out var from, out var to);
             return new CourseCard
             {
                 Heading = cargo ?? "Zlecenie przewozu",
                 From = Join(from, fromPlace),
-                To = to ?? toPlace,
-                Area = toPlace,
+                To = Join(to, toPlace),
+                Road = road ?? "",
                 Freight = weight,
                 Client = client ?? "",
                 Amount = amount ?? "",
@@ -48,7 +49,7 @@ namespace Game.UI.Skins
             string name = PlaceNames.Safe(label, toPlace ?? Unnamed);
             return new CourseCard
             {
-                Heading = "Trasa", From = fromPlace, To = name, Area = toPlace, Freight = PlainRoute,
+                Heading = "Trasa", From = fromPlace, To = name, Road = "", Freight = PlainRoute,
                 Client = "", Amount = "", Row = name, RowNote = "Trasa"
             };
         }
@@ -81,8 +82,19 @@ namespace Game.UI.Skins
             if (rest.Length > 0) to = UpperFirst(rest);
         }
 
-        static string Join(string point, string place) =>
-            point == null ? place : string.IsNullOrEmpty(place) || place == "—" ? point : point + ", " + place;
+        /// <summary>Adds the place to the point without saying the same name twice:
+        /// "Magazyn przy węźle Wiadukt" + "Białystok, węzeł Wiadukt" → "Magazyn przy węźle Wiadukt, Białystok".</summary>
+        static string Join(string point, string place)
+        {
+            if (point == null) return place;
+            if (string.IsNullOrEmpty(place) || place == "—") return point;
+            int bracket = place.IndexOf(" (", System.StringComparison.Ordinal);
+            if (bracket > 0) place = place.Substring(0, bracket); // The road number is in the point or on the map.
+            var extra = new List<string>();
+            foreach (var part in place.Split(new[] { ", " }, System.StringSplitOptions.RemoveEmptyEntries))
+                if (point.IndexOf(part.Substring(part.LastIndexOf(' ') + 1), System.StringComparison.OrdinalIgnoreCase) < 0) extra.Add(part);
+            return extra.Count == 0 ? point : point + ", " + string.Join(", ", extra);
+        }
 
         static string UpperFirst(string s) => s.Length == 0 ? s : char.ToUpperInvariant(s[0]) + s.Substring(1);
 

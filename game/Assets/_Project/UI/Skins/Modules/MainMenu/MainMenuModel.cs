@@ -4,9 +4,9 @@ using System.Text;
 
 namespace Game.UI.Skins.MainMenu
 {
-    public enum MenuPage { Home, NewGame, Companies }
+    public enum MenuPage { Home, Course, NewGame, FreeDrive, Companies }
 
-    public enum MenuCommand { Continue, NewGame, Companies, Settings, About, Quit }
+    public enum MenuCommand { Continue, FirstCourse, NewGame, FreeDrive, Companies, Settings, About, Quit }
 
     /// <summary>What the menu shows about the active company.</summary>
     public sealed class SavedGame
@@ -15,10 +15,17 @@ namespace Game.UI.Skins.MainMenu
         public decimal Balance;
         /// <summary>Last saved place, null when the company has not driven yet.</summary>
         public string Place;
-        /// <summary>Destination of the open delivery, null without one.</summary>
-        public string Destination;
+        /// <summary>Load and destination of the open delivery, null without one.</summary>
+        public string Cargo, Destination;
         /// <summary>Why the game cannot be continued, null when it can.</summary>
         public string Problem;
+    }
+
+    /// <summary>A place where a free drive can start.</summary>
+    public readonly struct PlaceChoice
+    {
+        public readonly string Id, Name;
+        public PlaceChoice(string id, string name) { Id = id; Name = name; }
     }
 
     public readonly struct CompanyChoice
@@ -38,13 +45,18 @@ namespace Game.UI.Skins.MainMenu
         public const string DefaultCompany = "Moja firma";
         public static readonly MenuCommand[] Order =
         {
-            MenuCommand.Continue, MenuCommand.NewGame, MenuCommand.Companies,
-            MenuCommand.Settings, MenuCommand.About, MenuCommand.Quit
+            MenuCommand.Continue, MenuCommand.FirstCourse, MenuCommand.NewGame, MenuCommand.FreeDrive,
+            MenuCommand.Companies, MenuCommand.Settings, MenuCommand.About, MenuCommand.Quit
         };
 
         readonly string readError;
         public SavedGame Save { get; }
         public IReadOnlyList<CompanyChoice> Companies { get; }
+        public IReadOnlyList<PlaceChoice> Places = Array.Empty<PlaceChoice>();
+        /// <summary>The first course of a new game. Null = this build has none, a new game then starts at once.</summary>
+        public CourseCard Course;
+        public CoursePreview CourseMap;
+        public string CourseIntro = "";
         public MenuPage Page { get; private set; }
         /// <summary>Set once a game starts, so a second press cannot start it again.</summary>
         public bool Loading { get; private set; }
@@ -57,7 +69,10 @@ namespace Game.UI.Skins.MainMenu
         /// <summary>Selects a company by id. Returns a message on failure, null on success.</summary>
         public Func<string, string> SelectCompany;
 
-        /// <param name="save">null = no company yet.</param>
+        /// <summary>Starts a free drive at a place id.</summary>
+        public Action<string> Drive;
+
+        /// <param name="save">null = nothing to continue yet.</param>
         /// <param name="readError">Message when the saved games could not be read.</param>
         public MainMenuModel(SavedGame save = null, IReadOnlyList<CompanyChoice> companies = null, string readError = null)
         {
@@ -70,31 +85,38 @@ namespace Game.UI.Skins.MainMenu
         public bool Shows(MenuCommand command) => command switch
         {
             MenuCommand.Continue => Save != null,
+            MenuCommand.FirstCourse => Save == null,
+            MenuCommand.NewGame => Save != null,
+            MenuCommand.FreeDrive => Places.Count > 0,
             MenuCommand.Companies => Companies.Count > (Save != null ? 1 : 0),
             _ => true
         };
 
         public bool Enabled(MenuCommand command) =>
-            !Loading && Shows(command) && (command != MenuCommand.Continue || Save.Problem == null);
+            !Loading && Shows(command) && (command != MenuCommand.Continue || Save.Problem == null) &&
+            // An open delivery resumes as soon as a region loads, so a free drive would jump to it.
+            (command != MenuCommand.FreeDrive || Save?.Destination == null);
 
         /// <summary>The command that has the focus when the menu opens.</summary>
-        public MenuCommand First => Enabled(MenuCommand.Continue) ? MenuCommand.Continue : MenuCommand.NewGame;
+        public MenuCommand First => Enabled(MenuCommand.Continue) ? MenuCommand.Continue
+            : Save == null ? MenuCommand.FirstCourse : MenuCommand.NewGame;
 
         public string Detail(MenuCommand command) => command switch
         {
-            MenuCommand.Continue when Save?.Destination != null => "W trasie: " + Save.Destination,
-            MenuCommand.Continue when Save?.Place != null => "Postój: " + Save.Place,
-            MenuCommand.NewGame when Save == null => "Załóż firmę i ruszaj w trasę",
+            MenuCommand.Continue when Save?.Destination != null =>
+                (Save.Cargo ?? "Ładunek") + " → " + Save.Destination + (Save.Place != null ? "\n" + Save.Place : ""),
+            MenuCommand.Continue when Save?.Place != null => Save.Place,
+            MenuCommand.FirstCourse when Course != null => Course.Row,
+            MenuCommand.FreeDrive when Save?.Destination != null => "Najpierw dokończ rozpoczęty kurs",
             _ => ""
         };
 
         /// <summary>One message above the list, "" = none.</summary>
-        public string Notice => Loading ? "Wczytywanie…" : Error.Length > 0 && Page == MenuPage.Home ? Error : Save?.Problem ?? readError ?? "";
+        public string Notice => Error.Length > 0 && Page == MenuPage.Home ? Error : Save?.Problem ?? readError ?? "";
 
         public string Balance => Save == null ? "" : ReceiptMoney.Amount(Save.Balance);
 
-        public string NewGameNote => Save == null ? "Tak będzie się nazywać Twoja firma."
-            : $"Firma „{Save.Company}” zostaje zapisana. Wrócisz do niej przyciskiem „Zmień firmę”.";
+        public string NewGameNote => Save == null ? "" : $"Firma „{Save.Company}” zostaje zapisana. Wrócisz do niej przyciskiem „Zmień firmę”.";
 
         public void Run(MenuCommand command)
         {
@@ -103,7 +125,9 @@ namespace Game.UI.Skins.MainMenu
             switch (command)
             {
                 case MenuCommand.Continue: Loading = Continue != null; Continue?.Invoke(); break;
+                case MenuCommand.FirstCourse: ToCourse(); break;
                 case MenuCommand.NewGame: Page = MenuPage.NewGame; break;
+                case MenuCommand.FreeDrive: Page = MenuPage.FreeDrive; break;
                 case MenuCommand.Companies: Page = MenuPage.Companies; break;
                 case MenuCommand.Settings: Settings?.Invoke(); break;
                 case MenuCommand.About: About?.Invoke(); break;
@@ -115,24 +139,47 @@ namespace Game.UI.Skins.MainMenu
         public bool Back()
         {
             if (Loading || Page == MenuPage.Home) return false;
-            Page = MenuPage.Home;
+            Page = Page == MenuPage.Course && Save != null ? MenuPage.NewGame : MenuPage.Home;
             Error = "";
             return true;
         }
 
-        public bool ConfirmNewGame()
+        void ToCourse()
+        {
+            if (Course != null) Page = MenuPage.Course;
+            else StartCourse();
+        }
+
+        /// <summary>"Jadę": creates the company and starts the first course.</summary>
+        public bool StartCourse()
         {
             if (Loading || StartNew == null) return false;
+            Error = StartNew(Clean(DraftName)) ?? "";
+            return Loading = Error.Length == 0;
+        }
+
+        public void DriveFrom(string place)
+        {
+            if (Drive == null || !Enabled(MenuCommand.FreeDrive)) return;
+            Loading = true;
+            Drive(place);
+        }
+
+        /// <summary>Checks the company name and goes on to the course card.</summary>
+        public bool ConfirmName()
+        {
+            if (Loading) return false;
             string name = Clean(DraftName);
             if (name.Length == 0) Error = "Wpisz nazwę firmy.";
             else if (name.Length > MaxNameLength) Error = $"Nazwa może mieć najwyżej {MaxNameLength} znaki.";
             else if (Taken(name)) Error = "Masz już firmę o tej nazwie.";
             else
             {
-                Error = StartNew(name) ?? "";
-                Loading = Error.Length == 0;
+                Error = "";
+                ToCourse();
+                return Error.Length == 0;
             }
-            return Loading;
+            return false;
         }
 
         public bool Choose(string companyId)

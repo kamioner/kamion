@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -171,7 +172,8 @@ namespace Game.UI.Skins
                 return CourseCard.Route(label, station?.Region, Station.Place(station?.Route(id)?.goalTile));
             var tiles = station?.Job(id)?.tiles;
             return CourseCard.Job(label, tiles?.Length > 0 ? Station.Place(tiles[0]) : station?.Region,
-                offer.Value.Destination, offer.Value.Freight, offer.Value.Client, offer.Value.Amount);
+                offer.Value.Destination, offer.Value.Freight, offer.Value.Client, offer.Value.Amount,
+                PlaceCatalog.Previews.Find(id)?.Text);
         }
 
         void Detail(VisualElement view, int index)
@@ -182,22 +184,34 @@ namespace Game.UI.Skins
             view.Q<Label>("from").text = card.From;
             view.Q<Label>("to").text = card.To;
             view.Q<Label>("freight").text = card.Freight;
-            view.Q<Label>("end").text = card.Area;
-            view.Q<Button>("confirm").text = model.ReadOffer?.Invoke(model.Ids[index]) != null ? "Przyjmij zlecenie" : "Wyznacz trasę";
+            view.Q<Label>("road").text = card.Road;
+            view.Q<Label>("road-caption").style.display = view.Q<Label>("road").style.display =
+                card.Road.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+            ShowRoute(view, PlaceCatalog.Previews.Find(model.Ids[index]));
+            view.Q<Button>("confirm").text = model.ReadOffer?.Invoke(model.Ids[index]) != null ? "Jadę" : "Wyznacz trasę";
             var termsLabel = view.Q<Label>("terms");
             termsLabel.style.display = card.Client.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
             termsLabel.text = "Klient: " + card.Client;
         }
 
-        // Paid work first. Selection and Labels keep the indices of the model.
-        int[] Order()
+        // The whole route from A to B replaces the map of the surroundings when it is known.
+        void ShowRoute(VisualElement view, CoursePreview preview)
         {
-            var order = new int[model.Ids.Length];
-            int count = 0;
-            for (int pass = 0; pass < 2; pass++)
-                for (int i = 0; i < order.Length; i++)
-                    if ((model.ReadOffer?.Invoke(model.Ids[i]) != null) == (pass == 0)) order[count++] = i;
-            return order;
+            var around = view.Q<Image>("map");
+            around.parent.Q<RouteMap>()?.RemoveFromHierarchy();
+            around.style.display = preview == null && map ? DisplayStyle.Flex : DisplayStyle.None;
+            view.Q<Label>("map-title").text = preview == null ? "Mapa okolicy" : "Trasa kursu";
+            if (preview != null) around.parent.Add(new RouteMap(preview, SkinCatalog.Current));
+        }
+
+        // Plain routes are not work, so they show only when there is no job. The GPS map still offers them.
+        List<int> Order()
+        {
+            var jobs = new List<int>();
+            var routes = new List<int>();
+            for (int i = 0; i < model.Ids.Length; i++)
+                (model.ReadOffer?.Invoke(model.Ids[i]) != null ? jobs : routes).Add(i);
+            return jobs.Count > 0 ? jobs : routes;
         }
 
         public void Refresh()
@@ -257,9 +271,17 @@ namespace Game.UI.Skins
             confirm.SetEnabled(CanAccept());
             int previewIndex = Array.IndexOf(model.Ids, model.Selected);
             var order = Order();
-            if (order.Length > 0) Detail(view, previewIndex >= 0 ? previewIndex : order[0]);
+            // One job is always marked, so a single press on "Jadę" is enough.
+            if (previewIndex < 0 && order.Count > 0 && model.ReadOffer?.Invoke(model.Ids[order[0]]) != null)
+            {
+                model.Select(model.Ids[order[0]]);
+                previewIndex = Array.IndexOf(model.Ids, model.Selected);
+                view.Q<Label>("status").text = model.Status;
+                confirm.SetEnabled(CanAccept());
+            }
+            if (order.Count > 0) Detail(view, previewIndex >= 0 ? previewIndex : order[0]);
             Button selected = null;
-            for (int i = 0; i < order.Length; i++)
+            for (int i = 0; i < order.Count; i++)
             {
                 int index = order[i];
                 string id = model.Ids[index];
@@ -284,7 +306,7 @@ namespace Game.UI.Skins
                 };
             }
             if (model.Ids.Length == 0) choices.Add(new Label("Brak dostępnych kursów"));
-            (selected ?? choices.Q<Button>() ?? view.Q<Button>("back")).Focus();
+            (selected != null && confirm.enabledSelf ? confirm : selected ?? choices.Q<Button>() ?? view.Q<Button>("back")).Focus();
             if (selected != null)
             {
                 // Show the whole selected row once the list has its size.

@@ -9,7 +9,8 @@ namespace Game.UI.Skins.MainMenu
     {
         static readonly (MenuCommand command, string name)[] Buttons =
         {
-            (MenuCommand.Continue, "action-continue"), (MenuCommand.NewGame, "action-new"),
+            (MenuCommand.Continue, "action-continue"), (MenuCommand.FirstCourse, "action-first"),
+            (MenuCommand.NewGame, "action-new"), (MenuCommand.FreeDrive, "action-free"),
             (MenuCommand.Companies, "action-companies"), (MenuCommand.Settings, "action-settings"),
             (MenuCommand.About, "action-about"), (MenuCommand.Quit, "action-quit")
         };
@@ -17,18 +18,16 @@ namespace Game.UI.Skins.MainMenu
         readonly VisualElement root;
         readonly MainMenuModel model;
         readonly Texture2D photo;
-        readonly string version;
         VisualElement tree, focused;
         string homeFocus;
         int changedFrame = -1;
         bool covered;
 
-        public MainMenuView(VisualElement container, MainMenuModel data, Texture2D background, string versionText)
+        public MainMenuView(VisualElement container, MainMenuModel data, Texture2D background)
         {
             root = container;
             model = data;
             photo = background;
-            version = versionText;
             root.RegisterCallback<NavigationCancelEvent>(OnCancel, TrickleDown.TrickleDown);
             SkinCatalog.Changed += Rebuild;
             Rebuild();
@@ -58,13 +57,13 @@ namespace Game.UI.Skins.MainMenu
             if (photo) Skin.Require<VisualElement>(view, "photo").style.backgroundImage = new StyleBackground(photo);
             var strong = FontDefinition.FromFont(UiFonts.Strong);
             view.Query(className: "strong").ForEach(e => e.style.unityFontDefinition = strong);
-            Skin.Require<Label>(view, "version").text = version;
 
             foreach (var (command, name) in Buttons)
                 Bind(Skin.Require<Button>(view, name), () => { homeFocus = name; model.Run(command); });
-            Bind(Skin.Require<Button>(view, "action-start"), () => model.ConfirmNewGame());
-            Bind(Skin.Require<Button>(view, "action-cancel"), () => model.Back());
-            Bind(Skin.Require<Button>(view, "action-back"), () => model.Back());
+            Bind(Skin.Require<Button>(view, "action-start"), () => model.StartCourse());
+            Bind(Skin.Require<Button>(view, "action-name"), () => model.ConfirmName());
+            view.Query<Button>(className: "back").ForEach(b => Bind(b, () => model.Back()));
+            BindCourse(view);
 
             var field = Skin.Require<TextField>(view, "company-name");
             field.maxLength = MainMenuModel.MaxNameLength;
@@ -74,26 +73,52 @@ namespace Game.UI.Skins.MainMenu
             {
                 if (e.keyCode != KeyCode.Return && e.keyCode != KeyCode.KeypadEnter) return;
                 e.StopPropagation();
-                Act(() => model.ConfirmNewGame());
+                Act(() => model.ConfirmName());
             }, TrickleDown.TrickleDown);
 
             var list = Skin.Require<ScrollView>(view, "company-list");
             foreach (var company in model.Companies)
             {
-                var button = new Button();
-                button.AddToClassList("item");
-                button.Add(Line(company.Name, "title"));
-                button.Add(Line(ReceiptMoney.Amount(company.Balance), "detail"));
                 string id = company.Id;
-                Bind(button, () => model.Choose(id));
-                button.RegisterCallback<FocusInEvent>(_ => list.ScrollTo(button));
-                list.Add(button);
+                AddRow(list, company.Name, ReceiptMoney.Amount(company.Balance), () => model.Choose(id));
+            }
+            var places = Skin.Require<ScrollView>(view, "place-list");
+            foreach (var place in model.Places)
+            {
+                string id = place.Id;
+                AddRow(places, place.Name, null, () => model.DriveFrom(id));
             }
 
             tree?.RemoveFromHierarchy();
             tree = view;
             root.Add(view);
             Refresh();
+        }
+
+        void AddRow(ScrollView list, string title, string detail, Action action)
+        {
+            var button = new Button();
+            button.AddToClassList("item");
+            button.Add(Line(title, "title"));
+            if (detail != null) button.Add(Line(detail, "detail"));
+            Bind(button, action);
+            button.RegisterCallback<FocusInEvent>(_ => list.ScrollTo(button));
+            list.Add(button);
+        }
+
+        void BindCourse(VisualElement view)
+        {
+            var card = model.Course;
+            if (card == null) return;
+            SetText(Skin.Require<Label>(view, "course-cargo"), card.Heading + ", " + card.Freight);
+            SetText(Skin.Require<Label>(view, "course-intro"), model.CourseIntro);
+            SetText(Skin.Require<Label>(view, "course-from"), card.From);
+            SetText(Skin.Require<Label>(view, "course-to"), card.To);
+            SetText(Skin.Require<Label>(view, "course-road"), card.Road);
+            SetText(Skin.Require<Label>(view, "course-amount"), card.Amount);
+            var map = Skin.Require<VisualElement>(view, "course-map");
+            Show(map, model.CourseMap != null);
+            if (model.CourseMap != null) map.Add(new RouteMap(model.CourseMap, SkinCatalog.Current));
         }
 
         static Label Line(string text, string style)
@@ -150,9 +175,12 @@ namespace Game.UI.Skins.MainMenu
 
         VisualElement Default() => tree.Q(model.Page switch
         {
-            MenuPage.NewGame => "action-start",
-            MenuPage.Companies => "action-back",
-            _ => homeFocus ?? Array.Find(Buttons, b => b.command == model.First).name
+            MenuPage.Course => "action-start",
+            MenuPage.NewGame => "action-name",
+            MenuPage.FreeDrive => "back-places",
+            MenuPage.Companies => "back-companies",
+            _ => Array.Find(Buttons, b => b.name == homeFocus && model.Enabled(b.command)).name
+                ?? Array.Find(Buttons, b => b.command == model.First).name
         });
 
         public void Refresh()
@@ -174,14 +202,23 @@ namespace Game.UI.Skins.MainMenu
             SetText(tree.Q<Label>("new-error"), model.Error);
             SetText(tree.Q<Label>("companies-error"), model.Error);
             Show(tree.Q("page-home"), model.Page == MenuPage.Home);
-            Show(tree.Q("page-new"), model.Page == MenuPage.NewGame);
-            Show(tree.Q("page-companies"), model.Page == MenuPage.Companies);
-            tree.Q("page-new").SetEnabled(!model.Loading);
-            tree.Q("page-companies").SetEnabled(!model.Loading);
+            SetText(tree.Q<Label>("course-error"), model.Error);
+            Page("page-course", MenuPage.Course);
+            Page("page-new", MenuPage.NewGame);
+            Page("page-places", MenuPage.FreeDrive);
+            Page("page-companies", MenuPage.Companies);
+            Show(tree.Q("loading"), model.Loading);
             if (model.Loading || covered) return;
-            focused = model.Page == MenuPage.Companies ? tree.Q("company-list").Q<Button>() ?? Default() : Default();
-            if (!focused.enabledInHierarchy) focused = tree.Q<Button>("action-new");
+            string list = model.Page == MenuPage.Companies ? "company-list" : model.Page == MenuPage.FreeDrive ? "place-list" : null;
+            focused = (list == null ? null : tree.Q(list).Q<Button>()) ?? Default();
             focused.Focus();
+        }
+
+        void Page(string name, MenuPage page)
+        {
+            var element = tree.Q(name);
+            Show(element, model.Page == page);
+            element.SetEnabled(!model.Loading);
         }
 
         static void Show(VisualElement element, bool visible) =>

@@ -134,7 +134,7 @@ namespace Game.Tests.PlayMode
                     SkinCatalog.Select(skin, false);
                     yield return null;
                     Assert.AreEqual("job", model.Selected);
-                    Assert.AreEqual("Cel", root.Q<Label>("end").text);
+                    StringAssert.Contains("Cel", root.Q<Label>("to").text);
                     Assert.AreEqual("Palety", root.Q<Label>("freight").text);
                     StringAssert.Contains("Test", root.Q<Label>("terms").text);
                     Assert.AreEqual("12,34 zł", root.Q<Label>("amount").text);

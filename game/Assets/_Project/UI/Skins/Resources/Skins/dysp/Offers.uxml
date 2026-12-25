@@ -16,14 +16,14 @@
         <ui:Button name="back" text="Wróć do bazy" />
     </ui:VisualElement>
     <ui:VisualElement class="chart panel">
-        <ui:Label class="heading" text="Mapa regionu   /   bieżąca trasa GPS" />
+        <ui:Label class="heading" name="map-title" text="Mapa okolicy" />
         <ui:Image name="map" />
     </ui:VisualElement>
     <ui:VisualElement class="document panel">
         <ui:VisualElement class="line"><ui:Label class="heading grow" name="kind" text="Brak dostępnych kursów" /><ui:Label class="key" name="amount" /></ui:VisualElement>
         <ui:Label class="caption" text="01   Skąd" /><ui:Label name="from" />
         <ui:Label class="caption" text="02   Dokąd" /><ui:Label name="to" />
-        <ui:Label class="caption" text="03   Okolica celu" /><ui:Label name="end" />
+        <ui:Label class="caption" name="road-caption" text="03   Droga" /><ui:Label name="road" />
         <ui:Label class="caption" text="04   Ładunek" /><ui:Label name="freight" />
         <ui:Button name="confirm" text="Zatwierdź wybrany kurs" />
     </ui:VisualElement>
