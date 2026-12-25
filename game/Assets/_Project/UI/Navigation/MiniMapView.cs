@@ -80,6 +80,9 @@ namespace Game.UI.Navigation
         Mesh m_Under;
         int m_UnderVer = -1;
         readonly TextBuffer m_B = new TextBuffer(48), m_Fit = new TextBuffer(96);
+        string m_LastDispatcher;
+        public bool CanShowDispatcher => isActiveAndEnabled && Visible && m_HudCanvas != null && m_HudCanvas.isActiveAndEnabled;
+
         int m_Refreshes;
         double m_CpuSum;
 
@@ -195,7 +198,8 @@ namespace Game.UI.Navigation
             journey?.Tick(m_Hud.Layout.Desktop && m_HudCanvas.enabled);
             float dt = Time.unscaledDeltaTime;
             m_T += dt;
-            if (m_T < 1f / Hz) return;
+            if (m_T < 1f / Hz && m_LastDispatcher == m_Nav.DispatcherLine) return;
+            m_LastDispatcher = m_Nav.DispatcherLine;
             float step = m_T < 1f ? m_T : 0f;
             m_T = 0f;
             Draw(step);
@@ -242,7 +246,7 @@ namespace Game.UI.Navigation
             var path = m_Nav.Path;
             bool route = g.HasRoute;
             // Lane bar under the banner when the next manoeuvre has lane data with turn directions.
-            float laneBar = route && g.OnRoute && !g.Arrived && g.Next >= 0 && g.NextLaneCount > 0 && g.NextLanesAllowed != 0 && g.NextLaneSrc >= 0 ? LaneBarH : 0f;
+            float laneBar = route && m_Nav.DispatcherLine == null && g.OnRoute && !g.Arrived && g.Next >= 0 && g.NextLaneCount > 0 && g.NextLanesAllowed != 0 && g.NextLaneSrc >= 0 ? LaneBarH : 0f;
             var restr = m_Nav.Restriction;                      // ADR 0307: limit below the combination within 500 m
             float restrH = restr.Active ? RestrH : 0f;
             bool noReturn = m_Nav.ShowNoReturnWarning;
@@ -332,6 +336,12 @@ namespace Game.UI.Navigation
             if (!g.OnRoute || g.Next < 0)
             {
                 d.Text(Time.unscaledTime - m_Nav.LastRerouteTime < 3f ? NavText.Rerouting : NavText.OffRoute, 20f, 64f, 23f, pal.BoxText);
+                return;
+            }
+            if (m_Nav.DispatcherLine != null)
+            {
+                d.Text("Dyspozytor", 16f, 35f, 19f, pal.BoxSub);
+                NavDraw.FitText(d, m_Fit, m_Nav.DispatcherLine, 16f, 77f, 21f, W - 32f, pal.BoxText);
                 return;
             }
             int k = g.Next;

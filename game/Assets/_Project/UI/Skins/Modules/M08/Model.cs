@@ -95,7 +95,7 @@ namespace Game.UI.Skins.M08
             if (!nav || !nav.Ready || !nav.Guidance.HasRoute || nav.Path == null) return;
             var g = nav.Guidance;
             if (g.Arrived) Route[0] = "Cel osiągnięty";
-            else if (g.OnRoute && g.Next >= 0 && g.Next < nav.Path.ManCount)
+            else if (nav.DispatcherLine == null && g.OnRoute && g.Next >= 0 && g.Next < nav.Path.ManCount)
             {
                 Route[0] = Turns[(int)nav.Path.ManType[g.Next]];
                 Route[1] = distance.Get(Mathf.RoundToInt(g.NextM), " m");

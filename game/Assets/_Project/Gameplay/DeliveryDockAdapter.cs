@@ -29,6 +29,7 @@ namespace Game.Gameplay
         bool initialized, visible, retryPrompt;
         CompanyProfile.Store store;
         string guide;
+        internal bool GuideActive => guide != null || Instruction != null || Phase != FirstCourseGuide.Dock.None;
 
         /// <summary>What the player has to do at the dock now (first-course hints).</summary>
         public FirstCourseGuide.Dock Phase { get; private set; }

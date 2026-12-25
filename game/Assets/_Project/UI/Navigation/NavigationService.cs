@@ -77,6 +77,8 @@ namespace Game.UI.Navigation
         public System.Action RestoreCargoRoute;
         public System.Action AbandonCargo;
         public string ActiveCargoId;
+        /// <summary>Short landmark line taking the place of a distant turn until the next announcement.</summary>
+        public string DispatcherLine { get; set; }
 
         /// <summary>ADR 0307 (D91): the combination the road limits are compared with. The weight follows
         /// <see cref="WeightKgSource"/> (mass of the vehicle model) when set; height / length / axle load = constants.</summary>

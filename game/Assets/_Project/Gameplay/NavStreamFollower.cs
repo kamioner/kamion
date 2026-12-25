@@ -49,6 +49,7 @@ namespace Game.Gameplay
         public bool CourseChecked => m_TripTried || !autoTrip;
         public bool RestoringCourse => m_Restoring != null;
         DeliveryResumeAdapter m_Resume;
+        internal DeliveryRecovery.Binding ActiveTerms => m_Resume?.Terms;
         NavTrip m_CargoTrip;
         string m_ResumeError;
         readonly DeliverySaveStatus m_Save = new DeliverySaveStatus();

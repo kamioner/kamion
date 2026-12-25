@@ -33,6 +33,10 @@ float _KamionHeadlampOn;
 float4 _KamionHeadlampLeft, _KamionHeadlampRight, _KamionHeadlampAxisRight, _KamionHeadlampUp,
     _KamionHeadlampForward, _KamionHeadlampColor;
 
+// Two nearest moving cars. One combined dipped pattern per car, in its own road frame.
+float _KamionTrafficCount;
+float4 _KamionTrafficSources[2], _KamionTrafficAxes[2], _KamionTrafficUps[2];
+
 // B-085: TruckLights publishes the active red chambers, independent of the halo renderer.
 // The min bound doubles as the count. Reject fragments outside the expanded bounds before reading any sources.
 #define KAMION_REAR_CAPACITY 12
@@ -262,6 +266,26 @@ half3 KamionLampPoolsLit(float3 positionWS, half3 n, float3 V, half r, half r2, 
             hlit += s * specColor;
         }
         lighting += _KamionHeadlampColor.rgb * hlit;
+    }
+    [branch] if (_KamionTrafficCount > 0.5)
+    {
+        for (int car = 0; car < 2; car++)
+        {
+            if (car >= (int)_KamionTrafficCount) break;
+            float3 ray = positionWS - _KamionTrafficSources[car].xyz;
+            float3 axis = _KamionTrafficAxes[car].xyz;
+            float ahead = dot(ray, axis);
+            float d2 = dot(ray, ray);
+            [branch] if (ahead > 0.5 && d2 < 2025.0)
+            {
+                float3 up = _KamionTrafficUps[car].xyz;
+                float h = dot(ray, cross(up, axis)) / ahead;
+                float v = dot(ray, up) / ahead;
+                float e = KamionHeadlampRelI(h, v) * saturate(dot(n, -ray) * rsqrt(d2));
+                e *= saturate((2025.0 - d2) / 800.0) * _KamionTrafficAxes[car].w / max(d2, 1.0);
+                lighting += e * diffColor * float3(1.0, 0.96, 0.87);
+            }
+        }
     }
     return (half3)lighting;
 }

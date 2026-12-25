@@ -43,6 +43,26 @@ public sealed class Petla07Tests : IDisposable
         Assert.Equal(DeliveryFlow.Stage.AwaitingCoupling, current.Current);
     }
 
+    [Fact]
+    public void ReturnHintsBelongToOneDeliveryAndOldBindingsStartEmpty()
+    {
+        const string trip = "etap2-powrot";
+        var terms = UnityEngine.JsonUtility.FromJson<DeliveryRecovery.Binding>(
+            "{\"profile\":\"" + profile + "\",\"definition\":\"etap2-powrot\",\"leg\":5,\"grosz\":24600," +
+            "\"tractor\":\"truck\",\"trailer\":\"box\",\"preset\":\"Cargo24t\",\"offRoute\":false}");
+        Assert.True(terms.Valid);
+        Assert.Equal(0, terms.landmarksSeen);
+        var id = Ledger.Accept(trip, 0);
+        var flow = new DeliveryFlow(id, trip);
+        flow.TryApply(id, 0, DeliveryFlow.Event.Coupled);
+        var point = new DriveCheckpoint { version = 1, tripId = id.ToString(), roadId = trip,
+            regionId = "dw678-01", nextRegionId = "" };
+        terms.landmarksSeen = 3;
+        Assert.Equal(Gate.Allowed, Session.AutoSave(point, flow, terms));
+        Assert.Equal(Gate.Allowed, Session.Inspect(profile, out _, out _, out var restored));
+        Assert.Equal(3, restored.landmarksSeen);
+    }
+
     [Theory]
     [InlineData(false)]
     [InlineData(true)]

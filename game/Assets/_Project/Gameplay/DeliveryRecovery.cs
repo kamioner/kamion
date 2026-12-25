@@ -21,6 +21,7 @@ namespace Game.Gameplay
             public string profile, definition, tractor, trailer, preset;
             public int grosz, leg;
             public bool offRoute;
+            public int landmarksSeen; // Optional bit mask. Absent in older checkpoints = none seen.
 
             public bool Valid => Guid.TryParse(profile, out var id) && id != Guid.Empty &&
                 !string.IsNullOrWhiteSpace(definition) && !string.IsNullOrWhiteSpace(tractor) &&
