@@ -24,7 +24,7 @@ namespace Game.Gameplay
         PayoutView view;
         DockReplay replay;
         public bool PlayingReplay => replay != null;
-        int replayEndFrame = -1;
+        int cardFrame = -1;
         PayoutCard card;
         NavTripData done, next;
         float searchIn;
@@ -66,7 +66,11 @@ namespace Game.Gameplay
             if (PlayingReplay) return;
             // Driving off is an answer too: the screen must not cover the road.
             if (card != null && truck != null && truck.Body.linearVelocity.sqrMagnitude > DriveOffMs * DriveOffMs) Close();
-            if (card != null && next == null) Search();
+            if (card != null && next == null)
+            {
+                searchIn -= Time.unscaledDeltaTime;
+                if (searchIn <= 0 && Search()) view.ShowCard(card);
+            }
             Lead();
         }
 
@@ -96,9 +100,15 @@ namespace Game.Gameplay
                 if (replay.Continue()) return;
             }
             catch (Exception ex) { Debug.LogException(ex); }
-            // Some UI event loops deliver Submit after LateUpdate. Never let the skip also answer the card.
-            replayEndFrame = Time.frameCount;
             StopReplay();
+            ShowPayout();
+        }
+
+        void ShowPayout()
+        {
+            // A late Submit from unloading or skipping must not also answer the new card.
+            cardFrame = Time.frameCount;
+            Search();
             view.ShowCard(card);
         }
 
@@ -123,12 +133,19 @@ namespace Game.Gameplay
                 if (Cab() != null) paid.Km = meter.Km;
                 Refill(profile);
             }
-            Book(paid, profile, receipt);
+            try { Book(paid, profile, receipt); }
+            catch (Exception ex)
+            {
+                if (!paid.Saved)
+                {
+                    navigation.SaveError("Nie odczytano rozliczenia", ex, () => Show(profile, receipt, trip, label, trail, dock));
+                    return;
+                }
+                Debug.LogWarning("[CAREER] payout: " + ex.Message);
+            }
             card = paid;
-            view ??= new PayoutView(() => { if (Time.frameCount != replayEndFrame) Take(); },
-                () => { if (Time.frameCount != replayEndFrame) Close(); }, Cancel,
-                () => { if (Time.frameCount != replayEndFrame) TakeFromMemory(); });
-            searchIn = 0;
+            view ??= new PayoutView(() => { if (Time.frameCount != cardFrame) Take(); },
+                () => { if (Waiting) Close(); }, Cancel, () => { if (Waiting) TakeFromMemory(); });
             // Only a live unload supplies the trail. On recovery the money is already in the ledger.
             if (trail != null && isActiveAndEnabled && truck && truck.Trailer && WorldStreamer.Active &&
                 TryGetComponent(out DrivingLabBootstrap lab) && lab.mainCamera && lab.mainCamera.isActiveAndEnabled)
@@ -145,7 +162,7 @@ namespace Game.Gameplay
                     Debug.LogException(ex);
                 }
             }
-            view.ShowCard(card);
+            ShowPayout();
         }
 
         // The payment is already final. A fuel problem must never hide it.
@@ -160,9 +177,13 @@ namespace Game.Gameplay
         // Everything about money comes from the files, read back after the writes.
         void Book(PayoutCard paid, CompanyProfile profile, DeliveryReceipt receipt)
         {
+            var ledger = profile.Ledger.Read();
+            var saved = DeliveryReceipt.Find(ledger, receipt.DeliveryId);
+            if (saved.State != DeliveryReceipt.Status.Paid || saved.Payment != paid.Payment)
+                throw new System.IO.InvalidDataException("Brak zgodnej wypłaty w księdze.");
+            paid.Saved = true;
             try
             {
-                var ledger = profile.Ledger.Read();
                 var fuel = profile.Fuel.Read();
                 foreach (var bought in fuel.Costs)
                     if (bought.DeliveryId == receipt.DeliveryId)
@@ -171,33 +192,24 @@ namespace Game.Gameplay
                         paid.FuelLitres = (paid.FuelLitres ?? 0) + bought.Litres;
                     }
                 paid.Balance = fuel.NetBalance(ledger);
-                var saved = DeliveryReceipt.Find(ledger, receipt.DeliveryId);
-                paid.Saved = saved.State == DeliveryReceipt.Status.Paid && saved.Payment == paid.Payment;
-                var progress = navigation.Progress(ledger);
-                if (progress == null || done == null) return;
-                var better = progress.RegularOffer(done.companyId);
-                paid.Client = CareerCatalog.LoadDefault().Find(done.companyId)?.name;
-                paid.ClientPaid = progress.Paid(done.companyId);
-                paid.ClientNeeded = progress.Threshold;
-                paid.ClientOffer = PayoutCard.Title(better?.label);
-                paid.ClientOfferPay = better?.AgreedPln;
             }
-            catch (Exception ex)
-            {
-                if (!paid.Saved)
-                    navigation.SaveError("Nie odczytano rozliczenia", ex, () => Show(profile, receipt, done, paid.Course));
-                else Debug.LogWarning("[CAREER] payout: " + ex.Message);
-            }
+            catch (Exception ex) { Debug.LogWarning("[CAREER] fuel: " + ex.Message); }
+            var progress = navigation.Progress(ledger);
+            if (progress == null || done == null) return;
+            var better = progress.RegularOffer(done.companyId);
+            paid.Client = CareerCatalog.LoadDefault().Find(done.companyId)?.name;
+            paid.ClientPaid = progress.Paid(done.companyId);
+            paid.ClientNeeded = progress.Threshold;
+            paid.ClientOffer = PayoutCard.Title(better?.label);
+            paid.ClientOfferPay = better?.AgreedPln;
         }
 
         // The position is not known in the first frames after loading.
-        void Search()
+        bool Search()
         {
-            searchIn -= Time.unscaledDeltaTime;
-            if (searchIn > 0) return;
             searchIn = SearchSeconds;
             next = navigation.FindNextCourse(out double metres);
-            if (next == null) return;
+            if (next == null) return false;
             var client = CareerCatalog.LoadDefault().Find(next.companyId);
             card.NextTitle = PayoutCard.Title(next.label);
             card.NextPay = next.AgreedPln;
@@ -210,11 +222,11 @@ namespace Game.Gameplay
             card.NextMetres = metres - next.pickupRadiusM;
             card.WayBack = NextCourse.IsWayBack(done, next);
             course.Offer(next.id);
-            view.ShowCard(card);
+            return true;
         }
 
         /// <summary>The payout screen waits for an answer.</summary>
-        public bool Waiting => card != null && !PlayingReplay && Time.frameCount != replayEndFrame;
+        public bool Waiting => card != null && !PlayingReplay && Time.frameCount != cardFrame;
 
         /// <summary>The main button of the payout screen, for a driving key or a pad button.</summary>
         public void Confirm()

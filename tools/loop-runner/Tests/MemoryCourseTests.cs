@@ -99,6 +99,42 @@ public sealed class MemoryCourseTests : IDisposable
         Assert.Equal(738m, Ledger.Read().Balance);
     }
 
+    [Theory]
+    [InlineData(false, false)]
+    [InlineData(false, true)]
+    [InlineData(true, false)]
+    [InlineData(true, true)]
+    public void DockCheckpointAndInterruptedBonusPaymentResumeExactlyOnce(bool gps, bool published)
+    {
+        var flow = Start();
+        if (gps) flow.EnableGps(Ledger);
+        Assert.Equal(Gate.Allowed, Session.Inspect(profile, out var point, out _, out var terms));
+        terms.landmarksSeen = 5;
+        var id = flow.DeliveryId;
+        Assert.True(flow.TryApply(id, 1, DeliveryFlow.Event.DockReached));
+        Assert.Equal(Gate.Allowed, Session.AutoSave(point, flow, terms));
+        var cut = published ? DeliveryFiles.Step.Published : DeliveryFiles.Step.Prepared;
+        DeliveryFiles.Probe = (path, step) =>
+        {
+            if (path == PathToLedger && step == cut) throw new IOException();
+        };
+        try { Assert.Throws<IOException>(() => Ledger.ConfirmUnload(id, 246, gps)); }
+        finally { DeliveryFiles.Probe = null; }
+
+        Assert.Equal(Gate.Allowed, Session.Inspect(profile, out _, out var resumed, out var saved));
+        Assert.Equal(5, saved.landmarksSeen);
+        Assert.Equal(published ? DeliveryFlow.Stage.Unloaded : DeliveryFlow.Stage.AtDock, resumed.Current);
+        Assert.Equal(published ? Result.AlreadyPaid : Result.Paid, Ledger.ConfirmUnload(id, 246, gps));
+        File.Delete(PathToLedger);
+        Assert.Equal(DeliveryFlow.Stage.Unloaded, Resume().Current);
+        Assert.Equal(Result.AlreadyPaid, Ledger.ConfirmUnload(id, 999, !gps));
+        var snapshot = Ledger.Read();
+        var receipt = DeliveryReceipt.Find(snapshot, id);
+        Assert.Equal(gps ? 0m : 30m, receipt.MemoryBonus);
+        Assert.Equal(gps ? 246m : 276m, receipt.Payment);
+        Assert.Equal(492m + receipt.Payment, snapshot.Balance);
+    }
+
     [Fact]
     public void RecheckWhileDrivingDoesNotAllocate()
     {
