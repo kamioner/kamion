@@ -9877,3 +9877,6 @@ Następnie $ dotnet test tools/loop-runner/Tests -c Release
 
 codex-integ-gra-s25 — kurs 03-porzucenie-blokada.
 Następnie $ dotnet test tools/loop-runner/Tests -c Release
+
+codex-integ-gra-s25 — kurs 04-ponowienie-przyjecia.
+Następnie $ dotnet test tools/loop-runner/Tests -c Release

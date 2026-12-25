@@ -603,7 +603,10 @@ namespace Game.Gameplay
                 }
                 catch (System.Exception ex)
                 {
-                    if (Offers?.Active == null && (ex is System.IO.IOException || ex is System.UnauthorizedAccessException))
+                    var active = Offers?.Active;
+                    if ((active == null || active.Current == DeliveryFlow.Stage.Abandoned ||
+                         active.Current == DeliveryFlow.Stage.Unloaded) &&
+                        (ex is System.IO.IOException || ex is System.UnauthorizedAccessException))
                     {
                         nav.CargoOfferStatus = "Nie udało się zapisać kursu. Spróbuj ponownie.";
                         Debug.LogWarning($"[NAV] dispatch: {ex.Message}");

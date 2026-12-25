@@ -670,6 +670,17 @@ namespace Game.Tests
             yield return null;
             CollectionAssert.AreEqual(ordinary.Concat(new[] { offerId }), nav.TripIds);
             Assert.AreEqual(NavText.CargoReady, OfferText());
+
+            // A closed flow still occupies Offers.Active. Retry the same offer after a short lock.
+            var dispatchLock = System.IO.Path.Combine(profile.DirectoryPath, "dispatch.lock");
+            using (var held = System.IO.File.Open(dispatchLock, System.IO.FileMode.OpenOrCreate,
+                       System.IO.FileAccess.Write, System.IO.FileShare.None))
+                nav.RequestTrip(offerId);
+            Assert.AreSame(flow, follower.Offers.Active);
+            Assert.AreEqual(DeliveryFlow.Stage.Abandoned, flow.Current);
+            nav.RequestTrip(offerId);
+            Assert.AreNotEqual(flow.DeliveryId, follower.Offers.Active.DeliveryId);
+            Assert.AreEqual(offerId, nav.Trip.Id);
             full.Close();
         }
 
