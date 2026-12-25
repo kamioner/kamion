@@ -874,6 +874,33 @@ namespace Game.Tests
         }
 
         [Test]
+        public void RerouteUsesTheSameShortExitAsInitialPlanning()
+        {
+            // WORKING_VALUE: synthetic tile coordinates in metres and heading in degrees.
+            var nav = New("ShortExit").AddComponent<NavigationService>();
+            nav.regionId = A;
+            var first = Road(Vector2.zero, new Vector2(99, 0), new Vector2(100, 0),
+                RouteGraph.FlagOneway, RouteGraph.FlagOneway);
+            nav.SetGraphForTest(first);
+            nav.SetPoseForTest(new Vector2(25, 0), 90, 0);
+            var trip = SyntheticCargo(first, Eastbound());
+            nav.StartTrip(trip, 0, 0, remember: false);
+            nav.StepTripForTest();
+            Assert.IsTrue(nav.Guidance.HasRoute, trip.FailReason);
+            Assert.AreEqual(1, trip.Legs[0].Path.Directed[1] >> 1);
+            var off = new Vector2(35, 35);
+            nav.SetPoseForTest(off, 90, 0);
+            nav.StepForTest(off, 90, 0, RouteTracker.RerouteHoldS);
+            nav.SendMessage("Update"); // enqueue the reroute
+            nav.SendMessage("Update"); // complete the small search
+            Assert.AreEqual(1, nav.RerouteCount);
+            Assert.AreEqual(PlanStatus.Ok, nav.LastStatus, nav.TripNotice);
+            Assert.AreSame(trip, nav.Trip);
+            Assert.AreEqual(140f, nav.Path.Length, 0.01f);
+            Assert.IsFalse(trip.Legs[0].Relaxed);
+        }
+
+        [Test]
         public void StrictCargoRejectsOffsetCarriagewaysAtTheSameGraphNode()
         {
             var next = Eastbound(1f);

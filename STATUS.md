@@ -9883,3 +9883,6 @@ Następnie $ dotnet test tools/loop-runner/Tests -c Release
 
 codex-integ-gra-s25 — gps 01-wznowienie.
 Następnie $ dotnet test tools/nav-runner/Tests -c Release
+
+codex-integ-gra-s25 — gps 02-krotki-szew.
+Następnie $ dotnet test tools/nav-runner/Tests -c Release
