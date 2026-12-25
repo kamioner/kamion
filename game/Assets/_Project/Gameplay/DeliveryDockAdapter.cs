@@ -270,6 +270,12 @@ namespace Game.Gameplay
         // The whole course works without a mouse: the same key confirms the unload and then opens the next jobs.
         void Update()
         {
+            if (finale && finale.PlayingReplay)
+            {
+                openFrame = -1;
+                ReleaseKeys();
+                return;
+            }
             if (openFrame >= 0 && Time.frameCount >= openFrame) ShowJobs();
             confirm ??= Confirm;
             confirmFinale ??= Finale.Confirm;

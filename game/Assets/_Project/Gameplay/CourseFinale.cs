@@ -24,6 +24,7 @@ namespace Game.Gameplay
         PayoutView view;
         DockReplay replay;
         public bool PlayingReplay => replay != null;
+        int replayEndFrame = -1;
         PayoutCard card;
         NavTripData done, next;
         float searchIn;
@@ -94,6 +95,8 @@ namespace Game.Gameplay
                 if (replay.Continue()) return;
             }
             catch (Exception ex) { Debug.LogException(ex); }
+            // Some UI event loops deliver Submit after LateUpdate. Never let the skip also answer the card.
+            replayEndFrame = Time.frameCount;
             StopReplay();
             view.ShowCard(card);
         }
@@ -121,7 +124,8 @@ namespace Game.Gameplay
             }
             Book(paid, profile, receipt);
             card = paid;
-            view ??= new PayoutView(Take, Close, Cancel);
+            view ??= new PayoutView(() => { if (Time.frameCount != replayEndFrame) Take(); },
+                () => { if (Time.frameCount != replayEndFrame) Close(); }, Cancel);
             searchIn = 0;
             // Only a live unload supplies the trail. On recovery the money is already in the ledger.
             if (trail != null && isActiveAndEnabled && truck && truck.Trailer && WorldStreamer.Active &&
@@ -199,7 +203,7 @@ namespace Game.Gameplay
         }
 
         /// <summary>The payout screen waits for an answer.</summary>
-        public bool Waiting => card != null && !PlayingReplay;
+        public bool Waiting => card != null && !PlayingReplay && Time.frameCount != replayEndFrame;
 
         /// <summary>The main button of the payout screen, for a driving key or a pad button.</summary>
         public void Confirm()
