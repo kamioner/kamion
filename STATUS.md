@@ -9818,3 +9818,4 @@ S25 gt3 przejechany. Narożnik naczepy -0,967 m poza obrysem asfaltu w rzucie. D
 S25 gr kolizja naczepy z lamp_8m (109,27, -276,24). Dalej pwsh artifacts/m/run.ps1 gr2 etap2-powrot dw678-06 2400
 S25 gr2 wypłata 246, min. do punktu bramy 1,677 m. Dekodowanie macierzy partiami, 3/3 testy NUnit wywołane w kopii playera. Dalej pwsh artifacts/m/run.ps1 r4 etap2-powrot dw678-06 2400
 S25 powtórzenie r4, wyniki artifacts/m/r4. Dalej Import-Csv artifacts/m/r4/hits.csv
+S25 powtórzenie t4, wyniki artifacts/m/t4. Dalej Import-Csv artifacts/m/t4/hits.csv
