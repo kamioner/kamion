@@ -111,7 +111,7 @@ namespace Game.Gameplay
         public Snapshot Read()
         {
             using var guard = LockProfile();
-            return Load();
+            return Load(readOnly: true);
         }
 
         public Guid Accept(string definitionId, decimal openingBalanceIfNew)
@@ -120,14 +120,15 @@ namespace Game.Gameplay
                 throw new ArgumentException("Missing delivery definition.", nameof(definitionId));
 
             using var guard = LockProfile();
-            bool exists = File.Exists(path) || File.Exists(path + ".bak");
+            DeliveryFiles.Finish(path);
+            bool exists = DeliveryFiles.Exists(path) || File.Exists(path + ".bak");
             var state = exists ? Load() : new Snapshot(openingBalanceIfNew);
             if (state.Entries.Count >= MaxEntries || Encoding.UTF8.GetByteCount(definitionId) > MaxNameBytes)
                 throw new InvalidDataException("Delivery limit exceeded.");
             var id = Guid.NewGuid();
             state.Entries.Add(new Delivery(id, definitionId, null));
             // A checkpoint will refer to this ID. Recovery must also find it in the backup.
-            Save(state, exists, settlement: true);
+            Save(state);
             return id;
         }
 
@@ -144,7 +145,7 @@ namespace Game.Gameplay
             state.Balance += payment;
             state.Entries.RemoveAt(index);
             state.Entries.Add(new Delivery(deliveryId, delivery.DefinitionId, payment));
-            Save(state, true, settlement: true);
+            Save(state);
             return Result.Paid;
         }
 
@@ -161,7 +162,7 @@ namespace Game.Gameplay
 
             state.Entries.RemoveAt(index);
             state.Entries.Add(new Delivery(deliveryId, delivery.DefinitionId, null, abandoned: true));
-            Save(state, true, settlement: true);
+            Save(state);
             return Result.Abandoned;
         }
 
@@ -179,17 +180,18 @@ namespace Game.Gameplay
                 changed = true;
             }
             // Also publish a checksummed ledger and matching backup for a fully paid v1 file.
-            if (changed || migratingV1) Save(state, true, settlement: true);
+            if (changed || migratingV1) Save(state);
         }
 
-        Snapshot Load()
+        Snapshot Load(bool readOnly = false)
         {
+            DeliveryFiles.Finish(path, readOnly);
             try { return ReadFile(path); }
             catch (Exception e) when ((e is InvalidDataException || e is FileNotFoundException)
-                && File.Exists(path + ".bak"))
+                && !DeliveryFiles.Exists(path + ".mirror") && DeliveryFiles.Exists(path + ".bak"))
             {
                 var recovered = ReadFile(path + ".bak");
-                Save(recovered, File.Exists(path), recovering: true);
+                DeliveryFiles.Repair(path);
                 return recovered;
             }
         }
@@ -252,7 +254,7 @@ namespace Game.Gameplay
             return state;
         }
 
-        void Save(Snapshot state, bool replace, bool recovering = false, bool settlement = false)
+        void Save(Snapshot state)
         {
             // A crash before publication leaves only a disposable staging file.
             string temp = path + ".tmp";
@@ -262,6 +264,7 @@ namespace Game.Gameplay
                 serializationCount++;
                 bool hasAbandoned = state.Entries.Exists(item => item.IsAbandoned);
                 writer.Write(hasAbandoned ? AbandonedVersion : Version);
+                DeliveryFiles.At(path, DeliveryFiles.Step.Writing);
                 writer.Write(state.OpeningBalance);
                 writer.Write(state.Entries.Count);
                 long contentStart = stream.Position;
@@ -285,22 +288,7 @@ namespace Game.Gameplay
                 writer.Flush();
                 stream.Flush(true);
             }
-            if (replace) File.Replace(temp, path, recovering ? null : path + ".bak");
-            else File.Move(temp, path);
-
-            // Never acknowledge a payment with only the pre-payment snapshot as backup.
-            if (!recovering && (!replace || settlement))
-            {
-                string backup = path + ".bak";
-                using (var source = File.OpenRead(path))
-                using (var copy = new FileStream(temp, FileMode.Create, FileAccess.Write, FileShare.None))
-                {
-                    source.CopyTo(copy);
-                    copy.Flush(true);
-                }
-                if (File.Exists(backup)) File.Replace(temp, backup, null);
-                else File.Move(temp, backup);
-            }
+            DeliveryFiles.Commit(path);
         }
     }
 }
