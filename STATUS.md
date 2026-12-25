@@ -9815,3 +9815,4 @@ S25 powtórzenie t3, wyniki artifacts/m/t3. Dalej Import-Csv artifacts/m/t3/hits
 S25 gt przy roboczym odsunięciu 1,625 m zatrzymanie nad krawędzią. Dalej pwsh artifacts/m/run.ps1 gt2 etap2-tam dw669-wiadukt 145
 S25 gt2 przy 1,335 m nadal wychodzi na łączeniu. Dalej pwsh artifacts/m/run.ps1 gt3 etap2-tam dw669-wiadukt 145
 S25 gt3 przejechany. Narożnik naczepy -0,967 m poza obrysem asfaltu w rzucie. Dalej pwsh artifacts/m/run.ps1 gr etap2-powrot dw678-06 2400
+S25 gr kolizja naczepy z lamp_8m (109,27, -276,24). Dalej pwsh artifacts/m/run.ps1 gr2 etap2-powrot dw678-06 2400
