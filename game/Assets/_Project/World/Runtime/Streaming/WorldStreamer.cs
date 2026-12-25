@@ -39,6 +39,7 @@ namespace Game.World.Streaming
         public static WorldStreamer Active { get; private set; }
 
         public Transform vehicle;
+        public Transform trailer;
         public Rigidbody vehicleBody;
         public StreamingSettings settings = new StreamingSettings();
         [Tooltip("Content tier of the tile scenes: \"Low\" (Low + Medium) or \"High\" (RegionScenes)")]
@@ -895,6 +896,14 @@ namespace Game.World.Streaming
                 if (t >= 0) { pin = t; safe = true; }
             }
             Policy.SetPinned(pin);
+            // The recovery pose follows the cab. The trailer keeps its own
+            // ground even when left on its landing gear several tiles back.
+            Policy.TrailerTile = -1;
+            if (trailer != null)
+            {
+                Vector3 p = trailer.position;
+                Policy.TrailerTile = Graph.TileAt(m_Wx + p.x, m_Wy + p.z);
+            }
             if (pin != m_LoggedPin)
             {
                 m_LoggedPin = pin;

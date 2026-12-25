@@ -555,6 +555,38 @@ namespace Game.Tests
         }
 
         [Test]
+        public void S26ParkedTrailerKeepsGroundUntilItMoves()
+        {
+            var graph = TileGraph.LoadDefault();
+            int cab = graph.IndexOf("dw669-wiadukt"), parked = graph.IndexOf("dw669-bacieczki");
+            var root = TileRoot(graph.Tiles[parked]);
+            var stream = Make("Streamer").AddComponent<WorldStreamer>();
+            stream.vehicle = Make("Vehicle").transform;
+            stream.settings.memoryBudgetMB = StreamingSettings.BudgetForTier("Low", true);
+            stream.source = new BuildTileSource(_ => true);
+            stream.Init(graph, parked, root);
+            stream.enabled = false;
+            stream.AdoptVisualQaTile(TileRoot(graph.Tiles[cab]));
+            // dw669-palety. Recovery has followed the tractor to the other end.
+            var trailer = Make("Trailer").transform;
+            trailer.position = root.ToUnity(774415, 593804, root.anchorZ);
+            stream.vehicle.position = root.ToUnity(775545, 589636, root.anchorZ);
+            stream.recoveryPoint = (out Vector3 p) => { p = stream.vehicle.position; return true; };
+            typeof(WorldStreamer).GetField("trailer")?.SetValue(stream, trailer);
+            var update = typeof(WorldStreamer).GetMethod("UpdatePin", BindingFlags.Instance | BindingFlags.NonPublic);
+            var commands = new StreamCommand[8];
+            update.Invoke(stream, null);
+            stream.Policy.Decide(775545, 589636, 0, 0, commands);
+            TestContext.WriteLine($"cab={stream.Policy.Pinned}, dw669-bacieczki={stream.Policy.StateOf(parked)}");
+            Assert.AreEqual(cab, stream.Policy.Pinned);
+            Assert.AreEqual(TileState.Ready, stream.Policy.StateOf(parked), "Unloading under parked trailer");
+            trailer.position = stream.vehicle.position;
+            update.Invoke(stream, null);
+            stream.Policy.Decide(775545, 589636, 0, 0, commands);
+            Assert.AreEqual(TileState.Unloading, stream.Policy.StateOf(parked), "Stale pin");
+        }
+
+        [Test]
         public void WidenStartBoundary_CoversTheConnectedAvailableTiles_Only()
         {
             var g = Row3();

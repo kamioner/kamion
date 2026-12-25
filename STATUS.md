@@ -9910,3 +9910,6 @@ Następnie $ dotnet test tools/spawn-runner/Tests -c Release
 
 codex-integ-gra-s25 — streaming 02-wznowienie-odleglej-naczepy.
 Następnie $ dotnet test tools/spawn-runner/Tests -c Release
+
+codex-integ-gra-s25 — streaming 03-grunt-pod-naczepa.
+Następnie $ dotnet test tools/spawn-runner/Tests -c Release
