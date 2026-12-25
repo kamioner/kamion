@@ -9856,3 +9856,6 @@ codex-integ-gra-s25 — kontrola 37 diffów na 8a1de44f6f. Następnie pwsh scrip
 
 codex-integ-gra-s25 — Unity 198 dwukrotnie, generacja UNVERIFIED.
 Następnie $ git apply --check C:/Users/matma/Documents/Claude/kamion/artifacts/fala-s26/g-zapis/01-migracja-wyplat.diff
+
+codex-integ-gra-s25 — zapis 01-migracja-wyplat.
+Następnie $ dotnet test tools/loop-runner/Tests -c Release

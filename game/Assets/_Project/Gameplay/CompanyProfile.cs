@@ -109,7 +109,7 @@ namespace Game.Gameplay
                     if (keep)
                     {
                         File.Copy(source, Path.Combine(directory, "deliveries.bin"), true);
-                        Open(id).Ledger.AbandonPending();
+                        Open(id).Ledger.AbandonPending(migratingV1: true);
                     }
                 }
                 var result = SwitchTo(id);

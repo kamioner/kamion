@@ -81,6 +81,40 @@ namespace Game.Tests.EditMode
             CheckMigration(path, false, 132);
         }
 
+        [TestCase(false)]
+        [TestCase(true)]
+        public void PaidOnlyMigrationProtectsBalanceBeforeFirstNewJob(bool missing)
+        {
+            string legacy = Path.Combine(root, "deliveries.bin");
+            var id = Guid.NewGuid();
+            using (var w = new BinaryWriter(File.Create(legacy)))
+            {
+                w.Write(1);
+                w.Write(5m);
+                w.Write(1);
+                w.Write(id.ToByteArray());
+                w.Write("job");
+                w.Write(true);
+                w.Write(12m);
+            }
+            var original = File.ReadAllBytes(legacy);
+            var company = Open().ResolveForDispatch();
+            Assert.AreEqual(17m, company.Balance);
+            var path = Path.Combine(company.DirectoryPath, "deliveries.bin");
+            if (missing) File.Delete(path);
+            else
+            {
+                var bytes = File.ReadAllBytes(path);
+                bytes[sizeof(int)] ^= 1; // Low bit of the opening balance, after the version.
+                File.WriteAllBytes(path, bytes);
+            }
+            var reopened = Open().Active;
+            Assert.AreEqual(17m, reopened.Balance);
+            Assert.AreEqual(12m, DeliveryReceipt.Find(reopened.ReadDeliveries(), id).Payment);
+            CollectionAssert.AreEqual(original, File.ReadAllBytes(
+                Path.Combine(company.DirectoryPath, "deliveries.v1.original")));
+        }
+
         void CheckMigration(string path, bool paid, int count)
         {
             var bytes = File.ReadAllBytes(path);
