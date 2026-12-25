@@ -9996,3 +9996,5 @@ codex-integ-gra-s25 — PlayMode Win64 exit 1. Następnie $ pwsh scripts/build-w
 codex-integ-gra-s25 — generator odświeżył długości 5 tras, --check OK. Następnie $ pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 codex-integ-gra-s25 — DrivingLab High before clear i overcast. Następnie $ pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Pc -BuildTarget Win64
+
+codex-integ-gra-s25 — DrivingLab High after clear i overcast. Następnie $ pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
