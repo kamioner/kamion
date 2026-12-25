@@ -720,6 +720,36 @@ namespace Game.Tests
         }
 
         [Test]
+        public void MissingSecondGraphDoesNotTurnTheSeamIntoTheDestination()
+        {
+            // WORKING_VALUE: synthetic tile coordinates in metres and heading in degrees.
+            var nav = New("MissingGraph").AddComponent<NavigationService>();
+            nav.regionId = A;
+            var first = Eastbound();
+            nav.SetGraphForTest(first);
+            nav.SetPoseForTest(new Vector2(25, 0), 90, 0);
+            const string missing = "gps-test-no-such-graph";
+            var data = new NavTripData {
+                id = "missing", tiles = new[] { A, missing }, goalTile = missing, goalX = 175,
+                joins = new[] { new NavTripJoin { from = A, to = missing, side = "E", x = 100 } }
+            };
+            var trip = new NavTrip(data, id => (true, id == A ? 0d : 100d, 0d));
+            trip.Legs[0].Graph = first;
+            nav.StartTrip(trip, 0, 0, remember: false);
+            nav.StepTripForTest(1);
+            Assert.IsTrue(nav.TripPlanning);
+            nav.StepTripForTest();
+            Assert.IsTrue(trip.Failed, trip.FailReason);
+            Assert.IsNull(trip.Legs[1].Graph);
+            Assert.AreEqual(PlanStatus.NoPath, nav.LastStatus);
+            nav.SetPoseForTest(new Vector2(97, 0), 90, 0);
+            nav.SendMessage("Update");
+            Assert.IsFalse(nav.Guidance.Arrived, $"pin={nav.Pin}, truck={nav.Position}, remaining={nav.Guidance.RemainingM}");
+            Assert.IsFalse(nav.Guidance.HasRoute);
+            Assert.IsFalse(nav.Path.HasRoute);
+        }
+
+        [Test]
         public void TimedHgvOnSecondLegAppearsOnceAlongsideHardLimitAndClearsWithPinOrCancellation()
         {
             var nav = Setup(Graph(), out _, out _, out _, out _);

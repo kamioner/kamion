@@ -97,7 +97,7 @@ namespace Game.UI.Navigation
         public RouteGraph Graph => m_Graph;
         public NavMapData Map => m_Map;
         /// <summary>The planned route: the multi-tile trip's combined path when a trip is active (ADR 0302).</summary>
-        public RoutePath Path => m_Trip != null && m_Trip.Combined != null ? m_Trip.Combined : m_Path;
+        public RoutePath Path => m_Trip != null && !m_Trip.Failed && m_Trip.Combined != null ? m_Trip.Combined : m_Path;
         public NavGuidance Guidance => m_Guide;
         bool HasDrivingDestination => m_Guide.HasRoute || m_Trip != null || m_RestoreAt >= 0f;
         public bool ShowNoReturnWarning => HasPosition && !HasDrivingDestination && m_NoReturn.Visible(Time.unscaledTime);
@@ -527,7 +527,7 @@ namespace Game.UI.Navigation
             HasPin = true;
             Pin = PinOnRoad = m_Trip.GoalIn(AnchorX, AnchorY);
             PinName = m_Trip.LabelName;
-            LastStatus = PlanStatus.Ok;
+            LastStatus = m_Trip.Failed ? PlanStatus.NoPath : PlanStatus.Ok;
         }
 
         public TruckLimits CurrentTruckLimits()
@@ -595,7 +595,8 @@ namespace Game.UI.Navigation
                 LastStatus = PlanStatus.NoPath;
                 Debug.LogWarning($"[NAV] trip {t.Id} planning failed: {t.FailReason}");
                 if (t.Strict) { InterruptCargo(NavText.CargoNoLegalRoute); return; }
-                if (after > 0) t.Compose(AnchorX, AnchorY);
+                // The end of a partial corridor is not a destination.
+                t.Combined?.Clear();
                 return;
             }
             if ((!t.Strict && before == 0 && after > 0) || done)

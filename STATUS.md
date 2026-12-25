@@ -9886,3 +9886,6 @@ Następnie $ dotnet test tools/nav-runner/Tests -c Release
 
 codex-integ-gra-s25 — gps 02-krotki-szew.
 Następnie $ dotnet test tools/nav-runner/Tests -c Release
+
+codex-integ-gra-s25 — gps 03-brak-grafu.
+Następnie $ dotnet test tools/nav-runner/Tests -c Release
