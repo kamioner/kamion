@@ -99,3 +99,26 @@ Astra widziała zrzuty i starszą wersję kodu.
 | Wyciąć „Klakson” z ekranu | przyjęta, oddana `interfejs` | Zadanie 6 z planu. |
 | Walidacja przez odczucie kierowcy, próba z pięcioma osobami | przyjęta | Pasuje do zadania 9. Progi 3° i 30 cm użyto w ocenie „Idealnie”. |
 | Najpierw dwa dni tylko na cofanie pod jedną rampę | przyjęta | To jest ta praca. |
+
+## Fala 5 — finał cofania (PLAN 8 i 12)
+
+Po potwierdzeniu rozładunku gra księguje wypłatę, wywołuje zapis kursu i rozlicza paliwo przed pierwszym ujęciem. Kamera pokazuje zestaw przy rampie przez 3,5 s, a potem plac z góry przez 5 s. Kolejne naciśnięcie klawisza, przycisku pada lub myszy od razu prowadzi do istniejącej karty wypłaty. W tej samej klatce nie można jeszcze odpowiedzieć na ofertę. Po wczytaniu zakończonego kursu od razu widać kartę.
+
+### Co pokazuje ślad
+
+- Dwie białe linie prowadzą po punktach styku lewego i prawego koła ostatniej osi naczepy. Zielony obrys pokazuje stanowisko. Z propozycji Astry wybrałem ślad samej naczepy na rzeczywistym widoku placu, żeby obie linie można było odczytać bez dodatkowej legendy dla ciągnika.
+- Żółty romb wskazuje najmniejszą zmierzoną odległość w bok od środka śladu koła do przeszkody. Pomiar sięga 4 m na wysokości 0,5 m i pomija własny zestaw. Obejmuje tylko obiekty z kolizją przy tylnej osi. Jeśli niczego nie wykryto, gra opisuje odstęp do bocznej linii stanowiska, gdy oba koła były w polu.
+- Niebieskie kółka wskazują początek podjazdów do przodu po cofaniu. Próg w obu kierunkach wynosi 37,5 cm. Krótkie drgania na postoju nie powinny dawać poprawek.
+- Bufor ma 402 miejsca. Rejestrator pobiera próbki po kroku fizyki co najmniej co 12,5 cm, przycina początek do ostatnich 50 m i dopisuje końcówkę po rozładunku. Współrzędne są względem mapy. Nowa próba, przestawienie przez placowego i wczytanie gry rozpoczynają nowy ślad. Przy mniej niż 0,5 m danych gra pomija widok z góry. Format zapisu bez zmian. Czasy i progi to `WORKING_VALUE`.
+
+### Sprawdzone poza Unity
+
+Kompilator C# z bibliotekami Unity 6000.3.28f1 przyjął kod gry i zestaw PlayMode. `dotnet test` w Release dał 269/269. Z tego `dock-runner` 47, `loop-runner` 98, `controls-runner` 35, `hud-runner` 60 i `first-course-runner` 29. Test 100 tys. odczytów bufora wykazał 0 B alokacji. Próby zapisu obejmują starsze wersje księgi i wznowienie po wypłacie sprzed zapisu stanu kursu. Raporty TRX są w `artifacts/studio/fala5/jazda/tests`.
+
+### Do obejrzenia w grze — UNVERIFIED
+
+1. Uruchomić `Wave16RampSettlementTests` w PlayMode. Nowe próby sprawdzają odczyt kół, płot, alokacje rejestratora, kadr, powrót kamery i ponowny odczyt wypłaty.
+2. Na obu rampach cofnąć po łuku z dwoma podjazdami. Sprawdzić widoczność zestawu mimo hali i ogrodzenia, położenie śladów, rombu i kółek przy 1280×720 i 21:9, w słońcu i po zmroku. Powtórzyć po „Spróbuj od nowa” i po oddaniu placowemu.
+3. Obejrzeć całość, potem pominąć każde ujęcie osobno przez Enter, Esc, przyciski pada, Start i spust. Sprawdzić też drugi klawisz przy trzymanym pierwszym. Nie powinno się otworzyć menu ani przyjąć kolejnego kursu. Po zamknięciu karty sprawdzić kabinę, kamerę za zestawem, obrót, lusterka, HUD i dalszą jazdę.
+4. Zamknąć grę podczas każdego ujęcia. Po wznowieniu sprawdzić jeden wpis wypłaty, saldo z paliwem, pustą naczepę i możliwość przyjęcia następnego kursu. Wczytać też starszy zapis w połowie cofania.
+5. W Profilerze sprawdzić alokacje i koszt pomiaru na placu. Unity i generatora świata nie uruchamiano.
