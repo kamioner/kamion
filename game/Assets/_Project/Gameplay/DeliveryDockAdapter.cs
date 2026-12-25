@@ -256,7 +256,7 @@ namespace Game.Gameplay
             }
         }
 
-        Action confirm, openJobs;
+        Action confirm, confirmFinale, openJobs;
         PcInputBridge input;
 
         // The whole course works without a mouse: the same key confirms the unload and then opens the next jobs.
@@ -264,8 +264,9 @@ namespace Game.Gameplay
         {
             if (openFrame >= 0 && Time.frameCount >= openFrame) ShowJobs();
             confirm ??= Confirm;
+            confirmFinale ??= Finale.Confirm;
             openJobs ??= OpenJobs;
-            PcInputBridge.Confirm = visible ? confirm : Finale.Waiting ? Finale.Confirm : null;
+            PcInputBridge.Confirm = visible ? confirm : Finale.Waiting ? confirmFinale : null;
             PcInputBridge.OpenJobs = openJobs;
         }
 
