@@ -488,7 +488,12 @@ namespace Game.Gameplay
         /// <summary>HUD "Menu" and the Android back key: back to the start menu (Boot scene) without restarting the app.</summary>
         public void ReturnToMenu()
         {
-            if (TryGetComponent(out NavStreamFollower follower)) follower.SaveNow();
+            if (TryGetComponent(out NavStreamFollower follower) && !follower.SaveBeforeLeaving()) return;
+            LeaveForMenu();
+        }
+
+        internal void LeaveForMenu()
+        {
             m_InputLog.Event(Time.unscaledTime, "menu-return");
             m_InputLog.Flush(Time.unscaledTime);
             SceneManager.LoadScene("Boot");

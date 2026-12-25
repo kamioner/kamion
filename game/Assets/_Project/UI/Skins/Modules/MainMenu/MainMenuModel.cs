@@ -62,7 +62,8 @@ namespace Game.UI.Skins.MainMenu
         public string DraftName;
         public string Error { get; private set; } = "";
 
-        public Action Continue, Settings, About, Quit;
+        public Action Continue, Settings, About, Quit, RetryRead;
+        public bool ReadFailed => RetryRead != null && !string.IsNullOrEmpty(readError);
         /// <summary>Creates the company and starts. Returns a message for the player on failure, null on success.</summary>
         public Func<string, string> StartNew;
         /// <summary>Selects a company by id. Returns a message on failure, null on success.</summary>
@@ -83,16 +84,16 @@ namespace Game.UI.Skins.MainMenu
 
         public bool Shows(MenuCommand command) => command switch
         {
-            MenuCommand.Continue => Save != null,
-            MenuCommand.FirstCourse => Save == null,
-            MenuCommand.NewGame => Save != null,
-            MenuCommand.FreeDrive => Places.Count > 0,
+            MenuCommand.Continue => Save != null || ReadFailed,
+            MenuCommand.FirstCourse => Save == null && !ReadFailed,
+            MenuCommand.NewGame => Save != null || ReadFailed,
+            MenuCommand.FreeDrive => Places.Count > 0 && !ReadFailed,
             MenuCommand.Companies => Companies.Count > (Save != null ? 1 : 0),
             _ => true
         };
 
         public bool Enabled(MenuCommand command) =>
-            !Loading && Shows(command) && (command != MenuCommand.Continue || Save.Problem == null) &&
+            !Loading && Shows(command) && (command != MenuCommand.Continue || Save?.Problem == null) &&
             // An open delivery resumes as soon as a region loads, so a free drive would jump to it.
             (command != MenuCommand.FreeDrive || Save?.Destination == null);
 
@@ -126,6 +127,7 @@ namespace Game.UI.Skins.MainMenu
             Error = notice = "";
             switch (command)
             {
+                case MenuCommand.Continue when ReadFailed: RetryRead(); break;
                 case MenuCommand.Continue: Loading = Continue != null; Continue?.Invoke(); break;
                 case MenuCommand.FirstCourse: Start(Clean(DraftName)); break;
                 case MenuCommand.NewGame: Page = MenuPage.NewGame; break;

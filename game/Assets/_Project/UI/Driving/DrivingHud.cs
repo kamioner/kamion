@@ -219,6 +219,14 @@ namespace Game.UI.Driving
 
         // ------------------------------------------------------------------ build
 
+        Text m_SaveText;
+
+        public void ShowSaveStatus(string text)
+        {
+            m_SaveText.text = text ?? "";
+            m_SaveText.transform.parent.gameObject.SetActive(text != null);
+        }
+
         void Build(Camera cam)
         {
             var canvas = gameObject.AddComponent<Canvas>();
@@ -240,6 +248,11 @@ namespace Game.UI.Driving
 
             m_View = new UiViewport(canvas);   // scale by the shorter side / DPI + safe area (ADR 0079)
             m_SafeArea = m_View.SafeArea;
+
+            var size = new Vector2(260f, 44f);
+            var notice = Panel("Save", m_SafeArea, new Vector2(0.5f, 1f), new Vector2(0, -12f), size);
+            m_SaveText = Label(notice, "Text", "", 23, TextAnchor.MiddleCenter, Vector2.zero, size);
+            notice.gameObject.SetActive(false);
 
             BuildCluster();
             BuildCentreColumn();

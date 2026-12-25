@@ -145,6 +145,7 @@ namespace LoopRunner.Tests
                 Assert.Contains(("Zysk", "218,70 zł"), card.Lines);
             }
             card.JustPaid = false;
+            Assert.NotEqual("Zapisano", card.SaveLine);
             Assert.DoesNotContain(card.Lines, line => line.Name == "Cofanie");
         }
 

@@ -59,6 +59,8 @@ namespace Game.UI.Skins.MainMenu
             var strong = FontDefinition.FromFont(UiFonts.Strong);
             view.Query(className: "strong").ForEach(e => e.style.unityFontDefinition = strong);
 
+            if (model.ReadFailed)
+                Skin.Require<Button>(view, "action-continue").Q<Label>(className: "title").text = "Ponów odczyt";
             foreach (var (command, name) in Buttons)
                 Bind(Skin.Require<Button>(view, name), () => { homeFocus = name; model.Run(command); });
             Bind(Skin.Require<Button>(view, "action-name"), () => model.ConfirmName());

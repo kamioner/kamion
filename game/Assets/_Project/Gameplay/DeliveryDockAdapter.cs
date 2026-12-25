@@ -139,9 +139,17 @@ namespace Game.Gameplay
         void LateUpdate()
         {
             Phase = FirstCourseGuide.Dock.None;
-            if (!navigation || !truck) return;
+            if (!navigation || !truck || navigation.SavePending) return;
             if (!initialized || flow != navigation.Offers?.Active || (store != null && profile != store.Active))
-                Bind(store, null);
+            {
+                try { Bind(store, null); }
+                catch (Exception ex) when (StorageError(ex))
+                {
+                    initialized = false;
+                    navigation.SaveError("Nie odczytano rozliczenia", ex, RetryBind);
+                    return;
+                }
+            }
             if (settlement == null) return;
             if (settlement.PaidReceipt.HasValue)
             {
@@ -364,11 +372,23 @@ namespace Game.Gameplay
         DeliveryReceiptView loweredView;
         float lowered;
 
+        static bool StorageError(Exception ex) => ex is System.IO.IOException ||
+            ex is System.IO.InvalidDataException || ex is UnauthorizedAccessException || ex is NotSupportedException;
+
+        void RetryBind() => initialized = false;
+
         void Confirm()
         {
-            if (!visible || settlement == null || Active?.Id != profile.Id || !Observe(out var box)) return;
-            var result = settlement.Confirm(key, dock, box, 0, Time.timeAsDouble);
-            Finish(result);
+            if (!visible || settlement == null || navigation.SavePending) return;
+            try
+            {
+                if (Active?.Id != profile.Id || !Observe(out var box)) return;
+                Finish(settlement.Confirm(key, dock, box, 0, Time.timeAsDouble));
+            }
+            catch (Exception ex) when (StorageError(ex))
+            {
+                navigation.SaveError("Nie potwierdzono wypłaty", ex, Confirm);
+            }
         }
 
         void Finish(RampSettlement.Receipt? result)

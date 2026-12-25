@@ -96,11 +96,13 @@ namespace Game.Gameplay
 
             if (!PaidReceipt.HasValue)
             {
+                navigation.SaveAtDock();
                 var result = ledger.ConfirmUnload(id, paymentPln);
                 if (result == DeliveryLedger.Result.UnknownDelivery) return null;
                 var entry = DeliveryReceipt.Find(ledger.Read(), id);
                 if (entry.State != DeliveryReceipt.Status.Paid) return null;
                 PaidReceipt = new Receipt(entry, clientId, simulationSeconds);
+                navigation.PaymentRecorded();
                 if (result == DeliveryLedger.Result.Paid) afterPayment?.Invoke(PaidReceipt.Value);
             }
 

@@ -93,3 +93,30 @@ Astra nie odczytała kodu, oceniała same obrazy.
 | Wersja i hash poza menu | Przyjęta, dla działu `interfejs`. |
 | Test dwóch kursów z ponownym uruchomieniem najpierw | Częściowo: potrzebny (pomysł 8), ale zadanie wskazało najpierw start. |
 | Progi p99 < 25 ms i zero klatek > 100 ms | Zero ponad 100 ms przyjęte jako cel roboczy. O p99 decydują budżety w `docs/PERFORMANCE_BUDGETS.md`. |
+
+## Fala 5 · Zapis kursu i wypłaty · 26.12.2026
+
+Gałąź `studio-f-silnik` zawiera poprawki z `codex-integ-gra-s25`. Poniższe zmiany zastępują diagnozę zapisu z 25 grudnia.
+
+- Już pierwszy zapis kursu firmy ma własną kopię. Przy braku lub uszkodzeniu pliku gra sprawdza sumę kontrolną kopii, firmę, zlecenie i ostatni wpis księgi. Odtwarza plik pod blokadą. Nie zastępuje nowszej wersji ani nie wznawia wcześniejszego kursu w miejsce aktualnego.
+- Gdy menu nie odczyta firmy, można wybrać „Ponów odczyt”. W trasie błąd zatrzymuje jazdę i daje wybór między ponowieniem a powrotem do menu. Przy błędzie okresowego zapisu można też jechać dalej. Wtedy zostaje napis „Kurs niezapisany”, a gra ponawia próbę co 10 sekund. Po powodzeniu przywraca zwykły rytm zapisu. Napis „Zapisano” trwa 2 sekundy. Oba czasy są robocze (WORKING_VALUE).
+- Przy wyjściu do menu i zamknięciu gry w Windows nieudany zapis wymaga decyzji gracza. Gra nie zapisuje pozycji startowej zamiast niewznowionego kursu. Jeśli obie kopie są uszkodzone, ponowienie wymaga przywrócenia czytelnych danych.
+- Przy rampie najpierw powstaje punkt powrotu. Księga rozstrzyga, czy nastąpiła wypłata. Ponowienie używa tego samego identyfikatora i nie zmienia kwoty. Ekran wypłaty potwierdza wpis po odczytaniu kwoty z księgi. Wczytana wcześniejsza wypłata ma opis „Wypłata w historii”.
+- Kurs i księga zachowują dotychczasowe formaty. Dla każdego pliku gra opróżnia bufory dwóch plików roboczych przed podmianą głównego. Gdy po przerwaniu zostały `.tmp` i `.mirror`, obowiązuje poprzedni stan. Sam `.mirror` po podmianie głównego czeka na przeniesienie do `.bak`. Nie usuwać tych plików ręcznie przy odzyskiwaniu.
+
+### Wyniki poza Unity
+
+- Kompilator C# z bibliotekami Unity 6000.3.28f1 przyjął Game.UI, Game.Gameplay, Game.Tests.EditMode i Game.Tests.PlayMode. Dodatkowo sprawdzono kod zamykania gry dla Windows bez symbolu UNITY_EDITOR.
+- `dotnet test` w Release — loop-runner 128/128, hud-runner 61/61. Testy obejmują uszkodzenie, brak pliku, blokadę kopii, symulowany błąd pełnego dysku, pierwsze przyjęcie po wypłacie, stare zapisy i ponowienia. W pomiarze logiki oczekiwania na ponowienie 0 B alokacji. Sam zapis nadal wykonuje operacje dyskowe synchronicznie.
+- Oddzielna próba .NET — 24/24 poprawne wznowienia, po jednej wypłacie. Proces testowy kończył się bez sprzątania w sześciu miejscach zapisu kursu lub wypłaty. W 12 próbach dodatkowo usunięto testowy plik główny. Wyniki w `artifacts/studio/fala5/silnik/probe.log`. Próba używa zastępczej obsługi JSON z loop-runner.
+- nav-runner 278/279. Test nagrań GPS wymaga prawdziwego WAV, tutaj GPS_B01_01.wav jest wskaźnikiem LFS.
+
+### Do obejrzenia w grze · UNVERIFIED
+
+Na osobnej firmie testowej, z kopią całego katalogu, sprawdzić w obu skórkach przy 1280×720 i na szerokim ekranie.
+
+1. Przyjąć kurs, przejechać granicę kafli, zamknąć grę. Przy wyłączonej grze odłożyć główny plik kursu poza profil. Po „Kontynuuj” sprawdzić pozycje obu pojazdów, ładunek i stawkę. Powtórzyć z uszkodzoną treścią.
+2. Przy niedostępnym zapisie firmy wybrać „Ponów odczyt” po przywróceniu dostępu. Przy błędzie wznowienia w scenie sprawdzić ponowienie i powrót do menu bez zmiany zapisanej pozycji.
+3. Zablokować zapis w czasie jazdy. Sprawdzić pauzę, dźwięk, mysz, Enter, pad, dalszą jazdę i brak „Zapisano”. Przywrócić dostęp, sprawdzić automatyczne ponowienie i kolejny zapis po 30 sekundach. Osobno sprawdzić Esc i Alt+F4 przy błędzie.
+4. Przerwać grę przy potwierdzaniu rozładunku. Po powrocie ma być zestaw przy rampie do rozliczenia albo jedna wypłata w historii. Sprawdzić saldo, koszt paliwa i przyjęcie następnego kursu.
+5. W profilerze sprawdzić alokacje w jeździe, czas zapisu na wolnym dysku i czy komunikat nie zasłania wskazówek. Pełny fizyczny dysk, utrata zasilania i działanie w gotowej grze pozostają UNVERIFIED.

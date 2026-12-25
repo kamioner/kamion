@@ -80,6 +80,25 @@ namespace HudRunner.Tests
         }
 
         [Fact]
+        public void ReadFailureRetriesWithoutStartingOrReplacingTheCompany()
+        {
+            int retries = 0;
+            var m = new MainMenuModel(null, null, "Nie odczytano firmy")
+            {
+                RetryRead = () => retries++, Continue = () => Assert.Fail("start"),
+                StartNew = _ => throw new System.Exception(), Places = Places
+            };
+            Assert.True(m.ReadFailed);
+            Assert.Equal(MenuCommand.Continue, m.First);
+            Assert.False(m.Shows(MenuCommand.FreeDrive));
+            Assert.False(m.Shows(MenuCommand.FirstCourse));
+            Assert.True(m.Shows(MenuCommand.NewGame));
+            m.Run(m.First);
+            Assert.False(m.Loading);
+            Assert.Equal(1, retries);
+        }
+
+        [Fact]
         public void NewGameChecksTheName()
         {
             string started = null;

@@ -70,6 +70,7 @@ public sealed class Petla07Tests : IDisposable
         string file = Path.Combine(dir, DeliveryRecovery.FileName);
         string original = File.ReadAllText(file);
         Assert.True(File.Exists(file + ".bak"));
+        File.Delete(file + ".bak"); // Without a usable copy, never overwrite damaged data.
         foreach (string bad in new[] { original.Replace("Cargo24t", "Gross40t"),
             original.Insert(1, "\"version\":1,"), original.Replace("\"version\":1", "\"version\":2") })
         {
