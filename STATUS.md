@@ -10002,3 +10002,5 @@ codex-integ-gra-s25 — DrivingLab High after clear i overcast. Następnie $ pws
 codex-integ-gra-s25 — EditMode po synchronizacji exit 0. Następnie $ pwsh scripts/build-windows.ps1
 
 codex-integ-gra-s25 — player Win64 exit 0. Następnie $ pwsh scripts/build-windows.ps1 -SkipBuild -Run -Scene DrivingLab -Autopilot straight080
+
+codex-integ-gra-s25 — DrivingLab straight080 exit 0. Następnie $ Get-Content artifacts/Check.cs
