@@ -9854,3 +9854,6 @@ Następny krok po scaleniu: pwsh -File artifacts/codex-podlasie-produkty90-s25/a
 
 codex-szybszy-generator-s25 — próbki 5 grup, union_all Wiadukt 2,537 s → 0,008 s, zgodne WKB. Odbiór exit=0.
 Następny krok: ./artifacts/run.ps1 before dw678-06,dw669-wiadukt,bialystok-bojary
+
+codex-szybszy-generator-s25 — cProfile i SHA bazy, sekundy 622,07 / 5643,48 / 11678,62. Wiadukt plan 1853,87 s, layout 774,50 s, _verge_overlay 461,80 s.
+Następny krok: git diff --no-index tools/worldgen/streetscape/plots.py artifacts/trial.py
