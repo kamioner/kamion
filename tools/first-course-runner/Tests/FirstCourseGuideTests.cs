@@ -41,7 +41,7 @@ namespace FirstCourseRunner.Tests
                 }
             }
             Run(new G.Observation { OfferHere = true, ParkingBrake = true, Drive = true }, 2f);
-            Run(Parked, 2f);
+            Run(Parked, 8f);
             Run(Driving(0f), 2f);
             Run(Driving(50f), 20f);
             for (float m = 400; m > 100; m -= 2) Run(Turn(60f, m));
@@ -58,7 +58,7 @@ namespace FirstCourseRunner.Tests
             Run(new G.Observation { Paid = true, ParkingBrake = true }, 30f);
             Assert.Equal(new[]
             {
-                S.Offer, S.ReleaseBrake, S.DriveOff, S.FollowGps, S.BrakeEarly, S.SwingWide, S.StopAtReverseStart,
+                S.Offer, S.Welcome, S.ReleaseBrake, S.DriveOff, S.FollowGps, S.BrakeEarly, S.SwingWide, S.StopAtReverseStart,
                 S.StopHere, S.SelectReverse, S.ReverseSlowly, S.StopHere, S.ParkAtDock, S.ConfirmUnload, S.Payout
             }, seen);
             Assert.Equal(G.Status.Finished, g.State);
@@ -95,14 +95,39 @@ namespace FirstCourseRunner.Tests
         }
 
         [Fact]
-        public void Parking_brake_hint_returns_only_when_the_player_tries_to_drive()
+        public void Followed_hints_never_come_back()
         {
             var g = Learning(G.Learnt.All);
-            var o = Parked;
-            Assert.Equal(S.None, g.Tick(o, 0.1f));
-            o.Throttle = 0.8f;
-            Assert.Equal(S.ReleaseBrake, g.Tick(o, 0.1f));
-            Assert.Equal(S.None, g.Tick(Driving(10f), 0.1f));
+            Assert.Equal(S.None, g.Tick(Parked, 0.1f));
+            Assert.Equal(S.None, g.Tick(Turn(70f, 150f), 0.1f));
+            Assert.Equal(S.None, g.Tick(At(G.Dock.Setup, 5f), 0.1f));
+            Assert.Equal(S.None, g.Tick(At(G.Dock.BackUp), 0.1f));
+            Assert.Equal(S.None, g.Tick(At(G.Dock.BackUp, -3f, reverse: true), 0.1f));
+            Assert.Equal(S.None, g.Tick(At(G.Dock.Stop, -1f, reverse: true), 0.1f));
+            Assert.Equal(S.None, g.Tick(At(G.Dock.Park), 0.1f));
+        }
+
+        [Fact]
+        public void Reversing_hint_leaves_the_player_with_the_mirrors()
+        {
+            var g = Learning(G.Learnt.All & ~G.Learnt.Reverse & ~G.Learnt.Backing);
+            Assert.Equal(S.SelectReverse, g.Tick(At(G.Dock.BackUp), 0.1f));
+            var back = At(G.Dock.BackUp, -3.6f, reverse: true);
+            for (int i = 0; i < 70; i++) Assert.Equal(S.ReverseSlowly, g.Tick(back, 0.1f));
+            for (int i = 0; i < 20; i++) g.Tick(back, 0.1f);
+            Assert.Equal(S.None, g.Current);
+            Assert.Equal(S.None, g.Tick(At(G.Dock.BackUp, 5f), 0.1f));   // pulls out for another try
+        }
+
+        [Fact]
+        public void Dispatcher_speaks_first_and_gives_way_to_a_quick_player()
+        {
+            var g = Learning(G.Learnt.None);
+            Assert.Equal(S.Welcome, g.Tick(Parked, 0.1f));
+            Assert.Equal(S.DriveOff, g.Tick(Driving(0f), 0.1f));
+            g = Learning(G.Learnt.None);
+            g.Tick(Parked, G.WelcomeSeconds);
+            Assert.Equal(S.ReleaseBrake, g.Tick(Parked, 0.1f));
         }
 
         [Fact]
@@ -119,7 +144,7 @@ namespace FirstCourseRunner.Tests
         [Fact]
         public void Brake_hint_stays_until_slow_and_leaves_room_to_stop()
         {
-            var g = Learning(G.Learnt.Release | G.Learnt.DriveOff | G.Learnt.Gps);
+            var g = Learning(G.Learnt.Release | G.Learnt.DriveOff | G.Learnt.Gps | G.Learnt.Wide);
             float at = G.BrakeDistanceM(70f);
             Assert.InRange(at, 200f, 300f);
             Assert.Equal(S.None, g.Tick(Turn(70f, at + 20f), 0.1f));
@@ -166,10 +191,8 @@ namespace FirstCourseRunner.Tests
         public void Dock_hints_follow_the_adapter_and_leave_its_precise_messages()
         {
             var g = Learning(G.Learnt.All);
-            Assert.Equal(S.ReleaseBrake, g.Tick(At(G.Dock.BackUp, reverse: true, parking: true), 0.1f));
             Assert.Equal(S.None, g.Tick(At(G.Dock.Adjust), 0.1f));
             Assert.Equal(S.ConfirmUnload, g.Tick(At(G.Dock.Ready, parking: true), 0.1f));
-            Assert.Equal(S.ReverseSlowly, g.Tick(At(G.Dock.BackUp, -2f, reverse: true), 0.1f));   // moved again
             Assert.True(G.InDockLine(S.ReverseSlowly, G.Dock.BackUp));
             Assert.False(G.InDockLine(S.ConfirmUnload, G.Dock.Ready));
             Assert.False(G.InDockLine(S.FollowGps, G.Dock.None));
@@ -219,7 +242,7 @@ namespace FirstCourseRunner.Tests
         [InlineData("śmieci", G.Status.New)]
         [InlineData("kamion-first-course/1;9;0", G.Status.New)]
         [InlineData("kamion-first-course/1;1", G.Status.New)]
-        [InlineData("kamion-first-course/1;2;31\r\n", G.Status.Finished)]
+        [InlineData("kamion-first-course/1;2;2047\r\n", G.Status.Finished)]
         [InlineData("kamion-first-course/2;x;y;z", G.Status.NotNeeded)]
         public void Damaged_or_newer_files_are_safe(string text, G.Status expected) => Assert.Equal(expected, G.Load(text).State);
 
@@ -227,6 +250,7 @@ namespace FirstCourseRunner.Tests
         public void Texts_use_the_bound_control_and_are_short()
         {
             Assert.EndsWith("Spacja", G.Text(S.ReleaseBrake, Keys));
+            Assert.Contains("(S)", G.Text(S.ReleaseBrake, Keys));
             Assert.Contains("LB", G.Text(S.SelectReverse, new G.Controls { Reverse = "LB" }));
             Assert.Contains("brak przypisania", G.Text(S.DriveOff, default));
             foreach (S s in Enum.GetValues(typeof(S)))
@@ -253,19 +277,24 @@ namespace FirstCourseRunner.Tests
         }
 
         [Fact]
-        public void Proposed_course_exists_and_starts_in_the_proposed_region()
+        public void Start_course_is_data_and_can_be_driven()
         {
-            using var doc = JsonDocument.Parse(File.ReadAllText(Path.Combine(Root(), "game/Assets/_Project/Gameplay/Resources/Nav/cargo_trips.authored.json")));
+            string nav = Path.Combine(Root(), "game/Assets/_Project/Gameplay/Resources/Nav");
+            using var start = JsonDocument.Parse(File.ReadAllText(Path.Combine(nav, "first_course.authored.json")));
+            string id = start.RootElement.GetProperty("courseId").GetString();
+            using var doc = JsonDocument.Parse(File.ReadAllText(Path.Combine(nav, "cargo_trips.authored.json")));
             foreach (var trip in doc.RootElement.GetProperty("trips").EnumerateArray())
             {
-                if (trip.GetProperty("id").GetString() != G.CourseId) continue;
+                if (trip.GetProperty("id").GetString() != id) continue;
                 Assert.True(trip.GetProperty("surveyAccepted").GetBoolean());
-                Assert.Equal(G.CourseRegion, trip.GetProperty("tiles")[0].GetString());
                 Assert.True(trip.GetProperty("agreedGrosz").GetInt32() > 0);
-                Assert.True(trip.GetProperty("startX").GetDouble() > 0);
+                double x = trip.GetProperty("startX").GetDouble() - trip.GetProperty("pickupX").GetDouble();
+                double y = trip.GetProperty("startY").GetDouble() - trip.GetProperty("pickupY").GetDouble();
+                Assert.True(Math.Sqrt(x * x + y * y) <= trip.GetProperty("pickupRadiusM").GetDouble(), "start outside the pickup");
+                Assert.True(trip.GetProperty("reverseX").GetDouble() > 0, "no reverse start");
                 return;
             }
-            Assert.Fail("course missing");
+            Assert.Fail("course missing: " + id);
         }
 
         static string Root([CallerFilePath] string file = null) => Path.GetFullPath(Path.Combine(Path.GetDirectoryName(file), "../../.."));

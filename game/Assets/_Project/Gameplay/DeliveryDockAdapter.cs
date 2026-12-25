@@ -27,11 +27,28 @@ namespace Game.Gameplay
         bool initialized, visible;
         CompanyProfile.Store store;
         string guide;
+        FirstCourseGuide.Dock previous;
+
+        // The phase of the last frame is enough for counting metres.
+        void Track() => Attempts.Tick(previous, truck.SpeedKmh / 3.6f * Time.deltaTime);
 
         /// <summary>What the player has to do at the dock now (first-course hints).</summary>
         public FirstCourseGuide.Dock Phase { get; private set; }
         /// <summary>Replaces the instruction of the live dock line while set. The clock bearing and distance stay.</summary>
         public string Instruction { get; set; }
+
+        /// <summary>Tries of the current manoeuvre, for every course.</summary>
+        public readonly DockAttempts Attempts = new DockAttempts();
+        /// <summary>Set by the driving department: put the combination at the start of the manoeuvre / into the dock, stopped.
+        /// Return false when the place is not free. While null, the matching way out is not offered.</summary>
+        public Func<bool> PlaceAtReverseStart, PlaceInDock;
+        public bool CanRetry => settlement != null && !settlement.PaidReceipt.HasValue && PlaceAtReverseStart != null && Attempts.CanRetry;
+        public bool CanHandOver => settlement != null && !settlement.PaidReceipt.HasValue && PlaceInDock != null && Attempts.CanHandOver;
+
+        /// <summary>"Spróbuj od nowa".</summary>
+        public bool TryAgain() => CanRetry && PlaceAtReverseStart() && Attempts.Retried();
+        /// <summary>"Oddaj placowemu". The unload is still confirmed by the player; no manoeuvre bonus.</summary>
+        public bool HandOver() => CanHandOver && PlaceInDock() && Attempts.GivenAway();
 
         /// <summary>One hint line in the same place as the dock messages. Null hides it.</summary>
         public void ShowGuide(string text)
@@ -116,17 +133,20 @@ namespace Game.Gameplay
             key = region + "/" + accepted.companyId + "/" + accepted.gateId;
             dock = new Footprint(accepted.dockX, accepted.dockY, accepted.dockYawRad,
                 accepted.dockWidthM, accepted.dockLengthM);
+            Attempts.Reset();
             settlement = new RampSettlement(profile.Ledger, navigation, truck, key,
                 accepted.companyId, payment);
         }
 
         void LateUpdate()
         {
+            previous = Phase;
             Phase = FirstCourseGuide.Dock.None;
             if (!navigation || !truck) return;
             if (!initialized || flow != navigation.Offers?.Active || (store != null && profile != store.Active))
                 Bind(store, null);
             if (settlement == null) return;
+            Track();
             if (settlement.PaidReceipt.HasValue)
             {
                 if ((store ?? navigation.Companies)?.Active?.Id != profile.Id) return;

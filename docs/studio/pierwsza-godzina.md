@@ -39,7 +39,7 @@ Pomysły 1–3 tworzą jedną rzecz: prowadzenie przez pierwszy kurs.
 |---|---|
 | Brak oczywistego początku, dominujący przycisk „Pierwszy kurs — 246 zł” | Przyjęta. Pozycja w menu pojawia się pierwsza i jest zaznaczona. Wygląd menu zostaje działowi interfejs. |
 | Surowe nazwy w zleceniu | Przyjęta jako prawdziwa (`card.jpg`, `DispatchBoard.Detail`), ale to zadanie 2 z planu: interfejs i kariera. |
-| Postojowy bez instrukcji, zwłaszcza na padzie | Przyjęta. Potwierdzona w kodzie. Podpowiedź wraca też przy próbie ruszenia z zaciągniętym hamulcem. |
+| Postojowy bez instrukcji, zwłaszcza na padzie | Przyjęta. Potwierdzona w kodzie. Podpowiedź stoi do zwolnienia hamulca i potem nie wraca, zgodnie z zasadą reżysera. |
 | Cofanie tłumaczone tekstem, obrys i ponowienie | Częściowo. Tekst podaje teraz jedną czynność i klawisz. Obrys i ponowienie to pomysły 5 i 9. |
 | Wypłata ma rangę komunikatu | Przyjęta, oddana działowi kariera (zadanie 6). |
 | Powrót z pamięci, instrukcja od magazyniera, ślad naczepy | Przyjęte na później: pomysły 7, 6, 4. |
@@ -49,32 +49,47 @@ Pomysły 1–3 tworzą jedną rzecz: prowadzenie przez pierwszy kurs.
 
 ## Co zbudowano: prowadzenie przez pierwszy kurs
 
-- Menu nowego gracza zaczyna się od zaznaczonej pozycji „Pierwszy kurs”. Start jest na placu załadunku przy DW678, a nie na trasie, bo zwykły start z menu stoi poza placem i giełda nie ma tam ofert.
-- Po ok. 1,5 s otwiera się giełda z wybranym kursem `etap2-powrot` i fokusem na „Przyjmij zlecenie”. Po przyjęciu mapa zamyka się sama.
-- Kolejność podpowiedzi: postojowy, bieg D (tylko gdy trzeba), gaz, GPS, wcześniejsze hamowanie, szeroki łuk, „Start cofania”, zatrzymanie, wsteczny, cofanie, postojowy, potwierdzenie, wypłata.
+- Menu nowego gracza zaczyna się od zaznaczonej pozycji „Pierwszy kurs”. Start jest w punkcie odbioru kursu, a nie na trasie, bo zwykły start z menu stoi poza placem i giełda nie ma tam ofert.
+- Po ok. 1,5 s otwiera się giełda z wybranym kursem startowym i fokusem na „Przyjmij zlecenie”. Po przyjęciu mapa zamyka się sama.
+- Kurs startowy to dane: `Gameplay/Resources/Nav/first_course.authored.json`, pole `courseId`. Region i miejsce startu wynikają z wpisu tego kursu. Teraz jest tam `etap2-powrot`; po dodaniu krótkiego kursu wystarczy zmienić jedno słowo. Podpowiedzi działają dla każdego pierwszego kursu.
+- Kolejność podpowiedzi: słowo dyspozytora, postojowy, bieg D (tylko gdy trzeba), gaz, GPS, wcześniejsze hamowanie, szeroki łuk, „Start cofania”, zatrzymanie, wsteczny, cofanie (pierwsze 8 m), postojowy, potwierdzenie, wypłata.
+- Wykonana podpowiedź nie wraca, także po ponownym uruchomieniu. Przy rampie zostaje wtedy zwykły pasek gry.
 - Przy rampie podpowiedź zastępuje samą instrukcję w istniejącym pasku, więc godzina i odległość zostają. Dokładniejsze komunikaty rampy („Naczepa wystaje poza pole…”) mają pierwszeństwo.
 - Klawisz pochodzi z bieżących przypisań. Klawiatura lub pad: to, czego gracz użył ostatnio. Z podłączoną kierownicą: „pedał gazu lub W”.
 - Wyłączenie: Ustawienia, sekcja HUD, „Podpowiedzi pierwszego kursu”.
 - Postęp: `first_course.txt` w katalogu danych gry. Zapis z jakimkolwiek kursem i bez tego pliku nie dostaje ani pozycji menu, ani podpowiedzi.
 - Porzucony kurs: cisza do końca sesji, menu proponuje go ponownie.
 
+Sprawdzone bez Unity: testy `dotnet test` i kompilacja kodu gry kompilatorem C# z bibliotekami Unity 6000.3.28f1. To nie zastępuje importu i testów w Unity.
+
 Pliki: `Gameplay/FirstCourseGuide.cs` (czysta logika), `Gameplay/FirstCourseCoach.cs` (warstwa Unity), testy `tools/first-course-runner`. Małe zmiany w plikach innych działów: `DispatchBoard.cs`, `FullMapView.cs`, `DeliveryReceiptView.cs`, `PcSettingsPanel.cs`.
+
+## Wyjście z cofania dla każdego (logika gotowa, przycisków jeszcze nie ma)
+
+`Gameplay/DockAttempts.cs` liczy próby w każdym kursie. Nieudana próba to wyjazd do przodu o 12 m po cofaniu albo użycie „Spróbuj od nowa” po cofnięciu co najmniej 2 m (`WORKING_VALUE`). Krótkie poprawki do przodu się nie liczą.
+
+Dla działu jazda, w `DeliveryDockAdapter`:
+- `PlaceAtReverseStart` i `PlaceInDock`: tu trzeba podpiąć ustawienie zestawu. Funkcja zwraca `false`, gdy miejsce jest zajęte. Bez podpięcia wyjście nie jest oferowane.
+- `CanRetry`, `CanHandOver`: czy pokazać przycisk. Drugi pojawia się po dwóch nieudanych próbach.
+- `TryAgain()`, `HandOver()`: wywołanie z przycisku.
+
+Dla działu kariera: `Attempts.HandedOver` znaczy „bez premii za manewr”. Nie jest zapisywane, więc wczytanie gry zeruje próby.
 
 ## Co obejrzeć w grze (wszystko UNVERIFIED, bez Unity)
 
-Czysty profil: ustaw `KAMION_DATA_DIR` na pusty folder. Skrót bez menu: `-scene dw678-06 -first_course 1`.
+Czysty profil: ustaw `KAMION_DATA_DIR` na pusty folder. Skrót bez menu: `-scene dw678-06 -first_course 1` (region musi być pierwszym kaflem kursu startowego).
 
 1. Menu: „Pierwszy kurs” jest pierwszy i zaznaczony, reszta lewej kolumny mieści się w panelu.
 2. Start stoi na placu przy DW678. Giełda otwiera się sama, wiersz kursu jest widoczny w całości, Enter przyjmuje zlecenie, mapa się zamyka.
-3. „Zwolnij hamulec postojowy: Spacja” znika po naciśnięciu. Po zmianie klawisza i po użyciu pada tekst się zmienia.
-4. Podpowiedzi o hamowaniu i szerokim łuku przychodzą na czas. Progi to `WORKING_VALUE`: droga hamowania z 1 m/s² i 3 s reakcji, łuk od 70 m.
+3. Najpierw słowo dyspozytora (5 s), potem „Trzymaj hamulec (S) i zwolnij postojowy: Spacja”. Znika po naciśnięciu. Po zmianie klawisza i po użyciu pada tekst się zmienia.
+4. Podpowiedzi o hamowaniu i szerokim łuku przychodzą na czas. Progi to `WORKING_VALUE`: droga hamowania z 1 m/s² i 3 s reakcji, łuk od 200 m.
 5. Cofanie: jeden pasek, bez nakładania. Najdłuższy tekst mieści się przy 1280×720.
 6. „Kliknij „Potwierdź rozładunek”” stoi nad przyciskiem, a tekst o wypłacie nad pokwitowaniem i znika po 12 s.
 7. Stary zapis: menu bez nowej pozycji, żadnych podpowiedzi.
-8. Wyjście w połowie drogi: „Kontynuuj pierwszy kurs” przywraca zestaw także wtedy, gdy zapis jest w innym kaflu niż `dw678-06`.
+8. Wyjście w połowie drogi: „Kontynuuj pierwszy kurs” przywraca zestaw także wtedy, gdy zapis jest w innym kaflu niż start.
 9. Profiler: brak alokacji w jeździe, gdy podpowiedź się nie zmienia.
 
 ## Znalezione po drodze
 
 - Zwykły start z menu w `dw678-06` ustawia zestaw na trasie, poza placem odbioru. Doświadczony gracz musi więc dojechać na plac, zanim zobaczy ofertę (dla producenta i działu kariera).
-- „Potwierdź rozładunek” nie ma w kodzie obsługi pada ani klawisza jazdy (dla działu interfejs).
+- „Potwierdź rozładunek” nie ma w kodzie obsługi pada ani klawisza jazdy, a wizja reżysera wymaga gry bez myszy (dla działu interfejs). Tekst „Kliknij” trzeba wtedy zmienić.

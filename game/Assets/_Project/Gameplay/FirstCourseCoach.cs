@@ -39,6 +39,33 @@ namespace Game.Gameplay
         FirstCourseGuide.Controls controls;
         readonly string[] paths = new string[5];
 
+        [Serializable]
+        sealed class StartData { public string courseId; }
+
+        static NavTripData start;
+
+        /// <summary>The course of a new player: data in Resources/Nav/first_course.authored.json. Null = none accepted.</summary>
+        public static NavTripData StartCourse
+        {
+            get
+            {
+                if (start != null) return start;
+                var chosen = Resources.Load<TextAsset>("Nav/first_course.authored");
+                var trips = Resources.Load<TextAsset>("Nav/cargo_trips.authored");
+                if (chosen == null || trips == null) return null;
+                var trip = JsonUtility.FromJson<NavTripsData>(trips.text).Find(JsonUtility.FromJson<StartData>(chosen.text).courseId);
+                if (trip == null || !trip.surveyAccepted || trip.tiles == null || trip.tiles.Length == 0)
+                {
+                    Debug.LogWarning("[GUIDE] start course missing or not accepted");
+                    return null;
+                }
+                return start = trip;
+            }
+        }
+
+        /// <summary>This start was made for the first course: from the menu, or -first_course 1 with -scene (evidence runs).</summary>
+        public static bool Requested => StartRequest.FirstCourse || PlatformServices.Create().GetLaunchArgument("first_course") == "1";
+
         static string FilePath => Path.Combine(GameDataPath.Root, FileName);
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -54,9 +81,8 @@ namespace Game.Gameplay
             {
                 if (bootstrap.gameObject.scene != scene || !bootstrap.TryGetComponent(out NavStreamFollower nav) ||
                     bootstrap.TryGetComponent<FirstCourseCoach>(out _)) continue;
-                // -first_course 1: the same start without the menu (evidence runs, with -scene dw678-06).
-                bool proposed = StartRequest.ConsumeFirstCourse() ||
-                    PlatformServices.Create().GetLaunchArgument("first_course") == "1";
+                bool proposed = Requested;
+                StartRequest.ConsumeFirstCourse();
                 var loaded = Read(out bool exists);
                 if (!loaded.Pending) continue;
                 var coach = bootstrap.gameObject.AddComponent<FirstCourseCoach>();
@@ -157,7 +183,6 @@ namespace Game.Gameplay
                 Drive = drive.Selector == GearSelector.Drive,
                 Reverse = drive.Selector == GearSelector.Reverse,
                 SpeedKmh = vehicle.SpeedKmh,
-                Throttle = (float)drive.Throttle,
                 OnRoute = gps.HasRoute && gps.OnRoute,
                 SlowTurn = sharp || turn == Maneuver.Roundabout,
                 SharpTurn = sharp,
@@ -179,7 +204,7 @@ namespace Game.Gameplay
             if (readyS < ProposeAfterS) return;
             propose = false;
             var map = GetComponentInChildren<FullMapView>(true);
-            if (map != null) map.OpenOffer(FirstCourseGuide.CourseId);
+            if (map != null) map.OpenOffer(StartCourse?.id);
         }
 
         void Show(FirstCourseGuide.Step step, bool labelsChanged)

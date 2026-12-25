@@ -230,7 +230,8 @@ namespace Game.Gameplay
         /// <summary>A new player sees "Pierwszy kurs" first (selected, so Enter starts it). Everyone else keeps the old menu.</summary>
         static void AddFirstCourse(System.Collections.Generic.List<(string, System.Action)> entries, RegionCatalog catalog, StartMenuOptions options)
         {
-            var region = catalog?.regions.FirstOrDefault(r => r.id == FirstCourseGuide.CourseRegion);
+            string start = FirstCourseCoach.StartCourse?.tiles[0];
+            var region = catalog?.regions.FirstOrDefault(r => r.id == start);
             if (region == null || !Application.CanStreamedLevelBeLoaded(RegionScenes.SceneNameFor(region.id))) return;
             string label = FirstCourseCoach.MenuLabel();
             if (label == null) return;

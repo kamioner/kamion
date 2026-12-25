@@ -8,24 +8,22 @@ namespace Game.Gameplay
     /// </summary>
     public sealed class FirstCourseGuide
     {
-        /// <summary>The course proposed to a new player and the region whose start stands at its pickup.</summary>
-        public const string CourseId = "etap2-powrot", CourseRegion = "dw678-06";
-
         /// <summary>Stored as int; do not renumber.</summary>
         public enum Status { New = 0, InProgress = 1, Finished = 2, NotNeeded = 3 }
 
         public enum Step
         {
-            None, Offer, ReleaseBrake, SelectDrive, DriveOff, FollowGps, BrakeEarly, SwingWide,
+            None, Offer, Welcome, ReleaseBrake, SelectDrive, DriveOff, FollowGps, BrakeEarly, SwingWide,
             StopAtReverseStart, StopHere, SelectReverse, ReverseSlowly, ParkAtDock, ConfirmUnload, Payout
         }
 
         /// <summary>What the dock adapter is asking for now. Adjust = its own, more precise message stays.</summary>
         public enum Dock { None, Setup, BackUp, Adjust, Stop, Park, Ready }
 
-        /// <summary>Hints of the road part that are already learnt. Stored; do not renumber.</summary>
+        /// <summary>Hints already followed. They never come back. Stored; do not renumber.</summary>
         [Flags]
-        public enum Learnt { None = 0, Release = 1, DriveOff = 2, Gps = 4, Brake = 8, Wide = 16, All = 31 }
+        public enum Learnt { None = 0, Release = 1, DriveOff = 2, Gps = 4, Brake = 8, Wide = 16,
+            ReverseStart = 32, Reverse = 64, Backing = 128, DockStop = 256, Park = 512, Welcome = 1024, All = 2047 }
 
         public struct Observation
         {
@@ -38,7 +36,6 @@ namespace Game.Gameplay
             public bool ParkingBrake, Drive, Reverse;
             /// <summary>Signed, forward positive.</summary>
             public float SpeedKmh;
-            public float Throttle;
             public bool OnRoute;
             /// <summary>The next manoeuvre needs a low speed / makes the trailer cut the corner.</summary>
             public bool SlowTurn, SharpTurn;
@@ -47,9 +44,9 @@ namespace Game.Gameplay
         }
 
         // All thresholds WORKING_VALUE until a new player has driven the course.
-        public const float OfferSeconds = 20f, PayoutSeconds = 12f;
+        public const float OfferSeconds = 20f, PayoutSeconds = 12f, WelcomeSeconds = 5f, BackingM = 8f;
         public const float GpsMetres = 150f, GpsSeconds = 6f;
-        public const float FastKmh = 30f, SlowKmh = 25f, WideM = 70f, AtTurnM = 25f;
+        public const float FastKmh = 30f, SlowKmh = 25f, WideM = 200f, AtTurnM = 25f;
         const float MovingKmh = 5f, ComfortDecel = 1f, ReactionS = 3f, RollingKmh = 1f;
 
         public Status State { get; private set; }
@@ -58,7 +55,7 @@ namespace Game.Gameplay
         /// <summary>Changes whenever something worth saving changed.</summary>
         public int Version { get; private set; }
 
-        float m_OfferS, m_PayoutS, m_GpsM, m_GpsS, m_LastTurnM = float.PositiveInfinity;
+        float m_OfferS, m_PayoutS, m_GpsM, m_GpsS, m_WelcomeS, m_BackM, m_LastTurnM = float.PositiveInfinity;
         bool m_BrakeShown, m_WideShown;
 
         public FirstCourseGuide(Status state = Status.New, Learnt done = Learnt.None)
@@ -124,30 +121,47 @@ namespace Game.Gameplay
             }
 
             if (!o.ParkingBrake) Learn(Learnt.Release);
-            if (o.SpeedKmh > MovingKmh) Learn(Learnt.DriveOff);
-            return o.Dock != Dock.None ? AtDock(o) : OnRoad(o, dt);
+            if (o.SpeedKmh > MovingKmh) Learn(Learnt.DriveOff | Learnt.Welcome);
+            return o.Dock != Dock.None ? AtDock(o, dt) : OnRoad(o, dt);
         }
 
-        static Step AtDock(in Observation o)
+        // Learnt steps return None, so the usual dock line of the game takes over.
+        Step AtDock(in Observation o, float dt)
         {
+            if (o.Dock == Dock.Setup) return Has(Learnt.ReverseStart) ? Step.None : Step.StopAtReverseStart;
+            if (o.Dock != Dock.Adjust) Learn(Learnt.ReverseStart);
+            if (o.Reverse) Learn(Learnt.Reverse);
+            if (o.Dock == Dock.Stop || o.Dock == Dock.Park || o.Dock == Dock.Ready) Learn(Learnt.Reverse | Learnt.Backing);
+            if (o.Dock == Dock.Park || o.Dock == Dock.Ready) Learn(Learnt.DockStop);
             switch (o.Dock)
             {
-                case Dock.Setup:
-                    return o.ParkingBrake ? Step.ReleaseBrake : Step.StopAtReverseStart;
                 case Dock.BackUp:
-                    if (!o.Reverse) return o.SpeedKmh > RollingKmh ? Step.StopHere : Step.SelectReverse;
-                    return o.ParkingBrake ? Step.ReleaseBrake : Step.ReverseSlowly;
-                case Dock.Stop: return Step.StopHere;
-                case Dock.Park: return Step.ParkAtDock;
-                case Dock.Ready: return Step.ConfirmUnload;
+                    if (!Has(Learnt.Reverse)) return o.SpeedKmh > RollingKmh ? Step.StopHere : Step.SelectReverse;
+                    if (Has(Learnt.Backing) || !o.Reverse) return Step.None;
+                    m_BackM += Math.Max(0f, -o.SpeedKmh) / 3.6f * dt;
+                    if (m_BackM < BackingM) return Step.ReverseSlowly;
+                    Learn(Learnt.Backing);
+                    return Step.None;
+                case Dock.Stop: return Has(Learnt.DockStop) ? Step.None : Step.StopHere;
+                case Dock.Park: return Has(Learnt.Park) ? Step.None : Step.ParkAtDock;
+                case Dock.Ready:
+                    Learn(Learnt.Park);
+                    return Step.ConfirmUnload;
                 default: return Step.None;
             }
         }
 
         Step OnRoad(in Observation o, float dt)
         {
-            if (o.ParkingBrake)
-                return !Has(Learnt.Release) || o.Throttle > 0.2f ? Step.ReleaseBrake : Step.None;
+            if (!Has(Learnt.Release))
+            {
+                if (Has(Learnt.Welcome)) return Step.ReleaseBrake;
+                m_WelcomeS += dt;
+                if (m_WelcomeS < WelcomeSeconds) return Step.Welcome;
+                Learn(Learnt.Welcome);
+                return Step.ReleaseBrake;
+            }
+            if (o.ParkingBrake) return Step.None;
             if (!Has(Learnt.DriveOff)) return o.Drive ? Step.DriveOff : Step.SelectDrive;
 
             var turn = Turn(o);
@@ -190,6 +204,8 @@ namespace Game.Gameplay
                 // Already slow at the turn: nothing to teach.
                 else if (metres <= AtTurnM && o.SpeedKmh > MovingKmh) Learn(Learnt.Brake);
             }
+            // Too fast: the braking hint is about to come, two texts in a row would only flicker.
+            if (!Has(Learnt.Brake) && !m_WideShown && o.SpeedKmh > FastKmh) return Step.None;
             if (Has(Learnt.Wide) || !o.SharpTurn || (!m_WideShown && metres > WideM)) return Step.None;
             m_WideShown = true;
             return Step.SwingWide;
@@ -199,7 +215,7 @@ namespace Game.Gameplay
 
         void Learn(Learnt what)
         {
-            if (Has(what)) return;
+            if ((Done & what) == what) return;
             Done |= what;
             Version++;
         }
@@ -245,12 +261,13 @@ namespace Game.Gameplay
             switch (step)
             {
                 case Step.Offer: return "Czeka na Ciebie pierwsze zlecenie. Kliknij małą mapę, potem „Baza” i „Giełda zleceń”.";
-                case Step.ReleaseBrake: return "Zwolnij hamulec postojowy: " + Name(c.Parking);
+                case Step.ReleaseBrake: return "Trzymaj hamulec (" + Name(c.Brake) + ") i zwolnij postojowy: " + Name(c.Parking);
+                case Step.Welcome: return "Dyspozytor: Zestaw jest Twój. Jedź spokojnie, nikt Cię nie goni.";
                 case Step.SelectDrive: return "Włącz bieg do jazdy: " + Name(c.Drive);
                 case Step.DriveOff: return "Ruszaj powoli. Gaz: " + Name(c.Throttle);
                 case Step.FollowGps: return "Jedź żółtą trasą na małej mapie. Strzałka nad nią pokazuje następny skręt.";
                 case Step.BrakeEarly: return "Zbliża się skręt. Z ładunkiem hamujesz dłużej, zwolnij już teraz: " + Name(c.Brake);
-                case Step.SwingWide: return "Naczepa ścina zakręt. Wjedź szerzej i skręć później.";
+                case Step.SwingWide: return "Wyjedź szeroko, naczepa zetnie zakręt.";
                 case Step.StopAtReverseStart: return "Podjedź do flagi na małej mapie i zatrzymaj się";
                 case Step.StopHere: return "Zatrzymaj się: " + Name(c.Brake);
                 case Step.SelectReverse: return "Włącz wsteczny: " + Name(c.Reverse);
