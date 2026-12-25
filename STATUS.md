@@ -9861,3 +9861,4 @@ codex-odbior-13-s25 r2 błędne połączenie GPS i najazdu sondy. Dalej pwsh dri
 codex-odbior-13-s25 r3 Unloaded 246 PLN. Dalej pwsh drive.ps1 t1 etap2-tam dw669-wiadukt 1 clear profile
 codex-odbior-13-s25 t1 restart 246 PLN, 5450 m. Dalej pwsh drive.ps1 t2 etap2-tam dw678-03 0 clear profile
 codex-odbior-13-s25 t2 Unloaded +251. Dalej pwsh drive.ps1 restart check dw678-06 0 clear profile
+codex-odbior-13-s25 Restart 497 PLN. Dalej wgpy.cmd mesh.py game/Assets/_Generated/World/dw669-wiadukt
