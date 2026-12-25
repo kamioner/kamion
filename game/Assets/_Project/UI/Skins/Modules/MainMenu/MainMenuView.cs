@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UIElements;
 
 namespace Game.UI.Skins.MainMenu
@@ -158,6 +159,15 @@ namespace Game.UI.Skins.MainMenu
         {
             if (covered || model.Loading || tree?.panel == null) return;
             if (tree.panel.focusController.focusedElement == null) (focused?.panel != null ? focused : Default()).Focus();
+            // Boot can focus the first button before the EventSystem creates its panel handlers.
+            var events = EventSystem.current;
+            if (events == null || events.alreadySelecting || events.currentSelectedGameObject != null) return;
+            foreach (var handler in events.GetComponentsInChildren<PanelEventHandler>())
+                if (handler.panel == tree.panel)
+                {
+                    events.SetSelectedGameObject(handler.gameObject);
+                    break;
+                }
         }
 
         VisualElement Default() => tree.Q(model.Page switch
