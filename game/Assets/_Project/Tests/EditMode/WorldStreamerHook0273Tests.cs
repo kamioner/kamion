@@ -444,6 +444,48 @@ namespace Game.Tests
         }
 
         [Test]
+        public void S26DetachedResumeWaitsForDistantTrailer()
+        {
+            var graph = TileGraph.LoadDefault();
+            int cab = graph.IndexOf("dw669-wiadukt"), parked = graph.IndexOf("dw669-bacieczki");
+            var stream = Make("Streamer").AddComponent<WorldStreamer>();
+            stream.vehicle = Make("Vehicle").transform;
+            stream.settings.memoryBudgetMB = StreamingSettings.BudgetForTier("Low", true);
+            stream.source = new BuildTileSource(_ => true);
+            stream.Init(graph, cab, TileRoot(graph.Tiles[cab]));
+            stream.enabled = false;
+            // dw669-palety, destination and pickup from cargo_trips.authored.json.
+            var point = new DriveCheckpoint {
+                version = DriveCheckpoint.CurrentVersion, regionId = "dw669-wiadukt",
+                roadId = "dw669-palety", tripId = "test",
+                tractor = new DriveCheckpoint.Member { east = 775545, north = 589636 },
+                trailer = new DriveCheckpoint.Member { east = 774415, north = 593804 }
+            };
+            Assert.IsTrue(point.IsValid);
+            stream.Policy.SetUnavailable(graph.IndexOf("bialystok-bema")); // absent from region_catalog
+            var commands = new StreamCommand[8];
+            bool restored = false;
+            for (int step = 0; step < 8; step++)
+            {
+                if (stream.PrepareResume(point)) { restored = true; break; }
+                int n = stream.Policy.Decide(775545, 589636, 0, 0, commands);
+                for (int k = 0; k < n; k++)
+                {
+                    int i = commands[k].tile;
+                    TestContext.WriteLine($"step {step}: {commands[k].op} {graph.Tiles[i].id}");
+                    Assert.AreEqual(StreamOp.Load, commands[k].op);
+                    stream.Policy.SetState(i, TileState.Activating);
+                    Assert.IsFalse(stream.PrepareResume(point));
+                    stream.AdoptVisualQaTile(TileRoot(graph.Tiles[i]));
+                }
+            }
+            Assert.IsTrue(restored);
+            Assert.IsNotNull(stream.FrameOf(parked), "Resume accepted without dw669-bacieczki");
+            stream.Policy.SetUnavailable(parked);
+            Assert.IsFalse(stream.PrepareResume(point));
+        }
+
+        [Test]
         public void StaticQa_RealNeighbourOpensBothClosuresAndRemovesStubAprons()
         {
             var graph = Row3();

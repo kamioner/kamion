@@ -9907,3 +9907,6 @@ Następnie $ dotnet test tools/loop-runner/Tests -c Release
 
 codex-integ-gra-s25 — streaming 01-wznowienie-przy-narozniku.
 Następnie $ dotnet test tools/spawn-runner/Tests -c Release
+
+codex-integ-gra-s25 — streaming 02-wznowienie-odleglej-naczepy.
+Następnie $ dotnet test tools/spawn-runner/Tests -c Release

@@ -1715,6 +1715,20 @@ namespace Game.World.Streaming
             CancelResume();
             int tile = Graph.IndexOf(point.regionId);
             if (tile < 0 || Policy.IsUnavailable(tile)) return false;
+            // An uncoupled trailer can be several tiles away. The intervening
+            // straight line is not part of the rig and does not need ground.
+            if (!Graph.Contains(tile, point.trailer.east, point.trailer.north))
+            {
+                int parked = Graph.TileAt(point.trailer.east, point.trailer.north);
+                if (parked < 0 || Policy.IsUnavailable(parked)) return false;
+                if (System.Array.IndexOf(Graph.Neighbors[tile], parked) < 0)
+                {
+                    bool both = PrepareSeparatedMember(tile, point.tractor)
+                              & PrepareSeparatedMember(parked, point.trailer);
+                    if (both) CancelResume();
+                    return both;
+                }
+            }
             Policy.ResumeTiles[tile] = true;
             bool ready = FrameOf(tile) != null;
             foreach (int i in Graph.Neighbors[tile])
@@ -1748,6 +1762,20 @@ namespace Game.World.Streaming
                 ready &= FrameOf(i) != null;
             }
             if (ready) CancelResume();
+            return ready;
+        }
+
+        bool PrepareSeparatedMember(int tile, DriveCheckpoint.Member member)
+        {
+            Policy.ResumeTiles[tile] = true;
+            bool ready = FrameOf(tile) != null;
+            foreach (int i in Graph.Neighbors[tile])
+            {
+                if (Policy.IsUnavailable(i) ||
+                    Graph.DistanceTo(i, member.east, member.north) > settings.marginM) continue;
+                Policy.ResumeTiles[i] = true;
+                ready &= FrameOf(i) != null;
+            }
             return ready;
         }
 
