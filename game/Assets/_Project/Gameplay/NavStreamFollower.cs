@@ -186,6 +186,8 @@ namespace Game.Gameplay
             SyncPlan(WorldStreamer.Active, nav != null ? nav.Trip : null, nav != null && nav.TripPlanning,
                 nav != null ? nav.Guidance : default, nav != null ? nav.SpeedMs : 0);
             SyncCargoState();
+            if (nav != null && nav.WithoutGps && Time.timeScale > 0 && !Game.UI.Layout.UiFocus.HasModal &&
+                UnityEngine.InputSystem.Keyboard.current?.nKey.wasPressedThisFrame == true) EnableGps();
             if (!m_Save.Pending) SaveDelivery(WorldStreamer.Active, false);
             m_T -= Time.unscaledDeltaTime;
             if (m_T > 0f) return;
@@ -244,6 +246,24 @@ namespace Game.Gameplay
             bool ongoing = active != null && active.Current != DeliveryFlow.Stage.Unloaded &&
                 active.Current != DeliveryFlow.Stage.Abandoned;
             nav.ActiveCargoId = ongoing ? active.DefinitionId : null;
+            bool memory = ongoing && active.WithoutGps;
+            if (nav.WithoutGps == memory) return;
+            nav.WithoutGps = memory;
+            if (memory && TryGetComponent(out NavVoicePlayer player)) player.Stop();
+        }
+
+        void EnableGps()
+        {
+            var flow = Offers?.Active;
+            if (flow == null || !flow.WithoutGps) return;
+            try { flow.EnableGps(m_Resume.Profile.Ledger); }
+            catch (System.Exception ex)
+            {
+                // Retry at the next save. Settlement also checks the live flow.
+                Debug.LogWarning("[CAREER] GPS: " + ex.Message);
+            }
+            SyncCargoState();
+            if (nav.Trip == null) RestoreCargoRoute(WorldStreamer.Active);
         }
 
         void ResumeError(System.Exception error, string hint = null)
@@ -334,6 +354,7 @@ namespace Game.Gameplay
                     throw new System.IO.InvalidDataException("Nie można przełączyć GPS.");
                 m_ResumeStream = null;
                 m_Resume.Restore(ws, m_Point, m_Restoring, m_Binding);
+                SyncCargoState();
                 // Replay consumes sequence 0 (Coupled) and 1 (DockReached).
                 // Observe resets TrailerPickup's counter for this newly bound flow.
                 if (!paid && TryGetComponent(out TrailerPickup pickup))
@@ -345,6 +366,7 @@ namespace Game.Gameplay
                 if (paid) return;
                 m_CargoTrip.Truck = nav.CurrentTruckLimits();
                 nav.StartTrip(m_CargoTrip, ws.Graph.Tiles[tile].anchorX, ws.Graph.Tiles[tile].anchorY, remember: false);
+                if (FullMapView.IsOpen) EnableGps();
                 ClearPlan();
             }
             catch (System.Exception ex) { ResumeError(ex); }
@@ -457,6 +479,13 @@ namespace Game.Gameplay
             nav.StopTripChoiceRefresh = StopChoices;
             nav.RestoreCargoRoute = () => RestoreCargoRoute(ws);
             nav.AbandonCargo = () => AbandonActiveCargo(ws);
+            nav.EnableGps = EnableGps;
+            nav.OfferHistory = id => m_OfferHistory?.OfferHistory(m_Jobs.Find(id), CareerCatalog.LoadDefault()) ?? default;
+            nav.RequestMemoryTrip = id =>
+            {
+                var w = WorldStreamer.Active;
+                if (w != null && StartTrip(w, id, true)) w.routeDestination = id;
+            };
             SetOrdinaryChoices();
             nav.RequestTrip = id =>
             {
@@ -542,14 +571,16 @@ namespace Game.Gameplay
         internal CareerProgress Progress(DeliveryLedger.Snapshot ledger) => m_Jobs == null ? null
             : new CareerProgress(ledger, m_Jobs.trips, EconomySettings.Load().PaidDeliveriesForNewOffers);
 
-        // D102: offers for a regular client stay hidden until enough deliveries are paid.
+        CareerProgress m_OfferHistory;
+        // One history per scan for both D102 and the optional memory offer.
         void RemoveClosed(List<NavTripData> offers)
         {
-            if (!offers.Exists(job => job.regular)) return;
+            m_OfferHistory = null;
+            if (offers.Count == 0) return;
             try
             {
-                var progress = Progress(Companies.Active.ReadDeliveries());
-                offers.RemoveAll(job => !progress.IsOpen(job));
+                m_OfferHistory = Progress(Companies.Active.ReadDeliveries());
+                offers.RemoveAll(job => !m_OfferHistory.IsOpen(job));
             }
             catch (System.Exception ex)
             {
@@ -653,6 +684,7 @@ namespace Game.Gameplay
 
         void StopChoices()
         {
+            m_OfferHistory = null;
             Offers?.Cancel();
             m_OfferSearch?.Dispose();
             m_OfferSearch = null;
@@ -689,7 +721,7 @@ namespace Game.Gameplay
                 m_CargoTrip = null;
                 m_ResumeError = null;
                 m_Save.Written(Time.unscaledTime);
-                nav.ActiveCargoId = null;
+                SyncCargoState();
                 nav.EndTrip(false);
                 ClearPlan();
                 nav.CargoOfferStatus = NavText.CargoAbandoned;
@@ -739,9 +771,12 @@ namespace Game.Gameplay
         }
 
         /// <summary>Starts trip <paramref name="id"/> from the GPS's current tile (allocates: a planning event).</summary>
-        public bool StartTrip(WorldStreamer ws, string id)
+        public bool StartTrip(WorldStreamer ws, string id) => StartTrip(ws, id, false);
+
+        bool StartTrip(WorldStreamer ws, string id, bool memory)
         {
             var job = m_Jobs?.Find(id);
+            if (memory && job == null) return false;
             var data = job ?? Trips().Find(id);
             var g = ws.Graph;
             int cur = g.IndexOf(nav.regionId);
@@ -759,7 +794,8 @@ namespace Game.Gameplay
                         nav.CargoOfferStatus = m_ResumeError ?? "Wybierz firmę przed przyjęciem kursu.";
                         return false;
                     }
-                    if (!m_Resume.Confirm(ws, job.id, job.cargoPreset, job.agreedGrosz, nav.regionId)) return false;
+                    if (!m_Resume.Confirm(ws, job.id, job.cargoPreset, job.agreedGrosz, nav.regionId,
+                        memory ? CareerCatalog.LoadDefault().RouteId : null)) return false;
                     m_Save.Written(Time.unscaledTime);
                 }
                 catch (System.Exception ex)
@@ -778,6 +814,7 @@ namespace Game.Gameplay
                 }
                 m_CargoTrip = trip;
                 AcceptedId = Offers.Active.DeliveryId;
+                SyncCargoState();
                 m_OfferPlans.Remove(job.id);
             }
             nav.StartTrip(trip, g.Tiles[cur].anchorX, g.Tiles[cur].anchorY, remember: job == null);

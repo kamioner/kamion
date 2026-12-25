@@ -69,6 +69,11 @@ namespace Game.UI.Navigation
         // EPSG:2180 point used to qualify the current batch, independent of an active trip.
         public double OfferX, OfferY;
         public System.Action<string> RequestTrip;
+        public System.Action<string> RequestMemoryTrip;
+        public System.Func<string, (decimal? lastPayment, decimal? bonus)> OfferHistory;
+        public System.Action EnableGps;
+        // Keep tracking for streaming, road warnings and the dock while driver guidance is off.
+        public bool WithoutGps { get; set; }
         public System.Action RestoreCargoRoute;
         public System.Action AbandonCargo;
         public string ActiveCargoId;
@@ -291,7 +296,7 @@ namespace Game.UI.Navigation
                 if (!m_Work.Pending) BeginReroute();
                 m_Tracker.ClearOffRoute();
             }
-            if (Voice.Active && m_Guide.HasRoute && m_Guide.OnRoute) Voice.Update(m_Trip != null && m_Trip.Combined != null ? m_Trip.NamesGraph : m_Graph, Path, ref m_Guide, SpeedMs, Time.unscaledTime);
+            if (!WithoutGps && Voice.Active && m_Guide.HasRoute && m_Guide.OnRoute) Voice.Update(m_Trip != null && m_Trip.Combined != null ? m_Trip.NamesGraph : m_Graph, Path, ref m_Guide, SpeedMs, Time.unscaledTime);
             UpdateRestriction(Time.unscaledDeltaTime);
             m_StreetT -= Time.unscaledDeltaTime;
             int e = -1;

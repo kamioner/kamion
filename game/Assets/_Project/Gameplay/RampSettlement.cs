@@ -97,7 +97,7 @@ namespace Game.Gameplay
             if (!PaidReceipt.HasValue)
             {
                 navigation.SaveAtDock();
-                var result = ledger.ConfirmUnload(id, paymentPln);
+                var result = ledger.ConfirmUnload(id, paymentPln, flow.BonusGrosz == 0);
                 if (result == DeliveryLedger.Result.UnknownDelivery) return null;
                 var entry = DeliveryReceipt.Find(ledger.Read(), id);
                 if (entry.State != DeliveryReceipt.Status.Paid) return null;

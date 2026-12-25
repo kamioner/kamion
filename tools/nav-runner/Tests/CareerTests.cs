@@ -198,6 +198,42 @@ namespace NavRunner.Tests
             Assert.False(ledger.Progress(catalog).IsOpen(catalog.Find("etap2-tam-staly")));
         }
 
+        [Fact]
+        public void ClientRemembersTheLastSettlementButRouteRequiresTwoFullTrips()
+        {
+            var catalog = Trips();
+            var career = Career();
+            career.takeovers[0].enabled = true;
+            career.Extend(catalog);
+            var ledger = new Ledger();
+            var outbound = catalog.Find("etap2-tam");
+            var full = catalog.Find("etap2-powrot");
+            var shortTrip = catalog.Find("przejmij-zestaw");
+            var regular = catalog.Find("etap2-powrot-staly");
+            (decimal? lastPayment, decimal? bonus) History(NavTripData job) =>
+                ledger.Progress(catalog).OfferHistory(job, career);
+            Assert.Null(History(full).lastPayment);
+            ledger.Pay(shortTrip);
+            ledger.Pay(outbound);
+            Assert.Equal(120m, History(full).lastPayment);
+            ledger.Pay(full);
+            ledger.Abandon(shortTrip);
+            Assert.Equal(246m, History(full).lastPayment);
+            Assert.Null(History(full).bonus);
+            Assert.Null(History(regular).bonus);
+            ledger.Pay(full);
+            Assert.Equal(30m, History(full).bonus);
+            Assert.Equal(30m, History(regular).bonus);
+            Assert.Null(History(shortTrip).bonus);
+            Assert.Null(History(outbound).bonus);
+            ledger.Pay(regular);
+            ledger.Pay(outbound);
+            ledger.Abandon(full);
+            Assert.Equal(295m, History(full).lastPayment);
+            Assert.Equal(251m, History(outbound).lastPayment);
+            Assert.Equal(30m, History(outbound).bonus);
+        }
+
         sealed class Ledger
         {
             readonly DeliveryLedger file = new DeliveryLedger(Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"), "deliveries.bin"));
@@ -222,6 +258,25 @@ namespace NavRunner.Tests
             Assert.True(course.Take());
             Assert.False(course.Take());
             return course;
+        }
+
+        [Fact]
+        public void PickupRetryKeepsMemoryChoiceButTheNextOfferDefaultsToGps()
+        {
+            var course = new NextCourse();
+            course.Offer("job");
+            Assert.True(course.Take(true));
+            Assert.Equal(NextCourse.Command.Scan, course.Tick(0, 0, 1, false, false, null));
+            course.Interrupt();
+            Assert.Equal(NextCourse.Command.Scan, course.Tick(0, 0, 1, false, false, null));
+            Assert.Equal(NextCourse.Command.CancelScan, course.Tick(0, 0, 1, false, false, null));
+            Assert.True(course.Take());
+            Assert.Equal(NextCourse.Command.Scan, course.Tick(0, 0, 1, false, false, null));
+            Assert.Equal(NextCourse.Command.Request, course.Tick(0, 0, 1, false, true, null));
+            Assert.True(course.FromMemory);
+            course.Offer("job");
+            Assert.True(course.Take());
+            Assert.False(course.FromMemory);
         }
 
         [Fact]

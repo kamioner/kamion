@@ -9,6 +9,7 @@ namespace Game.Gameplay
     public sealed class DeliveryLedger
     {
         public enum Result { Paid, AlreadyPaid, UnknownDelivery, Abandoned }
+        public const int MemoryBonusGrosz = 3000; // WORKING_VALUE, frozen at acceptance.
 
         public sealed class Delivery
         {
@@ -18,16 +19,19 @@ namespace Game.Gameplay
             public decimal? Payment { get; }
             // True only for entries abandoned without payment or penalty.
             public bool IsAbandoned { get; }
+            // null = ordinary, zero = GPS used, positive = still eligible or already included in Payment.
+            public int? BonusGrosz { get; }
 
             internal Delivery(Guid id, string definitionId, decimal? payment)
                 : this(id, definitionId, payment, false) { }
 
-            internal Delivery(Guid id, string definitionId, decimal? payment, bool abandoned)
+            internal Delivery(Guid id, string definitionId, decimal? payment, bool abandoned, int? bonusGrosz = null)
             {
                 Id = id;
                 DefinitionId = definitionId;
                 Payment = payment;
                 IsAbandoned = abandoned;
+                BonusGrosz = bonusGrosz;
             }
         }
 
@@ -42,9 +46,23 @@ namespace Game.Gameplay
             {
                 Balance = OpeningBalance = openingBalance;
             }
+
+            public bool KnowsRoute(string definition, Func<string, string> routeOf)
+            {
+                string route = routeOf(definition);
+                if (string.IsNullOrEmpty(route)) return false;
+                int count = 0;
+                for (int i = Entries.Count - 1; i >= 0; --i)
+                {
+                    var row = Entries[i];
+                    if (row.Payment.HasValue && routeOf(row.DefinitionId) == route && ++count == 2) return true;
+                }
+                return false;
+            }
         }
 
-        const int Version = 2, AbandonedVersion = 3;
+        const int Version = 2, AbandonedVersion = 3, MemoryVersion = 4;
+        const byte MemoryPending = 3, MemoryPaid = 4;
         // WORKING_VALUE: resource limits, including legacy imports.
         const int MaxEntries = 100000, MaxBytes = 32 * 1024 * 1024, MaxNameBytes = 4096;
 
@@ -115,6 +133,9 @@ namespace Game.Gameplay
         }
 
         public Guid Accept(string definitionId, decimal openingBalanceIfNew)
+            => Accept(definitionId, openingBalanceIfNew, null);
+
+        internal Guid Accept(string definitionId, decimal openingBalanceIfNew, Func<string, string> memoryRoute)
         {
             if (string.IsNullOrWhiteSpace(definitionId))
                 throw new ArgumentException("Missing delivery definition.", nameof(definitionId));
@@ -125,14 +146,33 @@ namespace Game.Gameplay
             var state = exists ? Load() : new Snapshot(openingBalanceIfNew);
             if (state.Entries.Count >= MaxEntries || Encoding.UTF8.GetByteCount(definitionId) > MaxNameBytes)
                 throw new InvalidDataException("Delivery limit exceeded.");
+            // Recheck the offer under the same lock as acceptance.
+            if (memoryRoute != null && !state.KnowsRoute(definitionId, memoryRoute))
+                throw new InvalidOperationException("Route not yet known.");
             var id = Guid.NewGuid();
-            state.Entries.Add(new Delivery(id, definitionId, null));
+            state.Entries.Add(new Delivery(id, definitionId, null, false, memoryRoute == null ? null : MemoryBonusGrosz));
             // A checkpoint will refer to this ID. Recovery must also find it in the backup.
             Save(state);
             return id;
         }
 
+        // A map visit survives a stale checkpoint, a new session and recovery from the backup.
+        internal void UseGps(Guid deliveryId)
+        {
+            using var guard = LockProfile();
+            var state = Load();
+            int index = state.Entries.FindIndex(item => item.Id == deliveryId);
+            if (index < 0) return;
+            var row = state.Entries[index];
+            if (row.Payment.HasValue || !(row.BonusGrosz > 0)) return;
+            state.Entries[index] = new Delivery(row.Id, row.DefinitionId, null, false, 0);
+            Save(state);
+        }
+
         public Result ConfirmUnload(Guid deliveryId, decimal payment)
+            => ConfirmUnload(deliveryId, payment, false);
+
+        internal Result ConfirmUnload(Guid deliveryId, decimal payment, bool gpsUsed)
         {
             using var guard = LockProfile();
             var state = Load();
@@ -154,9 +194,12 @@ namespace Game.Gameplay
                 return Result.AlreadyPaid;
             }
 
+            int? bonus = delivery.BonusGrosz;
+            if (gpsUsed && bonus.HasValue) bonus = 0;
+            payment += bonus.GetValueOrDefault() / 100m;
             state.Balance += payment;
             state.Entries.RemoveAt(index);
-            state.Entries.Add(new Delivery(deliveryId, delivery.DefinitionId, payment));
+            state.Entries.Add(new Delivery(deliveryId, delivery.DefinitionId, payment, false, bonus));
             Save(state);
             return Result.Paid;
         }
@@ -229,7 +272,7 @@ namespace Game.Gameplay
             var stream = reader.BaseStream;
             int version = reader.ReadInt32();
             long end = stream.Length;
-            if (version == Version || version == AbandonedVersion)
+            if (version == Version || version == AbandonedVersion || version == MemoryVersion)
             {
                 end -= sizeof(uint);
                 if (Checksum(stream, end) != reader.ReadUInt32())
@@ -254,11 +297,14 @@ namespace Game.Gameplay
                     throw new InvalidDataException("Invalid definition length.");
                 string definition = StrictUtf8.GetString(reader.ReadBytes(size));
                 byte paid = reader.ReadByte();
-                if (paid > (version == AbandonedVersion ? 2 : 1) || !ids.Add(id) || string.IsNullOrWhiteSpace(definition))
+                int maxFlag = version == MemoryVersion ? MemoryPaid : version == AbandonedVersion ? 2 : 1;
+                if (paid > maxFlag || !ids.Add(id) || string.IsNullOrWhiteSpace(definition))
                     throw new InvalidDataException("Invalid delivery.");
                 bool abandoned = paid == 2;
-                decimal? amount = paid == 1 ? reader.ReadDecimal() : (decimal?)null;
-                state.Entries.Add(new Delivery(id, definition, amount, abandoned));
+                int? bonus = paid >= MemoryPending ? reader.ReadInt32() : null;
+                if (bonus < 0) throw new InvalidDataException("Invalid bonus.");
+                decimal? amount = paid == 1 || paid == MemoryPaid ? reader.ReadDecimal() : (decimal?)null;
+                state.Entries.Add(new Delivery(id, definition, amount, abandoned, bonus));
                 state.Balance += amount.GetValueOrDefault();
             }
             if (stream.Position != end)
@@ -275,7 +321,8 @@ namespace Game.Gameplay
             {
                 serializationCount++;
                 bool hasAbandoned = state.Entries.Exists(item => item.IsAbandoned);
-                writer.Write(hasAbandoned ? AbandonedVersion : Version);
+                bool hasMemory = state.Entries.Exists(item => item.BonusGrosz.HasValue);
+                writer.Write(hasMemory ? MemoryVersion : hasAbandoned ? AbandonedVersion : Version);
                 DeliveryFiles.At(path, DeliveryFiles.Step.Writing);
                 writer.Write(state.OpeningBalance);
                 writer.Write(state.Entries.Count);
@@ -288,7 +335,12 @@ namespace Game.Gameplay
                     if (delivery.IsAbandoned) writer.Write((byte)2);
                     else
                     {
-                        writer.Write(delivery.Payment.HasValue);
+                        if (delivery.BonusGrosz.HasValue)
+                        {
+                            writer.Write(delivery.Payment.HasValue ? MemoryPaid : MemoryPending);
+                            writer.Write(delivery.BonusGrosz.Value);
+                        }
+                        else writer.Write(delivery.Payment.HasValue);
                         if (delivery.Payment.HasValue) writer.Write(delivery.Payment.Value);
                     }
                 }

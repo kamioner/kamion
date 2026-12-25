@@ -11,11 +11,29 @@ namespace Game.UI.Skins
     public sealed class PayoutCard
     {
         static readonly CultureInfo Polish = CultureInfo.GetCultureInfo("pl-PL");
+        // The driver can move up to 1.5 km from the pickup before CourseFinale cancels it.
+        // Prepare the four bearings for each displayed distance once, outside the drive.
+        static readonly string[] Sides = { "przed Tobą", "za Tobą", "po prawej", "po lewej" };
+        static readonly string[] PickupLines = BuildPickupLines();
+
+        static string[] BuildPickupLines()
+        {
+            var lines = new string[(40 + 26) * Sides.Length]; // 5..200 by 5, then 250..1500 by 50
+            for (int i = 0; i < lines.Length; i += Sides.Length)
+            {
+                int step = i / Sides.Length + 1;
+                string distance = Metres(step <= 40 ? step * 5 : 200 + (step - 40) * 50);
+                for (int side = 0; side < Sides.Length; side++)
+                    lines[i + side] = "Załadunek: " + distance + ", " + Sides[side] + ".";
+            }
+            return lines;
+        }
 
         // ---- finished course ----
         public bool JustPaid;
         public string Course, Freight, DockResult;
         public decimal Payment;
+        public decimal? MemoryBonus;
         /// <summary>Null when no fuel was booked for the course.</summary>
         public decimal? FuelCost;
         public decimal? FuelLitres;
@@ -37,6 +55,7 @@ namespace Game.UI.Skins
         // ---- next course ----
         public string NextTitle, NextClient, NextAbout;
         public decimal? NextPay;
+        public decimal? NextLastPayment, NextBonus;
         public double NextMetres;
         public bool NextRegular, WayBack;
 
@@ -48,6 +67,8 @@ namespace Game.UI.Skins
             get
             {
                 var lines = new List<(string, string)>();
+                if (MemoryBonus > 0) lines.Add(("W tym premia za kurs z pamięci", Money(MemoryBonus.Value)));
+                else if (MemoryBonus == 0) lines.Add(("Kurs z pamięci", "GPS włączony · bez premii"));
                 if (!string.IsNullOrWhiteSpace(Freight)) lines.Add(("Dostarczono", Freight));
                 if (FuelCost.HasValue)
                 {
@@ -96,9 +117,12 @@ namespace Game.UI.Skins
                 var parts = new List<string>();
                 if (!string.IsNullOrWhiteSpace(NextClient))
                     parts.Add((NextRegular ? "Stały klient: " : "Klient: ") + NextClient + ".");
-                if (!string.IsNullOrWhiteSpace(NextAbout)) parts.Add(NextAbout.Trim());
+                if (NextLastPayment.HasValue && !string.IsNullOrWhiteSpace(NextClient))
+                    parts.Add(ReceiptMoney.LastDelivery(NextLastPayment));
+                else if (!string.IsNullOrWhiteSpace(NextAbout)) parts.Add(NextAbout.Trim());
                 parts.Add(NextMetres <= 0 ? "Załadunek w tym miejscu." : "Załadunek " + Metres(NextMetres) + " dalej.");
-                if (WayBack) parts.Add("Wracasz drogą, którą już znasz.");
+                if (NextBonus > 0) parts.Add(ReceiptMoney.MemoryRule);
+                else if (WayBack) parts.Add("Wracasz drogą, którą już znasz.");
                 return string.Join(" ", parts);
             }
         }
@@ -133,9 +157,13 @@ namespace Game.UI.Skins
         {
             if (toEdgeM <= 0) return "Miejsce załadunku. Zatrzymaj zestaw.";
             double angle = Math.IEEERemainder(bearingDeg, 360);
-            string side = Math.Abs(angle) <= 45 ? "przed Tobą" : Math.Abs(angle) >= 135 ? "za Tobą"
-                : angle > 0 ? "po prawej" : "po lewej";
-            return "Załadunek: " + Metres(toEdgeM) + ", " + side + ".";
+            int side = Math.Abs(angle) <= 45 ? 0 : Math.Abs(angle) >= 135 ? 1 : angle > 0 ? 2 : 3;
+            if (toEdgeM <= 1500)
+            {
+                int step = toEdgeM <= 200 ? (int)Math.Ceiling(toEdgeM / 5) : 40 + (int)Math.Ceiling((toEdgeM - 200) / 50);
+                return PickupLines[(Math.Max(step, 1) - 1) * Sides.Length + side];
+            }
+            return "Załadunek: " + Metres(toEdgeM) + ", " + Sides[side] + ".";
         }
 
         static string LowerFirst(string s) =>

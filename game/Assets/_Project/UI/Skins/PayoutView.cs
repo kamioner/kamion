@@ -9,7 +9,7 @@ namespace Game.UI.Skins
     {
         readonly UIDocument document;
         readonly PanelSettings panel;
-        readonly Action take, stop, cancel;
+        readonly Action take, stop, cancel, takeFromMemory;
         PayoutCard card;
         string hint;
         bool retry;
@@ -18,9 +18,10 @@ namespace Game.UI.Skins
         public VisualElement Root => document.rootVisualElement;
         public bool Visible => card != null || hint != null;
 
-        public PayoutView(Action take, Action stop, Action cancel)
+        public PayoutView(Action take, Action stop, Action cancel, Action takeFromMemory = null)
         {
             this.take = take;
+            this.takeFromMemory = takeFromMemory;
             this.stop = stop;
             this.cancel = cancel;
             panel = ScriptableObject.CreateInstance<PanelSettings>();
@@ -44,6 +45,16 @@ namespace Game.UI.Skins
             card = data;
             hint = null;
             Draw();
+        }
+
+        // The driving confirm key can arrive before UI Toolkit submits the focused button.
+        public void ConfirmFocused()
+        {
+            if (card == null) return;
+            var focused = Root.focusController?.focusedElement as Button;
+            if (!card.HasNext || focused?.name == "stop") stop();
+            else if (focused?.name == "memory" && card.NextBonus > 0 && takeFromMemory != null) takeFromMemory();
+            else take();
         }
 
         /// <param name="again">Adds the button that repeats a refused request.</param>
@@ -134,7 +145,9 @@ namespace Game.UI.Skins
                 next.Add(title);
                 next.Add(Text("next-note", card.NextNote, size, skin.Muted));
                 sheet.Add(next);
-                buttons.Add(first = Action("take", "Biorę", take, true));
+                bool memory = card.NextBonus > 0 && takeFromMemory != null;
+                buttons.Add(first = Action("take", memory ? "Z GPS" : "Biorę", take, true));
+                if (memory) buttons.Add(Action("memory", ReceiptMoney.MemoryOffer(card.NextBonus.Value), takeFromMemory, false));
                 buttons.Add(Action("stop", card.JustPaid ? "Wystarczy na dziś" : "Zamknij", stop, false));
             }
             else buttons.Add(first = Action("stop", "Zamknij", stop, true));

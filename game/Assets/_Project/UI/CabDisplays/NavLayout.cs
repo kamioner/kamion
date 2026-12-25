@@ -79,6 +79,17 @@ namespace Game.UI.CabDisplays
         {
             var pal = s.Night ? P.NavNight : P.NavDay;
             d.Begin();
+            if (Live != null && Live.WithoutGps)
+            {
+                RouteIndex = -1;
+                RouteDistance = float.MaxValue;
+                NextManeuverM = float.NaN;
+                pal = P.NavNight;
+                d.Text("Kurs z pamięci", Width * 0.5f, Height * 0.5f, 44f, pal.BarText, DisplayCanvas.Align.Center);
+                Game.Rendering.CabDisplayNight.NavMeanEmission = Lum(pal.Bar);
+                d.End(pal.Bar);
+                return;
+            }
             bool live = Live != null && Live.Ready;    // ADR 0300: the GPS follows the streamed tile, the start map may be gone
             if ((m_Map == null && !live) || !s.HasPosition)
             {

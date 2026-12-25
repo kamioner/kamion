@@ -93,7 +93,8 @@ namespace Game.Gameplay
             return tile >= 0 && ws.Graph.Contains(tile, ws.AnchorX + position.x, ws.AnchorY + position.z);
         }
 
-        public bool Confirm(WorldStreamer ws, string definition, string preset, int grosz, string region)
+        public bool Confirm(WorldStreamer ws, string definition, string preset, int grosz, string region,
+            Func<string, string> memoryRoute)
         {
             if (!InRegion(ws, region)) return false;
             // Serialize read + Accept + first save across sessions of this company.
@@ -108,7 +109,7 @@ namespace Game.Gameplay
                 definition = definition, preset = preset, grosz = grosz
             };
             if (!binding.Valid) throw new InvalidDataException("Brak danych zestawu lub stawki.");
-            if (!Offers.TryConfirm(definition, truck.Trailer.GetEntityId().ToString(), preset)) return false;
+            if (!Offers.TryConfirm(definition, truck.Trailer.GetEntityId().ToString(), preset, memoryRoute)) return false;
             terms = binding;
             if (!Save(ws, region, 0, true)) throw new InvalidDataException("Brak punktu startu.");
             return true;
@@ -136,6 +137,7 @@ namespace Game.Gameplay
         {
             var flow = Offers.Active;
             if (flow == null) return false;
+            if (force) flow.FlushGps(profile.Ledger);
             if (!InRegion(ws, region))
             {
                 var pos = truck.transform.position;
@@ -146,6 +148,7 @@ namespace Game.Gameplay
             }
             if (!force && savedStage == flow.Current && savedRegion == region &&
                 terms.offRoute == (leg < 0) && (leg < 0 || terms.leg == leg) && Time.unscaledTime < nextSave) return false;
+            if (!force) flow.FlushGps(profile.Ledger);
             if (truck.Trailer == null || truck.Data?.name != terms.tractor ||
                 truck.Trailer.Data?.name != terms.trailer || truck.Trailer.GetEntityId().ToString() != Offers.TrailerId)
                 throw new InvalidDataException("Nie można zapisać zestawu.");

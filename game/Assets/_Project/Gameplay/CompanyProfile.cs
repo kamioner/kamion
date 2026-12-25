@@ -128,7 +128,8 @@ namespace Game.Gameplay
                 return result;
             }
 
-            internal bool TryDispatch(CompanyProfile scanned, string definitionId, decimal opening, out Guid id)
+            internal bool TryDispatch(CompanyProfile scanned, string definitionId, decimal opening, out Guid id,
+                Func<string, string> memoryRoute = null)
             {
                 id = Guid.Empty;
                 if (scanned == null || scanned != Active ||
@@ -137,7 +138,7 @@ namespace Game.Gameplay
 
                 // Persist the guard first. After a crash the ledger decides whether it still applies.
                 File.WriteAllText(DispatchMarker(scanned), string.Empty);
-                id = Accept(definitionId, opening).DeliveryId;
+                id = scanned.Ledger.Accept(definitionId, opening, memoryRoute);
                 return true;
             }
 

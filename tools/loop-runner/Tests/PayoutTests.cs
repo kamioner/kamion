@@ -116,6 +116,69 @@ namespace LoopRunner.Tests
         };
 
         [Fact]
+        public void InterruptedBeforeFirstCheckpointLeavesNoBonusOrOpenOrder()
+        {
+            var store = new CompanyProfile.Store(root, settings);
+            var company = store.Create("Firma");
+            for (int i = 0; i < 2; i++)
+                store.ConfirmUnload(store.Accept("job", 0), 246m);
+            var offers = new OfferAcceptance(store, 0);
+            offers.Begin("trailer");
+            Assert.True(offers.TryConfirm("job", "trailer", "Cargo24t", id => id));
+            var interrupted = offers.Active.DeliveryId;
+
+            var again = new CompanyProfile.Store(root, settings).Active;
+            Assert.Equal(company.Id, again.Id);
+            Assert.Equal(Game.Core.SaveVersionGate.Result.Missing,
+                again.Recovery.Inspect(again.Id, out _, out _, out _));
+            Assert.Equal(DeliveryReceipt.Status.Abandoned, DeliveryReceipt.Find(again.ReadDeliveries(), interrupted).State);
+            Assert.Equal(DeliveryLedger.Result.UnknownDelivery, again.Ledger.ConfirmUnload(interrupted, 246m));
+            Assert.Equal(492m, again.Balance);
+        }
+
+        [Fact]
+        public void PickupTextDoesNotAllocateAcrossTheWholeApproach()
+        {
+            Assert.Equal("Załadunek: 200 m, przed Tobą.", PayoutCard.PickupHint(199.9, 0));
+            Assert.Equal("Załadunek: 250 m, przed Tobą.", PayoutCard.PickupHint(200.1, 0));
+            Assert.Equal("Załadunek: 1500 m, przed Tobą.", PayoutCard.PickupHint(1500, 0));
+            long before = GC.GetAllocatedBytesForCurrentThread();
+            int length = 0;
+            for (int i = 15000; i >= 0; --i) length += PayoutCard.PickupHint(i * 0.1, i).Length;
+            long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+            Assert.True(length > 0);
+            Assert.Equal(0, allocated);
+        }
+
+        [Fact]
+        public void ClientQuotesOnlyTheActualPreviousPayment()
+        {
+            Assert.Empty(ReceiptMoney.LastDelivery(null));
+            Assert.Equal("Za ostatnią dostawę zapłaciliśmy 276 zł.", ReceiptMoney.LastDelivery(276m));
+            Assert.Equal("Za ostatnią dostawę zapłaciliśmy 120,50 zł.", ReceiptMoney.LastDelivery(120.5m));
+            Assert.Contains("+30 zł", ReceiptMoney.MemoryOffer(30m));
+        }
+
+        [Fact]
+        public void PayoutExplainsBonusWithoutCountingItTwiceAndOffersTheReturn()
+        {
+            var card = Card();
+            card.Payment = 276m;
+            card.MemoryBonus = 30m;
+            card.NextLastPayment = 251m;
+            card.NextBonus = 30m;
+            Assert.Equal("+276,00 zł", card.Amount);
+            Assert.Contains(("W tym premia za kurs z pamięci", "30,00 zł"), card.Lines);
+            Assert.Contains(("Zysk", "248,70 zł"), card.Lines);
+            Assert.Contains("zapłaciliśmy 251 zł", card.NextNote);
+            Assert.Contains("stracisz tylko premię", card.NextNote);
+            card.MemoryBonus = 0;
+            card.Payment = 246m;
+            Assert.Contains(("Kurs z pamięci", "GPS włączony · bez premii"), card.Lines);
+            Assert.Contains(("Zysk", "218,70 zł"), card.Lines);
+        }
+
+        [Fact]
         public void CardShowsTheWholeCourse()
         {
             var card = Card();

@@ -90,6 +90,7 @@ namespace Game.UI.Skins.M08
         void ReadRoute(NavigationService nav, MiniMapView map, int? minutes)
         {
             Array.Clear(Route, 0, Route.Length);
+            if (nav && nav.WithoutGps) { Cab[3] = "Z pamięci"; return; }
             Cab[3] = nav && nav.Ready ? "Bez trasy" : null;
             if (!nav || !nav.Ready || !nav.Guidance.HasRoute || nav.Path == null) return;
             var g = nav.Guidance;

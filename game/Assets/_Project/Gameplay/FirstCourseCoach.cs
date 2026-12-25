@@ -152,7 +152,7 @@ namespace Game.Gameplay
 
             var vehicle = lab.vehicle;
             var drive = vehicle.Input;
-            var gps = nav.Guidance;
+            var gps = nav.WithoutGps ? default : nav.Guidance;
             var turn = Maneuver.Continue;
             if (gps.HasRoute && gps.OnRoute && gps.Next >= 0 && nav.Path != null && gps.Next < nav.Path.ManType.Length)
                 turn = nav.Path.ManType[gps.Next];
