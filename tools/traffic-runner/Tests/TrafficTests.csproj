@@ -20,6 +20,7 @@
 
   <ItemGroup>
     <ProjectReference Include="../../nav-runner/Sim/Sim.csproj" />
+    <Compile Include="../../../game/Assets/_Project/Gameplay/ReturnLandmarks.cs" Link="ReturnLandmarks.cs" />
     <Compile Include="../../../game/Assets/_Project/Gameplay/Traffic/RoadTraffic*.cs" Exclude="../../../game/Assets/_Project/Gameplay/Traffic/RoadTraffic.cs" LinkBase="Traffic" />
     <Compile Include="../../../game/Assets/_Project/World/Runtime/Streaming/TileGraph.cs" Link="Traffic/TileGraph.cs" />
   </ItemGroup>
