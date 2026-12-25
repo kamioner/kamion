@@ -9865,3 +9865,5 @@ codex-luk-wiadukt-s25 | Build 35 unikalnych ID na 70af56b8d4, 54/22/7. High 16/1
 codex-luk-wiadukt-s25 | Kontrola collision_fence: dodatkowy plac doków na płocie, jawny limit dla hali. Dalej: pwsh artifacts/luk/build.ps1
 
 codex-luk-wiadukt-s25 | Test GLB czerwony na bazie, po zmianie 137/137, nawierzchnia min. 0,349 m, lampa min. 0,536 m. Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' artifacts/luk/audit_final.py 'C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-kafle-poprawki-s25/artifacts/codex-kafle-poprawki-s25' 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-luk-wiadukt-s25'
+
+codex-luk-wiadukt-s25 | Korekta odsunięcia w646816239, kontrola sieci potwierdziła 6,50 m na w55801516. Dalej: pwsh artifacts/luk/build.ps1
