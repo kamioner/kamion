@@ -9982,3 +9982,5 @@ Następnie $ pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-integ
 
 codex-integ-gra-s25 — raport WYNIKI.md, 35 zmian, 992 testy, Unity 198 UNVERIFIED.
 Następnie $ pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-integ-gra-s25
+
+codex-integ-gra-s25 — scalono main bez konfliktów na polecenie lidera. Następnie $ pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-integ-gra-s25
