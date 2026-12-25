@@ -9866,3 +9866,5 @@ Następnie: uv run --no-project python -B tests/scripts/test_publikuj_kafle.py
 Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-publikuj-bezpiecznie-s25/testy.txt
 Raport gotowy w artifacts/codex-publikuj-bezpiecznie-s25/WYNIKI.md w katalogu lidera. Wstrzymać publikację, 30 BLOCK i stop na Unity.
 Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-publikuj-bezpiecznie-s25/WYNIKI.md
+Usunięto nadmiarowy pusty wiersz na końcu modułu.
+Następnie: git diff d6cd1fae50^ HEAD --check
