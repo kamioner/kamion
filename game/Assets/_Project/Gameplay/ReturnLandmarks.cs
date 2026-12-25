@@ -23,10 +23,10 @@ namespace Game.Gameplay
             float ahead;
             // OSM w220392586 crosses w626904183, then noise barriers w778008190/191 on the left,
             // then platform n5948178808 on the right, past the roundabout.
-            if (Approach(gps.RemainingM, x, y, 3183f, 775243, 587651, 155f, out ahead))
+            if (Approach(gps.RemainingM, x, y, 3187f, 775240, 587645, 155f, out ahead))
             {
                 bit = 1;
-                line = "Prosto pod wiaduktem.";
+                line = "Łuk pod wiaduktem.";
             }
             else if (Approach(gps.RemainingM, x, y, 3003f, 775308, 587816, 115f, out ahead))
             {
