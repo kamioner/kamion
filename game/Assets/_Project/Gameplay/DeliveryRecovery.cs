@@ -150,6 +150,10 @@ namespace Game.Gameplay
 
         // Missing means a genuinely new company. Never infer terms from an unpaid ledger row.
         public Result Inspect(Guid profile, out DriveCheckpoint point, out DeliveryFlow flow, out Binding terms)
+            => Inspect(profile, out point, out flow, out terms, null);
+
+        internal Result Inspect(Guid profile, out DriveCheckpoint point, out DeliveryFlow flow, out Binding terms,
+            FileStream dispatchLock)
         {
             point = null;
             flow = null;
@@ -161,7 +165,11 @@ namespace Game.Gameplay
             if (!Guid.TryParse(Path.GetFileName(directory), out var owner) || owner != profile ||
                 (File.Exists(path) && !File.Exists(Path.Combine(directory, "dispatch.active")))) return result;
             // Never undo a writer between Accept and its first checkpoint. Re-read under its lock.
-            using var guard = new FileStream(Path.Combine(directory, "dispatch.lock"),
+            // Confirm already holds this exclusive lock across inspection, acceptance and first save.
+            string lockPath = Path.Combine(directory, "dispatch.lock");
+            if (dispatchLock != null && (!dispatchLock.CanWrite || dispatchLock.Name != lockPath))
+                return Result.Invalid;
+            using var guard = dispatchLock != null ? null : new FileStream(lockPath,
                 FileMode.OpenOrCreate, FileAccess.Write, FileShare.None);
             bool marked = File.Exists(Path.Combine(directory, "dispatch.active"));
             return InspectCore(profile, out point, out flow, out terms, marked || !File.Exists(path));

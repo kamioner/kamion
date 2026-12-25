@@ -420,6 +420,64 @@ namespace Game.Tests
             Assert.IsTrue(trip.PlanDone);
         }
 
+        // WORKING_VALUE job and price. Force an I/O failure after publishing the first ledger.
+        [Test]
+        public void RetryAfterBackupPublicationFailure()
+        {
+            const string region = "tykocin";
+            var graph = Graph();
+            int current = graph.IndexOf(region);
+            var tile = graph.Tiles[current];
+            var root = New("Start region").AddComponent<WorldRegionRoot>();
+            root.regionId = region;
+            root.anchorX = tile.anchorX;
+            root.anchorY = tile.anchorY;
+            var streamer = New("Streamer").AddComponent<WorldStreamer>();
+            streamer.source = new BuildTileSource(path => path.Contains(A));
+            streamer.Init(graph, current, root);
+            var truck = New("Tractor").AddComponent<VehicleBody>();
+            var data = VehicleDataAsset.LoadDefault();
+            truck.Initialize(data);
+            var trailer = New("Trailer").AddComponent<TrailerBody>();
+            trailer.Initialize(data, CargoPreset.Empty, truck.Model.MassProps.Mass);
+            truck.ConnectTrailer(trailer, true);
+            var dir = System.IO.Directory.CreateDirectory(System.IO.Path.Combine(
+                System.IO.Path.GetTempPath(), System.Guid.NewGuid().ToString("N")));
+            try
+            {
+                var store = new CompanyProfile.Store(dir.FullName, EconomySettings.Load(
+                    System.IO.Path.Combine(dir.FullName, "economy.json")));
+                var type = typeof(NavStreamFollower).Assembly.GetType("Game.Gameplay.DeliveryResumeAdapter", true);
+                var adapter = System.Activator.CreateInstance(type, store, truck);
+                var offers = (OfferAcceptance)type.GetProperty("Offers").GetValue(adapter);
+                var profile = store.Active;
+                bool Confirm() => (bool)type.GetMethod("Confirm").Invoke(adapter,
+                    new object[] { streamer, "job", "Cargo24t", 123, region });
+                offers.Begin(trailer.GetEntityId().ToString());
+                var blocked = System.IO.Directory.CreateDirectory(
+                    System.IO.Path.Combine(profile.DirectoryPath, "deliveries.bin.bak"));
+                var error = Assert.Throws<TargetInvocationException>(() => Confirm());
+                Assert.IsTrue(error.InnerException is System.IO.IOException ||
+                    error.InnerException is System.UnauthorizedAccessException);
+                Assert.IsNull(offers.Active);
+                var first = profile.ReadDeliveries().Deliveries.Single();
+                Assert.IsFalse(first.IsAbandoned);
+                blocked.Delete();
+
+                Assert.IsTrue(Confirm());
+                var entries = profile.ReadDeliveries().Deliveries;
+                Assert.AreEqual(2, entries.Count);
+                Assert.AreEqual(first.Id, entries[0].Id);
+                Assert.IsTrue(entries[0].IsAbandoned);
+                Assert.AreEqual(Game.Core.SaveVersionGate.Result.Allowed,
+                    profile.Recovery.Inspect(profile.Id, out _, out var flow, out _));
+                Assert.AreEqual(entries[1].Id, flow.DeliveryId);
+                Assert.AreEqual(offers.Active.DeliveryId, flow.DeliveryId);
+                Assert.AreEqual(0m, profile.Balance);
+            }
+            finally { dir.Delete(true); }
+        }
+
         [UnityTest]
         public IEnumerator CargoMapUsesTheStartTileAndRechecksPickupOnSelection(
             [Values(DeliveryFlow.Stage.AwaitingCoupling, DeliveryFlow.Stage.Driving, DeliveryFlow.Stage.AtDock)]
