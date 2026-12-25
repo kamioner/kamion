@@ -9844,3 +9844,10 @@ Dalej: pwsh -File artifacts/codex-podlasie-produkty88-s25/audit.ps1 after
 
 codex-podlasie-produkty88-s25 — 77 testów OK, 0/11 scalonych, 0 GB zwolnionych. Raport w artifacts/codex-podlasie-produkty88-s25/WYNIKI.md.
 Po scaleniu: pwsh -File artifacts/codex-podlasie-produkty88-s25/audit.ps1 recheck
+
+## codex-podlasie-produkty90-s25
+Audyt 113 wpisów, 11 niescalonych kafli, jeden Library na D.
+Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-kafle-poprawki-s25\cli.status
+
+codex-podlasie-produkty90-s25 — 0 kopii, 0 GB, blokada czyszczenia Library na D, 77 testów GIS OK. Raport artifacts/codex-podlasie-produkty90-s25/WYNIKI.md.
+Następny krok po scaleniu: pwsh -File artifacts/codex-podlasie-produkty90-s25/audit.ps1 recheck
