@@ -14,7 +14,7 @@ $null = Get-PlainWorktreeDirectory $claude
 $null = Get-PlainWorktreeDirectory $aliases
 $protected = 'agent-a1e9a7a0a869fb425', 'agent-a492e5af856a32ed3', 'agent-a435aae21b16ad528', 'win-build', 'build12-s25',
     'regen-wave-16-s25', 'regen-wave-18-s25', 'tile-bialystok-dojlidy-gorne-s25',
-    'codex-kafle-komplet-s25', 'codex-odbior-kursow-s25','codex-odbior-nowe-kafle-s25','codex-pomiar-bez-zdjec-s25','codex-kafle-poprawki-s25'
+    'codex-kafle-komplet-s25', 'codex-odbior-kursow-s25','codex-odbior-nowe-kafle-s25','codex-pomiar-bez-zdjec-s25','codex-kafle-poprawki-s25','codex-luk-wiadukt-s25'
 
 foreach ($name in $Names) {
     Assert-WorktreeName $name
