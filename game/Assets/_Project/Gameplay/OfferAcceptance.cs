@@ -49,7 +49,8 @@ namespace Game.Gameplay
 
         public void Cancel() => pendingTrailerId = null;
 
-        public bool TryConfirm(string definitionId, string trailerId, string cargoPreset)
+        public bool TryConfirm(string definitionId, string trailerId, string cargoPreset,
+            Func<string, string> memoryRoute = null)
         {
             if (string.IsNullOrWhiteSpace(pendingTrailerId) || pendingTrailerId != trailerId ||
                 string.IsNullOrWhiteSpace(definitionId) || string.IsNullOrWhiteSpace(cargoPreset) ||
@@ -58,14 +59,14 @@ namespace Game.Gameplay
 
             // Keep the attempt available if the profile is temporarily locked.
             Guid id;
-            if (store == null) id = ledger.Accept(definitionId, openingBalance);
+            if (store == null) id = ledger.Accept(definitionId, openingBalance, memoryRoute);
             else
             {
-                if (!store.TryDispatch(scanned, definitionId, openingBalance, out id)) return false;
+                if (!store.TryDispatch(scanned, definitionId, openingBalance, out id, memoryRoute)) return false;
                 Profile = scanned;
             }
             Cancel();
-            Active = new DeliveryFlow(id, definitionId);
+            Active = new DeliveryFlow(id, definitionId, memoryRoute == null ? null : DeliveryLedger.MemoryBonusGrosz);
             TrailerId = trailerId;
             CargoPreset = cargoPreset;
             return true;

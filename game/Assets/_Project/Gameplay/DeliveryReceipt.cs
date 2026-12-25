@@ -24,6 +24,7 @@ namespace Game.Gameplay
         public Guid DeliveryId { get; }
         public Status State { get; }
         public decimal? Payment { get; }
+        public decimal? MemoryBonus { get; }
 
         public readonly struct Visit
         {
@@ -62,6 +63,7 @@ namespace Game.Gameplay
             DeliveryId = receipt.DeliveryId;
             State = receipt.State;
             Payment = receipt.Payment;
+            MemoryBonus = receipt.MemoryBonus;
             ProfileId = profileId;
             visits = traversal.AsReadOnly();
         }
@@ -72,6 +74,7 @@ namespace Game.Gameplay
             visits = null;
             DeliveryId = id;
             Payment = delivery?.Payment;
+            MemoryBonus = Payment.HasValue ? delivery.BonusGrosz / 100m : null;
             State = delivery == null ? Status.UnknownDelivery
                 : delivery.IsAbandoned ? Status.Abandoned
                 : Payment.HasValue ? Status.Paid : Status.Pending;

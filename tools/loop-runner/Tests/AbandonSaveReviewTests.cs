@@ -92,6 +92,32 @@ public sealed class AbandonSaveReviewTests : IDisposable
 
     // ---------- zgodność v1 / v2 / v3 ----------
 
+    [Theory]
+    [InlineData(1)]
+    [InlineData(2)]
+    [InlineData(3)]
+    public void LegacyPaidHistoryUnlocksMemoryWithoutChangingExistingTerms(int version)
+    {
+        var pending = Guid.NewGuid();
+        WriteLedger(LedgerPath(), version, 17m, new[] {
+            new Entry { Id = Guid.NewGuid(), Def = "job", Flag = 1, Amount = 123m },
+            new Entry { Id = Guid.NewGuid(), Def = "job", Flag = 1, Amount = 125m },
+            new Entry { Id = pending, Def = "job", Flag = 0 }
+        });
+        var flow = new DeliveryFlow(pending, "job");
+        Assert.Equal(Gate.Allowed, Recovery().AutoSave(Point(pending), flow, Terms("job")));
+        Assert.Equal(Gate.Allowed, Recovery().Inspect(profile, out _, out var old, out _));
+        Assert.False(old.WithoutGps);
+        Assert.True(Ledger().Read().KnowsRoute("job", id => id));
+        Assert.Equal(Payment.Paid, Ledger().ConfirmUnload(pending, 243));
+        Assert.Equal(508m, Ledger().Read().Balance);
+        var fresh = Ledger().Accept("job", 0, id => id);
+        Assert.Equal(4, VersionOf(LedgerPath()));
+        Assert.Equal(Payment.Paid, Ledger().ConfirmUnload(fresh, 243));
+        Assert.Equal(781m, Ledger().Read().Balance);
+        Assert.Null(DeliveryReceipt.Find(Ledger().Read(), pending).MemoryBonus);
+    }
+
     [Fact]
     public void V1PaidEntryLoadsAndUpgradesToV2OnNextWrite()
     {
@@ -211,12 +237,12 @@ public sealed class AbandonSaveReviewTests : IDisposable
     // ---------- plik uszkodzony: wersja vs treść ----------
 
     [Fact]
-    public void UnknownVersionFourThrowsNotSupportedEvenWithValidBak()
+    public void UnknownVersionFiveThrowsNotSupportedEvenWithValidBak()
     {
-        var sub = Sub("v4");
+        var sub = Sub("v5");
         var id = Ledger(sub).Accept("job", 7m); // tworzy też ważny .bak
         Assert.True(File.Exists(LedgerPath(sub) + ".bak"));
-        WriteLedger(LedgerPath(sub), 4, 7m, new[] { new Entry { Id = id, Def = "job", Flag = 0 } });
+        WriteLedger(LedgerPath(sub), 5, 7m, new[] { new Entry { Id = id, Def = "job", Flag = 0 } });
         var before = File.ReadAllBytes(LedgerPath(sub));
         Assert.Throws<NotSupportedException>(() => Ledger(sub).Read());
         Assert.Equal(before, File.ReadAllBytes(LedgerPath(sub))); // primary nietknięte, brak fallbacku na .bak

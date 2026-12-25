@@ -129,7 +129,7 @@ namespace Game.Gameplay
             var entry = Resolve(snapshot ?? ledger.Read(), point, ref stage);
             if (entry == null || (saved != null && saved.definition != entry.DefinitionId)) return Result.Invalid;
 
-            var restored = new DeliveryFlow(entry.Id, entry.DefinitionId);
+            var restored = new DeliveryFlow(entry.Id, entry.DefinitionId, entry.BonusGrosz);
             if (stage == Stage.Abandoned)
                 restored.TryApply(entry.Id, 0, DeliveryFlow.Event.Abandoned);
             else
