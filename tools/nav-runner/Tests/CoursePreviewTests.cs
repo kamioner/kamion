@@ -113,8 +113,8 @@ namespace NavRunner.Tests
         [Fact]
         public void FirstCourseIsAnAcceptedJobWithAMeasuredStart()
         {
-            var first = JsonSerializer.Deserialize<FirstCourseData>(File.ReadAllText(Path.Combine(Nav, "first_course.authored.json")), Json);
-            var job = CargoOffersValidationTests.LoadCatalog().Find(first.tripId);
+            using var first = JsonDocument.Parse(File.ReadAllText(Path.Combine(Nav, "first_course.authored.json")));
+            var job = CargoOffersValidationTests.LoadCatalog().Find(first.RootElement.GetProperty("courseId").GetString());
             Assert.NotNull(job);
             Assert.True(job.surveyAccepted && job.startX > 0 && job.AtPickup(job.tiles[0], job.startX, job.startY));
         }

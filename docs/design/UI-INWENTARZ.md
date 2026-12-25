@@ -4,6 +4,7 @@ P0 oznacza podstawowy przebieg, P1 uzupełnienia, P2 rezerwę. Priorytet projekt
 
 |Ekran|Cel|Dane|Akcje|Źródło|P|
 |---|---|---|---|---|---|
+|Menu główne|Rozpoczęcie|firma, saldo, miejsce, ładunek|kontynuuj, pierwszy kurs, nowa gra, jazda swobodna, zmień firmę, ustawienia, informacje, wyjście|MainMenuModel, MainMenuSession|0|
 |Tytuł|Rozpoczęcie|profil, światło, jakość, FPS|wznów, plac, opcje, wyjdź|BootMenu, StartMenuOptions|0|
 |Wybór regionu|Wybór startu|grupa, dostępność, tranzyt|zmień grupę, jedź|BootMenu, B-321|0|
 |Nowy profil|Założenie firmy|kierowca, nazwa jednej firmy|utwórz, anuluj|B-324|0|

@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Game.UI.Skins.MainMenu
 {
-    public enum MenuPage { Home, Course, NewGame, FreeDrive, Companies }
+    public enum MenuPage { Home, NewGame, FreeDrive, Companies }
 
     public enum MenuCommand { Continue, FirstCourse, NewGame, FreeDrive, Companies, Settings, About, Quit }
 
@@ -50,13 +50,12 @@ namespace Game.UI.Skins.MainMenu
         };
 
         readonly string readError;
+        string notice = "";
         public SavedGame Save { get; }
         public IReadOnlyList<CompanyChoice> Companies { get; }
         public IReadOnlyList<PlaceChoice> Places = Array.Empty<PlaceChoice>();
-        /// <summary>The first course of a new game. Null = this build has none, a new game then starts at once.</summary>
-        public CourseCard Course;
-        public CoursePreview CourseMap;
-        public string CourseIntro = "";
+        /// <summary>Short text of the first course, "" = this build has none.</summary>
+        public string FirstCourse = "";
         public MenuPage Page { get; private set; }
         /// <summary>Set once a game starts, so a second press cannot start it again.</summary>
         public bool Loading { get; private set; }
@@ -104,15 +103,18 @@ namespace Game.UI.Skins.MainMenu
         public string Detail(MenuCommand command) => command switch
         {
             MenuCommand.Continue when Save?.Destination != null =>
-                (Save.Cargo ?? "Ładunek") + " → " + Save.Destination + (Save.Place != null ? "\n" + Save.Place : ""),
-            MenuCommand.Continue when Save?.Place != null => Save.Place,
-            MenuCommand.FirstCourse when Course != null => Course.Row,
+                (Save.Cargo ?? "Ładunek") + "\nDokąd: " + Save.Destination + (Save.Place != null ? "\nPostój: " + Save.Place : ""),
+            MenuCommand.Continue when Save?.Place != null => "Postój: " + Save.Place,
+            MenuCommand.FirstCourse => FirstCourse,
             MenuCommand.FreeDrive when Save?.Destination != null => "Najpierw dokończ rozpoczęty kurs",
             _ => ""
         };
 
         /// <summary>One message above the list, "" = none.</summary>
-        public string Notice => Error.Length > 0 && Page == MenuPage.Home ? Error : Save?.Problem ?? readError ?? "";
+        public string Notice => notice.Length > 0 ? notice : Error.Length > 0 && Page == MenuPage.Home ? Error : Save?.Problem ?? readError ?? "";
+
+        /// <summary>A message from outside, for example why the last start failed. Gone after the next command.</summary>
+        public void ShowNotice(string text) => notice = text ?? "";
 
         public string Balance => Save == null ? "" : ReceiptMoney.Amount(Save.Balance);
 
@@ -121,11 +123,11 @@ namespace Game.UI.Skins.MainMenu
         public void Run(MenuCommand command)
         {
             if (!Enabled(command)) return;
-            Error = "";
+            Error = notice = "";
             switch (command)
             {
                 case MenuCommand.Continue: Loading = Continue != null; Continue?.Invoke(); break;
-                case MenuCommand.FirstCourse: ToCourse(); break;
+                case MenuCommand.FirstCourse: Start(Clean(DraftName)); break;
                 case MenuCommand.NewGame: Page = MenuPage.NewGame; break;
                 case MenuCommand.FreeDrive: Page = MenuPage.FreeDrive; break;
                 case MenuCommand.Companies: Page = MenuPage.Companies; break;
@@ -139,22 +141,15 @@ namespace Game.UI.Skins.MainMenu
         public bool Back()
         {
             if (Loading || Page == MenuPage.Home) return false;
-            Page = Page == MenuPage.Course && Save != null ? MenuPage.NewGame : MenuPage.Home;
+            Page = MenuPage.Home;
             Error = "";
             return true;
         }
 
-        void ToCourse()
+        bool Start(string name)
         {
-            if (Course != null) Page = MenuPage.Course;
-            else StartCourse();
-        }
-
-        /// <summary>"Jadę": creates the company and starts the first course.</summary>
-        public bool StartCourse()
-        {
-            if (Loading || StartNew == null) return false;
-            Error = StartNew(Clean(DraftName)) ?? "";
+            if (StartNew == null) return false;
+            Error = StartNew(name) ?? "";
             return Loading = Error.Length == 0;
         }
 
@@ -165,7 +160,7 @@ namespace Game.UI.Skins.MainMenu
             Drive(place);
         }
 
-        /// <summary>Checks the company name and goes on to the course card.</summary>
+        /// <summary>Checks the company name and starts its first course.</summary>
         public bool ConfirmName()
         {
             if (Loading) return false;
@@ -173,12 +168,7 @@ namespace Game.UI.Skins.MainMenu
             if (name.Length == 0) Error = "Wpisz nazwę firmy.";
             else if (name.Length > MaxNameLength) Error = $"Nazwa może mieć najwyżej {MaxNameLength} znaki.";
             else if (Taken(name)) Error = "Masz już firmę o tej nazwie.";
-            else
-            {
-                Error = "";
-                ToCourse();
-                return Error.Length == 0;
-            }
+            else return Start(name);
             return false;
         }
 

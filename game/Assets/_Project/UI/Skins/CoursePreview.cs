@@ -50,13 +50,4 @@ namespace Game.UI.Skins
             return ((float)scale, (float)(width / 2 - scale * (minX + (double)maxX) / 2), (float)(height / 2 + scale * (minY + (double)maxY) / 2));
         }
     }
-
-    /// <summary>Resources/Nav/first_course.authored.json: which job the "Pierwszy kurs" button starts.</summary>
-    [Serializable]
-    public sealed class FirstCourseData
-    {
-        public string tripId = "";
-        /// <summary>Optional sentence on the card, "" = none.</summary>
-        public string intro = "";
-    }
 }

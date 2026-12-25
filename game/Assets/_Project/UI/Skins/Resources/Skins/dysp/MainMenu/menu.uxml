@@ -18,23 +18,12 @@
         <ui:Button name="action-about" class="item"><ui:Label text="Informacje" class="title strong" picking-mode="Ignore" /></ui:Button>
         <ui:Button name="action-quit" class="item"><ui:Label text="Wyjście" class="title strong" picking-mode="Ignore" /></ui:Button>
       </ui:VisualElement>
-      <ui:VisualElement name="page-course" class="page">
-        <ui:Label name="course-cargo" class="head strong" />
-        <ui:Label name="course-intro" class="note" />
-        <ui:VisualElement class="point"><ui:Label text="A" class="letter strong" /><ui:Label name="course-from" class="point-text" /></ui:VisualElement>
-        <ui:VisualElement class="point"><ui:Label text="B" class="letter strong" /><ui:Label name="course-to" class="point-text" /></ui:VisualElement>
-        <ui:VisualElement class="figures"><ui:Label name="course-road" class="road" /><ui:Label name="course-amount" class="balance strong" /></ui:VisualElement>
-        <ui:VisualElement name="course-map" class="map" />
-        <ui:Label name="course-error" class="notice" />
-        <ui:Button name="action-start" class="item primary"><ui:Label text="Jadę" class="title strong" picking-mode="Ignore" /></ui:Button>
-        <ui:Button name="back-course" class="item back"><ui:Label text="Wróć" class="title strong" picking-mode="Ignore" /></ui:Button>
-      </ui:VisualElement>
       <ui:VisualElement name="page-new" class="page">
         <ui:Label text="Nowa gra" class="head strong" />
         <ui:TextField name="company-name" label="Nazwa firmy" />
         <ui:Label name="new-error" class="notice" />
         <ui:Label name="new-note" class="note" />
-        <ui:Button name="action-name" class="item primary"><ui:Label text="Dalej" class="title strong" picking-mode="Ignore" /></ui:Button>
+        <ui:Button name="action-name" class="item primary"><ui:Label text="Rozpocznij" class="title strong" picking-mode="Ignore" /></ui:Button>
         <ui:Button name="back-new" class="item back"><ui:Label text="Wróć" class="title strong" picking-mode="Ignore" /></ui:Button>
       </ui:VisualElement>
       <ui:VisualElement name="page-places" class="page list">

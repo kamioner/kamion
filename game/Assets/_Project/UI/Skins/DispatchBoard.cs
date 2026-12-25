@@ -133,6 +133,16 @@ namespace Game.UI.Skins
 
         public void ShowOffers() { offers = true; Refresh(); }
 
+        /// <summary>Selects an offer and puts the focus on "Jadę": one press takes the course.</summary>
+        public bool Propose(string id)
+        {
+            model.Select(id);
+            if (model.Selected != id) return false;
+            offers = true;
+            Refresh();
+            return true;
+        }
+
         void BindStation(VisualElement view)
         {
             if (station == null) return;
@@ -311,7 +321,7 @@ namespace Game.UI.Skins
             {
                 // Show the whole selected row once the list has its size.
                 var target = selected;
-                choices.schedule.Execute(() => { if (target.panel != null) choices.ScrollTo(target); });
+                choices.schedule.Execute(() => { if (target.panel != null) choices.ScrollTo(target); }).StartingIn(50);
             }
         }
 

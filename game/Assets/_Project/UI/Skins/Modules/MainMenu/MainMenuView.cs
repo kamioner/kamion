@@ -60,10 +60,8 @@ namespace Game.UI.Skins.MainMenu
 
             foreach (var (command, name) in Buttons)
                 Bind(Skin.Require<Button>(view, name), () => { homeFocus = name; model.Run(command); });
-            Bind(Skin.Require<Button>(view, "action-start"), () => model.StartCourse());
             Bind(Skin.Require<Button>(view, "action-name"), () => model.ConfirmName());
             view.Query<Button>(className: "back").ForEach(b => Bind(b, () => model.Back()));
-            BindCourse(view);
 
             var field = Skin.Require<TextField>(view, "company-name");
             field.maxLength = MainMenuModel.MaxNameLength;
@@ -106,21 +104,6 @@ namespace Game.UI.Skins.MainMenu
             list.Add(button);
         }
 
-        void BindCourse(VisualElement view)
-        {
-            var card = model.Course;
-            if (card == null) return;
-            SetText(Skin.Require<Label>(view, "course-cargo"), card.Heading + ", " + card.Freight);
-            SetText(Skin.Require<Label>(view, "course-intro"), model.CourseIntro);
-            SetText(Skin.Require<Label>(view, "course-from"), card.From);
-            SetText(Skin.Require<Label>(view, "course-to"), card.To);
-            SetText(Skin.Require<Label>(view, "course-road"), card.Road);
-            SetText(Skin.Require<Label>(view, "course-amount"), card.Amount);
-            var map = Skin.Require<VisualElement>(view, "course-map");
-            Show(map, model.CourseMap != null);
-            if (model.CourseMap != null) map.Add(new RouteMap(model.CourseMap, SkinCatalog.Current));
-        }
-
         static Label Line(string text, string style)
         {
             var label = new Label(text) { enableRichText = false, pickingMode = PickingMode.Ignore };
@@ -132,7 +115,11 @@ namespace Game.UI.Skins.MainMenu
         {
             button.clicked += () => Act(action);
             // One highlight on the screen: the mouse moves the same focus as the arrows and the pad.
-            button.RegisterCallback<PointerEnterEvent>(_ => { if (button.enabledInHierarchy) button.Focus(); });
+            // Only a real move counts, a pointer resting under a new page must not take the focus.
+            button.RegisterCallback<PointerMoveEvent>(e =>
+            {
+                if (e.deltaPosition.sqrMagnitude > 0f && button.enabledInHierarchy && button.panel.focusController.focusedElement != button) button.Focus();
+            });
         }
 
         void Act(Action action)
@@ -175,7 +162,6 @@ namespace Game.UI.Skins.MainMenu
 
         VisualElement Default() => tree.Q(model.Page switch
         {
-            MenuPage.Course => "action-start",
             MenuPage.NewGame => "action-name",
             MenuPage.FreeDrive => "back-places",
             MenuPage.Companies => "back-companies",
@@ -202,8 +188,6 @@ namespace Game.UI.Skins.MainMenu
             SetText(tree.Q<Label>("new-error"), model.Error);
             SetText(tree.Q<Label>("companies-error"), model.Error);
             Show(tree.Q("page-home"), model.Page == MenuPage.Home);
-            SetText(tree.Q<Label>("course-error"), model.Error);
-            Page("page-course", MenuPage.Course);
             Page("page-new", MenuPage.NewGame);
             Page("page-places", MenuPage.FreeDrive);
             Page("page-companies", MenuPage.Companies);

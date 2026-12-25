@@ -1,0 +1,97 @@
+using System.Collections;
+using Game.Gameplay;
+using Game.UI.Settings;
+using Game.UI.Skins;
+using Game.UI.Skins.MainMenu;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+using UnityEngine.UIElements;
+
+namespace Game.Tests
+{
+    public sealed class MainMenuScreenTests
+    {
+        string skin;
+
+        [SetUp]
+        public void Remember() => skin = SkinCatalog.Current.Info.id;
+
+        [TearDown]
+        public void Restore() => SkinCatalog.Select(skin, false);
+
+        static VisualElement Root() => GameObject.Find("MainMenu").GetComponent<UIDocument>().rootVisualElement;
+        static VisualElement Focused(VisualElement root) => root.panel.focusController.focusedElement as VisualElement;
+
+        static void Send<T>(VisualElement target) where T : NavigationEventBase<T>, new()
+        {
+            using var e = NavigationEventBase<T>.GetPooled();
+            e.target = target;
+            target.SendEvent(e);
+        }
+
+        [UnityTest]
+        public IEnumerator EveryPageHasAFocusInBothSkins()
+        {
+            foreach (string id in new[] { "dysp", "list" })
+            {
+                SkinCatalog.Select(id, false);
+                int starts = 0;
+                var model = new MainMenuModel(new SavedGame { Company = "Trans Biebrza", Balance = 1246m, Place = "Tykocin" },
+                    new[] { new CompanyChoice("a", "Trans Biebrza", 1246m), new CompanyChoice("b", "Druga", 0m) })
+                {
+                    Places = new[] { new PlaceChoice("tykocin", "Tykocin") }, StartNew = _ => { starts++; return null; }
+                };
+                var screen = MainMenuScreen.Create(model);
+                yield return null; yield return null;
+                var root = Root();
+                Assert.AreEqual("action-continue", Focused(root).name);
+                foreach (var button in root.Q("page-home").Query<Button>().ToList())
+                    if (button.resolvedStyle.display == DisplayStyle.Flex)
+                        Assert.LessOrEqual(button.worldBound.yMax, root.Q(className: "foot").worldBound.yMin, id + " " + button.name);
+                foreach (var (open, page) in new[] { ("action-free", MenuPage.FreeDrive), ("action-companies", MenuPage.Companies), ("action-new", MenuPage.NewGame) })
+                {
+                    Send<NavigationSubmitEvent>(root.Q<Button>(open));
+                    yield return null; yield return null;
+                    Assert.AreEqual(page, model.Page);
+                    Assert.IsNotNull(Focused(root), open);
+                    if (page == MenuPage.NewGame) break;
+                    Send<NavigationCancelEvent>(Focused(root));
+                    yield return null; yield return null;
+                    Assert.AreEqual(MenuPage.Home, model.Page);
+                    Assert.AreEqual(open, Focused(root).name, "back to the same command");
+                }
+                Assert.Zero(starts);
+                Send<NavigationSubmitEvent>(root.Q<Button>("action-name"));
+                Assert.AreEqual(1, starts);
+                Object.Destroy(screen.gameObject);
+                yield return null;
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator Boot_SettingsAndCreatorMenuReturnToTheMainMenu()
+        {
+            SceneManager.LoadScene("Boot", LoadSceneMode.Single);
+            yield return null; yield return null;
+            var boot = Object.FindAnyObjectByType<GameBootstrap>();
+            Assert.IsNotNull(boot.MainMenu);
+            Assert.IsNull(boot.Menu, "the creator menu is hidden");
+            Send<NavigationSubmitEvent>(Root().Q<Button>("action-settings"));
+            yield return null; yield return null;
+            var settings = Object.FindAnyObjectByType<PcSettingsPanel>();
+            Assert.IsNotNull(settings);
+            Assert.AreEqual(Visibility.Hidden, Root().Q("rail").resolvedStyle.visibility);
+            settings.Cancel();
+            yield return null; yield return null; yield return null;
+            Assert.AreEqual("action-settings", Focused(Root()).name);
+            Assert.IsNotNull(boot.OpenCreatorMenu());
+            yield return null;
+            Assert.IsNull(boot.MainMenu);
+            Object.Destroy(boot.Menu.gameObject);
+            yield return null; yield return null;
+            Assert.IsNotNull(boot.MainMenu, "the main menu comes back");
+        }
+    }
+}

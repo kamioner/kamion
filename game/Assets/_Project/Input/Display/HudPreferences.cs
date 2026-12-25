@@ -43,6 +43,8 @@ namespace Game.Controls
         public float MirrorPitchDown;
         public float ReverseYawOut;
         public float ReversePitchDown;
+        /// <summary>First-course hints switched off by the player. Default false = shown to a new player.</summary>
+        public bool HintsOff;
 
         public static HudPrefsData Defaults => new HudPrefsData
         {
@@ -76,7 +78,7 @@ namespace Game.Controls
             float.IsNaN(v) || float.IsInfinity(v) || v < lo - 1e-4f || v > hi + 1e-4f ? def : Mathf.Clamp(v, lo, hi);
 
         public bool SameAs(in HudPrefsData o) =>
-            Detail == o.Detail && Cab == o.Cab && MirrorWide == o.MirrorWide
+            Detail == o.Detail && Cab == o.Cab && HintsOff == o.HintsOff && MirrorWide == o.MirrorWide
             && Mathf.Approximately(MirrorSize, o.MirrorSize) && Mathf.Approximately(MirrorDrop, o.MirrorDrop)
             && Mathf.Approximately(MirrorInset, o.MirrorInset) && Mathf.Approximately(MirrorYawOut, o.MirrorYawOut)
             && Mathf.Approximately(MirrorPitchDown, o.MirrorPitchDown)
@@ -100,7 +102,8 @@ namespace Game.Controls
     {
         public const string PrefDetail = "ui.hudDetail", PrefCab = "ui.hudCab", PrefMirrorSize = "ui.mirrorSize", PrefMirrorDrop = "ui.mirrorDrop",
             PrefMirrorInset = "ui.mirrorInset", PrefMirrorYaw = "ui.mirrorYawOut", PrefMirrorPitch = "ui.mirrorPitchDown",
-            PrefMirrorWide = "ui.mirrorWide", PrefReverseYaw = "ui.mirrorReverseYawOut", PrefReversePitch = "ui.mirrorReversePitchDown";
+            PrefMirrorWide = "ui.mirrorWide", PrefReverseYaw = "ui.mirrorReverseYawOut", PrefReversePitch = "ui.mirrorReversePitchDown",
+            PrefHintsOff = "ui.firstCourseHintsOff";
 
         /// <summary>Mirror window height range / default as a fraction of the content height. ADR 0265 had a fixed 0.30
         /// ("za małe", D84). WORKING_VALUE.</summary>
@@ -123,6 +126,7 @@ namespace Game.Controls
             {
                 Detail = (HudDetail)PlayerPrefs.GetInt(PrefDetail, (int)d.Detail),
                 Cab = (CabHudMode)PlayerPrefs.GetInt(PrefCab, (int)d.Cab),
+                HintsOff = PlayerPrefs.GetInt(PrefHintsOff, 0) != 0,
                 MirrorWide = PlayerPrefs.GetInt(PrefMirrorWide, d.MirrorWide ? 1 : 0) != 0,
                 MirrorSize = PlayerPrefs.GetFloat(PrefMirrorSize, d.MirrorSize),
                 MirrorDrop = PlayerPrefs.GetFloat(PrefMirrorDrop, d.MirrorDrop),
@@ -151,6 +155,7 @@ namespace Game.Controls
             s_Data = v; Version++;
             PlayerPrefs.SetInt(PrefDetail, (int)v.Detail);
             PlayerPrefs.SetInt(PrefCab, (int)v.Cab);
+            PlayerPrefs.SetInt(PrefHintsOff, v.HintsOff ? 1 : 0);
             PlayerPrefs.SetInt(PrefMirrorWide, v.MirrorWide ? 1 : 0);
             PlayerPrefs.SetFloat(PrefMirrorSize, v.MirrorSize);
             PlayerPrefs.SetFloat(PrefMirrorDrop, v.MirrorDrop);

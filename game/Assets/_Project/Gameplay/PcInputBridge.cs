@@ -22,7 +22,30 @@ namespace Game.Gameplay
         public static System.Action ToggleMirrorInsets;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void ResetStatics() => ToggleMirrorInsets = null;
+        static void ResetStatics()
+        {
+            ToggleMirrorInsets = null;
+            Confirm = OpenJobs = null;
+        }
+
+        /// <summary>What the player can confirm now (unload, next job); null = nothing. Enter, or the camera button of the pad,
+        /// which changes the camera only while there is nothing to confirm. The parking brake button stays a brake.</summary>
+        public static System.Action Confirm;
+        /// <summary>Enter while driving with nothing to confirm: the map with the jobs.</summary>
+        public static System.Action OpenJobs;
+
+        /// <summary>Controls of <see cref="Confirm"/> as they are bound now, for the button text.</summary>
+        public string ConfirmLabel
+        {
+            get
+            {
+                if (UnityEngine.InputSystem.Gamepad.current == null || Actions == null) return "Enter";
+                foreach (var binding in Actions.Gamepad.CycleCamera.bindings)
+                    if (!string.IsNullOrEmpty(binding.effectivePath))
+                        return "Enter lub " + DrivingActionCatalog.GamepadControlLabel(binding.effectivePath);
+                return "Enter";
+            }
+        }
 
         public DrivingLabBootstrap Bootstrap { get; private set; }
         public DrivingActions Actions { get; private set; }
@@ -76,6 +99,17 @@ namespace Game.Gameplay
             if (!m_Installed) return;
             // View commands of the frame just sampled by the bootstrap's Update (it runs first, order -200).
             var v = Pad.View; var k = Keys.View;
+            var kb = UnityEngine.InputSystem.Keyboard.current;
+            bool enter = kb != null && !Bootstrap.Mixer.MenuGateActive && !Game.UI.Layout.UiFocus.HasModal &&
+                !kb.altKey.isPressed &&   // Alt+Enter switches the full screen
+                (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame);
+            if (Confirm != null)
+            {
+                bool pressed = enter || v.CycleCamera;
+                v.CycleCamera = false;
+                if (pressed) Confirm();
+            }
+            else if (enter) OpenJobs?.Invoke();
             if (m_Rig == null && Bootstrap.mainCamera != null) Bootstrap.mainCamera.TryGetComponent(out m_Rig);
             if (m_Rig != null)
             {

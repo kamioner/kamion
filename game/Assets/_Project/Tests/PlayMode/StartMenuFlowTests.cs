@@ -248,8 +248,8 @@ namespace Game.Tests
             yield return null;
             var boot = UnityEngine.Object.FindAnyObjectByType<GameBootstrap>();
             Assert.IsNotNull(boot);
-            Assert.IsNotNull(boot.Menu, "start menu missing");
-            Click(boot.Menu.gameObject, "Plac testowy");   // menu-start log + scene load
+            Assert.IsNotNull(boot.MainMenu, "start menu missing");
+            Click(boot.OpenCreatorMenu().gameObject, "Plac testowy");   // menu-start log + scene load
             yield return null; yield return null;
             var lab = UnityEngine.Object.FindAnyObjectByType<DrivingLabBootstrap>();
             Assert.IsNotNull(lab, "DrivingLab did not start");
@@ -257,7 +257,7 @@ namespace Game.Tests
             yield return null; yield return null;
             boot = UnityEngine.Object.FindAnyObjectByType<GameBootstrap>();
             Assert.IsNotNull(boot, "Boot scene not reloaded");
-            Assert.IsNotNull(boot.Menu, "start menu missing after returning");
+            Assert.IsNotNull(boot.MainMenu, "start menu missing after returning");
             Assert.IsNull(UnityEngine.Object.FindAnyObjectByType<DrivingLabBootstrap>());
         }
 

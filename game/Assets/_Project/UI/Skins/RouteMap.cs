@@ -21,6 +21,11 @@ namespace Game.UI.Skins
             style.minHeight = 260;
             style.overflow = Overflow.Hidden;
             style.backgroundColor = skin.Row;
+            // The clipping of this element applies to its children, so the lines are drawn in one.
+            var lines = new VisualElement { pickingMode = PickingMode.Ignore };
+            lines.StretchToParentSize();
+            lines.generateVisualContent += Draw;
+            Add(lines);
             start = Letter("A");
             goal = Letter("B");
             var credit = new Label("© OpenStreetMap contributors") { pickingMode = PickingMode.Ignore };
@@ -30,7 +35,6 @@ namespace Game.UI.Skins
             credit.style.fontSize = 14;
             credit.style.color = skin.Muted;
             Add(credit);
-            generateVisualContent += Draw;
             RegisterCallback<GeometryChangedEvent>(_ => PlaceLetters());
         }
 
