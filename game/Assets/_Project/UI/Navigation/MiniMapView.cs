@@ -70,6 +70,8 @@ namespace Game.UI.Navigation
         RectTransform m_Rt;
         Image m_Frame;
         RawImage m_Image;
+        Text m_GpsButton;
+        bool m_Memory;
         DisplayCanvas m_Canvas;
         Vector2 m_Size;
         float m_Ppu;
@@ -110,6 +112,20 @@ namespace Game.UI.Navigation
             v.m_Frame = frame;
             v.m_Image = img.AddComponent<RawImage>();
             v.m_Image.raycastTarget = false;   // the frame (parent) takes the tap
+            var button = new GameObject("EnableGps", typeof(RectTransform)) { layer = 5 };
+            var br = (RectTransform)button.transform;
+            br.SetParent(rt, false);
+            br.anchorMin = Vector2.zero; br.anchorMax = Vector2.one;
+            br.offsetMin = br.offsetMax = Vector2.zero;
+            var text = v.m_GpsButton = button.AddComponent<Text>();
+            text.font = UiFonts.Default;
+            text.fontSize = 21;
+            text.resizeTextForBestFit = true;
+            text.resizeTextMinSize = 14;
+            text.resizeTextMaxSize = 21;
+            text.alignment = TextAnchor.MiddleCenter;
+            text.text = "Kurs z pamięci\nN · Włącz GPS bez premii";
+            text.raycastTarget = text.enabled = false;
             v.m_Nav = nav; v.m_Hud = hud; v.m_Rt = rt; v.m_HudCanvas = hud.GetComponent<UnityEngine.Canvas>();
             v.Relayout(true);
             return v;
@@ -123,7 +139,11 @@ namespace Game.UI.Navigation
         bool m_NeedGlyphs = true;
         void OnFontRebuilt(Font f) { if (m_Canvas != null && f == m_Canvas.Font) { m_NeedGlyphs = true; m_T = float.MaxValue; } }
 
-        public void OnPointerClick(PointerEventData e) => OnOpenMap?.Invoke();
+        public void OnPointerClick(PointerEventData e)
+        {
+            if (m_Nav.WithoutGps) m_Nav.EnableGps?.Invoke();
+            else OnOpenMap?.Invoke();
+        }
 
         float Hz => hz > 0f ? hz : QualitySettings.GetQualityLevel() <= 0 ? 15f : 30f;
 
@@ -134,11 +154,16 @@ namespace Game.UI.Navigation
             var size = m_Hud.SafeSizeUnits;
             bool show = m_Nav != null && m_Nav.Ready && NavHudLayout.Solve(m_Hud.Layout, size.x, size.y, m_Hud.TelemetryVisible, out Rect z);
             // Keep the host running so LateUpdate can detect that the GPS fits again.
-            if (m_Frame.enabled != show)
+            bool memory = show && m_Nav.WithoutGps;
+            if (m_Frame.enabled != show || m_Memory != memory)
             {
-                m_Frame.enabled = m_Image.enabled = show;
-                if (!show) journey?.Tick(false);
+                m_Memory = memory;
+                m_Frame.enabled = show;
+                m_Image.enabled = show && !memory;
+                m_GpsButton.enabled = memory;
+                if (!show || memory) journey?.Tick(false);
                 else m_T = float.MaxValue;
+                force = true;
             }
             if (!show) return;
             NavHudLayout.Solve(m_Hud.Layout, size.x, size.y, m_Hud.TelemetryVisible, out z);
@@ -146,6 +171,7 @@ namespace Game.UI.Navigation
             if (!force && z == Zone && Mathf.Approximately(ppu, m_Ppu) && m_Canvas != null) return;
             Zone = z;
             m_Rt.anchoredPosition = z.position; m_Rt.sizeDelta = z.size;
+            if (memory) { m_Rt.sizeDelta = new Vector2(z.width, 72f); return; }
             Vector2 inner = z.size - new Vector2(6f, 6f);
             if (m_Canvas == null || inner != m_Size || !Mathf.Approximately(ppu, m_Ppu))
             {
@@ -163,7 +189,7 @@ namespace Game.UI.Navigation
         {
             if (m_Hud == null || m_Nav == null) return;
             Relayout();
-            if (!Visible || m_Canvas == null) return;
+            if (!Visible || m_Memory || m_Canvas == null) return;
             if (m_Hud.Layout.Desktop && journey == null) journey = new Skins.Journey(m_Nav, transform);
             journey?.Tick(m_Hud.Layout.Desktop && m_HudCanvas.enabled);
             float dt = Time.unscaledDeltaTime;
@@ -185,7 +211,7 @@ namespace Game.UI.Navigation
         /// <summary>One refresh (public for the zero-GC test and captures).</summary>
         public void Draw(float dt)
         {
-            if (m_Canvas == null) return;
+            if (m_Canvas == null || m_Nav.WithoutGps) return;
             long t0 = Stopwatch.GetTimestamp();
             if (m_NeedGlyphs) RequestGlyphs();
             bool night = m_Nav.Night;

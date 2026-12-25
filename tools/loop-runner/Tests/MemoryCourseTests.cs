@@ -100,6 +100,30 @@ public sealed class MemoryCourseTests : IDisposable
     }
 
     [Fact]
+    public void RecheckWhileDrivingDoesNotAllocate()
+    {
+        var flow = Start();
+        int frames = 0;
+        for (int i = 0; i < 1000; i++) if (flow.WithoutGps) frames++;
+        long before = GC.GetAllocatedBytesForCurrentThread();
+        for (int i = 0; i < 100000; i++) if (flow.WithoutGps) frames++;
+        long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+        Assert.Equal(101000, frames);
+        Assert.Equal(0, allocated);
+    }
+
+    [Fact]
+    public void InterruptedGpsWriteRetriesAtNextSave()
+    {
+        var flow = Start();
+        using (File.Open(PathToLedger + ".lock", FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+            Assert.Throws<IOException>(() => flow.EnableGps(Ledger));
+        flow.FlushGps(Ledger);
+        Assert.False(Resume().WithoutGps);
+        Assert.Equal(0, Resume().BonusGrosz);
+    }
+
+    [Fact]
     public void GpsAvailableEvenWhenLedgerLockedAtMapOpen()
     {
         var flow = Start();

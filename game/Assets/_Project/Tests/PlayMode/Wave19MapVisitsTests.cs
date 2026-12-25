@@ -54,6 +54,27 @@ namespace Game.Tests
             if (previous == null && EventSystem.current != null) Object.DestroyImmediate(EventSystem.current.gameObject);
         }
 
+        [Test]
+        public void MapEnablesGpsBeforeShowingTheRouteOnlyOnce()
+        {
+            map = FullMapView.Create(nav);
+            var trip = nav.Trip;
+            int calls = 0;
+            nav.WithoutGps = true;
+            nav.EnableGps = () =>
+            {
+                Assert.IsFalse(FullMapView.IsOpen);
+                nav.WithoutGps = false;
+                calls++;
+            };
+            map.Open();
+            Assert.IsTrue(FullMapView.IsOpen);
+            map.Close();
+            map.Open();
+            Assert.AreEqual(1, calls);
+            Assert.AreSame(trip, nav.Trip);
+        }
+
         [TestCase(1920)]
         [TestCase(3840)]
         public void MapAtSecondVisit(int width)

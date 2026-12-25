@@ -176,7 +176,8 @@ namespace Game.UI.Navigation
             int index = -1;
             if (leg >= 0 && !string.IsNullOrEmpty(ids[leg]))
                 foreach (var _ in TownPassage.Visits(new ArraySegment<string>(ids, 0, leg + 1))) index++;
-            SetVisits(ids, index);
+            SetVisits(ids, index, id => !string.IsNullOrEmpty(id) && char.IsUpper(id[0])
+                ? Skins.PlaceNames.Safe(id, Skins.PlaceNames.Unknown) : Skins.PlaceCatalog.Current.Place(id));
         }
 
         void CentreVisits()
@@ -349,6 +350,7 @@ namespace Game.UI.Navigation
         public void Open()
         {
             if (m_Visible || m_Nav == null || !m_Nav.Ready) return;
+            if (m_Nav.WithoutGps) m_Nav.EnableGps?.Invoke();
             m_Previous = EventSystem.current?.currentSelectedGameObject;
             m_First = EventSystem.current?.firstSelectedGameObject;
             s_Open = this;
@@ -537,6 +539,8 @@ namespace Game.UI.Navigation
         void LateUpdate()
         {
             if (!m_Visible) return;
+            // Accepting on the board ends the pre-trip preview before the route can be shown.
+            if (m_Nav.WithoutGps) { Close(); return; }
             if (m_Board != null)
             {
                 if (SyncDispatch())
