@@ -9853,3 +9853,4 @@ codex-podlasie-produkty90-s25 — 0 kopii, 0 GB, blokada czyszczenia Library na 
 Następny krok po scaleniu: pwsh -File artifacts/codex-podlasie-produkty90-s25/audit.ps1 recheck
 
 codex-odbior-13-s25 WIP 1. fc3df31de1, 1873/1880 SHA identyczne, 7 zgodnych po CRLF. Dalej pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-odbior-13-s25/import.ps1
+codex-odbior-13-s25 14/14 import OK. Dalej pwsh scripts/build-windows.ps1 -RegionsFile Data/build_regions.etap2-trasa.json
