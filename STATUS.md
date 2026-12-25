@@ -9868,3 +9868,6 @@ Następnie $ dotnet test tools/loop-runner/Tests -c Release
 
 codex-integ-gra-s25 — zapis 04-ponowienie-kursu.
 Następnie $ dotnet test tools/loop-runner/Tests -c Release
+
+codex-integ-gra-s25 — kurs 01-powrot-po-wyplacie.
+Następnie $ dotnet test tools/loop-runner/Tests -c Release
