@@ -9,13 +9,13 @@ Kolejność ustala producent. Stan: czeka / w toku / do odbioru / gotowe. Opis s
 | 1 | Ok. 35 poprawek błędów gry i automatyczna próba dwóch kursów | silnik | testy Unity w kolejce (codex-integ-gra-s25) |
 | 2 | Zlecenie bez nazw technicznych, mapa całej trasy z A i B | interfejs, kariera | łączenie i próba w Unity (studio-integ) |
 | 3 | Menu główne: „Pierwszy kurs” albo „Kontynuuj” (wzór ETS2) | interfejs | łączenie i próba w Unity (studio-integ) |
-| 4 | Pierwszy kurs „Przejmij zestaw”: ostatnie 4–5 km `etap2-powrot`, 10–15 minut | kariera, swiat | czeka: miejsce startu |
+| 4 | Pierwszy kurs „Przejmij zestaw”: ostatnie 4–5 km `etap2-powrot`, 10–15 minut | kariera, swiat | miejsce startu wskazane, próba w rundzie 2 |
 | 5 | Jedna podpowiedź naraz, klawisz zgodny z urządzeniem | pierwsza-godzina | do odbioru w grze (studio-pierwsza-godzina) |
 | 6 | Czysty ekran jazdy: bez „Klaksonu”, GPS zwinięty na placu | interfejs | czeka |
-| 7 | Cofanie, którego można się nauczyć: obrys, „Spróbuj od nowa”, „Oddaj placowemu” | jazda, pierwsza-godzina | w toku |
+| 7 | Cofanie, którego można się nauczyć: obrys, „Spróbuj od nowa”, „Oddaj placowemu” | jazda, pierwsza-godzina | czeka na rundę 2 łączenia |
 | 8 | Finał i wypłata na jednym ekranie z następnym kursem | kariera, interfejs | łączenie i próba w Unity (studio-integ) |
 | 9 | Próba z pięcioma nowymi osobami | gracze, rezyser | czeka na 1–8 i właściciela |
-| 10 | Żywy kilometr: auta z naprzeciwka, najpierw na prostej | swiat, silnik | w toku |
+| 10 | Żywy kilometr: auta z naprzeciwka, najpierw na prostej | swiat, silnik | czeka na rundę 2 łączenia |
 | 11 | Zakład i trzy punkty orientacyjne ze wskazówkami dyspozytora | swiat | czeka |
 | 12 | Ślad naczepy z góry po cofaniu | jazda | czeka |
 | 13 | Kurs z pamięci bez GPS za premię | kariera | czeka |
