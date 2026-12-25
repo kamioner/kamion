@@ -138,6 +138,7 @@ namespace Game.Gameplay
 
         void LateUpdate()
         {
+            if (Game.UI.Skins.MainMenu.MainMenuScreen.Paused) return;
             Phase = FirstCourseGuide.Dock.None;
             if (!navigation || !truck) return;
             if (!initialized || flow != navigation.Offers?.Active || (store != null && profile != store.Active))
@@ -262,6 +263,7 @@ namespace Game.Gameplay
         // The whole course works without a mouse: the same key confirms the unload and then opens the next jobs.
         void Update()
         {
+            if (Game.UI.Skins.MainMenu.MainMenuScreen.Paused) return;
             if (openFrame >= 0 && Time.frameCount >= openFrame) ShowJobs();
             confirm ??= Confirm;
             confirmFinale ??= Finale.Confirm;

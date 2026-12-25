@@ -610,7 +610,7 @@ namespace Game.Tests
                 Assert.IsTrue(flow.TryApply(flow.DeliveryId, 1, DeliveryFlow.Event.Coupled));
             if (stage == DeliveryFlow.Stage.AtDock)
                 Assert.IsTrue(flow.TryApply(flow.DeliveryId, 2, DeliveryFlow.Event.DockReached));
-            follower.SaveNow();
+            Assert.IsTrue(follower.SaveNow());
             var profile = follower.Companies.Active;
             DeliveryFlow.Stage ReadStage()
             {
@@ -621,13 +621,20 @@ namespace Game.Tests
             }
             Assert.AreEqual(stage, ReadStage());
 
+            // A busy writer must block menu exit without poisoning the next attempt.
+            var saveLock = System.IO.Path.Combine(profile.DirectoryPath, DeliveryRecovery.FileName + ".lock");
+            using (System.IO.File.Open(saveLock, System.IO.FileMode.OpenOrCreate, System.IO.FileAccess.Write, System.IO.FileShare.None))
+                Assert.IsFalse(follower.SaveNow());
+            Assert.AreEqual(stage, ReadStage());
+            Assert.IsTrue(follower.SaveNow());
+
             // SaveNow can run between the physics crossing and the next GPS update.
             job.agreedGrosz = 20000; // WORKING_VALUE repriced catalog
             var position = truck.transform.position;
             var other = graph.Tiles[graph.IndexOf(A)];
             truck.transform.position = new Vector3((float)(other.anchorX - streamer.AnchorX), 0,
                 (float)(other.anchorY - streamer.AnchorY));
-            follower.SaveNow();
+            Assert.IsTrue(follower.SaveNow());
             truck.transform.position = position;
             Assert.AreEqual(Game.Core.SaveVersionGate.Result.Allowed,
                 profile.Recovery.Inspect(profile.Id, out var detour, out _, out var terms));
@@ -635,7 +642,7 @@ namespace Game.Tests
             Assert.IsTrue(terms.offRoute);
             Assert.AreEqual(0, terms.leg);
             Assert.AreEqual(10000, terms.grosz);
-            follower.SaveNow();
+            Assert.IsTrue(follower.SaveNow());
 
             var replacement = New("Loaded trailer").AddComponent<TrailerBody>();
             replacement.Initialize(vehicleData, CargoPreset.Cargo24t, truck.Model.MassProps.Mass);

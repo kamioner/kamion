@@ -37,6 +37,12 @@ namespace Game.UI.Skins.MainMenu
             go.SetActive(true);
             // Loading a scene releases the photo, the menu holds the only reference.
             var photo = Resources.Load<Texture2D>(BootMenu.BackgroundResource);
+            var events = EventSystem.current;
+            if (model.Pause != null && events != null)
+            {
+                screen.previousSelection = events.currentSelectedGameObject;
+                screen.previousFirst = events.firstSelectedGameObject;
+            }
             screen.view = new MainMenuView(document.rootVisualElement, model, photo);
             if (model.Pause != null) screen.Freeze();
             return screen;
@@ -52,8 +58,6 @@ namespace Game.UI.Skins.MainMenu
             UiFocus.Push(this, null, false);
             var events = EventSystem.current;
             if (events == null) return;
-            previousSelection = events.currentSelectedGameObject;
-            previousFirst = events.firstSelectedGameObject;
             events.firstSelectedGameObject = null;
             events.SetSelectedGameObject(null);
         }
@@ -75,7 +79,7 @@ namespace Game.UI.Skins.MainMenu
             var events = EventSystem.current;
             if (events == null || events.alreadySelecting) return;
             events.firstSelectedGameObject = previousFirst;
-            events.SetSelectedGameObject(previousSelection);
+            events.SetSelectedGameObject(previousSelection != null && previousSelection.activeInHierarchy ? previousSelection : null);
         }
 
         public void Back() => view.Back();

@@ -45,6 +45,7 @@ namespace Game.Gameplay
 
         void Update()
         {
+            if (Game.UI.Skins.MainMenu.MainMenuScreen.Paused) return;
             if (navigation == null) return;
             var flow = navigation.Offers?.Active;
             if (IsOpen(flow))

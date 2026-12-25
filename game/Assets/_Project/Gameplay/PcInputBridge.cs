@@ -52,7 +52,7 @@ namespace Game.Gameplay
         // Read effective paths on demand, including both keyboard pairs and player overrides.
         public IEnumerable<(string action, string keyboard, string pad)> PauseBindings()
         {
-            yield return ("Pauza", "Esc", "Start");
+            yield return ("Pauza", "Esc lub prawy przycisk myszy", "Start");
             if (OpenJobs != null) yield return ("Mapa i zlecenia", "Enter", "—");
             if (Actions == null) yield break;
             if (OpenJobs != null || Confirm != null)
@@ -145,7 +145,7 @@ namespace Game.Gameplay
 
         void Update()
         {
-            if (!m_Installed) return;
+            if (!m_Installed || Game.UI.Skins.MainMenu.MainMenuScreen.Paused) return;
             // View commands of the frame just sampled by the bootstrap's Update (it runs first, order -200).
             var v = Pad.View; var k = Keys.View;
             var kb = UnityEngine.InputSystem.Keyboard.current;

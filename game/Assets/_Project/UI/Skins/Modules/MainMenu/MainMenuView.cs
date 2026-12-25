@@ -92,6 +92,7 @@ namespace Game.UI.Skins.MainMenu
 
             tree?.RemoveFromHierarchy();
             tree = view;
+            if (covered) tree.Q("rail").style.visibility = Visibility.Hidden;
             root.Add(view);
             Refresh();
         }

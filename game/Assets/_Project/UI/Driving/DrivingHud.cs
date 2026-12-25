@@ -481,7 +481,7 @@ namespace Game.UI.Driving
             var sz = new Vector2(bw, bh);
             m_CamLabel = Button(grid, "Camera", Vector2.zero, P(0, 0), sz, 24, () => { m_Ctx.Rig?.NextMode(); RefreshLabels(); }, out _);
             m_SteerLabel = Button(grid, "SteerMode", Vector2.zero, P(1, 0), sz, 24, () => { m_Ctx.ToggleSteeringMode?.Invoke(); RefreshLabels(); }, out _);
-            Button(grid, "Menu", Vector2.zero, P(0, 1), sz, 24, () => m_Ctx.OpenMenu?.Invoke(), out _).text = "Menu";
+            Button(grid, "Menu", Vector2.zero, P(0, 1), sz, 24, () => { SetDevPanelOpen(false); m_Ctx.OpenMenu?.Invoke(); }, out _).text = "Pauza";
             Button(grid, "Settings", Vector2.zero, P(1, 1), sz, 24, () => { SetDevPanelOpen(false); m_Ctx.OpenSettings?.Invoke(); }, out _).text = "Ustawienia";
             m_TelLabel = Button(grid, "Telemetry", Vector2.zero, P(0, 2), sz, 24, () => SetTelemetryVisible(!TelemetryVisible), out _);
             m_RecLabel = Button(grid, "Record", Vector2.zero, P(1, 2), sz, 24, () => { m_Ctx.Recorder?.Toggle(); RefreshLabels(); }, out m_RecImage);

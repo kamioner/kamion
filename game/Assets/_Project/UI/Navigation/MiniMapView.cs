@@ -123,7 +123,11 @@ namespace Game.UI.Navigation
         bool m_NeedGlyphs = true;
         void OnFontRebuilt(Font f) { if (m_Canvas != null && f == m_Canvas.Font) { m_NeedGlyphs = true; m_T = float.MaxValue; } }
 
-        public void OnPointerClick(PointerEventData e) => OnOpenMap?.Invoke();
+        public void OnPointerClick(PointerEventData e)
+        {
+            if (e.button == PointerEventData.InputButton.Left && !Game.UI.Skins.MainMenu.MainMenuScreen.Paused)
+                OnOpenMap?.Invoke();
+        }
 
         float Hz => hz > 0f ? hz : QualitySettings.GetQualityLevel() <= 0 ? 15f : 30f;
 

@@ -144,9 +144,9 @@ namespace Game.UI
         void Update()
         {
             if (m_Owner == null) { Close(); return; }   // settings panel closed (Escape / back)
-            if (m_OwnsActions && m_Op == null &&
+            if (m_Op == null && !ConsumedPadStart &&
                 ((Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) ||
-                 (Gamepad.current != null && Gamepad.current.buttonEast.wasPressedThisFrame) ||
+                 (Gamepad.current != null && (Gamepad.current.buttonEast.wasPressedThisFrame || Gamepad.current.startButton.wasPressedThisFrame)) ||
                  (Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame)))
             {
                 Close();

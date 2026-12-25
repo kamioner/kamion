@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Game.Core.Navigation;
 using Game.UI.CabDisplays;
 using Game.UI.Navigation;
+using Game.UI.Skins.MainMenu;
 using Game.Vehicle.Runtime;
 using Game.World.Streaming;
 using UnityEngine;
@@ -175,6 +176,7 @@ namespace Game.Gameplay
 
         void Update()
         {
+            if (Game.UI.Skins.MainMenu.MainMenuScreen.Paused) return;
             StepChoices();
             SyncPlan(WorldStreamer.Active, nav != null ? nav.Trip : null, nav != null && nav.TripPlanning,
                 nav != null ? nav.Guidance : default, nav != null ? nav.SpeedMs : 0);
@@ -335,7 +337,36 @@ namespace Game.Gameplay
         }
 
         float m_RetrySaveAt;
-        internal System.DateTime? LastCheckpoint => m_Resume?.LastCheckpoint();
+
+        internal PauseState PauseSnapshot()
+        {
+            var flow = Offers?.Active;
+            bool delivery = flow != null && flow.Current != DeliveryFlow.Stage.Unloaded && flow.Current != DeliveryFlow.Stage.Abandoned;
+            var trip = nav != null ? nav.Trip : null;
+            var job = delivery ? m_Jobs?.Find(flow.DefinitionId) : null;
+            string label = delivery ? job?.label ?? m_CargoTrip?.Label
+                : trip?.Label ?? (nav != null && nav.HasPin ? "Punkt na mapie" : null);
+            if (label == flow?.DefinitionId || label == trip?.Id) label = null;
+            double? road = null, direct = null;
+            if (nav != null && !nav.TripPlanning && nav.Guidance.HasRoute && nav.Guidance.OnRoute &&
+                (!delivery || (trip != null && trip == m_CargoTrip && trip.Current >= 0 && !trip.Failed && trip.PlanDone)))
+                road = nav.Guidance.RemainingM;
+            // A detour or a manually chosen pin can replace the cargo route. Keep the actual delivery destination.
+            var world = WorldStreamer.Active;
+            if (job != null && world != null && vehicle != null)
+            {
+                var pos = vehicle.position;
+                double dx = job.goalX - (world.AnchorX + pos.x), dy = job.goalY - (world.AnchorY + pos.z);
+                direct = System.Math.Sqrt(dx * dx + dy * dy);
+            }
+            System.DateTime? saved = null;
+            if (delivery)
+            {
+                try { saved = m_Resume?.LastCheckpoint(); }
+                catch (System.Exception ex) { Debug.LogWarning("[NAV] checkpoint time: " + ex.Message); }
+            }
+            return new PauseState(delivery, label, road, direct, saved);
+        }
 
         // No checkpoint to write on a free drive or after a completed save.
         public bool SaveNow()
