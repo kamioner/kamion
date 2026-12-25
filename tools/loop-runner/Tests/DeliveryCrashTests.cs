@@ -2,6 +2,8 @@ using System;
 using System.IO;
 using Game.Gameplay;
 using Xunit;
+using Game.Core;
+using Gate = Game.Core.SaveVersionGate.Result;
 using Step = Game.Gameplay.DeliveryFiles.Step;
 
 public sealed class DeliveryCrashTests : IDisposable
@@ -50,5 +52,79 @@ public sealed class DeliveryCrashTests : IDisposable
         }
         Assert.Equal(DeliveryLedger.Result.AlreadyPaid, Ledger.ConfirmUnload(id, 120));
         Assert.Equal(File.ReadAllBytes(Book), File.ReadAllBytes(Book + ".bak"));
+    }
+
+    readonly Guid owner = Guid.NewGuid();
+    DeliveryRecovery Session => new(dir);
+    string FileName => Path.Combine(dir, DeliveryRecovery.FileName);
+
+    void Save(Guid id, int lane)
+    {
+        var point = new DriveCheckpoint { version = 1, tripId = id.ToString("N"),
+            regionId = "r", roadId = "job", lane = lane, nextRegionId = "" };
+        var terms = new DeliveryRecovery.Binding { profile = owner.ToString("N"), tractor = "truck",
+            trailer = "box", definition = "job", preset = "Cargo24t", grosz = 12000 };
+        Assert.Equal(Gate.Allowed, Session.AutoSave(point, new DeliveryFlow(id, "job"), terms));
+    }
+
+    [Theory]
+    [InlineData(0), InlineData(1), InlineData(2), InlineData(3), InlineData(4), InlineData(5)]
+    public void InterruptCheckpointAndRetry(int cut)
+    {
+        var id = Ledger.Accept("job", 80);
+        Save(id, 1);
+        Interrupt(FileName, (Step)cut, () => Save(id, 2));
+        Assert.Equal(Gate.Allowed, Session.Inspect(owner, out var saved, out var trip, out _));
+        Assert.Equal(id, trip.DeliveryId);
+        Assert.Equal(cut >= (int)Step.Published ? 2 : 1, saved.lane);
+        Assert.Equal(File.ReadAllBytes(FileName), File.ReadAllBytes(FileName + ".bak"));
+        Save(id, 3);
+        Assert.Equal(Gate.Allowed, Session.Restore(out var next, out _));
+        Assert.Equal(3, next.lane);
+    }
+
+    [Theory]
+    [InlineData(false, false), InlineData(false, true), InlineData(true, false), InlineData(true, true)]
+    public void RepairEvenFirstCheckpointAndRespectPayment(bool missing, bool paid)
+    {
+        var id = Ledger.Accept("job", 80);
+        Save(id, 1);
+        if (paid) Ledger.ConfirmUnload(id, 120);
+        var original = File.ReadAllBytes(FileName);
+        if (missing) File.Delete(FileName);
+        else File.WriteAllText(FileName, File.ReadAllText(FileName).Replace("Cargo24t", "Gross40t"));
+        Assert.Equal(Gate.Allowed, Session.Inspect(owner, out var point, out var trip, out var terms));
+        Assert.Equal(id, trip.DeliveryId);
+        Assert.Equal(1, point.lane);
+        Assert.Equal(12000, terms.grosz);
+        Assert.Equal(paid ? DeliveryFlow.Stage.Unloaded : DeliveryFlow.Stage.AwaitingCoupling, trip.Current);
+        Assert.Equal(original, File.ReadAllBytes(FileName));
+        Assert.Equal(original, File.ReadAllBytes(FileName + ".bak"));
+        File.Delete(FileName);
+        Save(id, 2);
+        File.WriteAllText(FileName, "{");
+        Assert.Equal(Gate.Allowed, Session.Restore(out point, out _));
+        Assert.Equal(2, point.lane);
+    }
+
+    [Fact]
+    public void NoOverwriteOfNewerVersionOrForeignOrStaleBackup()
+    {
+        var first = Ledger.Accept("job", 0);
+        Save(first, 1);
+        var future = File.ReadAllText(FileName).Replace("\"version\":1", "\"version\":2");
+        File.WriteAllText(FileName, future);
+        Assert.Equal(Gate.Future, Session.Inspect(owner, out _, out _, out _));
+        Assert.Equal(future, File.ReadAllText(FileName));
+        File.Delete(FileName);
+        Assert.Equal(Gate.Invalid, Session.Inspect(Guid.NewGuid(), out _, out _, out _));
+        Ledger.ConfirmUnload(first, 120);
+        var second = Ledger.Accept("job", 0);
+        Assert.Equal(Gate.Invalid, Session.Inspect(owner, out _, out _, out _));
+        Assert.False(File.Exists(FileName));
+        Assert.Equal(DeliveryReceipt.Status.Pending, DeliveryReceipt.Find(Ledger.Read(), second).State);
+        File.WriteAllText(FileName + ".bak", "{}");
+        Assert.Equal(Gate.Invalid, Session.Inspect(owner, out _, out _, out _));
+        Assert.False(File.Exists(FileName));
     }
 }
