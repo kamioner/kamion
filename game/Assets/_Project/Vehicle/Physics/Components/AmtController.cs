@@ -190,10 +190,9 @@ namespace Game.Vehicle.Physics
                         Gear = 0; State = AmtState.Idle; ClutchCommand = 0; _lastSelector = input.Selector;
                         _selectorRejectHold = false;
                     }
-                    else if ((_lastSelector == GearSelector.Drive && input.Selector == GearSelector.Reverse)
-                        || (_lastSelector == GearSelector.Reverse && input.Selector == GearSelector.Drive))
+                    else
                     {
-                        // Opposite direction at speed: keep the current gear and remember the refusal (B-512).
+                        // Keep every refused request latched out, including requests from Neutral (B-512).
                         _selectorRejectHold = true;
                         _rejectedSelector = input.Selector;
                     }

@@ -9946,3 +9946,6 @@ Następnie $ dotnet test tools/hud-runner/Tests -c Release
 
 codex-integ-gra-s25 — kurs 02 wspólne ponowienie GPS 01 chroni błędy konstrukcji.
 Następnie $ dotnet test tools/nav-runner/Tests
+
+codex-integ-gra-s25 — fizyka 01-luz.
+Następnie $ dotnet test tools/physics-runner/Tests -c Release
