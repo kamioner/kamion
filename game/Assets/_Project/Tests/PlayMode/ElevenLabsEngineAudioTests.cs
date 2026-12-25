@@ -22,6 +22,51 @@ namespace Game.Tests
             return lib;
         }
 
+        [TestCase(0f)]
+        [TestCase(1200f)]
+        public void ProceduralWhistle_FollowsEngineRunGainWithResidualBoost(float rpm)
+        {
+            var go = new GameObject("turbo-gate");
+            var lib = ScriptableObject.CreateInstance<VehicleAudioLibrary>();
+            lib.turboWhistleLoop = AudioClip.Create("whistle", 4800, 1, 48000, false);
+            try
+            {
+                go.SetActive(false);
+                var engine = go.AddComponent<EngineAudio>();
+                engine.Configure(lib);
+                go.SetActive(true);
+                var model = new Game.Vehicle.Physics.Engine(new Game.Vehicle.Physics.EngineDefinition
+                {
+                    // Minimal valid curves. At zero speed the stalled branch bypasses both.
+                    torqueCurveRpm = new[] { 600d, 2100d }, torqueCurveNm = new[] { 1d, 1d },
+                    dragCurveRpm = new[] { 600d, 2100d }, dragCurveNm = new[] { 0d, 0d }
+                })
+                {
+                    Omega = rpm * Game.Vehicle.Physics.MathUtil.RpmToRadS,
+                    Boost = 0.8
+                };
+                model.CheckStall();
+                if (rpm == 0f)
+                {
+                    Assert.IsTrue(model.Stalled);
+                    model.ComputeTorque(0, 0, 0.02);
+                }
+                engine.SetInput(new EngineAudioInput { Rpm = (float)model.Rpm, TurboBoost = (float)model.Boost });
+                go.SendMessage("Update");
+                var source = System.Array.Find(go.GetComponentsInChildren<AudioSource>(), s => s.clip == lib.turboWhistleLoop);
+                Assert.IsNotNull(source);
+                TestContext.WriteLine($"rpm={rpm} boost={model.Boost} volume={source.volume}");
+                if (rpm == 0f) Assert.Zero(source.volume);
+                else Assert.Greater(source.volume, 0f);
+            }
+            finally
+            {
+                Object.DestroyImmediate(go);
+                Object.DestroyImmediate(lib.turboWhistleLoop);
+                Object.DestroyImmediate(lib);
+            }
+        }
+
         [Test]
         public void Banks_CoverTheRpmLoadGrid_WithLoopsPitchedToTheGridPoint()
         {

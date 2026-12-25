@@ -514,7 +514,6 @@ namespace Game.Gameplay
             if (stage == DeliveryFlow.Stage.Unloaded || stage == DeliveryFlow.Stage.Abandoned) return;
             int cur = ws.Graph.IndexOf(nav.regionId);
             if (cur < 0) return;
-            m_CargoTrip.SetCurrent(nav.regionId);
             nav.StartTrip(m_CargoTrip, ws.Graph.Tiles[cur].anchorX, ws.Graph.Tiles[cur].anchorY, remember: false);
             ClearPlan();
         }
@@ -600,7 +599,10 @@ namespace Game.Gameplay
                 }
                 catch (System.Exception ex)
                 {
-                    if (Offers?.Active == null && (ex is System.IO.IOException || ex is System.UnauthorizedAccessException))
+                    var active = Offers?.Active;
+                    if ((active == null || active.Current == DeliveryFlow.Stage.Abandoned ||
+                         active.Current == DeliveryFlow.Stage.Unloaded) &&
+                        (ex is System.IO.IOException || ex is System.UnauthorizedAccessException))
                     {
                         nav.CargoOfferStatus = "Nie udało się zapisać kursu. Spróbuj ponownie.";
                         Debug.LogWarning($"[NAV] dispatch: {ex.Message}");

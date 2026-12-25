@@ -97,7 +97,7 @@ namespace Game.UI.Navigation
         public RouteGraph Graph => m_Graph;
         public NavMapData Map => m_Map;
         /// <summary>The planned route: the multi-tile trip's combined path when a trip is active (ADR 0302).</summary>
-        public RoutePath Path => m_Trip != null && m_Trip.Combined != null ? m_Trip.Combined : m_Path;
+        public RoutePath Path => m_Trip != null && !m_Trip.Failed && m_Trip.Combined != null ? m_Trip.Combined : m_Path;
         public NavGuidance Guidance => m_Guide;
         bool HasDrivingDestination => m_Guide.HasRoute || m_Trip != null || m_RestoreAt >= 0f;
         public bool ShowNoReturnWarning => HasPosition && !HasDrivingDestination && m_NoReturn.Visible(Time.unscaledTime);
@@ -238,6 +238,7 @@ namespace Game.UI.Navigation
                     return true;
                 }
                 SetTripPin();
+                if (m_Trip.Current >= 0 && !m_Trip.Failed && m_Trip.StepCount == 0) m_TripPlanning = true;
                 RefreshTripLimits();
                 // recomposed in the new frame (off the corridor too: the route stays drawn where it is)
                 if (m_Trip.Combined != null && (!m_Trip.Strict || !m_TripPlanning)) m_Trip.Compose(AnchorX, AnchorY);
@@ -398,9 +399,6 @@ namespace Game.UI.Navigation
         public bool SetPin(Vector2 p)
         {
             if (m_Graph == null) return false;
-            m_Work.Cancel();
-            TripNotice = null;
-            if (m_Trip != null) EndTrip(false);   // a pin from the map replaces the trip (ADR 0302)
             int any = m_Graph.Snap(p, RoutePlanner.SnapGoalM, out _, out _, out _);
             if (any >= 0 && m_Graph.EdgeNotDestination(any))   // M27 off-reach or ADR 0168 no-return zone
             {
@@ -408,20 +406,33 @@ namespace Game.UI.Navigation
                 int me = m_Graph.Snap(p, RoutePlanner.SnapGoalM, out _, out Vector2 mOn, out _, mainComponentOnly: true);
                 if (me >= 0)
                 {
-                    HasPin = true; Pin = p; PinOnRoad = mOn; PinName = m_Graph.EdgeName[me];
-                    LastStatus = PlanStatus.GoalOffReach;
-                    return true;
+                    return AcceptPin(p, mOn, m_Graph.EdgeName[me], PlanStatus.GoalOffReach);
                 }
                 int n = m_Graph.NearestMainNode(p);
                 if (n < 0) { LastStatus = PlanStatus.GoalOffRoad; return false; }
-                HasPin = true; Pin = p; PinOnRoad = m_Graph.NodePos[n]; PinName = m_Graph.MainNameAt(n);
-                LastStatus = PlanStatus.GoalOffReach;
-                return true;
+                return AcceptPin(p, m_Graph.NodePos[n], m_Graph.MainNameAt(n), PlanStatus.GoalOffReach);
             }
             int e = m_Graph.Snap(p, RoutePlanner.SnapGoalM, out _, out Vector2 on, out _, mainComponentOnly: true);
             if (e < 0) { LastStatus = PlanStatus.GoalOffRoad; return false; }
-            HasPin = true; Pin = p; PinOnRoad = on; PinName = m_Graph.EdgeName[e];
-            LastStatus = PlanStatus.Ok;
+            return AcceptPin(p, on, m_Graph.EdgeName[e], PlanStatus.Ok);
+        }
+
+        bool AcceptPin(Vector2 pin, Vector2 onRoad, ushort name, PlanStatus status)
+        {
+            m_Work.Cancel();
+            TripNotice = null;
+            if (m_Trip != null) EndTrip(false);   // a pin from the map replaces the trip (ADR 0302)
+            if (m_Path != null && m_Path.HasRoute && PinOnRoad != onRoad)
+            {
+                m_Path.Clear();
+                m_Tracker.Reset();
+                m_Guide = default;
+                m_Guide.Next = m_Guide.Then = -1;
+                m_Restr = default;
+                m_ScoutT = 0f;
+            }
+            HasPin = true; Pin = pin; PinOnRoad = onRoad; PinName = name;
+            LastStatus = status;
             return true;
         }
 
@@ -504,7 +515,11 @@ namespace Game.UI.Navigation
             m_RestoreAt = -1f;
             m_Path?.Clear();
             trip.SetCurrent(regionId);
-            if (!trip.Failed && !trip.Truck.SameAs(Truck)) trip.ReplanRemaining(Truck);
+            // A failed reroute invalidates the current leg but leaves the planning cursor at the end.
+            // Retrying a failed restore is safe after StepPlan ran, never after a constructor validation error.
+            bool retry = trip.Strict && trip.Current >= 0 && trip.StepCount > 0 &&
+                (trip.Failed || (trip.PlanDone && !trip.Legs[trip.Current].Planned));
+            if (retry || (!trip.Failed && !trip.Truck.SameAs(Truck))) trip.ReplanRemaining(Truck);
             SetTripPin();
             m_TripPlanning = !trip.Failed;
             if (trip.Strict && trip.Failed)
@@ -523,7 +538,7 @@ namespace Game.UI.Navigation
             HasPin = true;
             Pin = PinOnRoad = m_Trip.GoalIn(AnchorX, AnchorY);
             PinName = m_Trip.LabelName;
-            LastStatus = PlanStatus.Ok;
+            LastStatus = m_Trip.Failed ? PlanStatus.NoPath : PlanStatus.Ok;
         }
 
         public TruckLimits CurrentTruckLimits()
@@ -550,11 +565,14 @@ namespace Game.UI.Navigation
 
         void InterruptCargo(string reason)
         {
+            // Only a failed snap on the truck's own leg describes the vehicle's position.
+            bool offRoad = reason == NavText.CargoNoLegalRoute && m_Trip != null && m_Trip.Current >= 0 &&
+                !m_Trip.Legs[m_Trip.Current].Planned && m_Trip.Legs[m_Trip.Current].Status == PlanStatus.StartOffRoad;
             EndTrip(false);
             m_Restr = default;
             m_ScoutT = 0f;
-            LastStatus = PlanStatus.NoPath;
-            TripNotice = reason;
+            LastStatus = offRoad ? PlanStatus.StartOffRoad : PlanStatus.NoPath;
+            TripNotice = offRoad ? NavText.StartOffRoad : reason;
         }
 
         bool RefreshTripLimits()
@@ -582,6 +600,14 @@ namespace Game.UI.Navigation
         void StepTrip()
         {
             var t = m_Trip;
+            // A fresh trip has no entry portal for leg zero. The truck position is local to its own tile.
+            if (t.StepCount == 0 && t.Current < 0)
+            {
+                m_TripPlanning = false;
+                if (t.Strict) InterruptCargo(NavText.CargoOffCorridor);
+                else LastStatus = PlanStatus.NoPath;
+                return;
+            }
             int before = t.PlannedCount;
             bool done = t.StepPlan(Position, HasPosition ? HeadingDeg : float.NaN);
             int after = t.PlannedCount;
@@ -591,7 +617,8 @@ namespace Game.UI.Navigation
                 LastStatus = PlanStatus.NoPath;
                 Debug.LogWarning($"[NAV] trip {t.Id} planning failed: {t.FailReason}");
                 if (t.Strict) { InterruptCargo(NavText.CargoNoLegalRoute); return; }
-                if (after > 0) t.Compose(AnchorX, AnchorY);
+                // The end of a partial corridor is not a destination.
+                t.Combined?.Clear();
                 return;
             }
             if ((!t.Strict && before == 0 && after > 0) || done)
@@ -640,9 +667,9 @@ namespace Game.UI.Navigation
         void FinishReroute(NavTrip.Leg leg)
         {
             LastPlanMs = m_Work.WorkMs;
-            LastRerouteTime = Time.unscaledTime;
             RerouteCount++;
             LastStatus = m_Work.Status;
+            LastRerouteTime = LastStatus == PlanStatus.Ok ? Time.unscaledTime : -100f;
             if (leg != null)
             {
                 if (LastStatus == PlanStatus.AlreadyThere)

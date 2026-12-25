@@ -27,6 +27,29 @@ namespace Game.Tests
                     .Invoke(null, new[] { device });
         }
 
+        [Test]
+        public void LookHasOnlyAPadRow()
+        {
+            var owner = new GameObject("Look");
+            using var actions = new DrivingActions();
+            var panel = InputBindingsPanel.Create(owner.transform, actions, InputBindingsStore.Defaults(null),
+                null, null, null);
+            try
+            {
+                const string row = "Viewport/Content/Row Rozglądanie/Binding";
+                panel.PanelRect.Find("Pad").GetComponent<Button>().onClick.Invoke();
+                Assert.IsNotNull(panel.PanelRect.Find(row));
+                panel.PanelRect.Find("Klawiatura").GetComponent<Button>().onClick.Invoke();
+                Assert.IsNotNull(panel.PanelRect.Find("Viewport/Content/Row Klakson/Binding"));
+                Assert.IsNull(panel.PanelRect.Find(row), "Klawiatura nie obsługuje akcji Vector2");
+            }
+            finally
+            {
+                panel.Close();
+                UnityEngine.Object.Destroy(owner);
+            }
+        }
+
         static void Queue(object device, bool pad, string button)
         {
             var type = InputType(pad ? "LowLevel.GamepadState" : "LowLevel.KeyboardState");
@@ -50,6 +73,36 @@ namespace Game.Tests
 
         [UnityTest] public IEnumerator KeyboardCancelAndRetry() => Check(false);
         [UnityTest] public IEnumerator GamepadAfterKeyboardCancelAndRetry() => Check(true);
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void SwitchDeviceCancelsHiddenBinding(bool startOnPad)
+        {
+            var owner = new GameObject("Switch device");
+            using var actions = new DrivingActions();
+            actions.Enable();
+            int saves = 0;
+            var panel = InputBindingsPanel.Create(owner.transform, actions, InputBindingsStore.Defaults(null),
+                null, () => saves++, null);
+            try
+            {
+                void Select(bool pad) => panel.PanelRect.Find(pad ? "Pad" : "Klawiatura").GetComponent<Button>().onClick.Invoke();
+                Select(startOnPad);
+                panel.PanelRect.Find("Viewport/Content/Row Klakson/Binding").GetComponent<Button>().onClick.Invoke();
+                var op = typeof(InputBindingsPanel).GetField("m_Op",
+                    System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+                Assert.IsNotNull(op.GetValue(panel));
+                Select(!startOnPad);
+                Assert.IsNull(op.GetValue(panel), "Operacja z poprzedniej karty nadal nasłuchuje");
+                StringAssert.DoesNotContain("anuluj", panel.PanelRect.Find("Status").GetComponent<Text>().text);
+                Assert.AreEqual(0, saves);
+            }
+            finally
+            {
+                panel.Close();
+                UnityEngine.Object.Destroy(owner);
+            }
+        }
 
         static IEnumerator Check(bool pad)
         {

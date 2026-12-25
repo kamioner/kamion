@@ -119,6 +119,36 @@ namespace Game.Tests
             Physics.SyncTransforms();
         }
 
+        [TestCase(true)]
+        [TestCase(false)]
+        public void PaidDeliveryDoesNotBlockTheReturnOffer(bool followDelivery)
+        {
+            const string region = "dw678-06", outbound = "etap2-tam", back = "etap2-powrot";
+            var nav = NavigationService.Install(yard, truck.transform, null, yard.transform, region);
+            follower.nav = nav;
+            var key = trailer.GetEntityId().ToString();
+            offers.Begin(key);
+            Assert.IsTrue(offers.TryConfirm(outbound, key, "Cargo24t"));
+            gate.Observe(offers);
+            Assert.IsTrue(adapter.TryLoad(offers));
+            // WORKING_VALUE: last leg only, with an optional unrelated GPS destination.
+            var data = new NavTripData { id = followDelivery ? outbound : "tour", label = "GPS",
+                tiles = new[] { region }, goalTile = region, goalX = 1975 };
+            var trip = new NavTrip(data, _ => (true, 0d, 0d), strict: followDelivery);
+            nav.StartTrip(trip, 0, 0, remember: false);
+            var ramp = new RampSettlement(ledger, follower, truck, "A", "client", 251m);
+            Assert.IsTrue(ramp.Confirm("A", dock, Box, 0, 211).HasValue);
+            Assert.AreEqual(Opening + 251m, ledger.Read().Balance);
+            Assert.AreEqual(DeliveryFlow.Stage.Unloaded, offers.Active.Current);
+            var board = new DispatchModel();
+            var ids = new[] { "tour", back };
+            board.Sync(ids, ids, nav.Trip?.Id, null, _ => { });
+            board.Select(back);
+            Assert.IsTrue(board.CanConfirm, board.Status);
+            if (followDelivery) Assert.IsNull(nav.Trip);
+            else Assert.AreSame(trip, nav.Trip);
+        }
+
         [Test]
         public void DispatchToGpsToRampAndDurableReceipt()
         {

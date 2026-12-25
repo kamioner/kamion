@@ -20,6 +20,35 @@ namespace Game.Tests.EditMode
         public void Cleanup() => Directory.Delete(root, true);
 
         [Test]
+        public void InterruptedBootstrapDoesNotGuessAnExistingCompany()
+        {
+            var store = Open();
+            var existing = store.Create("A");
+            string folder = Path.Combine(root, "companies");
+            File.Delete(Path.Combine(folder, "active.txt"));
+            File.WriteAllText(Path.Combine(folder, "bootstrap.id"), "ab");
+            Assert.Throws<InvalidDataException>(() => Open().ResolveForDispatch());
+            Assert.AreEqual(existing.Id, Open().Profiles().Single().Id);
+            Assert.IsFalse(File.Exists(Path.Combine(folder, "active.txt")));
+        }
+
+        [TestCase("")]
+        [TestCase("01234567")]
+        public void InterruptedBootstrapBeforeCompanyFolderCanRetry(string fragment)
+        {
+            var store = Open();
+            string folder = Path.Combine(root, "companies");
+            File.WriteAllText(Path.Combine(folder, "bootstrap.id"), fragment);
+            var id = store.ResolveForDispatch().Id;
+            var reopened = Open();
+            Assert.AreNotEqual(Guid.Empty, id);
+            Assert.AreEqual(id, reopened.Active.Id);
+            Assert.AreEqual(id, reopened.Profiles().Single().Id);
+            Assert.IsFalse(File.Exists(Path.Combine(folder, "bootstrap.id")));
+        }
+
+        [Test]
+
         public void DoubleClickAndRestartKeepOneIdAndLockSelectionUntilPaid()
         {
             var store = Open();
@@ -79,6 +108,40 @@ namespace Game.Tests.EditMode
             var path = Path.Combine(root, "deliveries.bin");
             File.Copy(sample, path);
             CheckMigration(path, false, 132);
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void PaidOnlyMigrationProtectsBalanceBeforeFirstNewJob(bool missing)
+        {
+            string legacy = Path.Combine(root, "deliveries.bin");
+            var id = Guid.NewGuid();
+            using (var w = new BinaryWriter(File.Create(legacy)))
+            {
+                w.Write(1);
+                w.Write(5m);
+                w.Write(1);
+                w.Write(id.ToByteArray());
+                w.Write("job");
+                w.Write(true);
+                w.Write(12m);
+            }
+            var original = File.ReadAllBytes(legacy);
+            var company = Open().ResolveForDispatch();
+            Assert.AreEqual(17m, company.Balance);
+            var path = Path.Combine(company.DirectoryPath, "deliveries.bin");
+            if (missing) File.Delete(path);
+            else
+            {
+                var bytes = File.ReadAllBytes(path);
+                bytes[sizeof(int)] ^= 1; // Low bit of the opening balance, after the version.
+                File.WriteAllBytes(path, bytes);
+            }
+            var reopened = Open().Active;
+            Assert.AreEqual(17m, reopened.Balance);
+            Assert.AreEqual(12m, DeliveryReceipt.Find(reopened.ReadDeliveries(), id).Payment);
+            CollectionAssert.AreEqual(original, File.ReadAllBytes(
+                Path.Combine(company.DirectoryPath, "deliveries.v1.original")));
         }
 
         void CheckMigration(string path, bool paid, int count)

@@ -75,7 +75,7 @@ namespace Game.UI.Skins.M03
             var map = (Pad ? Actions.Gamepad : Actions.Keyboard).Map;
             foreach (var def in DrivingActionCatalog.All)
             {
-                if (!def.Visible) continue;
+                if (!def.VisibleOn(Pad)) continue;
                 var candidate = map.FindAction(def.Name);
                 if (candidate == null) continue;
                 for (int i = 0; i < candidate.bindings.Count; i++)

@@ -213,6 +213,7 @@ namespace Game.UI.Navigation
         /// <summary>Start / goal points of a leg are moved this far into the tile across the seam (both graphs end in the
         /// same boundary node there; inside the tile the snap is unambiguous). WORKING_VALUE.</summary>
         public const float SeamInsetM = 3f;
+        internal const float ShortInsetM = 0.2f; // WORKING_VALUE: fallback for a junction close to the seam
 
         public sealed class Leg
         {
@@ -466,14 +467,13 @@ namespace Game.UI.Navigation
             // retry along the same surveyed portal vector with a shorter inset; PortalDirection and SameCut still enforce the exact cut.
             if (Strict && leg.Status == PlanStatus.NoPath && !last)
             {
-                const float shortInsetM = 0.2f;
                 Vector2 exitDir = (leg.ExitPortal - leg.Exit).normalized;
-                Vector2 shortExit = exitDir != Vector2.zero ? leg.ExitPortal - exitDir * shortInsetM : leg.Exit;
+                Vector2 shortExit = exitDir != Vector2.zero ? leg.ExitPortal - exitDir * ShortInsetM : leg.Exit;
                 Vector2 shortStart = start;
                 if (!fromTruck)
                 {
                     Vector2 entryDir = (leg.Entry - leg.EntryPortal).normalized;
-                    if (entryDir != Vector2.zero) shortStart = leg.EntryPortal + entryDir * shortInsetM;
+                    if (entryDir != Vector2.zero) shortStart = leg.EntryPortal + entryDir * ShortInsetM;
                 }
                 leg.Status = leg.Planner.Plan(shortStart, hd, shortExit, leg.Path,
                     Strict && !fromTruck ? leg.EntryPortal : (Vector2?)null,

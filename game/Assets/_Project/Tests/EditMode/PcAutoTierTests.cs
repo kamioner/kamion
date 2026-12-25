@@ -40,6 +40,24 @@ namespace Game.Tests
             Assert.AreEqual(expected, method.Invoke(null, new object[] { forced, previous, pending }));
         }
 
+        [TestCase(true, false, 60, false)]
+        [TestCase(true, false, 144, true)]
+        [TestCase(true, true, 60, true)]
+        [TestCase(false, false, 60, true)]
+        public void ChangeVolumePreservesLaunchFpsUnlessPacingChanges(bool forced, bool vsync, int cap, bool apply)
+        {
+            var previous = PcSettingsData.Defaults();
+            var pending = previous.Clone();
+            pending.volumes.master = 0.25f;
+            pending.vsync = vsync;
+            pending.fpsCap = cap;
+            var runtime = System.Type.GetType("Game.UI.Settings.PcSettingsRuntime, Game.UI", true);
+            var method = runtime.GetMethod("ShouldApplyPacingOnCommit",
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+            Assert.NotNull(method);
+            Assert.AreEqual(apply, method.Invoke(null, new object[] { forced, previous, pending }));
+        }
+
         [SetUp]
         public void SetUp()
         {

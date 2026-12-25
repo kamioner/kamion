@@ -6,7 +6,7 @@ Kolejność ustala producent. Stan: czeka / w toku / do odbioru / gotowe. Opis s
 
 | # | Zadanie | Dział | Stan |
 |---|---|---|---|
-| 1 | Ok. 35 poprawek błędów gry i automatyczna próba dwóch kursów | silnik | testy Unity w kolejce (codex-integ-gra-s25) |
+| 1 | Ok. 35 poprawek błędów gry i automatyczna próba dwóch kursów | silnik | gotowe, w main (26.12); próba dwóch kursów w studio-integ |
 | 2 | Zlecenie bez nazw technicznych, mapa całej trasy z A i B | interfejs, kariera | łączenie i próba w Unity (studio-integ) |
 | 3 | Menu główne: „Pierwszy kurs” albo „Kontynuuj” (wzór ETS2) | interfejs | łączenie i próba w Unity (studio-integ) |
 | 4 | Pierwszy kurs „Przejmij zestaw”: ostatnie 4–5 km `etap2-powrot`, 10–15 minut | kariera, swiat | miejsce startu wskazane, próba w rundzie 2 |

@@ -17,6 +17,9 @@ namespace Game.Controls
         /// <summary>false = reserved name, no consumer yet (not shown on the settings screen).</summary>
         public readonly bool Visible;
 
+        // A single key cannot supply the stick vector read by GamepadDriverInput.
+        public bool VisibleOn(bool gamepad) => Visible && (gamepad || Kind != DrivingActionKind.Stick);
+
         public DrivingActionDef(string name, DrivingActionKind kind, string labelPl, string[] keyboard, string[] gamepad, bool visible = true)
         {
             Name = name; Kind = kind; LabelPl = labelPl; Keyboard = keyboard ?? new string[0]; Gamepad = gamepad ?? new string[0]; Visible = visible;

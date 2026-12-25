@@ -91,9 +91,20 @@ namespace Game.Gameplay
                 if (migrate) DeliveryLedger.ReadFile(legacy);
 
                 // Publish the selection only after the ledger is ready. A retry uses the same folder.
-                if (!File.Exists(journal))
-                    File.WriteAllText(journal, Guid.NewGuid().ToString("N"));
-                var id = Guid.ParseExact(File.ReadAllText(journal), "N");
+                bool hasJournal = File.Exists(journal);
+                Guid id;
+                if (!hasJournal || !Guid.TryParseExact(File.ReadAllText(journal), "N", out id) || id == Guid.Empty)
+                {
+                    // A previous write may have stopped before publishing a complete ID.
+                    // Never guess ownership of an existing company or orphaned backup.
+                    if (folders.Length != 0 || (!migrate && File.Exists(legacy + ".bak")))
+                        throw new InvalidDataException("Invalid bootstrap journal.");
+                    id = Guid.NewGuid();
+                    string temp = journal + ".tmp";
+                    File.WriteAllText(temp, id.ToString("N"));
+                    if (hasJournal) File.Replace(temp, journal, null);
+                    else File.Move(temp, journal);
+                }
                 var directory = Folder(id);
                 foreach (var existing in folders)
                     if (existing != directory) throw new InvalidDataException("Unexpected company.");
@@ -109,7 +120,7 @@ namespace Game.Gameplay
                     if (keep)
                     {
                         File.Copy(source, Path.Combine(directory, "deliveries.bin"), true);
-                        Open(id).Ledger.AbandonPending();
+                        Open(id).Ledger.AbandonPending(migratingV1: true);
                     }
                 }
                 var result = SwitchTo(id);
@@ -138,8 +149,15 @@ namespace Game.Gameplay
                     return false;
                 result = profile.Ledger.Abandon(deliveryId);
                 if (result != DeliveryLedger.Result.Abandoned) return false;
+                // Abandon is durable. A stale marker is rechecked by EnsureCanChange
+                // and overwritten by TryDispatch. Cleanup must not strand the live manifest.
                 var marker = DispatchMarker(profile);
-                if (File.Exists(marker) && !HasPending(profile)) File.Delete(marker);
+                try
+                {
+                    if (File.Exists(marker) && !HasPending(profile)) File.Delete(marker);
+                }
+                catch (IOException) { }
+                catch (UnauthorizedAccessException) { }
                 return true;
             }
 

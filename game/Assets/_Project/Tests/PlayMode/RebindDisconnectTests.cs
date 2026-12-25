@@ -125,6 +125,46 @@ namespace Game.Tests
         }
 
         [Test]
+        public void DeniedBindingWriteReportsFailureAndRetrySaves()
+        {
+            var store = InputBindingsStore.Defaults(null);
+            var path = System.IO.Path.Combine(System.IO.Path.GetTempPath(), Guid.NewGuid().ToString("N") + ".json");
+            var tmp = path + ".tmp";
+            string Status() => (string)typeof(InputBindingsPanel).GetField("m_Status", Private).GetValue(panel);
+            void Assign()
+            {
+                Open(true);
+                typeof(InputBindingsPanel).GetField("m_Save", Private).SetValue(panel,
+                    (Action)(() => actions.SaveTo(store, path)));
+                var op = Operation;
+                var south = first.GetType().GetProperty("buttonSouth").GetValue(first);
+                op.GetType().GetMethod("AddCandidate").Invoke(op, new object[] { south, 1f, 1f });
+                op.GetType().GetMethod("Complete").Invoke(op, null);
+            }
+            try
+            {
+                actions.SetOverride(DrivingActionCatalog.GamepadMap, DrivingActionCatalog.ParkingBrake, 0, "<Gamepad>/buttonWest");
+                actions.SaveTo(store, path);
+                string before = System.IO.File.ReadAllText(path);
+                System.IO.Directory.CreateDirectory(tmp);
+                Assign();
+                Assert.AreEqual(before, System.IO.File.ReadAllText(path));
+                StringAssert.Contains("Nie zapisano", Status());
+                panel.Close();
+                System.IO.Directory.Delete(tmp);
+                Assign();
+                Assert.AreEqual("Zapisano.", Status());
+                Assert.AreEqual(actions.SaveOverrides(), InputBindingsStore.LoadFromFile(path, null).OverridesJson);
+            }
+            finally
+            {
+                if (System.IO.Directory.Exists(tmp)) System.IO.Directory.Delete(tmp);
+                System.IO.File.Delete(tmp);
+                System.IO.File.Delete(path);
+            }
+        }
+
+        [Test]
         public void Keyboard_PadRemovalKeepsListening_CloseRestoresMap()
         {
             Open(false);

@@ -136,6 +136,15 @@ namespace Game.Tests
         }
 
         [Test]
+        public void ReverseHintRejectsWrongWayTrailerAfterSetup()
+        {
+            const double yaw = -2.47; // dw669-palety
+            Assert.AreEqual(NavText.ReverseTrailer, DeliveryDockAdapter.ReverseCorrection(yaw + System.Math.PI, yaw));
+            Assert.AreEqual(NavText.BackToDock, DeliveryDockAdapter.ReverseCorrection(yaw, yaw));
+            Assert.AreEqual(NavText.BackToDock, DeliveryDockAdapter.ReverseCorrection(yaw + 2 * System.Math.PI, yaw));
+        }
+
+        [Test]
         public void DockTargets()
         {
             var trips = JsonUtility.FromJson<NavTripsData>(Resources.Load<TextAsset>("Nav/cargo_trips.authored").text);
@@ -420,6 +429,64 @@ namespace Game.Tests
             Assert.IsTrue(trip.PlanDone);
         }
 
+        // WORKING_VALUE job and price. Force an I/O failure after publishing the first ledger.
+        [Test]
+        public void RetryAfterBackupPublicationFailure()
+        {
+            const string region = "tykocin";
+            var graph = Graph();
+            int current = graph.IndexOf(region);
+            var tile = graph.Tiles[current];
+            var root = New("Start region").AddComponent<WorldRegionRoot>();
+            root.regionId = region;
+            root.anchorX = tile.anchorX;
+            root.anchorY = tile.anchorY;
+            var streamer = New("Streamer").AddComponent<WorldStreamer>();
+            streamer.source = new BuildTileSource(path => path.Contains(A));
+            streamer.Init(graph, current, root);
+            var truck = New("Tractor").AddComponent<VehicleBody>();
+            var data = VehicleDataAsset.LoadDefault();
+            truck.Initialize(data);
+            var trailer = New("Trailer").AddComponent<TrailerBody>();
+            trailer.Initialize(data, CargoPreset.Empty, truck.Model.MassProps.Mass);
+            truck.ConnectTrailer(trailer, true);
+            var dir = System.IO.Directory.CreateDirectory(System.IO.Path.Combine(
+                System.IO.Path.GetTempPath(), System.Guid.NewGuid().ToString("N")));
+            try
+            {
+                var store = new CompanyProfile.Store(dir.FullName, EconomySettings.Load(
+                    System.IO.Path.Combine(dir.FullName, "economy.json")));
+                var type = typeof(NavStreamFollower).Assembly.GetType("Game.Gameplay.DeliveryResumeAdapter", true);
+                var adapter = System.Activator.CreateInstance(type, store, truck);
+                var offers = (OfferAcceptance)type.GetProperty("Offers").GetValue(adapter);
+                var profile = store.Active;
+                bool Confirm() => (bool)type.GetMethod("Confirm").Invoke(adapter,
+                    new object[] { streamer, "job", "Cargo24t", 123, region });
+                offers.Begin(trailer.GetEntityId().ToString());
+                var blocked = System.IO.Directory.CreateDirectory(
+                    System.IO.Path.Combine(profile.DirectoryPath, "deliveries.bin.bak"));
+                var error = Assert.Throws<TargetInvocationException>(() => Confirm());
+                Assert.IsTrue(error.InnerException is System.IO.IOException ||
+                    error.InnerException is System.UnauthorizedAccessException);
+                Assert.IsNull(offers.Active);
+                var first = profile.ReadDeliveries().Deliveries.Single();
+                Assert.IsFalse(first.IsAbandoned);
+                blocked.Delete();
+
+                Assert.IsTrue(Confirm());
+                var entries = profile.ReadDeliveries().Deliveries;
+                Assert.AreEqual(2, entries.Count);
+                Assert.AreEqual(first.Id, entries[0].Id);
+                Assert.IsTrue(entries[0].IsAbandoned);
+                Assert.AreEqual(Game.Core.SaveVersionGate.Result.Allowed,
+                    profile.Recovery.Inspect(profile.Id, out _, out var flow, out _));
+                Assert.AreEqual(entries[1].Id, flow.DeliveryId);
+                Assert.AreEqual(offers.Active.DeliveryId, flow.DeliveryId);
+                Assert.AreEqual(0m, profile.Balance);
+            }
+            finally { dir.Delete(true); }
+        }
+
         [UnityTest]
         public IEnumerator CargoMapUsesTheStartTileAndRechecksPickupOnSelection(
             [Values(DeliveryFlow.Stage.AwaitingCoupling, DeliveryFlow.Stage.Driving, DeliveryFlow.Stage.AtDock)]
@@ -523,6 +590,19 @@ namespace Game.Tests
             var ordinary = NavTripsData.LoadDefault().trips.Select(t => t.id).ToArray();
             full.Close();
 
+            // WORKING_VALUE: simulate a temporary start far from every road, then return to pickup.
+            var interrupted = nav.Trip;
+            interrupted.ReplanRemaining(nav.CurrentTruckLimits());
+            interrupted.StepPlan(new Vector2(100000f, 100000f), heading);
+            Assert.IsTrue(interrupted.Failed);
+            Assert.AreEqual(PlanStatus.StartOffRoad, interrupted.Legs[interrupted.Current].Status);
+            nav.EndTrip(false);
+            nav.SetPoseForTest(pickup, heading, 0f);
+            nav.RestoreCargoRoute();
+            Assert.AreSame(interrupted, nav.Trip);
+            nav.StepTripForTest();
+            Assert.IsTrue(nav.Path.HasRoute);
+
             var flow = follower.Offers.Active;
             if (stage != DeliveryFlow.Stage.AwaitingCoupling)
                 Assert.IsTrue(flow.TryApply(flow.DeliveryId, 1, DeliveryFlow.Event.Coupled));
@@ -568,8 +648,14 @@ namespace Game.Tests
             // Removing an offer does not cancel the active trip. Clear it before cycling.
             Assert.AreEqual(offerId, nav.Trip.Id);
             var balance = profile.Ledger.Read().Balance;
-            nav.AbandonCargo();
+            // A reader may prohibit deletion of the marker after the journal has committed.
+            var marker = System.IO.Path.Combine(profile.DirectoryPath, "dispatch.active");
+            using (var reader = System.IO.File.OpenRead(marker))
+                nav.AbandonCargo();
             Assert.AreEqual(DeliveryFlow.Stage.Abandoned, ReadStage());
+            Assert.AreEqual(DeliveryFlow.Stage.Abandoned, flow.Current);
+            Assert.IsNull(follower.Offers.TrailerId);
+            Assert.IsNull(nav.ActiveCargoId);
             Assert.AreEqual(balance, profile.Ledger.Read().Balance);
             Assert.AreEqual(DeliveryFlow.Stage.Abandoned, follower.Offers.Active.Current);
             Assert.IsNull(nav.Trip);
@@ -593,6 +679,17 @@ namespace Game.Tests
             yield return null;
             CollectionAssert.AreEqual(ordinary.Concat(new[] { offerId }), nav.TripIds);
             Assert.AreEqual(NavText.CargoReady, OfferText());
+
+            // A closed flow still occupies Offers.Active. Retry the same offer after a short lock.
+            var dispatchLock = System.IO.Path.Combine(profile.DirectoryPath, "dispatch.lock");
+            using (var held = System.IO.File.Open(dispatchLock, System.IO.FileMode.OpenOrCreate,
+                       System.IO.FileAccess.Write, System.IO.FileShare.None))
+                nav.RequestTrip(offerId);
+            Assert.AreSame(flow, follower.Offers.Active);
+            Assert.AreEqual(DeliveryFlow.Stage.Abandoned, flow.Current);
+            nav.RequestTrip(offerId);
+            Assert.AreNotEqual(flow.DeliveryId, follower.Offers.Active.DeliveryId);
+            Assert.AreEqual(offerId, nav.Trip.Id);
             full.Close();
         }
 
@@ -617,6 +714,25 @@ namespace Game.Tests
             Road(new Vector2(0, y), new Vector2(50, y), new Vector2(100, y),
                 (byte)(RouteGraph.FlagOneway | first), (byte)(RouteGraph.FlagOneway | second));
 
+        [Test]
+        public void RejectedMapTapPreservesCargoGuidance()
+        {
+            var nav = Setup(Graph(), out _, out _, out _, out _);
+            var first = Eastbound();
+            nav.SetGraphForTest(first);
+            nav.SetPoseForTest(new Vector2(25, 0), 90, 0);
+            var cargo = SyntheticCargo(first, Eastbound());
+            nav.StartTrip(cargo, 0, 0, remember: false);
+            nav.StepTripForTest();
+            Assert.IsTrue(nav.Path.HasRoute);
+            Assert.IsFalse(nav.SetPin(new Vector2(75, 200)));
+            Assert.AreEqual(PlanStatus.GoalOffRoad, nav.LastStatus);
+            Assert.AreSame(cargo, nav.Trip);
+            Assert.IsTrue(nav.HasPin && nav.Path.HasRoute);
+            Assert.IsTrue(nav.SetPin(new Vector2(75, 0)));
+            Assert.IsNull(nav.Trip);
+        }
+
         static NavTrip SyntheticCargo(RouteGraph first, RouteGraph second)
         {
             var offer = new NavTripData
@@ -629,6 +745,36 @@ namespace Game.Tests
             trip.Legs[1].Graph = second;
             trip.SetCurrent(A);
             return trip;
+        }
+
+        [Test]
+        public void MissingSecondGraphDoesNotTurnTheSeamIntoTheDestination()
+        {
+            // WORKING_VALUE: synthetic tile coordinates in metres and heading in degrees.
+            var nav = New("MissingGraph").AddComponent<NavigationService>();
+            nav.regionId = A;
+            var first = Eastbound();
+            nav.SetGraphForTest(first);
+            nav.SetPoseForTest(new Vector2(25, 0), 90, 0);
+            const string missing = "gps-test-no-such-graph";
+            var data = new NavTripData {
+                id = "missing", tiles = new[] { A, missing }, goalTile = missing, goalX = 175,
+                joins = new[] { new NavTripJoin { from = A, to = missing, side = "E", x = 100 } }
+            };
+            var trip = new NavTrip(data, id => (true, id == A ? 0d : 100d, 0d));
+            trip.Legs[0].Graph = first;
+            nav.StartTrip(trip, 0, 0, remember: false);
+            nav.StepTripForTest(1);
+            Assert.IsTrue(nav.TripPlanning);
+            nav.StepTripForTest();
+            Assert.IsTrue(trip.Failed, trip.FailReason);
+            Assert.IsNull(trip.Legs[1].Graph);
+            Assert.AreEqual(PlanStatus.NoPath, nav.LastStatus);
+            nav.SetPoseForTest(new Vector2(97, 0), 90, 0);
+            nav.SendMessage("Update");
+            Assert.IsFalse(nav.Guidance.Arrived, $"pin={nav.Pin}, truck={nav.Position}, remaining={nav.Guidance.RemainingM}");
+            Assert.IsFalse(nav.Guidance.HasRoute);
+            Assert.IsFalse(nav.Path.HasRoute);
         }
 
         [Test]
@@ -669,6 +815,53 @@ namespace Game.Tests
         }
 
         [Test]
+        public void RestoreAfterOffRoadReplansTheInterruptedLeg()
+        {
+            // WORKING_VALUE: synthetic tile coordinates in metres and heading in degrees.
+            var nav = New("Restore").AddComponent<NavigationService>();
+            nav.regionId = A;
+            var first = Eastbound();
+            nav.SetGraphForTest(first);
+            nav.SetPoseForTest(new Vector2(25, 0), 90, 0);
+            var trip = SyntheticCargo(first, Eastbound());
+            nav.StartTrip(trip, 0, 0, remember: false);
+            nav.StepTripForTest();
+            Assert.IsTrue(nav.Guidance.HasRoute, trip.FailReason);
+            var off = new Vector2(40, 90);
+            nav.SetPoseForTest(off, 90, 0);
+            nav.StepForTest(off, 90, 0, RouteTracker.RerouteHoldS);
+            nav.SendMessage("Update"); // enqueue the reroute
+            nav.SendMessage("Update"); // complete the small search
+            Assert.AreEqual(1, nav.RerouteCount);
+            Assert.IsNull(nav.Trip);
+            Assert.AreEqual(PlanStatus.StartOffRoad, trip.Legs[0].Status);
+
+            nav.SetPoseForTest(new Vector2(40, 0), 90, 0);
+            // Same instance and tile as NavStreamFollower.RestoreCargoRoute.
+            trip.SetCurrent(nav.regionId);
+            nav.StartTrip(trip, 0, 0, remember: false);
+            nav.StepTripForTest();
+            Assert.AreSame(trip, nav.Trip);
+            Assert.IsTrue(nav.Guidance.HasRoute, $"planned={trip.PlannedCount}, done={trip.PlanDone}, points={nav.Path.Count}");
+            Assert.AreEqual(new Vector2(40, 0), nav.Path.Points[0]);
+            Assert.AreEqual(135f, nav.Path.Length, 0.01f);
+
+            // A premature retry while still off road must not poison later attempts.
+            nav.SetPoseForTest(off, 90, 0);
+            nav.StepForTest(off, 90, 0, RouteTracker.RerouteHoldS);
+            nav.SendMessage("Update");
+            nav.SendMessage("Update");
+            Assert.IsNull(nav.Trip);
+            nav.StartTrip(trip, 0, 0, remember: false);
+            nav.StepTripForTest();
+            Assert.IsNull(nav.Trip);
+            nav.SetPoseForTest(new Vector2(40, 0), 90, 0);
+            nav.StartTrip(trip, 0, 0, remember: false);
+            nav.StepTripForTest();
+            Assert.IsTrue(nav.Guidance.HasRoute, trip.FailReason);
+        }
+
+        [Test]
         public void LocalMapIgnoresTimedEdgeBeyondDestinationAndRefreshesWithPin()
         {
             var nav = Setup(Graph(), out _, out _, out _, out _);
@@ -696,6 +889,31 @@ namespace Game.Tests
             full.Close();
         }
 
+        [Test]
+        public void NewLocalPinRemovesGuidanceToThePreviousDestination()
+        {
+            // WORKING_VALUE: synthetic tile coordinates in metres and heading in degrees.
+            var nav = New("Pin").AddComponent<NavigationService>();
+            nav.regionId = A;
+            var first = Road(Vector2.zero, new Vector2(50, 0), new Vector2(100, 0));
+            first.NodeFlags = new byte[3];
+            first.BuildAdjacency();
+            nav.SetGraphForTest(first);
+            nav.SetPoseForTest(new Vector2(25, 0), 90, 0);
+            Assert.IsTrue(nav.SetPin(new Vector2(90, 0)));
+            var planner = new RoutePlanner(first);
+            Assert.AreEqual(PlanStatus.Ok, planner.Plan(nav.Position, 90, nav.PinOnRoad, nav.Path));
+            nav.SendMessage("Update");
+            Assert.IsTrue(nav.Guidance.HasRoute);
+            Assert.IsTrue(nav.SetPin(new Vector2(55, 0)));
+            Assert.IsTrue(nav.HasPin);
+            Assert.AreEqual(new Vector2(55, 0), nav.PinOnRoad);
+            Assert.IsFalse(nav.Path.HasRoute, $"pin={nav.PinOnRoad}, path={nav.Path.Destination}");
+            Assert.IsFalse(nav.Guidance.HasRoute);
+            nav.SendMessage("Update");
+            Assert.IsFalse(nav.Guidance.HasRoute);
+        }
+
         [TestCase(RouteGraph.FlagNoTruck, PlanStatus.NoPath)]
         [TestCase(RouteGraph.FlagHgvDestination, PlanStatus.Ok)]
         public void CargoEndObeysAbsoluteAccessAndAllowsDeliveryOnlyAccess(byte restriction, PlanStatus expected)
@@ -707,6 +925,44 @@ namespace Game.Tests
                 "access also applies when the truck starts on the delivery edge");
         }
 
+        [Test]
+        public void FailedLocalRerouteDoesNotAdvertiseANewRoute()
+        {
+            // WORKING_VALUE: synthetic tile coordinates in metres and heading in degrees.
+            var nav = New("FailedReroute").AddComponent<NavigationService>();
+            nav.regionId = A;
+            var first = Road(Vector2.zero, new Vector2(50, 0), new Vector2(100, 0));
+            first.NodeFlags = new byte[3];
+            first.BuildAdjacency();
+            nav.SetGraphForTest(first);
+            nav.SetPoseForTest(new Vector2(25, 0), 90, 0);
+            Assert.IsTrue(nav.SetPin(new Vector2(90, 0)));
+            var planner = new RoutePlanner(first);
+            Assert.AreEqual(PlanStatus.Ok, planner.Plan(nav.Position, 90, nav.PinOnRoad, nav.Path));
+            nav.SendMessage("Update");
+            int version = nav.Path.Version;
+            float lastSuccess = nav.LastRerouteTime;
+            var off = new Vector2(35, 90);
+            nav.SetPoseForTest(off, 90, 0);
+            nav.StepForTest(off, 90, 0, RouteTracker.RerouteHoldS);
+            nav.SendMessage("Update"); // enqueue the reroute
+            nav.SendMessage("Update"); // complete the small search
+            Assert.AreEqual(1, nav.RerouteCount);
+            Assert.AreEqual(PlanStatus.StartOffRoad, nav.LastStatus);
+            Assert.AreEqual(version, nav.Path.Version);
+            // Next retry would put the "New route" banner on screen despite an unchanged path.
+            nav.StepForTest(off, 90, 0, RouteTracker.RerouteHoldS);
+            Assert.IsFalse(nav.Guidance.OnRoute);
+            Assert.AreEqual(lastSuccess, nav.LastRerouteTime);
+            nav.SendMessage("Update");
+            nav.SendMessage("Update");
+            Assert.AreEqual(2, nav.RerouteCount);
+            Assert.IsFalse(nav.Guidance.OnRoute);
+            nav.SetPoseForTest(new Vector2(40, 0), 90, 0);
+            nav.SendMessage("Update");
+            Assert.IsTrue(nav.Guidance.OnRoute);
+        }
+
         [TestCase(true)]
         [TestCase(false)]
         public void CargoCannotUseDeliveryOnlyRoadOnEitherSideOfTheSeam(bool outgoing)
@@ -716,6 +972,31 @@ namespace Game.Tests
             Assert.AreEqual(outgoing, trip.StepPlan(new Vector2(25, 0), 90));
             if (!outgoing) Assert.IsTrue(trip.StepPlan(new Vector2(25, 0), 90));
             Assert.IsTrue(trip.Failed);
+        }
+
+        [Test]
+        public void OffRoadCargoRerouteReportsTheStartInsteadOfALegalRestriction()
+        {
+            // WORKING_VALUE: synthetic tile coordinates in metres and heading in degrees.
+            var nav = New("OffRoad").AddComponent<NavigationService>();
+            nav.regionId = A;
+            var first = Eastbound();
+            nav.SetGraphForTest(first);
+            nav.SetPoseForTest(new Vector2(25, 0), 90, 0);
+            var trip = SyntheticCargo(first, Eastbound());
+            nav.StartTrip(trip, 0, 0, remember: false);
+            nav.StepTripForTest();
+            Assert.IsTrue(nav.Guidance.HasRoute, trip.FailReason);
+            var off = new Vector2(35, 90);
+            nav.SetPoseForTest(off, 90, 0);
+            nav.StepForTest(off, 90, 0, RouteTracker.RerouteHoldS);
+            nav.SendMessage("Update"); // enqueue the reroute
+            nav.SendMessage("Update"); // complete the small search
+            Assert.AreEqual(1, nav.RerouteCount);
+            Assert.AreEqual(PlanStatus.StartOffRoad, trip.Legs[0].Status);
+            Assert.IsNull(nav.Trip);
+            Assert.AreEqual(NavText.StartOffRoad, nav.TripNotice);
+            Assert.AreEqual(PlanStatus.StartOffRoad, nav.LastStatus);
         }
 
         [TestCase(0f, false, false)]
@@ -739,6 +1020,33 @@ namespace Game.Tests
         }
 
         [Test]
+        public void RerouteUsesTheSameShortExitAsInitialPlanning()
+        {
+            // WORKING_VALUE: synthetic tile coordinates in metres and heading in degrees.
+            var nav = New("ShortExit").AddComponent<NavigationService>();
+            nav.regionId = A;
+            var first = Road(Vector2.zero, new Vector2(99, 0), new Vector2(100, 0),
+                RouteGraph.FlagOneway, RouteGraph.FlagOneway);
+            nav.SetGraphForTest(first);
+            nav.SetPoseForTest(new Vector2(25, 0), 90, 0);
+            var trip = SyntheticCargo(first, Eastbound());
+            nav.StartTrip(trip, 0, 0, remember: false);
+            nav.StepTripForTest();
+            Assert.IsTrue(nav.Guidance.HasRoute, trip.FailReason);
+            Assert.AreEqual(1, trip.Legs[0].Path.Directed[1] >> 1);
+            var off = new Vector2(35, 35);
+            nav.SetPoseForTest(off, 90, 0);
+            nav.StepForTest(off, 90, 0, RouteTracker.RerouteHoldS);
+            nav.SendMessage("Update"); // enqueue the reroute
+            nav.SendMessage("Update"); // complete the small search
+            Assert.AreEqual(1, nav.RerouteCount);
+            Assert.AreEqual(PlanStatus.Ok, nav.LastStatus, nav.TripNotice);
+            Assert.AreSame(trip, nav.Trip);
+            Assert.AreEqual(140f, nav.Path.Length, 0.01f);
+            Assert.IsFalse(trip.Legs[0].Relaxed);
+        }
+
+        [Test]
         public void StrictCargoRejectsOffsetCarriagewaysAtTheSameGraphNode()
         {
             var next = Eastbound(1f);
@@ -747,6 +1055,35 @@ namespace Game.Tests
             Assert.IsFalse(trip.StepPlan(new Vector2(25, 0), 90));
             Assert.IsTrue(trip.StepPlan(new Vector2(25, 0), 90));
             Assert.IsTrue(trip.Failed);
+        }
+
+        [Test]
+        public void TruckOutsideTripCannotStartOnRoadWithMatchingLocalCoordinates()
+        {
+            // WORKING_VALUE: both tiles have identical local roads, 2048 m apart.
+            var nav = New("Outside").AddComponent<NavigationService>();
+            nav.regionId = B;
+            nav.SetGraphForTest(Eastbound());
+            nav.SetPoseForTest(new Vector2(25, 0), 90, 0);
+            var data = new NavTripData {
+                id = "outside", tiles = new[] { A }, goalTile = A, goalX = 75,
+                joins = new NavTripJoin[0]
+            };
+            var trip = new NavTrip(data, _ => (true, 0d, 0d));
+            trip.Legs[0].Graph = Eastbound();
+            nav.StartTrip(trip, 2048, 0, remember: false);
+            nav.StepTripForTest();
+            Assert.AreEqual(-1, trip.Current);
+            Assert.IsFalse(nav.Guidance.HasRoute,
+                $"truck={nav.Position}, start={nav.Path.Points[0]}, distance={nav.Guidance.OffRouteM}");
+            Assert.AreEqual(PlanStatus.NoPath, nav.LastStatus);
+
+            // A valid visit in the same trip still starts from the truck.
+            nav.regionId = A;
+            nav.StartTrip(trip, 0, 0, remember: false);
+            nav.StepTripForTest();
+            Assert.IsTrue(nav.Guidance.HasRoute);
+            Assert.AreEqual(nav.Position, nav.Path.Points[0]);
         }
 
         [UnityTest]

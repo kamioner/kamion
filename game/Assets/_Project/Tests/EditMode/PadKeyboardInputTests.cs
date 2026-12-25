@@ -165,6 +165,32 @@ namespace Game.Tests
         // ---------------------------------------------------------------- keyboard ramps
 
         [Test]
+        public void FocusLossDropsKeyboardRampBeforeResume()
+        {
+            var feel = PadKeyboardFeel.Defaults();
+            var keys = new KeyboardBindingsDriverInput(null, feel, Tuning(feel));
+            var ramp = typeof(KeyboardBindingsDriverInput).GetField("m_Ramp",
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+            ramp.SetValue(keys, new KeyboardAxisRamp { Throttle = 1f, Brake = 1f, Steer = 1f });
+            var go = new GameObject("Focus");
+            try
+            {
+                var bridge = go.AddComponent<Game.Gameplay.PcInputBridge>();
+                var type = bridge.GetType();
+                type.GetProperty("Keys").SetValue(bridge, keys);
+                var focus = type.GetMethod("OnApplicationFocus",
+                    System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+                focus?.Invoke(bridge, new object[] { false });
+                var released = (KeyboardAxisRamp)ramp.GetValue(keys);
+                released.Step(feel, Tuning(feel), 0, false, false, 0f, Dt);
+                Assert.AreEqual(0f, released.Throttle);
+                Assert.AreEqual(0f, released.Brake);
+                Assert.AreEqual(0f, released.Steer);
+            }
+            finally { UnityEngine.Object.DestroyImmediate(go); }
+        }
+
+        [Test]
         public void KeyboardRamp_PedalsRiseAndFallAtTheirRates()
         {
             var f = PadKeyboardFeel.Defaults();

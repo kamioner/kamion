@@ -99,6 +99,7 @@ namespace Game.Vehicle.Physics
 
         const double ReleaseSpeed = 0.2; // m/s, WORKING_VALUE
         bool canReleaseAtSpeed;
+        public bool CanReleaseAtSpeed => canReleaseAtSpeed;
 
         /// <summary>Requires a stationary combination in the last fixed step. Opens the jaw. Refused (returns false) when the landing gear is not down: there is no chassis-ground collision to catch the nose.</summary>
         public bool Uncouple()

@@ -40,6 +40,7 @@ namespace Game.UI
         InputBindingsStore m_Store;
         PadKeyboardFeel m_Feel;
         Action m_Save, m_TuningChanged;
+        const string SaveError = "Uwaga! Nie zapisano zmian na dysku.";
         Transform m_Owner;
         Font m_Font;
         UiViewport m_View;
@@ -155,6 +156,15 @@ namespace Game.UI
             if (m_View != null && m_View.Refresh()) BuildContent();
         }
 
+        void SelectPage(bool gamepad)
+        {
+            if (m_GamepadPage == gamepad) return;
+            CancelRebind();
+            m_GamepadPage = gamepad;
+            m_Status = "";
+            BuildContent();
+        }
+
         void BuildContent()
         {
             for (int i = m_Safe.childCount - 1; i >= 0; i--)
@@ -205,7 +215,7 @@ namespace Game.UI
             Header(content, "PRZYPISANIA", colW, ref y);
             foreach (var def in DrivingActionCatalog.All)
             {
-                if (!def.Visible) continue;
+                if (!def.VisibleOn(m_GamepadPage)) continue;
                 var action = set.Map.FindAction(def.Name, true);
                 BindingRow(content, colW, ref y, def, action);
             }
@@ -224,9 +234,9 @@ namespace Game.UI
             var title = Label(panel, "Title", "KLAWIATURA I PAD", 38, TextAnchor.MiddleLeft, k_Text);
             TopBand(title.rectTransform, Pad, Pad + 460f, 14f, 60f);
             float segW = 210f;
-            var bk = TextButton(panel, "Klawiatura", () => { m_GamepadPage = false; BuildContent(); });
+            var bk = TextButton(panel, "Klawiatura", () => SelectPage(false));
             TopRight((RectTransform)bk.transform, Pad + segW + 12f, 18f, new Vector2(segW, 56f));
-            var bp = TextButton(panel, "Pad", () => { m_GamepadPage = true; BuildContent(); });
+            var bp = TextButton(panel, "Pad", () => SelectPage(true));
             TopRight((RectTransform)bp.transform, Pad, 18f, new Vector2(segW, 56f));
             bk.GetComponent<Image>().color = m_GamepadPage ? k_Button : k_ButtonOn;
             bp.GetComponent<Image>().color = m_GamepadPage ? k_ButtonOn : k_Button;
@@ -267,6 +277,7 @@ namespace Game.UI
             m_Store.Tuning.SpeedLimitScale = d.SpeedLimitScale;
             m_Status = m_GamepadPage ? "Przywrócono domyślne ustawienia pada." : "Przywrócono domyślne ustawienia klawiatury.";
             m_TuningChanged?.Invoke();   // also saves the overrides
+            if (m_Actions.LastSaveFailed) m_Status = SaveError;
             BuildContent();
         }
 
@@ -365,7 +376,8 @@ namespace Game.UI
                 m_Op = null; m_OpAction = null; m_OpIndex = -1;
                 if (changed) m_Save?.Invoke();   // saved even when the screen is closing
                 if (m_Closing) return;
-                if (changed)
+                if (changed && m_Actions.LastSaveFailed) m_Status = SaveError;
+                else if (changed)
                 {
                     string path = action.bindings[index].effectivePath;
                     string other = DrivingActions.FindConflict(action.actionMap, path, action, index);
@@ -414,6 +426,8 @@ namespace Game.UI
         {
             m_Store.Tuning.Clamp(PadUserTuning.From(m_Feel));
             m_TuningChanged?.Invoke();
+            if (m_Actions.LastSaveFailed) m_Status = SaveError;
+            else if (m_Status == SaveError) m_Status = "";
             foreach (var r in m_Refresh) r();
         }
 

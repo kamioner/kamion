@@ -286,7 +286,7 @@ namespace TruckSim.Audio
             Tick(_cabBrake, cabMix.engineBrake * CabEngineScale * cabW * _brake * runGain, 0f, dt);
 
             if (_turboWhine != null) UpdateTurboV2(runGain);
-            UpdateTurbo(extW, cabW, dt);
+            UpdateTurbo(extW, cabW, dt, runGain);
 
             if (_clatter != null)
             {
@@ -360,11 +360,11 @@ namespace TruckSim.Audio
             _turboRush.Set(TurboRushGain, 0.85f + 0.3f * _boost + 0.1f * rpmN, interiorBlend);
         }
 
-        void UpdateTurbo(float extW, float cabW, float dt)
+        void UpdateTurbo(float extW, float cabW, float dt, float runGain)
         {
             if (_turbo == null || turboWhistleLoop == null) return;
             float mixT = exteriorMix.turbo * extW + cabMix.turbo * cabW;
-            float vol = _turboWhine != null ? 0f : mixT * Mathf.Pow(_boost, 1.5f) * (0.35f + 0.65f * _throttle) * ChannelGain;
+            float vol = _turboWhine != null ? 0f : mixT * Mathf.Pow(_boost, 1.5f) * (0.35f + 0.65f * _throttle) * runGain;
             if (vol > 1e-4f)
             {
                 if (!_turbo.isPlaying) _turbo.Play();

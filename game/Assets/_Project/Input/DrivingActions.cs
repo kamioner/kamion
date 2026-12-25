@@ -97,12 +97,22 @@ namespace Game.Controls
         /// <summary>Current overrides as the Input System JSON ("" when none).</summary>
         public string SaveOverrides() => HasOverrides() ? Asset.SaveBindingOverridesAsJson() : "";
 
+        public bool LastSaveFailed { get; private set; }
+
         /// <summary>Writes both the current overrides and the player's sensitivity settings.</summary>
         public void SaveTo(InputBindingsStore store, string path)
         {
-            store.OverridesJson = SaveOverrides();
-            try { store.SaveToFile(path); }
-            catch (Exception e) { UnityEngine.Debug.LogWarning("[CONTROLS] input bindings not saved: " + e.Message); }
+            try
+            {
+                store.OverridesJson = SaveOverrides();
+                store.SaveToFile(path);
+                LastSaveFailed = false;
+            }
+            catch (Exception e)
+            {
+                LastSaveFailed = true;
+                UnityEngine.Debug.LogWarning("[CONTROLS] input bindings not saved: " + e.Message);
+            }
         }
 
         /// <summary>True when any binding has an override (an empty override = binding removed counts too).</summary>
