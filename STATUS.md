@@ -9857,3 +9857,6 @@ Następny krok: ./artifacts/run.ps1 before dw678-06,dw669-wiadukt,bialystok-boja
 
 codex-szybszy-generator-s25 — cProfile i SHA bazy, sekundy 622,07 / 5643,48 / 11678,62. Wiadukt plan 1853,87 s, layout 774,50 s, _verge_overlay 461,80 s.
 Następny krok: git diff --no-index tools/worldgen/streetscape/plots.py artifacts/trial.py
+
+codex-szybszy-generator-s25 — indeksy działek, garaży i dróg, cache ogrodzeń i buforów zjazdów. 88 PASS, test_asset_matches_spec FAIL, weryfikacja bazy w artifacts/bridge.txt.
+Następny krok: ./artifacts/run.ps1 after dw678-06,dw669-wiadukt,bialystok-bojary

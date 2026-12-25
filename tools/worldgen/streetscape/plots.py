@@ -324,6 +324,13 @@ class _Near:
         return bool(np.any(np.hypot(*(self.A + ab * k[:, None] - m).T) < r))
 
 
+def _cells(poly):
+    x0, y0, x1, y1 = (math.floor(v / 45.0) for v in poly.bounds)
+    for x in range(x0, x1 + 1):
+        for y in range(y0, y1 + 1):
+            yield x, y
+
+
 def plan(houses, roads_poly, obstacles, barriers=(), seed=""):
     """Plot per house group. houses: [{id, poly, props?}] (single-family houses), roads_poly: road footprint,
     obstacles: polygons a plot must not cover (big buildings, paved yards), barriers: existing fence lines.
@@ -332,9 +339,16 @@ def plan(houses, roads_poly, obstacles, barriers=(), seed=""):
     shapely.prepare(roads_poly)
     road_clear = roads_poly.buffer(ROAD_CLEAR_M)
     bar_u = shapely.unary_union([b.buffer(0.5) for b in barriers]) if barriers else None
-    static = [road_clear] + [o.buffer(1.0) for o in obstacles] + ([bar_u] if bar_u is not None else [])
+    static = [o.buffer(1.0) for o in obstacles]
+    if bar_u is not None:
+        static.extend(shapely.get_parts(bar_u))
+    static_tree = shapely.STRtree(static)
     groups = _groups(houses)
     all_house = {h["id"]: h["poly"] for h in houses}
+    ids = list(all_house)
+    house_tree = shapely.STRtree(list(all_house.values()))
+    buffered = {}
+    grid = {}
     plots, laid, planned_pts = [], [], {}       # planned_pts: 45 m grid cell -> [(centre, front style)]
     for g in groups:
         key = f"{seed}{g[0]['id']}"
@@ -370,15 +384,25 @@ def plan(houses, roads_poly, obstacles, barriers=(), seed=""):
             mg = [mb if du > 0 else mf, mf if du > 0 else mb, ms[0], ms[1]]
         else:
             mg = [ms[0], ms[1], mb if dv > 0 else mf, mf if dv > 0 else mb]
-        others = [p.buffer(0.8) for hid, p in all_house.items() if hid not in {h["id"] for h in g}
-                  and p.distance(foot) < 40.0]
-        obs = shapely.unary_union(static + others + laid) if (static or others or laid) else Polygon()
-
         def rect(m):
             cs = [(bb[0] - m[0], bb[2] - m[2]), (bb[1] + m[1], bb[2] - m[2]), (bb[1] + m[1], bb[3] + m[3]),
                   (bb[0] - m[0], bb[3] + m[3])]
             return Polygon([c + eu * u + ev * v for u, v in cs])
         poly = rect(mg)
+        # Trials only shrink the initial rectangle. Leave room for the final 1 cm buffer.
+        window = poly.envelope.buffer(1.0).envelope
+        local = [road_clear.intersection(window)]
+        local.extend(static[i] for i in sorted(static_tree.query(window)))
+        own = {h["id"] for h in g}
+        for i in sorted(house_tree.query(foot.envelope.buffer(40.0))):
+            p = house_tree.geometries[i]
+            if ids[i] not in own and p.distance(foot) < 40.0:
+                if i not in buffered:
+                    buffered[i] = p.buffer(0.8)
+                local.append(buffered[i])
+        previous = {i for cell in _cells(window) for i in grid.get(cell, ())}
+        local.extend(laid[i] for i in sorted(previous) if window.intersects(laid[i]))
+        obs = shapely.unary_union(local)
         for _ in range(60):
             a0 = poly.intersection(obs).area
             if a0 < 0.3:
@@ -458,6 +482,8 @@ def plan(houses, roads_poly, obstacles, barriers=(), seed=""):
                       # ADR 0305 r3: authored colour of the plot's fences / gates (linear multiplier of the atlas
                       # colours, the Kit tint) instead of the ageing tint of the plot's age class
                       "kit_tint": [float(v) for v in pf["tint"]] if pf.get("tint") is not None else None})
+        for cell in _cells(poly):
+            grid.setdefault(cell, []).append(len(laid))
         laid.append(poly)
     return plots
 
@@ -491,7 +517,7 @@ def _snap_corner(g0, w, L):
     return g0
 
 
-def layout(plot, cut=None, near=None, garages=(), gate_s=None, no_gate=False, garage_doors=()):
+def layout(plot, cut=None, near=None, garages=(), gate_s=None, no_gate=False, garage_doors=(), cut_cache=None):
     """Fence runs, gate and wicket(s) of one plot.
     cut: polygon the fence does not cross (roads, buildings, door steps, garage doors); near: _Near of existing fences
     (runs next to and parallel with one are not built); garages: outbuilding polygons of the plot; garage_doors:
@@ -612,7 +638,15 @@ def layout(plot, cut=None, near=None, garages=(), gate_s=None, no_gate=False, ga
         for i0, i1 in ivs:
             line = LineString([a + t * i0, a + t * i1])
             # ADR 0281 K3a: the difference once (the getattr default computed it a second time on the whole-tile cut)
-            dl = None if cut is None else line.difference(cut)
+            dl = None
+            if cut is not None:
+                # The same edges recur during gate trials and the final layout.
+                key = line.wkb
+                dl = cut_cache.get(key) if cut_cache is not None else None
+                if dl is None:
+                    dl = line.difference(cut) if cut.intersects(line) else line
+                    if cut_cache is not None:
+                        cut_cache[key] = dl
             pieces = [line] if cut is None else [q for q in getattr(dl, "geoms", [dl])
                                                  if q.geom_type == "LineString" and q.length > 0.6]
             for q in pieces:
@@ -794,7 +828,20 @@ def _perpendicular_crossing(c, side, i, m, n, w, d_cw):
     return float(s_e), pe, q
 
 
-def gate_access(m, n, w, net, carriage, block=None):
+class _GateChains:
+    def __init__(self, net):
+        self.chains = [c for c in net.chains if not c.meta.get("absorbed") and c.line is not None]
+        self.tree = shapely.STRtree([LineString(c.line.p) for c in self.chains])
+
+    def nearby(self, q):
+        point = Point(*q)
+        # Preserve network order for equal edge distances.
+        for i in sorted(self.tree.query(point.buffer(25.0))):
+            if point.distance(self.tree.geometries[i]) <= 25.0:
+                yield self.chains[i]
+
+
+def gate_access(m, n, w, net, carriage, block=None, chain_index=None):
     """Way from a gate (centre m, outward normal n, opening w) to the carriageway. Returns (acc, drop):
     acc = None when no carriageway lies within DROP_REACH_M straight ahead or the way crosses `block` (buildings);
     else dict(q, d_cw, chain, side, s, kind, walk, ok). ok = the kerb there can be lowered (the gate faces a chain, not
@@ -808,11 +855,7 @@ def gate_access(m, n, w, net, carriage, block=None):
     if block is not None and d_cw > 0.8 and LineString([m + n * 0.3, q]).buffer(w / 2 - 0.2, cap_style="flat").intersects(block):
         return None, None
     best = None
-    for c in net.chains:
-        if c.meta.get("absorbed") or c.line is None:
-            continue
-        if Point(*q).distance(LineString(c.line.p)) > 25.0:
-            continue
+    for c in (chain_index or _GateChains(net)).nearby(q):
         s, lat = c.line.project(q + n * 0.3)
         half = w / 2 + 0.4 + DROP_RAMP_M
         if not (c.t_a + half < s < c.length - c.t_b - half):          # the whole drop with its ramps lies on the chain
@@ -841,7 +884,7 @@ def gate_access(m, n, w, net, carriage, block=None):
     return acc, drop
 
 
-def plan_access(plots, net, carriage, relayout=None, block=None):
+def plan_access(plots, net, carriage, relayout=None, block=None, chain_index=None):
     """Where the driveway of each plot meets the carriageway: plot['access'] = dict(q, d_cw, chain, side, s, walk, ok)
     and the list of kerb drops for apply_drops. net: roads network (chains with side profiles), carriage: polygon of
     the carriageway surfaces.
@@ -851,13 +894,14 @@ def plan_access(plots, net, carriage, relayout=None, block=None):
     when no place works relayout(plot, None) rebuilds the front with a wicket only."""
     drops = []
     shapely.prepare(carriage)
+    chain_index = chain_index or _GateChains(net)
     stats = {"moved": 0, "removed": 0, "removed_no_carriageway": 0, "removed_junction": 0}
     for plot in plots:
         plot["access"] = None
         g = plot["lay"]["gate"]
         if g is None:
             continue
-        acc, drop = gate_access(g["m"], g["n"], g["w"], net, carriage, block)
+        acc, drop = gate_access(g["m"], g["n"], g["w"], net, carriage, block, chain_index)
         if (acc is None or not acc["ok"]) and relayout is not None:
             first = acc
             lay0 = plot["lay"]
@@ -872,7 +916,7 @@ def plan_access(plots, net, carriage, relayout=None, block=None):
                     g2 = lay["gate"]
                     if g2 is None:
                         continue
-                    acc2, drop2 = gate_access(g2["m"], g2["n"], g2["w"], net, carriage, block)
+                    acc2, drop2 = gate_access(g2["m"], g2["n"], g2["w"], net, carriage, block, chain_index)
                     if acc2 is not None and acc2["ok"]:
                         plot["lay"], acc, drop, found = lay, acc2, drop2, True
                         stats["moved"] += 1
@@ -991,6 +1035,7 @@ def region_plan(blds, roads_poly, carriage, yards, src, origin, bpoly, net=None,
     zones = [z["zone"] for z in steps.values()] + [d[3] for d in gdoors]
     cut = shapely.unary_union([roads_poly.buffer(0.3), bpoly.buffer(0.3)] + [z.buffer(0.15) for z in zones])
     shapely.prepare(cut)
+    cut_cache = {}
     near0 = [sg for b in barriers for sg in _segments(b)]
 
     def lay_all(overrides):
@@ -999,10 +1044,11 @@ def region_plan(blds, roads_poly, carriage, yards, src, origin, bpoly, net=None,
         for plot in plots:
             o = overrides.get(plot["id"], {})
             plot["lay"] = layout(plot, cut, near, plot["garages"], gate_s=o.get("gate_s"), no_gate=o.get("no_gate", False),
-                                 garage_doors=plot["garage_doors"])
+                                 garage_doors=plot["garage_doors"], cut_cache=cut_cache)
             near.add(plot["lay"]["segs"])
+    centres = shapely.STRtree([q.centroid for q in small])
     for plot in plots:
-        plot["garages"] = [q for q in small if plot["poly"].contains(q.centroid)]
+        plot["garages"] = [small[i] for i in sorted(centres.query(plot["poly"], predicate="contains"))]
         plot["garage_doors"] = [(dc, dn, gp) for dc, dn, gp, _ in gdoors if any(gp is q for q in plot["garages"])]
         plot["steps"] = [steps[h] for h in plot["houses"] if h in steps]
         plot["door_zones"] = [z["zone"] for z in plot["steps"]] + [d[3] for d in gdoors if any(d[2] is q for q in plot["garages"])]
@@ -1019,11 +1065,12 @@ def region_plan(blds, roads_poly, carriage, yards, src, origin, bpoly, net=None,
             near.add(near0)
             if gate_s is None:
                 ovr[plot["id"]] = {"no_gate": True}
-                return layout(plot, cut, near, plot["garages"], no_gate=True, garage_doors=plot["garage_doors"])
+                return layout(plot, cut, near, plot["garages"], no_gate=True, garage_doors=plot["garage_doors"], cut_cache=cut_cache)
             ovr[plot["id"]] = {"gate_s": gate_s}
-            return layout(plot, cut, near, plot["garages"], gate_s=gate_s, garage_doors=plot["garage_doors"])
+            return layout(plot, cut, near, plot["garages"], gate_s=gate_s, garage_doors=plot["garage_doors"], cut_cache=cut_cache)
         shapely.prepare(bpoly)
-        drops, astats = plan_access(plots, net, carriage, relayout, block=bpoly)
+        chain_index = _GateChains(net)
+        drops, astats = plan_access(plots, net, carriage, relayout, block=bpoly, chain_index=chain_index)
         lay_all(ovr)                                         # final fences with every moved / removed gate in place
         drops = []
         for p in plots:                                      # the access of the final layout (a neighbour's fence may
@@ -1031,7 +1078,7 @@ def region_plan(blds, roads_poly, carriage, yards, src, origin, bpoly, net=None,
             g = p["lay"]["gate"]
             if g is None:
                 continue
-            acc, drop = gate_access(g["m"], g["n"], g["w"], net, carriage, bpoly)
+            acc, drop = gate_access(g["m"], g["n"], g["w"], net, carriage, bpoly, chain_index)
             if acc is not None and acc["ok"]:
                 p["access"] = acc
                 if drop is not None:
@@ -1083,8 +1130,14 @@ def paved_items(rp, roads_poly, bpoly, paved):
     taken = shapely.unary_union([roads_poly.buffer(0.02), obstacles])
     out = []
     plots = rp["plots"]
-    others = {i: shapely.unary_union([q["poly"] for j, q in enumerate(plots) if j != i and q["poly"].distance(p["poly"]) < 30.0] or [Polygon()])
-              for i, p in enumerate(plots)}
+    neighbours = shapely.STRtree([p["poly"] for p in plots])
+    others = {}
+    garage_clearance = None
+    for i, plot in enumerate(plots):
+        poly = plot["poly"]
+        nearby = sorted(neighbours.query(poly.envelope.buffer(30.0)))
+        others[i] = shapely.unary_union([plots[j]["poly"] for j in nearby
+                                         if j != i and plots[j]["poly"].distance(poly) < 30.0] or [Polygon()])
     for i, plot in enumerate(plots):
         lay = plot["lay"]
         hard, paths = [], []
@@ -1117,7 +1170,9 @@ def paved_items(rp, roads_poly, bpoly, paved):
             hard.append(plot["drive"])
         # paved depth in front of every garage door (review 0114 P2-r8-b: the garage opened onto the lawn)
         for dc, dn, zone in plot.get("garage_zones", ()):
-            z = zone.intersection(plot["poly"].union(zone.intersection(roads_poly.buffer(1.5)))).difference(others[i])
+            if garage_clearance is None:
+                garage_clearance = roads_poly.buffer(1.5)
+            z = zone.intersection(plot["poly"].union(zone.intersection(garage_clearance))).difference(others[i])
             if not z.is_empty and z.area > 2.0:
                 hard.append(z)
                 if plot["drive"] is None:
@@ -2282,6 +2337,7 @@ def build(buf, rp, zf, surf_top, report, items=None, driveway_carriage=None, pla
     shapely.prepare(all_plots)
     roads_poly = rp.get("roads_poly")
     bpoly_all = rp.get("bpoly")
+    verge_buffers = {}
     carriage_all = rp.get("carriage")
     for plot in plots:
         key, lay = plot["key"], plot["lay"]
@@ -2327,7 +2383,7 @@ def build(buf, rp, zf, surf_top, report, items=None, driveway_carriage=None, pla
             acc = plot.get("access") or {}
             edge = driveway_carriage if acc.get("kind") == RURAL and driveway_carriage is not None else carriage_all
             vo = _verge_overlay(buf, plot, surf_top, src_id, zf, roads_poly, edge, driveway_color=dcol,
-                                ground_zf=plant_zf, paving_zf=paving_zf)
+                                ground_zf=plant_zf, paving_zf=paving_zf, buffers=verge_buffers)
             rep["verge_overlays"] += vo
             if dcol and vo and plot.get("access") and plot["access"].get("walk") == "sidewalk_paving" and plot["access"].get("kind") == 0:
                 rep["driveway_crossings"] = rep.get("driveway_crossings", 0) + 1
@@ -2812,7 +2868,7 @@ def _contrast_crossing(plot, acc, driveway_color):
 
 
 def _verge_overlay(buf, plot, surf_top, src_id, zf=None, roads_poly=None, carriage=None, driveway_color=False,
-                   ground_zf=None, paving_zf=None):
+                   ground_zf=None, paving_zf=None, buffers=None):
     """Between the gate apron (a paved item, cut at the road footprint) and the carriageway the driveway crosses
     whatever the road profile has there: a footway (stays as it is, lowered with the kerb — or paved in contrasting
     `driveway_paving_red` from the gate line to the kerb when `driveway_color` is enabled via `pavement_rules`),
@@ -2837,6 +2893,15 @@ def _verge_overlay(buf, plot, surf_top, src_id, zf=None, roads_poly=None, carria
     L = acc["d_cw"]
     rural = acc.get("kind") == RURAL
     # The final footprint is snapped to a 1 cm grid. Leave clearance for that error.
+    # Both carriage variants and the road footprint live throughout this build.
+    def buffered(geom, distance):
+        if buffers is None:
+            return geom.buffer(distance)
+        key = (id(geom), distance)
+        if key not in buffers:
+            buffers[key] = geom.buffer(distance)
+        return buffers[key]
+
     band = KERB_BAND_M if acc.get("kerbed") else (0.008 if rural else 0.02)
     # ADR 0349 (neon-paving-s24, uwaga lidera): kontrastowy zjazd tylko na ~DRIVE_CROSS_SHARE bram (reszta = ta sama szara
     # kostka chodnika, z lekko obnizonym krawieznikiem), szerokosc = brama 3-4,5 m (WORKING_VALUE), nie szerzej.
@@ -2845,7 +2910,7 @@ def _verge_overlay(buf, plot, surf_top, src_id, zf=None, roads_poly=None, carria
         strip = LineString([m - n * 0.05, m + n * (L + 1.0)]).buffer(w_eff / 2, cap_style="flat")
         # tylko chodnik/nawierzchnia drogi (kerb -> tylna krawedz chodnika), nie caly podjazd do bramy (diagnoza: pas
         # mial dlugosc do ~10 m); dalej zostaje zwykly `yard_paving` podjazdu
-        zone = strip.intersection(roads_poly.buffer(0.10)).difference(carriage.buffer(band))
+        zone = strip.intersection(buffered(roads_poly, 0.10)).difference(buffered(carriage, band))
     elif acc.get("cross") is not None:
         # axis-driveway-s24: square to the road from where the gate ray enters the footprint (_perpendicular_crossing),
         # plus the short piece of the gate ray over the footprint edge (no grass wedge between the apron and the strip)
@@ -2856,10 +2921,10 @@ def _verge_overlay(buf, plot, surf_top, src_id, zf=None, roads_poly=None, carria
         hull = shapely.MultiPoint([tuple(pe + tn_), tuple(pe - tn_), tuple(pe + tu_), tuple(pe - tu_)]).convex_hull
         strip = shapely.unary_union([LineString([pe - u_ * 0.6, q_ + u_ * 1.0]).buffer(g["w"] / 2, cap_style="flat"), hull])
         # only over the road footprint: the plot apron (paved_items, cut at the footprint) owns the ground behind it
-        zone = strip.intersection(roads_poly.buffer(0.02)).difference(carriage.buffer(band))
+        zone = strip.intersection(buffered(roads_poly, 0.02)).difference(buffered(carriage, band))
     else:
         strip = LineString([m + n * 0.02, m + n * (L + 1.0)]).buffer(g["w"] / 2, cap_style="flat")
-        zone = strip.intersection(roads_poly.buffer(0.35)).difference(carriage.buffer(band))
+        zone = strip.intersection(buffered(roads_poly, 0.35)).difference(buffered(carriage, band))
     if rural:
         # Keep the asphalt edge from the actual footprint as a constraint in
         # triangulation. Rounding / simplification can cut across the asphalt toe.
