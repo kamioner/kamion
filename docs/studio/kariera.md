@@ -132,3 +132,24 @@ Poza konfliktami:
 - `FirstCourseCoach.StartCourse` i `Station.cs` muszą czytać `CareerCatalog.LoadTrips()`. Inaczej nie znajdą `przejmij-zestaw` ani ofert stałego klienta.
 - Włączenie krótkiego kursu to wtedy dwie zmiany w danych: `enabled: true` w `career.authored.json` i `courseId: "przejmij-zestaw"` w `first_course.authored.json`.
 - Nazwy klientów daje `CareerCatalog.Terms`. Ma pierwszeństwo przed pustą listą `clients` w `place_names.authored.json`.
+
+## Fala 5 · PLAN 13 · Kurs z pamięci (26.12.2026)
+
+Na tablicy i przy następnym zleceniu na ekranie wypłaty są dwa warianty tej samej pracy. Po dwóch rozliczonych dostawach w danym kierunku można jechać z GPS za zwykłą stawkę albo z pamięci za **30 zł więcej** (WORKING_VALUE). Domyślnie zostaje GPS. Zestawy 24 t i 40 t na tej samej drodze dzielą postęp. Powrót i skrócone przejęcie liczą się osobno. Próg stałego klienta z D102 pozostaje bez zmian.
+
+Klient podaje ostatnią zapłaconą kwotę, np. „Za ostatnią dostawę zapłaciliśmy 276 zł.” Liczy się ostatnie rozliczenie tej firmy u tego odbiorcy, razem z ewentualną premią, przed kosztami paliwa. Bez takiego wpisu zdanie znika.
+
+Premia obowiązuje od przyjęcia ładunku. Podgląd na karcie i dojazd po ładunek są dozwolone. W trasie milknie głos, znika mapa w kabinie, a w miejscu minimapy jest przycisk. **N**, kliknięcie przycisku lub otwarcie mapy przywraca GPS i odbiera wyłącznie premię za bieżący kurs. Zostają ostrzeżenia drogowe na HUD i pomoc przy rampie. Wypłata pokazuje kwotę łączną i objaśnia premię.
+
+Księga czyta wersje 1–3. Wersja 4 zapisuje stan premii pod identyfikatorem konkretnej dostawy. Włączenie GPS aktualizuje księgę i kopię od razu. Starszy zapis pozycji nie przyznaje ponownie premii. Przy błędzie zapisu GPS nadal działa, gra ponawia zapis i rozlicza kurs bez premii. Awaria procesu przy niedostępnym dysku przed udanym ponowieniem może pozostawić wcześniejszy stan.
+
+### Co obejrzeć w grze · UNVERIFIED
+
+1. W obu skórkach przejechać cztery pełne kursy na przemian. Przy piątym sprawdzić oba przyciski i zdanie klienta. Dla opakowań zwrotnych oczekiwana stawka to 246 zł, z pamięci 276 zł przed paliwem.
+2. Wybrać kurs z pamięci z wypłaty, podjechać po ładunek i wznowić grę w trasie. Sprawdzić ciszę, ekran kabiny, brak strzałek, ostrzeżenia i cofanie. Po wypłacie sprawdzić saldo oraz wpis klienta na następnej karcie.
+3. Powtórzyć z tablicy. Osobno sprawdzić N, kliknięcie i mapę otwieraną Enterem podczas jazdy. Zapis i wznowienie po mapie mają zachować GPS i stawkę podstawową. Porzucenie zostawia saldo i ostatnią dostawę bez zmian.
+4. Sprawdzić fokus klawiatury i pada, czytelność obu skórek, powrót głosu i płynność w profilerze. Test PlayMode otwierania mapy skompilowany, bez uruchamiania Unity.
+
+### Sprawdzone poza grą
+
+Kompilator C# z bibliotekami Unity 6000.3.28f1 przyjął kod gry i test mapy. `dotnet test` dał 112/112 w loop-runner, 60/60 w hud-runner i 280/281 w nav-runner. Jedyny test wymagający treści WAV przeszedł osobno z lokalnymi nagraniami i manifestem tej gałęzi w katalogu tymczasowym. W drzewie pracy są wskaźniki LFS. Testy .NET zmierzyły 0 B dla sprawdzania trybu i tekstu dojazdu do załadunku.
