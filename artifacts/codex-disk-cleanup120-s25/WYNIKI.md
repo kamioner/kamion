@@ -1,0 +1,74 @@
+# codex-disk-cleanup120-s25
+Pomiar 2026-12-25T16:27:32. GB dziesiętne. Rozmiary logiczne bez odsyłaczy, Library zawiera się w WT. Pominięto chronione katalogi artefaktów. Błędy odczytu: 0.
+- C przed 57686478848 B
+- D przed 51623784448 B
+- E przed 59917508608 B
+## artifacts — do 30 największych (GB)
+- 21.1355 REPO\artifacts\publikacja-13-s26
+- 13.5017 REPO\artifacts\codex-kafle-przebudowa12-s25
+- 4.9348 REPO\artifacts\codex-dw669-publikacja-s25
+- 4.5864 REPO\artifacts\codex-main-unity-s25
+- 3.1575 REPO\artifacts\codex-przeglad-szerokosci3-s25
+- 3.0977 REPO\artifacts\codex-main-unity5-s25
+- 2.8805 REPO\artifacts\codex-siatki-integracja-s25
+- 2.7617 REPO\artifacts\codex-main-unity4-s25
+- 2.4289 REPO\artifacts\codex-bramy-dw669-s25
+- 2.4185 REPO\artifacts\codex-main-unity2-s25
+- 2.2243 REPO\artifacts\codex-petla-odbior3-s25
+- 1.8253 REPO\artifacts\codex-limity-predkosci-s25
+- 1.2574 REPO\artifacts\codex-odbior-nowe-kafle-s25
+- 1.075 REPO\artifacts\codex-tekstury-wspolne-s25
+- 0.979 REPO\artifacts\tile-podlaskie-115-077-s25
+- 0.9039 REPO\artifacts\codex-ktl-q10-odbior-s25
+- 0.7568 REPO\artifacts\codex-ktl-q5-02-s25
+- 0.7552 REPO\artifacts\codex-dojazd-do-doku-s25
+- 0.7237 REPO\artifacts\codex-siatki-pomiar-s25
+- 0.6467 REPO\artifacts\tile-podlaskie-097-122-r2-s25
+- 0.6149 REPO\artifacts\codex-pomiar-bez-zdjec-s25
+- 0.495 REPO\artifacts\tile-podlaskie-072-101-s25
+- 0.4788 REPO\artifacts\tile-podlaskie-086-136-s25
+- 0.3666 REPO\artifacts\codex-ktl-q4-05-s25
+- 0.3544 REPO\artifacts\lead-s25
+- 0.3141 REPO\artifacts\codex-grajewo-naprawa-s25
+- 0.2334 REPO\artifacts\codex-ktl-q15-ladowanie-s25
+- 0.214 REPO\artifacts\codex-disk-cleanup73-s25
+- 0.2087 REPO\artifacts\codex-truck-merge-s25
+- 0.2064 REPO\artifacts\neon-paving-s24-out
+## Library — do 30 największych (GB)
+- 48.9421 E:\kamion-wt\build12-s25\game\Library
+- 18.8309 REPO\.claude\worktrees\win-build\game\Library
+- 5.6229 D:\kamion-wt\codex-odbior-13-s25\game\Library
+- 2.8783 REPO\.claude\worktrees\agent-a492e5af856a32ed3\game\Library
+- 1.4514 D:\kamion-wt\codex-kafle-poprawki-s25\game\Library
+- 0.581 REPO\.claude\worktrees\agent-a1e9a7a0a869fb425\game\Library
+## WT — do 30 największych (GB)
+- 203.8359 E:\kamion-wt\build12-s25
+- 67.4166 REPO\.claude\worktrees\win-build
+- 59.0795 E:\kamion-wt\codex-kafle-komplet-s25
+- 41.7831 D:\kamion-wt\codex-kafle-poprawki-s25
+- 27.148 D:\kamion-wt\codex-publikacja13-s25
+- 26.3943 C:\kamion-wt\codex-kafle-ogon-s25
+- 24.2145 D:\kamion-wt\codex-odbior-13-s25
+- 17.6713 E:\kamion-wt\codex-odbior-nowe-kafle-s25
+- 17.6101 E:\kamion-wt\codex-ktl-q13-player-s25
+- 13.5148 E:\kamion-wt\codex-grajewo-build-s25
+- 13.1827 E:\kamion-wt\codex-ktl-q16-zimny-start-s25
+- 12.4034 E:\kamion-wt\codex-luk-wiadukt-s25
+- 11.8239 REPO\.claude\worktrees\agent-a492e5af856a32ed3
+- 11.4646 D:\kamion-wt\codex-ktl-q15-ladowanie-s25
+- 11.4626 E:\kamion-wt\codex-ktl-q14-knyszyn-s25
+- 11.2811 D:\kamion-wt\codex-ktl-odbior-unity-s25
+- 10.3137 REPO\.claude\worktrees\mistral-runnery-net-s25
+- 10.2017 D:\kamion-wt\codex-siatki-pomiar-s25
+- 9.3958 D:\kamion-wt\codex-ktl-q5-19-s25
+- 9.347 C:\kamion-wt\codex-pomiar-bez-zdjec-s25
+- 8.7688 E:\kamion-wt\codex-ktl-q12-obraz-s25
+- 8.4841 REPO\.claude\worktrees\agent-a1e9a7a0a869fb425
+- 8.3533 C:\kamion-wt\codex-ktl-profile-drog-s25
+- 8.0255 C:\kamion-wt\tile-podlaskie-062-099-s25
+- 7.9653 REPO\.claude\worktrees\tile-podlaskie-090-138-s25
+- 7.8965 E:\kamion-wt\tile-podlaskie-089-153-s25
+- 7.7534 C:\kamion-wt\tile-podlaskie-088-151-s25
+- 7.7449 E:\kamion-wt\tile-podlaskie-091-136-s25
+- 7.6332 C:\kamion-wt\tile-podlaskie-062-099-r2-s25
+- 7.3853 REPO\.claude\worktrees\tile-dk65-grajewo-22-s25
