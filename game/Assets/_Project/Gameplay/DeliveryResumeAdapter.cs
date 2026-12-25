@@ -131,10 +131,12 @@ namespace Game.Gameplay
             return true;
         }
 
-        // Only read metadata when opening the pause menu. Older saves need no additional field.
+        // Only on opening the pause menu. A previous job's file (or a damaged one)
+        // must never be reported as a save of the current delivery.
         public DateTime? LastCheckpoint()
         {
-            if (terms == null) return null;
+            if (terms == null || profile.Recovery.Restore(out _, out var saved) != Gate.Allowed ||
+                saved.DeliveryId != Offers.Active?.DeliveryId) return null;
             var file = new FileInfo(Path.Combine(profile.DirectoryPath, DeliveryRecovery.FileName));
             return file.Exists ? file.LastWriteTime : (DateTime?)null;
         }

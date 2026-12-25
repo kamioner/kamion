@@ -15,7 +15,7 @@ namespace HudRunner.Tests
         {
             var state = Sample();
             Assert.Equal("Palety", state.Cargo);
-            Assert.Equal("Skład", state.Destination);
+            Assert.Equal("Cel: Skład", state.Destination);
             Assert.Equal("Zostało 1,2 km", state.Remaining);
             Assert.Equal("Zapisano 26.12.2026 09:05:01", state.Checkpoint);
             var detour = new PauseState(true, "etap2-tam", double.NaN, 45, null);

@@ -16,13 +16,13 @@ namespace Game.UI.Skins.MainMenu
         {
             CourseCard.Split(label, out string cargo, out _, out string destination);
             Cargo = delivery ? cargo ?? "Ładunek" : "Jazda swobodna";
-            Destination = destination ?? (delivery ? "Miejsce dostawy" : "");
+            Destination = destination != null ? "Cel: " + destination : delivery ? "Miejsce dostawy" : "";
             Remaining = Valid(roadMetres) ? "Zostało " + Distance(roadMetres.Value)
                 : Valid(directMetres) ? Distance(directMetres.Value) + " w linii prostej"
                 : delivery ? "Brak odległości do celu" : "";
             Checkpoint = !delivery ? "Bez zapisu pozycji"
                 : lastSave.HasValue ? "Zapisano " + lastSave.Value.ToString("dd.MM.yyyy HH:mm:ss", CultureInfo.InvariantCulture)
-                : "Brak czasu zapisu";
+                : "Nie potwierdzono zapisu";
         }
 
         static bool Valid(double? metres) => metres >= 0 && !double.IsInfinity(metres.Value);

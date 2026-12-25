@@ -152,7 +152,7 @@ namespace Game.UI.Skins.MainMenu
             }
         }
 
-        /// <summary>Esc / pad B. False on the first page.</summary>
+        /// <summary>Esc / pad B. Resume from pause, stay on the boot screen.</summary>
         public bool Back()
         {
             if (Loading) return false;

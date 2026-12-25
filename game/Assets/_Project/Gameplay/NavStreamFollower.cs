@@ -372,11 +372,11 @@ namespace Game.Gameplay
         public bool SaveNow()
         {
             if (m_Restoring != null) return false;
+            var flow = Offers?.Active;
+            // A failed load can leave a planned route but no live delivery. Keep its file untouched.
+            if (flow == null) return true;
             if (m_CargoTrip == null)
-            {
-                var flow = Offers?.Active;
-                return flow == null || flow.Current == DeliveryFlow.Stage.Unloaded || flow.Current == DeliveryFlow.Stage.Abandoned;
-            }
+                return flow.Current == DeliveryFlow.Stage.Unloaded || flow.Current == DeliveryFlow.Stage.Abandoned;
             return SaveDelivery(WorldStreamer.Active, true);
         }
 
