@@ -4,12 +4,13 @@ import os
 from pathlib import Path
 import struct
 
+import numpy as np
 import pytest
 import shapely
-from scipy.interpolate import CubicSpline
 import yaml
-import numpy as np
-from roads import network as N
+from scipy.interpolate import CubicSpline
+
+from roads import network as N, pipeline
 
 
 def test_wiadukt_offer_turns():
@@ -22,6 +23,16 @@ def test_wiadukt_offer_turns():
         profile = spec["offer_turn_width_m"]
         assert min(w for t, w in profile) >= 6.5
         assert max(w for t, w in profile) > 6.5
+
+
+def test_resolved_turn_retains_feeder_width(monkeypatch):
+    monkeypatch.setattr(N.S, 'GAMEPLAY_LANE_WIDEN_M', N.S.GAMEPLAY_LANE_WIDEN_DEFAULT_M)
+    net = pipeline.build_network("dw669-wiadukt")[0]
+    assert net.sections["w55801516:3245115914-6076046143"].width == 6.5
+    turn = next(c for c in net.chains if c.id.startswith("c:w967906969:"))
+    assert min(turn.hw) == pytest.approx(3.25)
+    assert max(turn.hw) == pytest.approx(5.25)
+    assert sum("offer_turn_width_m" in sec.provenance for sec in net.sections.values()) == 5
 
 
 def test_turn_floor_preserves_clearance():
@@ -39,14 +50,19 @@ def test_turn_floor_preserves_clearance():
 
 # WORKING_VALUE low-speed front axle paths (east, south) from the feeder
 # through the gate and back. The two one-way connectors differ.
-INBOUND = [(116.85, 329), (107, 316), (98, 305), (90.1, 296), (91.95, 288), (97, 279), (102, 274),
- (110, 272), (118, 275), (129, 287), (141.72, 306), (153.38, 323), (163.0, 340), (171.4, 359),
- (182.35, 386), (190.35, 404), (196, 413), (202.8, 420), (217.6, 432.8), (227.6, 439),
- (234.5, 446.6), (239, 452), (246, 451), (252, 448), (256.7, 451.4), (264, 459), (269, 465)]
-OUTBOUND = [(259.5, 455), (254.6, 448.65), (249.4, 447.26), (244, 449.9), (238, 450.65), (234, 446),
- (224.65, 435), (212.8, 426), (201.55, 416.25), (192.95, 404.4), (187.1, 390.8), (176.15, 363),
- (163.7, 335.5), (148.4, 309.5), (139.8, 297.3), (130, 285.7), (119, 275.5), (108, 271.5),
- (98, 274), (87, 277), (77, 278.6), (70.7, 273.65), (63.6, 264.7), (54.5, 253)]
+INBOUND = [
+    (116.85, 329), (107, 316), (98, 305), (90.1, 296), (91.95, 288), (97, 279), (102, 274),
+    (110, 272), (118, 275), (129, 287), (141.72, 306), (153.38, 323), (163.0, 340), (171.4, 359),
+    (182.35, 386), (190.35, 404), (196, 413), (202.8, 420), (217.6, 432.8), (227.6, 439),
+    (234.5, 446.6), (239, 452), (246, 451), (252, 448), (256.7, 451.4), (264, 459), (269, 465),
+]
+OUTBOUND = [
+    (259.5, 455), (254.6, 448.65), (249.4, 447.26), (244, 449.9), (238, 450.65), (234, 446),
+    (224.65, 435), (212.8, 426), (201.55, 416.25), (192.95, 404.4), (187.1, 390.8), (176.15, 363),
+    (163.7, 335.5), (148.4, 309.5), (139.8, 297.3), (130, 285.7), (119, 275.5), (108, 271.5),
+    (98, 274), (87, 277), (77, 278.6), (70.7, 273.65), (63.6, 264.7), (54.5, 253),
+]
+
 
 def swept_bodies(points):
     """Tractrix model from helium-tor-naczepy-s25, 16.47 m tractor + curtainsider."""
@@ -147,3 +163,44 @@ def test_private_offer_corridor():
         gaps.append((gap, name, point.x, point.y))
     print("nearest props", sorted(gaps)[:5])
     assert min(gaps)[0] >= .5, min(gaps)
+
+def test_remaining_tile_furniture():
+    """Compare the same full-tile Helium tracks outside the redesigned approach.
+
+    A 2-D projection also sees the road below the viaduct. Use a paired comparison
+    here, while the actual warehouse manoeuvre above has absolute clearance limits.
+    """
+    required = ("WIADUKT_WORLD", "WIADUKT_BASE_WORLD", "WIADUKT_TRACKS")
+    if not all(os.environ.get(key) for key in required):
+        pytest.skip("needs both private GLB exports and baseline Helium rectangle arrays")
+    world, base, tracks = (Path(os.environ[key]) for key in required)
+    poses = np.concatenate([np.load(tracks / f"etap2-{name}.npy") for name in ("tam", "powrot")])
+    bodies = shapely.polygons(poses.reshape(-1, 4, 2))
+    local = shapely.box(43, -481, 285, -238)
+    tree = shapely.STRtree(bodies[~shapely.intersects(local, bodies)])
+    assert len(tree)
+
+    def contacts(folder):
+        hits = {}
+        chunks = sorted(folder.glob("instances_*.json"))
+        assert len(chunks) == 64
+        for path in chunks:
+            items = json.loads(path.read_bytes())["instances"]
+            if items:
+                points = shapely.points([(i["e"], i["n"]) for i in items])
+                # Same conservative support allowance as for signs in the approach.
+                indices, poses_hit = tree.query(points, predicate="dwithin", distance=1.)
+                for i, j in zip(indices, poses_hit):
+                    hits.setdefault(items[i]["p"], set()).add(int(j))
+            for name, triangles in collision_triangles(path.with_name("chunk_" + path.stem[10:] + ".glb")):
+                if name == "collision_asphalt":
+                    continue
+                faces = shapely.convex_hull(shapely.polygons(triangles))
+                indices = tree.query(faces, predicate="intersects")[1]
+                hits.setdefault(name, set()).update(indices.tolist())
+        return hits
+
+    before, after = contacts(base), contacts(world)
+    added = {k: len(v - before.get(k, set())) for k, v in after.items() if v - before.get(k, set())}
+    print("outside approach, baseline 2D contacts", {k: len(v) for k, v in before.items()})
+    assert not added, added
