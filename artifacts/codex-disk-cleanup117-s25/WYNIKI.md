@@ -118,15 +118,9 @@ Rozmiary logiczne dostępnych plików bez punktów ponownej analizy. Library jes
 
 - 48,942 GB — E:\kamion-wt\build12-s25\game\Library
 - 18,831 GB — .claude\worktrees\win-build\game\Library
-- 3,005 GB — E:\kamion-wt\codex-kafle-komplet-s25\game\Library
 - 2,878 GB — .claude\worktrees\agent-a492e5af856a32ed3\game\Library
 - 1,451 GB — D:\kamion-wt\codex-kafle-poprawki-s25\game\Library
 - 0,581 GB — .claude\worktrees\agent-a1e9a7a0a869fb425\game\Library
-- 0,007 GB — D:\kamion-wt\codex-publikacja13-s25\game\Library
-- 0,007 GB — E:\kamion-wt\codex-odbior-nowe-kafle-s25\game\Library
-- 0,007 GB — E:\kamion-wt\codex-ktl-q16-zimny-start-s25\game\Library
-- 0,007 GB — D:\kamion-wt\codex-ktl-q15-ladowanie-s25\game\Library
-- 0,007 GB — E:\kamion-wt\codex-ktl-q14-knyszyn-s25\game\Library
 
 ## Niescalone gałęzie lokalne z ostatnim statusem exit= (231)
 Stan względem main cb960c4165. Kod oznacza zakończenie procesu, wynik wymaga przeglądu.
@@ -366,3 +360,17 @@ Stan względem main cb960c4165. Kod oznacza zakończenie procesu, wynik wymaga p
 ## Usuwanie
 E — usunięto codex-publikuj-bezpiecznie-s25 (6 302 249 169 B plików). Ostatni status exit=0, czysty Git, c3c3212205 jest przodkiem main. Po próbie rmwt.ps1 -DryRun wykonano rmwt.ps1 i git worktree prune. Brak katalogu, aliasu i rejestracji, gałąź zachowana. Wolne bezpośrednio przed i po 58 268 512 256 → 64 668 942 336 B.
 C — oba osierocone katalogi pozostawiono. tile-bialystok-dojlidy-gorne-s25 jest chroniony, codex-game-triage126-s25 (0,483 GB) ma niescalony wynik exit=0. Na D i E nie znaleziono osieroconych katalogów fizycznych.
+
+## Wynik
+Wolne po operacjach według Get-PSDrive (GB) i zmiana względem początku
+
+| Dysk | Przed | Po | Zmiana |
+|---|---:|---:|---:|
+| C | 87,221 | 87,217 | −0,004 |
+| D | 56,805 | 56,805 | 0,000 |
+| E | 58,269 | 64,669 | +6,400 |
+
+Z porządków odzyskano na E 6,400 GB, na C i D 0 GB. Zmiana na C obejmuje inne procesy.
+Wszystkie pięć głównych game/Library jest chronionych. Pominięto zagnieżdżone projekty i cache chronionych lub pracujących zleceń. Brak cli-try*.log powyżej 50 MiB w skanie. Nie uruchomiono uv cache prune, bo uv cache dir wskazuje AppData poza repo, objęte zakazem czyszczenia. D:\kamion-archive i D:\kamion-backup nie znaleziono (Test-Path).
+Lider może po odbiorze i scaleniu ocenić zwolnienie codex-publikacja13-s25 na D (27,148 GB logicznie). Na E największa chroniona Library to build12-s25 (48,942 GB). Wymaga osobnej decyzji. Bez zmian gry, Unity, testów GIS i visual-qa.
+Kontrola lidera — git worktree list oraz Get-PSDrive C,D,E.
