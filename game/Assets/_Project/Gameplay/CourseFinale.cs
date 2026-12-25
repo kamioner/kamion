@@ -213,13 +213,14 @@ namespace Game.Gameplay
                 case NextCourse.Command.CancelScan:
                     refusal = nav.CargoOfferStatus;
                     if (string.IsNullOrEmpty(refusal) || refusal == NavText.CargoReady) refusal = "Przestaw zestaw o kilka metrów.";
+                    refusal = "Nie przyjęto kursu. " + refusal;
                     nav.StopTripChoiceRefresh?.Invoke();
                     break;
             }
             // An accepted course closes this line in the next Update.
             if (course.Current == NextCourse.Step.Accepted) return;
             bool refused = course.Current == NextCourse.Step.Refused;
-            string text = refused ? "Nie przyjęto kursu. " + refusal
+            string text = refused ? refusal
                 : course.Current == NextCourse.Step.Checking ? "Odbieram zlecenie…"
                 : PayoutCard.PickupHint(edge, bearing);
             view.ShowHint(text, refused);

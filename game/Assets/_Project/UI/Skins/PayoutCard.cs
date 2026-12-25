@@ -11,6 +11,23 @@ namespace Game.UI.Skins
     public sealed class PayoutCard
     {
         static readonly CultureInfo Polish = CultureInfo.GetCultureInfo("pl-PL");
+        // The driver can move up to 1.5 km from the pickup before CourseFinale cancels it.
+        // Prepare the four bearings for each displayed distance once, outside the drive.
+        static readonly string[] Sides = { "przed Tobą", "za Tobą", "po prawej", "po lewej" };
+        static readonly string[] PickupLines = BuildPickupLines();
+
+        static string[] BuildPickupLines()
+        {
+            var lines = new string[(40 + 26) * Sides.Length]; // 5..200 by 5, then 250..1500 by 50
+            for (int i = 0; i < lines.Length; i += Sides.Length)
+            {
+                int step = i / Sides.Length + 1;
+                string distance = Metres(step <= 40 ? step * 5 : 200 + (step - 40) * 50);
+                for (int side = 0; side < Sides.Length; side++)
+                    lines[i + side] = "Załadunek: " + distance + ", " + Sides[side] + ".";
+            }
+            return lines;
+        }
 
         // ---- finished course ----
         public bool JustPaid;
@@ -140,9 +157,13 @@ namespace Game.UI.Skins
         {
             if (toEdgeM <= 0) return "Miejsce załadunku. Zatrzymaj zestaw.";
             double angle = Math.IEEERemainder(bearingDeg, 360);
-            string side = Math.Abs(angle) <= 45 ? "przed Tobą" : Math.Abs(angle) >= 135 ? "za Tobą"
-                : angle > 0 ? "po prawej" : "po lewej";
-            return "Załadunek: " + Metres(toEdgeM) + ", " + side + ".";
+            int side = Math.Abs(angle) <= 45 ? 0 : Math.Abs(angle) >= 135 ? 1 : angle > 0 ? 2 : 3;
+            if (toEdgeM <= 1500)
+            {
+                int step = toEdgeM <= 200 ? (int)Math.Ceiling(toEdgeM / 5) : 40 + (int)Math.Ceiling((toEdgeM - 200) / 50);
+                return PickupLines[(Math.Max(step, 1) - 1) * Sides.Length + side];
+            }
+            return "Załadunek: " + Metres(toEdgeM) + ", " + Sides[side] + ".";
         }
 
         static string LowerFirst(string s) =>
