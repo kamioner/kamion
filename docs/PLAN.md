@@ -10,7 +10,7 @@ Kolejność ustala producent. Stan: czeka / w toku / do odbioru / gotowe. Opis s
 | 2 | Zlecenie bez nazw technicznych, mapa całej trasy z A i B | interfejs, kariera | w toku |
 | 3 | Menu główne: „Pierwszy kurs” albo „Kontynuuj” (wzór ETS2) | interfejs | w toku, potem zgoda właściciela |
 | 4 | Pierwszy kurs „Przejmij zestaw”: ostatnie 4–5 km `etap2-powrot`, 10–15 minut | kariera, swiat | czeka: miejsce startu |
-| 5 | Jedna podpowiedź naraz, klawisz zgodny z urządzeniem | pierwsza-godzina | w toku |
+| 5 | Jedna podpowiedź naraz, klawisz zgodny z urządzeniem | pierwsza-godzina | do odbioru w grze (studio-pierwsza-godzina) |
 | 6 | Czysty ekran jazdy: bez „Klaksonu”, GPS zwinięty na placu | interfejs | czeka |
 | 7 | Cofanie, którego można się nauczyć: obrys, „Spróbuj od nowa”, „Oddaj placowemu” | jazda, pierwsza-godzina | w toku |
 | 8 | Finał i wypłata na jednym ekranie z następnym kursem | kariera, interfejs | w toku |
