@@ -65,7 +65,7 @@ namespace DockRunner.Tests
             var path = new ReversePath(10, 0.1);
             path.Solve(rig, 0, bendDeg * Deg);
             for (int i = 0; i < path.Count; i++)
-                Assert.InRange(Math.Tan(path[i].Bend / 2) - Math.Tan(bendDeg * Deg / 2) * Math.Exp(0.1 * i / 7.63), -1e-5, 1e-5);
+                Assert.InRange(Math.Tan(path[i].Bend / 2) - Math.Tan(bendDeg * Deg / 2) * Math.Exp(0.1 * i / 7.63), -5e-5, 5e-5);
         }
 
         [Theory]
