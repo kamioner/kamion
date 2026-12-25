@@ -110,6 +110,16 @@ namespace Game.Gameplay
             return false;
         }
 
+        /// <summary>Restore the menu fields and the route used to resume a delivery, including regular offers.</summary>
+        public static NavTripData DescribeDelivery(SavedGame save, string definitionId)
+        {
+            var job = CareerCatalog.LoadTrips()?.Find(definitionId);
+            CourseCard.Split(job?.label, out var cargo, out _, out var to);
+            save.Cargo = cargo;
+            save.Destination = to ?? CourseCard.Unnamed;
+            return job;
+        }
+
         SavedGame Read(CompanyProfile company)
         {
             var save = new SavedGame { Company = company.DisplayName, Balance = company.Balance };
@@ -120,11 +130,7 @@ namespace Game.Gameplay
                 save.Place = PlaceCatalog.Current.Place(saved);
                 if (flow.Current != DeliveryFlow.Stage.Unloaded && flow.Current != DeliveryFlow.Stage.Abandoned)
                 {
-                    var asset = Resources.Load<TextAsset>("Nav/cargo_trips.authored");
-                    var job = asset ? JsonUtility.FromJson<NavTripsData>(asset.text).Find(flow.DefinitionId) : null;
-                    CourseCard.Split(job?.label, out var cargo, out _, out var to);
-                    save.Cargo = cargo;
-                    save.Destination = to ?? CourseCard.Unnamed;
+                    var job = DescribeDelivery(save, flow.DefinitionId);
                     continueRegion = StartPlace.Resume(saved, job?.tiles, InBuild, Startable);
                     if (continueRegion == null) save.Problem = NoPlace;
                     return save;

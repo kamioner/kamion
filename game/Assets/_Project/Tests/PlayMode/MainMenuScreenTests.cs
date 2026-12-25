@@ -31,6 +31,15 @@ namespace Game.Tests
             target.SendEvent(e);
         }
 
+        [Test]
+        public void RegularCourseHasAMenuDescription()
+        {
+            var save = new SavedGame();
+            Assert.IsNotNull(MainMenuSession.DescribeDelivery(save, "etap2-tam-staly"));
+            Assert.AreEqual("Pełny zestaw palet", save.Cargo);
+            Assert.AreEqual("Zakład przy DW678", save.Destination);
+        }
+
         [UnityTest]
         public IEnumerator EveryPageHasAFocusInBothSkins()
         {
