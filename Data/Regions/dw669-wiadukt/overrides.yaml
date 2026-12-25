@@ -213,6 +213,13 @@ overrides:
     set: {offer_route: true, offer_turn_width_m: [[0, 9], [0.7, 8], [1, 8]]}
 
 
+  - id: dw669-wiadukt-offer-no-apron-through-fence
+    target: {building: "bdot:2BE4B431-7A7B-1BF0-E053-CC2BA8C0D140"}
+    reason: >-
+      Poszerzony dojazd przekracza próg powierzchni placu dla docks_for.
+      Trzy dodatkowe doki generują płytę przez płot przy otwartej bramie
+      w (251, -460). Zachować ścianę bez doków jak w serii 70af56b8d4.
+    set: {hero: true, max_docks_per_facade: 0, hall_sign: false}
   - id: narrow-s25-dw669-wiadukt-11
     target: {edge: "w217593798:718888901-718888891"}
     reason: >-

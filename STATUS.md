@@ -9861,3 +9861,5 @@ codex-luk-wiadukt-s25 | Pierwsza próba profilu, 55/22/7, blokada całej krawęd
 codex-luk-wiadukt-s25 | Lokalny zapas D94 i profile na obu łącznikach, kontrola ID w prywatnym skrypcie. Dalej: pwsh artifacts/luk/build.ps1
 
 codex-luk-wiadukt-s25 | Build 35 unikalnych ID na 70af56b8d4, 54/22/7. High 16/16 PNG obejrzane, zmiana doków przy magazynie. Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_offer_turn.py
+
+codex-luk-wiadukt-s25 | Kontrola collision_fence: dodatkowy plac doków na płocie, jawny limit dla hali. Dalej: pwsh artifacts/luk/build.ps1
