@@ -334,24 +334,49 @@ namespace Game.Gameplay
             catch (System.Exception ex) { ResumeError(ex); }
         }
 
-        public void SaveNow() => SaveDelivery(WorldStreamer.Active, true);
+        float m_RetrySaveAt;
+        internal System.DateTime? LastCheckpoint => m_Resume?.LastCheckpoint();
 
-        void OnApplicationQuit() => SaveDelivery(WorldStreamer.Active, true);
+        // No checkpoint to write on a free drive or after a completed save.
+        public bool SaveNow()
+        {
+            if (m_Restoring != null) return false;
+            if (m_CargoTrip == null)
+            {
+                var flow = Offers?.Active;
+                return flow == null || flow.Current == DeliveryFlow.Stage.Unloaded || flow.Current == DeliveryFlow.Stage.Abandoned;
+            }
+            return SaveDelivery(WorldStreamer.Active, true);
+        }
 
-        void SaveDelivery(WorldStreamer ws, bool force)
+        void OnApplicationQuit() => SaveNow();
+
+        const string SaveError = "Nie udało się zapisać kursu. Spróbuj ponownie.";
+
+        bool SaveDelivery(WorldStreamer ws, bool force)
         {
             if (ws == null || nav == null || m_ResumeError != null || m_Restoring != null || m_CargoTrip == null ||
-                Offers?.Active == null) return;
+                Offers?.Active == null || (!force && Time.unscaledTime < m_RetrySaveAt)) return false;
             try
             {
                 if (m_CargoTrip.Current < 0 || m_CargoTrip.Legs[m_CargoTrip.Current].RegionId != nav.regionId)
                     m_CargoTrip.SetCurrent(nav.regionId);
                 // Preserve the last known leg while recording the actual tile on a detour.
-                m_Resume.Save(ws, nav.regionId, m_CargoTrip.Current, force);
+                if (!m_Resume.Save(ws, nav.regionId, m_CargoTrip.Current, force)) return false;
+                m_RetrySaveAt = 0f;
+                if (nav.CargoOfferStatus == SaveError) nav.CargoOfferStatus = null;
                 var stage = Offers.Active.Current;
                 if (stage == DeliveryFlow.Stage.Unloaded || stage == DeliveryFlow.Stage.Abandoned) m_CargoTrip = null;
+                return true;
             }
-            catch (System.Exception ex) { ResumeError(ex); }
+            catch (System.Exception ex)
+            {
+                // A failed write is retryable. Never clear a load error or spin on disk every frame.
+                m_RetrySaveAt = Time.unscaledTime + 30f;
+                nav.CargoOfferStatus = SaveError;
+                Debug.LogWarning("[NAV] save: " + ex.Message);
+                return false;
+            }
         }
 
         // ------------------------------------------------------------------ multi-tile trip (ADR 0302)
@@ -596,6 +621,7 @@ namespace Game.Gameplay
                 if (TryGetComponent(out ManifestLoad manifest)) manifest.ClearAbandoned(abandonedId);
                 m_CargoTrip = null;
                 m_ResumeError = null;
+                m_RetrySaveAt = 0f;
                 nav.ActiveCargoId = null;
                 nav.EndTrip(false);
                 ClearPlan();
@@ -665,6 +691,7 @@ namespace Game.Gameplay
                     }
                     if (!m_Resume.Confirm(ws, job.id, job.cargoPreset, job.agreedGrosz, nav.regionId)) return false;
                     m_CargoTrip = trip;
+                    m_RetrySaveAt = 0f;
                     AcceptedId = Offers.Active.DeliveryId;
                 }
                 catch (System.Exception ex)
@@ -674,7 +701,7 @@ namespace Game.Gameplay
                          active.Current == DeliveryFlow.Stage.Unloaded) &&
                         (ex is System.IO.IOException || ex is System.UnauthorizedAccessException))
                     {
-                        nav.CargoOfferStatus = "Nie udało się zapisać kursu. Spróbuj ponownie.";
+                        nav.CargoOfferStatus = SaveError;
                         Debug.LogWarning($"[NAV] dispatch: {ex.Message}");
                         return false;
                     }
