@@ -123,6 +123,16 @@ namespace Game.Tests
         }
 
         [Test]
+        public void WaitingForConfirmationDoesNotAllocateOrPay()
+        {
+            var box = Box;
+            Assert.IsTrue(settlement.CanConfirm("A", dock, box, 0));
+            Assert.That(() => { settlement.CanConfirm("A", dock, box, 0); },
+                UnityEngine.TestTools.Constraints.Is.Not.AllocatingGCMemory());
+            Assert.AreEqual(DeliveryReceipt.Status.Pending, DeliveryReceipt.Find(ledger.Read(), id).State);
+        }
+
+        [Test]
         public void RecorderReadsRearContactsAndIgnoresOwnBodiesWithoutGarbage()
         {
             Spawn<WorldStreamer>();

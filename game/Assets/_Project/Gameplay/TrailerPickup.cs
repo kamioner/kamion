@@ -15,6 +15,9 @@ namespace Game.Gameplay
         internal void Bind(ManifestLoad load) => manifest = load;
         internal bool ReadyFor(DeliveryFlow active) => Ready && flow == active &&
             (flow.Current == DeliveryFlow.Stage.Driving || flow.Current == DeliveryFlow.Stage.AtDock);
+        // Observe refreshes the ID on each trailer change. Never format it for every frame at the ramp.
+        internal bool IsObserved(TrailerBody trailer, string requiredId) =>
+            ReferenceEquals(observed, trailer) && observedId != null && observedId == requiredId;
         TrailerBody observed;
         string observedId;
         long sequence;

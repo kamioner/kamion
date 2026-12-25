@@ -24,6 +24,29 @@ namespace Game.Tests
     /// </summary>
     public class NavTripTests
     {
+        [Test]
+        public void BothDisplaysYieldTheTurnToTheActiveInstruction()
+        {
+            var nav = New("Guidance").AddComponent<NavigationService>();
+            Assert.IsTrue(nav.ShowTurn);
+            nav.GuideVisible = true;
+            Assert.IsTrue(nav.LocalInstruction);
+            Assert.IsFalse(nav.ShowTurn);
+            nav.GuideVisible = false;
+            nav.DispatcherLine = "Łuk pod wiaduktem.";
+            Assert.IsFalse(nav.LocalInstruction);
+            Assert.IsFalse(nav.ShowTurn);
+            nav.DispatcherLine = null;
+            nav.DeliveryDock = Vector2.zero;
+            Assert.IsTrue(nav.LocalInstruction);
+            Assert.IsFalse(nav.ShowTurn);
+            nav.DeliveryDock = null;
+            nav.WithoutGps = true;
+            Assert.IsFalse(nav.ShowTurn);
+            nav.WithoutGps = false;
+            Assert.IsTrue(nav.ShowTurn);
+        }
+
         [TestCase("dw669-palety")]
         [TestCase("jezewo-materialy")]
         [TestCase("jezewo-powrot")]

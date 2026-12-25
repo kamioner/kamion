@@ -74,7 +74,7 @@ namespace Game.Gameplay
                  (attached.Preset == CargoPreset.Gross40t && offers.CargoPreset == nameof(CargoPreset.Gross40t))) &&
                 (flow.Current == DeliveryFlow.Stage.Driving || flow.Current == DeliveryFlow.Stage.AtDock) &&
                 Evaluate(observedDock, dock, trailer, tolerance) == UnloadGate.Result.Ready &&
-                offers.TrailerId == attached.GetEntityId().ToString();
+                pickup.IsObserved(attached, offers.TrailerId);
         }
 
         // Supply fresh footprints in the same frame. A null result means the cargo was not released.
