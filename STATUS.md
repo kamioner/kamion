@@ -9851,3 +9851,6 @@ Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\cod
 
 codex-podlasie-produkty90-s25 — 0 kopii, 0 GB, blokada czyszczenia Library na D, 77 testów GIS OK. Raport artifacts/codex-podlasie-produkty90-s25/WYNIKI.md.
 Następny krok po scaleniu: pwsh -File artifacts/codex-podlasie-produkty90-s25/audit.ps1 recheck
+
+codex-szybszy-generator-s25 — próbki 5 grup, union_all Wiadukt 2,537 s → 0,008 s, zgodne WKB. Odbiór exit=0.
+Następny krok: ./artifacts/run.ps1 before dw678-06,dw669-wiadukt,bialystok-bojary
