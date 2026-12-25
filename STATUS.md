@@ -9871,3 +9871,5 @@ codex-main-unity5-s25 — przebieg after-clear, log artifacts/codex-main-unity5-
 codex-main-unity5-s25 — przebieg after-overcast, log artifacts/codex-main-unity5-s25/after-overcast.txt. Następny krok pod slotem unity: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-main-unity5-s25/after-overcast.txt
 
 codex-main-unity5-s25 — przebieg EditMode, log artifacts/codex-main-unity5-s25/EditMode.txt. Następny krok pod slotem unity: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+codex-main-unity5-s25 — przebieg PlayMode, log artifacts/codex-main-unity5-s25/PlayMode.txt. Następny krok pod slotem unity: pwsh scripts/build-windows.ps1
