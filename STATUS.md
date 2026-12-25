@@ -9854,3 +9854,4 @@ Następny krok po scaleniu: pwsh -File artifacts/codex-podlasie-produkty90-s25/a
 
 codex-podlasie-produkty92-s25 — audyt 11 kafli, wszystkie niescalone. Następny krok: Get-ChildItem C:/kamion-wt/codex-integ-gra-s25/game/Library -Force
 codex-podlasie-produkty92-s25 — usunięto 3143584343 B cache C, zachowano .meta. Następny krok: pwsh -File artifacts/codex-podlasie-produkty92-s25/audit.ps1 after
+codex-podlasie-produkty92-s25 — 77 testów OK, 0 scalonych, Unity blokuje D. Raport artifacts/codex-podlasie-produkty92-s25/WYNIKI.md. Po scaleniu: pwsh -File artifacts/codex-podlasie-produkty92-s25/audit.ps1 recheck

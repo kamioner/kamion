@@ -5,6 +5,8 @@ Przy odbiorze nowych dostaw otwórz junction `artifacts/produkty-podlasie/<kafel
 Jeśli wszystkie kafle mają `ancestor=1`, po scaleniu uruchom w worktree rundy z dołączonym skryptem `pwsh -File artifacts/<nazwa-zadania>/audit.ps1 recheck` (np. dla `codex-podlasie-produkty86-s25`). W `recheck.csv` wybierz do archiwizacji tylko pary `branch` i `sha` z `ancestor=0` i `status=exit=0`. Po archiwizacji dopasuj pole `commit` manifestu przez junction do tego samego `sha`.
 Po zmianie main odśwież audyt w worktree odpowiedniej rundy, np. `pwsh -File artifacts/codex-podlasie-produkty87-s25/audit.ps1 recheck`. Przed importem porównaj SHA z raportu z polem commit w manifeście odczytanym przez junction. Pliki Library i Temp nie wchodzą w skład dostawy.
 
+Jeśli ponowny audyt nie wykazuje żadnej scalonej rewizji, pozostaw dotychczasowe przypisanie manifestów do importu. Pusty wykaz nowych dostaw nie unieważnia zweryfikowanych paczek na F.
+
 W `after.csv` filtruj wiersze `tile-podlaskie-*-s25`. Puste pole `ancestor` przy innych zadaniach dotyczy kontroli cache SSD. Kod `1` oznacza niescaloną rewizję. Inny kod poza `0` i `1` oznacza błąd kontroli Git. W obu przypadkach pomiń wiersz przy imporcie i zachowaj worktree. Zero skopiowanych bajtów w raporcie nie określa rozmiaru wcześniejszych dostaw na F.
 
 W najnowszym pomiarze (after.csv lub recheck.csv) wybierz do archiwizacji tylko kafle z ancestor=0 i statusem exit=0. Zachowaj ten wiersz z pełnym SHA do odbioru po usunięciu worktree. Wynik kontroli nie potwierdza jeszcze skopiowania paczki. Kolumna tile zawiera nazwę zadania, np. tile-podlaskie-062-099-r2-s25. Dla tej rewizji otwórz junction podlaskie-062-099 i dopasuj pole commit manifestu do kolumny sha. Zachowaj oznaczenie wariantu r2 w protokole odbioru.
