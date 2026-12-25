@@ -9869,3 +9869,5 @@ codex-luk-wiadukt-s25 | Test GLB czerwony na bazie, po zmianie 137/137, nawierzc
 codex-luk-wiadukt-s25 | Korekta odsunięcia w646816239, kontrola sieci potwierdziła 6,50 m na w55801516. Dalej: pwsh artifacts/luk/build.ps1
 
 codex-luk-wiadukt-s25 | 139/139 na ostatniej wersji, kontrola umeblowania na całym kaflu i 844 łańcuchów, obejrzane zdjęcia z lastqa. Dalej: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-luk-wiadukt-s25/audit.txt'
+
+codex-luk-wiadukt-s25 | Raport i SHA 278+278, build 44fb05312a. Następny krok lidera przed próbą playera: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-luk-wiadukt-s25/WYNIKI.md'
