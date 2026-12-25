@@ -529,6 +529,7 @@ aw\derived\<kafel> /MIR` dla każdego przebudowanego kafla; przed reimportem spr
 - 22.11 01:2x (s24) :17 — 4 agentów wznowionych po limicie pracuje.
 - 22.11 :xx (s24) **Scalony monuments-s24 (ADR 0325)**: figura Zygmunta Augusta (2380 tris, kryza/korona/łańcuchy/płaszcz bez rąk — jak rzeźba; twarz toporna, w cieniu ciemna), bruk Placu Czarnieckiego: granit w romby z czerwonymi pasami (krata 2,255 m / 53,75° z ortofoto), tekstury +16,6 MB High; EditMode 1412/0. Kafle NIE synchronizowane (fala 6 przebudowuje bez tego kodu → knyszyn/tykocin do przebudowy po fali). Do usunięcia ręcznie: C:\artifacts\monuments-s24 (rendery Blendera poza repo, blokada zabezpieczeń). Pozostali: regen-wave-6, road-surface, banks-verges.
 - 22.11 :17 (s24) — 3 agentów w toku (fala 6/build #4, road-surface, banks-verges).
+- **25.12 13:50 (auto-merge)** scalono 0, pominięto 0 (konflikty).
 - **25.12 13:21 (auto-merge)** scalono 0, pominięto 0 (konflikty).
 - **25.12 12:53 (auto-merge)** scalono 0, pominięto 0 (konflikty).
 - **25.12 12:45 (lider) KAFLE 27+4 OPUBLIKOWANE** do wspólnych danych: 4215 plików podmienionych, SHA każdego sprawdzone przez skrypt, state=done. Kopia i dziennik: `artifacts/publikacja-13-s26/` (20 GB na C, nie usuwać do udanego odbioru; cofnięcie: publikuj-kafle.ps1 z -Rollback -Go i tym samym Root i Journal). Przepuszczone 30 BLOCK: skarpy edge_batter i pojedyncze urwane pasy poza trasą, do poprawy po #13. Zlecone **codex-odbior-13-s25** (oba kursy od nowej gry na main i opublikowanych kaflach). Po jego odbiorze pytanie do właściciela o #13.
