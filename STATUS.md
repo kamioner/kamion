@@ -9868,3 +9868,4 @@ codex-odbior-13-s25 Zdjęcia High clear i overcast, oględziny photos.png. Dalej
 codex-odbior-13-s25 Budżety 76/77, stary model Bieżeństwa. Dalej blender -b --factory-startup -P tools/blender/world/landmarks/make_viaduct.py -- --spec Data/Regions/bialystok-industrial-c/generated/landmarks/viaduct_biezenstwa.spec.json
 codex-odbior-13-s25 Blender odtworzył identyczny GLB, zmieniony tylko SHA specyfikacji. Dalej wgpy.cmd -m pytest -q tests/gis/test_hero_bridge.py
 codex-odbior-13-s25 Zapas do podstaw słupów ≥0,469 m, do ogrodzeń ≥1,682 m. Dalej pwsh drive.ps1 endclear etap2-tam dw678-03 0 clear photoEndclear
+codex-odbior-13-s25 Odbiór negatywny, brama −0,395 m, 77/77. Dalej Import-Csv ../../../artifacts/codex-odbior-13-s25/r3/margin.csv | Where-Object inside -eq 0.00000
