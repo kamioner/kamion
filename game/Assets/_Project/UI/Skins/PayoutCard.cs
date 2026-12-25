@@ -14,7 +14,7 @@ namespace Game.UI.Skins
 
         // ---- finished course ----
         public bool JustPaid;
-        public string Course, Freight;
+        public string Course, Freight, DockResult;
         public decimal Payment;
         /// <summary>Null when no fuel was booked for the course.</summary>
         public decimal? FuelCost;
@@ -59,6 +59,7 @@ namespace Game.UI.Skins
                     lines.Add((Whole ? "Droga" : "Droga od wczytania gry", Km.Value.ToString("0.0", Polish) + " km"));
                 if (Seconds.HasValue && Seconds.Value >= 1)
                     lines.Add((Whole ? "Czas" : "Czas od wczytania gry", Duration(Seconds.Value)));
+                if (JustPaid && !string.IsNullOrWhiteSpace(DockResult)) lines.Add(("Cofanie", DockResult));
                 return lines;
             }
         }

@@ -41,6 +41,7 @@ namespace Game.Gameplay
             public bool SlowTurn, SharpTurn;
             public float TurnM;
             public Dock Dock;
+            public DockTries Tries;
         }
 
         // All thresholds WORKING_VALUE until a new player has driven the course.
@@ -55,7 +56,7 @@ namespace Game.Gameplay
         /// <summary>Changes whenever something worth saving changed.</summary>
         public int Version { get; private set; }
 
-        float m_OfferS, m_PayoutS, m_GpsM, m_GpsS, m_WelcomeS, m_BackM, m_LastTurnM = float.PositiveInfinity;
+        float m_OfferS, m_PayoutS, m_GpsM, m_GpsS, m_WelcomeS, m_LastTurnM = float.PositiveInfinity;
         bool m_BrakeShown, m_WideShown;
 
         public FirstCourseGuide(Status state = Status.New, Learnt done = Learnt.None)
@@ -122,11 +123,11 @@ namespace Game.Gameplay
 
             if (!o.ParkingBrake) Learn(Learnt.Release);
             if (o.SpeedKmh > MovingKmh) Learn(Learnt.DriveOff | Learnt.Welcome);
-            return o.Dock != Dock.None ? AtDock(o, dt) : OnRoad(o, dt);
+            return o.Dock != Dock.None ? AtDock(o) : OnRoad(o, dt);
         }
 
         // Learnt steps return None, so the usual dock line of the game takes over.
-        Step AtDock(in Observation o, float dt)
+        Step AtDock(in Observation o)
         {
             if (o.Dock == Dock.Setup) return Has(Learnt.ReverseStart) ? Step.None : Step.StopAtReverseStart;
             if (o.Dock != Dock.Adjust) Learn(Learnt.ReverseStart);
@@ -136,10 +137,14 @@ namespace Game.Gameplay
             switch (o.Dock)
             {
                 case Dock.BackUp:
-                    if (!Has(Learnt.Reverse)) return o.SpeedKmh > RollingKmh ? Step.StopHere : Step.SelectReverse;
+                    // Recovery parks the rig in drive, even if the player already learnt both controls.
+                    if (o.Tries?.HandedOver == true) return Step.None;
+                    bool retry = o.Tries?.Failed > 0 && !o.Tries.Trying;
+                    if (retry && o.ParkingBrake) return Step.ReleaseBrake;
+                    if (!Has(Learnt.Reverse) || (retry && !o.Reverse))
+                        return o.SpeedKmh > RollingKmh ? Step.StopHere : Step.SelectReverse;
                     if (Has(Learnt.Backing) || !o.Reverse) return Step.None;
-                    m_BackM += Math.Max(0f, -o.SpeedKmh) / 3.6f * dt;
-                    if (m_BackM < BackingM) return Step.ReverseSlowly;
+                    if ((o.Tries?.BackedM ?? 0) < BackingM) return Step.ReverseSlowly;
                     Learn(Learnt.Backing);
                     return Step.None;
                 case Dock.Stop: return Has(Learnt.DockStop) ? Step.None : Step.StopHere;
@@ -280,7 +285,7 @@ namespace Game.Gameplay
         static string Name(string control) =>
             string.IsNullOrWhiteSpace(control) ? "brak przypisania, ustaw w sterowaniu" : control;
 
-        /// <summary>Steps written into the live dock line ("Rampa · godz. 6 · 20 m · …") instead of a separate hint.</summary>
+        /// <summary>Steps written into the live dock line ("Rampa · …") instead of a separate hint.</summary>
         public static bool InDockLine(Step step, Dock dock) =>
             step != Step.None && dock != Dock.None && dock != Dock.Ready;
     }

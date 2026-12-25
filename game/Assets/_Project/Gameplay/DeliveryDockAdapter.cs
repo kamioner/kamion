@@ -22,33 +22,17 @@ namespace Game.Gameplay
         string region, key, gateId, courseLabel;
         bool approaching, positioned;
         NavTripData trip;
-        int lastHour, lastMetres;
+        int lastMetres;
+        bool lastSetup;
         string lastCorrection;
-        bool initialized, visible;
+        bool initialized, visible, retryPrompt;
         CompanyProfile.Store store;
         string guide;
-        FirstCourseGuide.Dock previous;
-
-        // The phase of the last frame is enough for counting metres.
-        void Track() => Attempts.Tick(previous, truck.SpeedKmh / 3.6f * Time.deltaTime);
 
         /// <summary>What the player has to do at the dock now (first-course hints).</summary>
         public FirstCourseGuide.Dock Phase { get; private set; }
-        /// <summary>Replaces the instruction of the live dock line while set. The clock bearing and distance stay.</summary>
+        /// <summary>Replaces the instruction of the live dock line while set.</summary>
         public string Instruction { get; set; }
-
-        /// <summary>Tries of the current manoeuvre, for every course.</summary>
-        public readonly DockAttempts Attempts = new DockAttempts();
-        /// <summary>Set by the driving department: put the combination at the start of the manoeuvre / into the dock, stopped.
-        /// Return false when the place is not free. While null, the matching way out is not offered.</summary>
-        public Func<bool> PlaceAtReverseStart, PlaceInDock;
-        public bool CanRetry => settlement != null && !settlement.PaidReceipt.HasValue && PlaceAtReverseStart != null && Attempts.CanRetry;
-        public bool CanHandOver => settlement != null && !settlement.PaidReceipt.HasValue && PlaceInDock != null && Attempts.CanHandOver;
-
-        /// <summary>"Spróbuj od nowa".</summary>
-        public bool TryAgain() => CanRetry && PlaceAtReverseStart() && Attempts.Retried();
-        /// <summary>"Oddaj placowemu". The unload is still confirmed by the player; no manoeuvre bonus.</summary>
-        public bool HandOver() => CanHandOver && PlaceInDock() && Attempts.GivenAway();
 
         /// <summary>One hint line in the same place as the dock messages. Null hides it.</summary>
         public void ShowGuide(string text)
@@ -96,7 +80,7 @@ namespace Game.Gameplay
         void OnDisable()
         {
             view?.Hide();
-            visible = initialized = false;
+            visible = initialized = retryPrompt = false;
             ClearDock();
             ReleaseKeys();
         }
@@ -148,20 +132,17 @@ namespace Game.Gameplay
             key = region + "/" + accepted.companyId + "/" + accepted.gateId;
             dock = new Footprint(accepted.dockX, accepted.dockY, accepted.dockYawRad,
                 accepted.dockWidthM, accepted.dockLengthM);
-            Attempts.Reset();
             settlement = new RampSettlement(profile.Ledger, navigation, truck, key,
                 accepted.companyId, payment);
         }
 
         void LateUpdate()
         {
-            previous = Phase;
             Phase = FirstCourseGuide.Dock.None;
             if (!navigation || !truck) return;
             if (!initialized || flow != navigation.Offers?.Active || (store != null && profile != store.Active))
                 Bind(store, null);
             if (settlement == null) return;
-            Track();
             if (settlement.PaidReceipt.HasValue)
             {
                 if ((store ?? navigation.Companies)?.Active?.Id != profile.Id) return;
@@ -222,8 +203,6 @@ namespace Game.Gameplay
                     nav.ReverseStart = start;
                     nav.ReverseHeadingDeg = trip.reverseHeadingDeg;
                     setup = true;
-                    dx = delta.x;
-                    dz = delta.y;
                     distance = delta.magnitude;
                     correction = NavText.AlignTractor;
                 }
@@ -238,13 +217,13 @@ namespace Game.Gameplay
                 : result == UnloadGate.Result.ParkingBrakeReleased ? FirstCourseGuide.Dock.Park
                 : FirstCourseGuide.Dock.Adjust;
             correction = Instruction ?? correction;
-            int hour = ClockHour(dx, dz, truck.Body.rotation * Vector3.forward);
-            int metres = (int)Math.Round(distance);
-            if (hint != null && hour == lastHour && metres == lastMetres && correction == lastCorrection) return;
-            lastHour = hour;
+            // No bearing or second distance while backing up. Keep the line until a displayed value changes.
+            int metres = setup || correction == null ? (int)Math.Round(distance) : 0;
+            if (hint != null && setup == lastSetup && metres == lastMetres && correction == lastCorrection) return;
+            lastSetup = setup;
             lastMetres = metres;
             lastCorrection = correction;
-            Present(false, NavText.DockHint(gateId, hour, metres, correction, setup));
+            Present(false, NavText.DockHint(gateId, 0, metres, correction, setup));
         }
 
         // WORKING_VALUE: guidance only. The unload gate always uses the actual trailer envelope.
@@ -302,13 +281,23 @@ namespace Game.Gameplay
             else map.OpenOffer(null);
         }
 
+        // The clickable retry prompt replaces the regular instruction while stopped.
+        public void SetRetryPrompt(bool shown)
+        {
+            if (retryPrompt == shown) return;
+            retryPrompt = shown;
+            if (visible || hint == null || view == null) return;
+            if (shown) view.Hide();
+            else view.ShowReason(hint);
+        }
+
         void Present(bool ready, string reason)
         {
             if (ready == visible && hint == reason) return;
             visible = ready;
             hint = reason;
             if (ready) (view ??= new DeliveryReceiptView(Confirm)).ShowReady(Key);
-            else if (reason != null) (view ??= new DeliveryReceiptView(Confirm)).ShowReason(reason);
+            else if (reason != null && !retryPrompt) (view ??= new DeliveryReceiptView(Confirm)).ShowReason(reason);
             else view?.Hide();
         }
 

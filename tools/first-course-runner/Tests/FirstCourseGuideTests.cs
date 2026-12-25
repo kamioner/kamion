@@ -113,8 +113,11 @@ namespace FirstCourseRunner.Tests
             var g = Learning(G.Learnt.All & ~G.Learnt.Reverse & ~G.Learnt.Backing);
             Assert.Equal(S.SelectReverse, g.Tick(At(G.Dock.BackUp), 0.1f));
             var back = At(G.Dock.BackUp, -3.6f, reverse: true);
-            for (int i = 0; i < 70; i++) Assert.Equal(S.ReverseSlowly, g.Tick(back, 0.1f));
-            for (int i = 0; i < 20; i++) g.Tick(back, 0.1f);
+            back.Tries = new DockTries();
+            back.Tries.Tick(-7, true, false);
+            Assert.Equal(S.ReverseSlowly, g.Tick(back, 0.1f));
+            back.Tries.Tick(-1, false, false);
+            g.Tick(back, 0.1f);
             Assert.Equal(S.None, g.Current);
             Assert.Equal(S.None, g.Tick(At(G.Dock.BackUp, 5f), 0.1f));   // pulls out for another try
         }

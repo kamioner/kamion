@@ -61,7 +61,8 @@ namespace Game.Gameplay
         readonly DockTries tries = new DockTries();
         readonly Transform[] own = new Transform[2];
 
-        object delivery, trailerModel;
+        DeliveryFlow delivery;
+        object trailerModel;
         SavedPose saved;
         ReversePath.Rig rig;
         ReversingCamera reversing;
@@ -79,7 +80,8 @@ namespace Game.Gameplay
         string note, prompt, result;
 
         /// <summary>Tries of the current delivery.</summary>
-        public DockTries Tries => tries;
+        public DockTries Tries => active ? tries : null;
+        public string ResultFor(Guid id) => delivery?.DeliveryId == id && Last.HasValue ? result : null;
         /// <summary>Set when the trailer stands in the dock, null before that. For the summary of the course.</summary>
         public Outcome? Last { get; private set; }
 
@@ -148,12 +150,13 @@ namespace Game.Gameplay
             if (camera) DrawPath(truck, trailer, box, reading.Now == DockReading.State.InPlace);
             Read(camera, reading);
             Message(level, parked, speed, reading.Now == DockReading.State.InPlace);
+            dock.SetRetryPrompt(prompted);
             view.Place();
             dock.LowerView(view.BottomFraction());
             Hold(parked, speed);
         }
 
-        void Begin(object flow)
+        void Begin(DeliveryFlow flow)
         {
             delivery = flow;
             tries.Reset();
@@ -169,12 +172,16 @@ namespace Game.Gameplay
         void End()
         {
             if (!active) return;
-            active = false;
+            active = prompted = false;
             looks = 0;
             held = 0f;
             paint?.Show(false, false);
             view?.Hide();
-            if (dock != null) dock.LowerView(0f);
+            if (dock != null)
+            {
+                dock.SetRetryPrompt(false);
+                dock.LowerView(0f);
+            }
         }
 
         bool Prepare(VehicleBody truck, TrailerBody trailer)
@@ -267,8 +274,9 @@ namespace Game.Gameplay
             if (parked && !wasParked)
             {
                 Last = new Outcome(reading, tries.Current, tries.HandedOver);
-                result = tries.HandedOver ? DockTexts.PlacedResult
-                    : DockTexts.Result(reading.RearOffsetM, reading.AngleDeg, tries.Current, reading.Perfect);
+                var outcome = Last.Value;
+                result = outcome.HandedOver ? DockTexts.PlacedResult
+                    : DockTexts.Result(outcome.OffsetM, outcome.AngleDeg, outcome.Tries, outcome.Perfect);
                 if (soundedTry != tries.Current)
                 {
                     soundedTry = tries.Current;
@@ -286,13 +294,15 @@ namespace Game.Gameplay
 
         void Message(DockAssistLevel level, bool parked, float speed, bool inPlace)
         {
+            bool wasPrompted = prompted;
+            prompted = false;
             stuck = tries.Trying && speed == 0f && !inPlace ? stuck + Time.deltaTime : 0f;
             if (result != null) { view.ShowMessage(level == DockAssistLevel.Off ? null : result, true); return; }
             if (note != null && Time.unscaledTime < noteUntil) { view.ShowMessage(note, false); return; }
             note = null;
-            bool show = level != DockAssistLevel.Off && !parked && tries.CanRetry && !inPlace &&
+            bool show = level != DockAssistLevel.Off && !parked && speed == 0f && tries.CanRetry && !inPlace &&
                 (tries.CanHandOver || (tries.Trying && (tries.Failed > 0 || stuck >= StuckS)));
-            if (show && (!prompted || promptHandOver != tries.CanHandOver))
+            if (show && (!wasPrompted || promptHandOver != tries.CanHandOver))
                 prompt = DockTexts.Prompt(Keys(), promptHandOver = tries.CanHandOver);
             prompted = show;
             view.ShowMessage(show ? prompt : null, false);
@@ -365,7 +375,7 @@ namespace Game.Gameplay
         }
 
         /// <summary>Puts the stopped combination at the remembered (or surveyed) start. False when the place is taken.</summary>
-        public bool PlaceAtReverseStart()
+        bool PlaceAtReverseStart()
         {
             var ws = WorldStreamer.Active;
             if (!active || ws == null) return false;
@@ -392,7 +402,7 @@ namespace Game.Gameplay
         }
 
         /// <summary>Puts the stopped combination into the dock, trailer in the middle of the place, cab straight ahead.</summary>
-        public bool PlaceInDock()
+        bool PlaceInDock()
         {
             var ws = WorldStreamer.Active;
             if (!active || ws == null) return false;

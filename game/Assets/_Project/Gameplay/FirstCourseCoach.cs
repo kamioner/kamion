@@ -18,7 +18,7 @@ namespace Game.Gameplay
     /// course after the menu entry "Pierwszy kurs" and shows the hint through <see cref="DeliveryDockAdapter"/>.
     /// Allocates only when the hint, the device or a binding changes.
     /// </summary>
-    [DefaultExecutionOrder(50)]   // after DeliveryDockAdapter.LateUpdate
+    [DefaultExecutionOrder(70)]   // after DockManoeuvre has counted this frame
     public sealed class FirstCourseCoach : MonoBehaviour
     {
         const string FileName = "first_course.txt";
@@ -28,6 +28,7 @@ namespace Game.Gameplay
         DrivingLabBootstrap lab;
         NavStreamFollower follower;
         DeliveryDockAdapter dock;
+        DockManoeuvre manoeuvre;
         PcInputBridge input;
         FirstCourseGuide guide;
         bool hadFile, settled, propose, offerHere, pad, deviceKnown, wheel;
@@ -140,6 +141,7 @@ namespace Game.Gameplay
             if (!settled)
             {
                 settled = true;
+                TryGetComponent(out manoeuvre);
                 if (!hadFile) guide.SkipIfExperienced(follower.ActiveProfile?.ReadDeliveries().Deliveries.Count ?? 0);
             }
 
@@ -168,7 +170,8 @@ namespace Game.Gameplay
                 SlowTurn = sharp || turn == Maneuver.Roundabout,
                 SharpTurn = sharp,
                 TurnM = gps.NextM,
-                Dock = dock.Phase
+                Dock = dock.Phase,
+                Tries = manoeuvre != null ? manoeuvre.Tries : null
             }, Time.deltaTime);
             Save();
             bool labels = ReadControls();
@@ -198,7 +201,9 @@ namespace Game.Gameplay
             }
             bool line = FirstCourseGuide.InDockLine(step, dock.Phase);
             dock.Instruction = line ? text : null;
-            dock.ShowGuide(line || FullMapView.IsOpen || UiFocus.HasModal ? null : text);
+            // The unload button and the payout card already give the next action.
+            bool covered = step == FirstCourseGuide.Step.ConfirmUnload || step == FirstCourseGuide.Step.Payout;
+            dock.ShowGuide(covered || line || FullMapView.IsOpen || UiFocus.HasModal ? null : text);
         }
 
         // ------------------------------------------------------------------ control names
@@ -270,7 +275,7 @@ namespace Game.Gameplay
             for (int i = 0; i < bindings.Count; i++)
                 if (bindings[i].effectivePath == path)
                     return action.GetBindingDisplayString(i, InputBinding.DisplayStringOptions.DontIncludeInteractions);
-            return path;
+            return null;
         }
 
         string Pedal(string pedal, string label) => !wheel ? label : label == null ? pedal : pedal + " lub " + label;

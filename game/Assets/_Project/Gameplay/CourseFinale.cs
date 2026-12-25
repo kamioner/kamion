@@ -89,6 +89,8 @@ namespace Game.Gameplay
                 paid.Freight = CargoPresets.DisplayNamePl(preset);
             if (justPaid)
             {
+                if (TryGetComponent(out DockManoeuvre manoeuvre))
+                    paid.DockResult = manoeuvre.ResultFor(receipt.DeliveryId);
                 paid.Seconds = meter.Seconds;
                 if (Cab() != null) paid.Km = meter.Km;
                 Refill(profile);

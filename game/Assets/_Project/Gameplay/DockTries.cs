@@ -22,6 +22,7 @@ namespace Game.Gameplay
         public int Failed { get; private set; }
         /// <summary>The yard driver parked the combination: no result of the manoeuvre.</summary>
         public bool HandedOver { get; private set; }
+        public double BackedM => back;
         public bool Trying => back >= StartedM;
         /// <summary>1 = the first try.</summary>
         public int Current => Failed + 1;

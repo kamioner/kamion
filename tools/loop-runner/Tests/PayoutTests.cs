@@ -134,6 +134,21 @@ namespace LoopRunner.Tests
         }
 
         [Fact]
+        public void DockResultIsOnlyForTheCurrentPaymentAndNeverChangesIt()
+        {
+            var card = Card();
+            foreach (string result in new[] { "12 cm od osi, kąt 1°.", "Naczepę ustawił placowy." })
+            {
+                card.DockResult = result;
+                Assert.Contains(("Cofanie", result), card.Lines);
+                Assert.Equal("+246,00 zł", card.Amount);
+                Assert.Contains(("Zysk", "218,70 zł"), card.Lines);
+            }
+            card.JustPaid = false;
+            Assert.DoesNotContain(card.Lines, line => line.Name == "Cofanie");
+        }
+
+        [Fact]
         public void UnknownValuesAreLeftOut()
         {
             var card = new PayoutCard { Payment = 120m };
