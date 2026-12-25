@@ -391,13 +391,14 @@ namespace Game.Gameplay
             visible = false;
             settlement = null;
             recorder.Observe(truck, dock, last: true);
-            Show(result.Value.Entry);
+            navigation.SaveNow();
+            Show(result.Value.Entry, recorder.Trail);
         }
 
-        void Show(DeliveryReceipt receipt)
+        void Show(DeliveryReceipt receipt, DockTrail trail = null)
         {
             view?.Hide();
-            Finale.Show(profile, receipt, trip, courseLabel);
+            Finale.Show(profile, receipt, trip, courseLabel, trail, dock);
         }
     }
 }
