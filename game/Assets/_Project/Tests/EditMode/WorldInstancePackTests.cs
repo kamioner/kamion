@@ -8,6 +8,40 @@ namespace Game.Tests
     public class WorldInstancePackTests
     {
         [Test]
+        public void PrepareMatrices_SlicesAndFinishesBeforeFirstRenderAfterRebase()
+        {
+            var go = new GameObject("streamed instances");
+            go.SetActive(false);
+            var set = ScriptableObject.CreateInstance<WorldInstanceSet>();
+            try
+            {
+                var renderer = go.AddComponent<WorldInstances>();
+                renderer.set = set;
+                Assert.IsTrue(set.Pack(new[] { Matrix4x4.identity, Matrix4x4.Translate(Vector3.right),
+                    Matrix4x4.TRS(Vector3.up, Quaternion.Euler(0, 40, 0), Vector3.one) }));
+                Assert.IsFalse(renderer.PrepareMatrices(2));
+                Assert.IsFalse(renderer.PrepareMatrices(0));
+                go.transform.position = new Vector3(100, 0, -50);
+                const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.NonPublic |
+                    System.Reflection.BindingFlags.Instance;
+                typeof(WorldInstances).GetMethod("SyncOrigin", flags).Invoke(renderer, null);
+                Assert.IsTrue(renderer.PrepareMatrices(0));
+                var matrices = (Matrix4x4[])typeof(WorldInstances).GetField("m_World", flags).GetValue(renderer);
+                for (int i = 0; i < set.Count; i++)
+                {
+                    var expected = set.LocalMatrix(i);
+                    expected.m03 += 100;
+                    expected.m23 -= 50;
+                    Assert.AreEqual(expected, matrices[i]);
+                }
+            }
+            finally
+            {
+                Object.DestroyImmediate(go);
+                Object.DestroyImmediate(set);
+            }
+        }
+        [Test]
         public void Pack_RoundTripsYawStretchAndTilt()
         {
             var mats = new[]

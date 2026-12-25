@@ -1121,6 +1121,9 @@ namespace Game.World.Streaming
                     return;
                 }
                 m_Clock.Restart();
+                // WORKING_VALUE: 8192 packed transforms per frame (~1.6 ms on the S25 PC).
+                // Charge decoding to the chunk budget. KTL owns a separate publication budget.
+                bool decoded = t.ktl || t.instances == null || t.instances.PrepareMatrices(8192);
                 bool spentChunkBudget = false;
                 // At least one chunk per frame, then while the budget lasts.
                 while (t.nextChunk < t.chunks.Length)
@@ -1138,7 +1141,7 @@ namespace Game.World.Streaming
                 }
                 if (t.ktl && !Publication.Available) return;
                 bool cooked = t.cooker == null || t.cooker.PollCook(collidersPerFrame);
-                if (t.nextChunk < t.chunks.Length || !cooked) return;
+                if (t.nextChunk < t.chunks.Length || !cooked || !decoded) return;
                 // Keep cooking in parallel, but avoid stacking Ready (instances, sync, edges)
                 // on an over-budget final scene chunk. Next Update has no chunks left.
                 if (spentChunkBudget) return;
