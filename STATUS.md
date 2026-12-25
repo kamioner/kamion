@@ -9853,3 +9853,6 @@ codex-podlasie-produkty90-s25 — 0 kopii, 0 GB, blokada czyszczenia Library na 
 Następny krok po scaleniu: pwsh -File artifacts/codex-podlasie-produkty90-s25/audit.ps1 recheck
 
 codex-integ-gra-s25 — kontrola 37 diffów na 8a1de44f6f. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-integ-gra-s25
+
+codex-integ-gra-s25 — Unity 198 dwukrotnie, generacja UNVERIFIED.
+Następnie $ git apply --check C:/Users/matma/Documents/Claude/kamion/artifacts/fala-s26/g-zapis/01-migracja-wyplat.diff
