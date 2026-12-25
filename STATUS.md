@@ -9855,3 +9855,5 @@ Następny krok po scaleniu: pwsh -File artifacts/codex-podlasie-produkty90-s25/a
 codex-main-unity5-s25 — git merge main bez zmian (b7e51f5295). Następny krok: Get-Content game/Assets/_Project/Tests/EditMode/WorldInstancePackTests.cs
 
 codex-main-unity5-s25 — dodano dwa przypadki macierzy i zużycia. Następny krok pod slotem unity: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+codex-main-unity5-s25 — EditMode 3050/1/199, brak ContactShadowCaster. Następny krok pod slotem unity: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Lighting clear -BuildTarget Win64
