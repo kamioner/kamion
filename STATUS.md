@@ -9812,3 +9812,4 @@ S25 powtórzenie r2, wyniki artifacts/m/r2. Dalej Import-Csv artifacts/m/r2/hits
 S25 powtórzenie t2, wyniki artifacts/m/t2. Dalej Import-Csv artifacts/m/t2/hits.csv
 S25 powtórzenie r3, wyniki artifacts/m/r3. Dalej Import-Csv artifacts/m/r3/hits.csv
 S25 powtórzenie t3, wyniki artifacts/m/t3. Dalej Import-Csv artifacts/m/t3/hits.csv
+S25 gt przy roboczym odsunięciu 1,625 m zatrzymanie nad krawędzią. Dalej pwsh artifacts/m/run.ps1 gt2 etap2-tam dw669-wiadukt 145
