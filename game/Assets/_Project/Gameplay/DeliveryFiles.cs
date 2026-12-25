@@ -7,13 +7,13 @@ namespace Game.Gameplay
     internal static class DeliveryFiles
     {
         internal enum Step { Writing, Flushed, Copying, Prepared, Published, Mirrored }
-#if !UNITY_5_3_OR_NEWER
+#if DELIVERY_FAULT_TESTS
         [ThreadStatic] internal static Action<string, Step> Probe;
 #endif
         [System.Diagnostics.Conditional("DELIVERY_FAULT_TESTS")]
         internal static void At(string path, Step step)
         {
-#if !UNITY_5_3_OR_NEWER
+#if DELIVERY_FAULT_TESTS
             Probe?.Invoke(path, step);
 #endif
         }

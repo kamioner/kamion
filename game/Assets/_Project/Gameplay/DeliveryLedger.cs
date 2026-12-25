@@ -146,8 +146,8 @@ namespace Game.Gameplay
                 // Keep the original amount even if this retry supplies a different one.
                 try
                 {
-                    var previous = DeliveryReceipt.Find(ReadFile(path + ".bak"), deliveryId);
-                    if (previous.Payment == delivery.Payment) return Result.AlreadyPaid;
+                    var previous = ReadFile(path + ".bak").Entries.Find(item => item.Id == deliveryId);
+                    if (previous?.Payment == delivery.Payment) return Result.AlreadyPaid;
                 }
                 catch (Exception ex) when (ex is FileNotFoundException || ex is InvalidDataException) { }
                 DeliveryFiles.RefreshBackup(path);
