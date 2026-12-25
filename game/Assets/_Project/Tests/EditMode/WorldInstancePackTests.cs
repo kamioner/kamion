@@ -41,6 +41,53 @@ namespace Game.Tests
                 Object.DestroyImmediate(set);
             }
         }
+        [TestCase(true)]
+        [TestCase(false)]
+        public void FullMatricesAndWear_SyncAfterRendererReloadOrWithoutStreaming(bool reload)
+        {
+            var set = ScriptableObject.CreateInstance<WorldInstanceSet>();
+            var go = new GameObject("tile");
+            go.SetActive(false);
+            try
+            {
+                var shear = Matrix4x4.Translate(Vector3.up);
+                shear.m01 = 0.5f;
+                set.matrices = new[] { Matrix4x4.identity, shear };
+                set.instanceWear = new[] { new Color32(), new Color32(255, 0, 51, 255) };
+                Assert.IsTrue(set.HasWear);
+                var renderer = go.AddComponent<WorldInstances>();
+                renderer.set = set;
+                if (reload)
+                {
+                    Assert.IsFalse(renderer.PrepareMatrices(1));
+                    Object.DestroyImmediate(go);
+                    go = new GameObject("reloaded tile");
+                    go.SetActive(false);
+                    renderer = go.AddComponent<WorldInstances>();
+                    renderer.set = set;
+                    Assert.IsFalse(renderer.PrepareMatrices(1));
+                }
+                const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.NonPublic |
+                    System.Reflection.BindingFlags.Instance;
+                foreach (var offset in new[] { new Vector3(12, -3, 5), Vector3.left })
+                {
+                    go.transform.position = offset;
+                    typeof(WorldInstances).GetMethod("SyncOrigin", flags).Invoke(renderer, null);
+                    var world = (Matrix4x4[])typeof(WorldInstances).GetField("m_World", flags).GetValue(renderer);
+                    var wear = (Vector4[])typeof(WorldInstances).GetField("m_WorldWear", flags).GetValue(renderer);
+                    Assert.AreEqual(Matrix4x4.Translate(offset), world[0]);
+                    Assert.AreEqual(Matrix4x4.Translate(offset) * shear, world[1]);
+                    Assert.AreEqual(Vector4.zero, wear[0]);
+                    Assert.IsTrue(wear[1] == new Vector4(1, 0, 0.2f, 1));
+                }
+            }
+            finally
+            {
+                Object.DestroyImmediate(go);
+                Object.DestroyImmediate(set);
+            }
+        }
+
         [Test]
         public void Pack_RoundTripsYawStretchAndTilt()
         {
