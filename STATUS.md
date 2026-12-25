@@ -9862,3 +9862,5 @@ Następnie: uv run --no-project python -B tests/scripts/test_publikuj_kafle.py
 Następnie: pwsh scripts/cli-jobs/publikuj-kafle.ps1 -Root C:/Users/matma/Documents/Claude/kamion -Bundle C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-kafle-poprawki-s25/artifacts/codex-kafle-poprawki-s25
 Dry-run 8312 SHA, 4215 zmian, 339 EXTRA, 30 BLOCK. Stop Unity PID 21312. Budżety 77/77. Dowody dry.log, budzety.txt, audyt.txt.
 Następnie: uv run --no-project python -B tests/scripts/test_publikuj_kafle.py
+12/12 syntetycznych. Kontrola integralności planu i archiwizacja przerwanego pliku tymczasowego. Zła kopia i cel zatrzymują zapis.
+Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-publikuj-bezpiecznie-s25/testy.txt

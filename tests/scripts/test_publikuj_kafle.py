@@ -58,28 +58,38 @@ class Publish(unittest.TestCase):
             pub.main()
         return out.getvalue()
 
-    def kill(self):
+    def kill(self, partial=False):
         code = """
 import os, sys
 sys.path.insert(0, sys.argv.pop(1))
 import publikuj_kafle as p
 p.PIN=sys.argv.pop(1)
+partial=sys.argv.pop(1)=="True"
 p.idle=lambda:None
 original=p.install
 count=0
 def stop(*args):
     global count
+    if partial and count==62:
+        args[1].with_name("."+args[4]+".tmp").write_bytes(b"unfinished")
+        os._exit(47)
     original(*args)
     if 'backup' not in args[1].parts:
         count+=1
-        if count==62: os._exit(47)
+        if count==62 and not partial: os._exit(47)
 p.install=stop
 p.main()
 """
-        proc = subprocess.run([sys.executable, "-B", "-c", code, sys.path[0], self.pin,
+        proc = subprocess.run([sys.executable, "-B", "-c", code, sys.path[0], self.pin, str(partial),
                                *self.common, *self.publish, "--go"], capture_output=True)
         self.assertEqual(proc.returncode, 47, proc.stderr)
         self.assertEqual(list(snapshot(self.root).values()).count(b"new"), 62)
+
+    def test_partial_rollback(self):
+        self.kill(partial=True)
+        self.invoke("--rollback", "--go")
+        self.assertEqual(snapshot(self.root), self.before)
+        self.assertEqual(list(snapshot(self.log/"partial").values()), [b"unfinished"])
 
     def test_kill_rollback(self):
         self.kill()
@@ -106,6 +116,20 @@ p.main()
             disk.return_value.free = 0
             with self.assertRaisesRegex(ValueError, "Brak miejsca"):
                 self.invoke(*self.publish, "--go")
+        self.assertFalse(self.log.exists())
+
+    def test_bad_backup(self):
+        self.invoke(*self.publish, "--go")
+        before = snapshot(self.root)
+        put(self.log/"backup"/next(iter(self.rows[-1]["nav_before"])), b"bad")
+        with self.assertRaisesRegex(ValueError, "SHA"):
+            self.invoke("--rollback", "--go")
+        self.assertEqual(snapshot(self.root), before)
+
+    def test_bad_target(self):
+        put(self.root/next(iter(self.rows[-1]["nav_before"])), b"bad")
+        with self.assertRaisesRegex(ValueError, "SHA celu"):
+            self.invoke(*self.publish, "--go")
         self.assertFalse(self.log.exists())
 
     def test_sha(self):

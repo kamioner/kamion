@@ -179,6 +179,19 @@ def record(path, value):
     tmp.replace(path)
 
 
+def seal(doc):
+    return hashlib.sha256(json.dumps(doc, sort_keys=True).encode()).hexdigest()
+
+
+def preserve(path, archive, expected, token):
+    if not archive.exists():
+        install(path, archive, None, expected, token)
+    verify(archive, expected)
+    verify(path, expected)
+    path.unlink()
+    verify(path, None)
+
+
 def install(source, dest, before, after, token):
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_name(f".{token}.tmp")
@@ -199,7 +212,7 @@ def install(source, dest, before, after, token):
 def run(args):
     root = args.root.resolve(strict=True)
     raw = layout(root)
-    journal = args.journal.absolute()
+    journal = Path(os.path.abspath(args.journal))
     check_path(journal)
     require(not any(journal.is_relative_to(p) for p in (raw, root/"Data", root/"game")),
             "Kopia w celu")
@@ -210,6 +223,7 @@ def run(args):
         check_path(manifest)
         check_path(state)
         doc = read(manifest)
+        require(doc.pop("checksum") == seal(doc), "Uszkodzony plan")
         require(doc["root"] == str(root) and doc["raw"] == str(raw) and doc["pin"] == PIN
                 and re.fullmatch("[a-f0-9]{32}", doc["id"]), "Obcy plan")
         status = read(state) if state.exists() else {"phase": "backup", "index": -1}
@@ -225,6 +239,7 @@ def run(args):
     token = doc["id"]
     # WORKING_VALUE: journal metadata and filesystem allocation margin.
     cost = {journal.anchor: 16 * 1024**2}
+    partial = None
     changes, keys = [], set()
     added = nav = size = backup_size = 0
     for tile, key, old, new in doc["files"]:
@@ -243,7 +258,7 @@ def run(args):
         require(current == old or (started and current == new), f"SHA celu {dst}")
         if old == new:
             continue
-        if ready and old:
+        if ready and old and not (status["phase"] == "rolled_back" and limit == -1):
             verify(saved, old)
         if old and not ready and not args.rollback:
             backup_size += dst.stat().st_size
@@ -260,6 +275,13 @@ def run(args):
         added += old is None
         nav += key.startswith(NAV) or key.endswith("/route_start.json")
 
+    # A kill inside copy can leave exactly one sibling of the last intended file.
+    if "intent" in status:
+        last = changes[status["intent"]][1].with_name(f".{token}.tmp")
+        sha = digest(last)
+        if sha:
+            partial = (last, journal / "partial" / sha, sha)
+            cost[journal.anchor] += last.stat().st_size + 4096
     extras(root, raw, doc["sources"], keys)
     print(f"Pliki={len(keys)} zmiany={len(changes)} nowe={added} nav={nav} "
           f"zestaw_B={size} kopia_B={backup_size}")
@@ -275,7 +297,9 @@ def run(args):
 
     if not recovery:
         journal.mkdir(parents=True)
-        record(manifest, doc)
+        record(manifest, dict(doc, checksum=seal(doc)))
+    if partial:
+        preserve(*partial, token)
     if not ready:
         if args.rollback:
             record(state, dict(phase="rolled_back", index=-1))
@@ -297,13 +321,7 @@ def run(args):
         record(state, dict(phase="rollback" if args.rollback else "apply", index=limit, intent=i))
         if desired is None:
             # Preserve even a newly added file before removing it during rollback.
-            archive = journal / "added" / str(i)
-            if not archive.exists():
-                install(dst, archive, None, new, token)
-            verify(archive, new)
-            verify(dst, new)
-            dst.unlink()
-            verify(dst, None)
+            preserve(dst, journal / "added" / str(i), new, token)
         else:
             install(saved if args.rollback else src, dst, current, desired, token)
     record(state, dict(phase="rolled_back" if args.rollback else "done", index=limit))
