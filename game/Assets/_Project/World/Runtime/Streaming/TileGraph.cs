@@ -101,6 +101,7 @@ namespace Game.World.Streaming
         /// <summary>The graph shipped in Resources (null when missing).</summary>
         public static TileGraph LoadDefault()
         {
+            if (Game.Core.StartupPrepared.TryGet(ResourcePath, out TileGraph ready)) return ready;
             var ta = Resources.Load<TextAsset>(ResourcePath);
             return ta != null ? FromJson(ta.text) : null;
         }
