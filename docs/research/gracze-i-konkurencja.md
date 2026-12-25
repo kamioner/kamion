@@ -62,6 +62,7 @@ Strony czytało narzędzie, które je streszcza, więc przed cytowaniem na zewn�
 6. Nie robić na razie: głodu, chodzenia, zatrudniania kierowców, dużej księgowości.
 
 ## Czego nie sprawdzono
+- Stron Shacknews, Maxi-Geek, On The Road na Steam i drugiego modułu Akademii Jazdy: znamy je tylko ze streszczeń w wyszukiwarce.
 - Pełnych negatywnych recenzji Steam z liczbą godzin gry. Publiczne zapytanie o recenzje nie zwróciło danych, więc użyliśmy stron sklepu i zestawienia Vaporlens. To zestawienie automatyczne i nie podaje zakresu dat.
 - Recenzji Traxion (Alaskan Road Truckers) i Prima Games (Truck Driver): strony odmówiły (403). Użyto innych recenzji. O grze Truck Driver nie wyciągamy wniosków.
 - Pełnego artykułu PC Gamer o ETS2: widoczny był tylko początek.
