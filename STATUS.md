@@ -9859,3 +9859,5 @@ codex-main-unity5-s25 — dodano dwa przypadki macierzy i zużycia. Następny kr
 codex-main-unity5-s25 — EditMode 3050/1/199, brak ContactShadowCaster. Następny krok pod slotem unity: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Lighting clear -BuildTarget Win64
 
 codex-main-unity5-s25 — przebieg before-clear, log artifacts/codex-main-unity5-s25/before-clear.txt. Następny krok pod slotem unity: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-main-unity5-s25/before-clear.txt
+
+codex-main-unity5-s25 — przebieg before-overcast, log artifacts/codex-main-unity5-s25/before-overcast.txt. Następny krok pod slotem unity: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-main-unity5-s25/before-overcast.txt
