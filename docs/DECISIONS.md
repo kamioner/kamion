@@ -1,0 +1,19 @@
+# DECISIONS — decyzje właściciela
+
+Mają pierwszeństwo przed wszystkim. Pełna historia D1–D107: `docs/11_DECYZJE_WLASCICIELA.md`. Nowsza decyzja wygrywa ze starszą.
+
+## 25.12.2026
+- **Studio:** lider jest producentem, zespół sam ocenia, wymyśla i kończy ulepszenia. Cel: świetna gra od pierwszej minuty. Zastępuje wcześniejsze „żadnych wymyślonych mechanik”: nowe mechaniki wolno projektować, jeśli wzmacniają filar z `docs/STUDIO.md`.
+- **Bez nowych buildów dla właściciela** do odwołania („Nie rób buildów. Pracuj, dodawaj funkcje, poprawki”). Prywatne buildy do sprawdzania pracy są dozwolone.
+- Build #13: mały, dwa kursy.
+- Codex na maksa, także dziesiątki procesów. Partner działów (Astra): najwyżej 4 naraz, tylko odczyt.
+- Kontrole co 30 minut w dzień; przy końcu limitu właściciel przeniesie lidera na inne konto.
+- Pytania zawsze klikalne.
+- Wzór menu i ekranów: **Euro Truck Simulator 2** (tylko do oglądania). Najpierw jedno menu główne do zatwierdzenia.
+- Zespół: pełne 7 działów Opus i Codex.
+- Licencja Unity Personal zaakceptowana przez właściciela i włączona.
+
+## Nadal obowiązuje
+- Platforma to Windows, telefon później (D73). Zapisy polecenia studia o przeglądarce, telefonie, tablecie i żywej stronie nie mają tu zastosowania, dopóki właściciel nie zmieni D73.
+- Ekonomia: proste zasady w złotówkach (D102). Ruch uliczny: zacząć (D103). Interfejs jako skórki (D105).
+- Etap 3 wyłączony do odbioru. Drogi szersze dla grywalności (D94), TIR ma się mieścić.
