@@ -9964,3 +9964,6 @@ Następnie $ dotnet test tools/physics-runner/Tests -c Release
 
 codex-integ-gra-s25 — dzwiek 01-warstwy-silnika.
 Następnie $ dotnet test tools/loop-runner/Tests -c Release
+
+codex-integ-gra-s25 — dzwiek 02-pauza-mapy.
+Następnie $ dotnet test tools/loop-runner/Tests -c Release
