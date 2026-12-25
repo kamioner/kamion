@@ -1016,7 +1016,8 @@ namespace Game.Gameplay
             if (!Game.Core.StartupGate.Active && ((kb != null && kb.escapeKey.wasPressedThisFrame) ||
                 (pad != null && pad.startButton.wasPressedThisFrame && !Game.UI.InputBindingsPanel.ConsumedPadStart)))
             {
-                if (Game.UI.Navigation.FullMapView.HandleBack()) { }   // back closes the map first (ADR 0150)
+                if (TryGetComponent(out CourseFinale finale) && finale.PlayingReplay) { } // skip in LateUpdate
+                else if (Game.UI.Navigation.FullMapView.HandleBack()) { }   // back closes the map first (ADR 0150)
                 else if (DockChoicePanel.HandleBack()) { }   // then the choice at the dock
                 else if (m_SettingsPanel != null) m_SettingsPanel.Close(); else ReturnToMenu();
             }

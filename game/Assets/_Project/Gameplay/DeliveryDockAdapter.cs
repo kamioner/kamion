@@ -17,6 +17,7 @@ namespace Game.Gameplay
         DeliveryFlow flow;
         CompanyProfile profile;
         RampSettlement settlement;
+        readonly DockTrailRecorder recorder = new DockTrailRecorder();
         DeliveryReceiptView view;
         Footprint dock;
         string region, key, gateId, courseLabel;
@@ -90,6 +91,7 @@ namespace Game.Gameplay
         // Acceptance/recovery can supply the original terms and the live profile selection.
         public void Bind(CompanyProfile.Store profiles, NavTripData accepted)
         {
+            recorder.Clear();
             ClearDock();
             store = profiles;
             initialized = true;
@@ -134,6 +136,12 @@ namespace Game.Gameplay
                 accepted.dockWidthM, accepted.dockLengthM);
             settlement = new RampSettlement(profile.Ledger, navigation, truck, key,
                 accepted.companyId, payment);
+        }
+
+        void FixedUpdate()
+        {
+            if (settlement != null && !settlement.PaidReceipt.HasValue)
+                recorder.Observe(truck, dock);
         }
 
         void LateUpdate()
@@ -270,6 +278,12 @@ namespace Game.Gameplay
         // The whole course works without a mouse: the same key confirms the unload and then opens the next jobs.
         void Update()
         {
+            if (finale && finale.PlayingReplay)
+            {
+                openFrame = -1;
+                ReleaseKeys();
+                return;
+            }
             if (openFrame >= 0 && Time.frameCount >= openFrame) ShowJobs();
             confirm ??= Confirm;
             confirmFinale ??= Finale.Confirm;
@@ -402,13 +416,15 @@ namespace Game.Gameplay
             }
             visible = false;
             settlement = null;
-            Show(result.Value.Entry);
+            recorder.Observe(truck, dock, last: true);
+            navigation.SaveNow();
+            Show(result.Value.Entry, recorder.Trail);
         }
 
-        void Show(DeliveryReceipt receipt)
+        void Show(DeliveryReceipt receipt, DockTrail trail = null)
         {
             view?.Hide();
-            Finale.Show(profile, receipt, trip, courseLabel);
+            Finale.Show(profile, receipt, trip, courseLabel, trail, dock);
         }
     }
 }

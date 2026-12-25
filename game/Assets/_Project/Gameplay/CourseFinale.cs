@@ -3,6 +3,7 @@ using Game.UI.CabDisplays;
 using Game.UI.Navigation;
 using Game.UI.Skins;
 using Game.Vehicle.Runtime;
+using Game.World.Streaming;
 using UnityEngine;
 
 namespace Game.Gameplay
@@ -21,6 +22,9 @@ namespace Game.Gameplay
         VehicleBody truck;
         CabScreens cab;
         PayoutView view;
+        DockReplay replay;
+        public bool PlayingReplay => replay != null;
+        int replayEndFrame = -1;
         PayoutCard card;
         NavTripData done, next;
         float searchIn;
@@ -58,6 +62,7 @@ namespace Game.Gameplay
                 Close();
                 return;
             }
+            if (PlayingReplay) return;
             // Driving off is an answer too: the screen must not cover the road.
             if (card != null && truck != null && truck.Body.linearVelocity.sqrMagnitude > DriveOffMs * DriveOffMs) Close();
             if (card != null && next == null) Search();
@@ -69,13 +74,35 @@ namespace Game.Gameplay
 
         void Close()
         {
+            StopReplay();
             card = null;
             next = null;
             course.Reset();
             view?.Hide();
         }
 
-        public void Show(CompanyProfile profile, DeliveryReceipt receipt, NavTripData trip, string label)
+        void StopReplay()
+        {
+            replay?.Dispose();
+            replay = null;
+        }
+
+        void LateUpdate()
+        {
+            if (!PlayingReplay) return;
+            try
+            {
+                if (replay.Continue()) return;
+            }
+            catch (Exception ex) { Debug.LogException(ex); }
+            // Some UI event loops deliver Submit after LateUpdate. Never let the skip also answer the card.
+            replayEndFrame = Time.frameCount;
+            StopReplay();
+            view.ShowCard(card);
+        }
+
+        public void Show(CompanyProfile profile, DeliveryReceipt receipt, NavTripData trip, string label,
+            DockTrail trail = null, DockEnvelope.Footprint dock = default)
         {
             Close();
             done = trip;
@@ -97,8 +124,26 @@ namespace Game.Gameplay
             }
             Book(paid, profile, receipt);
             card = paid;
-            (view ??= new PayoutView(Take, Close, Cancel)).ShowCard(card);
+            view ??= new PayoutView(() => { if (Time.frameCount != replayEndFrame) Take(); },
+                () => { if (Time.frameCount != replayEndFrame) Close(); }, Cancel);
             searchIn = 0;
+            // Only a live unload supplies the trail. On recovery the money is already in the ledger.
+            if (trail != null && isActiveAndEnabled && truck && truck.Trailer && WorldStreamer.Active &&
+                TryGetComponent(out DrivingLabBootstrap lab) && lab.mainCamera && lab.mainCamera.isActiveAndEnabled)
+            {
+                try
+                {
+                    replay = new DockReplay(this, lab.mainCamera, truck, trail, dock, WorldStreamer.Active);
+                    replay.Start(view.Root);
+                    return;
+                }
+                catch (Exception ex)
+                {
+                    StopReplay();
+                    Debug.LogException(ex);
+                }
+            }
+            view.ShowCard(card);
         }
 
         // The payment is already final. A fuel problem must never hide it.
@@ -164,7 +209,7 @@ namespace Game.Gameplay
         }
 
         /// <summary>The payout screen waits for an answer.</summary>
-        public bool Waiting => card != null;
+        public bool Waiting => card != null && !PlayingReplay && Time.frameCount != replayEndFrame;
 
         /// <summary>The main button of the payout screen, for a driving key or a pad button.</summary>
         public void Confirm()
