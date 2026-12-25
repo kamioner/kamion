@@ -20,6 +20,35 @@ namespace Game.Tests.EditMode
         public void Cleanup() => Directory.Delete(root, true);
 
         [Test]
+        public void InterruptedBootstrapDoesNotGuessAnExistingCompany()
+        {
+            var store = Open();
+            var existing = store.Create("A");
+            string folder = Path.Combine(root, "companies");
+            File.Delete(Path.Combine(folder, "active.txt"));
+            File.WriteAllText(Path.Combine(folder, "bootstrap.id"), "ab");
+            Assert.Throws<InvalidDataException>(() => Open().ResolveForDispatch());
+            Assert.AreEqual(existing.Id, Open().Profiles().Single().Id);
+            Assert.IsFalse(File.Exists(Path.Combine(folder, "active.txt")));
+        }
+
+        [TestCase("")]
+        [TestCase("01234567")]
+        public void InterruptedBootstrapBeforeCompanyFolderCanRetry(string fragment)
+        {
+            var store = Open();
+            string folder = Path.Combine(root, "companies");
+            File.WriteAllText(Path.Combine(folder, "bootstrap.id"), fragment);
+            var id = store.ResolveForDispatch().Id;
+            var reopened = Open();
+            Assert.AreNotEqual(Guid.Empty, id);
+            Assert.AreEqual(id, reopened.Active.Id);
+            Assert.AreEqual(id, reopened.Profiles().Single().Id);
+            Assert.IsFalse(File.Exists(Path.Combine(folder, "bootstrap.id")));
+        }
+
+        [Test]
+
         public void DoubleClickAndRestartKeepOneIdAndLockSelectionUntilPaid()
         {
             var store = Open();
