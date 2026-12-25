@@ -393,7 +393,9 @@ namespace Game.Vehicle.Physics
 
             // Blending: the first part of the pedal travel uses the endurance brakes only.
             double service = pedal, endurancePedal = 0;
-            if (bd.brakeBlending && EnduranceBrakesEnabled && (Retarder.Def.present || Engine.HasEngineBrake))
+            // At crawl speed both endurance brakes are cut below. Keep the pedal on the service brakes.
+            bool crawling = Math.Abs(SpeedForward) < 1.0;
+            if (!crawling && bd.brakeBlending && EnduranceBrakesEnabled && (Retarder.Def.present || Engine.HasEngineBrake))
             {
                 double bt = MathUtil.Clamp(bd.blendingPedalTravel, 0.01, 0.9);
                 service = MathUtil.Clamp01((pedal - bt) / (1 - bt));
@@ -450,7 +452,7 @@ namespace Game.Vehicle.Physics
             }
             else _overrunIntegral = 0;
             // Throttle or ABS on the drive axle cancels endurance braking (it would lock the driven wheels).
-            if (effThrottle > 0.02 || Air.AbsDriveAxleActive || Math.Abs(SpeedForward) < 1.0) { eb = 0; ret = 0; }
+            if (effThrottle > 0.02 || Air.AbsDriveAxleActive || crawling) { eb = 0; ret = 0; }
             if (input.Selector == GearSelector.Reverse) ret = 0;
             if (!EnduranceBrakesEnabled) { eb = 0; ret = 0; }
             if (eb <= 0 && ret <= 0) OverrunBrakeActive = false;

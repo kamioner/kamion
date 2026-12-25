@@ -9952,3 +9952,6 @@ Następnie $ dotnet test tools/physics-runner/Tests -c Release
 
 codex-integ-gra-s25 — fizyka 02-kierunek.
 Następnie $ dotnet test tools/physics-runner/Tests -c Release
+
+codex-integ-gra-s25 — fizyka 03-hamowanie.
+Następnie $ dotnet test tools/physics-runner/Tests -c Release
