@@ -26,7 +26,13 @@ namespace Game.Gameplay.Traffic
         const float Lod1M = 28f, Lod2M = 110f;
         const string ModelPrefix = "car_";
 
-        sealed class Model { public string Name; public Mesh[] Lods; public Material[][] Materials; }
+        sealed class Model
+        {
+            public string Name;
+            public Mesh[] Lods;
+            public Material[][] Materials;
+            public readonly TrafficLamps.Slots[] Lamps = new TrafficLamps.Slots[3];
+        }
 
         sealed class View
         {
@@ -34,12 +40,15 @@ namespace Game.Gameplay.Traffic
             public Rigidbody Body;
             public MeshFilter[] Filters; public MeshRenderer[] Renderers;
             public int Generation, Lod = -1, Misses;
-            public string ModelName;
+            public Model Model;
+            public RoadTrafficPresentation Effects;
             public bool Shown, Loose;
             public float Y; public Vector3 Up;
         }
 
         VehicleBody m_Vehicle;
+        TrafficLamps m_Lamps;
+        TruckAudioController m_Audio;
         RoadTrafficConfig m_Config;
         NavTripsData m_Trips;
         RoadTrafficSim m_Sim;
@@ -87,9 +96,26 @@ namespace Game.Gameplay.Traffic
             if (streamer == null || streamer.Graph == null || m_Vehicle == null || m_Failed) return;
             if (m_Sim == null) { if (Wanted) Prepare(streamer); return; }
             RefreshModels(streamer);
-            for (int i = 0; i < m_Views.Length; i++) if (m_Views[i].Shown) SelectLod(m_Views[i]);
+
             if (m_Log && (m_LogS -= Time.deltaTime) <= 0f) { m_LogS = 5f; Log(); }
         }
+
+        void LateUpdate()
+        {
+            if (m_Views == null) return;
+            m_Lamps.Begin(m_Audio ? m_Audio.rainfall : 0f);
+            for (int i = 0; i < m_Views.Length; i++)
+            {
+                var view = m_Views[i];
+                if (!view.Shown || view.Model == null) continue;
+                float distance = SelectLod(view);
+                m_Lamps.Render(view.Model.Lamps[view.Lod], view.Model.Lods[view.Lod], view.Root.transform,
+                    view.Effects.Braking, distance);
+            }
+            m_Lamps.Publish();
+        }
+
+        void OnDisable() => m_Lamps?.Clear();
 
         void Prepare(WorldStreamer streamer)
         {
@@ -133,6 +159,8 @@ namespace Game.Gameplay.Traffic
 
         void CreatePool()
         {
+            m_Lamps = new TrafficLamps();
+            TryGetComponent(out m_Audio);
             var pool = new GameObject("RoadTraffic");            // a scene root: the streamer moves it with every origin shift
             SceneManager.MoveGameObjectToScene(pool, gameObject.scene);
             int layer = UnityGroundQuery.ResolveVehicleLayer();  // wheels and ground rays ignore it, bodies collide
@@ -164,6 +192,7 @@ namespace Game.Gameplay.Traffic
 
         void OnDestroy()
         {
+            m_Lamps?.Dispose();
             if (m_Views != null && m_Views.Length > 0 && m_Views[0].Root != null) Destroy(m_Views[0].Root.transform.parent.gameObject);
         }
 
@@ -195,11 +224,12 @@ namespace Game.Gameplay.Traffic
                         model.Lods[l] = mesh;
                         model.Materials[l] = new Material[mesh.subMeshCount];
                         System.Array.Copy(set.materials, p.materialStart[source], model.Materials[l], 0, mesh.subMeshCount);
+                        model.Lamps[l].Read(model.Materials[l]);
                     }
                     if (complete) m_Models.Add(model);
                 }
             }
-            for (int i = 0; i < m_Views.Length; i++) if (m_Views[i].Shown) Dress(m_Views[i], Find(m_Views[i].ModelName) ?? Pick(i));
+            for (int i = 0; i < m_Views.Length; i++) if (m_Views[i].Shown) Dress(m_Views[i], Find(m_Views[i].Model?.Name) ?? Pick(i));
         }
 
         Model Find(string name)
@@ -213,18 +243,19 @@ namespace Game.Gameplay.Traffic
         static void Dress(View view, Model model)
         {
             if (model == null) return;
-            view.ModelName = model.Name;
+            view.Model = model;
             for (int l = 0; l < 3; l++) { view.Filters[l].sharedMesh = model.Lods[l]; view.Renderers[l].sharedMaterials = model.Materials[l]; }
         }
 
-        void SelectLod(View view)
+        float SelectLod(View view)
         {
             if (m_Camera == null || !m_Camera.isActiveAndEnabled) m_Camera = Camera.main;
             float d = m_Camera != null ? Vector3.Distance(m_Camera.transform.position, view.Root.transform.position) : 0f;
             int lod = d < Lod1M ? 0 : d < Lod2M ? 1 : 2;
-            if (lod == view.Lod) return;
+            if (lod == view.Lod) return d;
             view.Lod = lod;
             for (int l = 0; l < 3; l++) view.Renderers[l].enabled = l == lod;
+            return d;
         }
 
         // ------------------------------------------------------------------ driving loop (no allocation)
@@ -280,6 +311,7 @@ namespace Game.Gameplay.Traffic
             {
                 if (view.Loose || !view.Shown) return;
                 view.Loose = true;
+                view.Effects = default;
                 Vector3 v = view.Root.transform.forward * car.Speed;
                 view.Body.isKinematic = false;
                 view.Body.linearVelocity = v;
@@ -294,6 +326,7 @@ namespace Game.Gameplay.Traffic
                 if (!FindRoad(car, streamer, out view.Y)) { m_Sim.Discard(i); return; }
                 view.Generation = car.Generation; view.Misses = 0; view.Up = Vector3.up;
             }
+            view.Effects.StepBrake(car.Acceleration, car.Speed, dt);
             if (Physics.Raycast(new Vector3(at.x, view.Y + ProbeUpM, at.z), Vector3.down, out RaycastHit hit, ProbeUpM + ProbeDownM, m_Mask, QueryTriggerInteraction.Ignore))
             {
                 view.Y = hit.point.y; view.Misses = 0;
@@ -320,6 +353,7 @@ namespace Game.Gameplay.Traffic
             }
             view.Root.SetActive(false);
             view.Shown = false;
+            view.Effects = default;
         }
 
         /// <summary>
