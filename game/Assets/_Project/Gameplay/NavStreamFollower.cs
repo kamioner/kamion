@@ -355,8 +355,7 @@ namespace Game.Gameplay
 
         void BindChoices(WorldStreamer ws)
         {
-            var jobs = Resources.Load<TextAsset>("Nav/cargo_trips.authored");
-            if (jobs != null) m_Jobs = JsonUtility.FromJson<NavTripsData>(jobs.text);
+            m_Jobs = CareerCatalog.LoadTrips();
             nav.RefreshTripChoices = () => RefreshChoices(ws);
             nav.StopTripChoiceRefresh = StopChoices;
             nav.RestoreCargoRoute = () => RestoreCargoRoute(ws);
@@ -431,11 +430,76 @@ namespace Game.Gameplay
             nav.CargoOfferStatus = m_Jobs?.QualifyOffers(built,
                 nav.HasPosition, m_OfferRegion, nav.OfferX, nav.OfferY,
                 m_OfferPreset, eligible, m_OfferCandidates) ?? NavText.CargoAbsent;
+            RemoveClosed(eligible);
             m_OfferStart = nav.Position;
             m_OfferHeading = nav.HeadingDeg;
             m_OfferLimits = nav.CurrentTruckLimits();
             m_OfferSearch = NavTrip.PlanOffers(eligible, create, m_OfferStart, m_OfferHeading).GetEnumerator();
             nav.TripChoicesPlanning = eligible.Count != 0;
+        }
+
+        /// <summary>Delivery accepted in this session. A resumed one is not here.</summary>
+        public System.Guid AcceptedId { get; private set; }
+
+        /// <summary>Client history over the same catalogue as the offers, null before the catalogue is loaded.</summary>
+        internal CareerProgress Progress(DeliveryLedger.Snapshot ledger) => m_Jobs == null ? null
+            : new CareerProgress(ledger, m_Jobs.trips, EconomySettings.Load().PaidDeliveriesForNewOffers);
+
+        // D102: offers for a regular client stay hidden until enough deliveries are paid.
+        void RemoveClosed(List<NavTripData> offers)
+        {
+            if (!offers.Exists(job => job.regular)) return;
+            try
+            {
+                var progress = Progress(Companies.Active.ReadDeliveries());
+                offers.RemoveAll(job => !progress.IsOpen(job));
+            }
+            catch (System.Exception ex)
+            {
+                Debug.LogWarning($"[CAREER] client history: {ex.Message}");
+                offers.RemoveAll(job => job.regular);
+            }
+        }
+
+        /// <summary>The course that starts next to the truck, by the rules of the offer scan except the exact spot.</summary>
+        internal NavTripData FindNextCourse(out double metres)
+        {
+            metres = 0;
+            var ws = WorldStreamer.Active;
+            if (ws == null || ws.Graph == null || m_Jobs == null || nav == null || !nav.HasPosition ||
+                m_ResumeError != null || m_Restoring != null) return null;
+            int tile = ws.Graph.IndexOf(nav.regionId);
+            if (tile < 0) return null;
+            var open = new List<NavTripData>();
+            m_Jobs.OffersFrom(nav.regionId, CoupledPreset(), id => IsCargoTileAvailable(ws, id), open);
+            RemoveClosed(open);
+            return NextCourse.Pick(open, ws.Graph.Tiles[tile].anchorX + nav.Position.x,
+                ws.Graph.Tiles[tile].anchorY + nav.Position.y, out metres);
+        }
+
+        /// <summary>Straight line to the pickup and its bearing from the nose of the truck, clockwise.</summary>
+        internal bool ToPickup(NavTripData job, out double metres, out double bearing)
+        {
+            metres = bearing = 0;
+            var ws = WorldStreamer.Active;
+            int tile = ws != null && ws.Graph != null && nav.HasPosition ? ws.Graph.IndexOf(nav.regionId) : -1;
+            if (tile < 0) return false;
+            double dx = job.pickupX - ws.Graph.Tiles[tile].anchorX - nav.Position.x;
+            double dy = job.pickupY - ws.Graph.Tiles[tile].anchorY - nav.Position.y;
+            metres = System.Math.Sqrt(dx * dx + dy * dy);
+            bearing = System.Math.Atan2(dx, dy) * 180 / System.Math.PI - nav.HeadingDeg;
+            return true;
+        }
+
+        /// <summary>Ends the finished route. A pickup that is not in sight also gets a GPS route.</summary>
+        internal void GuideToPickup(NavTripData job)
+        {
+            if (nav.Trip != null) nav.EndTrip(false);
+            ClearPlan();
+            if (!ToPickup(job, out double metres, out _) || metres < 100) return; // WORKING_VALUE
+            var tile = WorldStreamer.Active.Graph.Tiles[WorldStreamer.Active.Graph.IndexOf(nav.regionId)];
+            if (nav.SetPin(new Vector2((float)(job.pickupX - tile.anchorX), (float)(job.pickupY - tile.anchorY))))
+                nav.PlanToPin();
         }
 
         // Session identity of the physical trailer, independent of its model and cargo.
@@ -597,6 +661,7 @@ namespace Game.Gameplay
                     }
                     if (!m_Resume.Confirm(ws, job.id, job.cargoPreset, job.agreedGrosz, nav.regionId)) return false;
                     m_CargoTrip = trip;
+                    AcceptedId = Offers.Active.DeliveryId;
                 }
                 catch (System.Exception ex)
                 {

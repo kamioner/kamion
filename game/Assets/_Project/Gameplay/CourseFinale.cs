@@ -1,0 +1,205 @@
+using System;
+using Game.UI.CabDisplays;
+using Game.UI.Navigation;
+using Game.UI.Skins;
+using Game.Vehicle.Runtime;
+using UnityEngine;
+
+namespace Game.Gameplay
+{
+    /// <summary>
+    /// The end of a course: measures the drive, books the fuel, shows the payout screen and leads to the next pickup.
+    /// DeliveryDockAdapter calls <see cref="Show"/> after a payment and once after loading a finished course.
+    /// </summary>
+    public sealed class CourseFinale : MonoBehaviour
+    {
+        // WORKING_VALUE: how often the screen looks for a nearby pickup until it finds one.
+        const float SearchSeconds = 0.5f;
+
+        NavStreamFollower navigation;
+        VehicleBody truck;
+        CabScreens cab;
+        PayoutView view;
+        PayoutCard card;
+        NavTripData done, next;
+        float searchIn;
+        string refusal;
+        readonly CourseMeter meter = new CourseMeter();
+        readonly NextCourse course = new NextCourse();
+
+        public void Initialize(NavStreamFollower follower, VehicleBody vehicle)
+        {
+            navigation = follower;
+            truck = vehicle;
+        }
+
+        CabDisplaySource Cab()
+        {
+            if (cab == null && truck != null) cab = truck.GetComponent<CabScreens>();
+            return cab != null ? cab.Source : null;
+        }
+
+        static bool IsOpen(DeliveryFlow flow) => flow != null &&
+            flow.Current != DeliveryFlow.Stage.Unloaded && flow.Current != DeliveryFlow.Stage.Abandoned;
+
+        void Update()
+        {
+            if (navigation == null) return;
+            var flow = navigation.Offers?.Active;
+            if (IsOpen(flow))
+            {
+                var source = Cab();
+                double km = source?.TripKm ?? 0, litres = source?.TripFuelLitres ?? 0;
+                if (meter.DeliveryId != flow.DeliveryId)
+                    meter.Begin(flow.DeliveryId, navigation.AcceptedId == flow.DeliveryId, km, litres);
+                meter.Tick(Time.deltaTime, km, litres);
+                if (course.Current != NextCourse.Step.None) navigation.nav.StopTripChoiceRefresh?.Invoke();
+                Close();
+                return;
+            }
+            if (card != null && next == null) Search();
+            Lead();
+        }
+
+        void OnDisable() => Close();
+        void OnDestroy() => view?.Dispose();
+
+        void Close()
+        {
+            card = null;
+            next = null;
+            course.Reset();
+            view?.Hide();
+        }
+
+        public void Show(CompanyProfile profile, DeliveryReceipt receipt, NavTripData trip, string label)
+        {
+            Close();
+            done = trip;
+            bool justPaid = meter.DeliveryId == receipt.DeliveryId;
+            var paid = new PayoutCard
+            {
+                JustPaid = justPaid, Payment = receipt.Payment.Value, Company = profile.DisplayName,
+                Course = label, Whole = !justPaid || meter.FromStart
+            };
+            if (trip != null && Enum.TryParse<CargoPreset>(trip.cargoPreset, out var preset))
+                paid.Freight = CargoPresets.DisplayNamePl(preset);
+            if (justPaid)
+            {
+                paid.Seconds = meter.Seconds;
+                if (Cab() != null) paid.Km = meter.Km;
+                Refill(profile);
+            }
+            Book(paid, profile, receipt);
+            card = paid;
+            (view ??= new PayoutView(Take, Close, Cancel)).ShowCard(card);
+            searchIn = 0;
+        }
+
+        // The payment is already final. A fuel problem must never hide it.
+        void Refill(CompanyProfile profile)
+        {
+            var source = Cab();
+            if (source == null) return;
+            try { CourseFuel.Refill(profile.Fuel, meter, CabDisplaySource.FuelTankLitres, ref source.FuelLitres); }
+            catch (Exception ex) { Debug.LogWarning("[CAREER] fuel: " + ex.Message); }
+        }
+
+        // Everything about money comes from the files, read back after the writes.
+        void Book(PayoutCard paid, CompanyProfile profile, DeliveryReceipt receipt)
+        {
+            try
+            {
+                var ledger = profile.Ledger.Read();
+                var fuel = profile.Fuel.Read();
+                foreach (var bought in fuel.Costs)
+                    if (bought.DeliveryId == receipt.DeliveryId)
+                    {
+                        paid.FuelCost = (paid.FuelCost ?? 0) + bought.Cost;
+                        paid.FuelLitres = (paid.FuelLitres ?? 0) + bought.Litres;
+                    }
+                paid.Balance = fuel.NetBalance(ledger);
+                paid.Saved = DeliveryReceipt.Find(ledger, receipt.DeliveryId).State == DeliveryReceipt.Status.Paid;
+                var progress = navigation.Progress(ledger);
+                if (progress == null || done == null) return;
+                var better = progress.RegularOffer(done.companyId);
+                paid.Client = CareerCatalog.LoadDefault().Find(done.companyId)?.name;
+                paid.ClientPaid = progress.Paid(done.companyId);
+                paid.ClientNeeded = progress.Threshold;
+                paid.ClientOffer = PayoutCard.Title(better?.label);
+                paid.ClientOfferPay = better?.AgreedPln;
+            }
+            catch (Exception ex) { Debug.LogWarning("[CAREER] payout: " + ex.Message); }
+        }
+
+        // The position is not known in the first frames after loading.
+        void Search()
+        {
+            searchIn -= Time.unscaledDeltaTime;
+            if (searchIn > 0) return;
+            searchIn = SearchSeconds;
+            next = navigation.FindNextCourse(out double metres);
+            if (next == null) return;
+            var client = CareerCatalog.LoadDefault().Find(next.companyId);
+            card.NextTitle = PayoutCard.Title(next.label);
+            card.NextPay = next.AgreedPln;
+            card.NextClient = client?.name;
+            card.NextAbout = client?.about;
+            card.NextRegular = next.regular;
+            card.NextMetres = metres - next.pickupRadiusM;
+            card.WayBack = NextCourse.IsWayBack(done, next);
+            course.Offer(next.id);
+            view.ShowCard(card);
+        }
+
+        void Take()
+        {
+            if (!course.Take()) return;
+            card = null;
+            navigation.GuideToPickup(next);
+            Lead();
+        }
+
+        void Cancel()
+        {
+            navigation.nav.StopTripChoiceRefresh?.Invoke();
+            Close();
+        }
+
+        void Lead()
+        {
+            if (next == null || course.Current == NextCourse.Step.None || course.Current == NextCourse.Step.Offered) return;
+            // The open map pauses the game and runs its own offer scan.
+            if (Time.timeScale == 0)
+            {
+                course.Interrupt();
+                return;
+            }
+            var nav = navigation.nav;
+            if (!navigation.ToPickup(next, out double metres, out double bearing) || metres > NextCourse.NearbyM * 1.5)
+            {
+                Cancel();
+                return;
+            }
+            double edge = metres - next.pickupRadiusM;
+            switch (course.Tick(edge, truck.Body.linearVelocity.magnitude, Time.deltaTime, nav.TripChoicesPlanning,
+                Array.IndexOf(nav.TripIds, next.id) >= 0, nav.ActiveCargoId))
+            {
+                case NextCourse.Command.Scan: nav.RefreshTripChoices?.Invoke(); break;
+                case NextCourse.Command.Request: nav.RequestTrip?.Invoke(next.id); break;
+                case NextCourse.Command.CancelScan:
+                    refusal = nav.CargoOfferStatus;
+                    if (string.IsNullOrEmpty(refusal) || refusal == NavText.CargoReady) refusal = "Przestaw zestaw o kilka metrów.";
+                    nav.StopTripChoiceRefresh?.Invoke();
+                    break;
+            }
+            // An accepted course closes this line in the next Update.
+            if (course.Current == NextCourse.Step.Accepted) return;
+            bool refused = course.Current == NextCourse.Step.Refused;
+            string text = refused ? "Nie przyjęto kursu. " + refusal
+                : course.Current == NextCourse.Step.Checking ? "Odbieram zlecenie…"
+                : PayoutCard.PickupHint(edge, bearing);
+            view.ShowHint(text, refused);
+        }
+    }
+}

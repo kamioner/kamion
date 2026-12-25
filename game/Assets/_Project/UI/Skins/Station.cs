@@ -18,8 +18,7 @@ namespace Game.UI.Skins
 
         public Station(NavigationService nav)
         {
-            var json = Resources.Load<TextAsset>("Nav/cargo_trips.authored");
-            jobs = json ? JsonUtility.FromJson<NavTripsData>(json.text) : new NavTripsData();
+            jobs = CareerCatalog.LoadTrips() ?? new NavTripsData();
             source = nav;
             Region = Place(nav.regionId);
             Destination = nav.Trip?.Label ?? (nav.HasPin ? nav.NameOf(nav.PinName) : "Bez wyznaczonej trasy");

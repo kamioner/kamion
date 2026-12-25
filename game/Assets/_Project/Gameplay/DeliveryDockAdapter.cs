@@ -43,7 +43,21 @@ namespace Game.Gameplay
                     var adapter = lab.gameObject.AddComponent<DeliveryDockAdapter>();
                     adapter.navigation = follower;
                     adapter.truck = lab.vehicle;
+                    _ = adapter.Finale;
                 }
+        }
+
+        CourseFinale finale;
+        // Installed with the adapter: it has to measure the drive from the acceptance on.
+        CourseFinale Finale
+        {
+            get
+            {
+                if (finale != null) return finale;
+                finale = gameObject.AddComponent<CourseFinale>();
+                finale.Initialize(navigation, truck);
+                return finale;
+            }
         }
 
         void OnDestroy() => view?.Dispose();
@@ -77,10 +91,10 @@ namespace Game.Gameplay
             var receipt = DeliveryReceipt.Find(snapshot, last.Id);
             if (accepted == null || (receipt.State == DeliveryReceipt.Status.Paid && accepted.id != last.DefinitionId))
             {
-                var asset = Resources.Load<TextAsset>("Nav/cargo_trips.authored");
-                accepted = asset ? JsonUtility.FromJson<NavTripsData>(asset.text)?.Find(last.DefinitionId) : null;
+                accepted = CareerCatalog.LoadTrips()?.Find(last.DefinitionId);
             }
             courseLabel = accepted?.label;
+            trip = accepted;
             if (receipt.State == DeliveryReceipt.Status.Paid)
             {
                 Show(receipt);
@@ -266,8 +280,10 @@ namespace Game.Gameplay
             Show(result.Value.Entry);
         }
 
-        void Show(DeliveryReceipt receipt) =>
-            (view ??= new DeliveryReceiptView(Confirm)).ShowPaid(receipt.DeliveryId,
-                receipt.Payment.Value, profile.Balance, courseLabel);
+        void Show(DeliveryReceipt receipt)
+        {
+            view?.Hide();
+            Finale.Show(profile, receipt, trip, courseLabel);
+        }
     }
 }

@@ -366,9 +366,9 @@ namespace Game.Gameplay
             heading = Quaternion.identity;
             var root = FindAnyObjectByType<Game.World.WorldRegionRoot>();
             if (root == null || root.gameObject.scene != gameObject.scene) return false;
-            var catalog = Resources.Load<TextAsset>("Nav/cargo_trips.authored");
+            var catalog = Game.UI.Navigation.CareerCatalog.LoadTrips();
             if (catalog == null) return false;
-            foreach (var job in JsonUtility.FromJson<Game.UI.Navigation.NavTripsData>(catalog.text).trips)
+            foreach (var job in catalog.trips)
             {
                 if (!job.surveyAccepted || job.startX <= 0 || job.startY <= 0 ||
                     job.tiles == null || job.tiles.Length == 0 ||

@@ -1,0 +1,190 @@
+using System;
+using System.IO;
+using System.Linq;
+using Game.Gameplay;
+using Game.UI.Skins;
+using Xunit;
+
+namespace LoopRunner.Tests
+{
+    public sealed class PayoutTests : IDisposable
+    {
+        readonly string root = Path.Combine(Path.GetTempPath(), "kamion-payout-" + Guid.NewGuid().ToString("N"));
+        readonly EconomySettings settings;
+
+        public PayoutTests()
+        {
+            Directory.CreateDirectory(root);
+            string file = Path.Combine(root, "EconomySettings.json");
+            File.Copy(Path.Combine(Repo(), "game/Assets/_Project/Gameplay/Resources/EconomySettings.json"), file);
+            settings = EconomySettings.Load(file);
+        }
+
+        public void Dispose() => Directory.Delete(root, true);
+
+        static string Repo()
+        {
+            var dir = new DirectoryInfo(AppContext.BaseDirectory);
+            while (!Directory.Exists(Path.Combine(dir.FullName, "game", "Assets"))) dir = dir.Parent;
+            return dir.FullName;
+        }
+
+        static CourseMeter Drive(Guid id, double litres, double seconds = 1080)
+        {
+            var meter = new CourseMeter();
+            meter.Begin(id, true, 50, 7);
+            meter.Tick(seconds, 60.1, 7 + litres);
+            return meter;
+        }
+
+        [Fact]
+        public void MeterCountsOnlyThisCourseAndSurvivesACounterReset()
+        {
+            var meter = new CourseMeter();
+            meter.Tick(5, 100, 100);
+            Assert.Equal(0, meter.Seconds);
+            meter.Begin(Guid.NewGuid(), true, 100, 30);
+            meter.Tick(60, 101, 30.4);
+            meter.Tick(60, 0, 0);
+            meter.Tick(-1, 2, 0.5);
+            Assert.Equal(120, meter.Seconds);
+            Assert.Equal(3, meter.Km, 6);
+            Assert.Equal(0.9, meter.Litres, 6);
+        }
+
+        [Fact]
+        public void FuelIsBoughtOnceAndTheAmountsAddUpAfterReopening()
+        {
+            var store = new CompanyProfile.Store(root, settings);
+            var company = store.Create("Test");
+            var id = store.Accept("etap2-powrot", 0).DeliveryId;
+            Assert.Equal(DeliveryLedger.Result.Paid, company.Ledger.ConfirmUnload(id, 246m));
+
+            double tank = 367.8;
+            var meter = Drive(id, 4.23);
+            var receipt = CourseFuel.Refill(company.Fuel, meter, 600, ref tank);
+            Assert.Equal(4.2m, receipt.Litres);
+            Assert.Equal(27.30m, receipt.Cost);
+            Assert.Equal(372, tank, 6);
+            Assert.Equal(1080, receipt.SimulationSeconds);
+            CourseFuel.Refill(company.Fuel, meter, 600, ref tank);
+            Assert.Equal(372, tank, 6);
+
+            var again = new CompanyProfile.Store(root, settings).Active;
+            Assert.Equal(218.70m, again.Balance);
+            Assert.Single(again.Fuel.Read().Costs);
+
+            var second = store.Accept("etap2-tam", 0).DeliveryId;
+            Assert.Equal(1680, CourseFuel.Refill(again.Fuel, Drive(second, 1, 600), 600, ref tank).SimulationSeconds);
+        }
+
+        [Fact]
+        public void NoFuelUsedMeansNoReceipt()
+        {
+            var company = new CompanyProfile.Store(root, settings).Create("Test");
+            double tank = 300;
+            Assert.Null(CourseFuel.Refill(company.Fuel, Drive(Guid.NewGuid(), 0.04), 600, ref tank));
+            Assert.Null(CourseFuel.Refill(company.Fuel, new CourseMeter(), 600, ref tank));
+            Assert.Equal(300, tank);
+            Assert.False(File.Exists(Path.Combine(company.DirectoryPath, "fuel.bin")));
+        }
+
+        // A save made before this screen: a v2 ledger with paid courses and no fuel file.
+        [Fact]
+        public void OldSaveWithoutFuelKeepsItsBalance()
+        {
+            var store = new CompanyProfile.Store(root, settings);
+            var company = store.Create("Stara firma");
+            var old = store.Accept("etap2-powrot", 0).DeliveryId;
+            company.Ledger.ConfirmUnload(old, 246m);
+            var before = File.ReadAllBytes(Path.Combine(company.DirectoryPath, "deliveries.bin"));
+
+            var loaded = new CompanyProfile.Store(root, settings).Active;
+            Assert.Equal(246m, loaded.Balance);
+            Assert.Empty(loaded.Fuel.Read().Costs);
+            Assert.Equal(before, File.ReadAllBytes(Path.Combine(loaded.DirectoryPath, "deliveries.bin")));
+        }
+
+        static PayoutCard Card() => new PayoutCard
+        {
+            JustPaid = true, Course = "Opakowania zwrotne", Freight = "24 t ładunku", Payment = 246m, FuelCost = 27.3m,
+            FuelLitres = 4.2m, Km = 10.13, Seconds = 1080, Company = "Moja firma", Balance = 218.7m, Saved = true,
+            Client = "Składnica Podwiadukt", ClientPaid = 1, ClientNeeded = 3, ClientOfferPay = 295m,
+            ClientOffer = PayoutCard.Title("Pełny zestaw opakowań · zakład przy DW678 → magazyn przy węźle Wiadukt"),
+            NextTitle = PayoutCard.Title("Palety · magazyn przy węźle Wiadukt → zakład przy DW678"), NextPay = 251m,
+            NextClient = "Skrzyniarnia Zagajna", NextAbout = "Składa skrzynie i naprawia palety.", NextMetres = 11.5, WayBack = true
+        };
+
+        [Fact]
+        public void CardShowsTheWholeCourse()
+        {
+            var card = Card();
+            Assert.Equal("+246,00 zł", card.Amount);
+            Assert.Equal(new[]
+            {
+                "Dostarczono: 24 t ładunku", "Paliwo: 4,2 l, -27,30 zł", "Zysk: 218,70 zł", "Droga: 10,1 km", "Czas: 18 min"
+            }, card.Lines.Select(line => line.Name + ": " + line.Value));
+            Assert.Equal("Moja firma   ·   Saldo 218,70 zł", card.CompanyLine);
+            Assert.Equal("Zapisano", card.SaveLine);
+            Assert.Equal("Składnica Podwiadukt: 1 z 3 dostaw. Jeszcze 2 i dostaniesz zlecenie: " +
+                "pełny zestaw opakowań → magazyn przy węźle Wiadukt za 295,00 zł.", card.Goal);
+            Assert.Equal("Palety → zakład przy DW678, 251,00 zł", card.NextLine);
+            Assert.Equal("Klient: Skrzyniarnia Zagajna. Składa skrzynie i naprawia palety. " +
+                "Załadunek 15 m dalej. Wracasz drogą, którą już znasz.", card.NextNote);
+        }
+
+        [Fact]
+        public void UnknownValuesAreLeftOut()
+        {
+            var card = new PayoutCard { Payment = 120m };
+            Assert.Empty(card.Lines);
+            Assert.Equal("", card.Goal);
+            Assert.False(card.HasNext);
+            Assert.Equal("", card.NextNote);
+            Assert.Equal("Firma", card.CompanyLine);
+            Assert.NotEqual("Zapisano", card.SaveLine);
+            card = Card();
+            card.Whole = false;
+            Assert.Contains(card.Lines, line => line.Name == "Paliwo od wczytania gry");
+        }
+
+        [Theory]
+        [InlineData(2, true, "Jeszcze 1 ")]
+        [InlineData(3, true, "jesteś stałym przewoźnikiem")]
+        public void GoalFollowsTheClient(int paid, bool justPaid, string expected)
+        {
+            var card = Card();
+            card.ClientPaid = paid;
+            card.JustPaid = justPaid;
+            Assert.Contains(expected, card.Goal);
+        }
+
+        [Fact]
+        public void NoPromiseWithoutAnOffer()
+        {
+            var card = Card();
+            card.ClientPaid = 4;
+            Assert.Equal("", card.Goal);
+            card.ClientPaid = 1;
+            card.ClientOfferPay = null;
+            Assert.Equal("", card.Goal);
+        }
+
+        [Theory]
+        [InlineData(-3, 0, "Miejsce załadunku. Zatrzymaj zestaw.")]
+        [InlineData(12, 10, "Załadunek: 15 m, przed Tobą.")]
+        [InlineData(12, 350, "Załadunek: 15 m, przed Tobą.")]
+        [InlineData(640, 90, "Załadunek: 650 m, po prawej.")]
+        [InlineData(640, -90, "Załadunek: 650 m, po lewej.")]
+        [InlineData(40, 540, "Załadunek: 40 m, za Tobą.")]
+        public void PickupHintIsPlain(double metres, double bearing, string expected) =>
+            Assert.Equal(expected, PayoutCard.PickupHint(metres, bearing));
+
+        [Theory]
+        [InlineData(20, "poniżej minuty")]
+        [InlineData(3599, "1 h 00 min")]
+        [InlineData(3900, "1 h 05 min")]
+        public void DurationIsReadable(double seconds, string expected) =>
+            Assert.Equal(expected, PayoutCard.Duration(seconds));
+    }
+}

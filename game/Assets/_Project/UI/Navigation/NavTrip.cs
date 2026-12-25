@@ -105,6 +105,15 @@ namespace Game.UI.Navigation
             return eligible.Count == 0 ? NavText.CargoWrongRig : NavText.CargoOfferSearch;
         }
 
+        /// <summary>Complete courses that start in <paramref name="region"/> and fit the trailer, wherever the truck is.</summary>
+        public void OffersFrom(string region, string preset, Func<string, bool> built, List<NavTripData> result)
+        {
+            result.Clear();
+            foreach (var job in trips ?? Array.Empty<NavTripData>())
+                if (DeliveryAvailable(job, region, built) && job.ValidJoins() && job.ValidDeliveryTerms() &&
+                    CanLoadOfferPreset(preset, job.cargoPreset)) result.Add(job);
+        }
+
         /// <summary>Coupled standard trailers (Empty/Cargo24t/Gross40t) can be loaded/reloaded at pickup for loadable offers.</summary>
         public static bool SamePickupAvailability(List<NavTripData> candidates, string region,
             double startX, double startY, double x, double y)
@@ -150,6 +159,9 @@ namespace Game.UI.Navigation
         public float reverseHeadingDeg;
         public int agreedGrosz, grossKg, maxGrossKg;
         public decimal AgreedPln => agreedGrosz / 100m;
+        /// <summary>Only for a regular client (<see cref="CareerCatalog.RegularOffer"/>). Never stored in the catalogue.</summary>
+        [NonSerialized] public bool regular;
+        internal NavTripData Copy() => (NavTripData)MemberwiseClone();
 
         static bool Positive(double value) => value > 0 && !double.IsInfinity(value);
 
