@@ -15,6 +15,7 @@ namespace Game.Gameplay
     {
         // WORKING_VALUE: how often the screen looks for a nearby pickup until it finds one.
         const float SearchSeconds = 0.5f;
+        const float DriveOffMs = 1f; // WORKING_VALUE
 
         NavStreamFollower navigation;
         VehicleBody truck;
@@ -57,6 +58,8 @@ namespace Game.Gameplay
                 Close();
                 return;
             }
+            // Driving off is an answer too: the screen must not cover the road.
+            if (card != null && truck != null && truck.Body.linearVelocity.sqrMagnitude > DriveOffMs * DriveOffMs) Close();
             if (card != null && next == null) Search();
             Lead();
         }

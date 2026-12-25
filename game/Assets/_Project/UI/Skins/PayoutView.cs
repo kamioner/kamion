@@ -135,7 +135,7 @@ namespace Game.UI.Skins
                 next.Add(Text("next-note", card.NextNote, size, skin.Muted));
                 sheet.Add(next);
                 buttons.Add(first = Action("take", "Biorę", take, true));
-                buttons.Add(Action("stop", "Wystarczy na dziś", stop, false));
+                buttons.Add(Action("stop", card.JustPaid ? "Wystarczy na dziś" : "Zamknij", stop, false));
             }
             else buttons.Add(first = Action("stop", "Zamknij", stop, true));
             sheet.Add(buttons);
