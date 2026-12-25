@@ -908,6 +908,31 @@ namespace Game.Tests
             Assert.IsTrue(trip.Failed);
         }
 
+        [Test]
+        public void OffRoadCargoRerouteReportsTheStartInsteadOfALegalRestriction()
+        {
+            // WORKING_VALUE: synthetic tile coordinates in metres and heading in degrees.
+            var nav = New("OffRoad").AddComponent<NavigationService>();
+            nav.regionId = A;
+            var first = Eastbound();
+            nav.SetGraphForTest(first);
+            nav.SetPoseForTest(new Vector2(25, 0), 90, 0);
+            var trip = SyntheticCargo(first, Eastbound());
+            nav.StartTrip(trip, 0, 0, remember: false);
+            nav.StepTripForTest();
+            Assert.IsTrue(nav.Guidance.HasRoute, trip.FailReason);
+            var off = new Vector2(35, 90);
+            nav.SetPoseForTest(off, 90, 0);
+            nav.StepForTest(off, 90, 0, RouteTracker.RerouteHoldS);
+            nav.SendMessage("Update"); // enqueue the reroute
+            nav.SendMessage("Update"); // complete the small search
+            Assert.AreEqual(1, nav.RerouteCount);
+            Assert.AreEqual(PlanStatus.StartOffRoad, trip.Legs[0].Status);
+            Assert.IsNull(nav.Trip);
+            Assert.AreEqual(NavText.StartOffRoad, nav.TripNotice);
+            Assert.AreEqual(PlanStatus.StartOffRoad, nav.LastStatus);
+        }
+
         [TestCase(0f, false, false)]
         [TestCase(1f, false, true)]
         [TestCase(0f, true, true)]

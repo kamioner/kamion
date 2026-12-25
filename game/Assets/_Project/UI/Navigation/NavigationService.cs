@@ -564,11 +564,14 @@ namespace Game.UI.Navigation
 
         void InterruptCargo(string reason)
         {
+            // Only a failed snap on the truck's own leg describes the vehicle's position.
+            bool offRoad = reason == NavText.CargoNoLegalRoute && m_Trip != null && m_Trip.Current >= 0 &&
+                !m_Trip.Legs[m_Trip.Current].Planned && m_Trip.Legs[m_Trip.Current].Status == PlanStatus.StartOffRoad;
             EndTrip(false);
             m_Restr = default;
             m_ScoutT = 0f;
-            LastStatus = PlanStatus.NoPath;
-            TripNotice = reason;
+            LastStatus = offRoad ? PlanStatus.StartOffRoad : PlanStatus.NoPath;
+            TripNotice = offRoad ? NavText.StartOffRoad : reason;
         }
 
         bool RefreshTripLimits()
