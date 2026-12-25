@@ -123,6 +123,21 @@ namespace DockRunner.Tests
             Assert.Throws<ArgumentOutOfRangeException>(() => new ReversePath.Rig(0, 0, 1));
         }
 
+        [Theory]
+        [InlineData(0)]
+        [InlineData(-2.3916)]
+        public void LineTellsWhetherTheTrailerWillFit(double yaw)
+        {
+            var dock = new DockEnvelope.Footprint(776199.73, 589670.93, yaw, 4, 17);
+            // Straight in front, 8 m out: fits when the centre is 1.7 m from the middle of the place.
+            var box = new DockEnvelope.Footprint(dock.X + 8 * Math.Sin(yaw), dock.Z + 8 * Math.Cos(yaw), yaw, 2.55, 13.6);
+            var path = new ReversePath(12, 0.25);
+            path.Solve(Rig, 0, 0);
+            Assert.Equal(26, path.FirstFit(dock, box, -5.2));   // first step beyond 6.3 m
+            path.Solve(Rig, 20 * Deg, 0);
+            Assert.Equal(-1, path.FirstFit(dock, box, -5.2));
+        }
+
         [Fact]
         public void SolvingDoesNotAllocate()
         {

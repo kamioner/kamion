@@ -90,6 +90,22 @@ namespace Game.Gameplay
             }
         }
 
+        /// <summary>First point at which the whole trailer is inside the place, -1 = this wheel angle misses it.</summary>
+        /// <param name="trailer">The trailer now, i.e. at the first point.</param>
+        /// <param name="centreAhead">Centre of that rectangle ahead of the kingpin (negative).</param>
+        public int FirstFit(in DockEnvelope.Footprint dock, in DockEnvelope.Footprint trailer, double centreAhead)
+        {
+            double c = Math.Cos(trailer.Yaw), s = Math.Sin(trailer.Yaw);
+            double pinX = trailer.X - centreAhead * s, pinZ = trailer.Z - centreAhead * c;
+            for (int i = 0; i < Count; i++)
+            {
+                var (x, z) = poses[i].Point(0, centreAhead);
+                if (DockEnvelope.Fits(dock, new DockEnvelope.Footprint(pinX + x * c + z * s, pinZ - x * s + z * c,
+                        trailer.Yaw + poses[i].Yaw, trailer.Width, trailer.Length), 0)) return i;
+            }
+            return -1;
+        }
+
         static double TrailerTurn(in Rig rig, double turn, double bend) =>
             (Math.Sin(bend) + rig.Jaw * turn * Math.Cos(bend)) / rig.Axle;
     }

@@ -315,6 +315,9 @@ namespace Game.UI.Driving
             m_Air2Bar = Bar(p, "Air2Bar", new Vector2(346f, 9f));
         }
 
+        /// <summary>Reversing camera picture, the docking help stands under it.</summary>
+        public RectTransform ReverseViewRect => m_ReverseRt;
+
         /// <summary>Under the cluster: parking-brake drive-away warning, reversing view; beside it: the mirror insets.</summary>
         void BuildCentreColumn()
         {

@@ -957,6 +957,7 @@ namespace Game.Gameplay
                 (pad != null && pad.startButton.wasPressedThisFrame && !Game.UI.InputBindingsPanel.ConsumedPadStart))
             {
                 if (Game.UI.Navigation.FullMapView.HandleBack()) { }   // back closes the map first (ADR 0150)
+                else if (DockChoicePanel.HandleBack()) { }   // then the choice at the dock
                 else if (m_SettingsPanel != null) m_SettingsPanel.Close(); else ReturnToMenu();
             }
             // Camera (C / top face button), pad look-around and pad horn come from the rebindable actions of PcInputBridge
