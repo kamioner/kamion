@@ -104,6 +104,7 @@ namespace NavRunner.Tests
                 Assert.True(actual != null, expected.id + " missing: run with KAMION_WRITE_PREVIEWS=1");
                 Assert.InRange(actual.lengthM, expected.lengthM - 20, expected.lengthM + 20);
                 Assert.InRange(actual.seconds, expected.seconds - 10, expected.seconds + 10);
+                if (actual.id == "etap2-powrot") Assert.Equal("10,1 km, ok. 18 min", actual.Text);
                 var job = catalog.Find(expected.id);
                 Assert.InRange(Math.Abs(actual.route[0] - job.pickupX) + Math.Abs(actual.route[1] - job.pickupY), 0, 80);
                 Assert.InRange(Math.Abs(actual.route[^2] - job.goalX) + Math.Abs(actual.route[^1] - job.goalY), 0, 80);

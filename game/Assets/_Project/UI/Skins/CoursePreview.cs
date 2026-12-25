@@ -32,9 +32,19 @@ namespace Game.UI.Skins
         /// <summary>Main roads around the route, only as a background.</summary>
         public Line[] roads = Array.Empty<Line>();
 
-        /// <summary>"10,1 km, ok. 12 min"</summary>
-        public string Text => (lengthM / 1000.0).ToString("0.0", CultureInfo.InvariantCulture).Replace('.', ',') +
-            " km, ok. " + Math.Max(1, (int)Math.Round(seconds / 60.0)) + " min";
+        // WORKING_VALUE: 589 s of GPS time took about 18 min to delivery on DW678.
+        // Allow for a loaded truck and a fixed time in the yard. Keep the planner's ETA intact.
+        const double LoadedTimeFactor = 1.5, YardMinutes = 3;
+        public string Text
+        {
+            get
+            {
+                string distance = (lengthM / 1000.0).ToString("0.0", CultureInfo.InvariantCulture).Replace('.', ',') + " km";
+                if (seconds <= 0) return distance;
+                int minutes = (int)Math.Round(seconds * LoadedTimeFactor / 60.0 + YardMinutes);
+                return distance + ", ok. " + minutes + " min";
+            }
+        }
 
         /// <summary>Uniform scale and offset which fit the whole route in a width x height box with a margin; y grows down.</summary>
         public (float scale, float dx, float dy) Fit(float width, float height, float margin)
