@@ -177,7 +177,7 @@ namespace Game.Gameplay
                 }
             }
             if (positioned && result == UnloadGate.Result.OutsideEnvelope && distance > dock.Length / 2)
-                correction = NavText.BackToDock;
+                correction = ReverseCorrection(box.Yaw, dock.Yaw);
             int hour = ClockHour(dx, dz, truck.Body.rotation * Vector3.forward);
             int metres = (int)Math.Round(distance);
             if (hint != null && hour == lastHour && metres == lastMetres && correction == lastCorrection) return;
@@ -186,6 +186,11 @@ namespace Game.Gameplay
             lastCorrection = correction;
             Present(false, NavText.DockHint(gateId, hour, metres, correction, setup));
         }
+
+        // A previous visit to the setup point does not guarantee the current trailer heading.
+        public static string ReverseCorrection(double trailerYaw, double dockYaw) =>
+            Math.Abs(Math.IEEERemainder(trailerYaw - dockYaw, 2 * Math.PI)) < Math.PI / 2
+                ? NavText.BackToDock : NavText.ReverseTrailer;
 
         // WORKING_VALUE: guidance only. The unload gate always uses the actual trailer envelope.
         public static bool AtReverseStart(Vector2 delta, float heading, float target) =>

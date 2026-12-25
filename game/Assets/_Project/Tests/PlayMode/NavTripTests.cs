@@ -136,6 +136,15 @@ namespace Game.Tests
         }
 
         [Test]
+        public void ReverseHintRejectsWrongWayTrailerAfterSetup()
+        {
+            const double yaw = -2.47; // dw669-palety
+            Assert.AreEqual(NavText.ReverseTrailer, DeliveryDockAdapter.ReverseCorrection(yaw + System.Math.PI, yaw));
+            Assert.AreEqual(NavText.BackToDock, DeliveryDockAdapter.ReverseCorrection(yaw, yaw));
+            Assert.AreEqual(NavText.BackToDock, DeliveryDockAdapter.ReverseCorrection(yaw + 2 * System.Math.PI, yaw));
+        }
+
+        [Test]
         public void DockTargets()
         {
             var trips = JsonUtility.FromJson<NavTripsData>(Resources.Load<TextAsset>("Nav/cargo_trips.authored").text);
