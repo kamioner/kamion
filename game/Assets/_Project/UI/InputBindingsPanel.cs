@@ -156,6 +156,15 @@ namespace Game.UI
             if (m_View != null && m_View.Refresh()) BuildContent();
         }
 
+        void SelectPage(bool gamepad)
+        {
+            if (m_GamepadPage == gamepad) return;
+            CancelRebind();
+            m_GamepadPage = gamepad;
+            m_Status = "";
+            BuildContent();
+        }
+
         void BuildContent()
         {
             for (int i = m_Safe.childCount - 1; i >= 0; i--)
@@ -225,9 +234,9 @@ namespace Game.UI
             var title = Label(panel, "Title", "KLAWIATURA I PAD", 38, TextAnchor.MiddleLeft, k_Text);
             TopBand(title.rectTransform, Pad, Pad + 460f, 14f, 60f);
             float segW = 210f;
-            var bk = TextButton(panel, "Klawiatura", () => { m_GamepadPage = false; BuildContent(); });
+            var bk = TextButton(panel, "Klawiatura", () => SelectPage(false));
             TopRight((RectTransform)bk.transform, Pad + segW + 12f, 18f, new Vector2(segW, 56f));
-            var bp = TextButton(panel, "Pad", () => { m_GamepadPage = true; BuildContent(); });
+            var bp = TextButton(panel, "Pad", () => SelectPage(true));
             TopRight((RectTransform)bp.transform, Pad, 18f, new Vector2(segW, 56f));
             bk.GetComponent<Image>().color = m_GamepadPage ? k_Button : k_ButtonOn;
             bp.GetComponent<Image>().color = m_GamepadPage ? k_ButtonOn : k_Button;

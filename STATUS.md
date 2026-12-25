@@ -9922,3 +9922,6 @@ Następnie $ dotnet test tools/controls-runner/Tests -c Release
 
 codex-integ-gra-s25 — pad 03-blad-zapisu-przypisan.
 Następnie $ dotnet test tools/controls-runner/Tests -c Release
+
+codex-integ-gra-s25 — pad 04-zmiana-karty-przypisan.
+Następnie $ dotnet test tools/controls-runner/Tests -c Release
