@@ -133,6 +133,16 @@ namespace Game.Gameplay
             return true;
         }
 
+        // Only on opening the pause menu. A previous job's file (or a damaged one)
+        // must never be reported as a save of the current delivery.
+        public DateTime? LastCheckpoint()
+        {
+            if (terms == null || profile.Recovery.Restore(out _, out var saved) != Gate.Allowed ||
+                saved.DeliveryId != Offers.Active?.DeliveryId) return null;
+            var file = new FileInfo(Path.Combine(profile.DirectoryPath, DeliveryRecovery.FileName));
+            return file.Exists ? file.LastWriteTime : (DateTime?)null;
+        }
+
         public bool Save(WorldStreamer ws, string region, int leg, bool force)
         {
             var flow = Offers.Active;

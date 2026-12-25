@@ -135,6 +135,7 @@ namespace Game.Gameplay
 
         void LateUpdate()
         {
+            if (Game.UI.Skins.MainMenu.MainMenuScreen.Paused) return;
             var nav = follower ? follower.nav : null;
             if (nav == null || lab.vehicle == null || !lab.vehicle.Initialized || !follower.Settled) return;
             if (dock == null && !TryGetComponent(out dock)) return;

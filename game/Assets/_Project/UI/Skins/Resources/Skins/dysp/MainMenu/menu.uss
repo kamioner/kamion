@@ -30,3 +30,14 @@
 .mainmenu .hint { font-size: 20px; color: var(--muted); }
 .mainmenu .item:hover { background-color: var(--button); }
 .mainmenu .item:focus { background-color: var(--accent); }
+.mainmenu .load { font-size: 32px; }
+.mainmenu .destination { margin-top: 6px; }
+.mainmenu .remaining { margin-top: 14px; font-size: 32px; color: var(--accent); }
+.mainmenu .checkpoint { margin-top: 12px; font-size: 22px; color: var(--muted); }
+.mainmenu .keys { margin: 32px; padding: 18px 24px; background-color: var(--panel); flex-grow: 1; }
+.mainmenu .key-row { flex-direction: row; align-items: center; flex-grow: 1; font-size: 22px; }
+.mainmenu .key-row.alt { background-color: var(--row); }
+.mainmenu .key-row Label { padding: 0 12px; flex-basis: 0; flex-grow: 1; }
+.mainmenu .key-row .binding { color: var(--accent); }
+.mainmenu .key-row .keyboard { flex-grow: 1.35; }
+.mainmenu .key-row.header { border-bottom-color: var(--muted); border-bottom-width: 1px; -unity-font-style: bold; }

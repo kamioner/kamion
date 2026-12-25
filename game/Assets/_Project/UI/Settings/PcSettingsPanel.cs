@@ -219,7 +219,7 @@ namespace Game.UI.Settings
 
         void Update()
         {
-            if (m_SavedBindings != null) return;   // keyboard / pad input belongs to the bindings panel while it is open
+            if (m_SavedBindings != null || !UiFocus.IsTop(this)) return;   // saved or live bindings own the input
             if (m_View != null && m_View.Refresh()) BuildContent();
             if (Confirm.Pending)
             {

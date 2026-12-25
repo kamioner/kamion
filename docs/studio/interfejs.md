@@ -91,3 +91,39 @@ Pusty profil: `KAMION_DATA_DIR` na pusty folder. Zrzut menu: `Kamion.exe -shot m
 - Pad nie ma klawisza do otwarcia mapy w jeździe swobodnej. Lista zleceń otwiera się padem po wypłacie i w pierwszym kursie.
 - Kurs z listy da się przyjąć tylko w promieniu 28 m od punktu odbioru, więc po wypłacie lista może być pusta (dział kariera).
 - „Zakład”, „magazyn” i „skład” to opisy, nie nazwy firm.
+
+## Fala 5 — pauza i cechy kursu, 26.12.2026
+
+Gałąź `studio-f-interfejs`. Pomysły 7 i 9 są gotowe do sprawdzenia w grze.
+
+### Pauza
+
+- W jeździe Esc, Start lub prawy przycisk myszy otwiera pauzę. Działa też przycisk „Pauza” w rozwiniętym panelu. Mapa i wybór przy rampie zachowują pierwszeństwo przy Esc i Start.
+- Ten sam szablon, tło i skórki co w menu głównym. Zaznaczone „Wróć do jazdy”. W trakcie pauzy stoją symulacja, dźwięk, GPS, automatyczny zapis, podpowiedzi i obsługa rampy.
+- Nad przyciskami widać ładunek, cel i dystans GPS. Gdy GPS nie prowadzi po trasie zlecenia, widać odległość do celu w linii prostej. Lokalna data i godzina pochodzą z pliku zapisu po sprawdzeniu identyfikatora dostawy. W jeździe swobodnej nadal nie ma zapisu pozycji zestawu.
+- „Klawisze” pokazują obok siebie bieżące przypisania klawiatury i pada. Po zmianie w ustawieniach otwarcie tabeli odczytuje je ponownie. „Ustawienia” otwierają ten sam panel PC co w menu głównym.
+- „Wyjdź do menu” wymusza zapis trwającej dostawy. Nieudany albo pominięty zapis zatrzymuje gracza w pauzie i daje możliwość ponowienia. Format zapisu bez zmian. Dane ekranu powstają przy jego otwarciu, a tabela dopiero po wybraniu „Klawisze”.
+
+### Co mówi karta
+
+Dwie cechy w wierszu „Droga” pochodzą z manewrów planera GPS przed uproszczeniem linii mapy. Test `CoursePreviewTests` sprawdza każdą dopuszczoną trasę i osobno przelicza obie oferty stałe. Po zmianie geometrii nierozpoznany układ zjazdów wymaga ponownego sprawdzenia. KTL i przejęcie zestawu pozostają wyłączone.
+
+| Kurs | Co potwierdził planer |
+|---|---|
+| Palety z Bacieczek | W pierwszych 600 m skręty w lewo o 82° i 91°, potem drugi zjazd z ronda |
+| Materiały z Białegostoku | Dwa ronda, na obu pierwszy zjazd |
+| Palety zwrotne do Białegostoku | Dwa ronda, na obu trzeci zjazd |
+| Palety do zakładu przy DW678, także stałe | Siedem rond, na ostatnim pierwszy zjazd |
+| Opakowania do magazynu przy węźle Wiadukt, także stałe | Sześć rond, na pierwszym trzeci zjazd |
+
+### Sprawdzone poza grą
+
+Kompilacja C# z bibliotekami Unity 6000.3.28f1, w tym zestawy PlayMode i EditMode, przeszła. W `dotnet test` przeszło 541 testów, w tym 63 HUD, 98 pętli kursu, 35 sterowania, 3 ustawień, 29 pierwszego kursu, 35 rampy i 278 nawigacji. Jedyny błąd pełnego przebiegu nawigacji dotyczy `RuntimeKeysMatchManifestAndWavSignatures`. W tym drzewie nagrania WAV są wskaźnikami LFS. Sprawdzono składnię XML szablonu, nazwy elementów, unikalność GUID i zgodność danych map z poprzednią wersją.
+
+### Co obejrzeć w grze — UNVERIFIED
+
+1. Obie skórki przy 1280×720, 1920×1080 i 3840×2160. Cała tabela klawiszy, najdłuższe nazwy, czytelność dwóch cech i przycisku „Jadę” na kartach, także stałych.
+2. W ruchu i na rampie otworzyć pauzę każdym urządzeniem. Sprawdzić zatrzymanie pojazdu, ruchu i dźwięku. Po wznowieniu A nie zmienia postojowego, B nie wrzuca luzu, Enter nie otwiera mapy. Sprawdzić też Esc na mapie i w wyborze przy rampie.
+3. Zmienić przypisanie hamulca postojowego, wrócić z ustawień, otworzyć „Klawisze”. Sprawdzić nowe przyciski i powrót zaznaczenia po zamknięciu tabeli oraz zmianie skórki.
+4. Porównać dystans z GPS, potem wskazać inny punkt mapy. Sprawdzić czas zapisu przed i po automatycznym zapisie. Wyjść w trakcie kursu, wybrać „Kontynuuj”, porównać położenie zestawu i stan zlecenia. Powtórzyć na starym zapisie.
+5. Uruchomić testy PlayMode w `MainMenuScreenTests`, `StartMenuFlowTests` i `NavTripTests`, w tym blokadę zapisu i ponowienie. W profilerze sprawdzić brak nowych alokacji podczas jazdy. Unity, odczyt prawdziwych nagrań i zrzuty pozostają do odbioru przez producenta.

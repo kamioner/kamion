@@ -146,6 +146,7 @@ namespace Game.Gameplay
 
         void LateUpdate()
         {
+            if (Game.UI.Skins.MainMenu.MainMenuScreen.Paused) return;
             Phase = FirstCourseGuide.Dock.None;
             if (!navigation || !truck || navigation.SavePending) return;
             if (!initialized || flow != navigation.Offers?.Active || (store != null && profile != store.Active))
@@ -278,6 +279,7 @@ namespace Game.Gameplay
         // The whole course works without a mouse: the same key confirms the unload and then opens the next jobs.
         void Update()
         {
+            if (Game.UI.Skins.MainMenu.MainMenuScreen.Paused) return;
             if (finale && finale.PlayingReplay)
             {
                 openFrame = -1;
@@ -417,7 +419,6 @@ namespace Game.Gameplay
             visible = false;
             settlement = null;
             recorder.Observe(truck, dock, last: true);
-            navigation.SaveNow();
             Show(result.Value.Entry, recorder.Trail);
         }
 

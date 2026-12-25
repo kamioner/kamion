@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using UnityEngine.InputSystem;
 using Game.Cameras;
 using Game.Controls;
 using Game.UI;
@@ -45,6 +47,53 @@ namespace Game.Gameplay
                         return "Enter lub " + DrivingActionCatalog.GamepadControlLabel(binding.effectivePath);
                 return "Enter";
             }
+        }
+
+        // Read effective paths on demand, including both keyboard pairs and player overrides.
+        public IEnumerable<(string action, string keyboard, string pad)> PauseBindings()
+        {
+            yield return ("Pauza", "Esc lub prawy przycisk myszy", "Start");
+            if (OpenJobs != null) yield return ("Mapa i zlecenia", "Enter", "—");
+            if (Actions == null) yield break;
+            if (OpenJobs != null || Confirm != null)
+                yield return ("Potwierdzenie dostawy", "Enter", BindingNames(Actions.Gamepad.CycleCamera, true));
+            foreach (var def in DrivingActionCatalog.All)
+            {
+                if (!def.Visible) continue;
+                string keyboard = def.VisibleOn(false) ? BindingNames(Actions.Keyboard.Map.FindAction(def.Name), false) : "—";
+                string pad = BindingNames(Actions.Gamepad.Map.FindAction(def.Name), true);
+                string name = def.Name == DrivingActionCatalog.HudDetail ? "Więcej wskazań" : def.LabelPl;
+                yield return (name, keyboard, pad);
+            }
+        }
+
+        static string BindingNames(InputAction action, bool pad)
+        {
+            var labels = new List<string>();
+            var bindings = action.bindings;
+            for (int i = 0; i < bindings.Count; i++)
+            {
+                var binding = bindings[i];
+                if (binding.isComposite) continue;
+                string path = binding.effectivePath;
+                if (string.IsNullOrEmpty(path) && !binding.isPartOfComposite) continue;
+                string label;
+                if (pad)
+                {
+                    label = DrivingActionCatalog.GamepadControlLabel(path);
+                    if (path.EndsWith("/" + label, System.StringComparison.Ordinal)) label = "—";
+                }
+                else
+                {
+                    label = DrivingActionCatalog.KeyboardControlLabel(path) ??
+                        action.GetBindingDisplayString(i, InputBinding.DisplayStringOptions.DontIncludeInteractions);
+                    if (string.IsNullOrWhiteSpace(label) || label.Contains("<")) label = "—";
+                }
+                if (binding.isPartOfComposite && binding.name == "positive" && labels.Count > 0)
+                    labels[labels.Count - 1] += " / " + label;
+                else labels.Add(label);
+            }
+            return labels.Count == 0 ? "—" : string.Join("  ·  ", labels);
         }
 
         public DrivingLabBootstrap Bootstrap { get; private set; }
@@ -96,7 +145,7 @@ namespace Game.Gameplay
 
         void Update()
         {
-            if (!m_Installed) return;
+            if (!m_Installed || Game.UI.Skins.MainMenu.MainMenuScreen.Paused) return;
             // View commands of the frame just sampled by the bootstrap's Update (it runs first, order -200).
             var v = Pad.View; var k = Keys.View;
             var kb = UnityEngine.InputSystem.Keyboard.current;

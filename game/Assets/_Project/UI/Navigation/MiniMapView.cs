@@ -141,6 +141,7 @@ namespace Game.UI.Navigation
 
         public void OnPointerClick(PointerEventData e)
         {
+            if (e.button != PointerEventData.InputButton.Left || Game.UI.Skins.MainMenu.MainMenuScreen.Paused) return;
             if (m_Nav.WithoutGps) m_Nav.EnableGps?.Invoke();
             else OnOpenMap?.Invoke();
         }

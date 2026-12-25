@@ -84,6 +84,47 @@ namespace Game.Tests
         }
 
         [UnityTest]
+        public IEnumerator PauseSharesBothSkinsAndKeepsKeysInThePanel()
+        {
+            foreach (string id in new[] { "dysp", "list" })
+            {
+                SkinCatalog.Select(id, false);
+                var state = new PauseState(true, "Pełny zestaw opakowań · Zakład → magazyn przy węźle Wiadukt",
+                    5240, null, System.DateTime.Now);
+                state.Bindings = Rows;
+                float scale = Time.timeScale;
+                bool audio = AudioListener.pause;
+                var screen = MainMenuScreen.Create(new MainMenuModel(pause: state));
+                Assert.Zero(Time.timeScale);
+                Assert.IsTrue(AudioListener.pause);
+                yield return null; yield return null;
+                var root = screen.GetComponent<UIDocument>().rootVisualElement;
+                Assert.AreEqual("action-resume", Focused(root).name);
+                Assert.AreEqual("Zostało 5,2 km", root.Q<Label>("remaining").text);
+                Send<NavigationSubmitEvent>(root.Q<Button>("action-keys"));
+                yield return null; yield return null;
+                var keys = root.Q("keys");
+                Assert.AreEqual(28, keys.childCount);
+                Assert.LessOrEqual(keys[27].worldBound.yMax, root.worldBound.yMax);
+                Assert.Less(root.Q("action-exit").worldBound.yMax, root.Q(className: "foot").worldBound.yMin);
+                Send<NavigationCancelEvent>(Focused(root));
+                yield return null; yield return null;
+                Assert.AreEqual(DisplayStyle.None, keys.resolvedStyle.display);
+                Assert.AreEqual("action-keys", Focused(root).name);
+                screen.ClosePause();
+                Assert.AreEqual(scale, Time.timeScale);
+                Assert.AreEqual(audio, AudioListener.pause);
+                yield return null;
+            }
+
+            System.Collections.Generic.IEnumerable<(string, string, string)> Rows()
+            {
+                for (int i = 0; i < 27; i++)
+                    yield return ("Kierunkowskaz w prawo", "Strzałka w prawo", "wciśnięcie prawej gałki");
+            }
+        }
+
+        [UnityTest]
         public IEnumerator Boot_SettingsAndCreatorMenuReturnToTheMainMenu()
         {
             SceneManager.LoadScene("Boot", LoadSceneMode.Single);

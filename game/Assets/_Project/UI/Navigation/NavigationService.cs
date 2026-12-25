@@ -280,6 +280,7 @@ namespace Game.UI.Navigation
 
         void Update()
         {
+            if (Game.UI.Skins.MainMenu.MainMenuScreen.Paused) return;
             if (m_Graph == null) return;
             float dt = Time.deltaTime;
             Sample(dt);

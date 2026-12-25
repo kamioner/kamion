@@ -115,6 +115,7 @@ namespace Game.Gameplay
 
         void LateUpdate()
         {
+            if (Game.UI.Skins.MainMenu.MainMenuScreen.Paused) return;
             if (dock == null && !TryGetComponent(out dock)) return;
             var truck = lab.vehicle;
             var ws = WorldStreamer.Active;

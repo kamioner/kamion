@@ -8,6 +8,9 @@ using Game.Rendering;
 using Game.Telemetry;
 using Game.UI;
 using Game.UI.Driving;
+using Game.UI.Layout;
+using Game.UI.Settings;
+using Game.UI.Skins.MainMenu;
 using Game.Vehicle.Physics;
 using Game.Vehicle.Runtime;
 using UnityEngine;
@@ -196,7 +199,7 @@ namespace Game.Gameplay
                 ToggleSteeringMode = () => SetSteerMode((SteerMode)(((int)m_SteerMode + 1) % 3)),
                 OpenSettings = OpenControlSettings,
                 ResetVehicle = () => Spawn(ActiveManifestSpawn()),
-                OpenMenu = ReturnToMenu,
+                OpenMenu = OpenPause,
                 StatusLine = () => Time.unscaledTime < m_StatusUntil ? m_Status : (Autopilot.Enabled || RouteDriver.Enabled || StraightRunActive ? "AUTOPILOT (pomiar)" : ""),
                 Spawn = i => Spawn((LabSpawn)i, persist: true),
                 CurrentSpawn = () => (int)m_Spawn,
@@ -485,11 +488,79 @@ namespace Game.Gameplay
             return m_Spawn;
         }
 
-        /// <summary>HUD "Menu" and the Android back key: back to the start menu (Boot scene) without restarting the app.</summary>
+        MainMenuScreen m_Pause;
+        PcSettingsPanel m_PcSettings;
+
+        void OpenPause()
+        {
+            if (Game.Core.StartupGate.Active || UiFocus.HasModal || MainMenuScreen.Paused) return;
+            var state = TryGetComponent(out NavStreamFollower follower)
+                ? follower.PauseSnapshot() : new PauseState(false, null, null, null, null);
+            state.Resume = ResumeDrive;
+            state.Save = SaveBeforeExit;
+            state.Exit = LeaveForMenu;
+            if (TryGetComponent(out PcInputBridge input)) state.Bindings = input.PauseBindings;
+            else state.Bindings = () => new[] { ("Pauza", "Esc", "Start") };
+            m_Pause = MainMenuScreen.Create(new MainMenuModel(pause: state) { Settings = OpenPauseSettings });
+            m_Pause.transform.SetParent(transform, false);
+        }
+
+        void ResumeDrive()
+        {
+            m_Pause.ClosePause();
+            m_Pause = null;
+        }
+
+        void OpenPauseSettings()
+        {
+            m_Pause.SetCovered(true);
+            PcSettingsPanel.OpenControlSettings = OpenControlSettings;
+            m_PcSettings = PcSettingsPanel.Create(null, () =>
+            {
+                Controls.mirrorInsets = ControlSettings.Load().mirrorInsets;
+                PcSettingsPanel.OpenControlSettings = null;
+            });
+            m_PcSettings.transform.SetParent(transform, false);
+        }
+
+        void Back(bool start)
+        {
+            if (TryGetComponent(out CourseFinale finale) && finale.PlayingReplay) return; // Skip in LateUpdate.
+            if (Game.UI.Navigation.FullMapView.HandleBack() || DockChoicePanel.HandleBack()) return;
+            if (m_PcSettings != null)
+            {
+                // Esc / B belong to the settings panel, including its display confirmation.
+                if (start && UiFocus.IsTop(m_PcSettings)) m_PcSettings.Cancel();
+                return;
+            }
+            if (m_SettingsPanel != null)
+            {
+                if (UiFocus.IsTop(m_SettingsPanel)) m_SettingsPanel.Close();
+                return;
+            }
+            if (m_Pause != null) m_Pause.Back();
+            else OpenPause();
+        }
+
         public void ReturnToMenu()
         {
-            if (TryGetComponent(out NavStreamFollower follower) && !follower.SaveBeforeLeaving()) return;
-            LeaveForMenu();
+            if (SaveBeforeExit()) LeaveForMenu();
+            else ShowStatus("Nie udało się zapisać. Spróbuj ponownie.");
+        }
+
+        bool SaveBeforeExit()
+        {
+            if (TryGetComponent(out NavStreamFollower follower) && !follower.SaveNow()) return false;
+            try
+            {
+                PlayerPrefs.Save();
+                return true;
+            }
+            catch (System.Exception ex)
+            {
+                Debug.LogWarning("[MENU] save: " + ex.Message);
+                return false;
+            }
         }
 
         internal void LeaveForMenu()
@@ -982,6 +1053,15 @@ namespace Game.Gameplay
         void Update()
         {
             if (!vehicle.Initialized) return;
+            var kb = UnityEngine.InputSystem.Keyboard.current;
+            var pad = UnityEngine.InputSystem.Gamepad.current;
+            var mouse = UnityEngine.InputSystem.Mouse.current;
+            bool start = pad != null && pad.startButton.wasPressedThisFrame && !InputBindingsPanel.ConsumedPadStart;
+            bool rightClick = mouse != null && mouse.rightButton.wasPressedThisFrame &&
+                !Game.UI.Navigation.FullMapView.IsOpen && !DockChoicePanel.IsOpen;
+            if (m_Pause != null) m_Pause.SetCovered(m_PcSettings != null || m_SettingsPanel != null);
+            if (!Game.Core.StartupGate.Active && (start || rightClick || (kb != null && kb.escapeKey.wasPressedThisFrame)))
+                Back(start);
             if (m_AutoRecord) { m_AutoRecord = false; m_Recorder.StartRecording(); }
             if (!m_RouteDoneLogged && RouteDriver.Enabled && RouteDriver.Finished)
             {
@@ -1002,6 +1082,11 @@ namespace Game.Gameplay
             // those sources give an empty intent - also in the frame the panel closes (the mixer holds one more sample).
             m_Mixer.MenuOpen = m_SettingsPanel != null || Game.UI.Layout.UiFocus.HasModal;
             var intent = m_Mixer.Sample(Time.deltaTime, fb);
+            if (MainMenuScreen.Paused)
+            {
+                Game.Core.AudioCues.HornHeld = false;
+                return;
+            }
             bool menuGate = m_Mixer.MenuGateActive;
             m_SteerBypass = Autopilot.Enabled || RouteDriver.Enabled || StraightRunActive;
             m_SteerHasTarget = intent.SteerActive;
@@ -1011,16 +1096,6 @@ namespace Game.Gameplay
             if (!m_SteerBypass) m_InputLog.Observe(Time.unscaledTime, intent, vehicle.SpeedKmh, Column.AngleDeg);
             if (m_Rig.mode != m_LoggedCamMode) { m_LoggedCamMode = m_Rig.mode; m_InputLog.Event(Time.unscaledTime, k_CamModeEvents[(int)m_LoggedCamMode]); }
             m_InputLog.TryFlush(Time.unscaledTime, intent.Throttle < 0.01f && intent.Brake < 0.01f && !intent.SteerActive);   // batched; allocates only on that frame
-            var kb = UnityEngine.InputSystem.Keyboard.current;   // Android back key arrives as Escape
-            var pad = UnityEngine.InputSystem.Gamepad.current;   // ADR 0261: Start = menu / back (not a rebindable driving action)
-            if (!Game.Core.StartupGate.Active && ((kb != null && kb.escapeKey.wasPressedThisFrame) ||
-                (pad != null && pad.startButton.wasPressedThisFrame && !Game.UI.InputBindingsPanel.ConsumedPadStart)))
-            {
-                if (TryGetComponent(out CourseFinale finale) && finale.PlayingReplay) { } // skip in LateUpdate
-                else if (Game.UI.Navigation.FullMapView.HandleBack()) { }   // back closes the map first (ADR 0150)
-                else if (DockChoicePanel.HandleBack()) { }   // then the choice at the dock
-                else if (m_SettingsPanel != null) m_SettingsPanel.Close(); else ReturnToMenu();
-            }
             // Camera (C / top face button), pad look-around and pad horn come from the rebindable actions of PcInputBridge
             // (ADR 0264, one source). It disables the fixed-key Keyboard source; until it is installed C still works here.
             if (!menuGate && Keyboard.Enabled && kb != null && kb.cKey.wasPressedThisFrame) m_Rig.NextMode();   // C: cab → chase → orbit
