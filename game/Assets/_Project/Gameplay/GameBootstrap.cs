@@ -49,13 +49,13 @@ namespace Game.Gameplay
         [SerializeField] bool showOverlay = true;
 
         public IPlatformServices Platform { get; private set; }
-        string m_PendingScene;
+        string m_PendingScene, m_PendingRegion, m_PendingPlace;
 
         void Start()
         {
             if (string.IsNullOrEmpty(m_PendingScene)) return;
             Debug.Log($"[BOOT] launch argument scene={m_PendingScene}");
-            SceneManager.LoadScene(m_PendingScene);
+            GameLoader.Load(m_PendingScene, m_PendingPlace, m_PendingRegion);
         }
 
         void Awake()
@@ -134,7 +134,7 @@ namespace Game.Gameplay
             var options = StartMenuOptions.Load();
             var entries = new System.Collections.Generic.List<(string, System.Action)>
             {
-                ("Plac testowy", () => SceneManager.LoadScene(DrivingLabLayout.SceneName)),
+                ("Plac testowy", () => GameLoader.Load(DrivingLabLayout.SceneName, "Plac testowy")),
             };
             if (Application.CanStreamedLevelBeLoaded(WorldCSceneName))
             {
@@ -144,12 +144,12 @@ namespace Game.Gameplay
                 entries.Add(("Trasa G3-A — baza, brama, Bieżeństwa", () =>
                 {
                     StartRequest.Set("G3-A", StartRequest.G3AStartS, StartRequest.G3AEndS, options.LightingId);
-                    SceneManager.LoadScene(WorldCSceneForTier());
+                    GameLoader.Load(WorldCSceneForTier(), "Baza, brama, Bieżeństwa", RegionScenes.RegionC);
                 }));
                 entries.Add(("Trasa G3-B — Andersa, rondo Putry", () =>
                 {
                     StartRequest.Set("G3-B", StartRequest.G3BStartS, StartRequest.G3BEndS, options.LightingId);
-                    SceneManager.LoadScene(WorldCSceneForTier());
+                    GameLoader.Load(WorldCSceneForTier(), "Andersa, rondo Putry", RegionScenes.RegionC);
                 }));
             }
             // Region starts (ADR 0229): every catalog region; the ones whose scene is not in this APK are greyed out.
@@ -184,7 +184,12 @@ namespace Game.Gameplay
                     m_PcSettings.ShowTab(Game.UI.UiCaptureArgs.SettingsTab);
                 }
                 string scene = Platform.GetLaunchArgument("scene");
-                if (!string.IsNullOrEmpty(scene)) m_PendingScene = scene == WorldCSceneName ? WorldCSceneForTier() : LaunchSceneFor(scene);
+                if (!string.IsNullOrEmpty(scene))
+                {
+                    m_PendingScene = scene == WorldCSceneName ? WorldCSceneForTier() : LaunchSceneFor(scene);
+                    m_PendingRegion = scene == WorldCSceneName ? RegionScenes.RegionC : m_Catalog?.ResolveId(scene) ?? "";
+                    m_PendingPlace = m_Catalog?.Find(m_PendingRegion)?.label ?? "";
+                }
             }
             else if (!string.IsNullOrEmpty(Platform.GetLaunchArgument("scene")))
                 Debug.Log("[BOOT] launch argument scene already used this run: staying in the menu");
@@ -244,7 +249,7 @@ namespace Game.Gameplay
                 list.Add(new BootRegionChoice(id, label, detail, inBuild, () =>
                 {
                     StartRequest.SetRegion("region " + id, id, s, options.LightingId);
-                    SceneManager.LoadScene(RegionSceneForTier(id));
+                    GameLoader.Load(RegionSceneForTier(id), label, id);
                 }, r.MenuGroup, noStart: inBuild && r.noStart));
             }
             return list;

@@ -43,6 +43,9 @@ namespace Game.Gameplay
         /// <summary>ADR 0302: start the multi-tile trip automatically (tests switch it off).</summary>
         public bool autoTrip = true;
         bool m_TripTried;
+        /// <summary>Loading screen (GameLoader): the saved course was looked for / the truck still waits to be put at its saved place.</summary>
+        public bool CourseChecked => m_TripTried || !autoTrip;
+        public bool RestoringCourse => m_Restoring != null;
         DeliveryResumeAdapter m_Resume;
         NavTrip m_CargoTrip;
         string m_ResumeError;

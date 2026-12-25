@@ -73,6 +73,7 @@ namespace Game.UI.CabDisplays
         public static NavMapData Load(string regionId)
         {
             if (string.IsNullOrEmpty(regionId)) return null;
+            if (Game.Core.StartupPrepared.TryGet(ResourceFolder + regionId, out NavMapData ready)) return ready;
             var ta = Resources.Load<TextAsset>(ResourceFolder + regionId);
             if (ta == null) return null;
             try { return Parse(ta.bytes); }

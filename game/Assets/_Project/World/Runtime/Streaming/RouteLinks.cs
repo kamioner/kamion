@@ -79,6 +79,7 @@ namespace Game.World.Streaming
         /// <summary>The links shipped in Resources (empty when missing: no link, behaviour as before).</summary>
         public static RouteLinks LoadDefault(TileGraph graph)
         {
+            if (Game.Core.StartupPrepared.TryGet(ResourcePath, out RouteLinksData ready)) return new RouteLinks(ready, graph);
             var ta = Resources.Load<TextAsset>(ResourcePath);
             return ta != null ? FromJson(ta.text, graph) : new RouteLinks(new RouteLinksData(), graph);
         }

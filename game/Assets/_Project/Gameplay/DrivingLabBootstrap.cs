@@ -122,6 +122,7 @@ namespace Game.Gameplay
             ResolveSceneVehicles();
             if (mainCamera == null) mainCamera = Camera.main;
             if (!vehicle.Initialized) vehicle.Initialize(vehicle.Data);
+            Game.Core.StartupGate.Mark("vehicle");
             m_LeverMax = 1 + Mathf.Max(0, vehicle.Model.Retarder.Def.present ? vehicle.Model.Retarder.Def.stages : 0);
 
             var platform = PlatformServices.Create();
@@ -184,6 +185,7 @@ namespace Game.Gameplay
             // Live 12.3" cluster, navigation and DIN screens from the solver (art truck only; review r4 C-N1).
             CabScreensInstaller.Install(vehicle);
 
+            Game.Core.StartupGate.Mark("cab");
             m_Hud = DrivingHud.Create(mainCamera, new DrivingHudContext
             {
                 Vehicle = vehicle, Wheel = Wheel, Touch = Touch, Gyro = Gyro, Rig = m_Rig, Recorder = m_Recorder,
@@ -221,7 +223,9 @@ namespace Game.Gameplay
                 ToggleMirrorInsets = ToggleMirrorInsets,
             }, overlay: true);
             m_Hud.transform.SetParent(transform, false);
+            Game.Core.StartupGate.Mark("hud");
             NavigationInstaller.Install(m_Hud, vehicle, gameObject);   // GPS: minimap, full map, cab route (ADR 0150)
+            Game.Core.StartupGate.Mark("navigation");
             if (TryGetComponent(out NavStreamFollower follower))
             {
                 if (!TryGetComponent(out TrailerPickup pickup)) pickup = gameObject.AddComponent<TrailerPickup>();
@@ -258,6 +262,42 @@ namespace Game.Gameplay
             if (pickupStart) SpawnAt(m_Spawn, pickupPoint, pickupHeading);
             else Spawn(m_Spawn);
             if (gameObject.scene.name == DrivingLabLayout.SceneName) AttachLabVehicleCameras();
+            Game.Core.StartupGate.Mark("placement");
+            m_StartPlatform = platform;
+            m_StartAutopilot = ap;
+            m_StartPickup = pickupStart ? pickupPoint : (Vector3?)null;
+            Placed = true;
+            // Behind the loading screen the rest runs in the next frames (GameLoader calls StepStart). A direct scene load and a
+            // measured run (autopilot, telemetry from the first physics step) do all of it now.
+            if (Game.Core.StartupGate.Active && string.IsNullOrEmpty(ap) && platform.GetLaunchArgument("telemetry") != "1") return;
+            while (!StepStart()) { }
+        }
+
+        IPlatformServices m_StartPlatform;
+        string m_StartAutopilot;
+        Vector3? m_StartPickup;
+        int m_StartStep;
+
+        /// <summary>Awake got to its end: vehicle, cab, HUD and navigation exist and the combination stands at its start.</summary>
+        public bool Placed { get; private set; }
+
+        /// <summary>Tractor and trailer roots (ignored by ground probes).</summary>
+        public IList<Transform> OwnRoots => m_IgnoreRoots;
+
+        /// <summary>One part of the start that may run in a frame of its own; true when the drive is complete.</summary>
+        public bool StepStart()
+        {
+            if (!Placed || StartFailed) return false;
+            if (m_StartStep == 0) { m_StartStep = 1; InstallWorldSession(); Game.Core.StartupGate.Mark("streaming"); }
+            else if (m_StartStep == 1) { m_StartStep = 2; CompleteStart(); Game.Core.StartupGate.Mark("session"); }
+            return m_StartStep == 2;
+        }
+
+        Game.World.WorldRegionRoot m_StartRegion;
+
+        void InstallWorldSession()
+        {
+            var platform = m_StartPlatform;
             // World scenes: edge-of-region warning and recovery when the vehicle leaves the world (ADR 0082).
             var regionRoot = FindAnyObjectByType<Game.World.WorldRegionRoot>();
             if (regionRoot != null)
@@ -270,9 +310,17 @@ namespace Game.Gameplay
                 // ADR 0235/0273 §10: the ONLY streaming hook here - additive tile streaming, opt-in with launch argument stream=1.
                 Game.World.Streaming.WorldStreamer.TryInstallFromLaunch(gameObject, regionRoot, vehicle.transform, vehicle.Body, platform.GetLaunchArgument("stream"), SafetyNet.SafePoses, SafetyNet.safeMinAge, RouteDriver.Offset);
             }
+            m_StartRegion = regionRoot;
+        }
+
+        void CompleteStart()
+        {
+            var platform = m_StartPlatform;
+            var regionRoot = m_StartRegion;
+            string ap = m_StartAutopilot;
             // Region start (menu or adb scene=...): one log line with region, route distance, local point and road (ADR 0229).
             string menuRegion = StartRequest.ConsumeRegion();
-            if (regionRoot != null && route != null && route.points.Length > 1) LogRegionStart(regionRoot.regionId, menuRegion, pickupStart ? pickupPoint : (Vector3?)null);
+            if (regionRoot != null && route != null && route.points.Length > 1) LogRegionStart(regionRoot.regionId, menuRegion, m_StartPickup);
             // lighting=<preset> (clear | overcast | lowsun | dusk): device frames of the control set under the same light (A7).
             string menuLighting = StartRequest.ConsumeLighting();   // start menu choice; a launch argument wins
             string lighting = platform.GetLaunchArgument("lighting");
@@ -953,8 +1001,8 @@ namespace Game.Gameplay
             m_InputLog.TryFlush(Time.unscaledTime, intent.Throttle < 0.01f && intent.Brake < 0.01f && !intent.SteerActive);   // batched; allocates only on that frame
             var kb = UnityEngine.InputSystem.Keyboard.current;   // Android back key arrives as Escape
             var pad = UnityEngine.InputSystem.Gamepad.current;   // ADR 0261: Start = menu / back (not a rebindable driving action)
-            if ((kb != null && kb.escapeKey.wasPressedThisFrame) ||
-                (pad != null && pad.startButton.wasPressedThisFrame && !Game.UI.InputBindingsPanel.ConsumedPadStart))
+            if (!Game.Core.StartupGate.Active && ((kb != null && kb.escapeKey.wasPressedThisFrame) ||
+                (pad != null && pad.startButton.wasPressedThisFrame && !Game.UI.InputBindingsPanel.ConsumedPadStart)))
             {
                 if (Game.UI.Navigation.FullMapView.HandleBack()) { }   // back closes the map first (ADR 0150)
                 else if (m_SettingsPanel != null) m_SettingsPanel.Close(); else ReturnToMenu();

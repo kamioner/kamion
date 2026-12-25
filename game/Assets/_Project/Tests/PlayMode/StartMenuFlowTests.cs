@@ -250,15 +250,50 @@ namespace Game.Tests
             Assert.IsNotNull(boot);
             Assert.IsNotNull(boot.Menu, "start menu missing");
             Click(boot.Menu.gameObject, "Plac testowy");   // menu-start log + scene load
-            yield return null; yield return null;
+            Assert.IsTrue(GameLoader.Loading, "loading screen from the first frame");
+            Assert.IsNotNull(UnityEngine.Object.FindAnyObjectByType<LoadingScreen>());
+            float shown = 0f, limit = Time.realtimeSinceStartup + 60f;
+            while (GameLoader.Loading && Time.realtimeSinceStartup < limit)
+            {
+                var screen = UnityEngine.Object.FindAnyObjectByType<LoadingScreen>();
+                if (screen != null) { Assert.GreaterOrEqual(screen.Shown, shown, "the bar never goes back"); shown = screen.Shown; }
+                yield return null;
+            }
+            Assert.IsFalse(GameLoader.Loading, "start finished");
+            yield return null;
+            Assert.IsNull(UnityEngine.Object.FindAnyObjectByType<LoadingScreen>(), "screen removed");
+            Assert.IsFalse(AudioListener.pause);
             var lab = UnityEngine.Object.FindAnyObjectByType<DrivingLabBootstrap>();
             Assert.IsNotNull(lab, "DrivingLab did not start");
+            Assert.IsTrue(lab.StepStart(), "the start was completed");
             lab.ReturnToMenu();
             yield return null; yield return null;
             boot = UnityEngine.Object.FindAnyObjectByType<GameBootstrap>();
             Assert.IsNotNull(boot, "Boot scene not reloaded");
             Assert.IsNotNull(boot.Menu, "start menu missing after returning");
             Assert.IsNull(UnityEngine.Object.FindAnyObjectByType<DrivingLabBootstrap>());
+        }
+
+        /// <summary>A place that cannot be loaded ends in the menu with a sentence for the player, not on a black screen.</summary>
+        [UnityTest]
+        public IEnumerator FailedLoad_ReturnsToMenuWithNotice()
+        {
+            SceneManager.LoadScene("Boot", LoadSceneMode.Single);
+            yield return null;
+            LogAssert.Expect(LogType.Error, new Regex(@"^\[STARTUP\] failed stage=read"));
+            GameLoader.Load("World_no_such_place", "Test");
+            float limit = Time.realtimeSinceStartup + 30f;
+            while (GameLoader.Loading && Time.realtimeSinceStartup < limit) yield return null;
+            Assert.IsFalse(GameLoader.Loading);
+            Assert.IsNull(UnityEngine.Object.FindAnyObjectByType<LoadingScreen>());
+            Assert.IsFalse(Game.Core.StartupGate.Active);
+            Assert.IsFalse(AudioListener.pause);
+            var menu = UnityEngine.Object.FindAnyObjectByType<GameBootstrap>()?.Menu;
+            Assert.IsNotNull(menu, "menu is back");
+            Text notice = null;
+            foreach (var t in menu.GetComponentsInChildren<Text>(true)) if (t.name == BootMenu.NoticeName) notice = t;
+            Assert.IsNotNull(notice);
+            Assert.AreEqual(LoadingTexts.NotInBuild, notice.text);
         }
 
         /// <summary>ADR 0229: the region picker starts on the first region in the APK, greys out a missing one (start
