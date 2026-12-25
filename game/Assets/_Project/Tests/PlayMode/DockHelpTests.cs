@@ -1,0 +1,67 @@
+using Game.Controls;
+using Game.Gameplay;
+using Game.UI.Driving;
+using Game.UI.Navigation;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools.Constraints;
+using Is = UnityEngine.TestTools.Constraints.Is;
+
+namespace Game.Tests
+{
+    /// <summary>Words, setting and drawing of the docking help. The pure logic is tested in tools/dock-runner.</summary>
+    public sealed class DockHelpTests
+    {
+        [Test]
+        public void DockLineHasNoClockBearing()
+        {
+            StringAssert.DoesNotContain("godz", NavText.DockHint("plac-polnoc", 12, 8, NavText.AlignTractor, true));
+            StringAssert.Contains("8 m", NavText.DockHint("plac-polnoc", 12, 8, NavText.AlignTractor, true));
+            // The exact distance stands at the reversing camera.
+            StringAssert.DoesNotContain(" m ", NavText.DockHint("plac-polnoc", 12, 8, NavText.BackToDock));
+        }
+
+        [Test]
+        public void ResultSaysWhatHappened()
+        {
+            Assert.AreEqual("Idealnie za pierwszym razem. 12 cm od osi, kąt 1°.", DockTexts.Result(-0.12, 1.2, 1, true));
+            Assert.AreEqual("Naczepa w polu. 41 cm od osi, kąt 2°, próba 3.", DockTexts.Result(0.41, -2.1, 3, false));
+        }
+
+        [TestCase(-1, DockAssistLevel.Full)]
+        [TestCase(0, DockAssistLevel.Off)]
+        [TestCase(1, DockAssistLevel.Outline)]
+        [TestCase(7, DockAssistLevel.Full)]
+        public void UnknownSettingMeansFullHelp(int stored, DockAssistLevel expected) => Assert.AreEqual(expected, DockAssist.Parse(stored));
+
+        [Test]
+        public void MaterialIsInTheBuildAndPathDrawsWithoutGarbage()
+        {
+            var material = Resources.Load<Material>("M_DockGuide");
+            Assert.IsNotNull(material);
+            Assert.AreEqual("Kamion/Dock Guide", material.shader.name);
+            Assert.IsTrue(material.shader.isSupported);
+            var path = new ReversePath(12, 0.25);
+            var paint = DockPaint.Create(path.Capacity);
+            var go = new GameObject("camera");
+            try
+            {
+                var camera = go.AddComponent<Camera>();
+                camera.enabled = false;
+                var at = Matrix4x4.identity;
+                path.Solve(new ReversePath.Rig(3.7, 0.68, 7.63), 0.1, 0.1);
+                paint.DrawPath(path, at, 2.55f, -11.8f, false, camera);
+                Assert.That(() =>
+                {
+                    path.Solve(new ReversePath.Rig(3.7, 0.68, 7.63), 0.12, 0.1);
+                    paint.DrawPath(path, at, 2.55f, -11.8f, true, camera);
+                }, Is.Not.AllocatingGCMemory());
+            }
+            finally
+            {
+                Object.DestroyImmediate(go);
+                paint.Dispose();
+            }
+        }
+    }
+}

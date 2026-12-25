@@ -39,16 +39,17 @@ namespace Game.UI.Navigation
         public const string PaidStop = "Zapłacono. Zatrzymaj zestaw z podłączoną naczepą.";
 
         public const string ReverseStart = "Start cofania";
-        public const string AlignTractor = "Ustaw ciągnik na linii przodem do flagi";
+        public const string AlignTractor = "Ustaw tam ciągnik";
         public const string BackToDock = "Cofnij do rampy";
 
-        // Clock bearing relative to the cab. Use tractor distance for setup and envelope centres for docking.
+        // The place is drawn on the ground (DockManoeuvre), so no clock bearing. While backing up the exact distance stands
+        // at the reversing camera, a second number here would only disagree with it.
         public static string DockHint(string gateId, int hour, int metres, string correction, bool setup = false)
         {
             string target = setup ? ReverseStart : gateId == "se-dock-07" ? "Rampa 07" : DockTarget;
             string instruction = correction ?? DockApproach;
-            return metres == 0 ? $"{target} · {instruction}" :
-                $"{target} · godz. {hour} · {metres} m · {instruction}";
+            return metres == 0 || (correction != null && !setup) ? $"{target} · {instruction}" :
+                $"{target} · {metres} m · {instruction}";
         }
 
         public const string Arrived = "Cel osiągnięty";

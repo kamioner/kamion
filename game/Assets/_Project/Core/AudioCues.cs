@@ -3,7 +3,7 @@ using UnityEngine;
 namespace Game.Core
 {
     /// <summary>Vehicle sound cues requested by UI / gameplay that have no physics source yet (ADR 0142).</summary>
-    public enum AudioCue { None = 0, HornTap = 1, DoorOpen = 2, DoorClose = 3 }
+    public enum AudioCue { None = 0, HornTap = 1, DoorOpen = 2, DoorClose = 3, DockBump = 4 }
 
     /// <summary>
     /// One-slot mailbox from the UI (Game.UI, e.g. the settings preview row) to the vehicle audio (Game.Gameplay), which

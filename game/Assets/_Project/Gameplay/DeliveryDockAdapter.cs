@@ -337,6 +337,36 @@ namespace Game.Gameplay
             return true;
         }
 
+        /// <summary>The place, the trailer and the course while the player is at the dock (<see cref="DockManoeuvre"/>).</summary>
+        public bool TryManoeuvre(out Footprint place, out Footprint trailer, out NavTripData course)
+        {
+            place = dock;
+            course = trip;
+            trailer = default;
+            return settlement != null && !settlement.PaidReceipt.HasValue && navigation && navigation.nav &&
+                navigation.nav.DeliveryDock.HasValue && Observe(out trailer);
+        }
+
+        /// <summary>Trailer in the dock, stopped, parking brake on.</summary>
+        public bool CanUnload => visible && settlement != null;
+
+        /// <summary>Moves the message line below the reversing camera. 0 = usual place, else a fraction of the screen height.</summary>
+        public void LowerView(float below)
+        {
+            if (view == null) return;
+            var size = view.Root.layout;
+            if (!(size.width > 0 && size.height > 0)) return;
+            // The view puts its first line at 12 % of the panel width.
+            float shift = below <= 0 ? 0 : Mathf.Round(Mathf.Max(0, (below + 0.01f) * size.height - 0.12f * size.width));
+            if (view == loweredView && shift == lowered) return;
+            loweredView = view;
+            lowered = shift;
+            view.Root.style.translate = new UnityEngine.UIElements.Translate(0, shift);
+        }
+
+        DeliveryReceiptView loweredView;
+        float lowered;
+
         void Confirm()
         {
             if (!visible || settlement == null || Active?.Id != profile.Id || !Observe(out var box)) return;

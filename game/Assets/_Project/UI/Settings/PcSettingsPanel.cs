@@ -54,7 +54,7 @@ namespace Game.UI.Settings
         /// <summary>Open tab (<see cref="PcSettingsTexts.Tabs"/>).</summary>
         public int Tab { get; private set; }
         readonly Skins.SkinChoice m_Skin = new Skins.SkinChoice();
-        public bool Dirty => m_Skin.Dirty || !Pending.SameAs(Applied) || !m_HudPending.SameAs(m_HudApplied) || m_TouchPending != m_TouchApplied || m_MirrorsPending != m_MirrorsApplied;
+        public bool Dirty => m_Skin.Dirty || !Pending.SameAs(Applied) || !m_HudPending.SameAs(m_HudApplied) || m_TouchPending != m_TouchApplied || m_MirrorsPending != m_MirrorsApplied || m_DockPending != m_DockApplied;
         /// <summary>First selected item (tests).</summary>
         public GameObject FirstItem { get; private set; }
         /// <summary>Kept for the ADR 0270 tests / captures: the tabbed screen is always one column.</summary>
@@ -76,6 +76,7 @@ namespace Game.UI.Settings
         PcSettingsRuntime.DisplayPreview m_DisplayPreview;
         HudPrefsData m_HudPending, m_HudApplied;
         TouchControlsMode m_TouchPending, m_TouchApplied;
+        DockAssistLevel m_DockPending, m_DockApplied;
         bool m_MirrorsPending, m_MirrorsApplied;
         float m_ColW;
 
@@ -89,6 +90,7 @@ namespace Game.UI.Settings
             p.m_HudApplied = p.m_HudPending = HudPreferences.Current;
             p.m_TouchApplied = p.m_TouchPending = UiPreferences.TouchControls;
             p.m_MirrorsApplied = p.m_MirrorsPending = ControlSettings.Load().mirrorInsets;
+            p.m_DockApplied = p.m_DockPending = DockAssist.Level;
             p.m_Modes = PcSettingsRuntime.AvailableModes();
             p.Tab = Mathf.Clamp(s_LastTab, 0, T.Tabs.Length - 1);
             p.m_Skin.Begin();
@@ -126,6 +128,7 @@ namespace Game.UI.Settings
                     break;
                 case T.TabMirrors:
                     m_MirrorsPending = ControlSettings.Defaults().mirrorInsets;
+                    m_DockPending = DockAssist.Default;
                     m_HudPending.MirrorWide = h.MirrorWide;
                     m_HudPending.MirrorSize = h.MirrorSize; m_HudPending.MirrorDrop = h.MirrorDrop; m_HudPending.MirrorInset = h.MirrorInset;
                     m_HudPending.MirrorYawOut = h.MirrorYawOut; m_HudPending.MirrorPitchDown = h.MirrorPitchDown;
@@ -154,6 +157,8 @@ namespace Game.UI.Settings
             m_HudApplied = m_HudPending = HudPreferences.Current;
             UiPreferences.TouchControls = m_TouchPending;
             m_TouchApplied = m_TouchPending = UiPreferences.TouchControls;
+            if (m_DockPending != m_DockApplied) DockAssist.Level = m_DockPending;
+            m_DockApplied = m_DockPending;
             if (m_MirrorsPending != m_MirrorsApplied)
             {
                 var c = ControlSettings.Load();
@@ -493,6 +498,10 @@ namespace Game.UI.Settings
             Stepper(c, ref y, T.MirrorPitch, () => Deg(m_HudPending.ReversePitchDown),
                 d => m_HudPending.ReversePitchDown = HudPrefsData.Step(m_HudPending.ReversePitchDown, d, HudPreferences.MirrorAngleStep, -HudPreferences.MirrorPitchMax, HudPreferences.MirrorPitchMax), null);
             Note(c, ref y, T.MirrorNote);
+            y += 18f;
+            Header(c, T.SectionDocking, ref y);
+            Segments(c, ref y, T.DockHelp, T.DockHelpLabels, () => (int)m_DockPending, i => m_DockPending = DockAssist.Parse(i));
+            Note(c, ref y, T.DockHelpNote);
         }
 
         /// <summary>Schematic 16:9 monitor with the strip and the two mirror windows where <see cref="DesktopHudLayout"/>
