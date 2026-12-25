@@ -9854,3 +9854,5 @@ Następny krok po scaleniu: pwsh -File artifacts/codex-podlasie-produkty90-s25/a
 
 codex-publikuj-bezpiecznie-s25 — przegląd publikuj/check/manifest, 31 zgodnych world_manifest, SHA bazy A9ADC307.
 Następnie: pwsh -NoProfile -File scripts/cli-jobs/publikuj-kafle.ps1 -?
+Walidacja zestawu 27+4, jawne Replace/Accept, ścieżki i kontrola procesów. Sprawdzono składnię parametrów PS7.
+Następnie: Get-Content scripts/cli-jobs/publikuj_kafle.py -Tail 10
