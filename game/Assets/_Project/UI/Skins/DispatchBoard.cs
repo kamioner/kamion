@@ -70,11 +70,13 @@ namespace Game.UI.Skins
 
         // RequestTrip returns void. Sync observes the actual trip after the synchronous request.
 
-        public bool Confirm()
+        public bool Confirm() => ConfirmWith(request);
+
+        internal bool ConfirmWith(Action<string> choose)
         {
-            if (!CanConfirm) return false;
+            if (!CanConfirm || choose == null) return false;
             pending = Selected;
-            request(pending);
+            choose(pending);
             return true;
         }
     }
@@ -85,6 +87,7 @@ namespace Game.UI.Skins
         readonly Action close;
         readonly Texture map;
         readonly Station station;
+        readonly Navigation.NavigationService navigation;
         readonly Func<string, (string client, decimal? paymentPln)> terms;
         readonly Action abandon;
         readonly Func<string> activeCargo;
@@ -103,6 +106,7 @@ namespace Game.UI.Skins
             this.activeCargo = activeCargo;
             if (nav)
             {
+                navigation = nav;
                 station = new Station(nav);
                 model.ReadOffer = ReadOffer;
             }
@@ -198,10 +202,21 @@ namespace Game.UI.Skins
             view.Q<Label>("road-caption").style.display = view.Q<Label>("road").style.display =
                 card.Road.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
             ShowRoute(view, PlaceCatalog.Preview(model.Ids[index]));
-            view.Q<Button>("confirm").text = model.ReadOffer?.Invoke(model.Ids[index]) != null ? "Jadę" : "Wyznacz trasę";
+            var id = model.Ids[index];
+            bool job = model.ReadOffer?.Invoke(id) != null;
+            var history = navigation?.OfferHistory?.Invoke(id) ?? default;
+            bool offer = job && history.bonus > 0 && navigation?.RequestMemoryTrip != null &&
+                string.IsNullOrEmpty(activeCargo?.Invoke());
+            var confirm = view.Q<Button>("confirm");
+            confirm.text = !job ? "Wyznacz trasę" : offer ? "Jadę z GPS" : "Jadę";
+            confirm.style.width = Length.Percent(offer ? 47 : 99);
+            var memory = view.Q<Button>("memory");
+            memory.style.display = view.Q<Label>("memory-rule").style.display = offer ? DisplayStyle.Flex : DisplayStyle.None;
+            if (offer) memory.text = ReceiptMoney.MemoryOffer(history.bonus.Value);
             var termsLabel = view.Q<Label>("terms");
             termsLabel.style.display = card.Client.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
             termsLabel.text = "Klient: " + card.Client;
+            if (history.lastPayment.HasValue) termsLabel.text += "\n" + ReceiptMoney.LastDelivery(history.lastPayment);
         }
 
         // The whole route from A to B replaces the map of the surroundings when it is known.
@@ -266,19 +281,41 @@ namespace Game.UI.Skins
             var termsLabel = new Label { name = "terms" };
             termsLabel.style.width = Length.Percent(99);
             confirm.parent.Insert(confirm.parent.IndexOf(confirm), termsLabel);
+            var rule = new Label(ReceiptMoney.MemoryRule) { name = "memory-rule" };
+            rule.style.width = Length.Percent(99);
+            rule.style.fontSize = 19;
+            rule.style.display = DisplayStyle.None;
+            var documentPanel = confirm.parent;
+            documentPanel.Add(rule);
+            var actions = new VisualElement();
+            actions.style.flexDirection = FlexDirection.Row;
+            actions.style.width = Length.Percent(99);
+            documentPanel.Add(actions);
+            actions.Add(confirm);
+            var memory = new Button { name = "memory" };
+            memory.style.display = DisplayStyle.None;
+            memory.style.marginTop = 18;
+            memory.style.flexGrow = 1;
+            memory.style.fontSize = 24;
+            memory.style.unityTextAlign = TextAnchor.MiddleCenter;
+            actions.Add(memory);
             // A rejection can arrive between the two presses of a double click.
-            confirm.RegisterCallback<PointerDownEvent>(e =>
+            actions.RegisterCallback<PointerDownEvent>(e =>
             {
                 if (e.clickCount > 1) e.StopImmediatePropagation();
             }, TrickleDown.TrickleDown);
-            confirm.clicked += () =>
+            void Accept(bool fromMemory)
             {
-                if (!CanAccept() || !model.Confirm()) return;
+                if (!CanAccept() || !(fromMemory ? model.ConfirmWith(navigation?.RequestMemoryTrip) : model.Confirm())) return;
                 confirm.SetEnabled(false);
+                memory.SetEnabled(false);
                 choices.SetEnabled(false);
                 view.Q<Label>("status").text = model.Status;
-            };
+            }
+            confirm.clicked += () => Accept(false);
+            memory.clicked += () => Accept(true);
             confirm.SetEnabled(CanAccept());
+            memory.SetEnabled(CanAccept());
             int previewIndex = Array.IndexOf(model.Ids, model.Selected);
             var order = Order();
             // One job is always marked, so a single press on "Jadę" is enough.
@@ -288,6 +325,7 @@ namespace Game.UI.Skins
                 previewIndex = Array.IndexOf(model.Ids, model.Selected);
                 view.Q<Label>("status").text = model.Status;
                 confirm.SetEnabled(CanAccept());
+                memory.SetEnabled(CanAccept());
             }
             if (order.Count > 0) Detail(view, previewIndex >= 0 ? previewIndex : order[0]);
             Button selected = null;
@@ -313,6 +351,7 @@ namespace Game.UI.Skins
                     Detail(view, index);
                     view.Q<Label>("status").text = model.Status;
                     confirm.SetEnabled(CanAccept());
+                    memory.SetEnabled(CanAccept());
                 };
             }
             if (model.Ids.Length == 0) choices.Add(new Label("Brak dostępnych kursów"));

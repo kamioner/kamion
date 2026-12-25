@@ -38,6 +38,12 @@ namespace Game.UI.Skins
         public static string Amount(decimal pln) =>
             pln.ToString(pln == decimal.Truncate(pln) ? "N0" : "N2", Polish) + " zł";
 
+        public static string LastDelivery(decimal? paid) => paid.HasValue
+            ? "Za ostatnią dostawę zapłaciliśmy " + Amount(paid.Value) + "." : "";
+
+        public static string MemoryOffer(decimal bonus) => "Z pamięci  +" + Amount(bonus);
+        public const string MemoryRule = "Bez GPS. Włącz go (N) lub otwórz mapę, a stracisz tylko premię.";
+
         public static string Line(System.Guid id, decimal payment, decimal balance, string course = null) =>
             "Pokwitowanie " + (string.IsNullOrWhiteSpace(course) ? id.ToString("N") : course) + "\nWypłacono " + payment.ToString("N2", Polish) +
             " PLN    Saldo " + balance.ToString("N2", Polish) + " PLN";

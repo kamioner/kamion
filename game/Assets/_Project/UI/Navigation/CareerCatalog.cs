@@ -78,13 +78,15 @@ namespace Game.UI.Navigation
             return null;
         }
 
-        // Regular offers keep the whole route. A takeover needs its own, shorter preview.
-        public string PreviewId(string id)
+        // A regular load shares the entire directed route. A takeover starts elsewhere.
+        public string RouteId(string id)
         {
             foreach (var offer in regularOffers ?? Array.Empty<RegularOffer>())
                 if (offer != null && offer.id == id) return offer.basedOn;
             return id;
         }
+
+        public string PreviewId(string id) => RouteId(id);
 
         public void Extend(NavTripsData catalog)
         {

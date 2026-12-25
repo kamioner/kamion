@@ -388,6 +388,7 @@ namespace Game.Gameplay
             nav.RestoreCargoRoute = () => RestoreCargoRoute(ws);
             nav.AbandonCargo = () => AbandonActiveCargo(ws);
             nav.EnableGps = EnableGps;
+            nav.OfferHistory = id => m_OfferHistory?.OfferHistory(m_Jobs.Find(id), CareerCatalog.LoadDefault()) ?? default;
             nav.RequestMemoryTrip = id =>
             {
                 var w = WorldStreamer.Active;
@@ -478,14 +479,16 @@ namespace Game.Gameplay
         internal CareerProgress Progress(DeliveryLedger.Snapshot ledger) => m_Jobs == null ? null
             : new CareerProgress(ledger, m_Jobs.trips, EconomySettings.Load().PaidDeliveriesForNewOffers);
 
-        // D102: offers for a regular client stay hidden until enough deliveries are paid.
+        CareerProgress m_OfferHistory;
+        // One history per scan for both D102 and the optional memory offer.
         void RemoveClosed(List<NavTripData> offers)
         {
-            if (!offers.Exists(job => job.regular)) return;
+            m_OfferHistory = null;
+            if (offers.Count == 0) return;
             try
             {
-                var progress = Progress(Companies.Active.ReadDeliveries());
-                offers.RemoveAll(job => !progress.IsOpen(job));
+                m_OfferHistory = Progress(Companies.Active.ReadDeliveries());
+                offers.RemoveAll(job => !m_OfferHistory.IsOpen(job));
             }
             catch (System.Exception ex)
             {
@@ -589,6 +592,7 @@ namespace Game.Gameplay
 
         void StopChoices()
         {
+            m_OfferHistory = null;
             Offers?.Cancel();
             m_OfferSearch?.Dispose();
             m_OfferSearch = null;
@@ -695,7 +699,7 @@ namespace Game.Gameplay
                         return false;
                     }
                     if (!m_Resume.Confirm(ws, job.id, job.cargoPreset, job.agreedGrosz, nav.regionId,
-                        memory ? CareerCatalog.LoadDefault().PreviewId : null)) return false;
+                        memory ? CareerCatalog.LoadDefault().RouteId : null)) return false;
                     m_CargoTrip = trip;
                     AcceptedId = Offers.Active.DeliveryId;
                     SyncCargoState();

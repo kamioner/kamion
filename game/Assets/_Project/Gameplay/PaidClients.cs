@@ -11,12 +11,14 @@ namespace Game.Gameplay
             public string ClientId { get; }
             public int DeliveryCount { get; }
             public decimal TotalPln { get; }
+            public decimal LastPaymentPln { get; }
 
-            internal Row(string clientId, int deliveryCount, decimal totalPln)
+            internal Row(string clientId, int deliveryCount, decimal totalPln, decimal lastPaymentPln)
             {
                 ClientId = clientId;
                 DeliveryCount = deliveryCount;
                 TotalPln = totalPln;
+                LastPaymentPln = lastPaymentPln;
             }
         }
 
@@ -60,12 +62,12 @@ namespace Game.Gameplay
                 if (positions.TryGetValue(client, out int index))
                 {
                     var row = rows[index];
-                    rows[index] = new Row(client, row.DeliveryCount + 1, row.TotalPln + delivery.Payment.Value);
+                    rows[index] = new Row(client, row.DeliveryCount + 1, row.TotalPln + delivery.Payment.Value, row.LastPaymentPln);
                 }
                 else
                 {
                     positions.Add(client, rows.Count);
-                    rows.Add(new Row(client, 1, delivery.Payment.Value));
+                    rows.Add(new Row(client, 1, delivery.Payment.Value, delivery.Payment.Value));
                 }
             }
 

@@ -116,6 +116,15 @@ namespace LoopRunner.Tests
         };
 
         [Fact]
+        public void ClientQuotesOnlyTheActualPreviousPayment()
+        {
+            Assert.Empty(ReceiptMoney.LastDelivery(null));
+            Assert.Equal("Za ostatnią dostawę zapłaciliśmy 276 zł.", ReceiptMoney.LastDelivery(276m));
+            Assert.Equal("Za ostatnią dostawę zapłaciliśmy 120,50 zł.", ReceiptMoney.LastDelivery(120.5m));
+            Assert.Contains("+30 zł", ReceiptMoney.MemoryOffer(30m));
+        }
+
+        [Fact]
         public void CardShowsTheWholeCourse()
         {
             var card = Card();
