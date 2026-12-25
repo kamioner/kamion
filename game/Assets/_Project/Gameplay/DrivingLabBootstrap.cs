@@ -116,7 +116,8 @@ namespace Game.Gameplay
         {
             Time.fixedDeltaTime = 0.01f;     // 100 Hz (also in ProjectSettings/TimeManager.asset)
             Time.maximumDeltaTime = 0.1f;    // at most 10 physics steps per rendered frame
-            if (Application.targetFrameRate <= 0) QualityTiers.SetTargetFrameRate(QualityTiers.SavedFrameRate > 0 ? QualityTiers.SavedFrameRate : 30);
+            if (Game.Core.Settings.FramePacing.NeedsDrivingFallback(Game.UI.Settings.PcSettingsRuntime.IsDesktopPlayer, Application.targetFrameRate))
+                QualityTiers.SetTargetFrameRate(QualityTiers.SavedFrameRate > 0 ? QualityTiers.SavedFrameRate : 30);
             Screen.sleepTimeout = SleepTimeout.NeverSleep;
 
             ResolveSceneVehicles();

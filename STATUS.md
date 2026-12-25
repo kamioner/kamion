@@ -9916,3 +9916,6 @@ Następnie $ dotnet test tools/spawn-runner/Tests -c Release
 
 codex-integ-gra-s25 — pad 01-gaz-po-powrocie.
 Następnie $ dotnet test tools/controls-runner/Tests -c Release
+
+codex-integ-gra-s25 — pad 02-limit-przy-starcie-jazdy.
+Następnie $ dotnet test tools/controls-runner/Tests -c Release

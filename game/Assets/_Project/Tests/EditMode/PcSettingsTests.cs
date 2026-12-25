@@ -499,6 +499,17 @@ namespace Game.Tests
 
         // ------------------------------------------------------------------ frame pacing
 
+        [TestCase(true, 60)]
+        [TestCase(false, 0)]
+        [TestCase(false, 144)]
+        public void DrivingScenePreservesDesktopPacing(bool vsync, int cap)
+        {
+            FramePacing.Map(vsync, cap, out _, out int target);
+            Assert.IsFalse(FramePacing.NeedsDrivingFallback(true, target));
+            Assert.IsTrue(FramePacing.NeedsDrivingFallback(false, -1));
+            Assert.IsFalse(FramePacing.NeedsDrivingFallback(false, 60));
+        }
+
         [Test]
         public void FramePacing_MapsCapAndVsync()
         {
