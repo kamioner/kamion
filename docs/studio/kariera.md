@@ -120,5 +120,15 @@ Przed włączeniem potrzebne:
 - Połączenie z gałęziami innych działów (niżej).
 
 ## Łączenie z innymi gałęziami
-- `studio-interfejs`: nazwy klientów daje `CareerCatalog.Terms` przez `FullMapView.OfferTerms`, które ma pierwszeństwo przed pustymi `clients` w `place_names.authored.json`. W `Station.cs` musi zostać `CareerCatalog.LoadTrips()`, inaczej tablica nie zna ofert stałego klienta.
-- `studio-pierwsza-godzina` i `codex-integ-gra-s25` też zmieniają `DeliveryDockAdapter.cs`, ale w innych miejscach. Nowy ekran jest w osobnych plikach.
+Próbne połączenie (`git merge-tree`) z `codex-integ-gra-s25` przechodzi bez konfliktów. Ze `studio-interfejs` (a5c699a273, zawiera `pierwsza-godzina`) są trzy konflikty:
+
+| Plik | Co zostawić |
+|---|---|
+| `DeliveryDockAdapter.cs`, `Show` | Wersja z tej gałęzi (`Finale.Show`). W `Update` interfejsu klawisz potwierdzenia ma prowadzić do nowego ekranu: `PcInputBridge.Confirm = visible ? confirm : Finale.Waiting ? Finale.Confirm : null;`. Ich przycisk „Następne zlecenie” przestaje być potrzebny, bo zastępuje go „Biorę”. |
+| `DrivingLabBootstrap.cs` | Sortowanie z interfejsu, ale lista z `CareerCatalog.LoadTrips().trips`. |
+| `LoopTests.csproj` | Obie listy plików. |
+
+Poza konfliktami:
+- `FirstCourseCoach.StartCourse` i `Station.cs` muszą czytać `CareerCatalog.LoadTrips()`. Inaczej nie znajdą `przejmij-zestaw` ani ofert stałego klienta.
+- Włączenie krótkiego kursu to wtedy dwie zmiany w danych: `enabled: true` w `career.authored.json` i `courseId: "przejmij-zestaw"` w `first_course.authored.json`.
+- Nazwy klientów daje `CareerCatalog.Terms`. Ma pierwszeństwo przed pustą listą `clients` w `place_names.authored.json`.

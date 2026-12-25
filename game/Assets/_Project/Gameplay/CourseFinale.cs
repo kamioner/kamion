@@ -155,6 +155,17 @@ namespace Game.Gameplay
             view.ShowCard(card);
         }
 
+        /// <summary>The payout screen waits for an answer.</summary>
+        public bool Waiting => card != null;
+
+        /// <summary>The main button of the payout screen, for a driving key or a pad button.</summary>
+        public void Confirm()
+        {
+            if (!Waiting) return;
+            if (next != null) Take();
+            else Close();
+        }
+
         void Take()
         {
             if (!course.Take()) return;
