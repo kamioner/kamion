@@ -504,7 +504,11 @@ namespace Game.UI.Navigation
             m_RestoreAt = -1f;
             m_Path?.Clear();
             trip.SetCurrent(regionId);
-            if (!trip.Failed && !trip.Truck.SameAs(Truck)) trip.ReplanRemaining(Truck);
+            // A failed reroute invalidates the current leg but leaves the planning cursor at the end.
+            // Retrying a failed restore is safe after StepPlan ran, never after a constructor validation error.
+            bool retry = trip.Strict && trip.Current >= 0 && trip.StepCount > 0 &&
+                (trip.Failed || (trip.PlanDone && !trip.Legs[trip.Current].Planned));
+            if (retry || (!trip.Failed && !trip.Truck.SameAs(Truck))) trip.ReplanRemaining(Truck);
             SetTripPin();
             m_TripPlanning = !trip.Failed;
             if (trip.Strict && trip.Failed)

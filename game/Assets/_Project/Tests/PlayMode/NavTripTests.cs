@@ -757,6 +757,53 @@ namespace Game.Tests
         }
 
         [Test]
+        public void RestoreAfterOffRoadReplansTheInterruptedLeg()
+        {
+            // WORKING_VALUE: synthetic tile coordinates in metres and heading in degrees.
+            var nav = New("Restore").AddComponent<NavigationService>();
+            nav.regionId = A;
+            var first = Eastbound();
+            nav.SetGraphForTest(first);
+            nav.SetPoseForTest(new Vector2(25, 0), 90, 0);
+            var trip = SyntheticCargo(first, Eastbound());
+            nav.StartTrip(trip, 0, 0, remember: false);
+            nav.StepTripForTest();
+            Assert.IsTrue(nav.Guidance.HasRoute, trip.FailReason);
+            var off = new Vector2(40, 90);
+            nav.SetPoseForTest(off, 90, 0);
+            nav.StepForTest(off, 90, 0, RouteTracker.RerouteHoldS);
+            nav.SendMessage("Update"); // enqueue the reroute
+            nav.SendMessage("Update"); // complete the small search
+            Assert.AreEqual(1, nav.RerouteCount);
+            Assert.IsNull(nav.Trip);
+            Assert.AreEqual(PlanStatus.StartOffRoad, trip.Legs[0].Status);
+
+            nav.SetPoseForTest(new Vector2(40, 0), 90, 0);
+            // Same instance and tile as NavStreamFollower.RestoreCargoRoute.
+            trip.SetCurrent(nav.regionId);
+            nav.StartTrip(trip, 0, 0, remember: false);
+            nav.StepTripForTest();
+            Assert.AreSame(trip, nav.Trip);
+            Assert.IsTrue(nav.Guidance.HasRoute, $"planned={trip.PlannedCount}, done={trip.PlanDone}, points={nav.Path.Count}");
+            Assert.AreEqual(new Vector2(40, 0), nav.Path.Points[0]);
+            Assert.AreEqual(135f, nav.Path.Length, 0.01f);
+
+            // A premature retry while still off road must not poison later attempts.
+            nav.SetPoseForTest(off, 90, 0);
+            nav.StepForTest(off, 90, 0, RouteTracker.RerouteHoldS);
+            nav.SendMessage("Update");
+            nav.SendMessage("Update");
+            Assert.IsNull(nav.Trip);
+            nav.StartTrip(trip, 0, 0, remember: false);
+            nav.StepTripForTest();
+            Assert.IsNull(nav.Trip);
+            nav.SetPoseForTest(new Vector2(40, 0), 90, 0);
+            nav.StartTrip(trip, 0, 0, remember: false);
+            nav.StepTripForTest();
+            Assert.IsTrue(nav.Guidance.HasRoute, trip.FailReason);
+        }
+
+        [Test]
         public void LocalMapIgnoresTimedEdgeBeyondDestinationAndRefreshesWithPin()
         {
             var nav = Setup(Graph(), out _, out _, out _, out _);

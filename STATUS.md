@@ -9880,3 +9880,6 @@ Następnie $ dotnet test tools/loop-runner/Tests -c Release
 
 codex-integ-gra-s25 — kurs 04-ponowienie-przyjecia.
 Następnie $ dotnet test tools/loop-runner/Tests -c Release
+
+codex-integ-gra-s25 — gps 01-wznowienie.
+Następnie $ dotnet test tools/nav-runner/Tests -c Release
