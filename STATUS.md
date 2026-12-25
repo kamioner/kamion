@@ -9856,3 +9856,4 @@ codex-odbior-13-s25 WIP 1. fc3df31de1, 1873/1880 SHA identyczne, 7 zgodnych po C
 codex-odbior-13-s25 14/14 import OK. Dalej pwsh scripts/build-windows.ps1 -RegionsFile Data/build_regions.etap2-trasa.json
 codex-odbior-13-s25 Win64 High bez sondy 6486baa31b9d, 0 błędów, 8 ostrzeżeń. Dalej git apply --check ../../../artifacts/codex-petla-odbior3-s25/replay.diff
 codex-odbior-13-s25 Sonda tylko w artifacts/probe. Dalej pwsh drive.ps1 r1
+codex-odbior-13-s25 Powrót 5064 m, saldo 0. Dalej pwsh drive.ps1 r2 etap2-powrot dw678-03 0
