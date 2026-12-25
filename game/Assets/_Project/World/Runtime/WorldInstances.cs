@@ -401,19 +401,36 @@ namespace Game.World
 
         void OnTierApplied(QualityProfile.Tier t) => m_TierRead = false;
 
+        int m_Decoded;
+        WorldInstanceSet m_DecodedSet;
+
+        /// <summary>Decode a slice before the streamed renderer is enabled. Translation follows the current origin in SyncOrigin.</summary>
+        public bool PrepareMatrices(int budget)
+        {
+            if (set == null) return true;
+            int n = set.Count;
+            if (m_DecodedSet != set || m_World == null || m_World.Length != n)
+            {
+                m_DecodedSet = set;
+                m_Decoded = 0;
+                m_World = new Matrix4x4[n];
+                m_WorldWear = null;
+                m_Origin = new Vector3(float.NaN, 0f, 0f);
+            }
+            int end = m_Decoded + Mathf.Clamp(budget, 0, n - m_Decoded);
+            for (; m_Decoded < end; m_Decoded++) m_World[m_Decoded] = set.LocalMatrix(m_Decoded);
+            return m_Decoded == n;
+        }
+
         /// <summary>World-space copies of matrices and cell bounds; redone only when the region root moves (floating origin).</summary>
         void SyncOrigin()
         {
             Vector3 o = transform.position;
-            if (m_World != null && o == m_Origin) return;
-            m_Origin = o;
+            if (m_DecodedSet == set && m_World != null && m_World.Length == set.Count && o == m_Origin) return;
             int n = set.Count;
-            if (m_World == null || m_World.Length != n)
-            {
-                // rotation/scale decoded once (compact TRS, ADR 0025); only the translation follows the origin
-                m_World = new Matrix4x4[n];
-                for (int i = 0; i < n; i++) m_World[i] = set.LocalMatrix(i);
-            }
+            // Non-streamed scenes and an early camera must also see complete transforms.
+            PrepareMatrices(n);
+            m_Origin = o;
             if (set.HasWear && (m_WorldWear == null || m_WorldWear.Length != n))
             {
                 m_WorldWear = new Vector4[n];
