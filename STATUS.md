@@ -9934,3 +9934,6 @@ Następnie $ dotnet test tools/controls-runner/Tests -c Release
 
 codex-integ-gra-s25 — hud 01-powrot-minimapy.
 Następnie $ dotnet test tools/hud-runner/Tests -c Release
+
+codex-integ-gra-s25 — odrzucono hud 02-zmiana-celu jako duplikat GPS 04.
+Następnie $ git apply --check C:/Users/matma/Documents/Claude/kamion/artifacts/fala-s26/g-hud/03-klik-poza-droga.diff
