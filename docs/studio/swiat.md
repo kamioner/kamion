@@ -99,3 +99,39 @@ Kariera potrzebuje osobnego wpisu kursu z punktem odbioru w tym miejscu i trasą
 | Wyciąć „Klakson” z ekranu | przyjęta | Robi to dział interfejs. |
 | Najpierw jeden korytarz, potem miasto | przyjęta | Zgodne z planem reżysera. |
 | Trzy dni na kilometr DW678 | kierunek przyjęty, termin odrzucony | Astra nie widziała kodu. |
+
+## Fala 5 — PLAN 11, 26.12.2026
+
+### Trzy punkty na powrocie
+
+Pomiar na połączonej trasie GPS dla zestawu 38,5 t, w kierunku Białegostoku. Kilometry do celu nawigacji, współrzędne w EPSG:2180. Wszystkie trzy miejsca leżą na kaflu `dw678-01`. Wykorzystujemy obiekty tego kafla. Bez przebudowy świata.
+
+| Do celu | Miejsce i dowód w danych OSM | Wskazówka dyspozytora | Najwcześniej |
+|---|---|---|---|
+| 3,19 km | Wiadukt w220392586 (`bridge=yes`, warstwa 1) przecina łuk DW678 w626904183 nad jezdnią w punkcie 775239,53 / 587645,24. | Łuk pod wiaduktem. | 155 m przed |
+| 3,00 km | Ekrany w778008190 i w778008191 przy w626904183, dalej w779421837. Początek w778008190 przy 775290,98 / 587819,81, ok. 18 m w lewo od osi naszej jezdni. Wjazd na rondo przy 2,68 km do celu. | Za ekranami rondo. | 115 m przed |
+| 2,02 km | Kleosin/Pętla, n5948178808, nr 743, przy w665616300. Słupek przy 775612,85 / 588708,99, ok. 6,5 m na prawo od osi jezdni. | Przystanek po prawej. | 135 m przed |
+
+- Źródła w `Data/Regions/dw678-01/` obejmują `roads.graph.json` (przebieg jezdni i wiaduktu), `generated/streetscape_sources.json` (ściany i przystanek), `generated/osm_context.json` (przystanek) i `overrides.yaml` (ekrany). W `generated/streetscape_qa.json` dla tych dwóch ekranów przypisano 40 m przeszklonych paneli, a w całym kaflu policzono 9 słupków przystankowych. Widok każdego z kabiny **UNVERIFIED**.
+- Tylko przyjęty `etap2-powrot`, jazda do celu po trasie, włączone podpowiedzi i widoczna minimapa. Tekst zastępuje odległy manewr na maksymalnie 4 s. Na ten czas znika też wskazówka na ekranie w kabinie. Manewr w odległości do 310 m, zapowiedź głosowa GPS, ostrzeżenie o ograniczeniu, pierwsza godzina i otwarte menu mają pierwszeństwo. Jeśli okno minie, wiadomość przepada.
+- Po pokazaniu wiadomości zapisujemy jej bit przy najbliższym zwykłym zapisie kursu. Starsze zapisy bez pola `landmarksSeen` zaczynają z zerem. Nowe zlecenie ma własny komplet. Bez nagrań dyspozytora.
+
+### Auta na trasie
+
+- Światła pozycyjne i mijania działają poniżej 6° wysokości słońca, przy aktywnym opadzie lub mokrej nawierzchni od 0,25. Mokra droga jest też sygnałem dla ustawień pogody bez osobnej symulacji opadu. Stop działa niezależnie od pory dnia przy opóźnieniu powyżej 0,45 m/s² oraz po zatrzymaniu. Progi i jasność są WORKING_VALUE.
+- Świecą powierzchnie lamp obecnych aut. Dwa najbliższe w promieniu 75 m dodatkowo oświetlają drogę. Jeden wspólny snop na auto, bez cieni, do 45 m. Bez zmian aut zaparkowanych. Sprawdzono oznaczenia materiałów w `art-source/world/props/props_meta.json` oraz geometrię i UV w lokalnym obiekcie LFS `street_props.glb` dla 24 aut × 3 poziomy szczegółowości.
+- **Koła pozostają nieruchome.** W `tools/worldgen/streetscape/life_cars.py` powstają w tej samej siatce co nadwozie. W 72 węzłach GLB brak obiektów potomnych, a `InstanceImporter` składa po jednej siatce na poziom. Osobne osie obrotu wymagają zmiany modeli.
+- Szum z istniejącej pętli opon `roadRollLoop` (zapasowo `windLoop`) do 60 m. Zmienia wysokość przy mijaniu i cichnie w kabinie, z suwakiem otoczenia oraz podczas zapowiedzi GPS. Gdy brakuje obu nagrań, auto milczy.
+
+### Kontrola offline i odbiór w grze
+
+C# 9, Roslyn i biblioteki Unity 6000.3.28f1, 12 modułów bez błędów. W sprawdzeniu `Game.Gameplay` dodano odwołanie kompilatora do UnityEngine.UI wymagane przez istniejący `MapOffers.cs`. Pliki asmdef bez zmian. DXC z nagłówkami URP skompilował oba etapy lamp i próbę funkcji oświetlenia świata.
+
+`dotnet test -c Release` przeszedł dla traffic-runner 27/27, first-course-runner 29/29, loop-runner 99/99 i nav-runner 279/279. Test WAV początkowo odrzucił wskaźnik LFS. Powtórzenie z 100 nagraniami z lokalnego magazynu LFS w katalogu testowym przeszło. Próby na ścisłej trasie przy 12, 19 i 25 m/s uwzględniają wyzwalanie zapowiedzi GPS z założonym czasem 5 s. Pomiary 6000 kroków logiki wskazówek, świateł i szumu dały 0 B.
+
+**UNVERIFIED — producent sprawdza w Unity.** Nie uruchamiano Unity ani `build_world`.
+
+1. Przejechać od 3,4 do 1,9 km przed celem. Zobaczyć łuk i wiadukt, ekrany przed rondem, słupek po prawej. Sprawdzić czytelność, czas, brak drugiej strzałki w kabinie i brak nakładania się z nauką lub głosem GPS. Powtórzyć po wczytaniu i po zawróceniu.
+2. Porównać dzień, zmierzch i opad. Sprawdzić światła z obu kierunków, stop przy zwalnianiu za zestawem, zmianę szczegółowości przy 28 i 110 m oraz brak białych świateł z tyłu.
+3. Posłuchać mijania w kabinie i z zewnątrz, także przy zmianie kafla, wyciszeniu otoczenia i wyłączeniu ruchu. Sprawdzić, czy po stłuczce nie zostaje szum.
+4. Porównać czas klatki GPU i GC w pętli jazdy przy `-traffic 0` i `-traffic 1` bez logowania. Sprawdzić wznowienie prawdziwego starszego zapisu.
