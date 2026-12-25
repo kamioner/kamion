@@ -9857,3 +9857,4 @@ codex-odbior-13-s25 14/14 import OK. Dalej pwsh scripts/build-windows.ps1 -Regio
 codex-odbior-13-s25 Win64 High bez sondy 6486baa31b9d, 0 błędów, 8 ostrzeżeń. Dalej git apply --check ../../../artifacts/codex-petla-odbior3-s25/replay.diff
 codex-odbior-13-s25 Sonda tylko w artifacts/probe. Dalej pwsh drive.ps1 r1
 codex-odbior-13-s25 Powrót 5064 m, saldo 0. Dalej pwsh drive.ps1 r2 etap2-powrot dw678-03 0
+codex-odbior-13-s25 r2 błędne połączenie GPS i najazdu sondy. Dalej pwsh drive.ps1 r3 etap2-powrot dw678-03 0 clear profile
