@@ -299,3 +299,5 @@ Jeśli after.csv zawiera wyłącznie niescalone kafle, jak w rundzie 82, po scal
 Żadna z 11 rewizji w artifacts/codex-podlasie-produkty85-s25/after.csv z nazwą tile-podlaskie-*-s25 nie była scalona. Jeśli junction już istnieje, przed importem porównaj sha z kolumny audytu z polem commit w manifest.json w katalogu kafla lub revisions/<SHA>. Przy braku zgodnej paczki odłóż import tej rewizji do czasu scalenia i weryfikacji kopii na F.
 
 Przy imporcie rozróżniaj kod wyjścia zadania od wyniku Git. W CSV rundy 88 status exit=0 oznacza ukończenie generatora, a ancestor=1 wyklucza odbiór tej rewizji. Po ponownym audycie wymagaj ancestor=0 i exit=0. Przez junction artifacts/produkty-podlasie/<kafel> wybierz na F manifest z commit równym sha z audytu. Przed importem porównaj rozmiary i SHA-256 plików oraz sprawdź nagłówki glTF 2 w GLB.
+
+Gdy worktree audytu już nie istnieje, odczytaj branch i sha z kopii after.csv w centralnym katalogu artifacts danej rundy. Przed importem sprawdź git merge-base --is-ancestor <sha> main i wymagaj kodu 0. Przez junction kafla na F wybierz manifest z commit równym temu sha i zweryfikuj paczkę według punktu 2.
