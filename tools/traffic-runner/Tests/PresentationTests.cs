@@ -39,6 +39,46 @@ namespace TrafficRunner.Tests
             Assert.Equal(on, RoadTrafficPresentation.LightsOn(degrees, rain, wet));
 
         [Fact]
+        public void PassingCarRisesThenFallsInPitchAndVolume()
+        {
+            float Volume(float distance, float closing, float interior, out float pitch) =>
+                RoadTrafficPresentation.PassBy(distance, 18f, 36f, closing, interior, out pitch);
+            float approaching = Volume(35, 33, 1, out float high);
+            float beside = Volume(13, 0, 1, out float middle);
+            float leaving = Volume(35, -33, 1, out float low);
+            Assert.True(high > middle && middle > low);
+            Assert.True(beside > approaching && approaching > 0);
+            Assert.Equal(approaching, leaving);
+            Assert.True(beside < Volume(13, 0, 0, out _));
+            Assert.Equal(0f, Volume(60, 33, 1, out _));
+            Assert.Equal(0f, RoadTrafficPresentation.PassBy(4, 17, 0, 0, 1, out _));
+            Assert.Equal(0f, RoadTrafficPresentation.PassBy(4, 0, 20, 20, 1, out _));
+        }
+
+        [Fact]
+        public void LightingAndSoundDoNotAllocate()
+        {
+            var car = new RoadTrafficPresentation();
+            float Run()
+            {
+                float sum = 0;
+                for (int i = 0; i < 6000; i++)
+                {
+                    car.StepBrake(i % 30 == 0 ? -1 : 0, 20, 0.02f);
+                    if (car.Braking || RoadTrafficPresentation.LightsOn(42, 0.8f, 0))
+                        sum += RoadTrafficPresentation.PassBy(i % 100, 20, 39, 38, 1, out _);
+                }
+                return sum;
+            }
+            Run();
+            long start = GC.GetAllocatedBytesForCurrentThread();
+            float value = Run();
+            long bytes = GC.GetAllocatedBytesForCurrentThread() - start;
+            Assert.True(value > 0);
+            Assert.Equal(0, bytes);
+        }
+
+        [Fact]
         public void BrakeLampsHoldAcrossControllerCorrectionsAndStop()
         {
             var car = new RoadTrafficPresentation();

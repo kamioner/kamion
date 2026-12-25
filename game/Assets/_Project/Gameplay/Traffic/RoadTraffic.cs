@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using System.Globalization;
+using Game.Core;
 using Game.UI.Navigation;
+using TruckSim.Audio;
 using Game.UI.Settings;
 using Game.Vehicle.Runtime;
 using Game.World;
@@ -42,6 +44,8 @@ namespace Game.Gameplay.Traffic
             public int Generation, Lod = -1, Misses;
             public Model Model;
             public RoadTrafficPresentation Effects;
+            public AudioSource Roll;
+            public bool Audible;
             public bool Shown, Loose;
             public float Y; public Vector3 Up;
         }
@@ -108,6 +112,7 @@ namespace Game.Gameplay.Traffic
             {
                 var view = m_Views[i];
                 if (!view.Shown || view.Model == null) continue;
+                PassBy(view, m_Sim[i]);
                 float distance = SelectLod(view);
                 m_Lamps.Render(view.Model.Lamps[view.Lod], view.Model.Lods[view.Lod], view.Root.transform,
                     view.Effects.Braking, distance);
@@ -115,7 +120,44 @@ namespace Game.Gameplay.Traffic
             m_Lamps.Publish();
         }
 
-        void OnDisable() => m_Lamps?.Clear();
+        void OnDisable()
+        {
+            m_Lamps?.Clear();
+            if (m_Views != null)
+                for (int i = 0; i < m_Views.Length; i++) StopSound(m_Views[i]);
+        }
+
+        static void StopSound(View view)
+        {
+            if (view == null || !view.Audible) return;
+            if (view.Roll) view.Roll.Stop();
+            view.Audible = false;
+        }
+
+        void PassBy(View view, RoadTrafficSim.Car car)
+        {
+            if (!view.Roll || view.Loose || !m_Vehicle || !m_Vehicle.Body)
+            {
+                StopSound(view);
+                return;
+            }
+
+            var delta = view.Root.transform.position - m_Vehicle.transform.position;
+            if (delta.sqrMagnitude >= 60f * 60f) { StopSound(view); return; }
+            var relative = view.Root.transform.forward * car.Speed - m_Vehicle.Body.linearVelocity;
+            float distance = delta.magnitude;
+            float closing = -Vector3.Dot(relative, delta) / Mathf.Max(1f, distance);
+            float gain = RoadTrafficPresentation.PassBy(distance, car.Speed, relative.magnitude, closing,
+                m_Audio ? m_Audio.InteriorBlend : 1f, out float pitch) * AudioMixLevels.Ambient * AudioMixLevels.DuckGain;
+            if (gain <= 0f) { StopSound(view); return; }
+            view.Roll.pitch = pitch;
+            view.Roll.volume = gain;
+            if (!view.Audible)
+            {
+                view.Roll.Play();
+                view.Audible = true;
+            }
+        }
 
         void Prepare(WorldStreamer streamer)
         {
@@ -161,6 +203,8 @@ namespace Game.Gameplay.Traffic
         {
             m_Lamps = new TrafficLamps();
             TryGetComponent(out m_Audio);
+            var library = VehicleAudioLibrary.LoadDefault();
+            var clip = library ? (library.roadRollLoop ? library.roadRollLoop : library.windLoop) : null;
             var pool = new GameObject("RoadTraffic");            // a scene root: the streamer moves it with every origin shift
             SceneManager.MoveGameObjectToScene(pool, gameObject.scene);
             int layer = UnityGroundQuery.ResolveVehicleLayer();  // wheels and ground rays ignore it, bodies collide
@@ -177,6 +221,20 @@ namespace Game.Gameplay.Traffic
                 box.center = new Vector3(0f, 0.74f, 0f);
                 box.size = new Vector3(2f * RoadTrafficSim.CarHalfWidth, 1.4f, 2f * RoadTrafficSim.CarHalfLength);
                 var view = new View { Root = root, Body = body, Filters = new MeshFilter[3], Renderers = new MeshRenderer[3], Up = Vector3.up };
+                if (clip)
+                {
+                    var roll = view.Roll = root.AddComponent<AudioSource>();
+                    roll.clip = clip;
+                    roll.playOnAwake = false;
+                    roll.loop = true;
+                    roll.spatialBlend = 1f;
+                    roll.dopplerLevel = 0f; // computed from velocity, independent of the camera and tile shifts
+                    roll.rolloffMode = AudioRolloffMode.Linear;
+                    roll.minDistance = 10f;
+                    roll.maxDistance = 75f;
+                    roll.priority = 160;
+                    roll.volume = 0f;
+                }
                 for (int l = 0; l < 3; l++)
                 {
                     var child = new GameObject("LOD" + l) { layer = layer };
@@ -351,6 +409,7 @@ namespace Game.Gameplay.Traffic
                 view.Body.linearVelocity = Vector3.zero; view.Body.angularVelocity = Vector3.zero;
                 view.Body.isKinematic = true; view.Loose = false;
             }
+            StopSound(view);
             view.Root.SetActive(false);
             view.Shown = false;
             view.Effects = default;
