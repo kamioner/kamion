@@ -9851,3 +9851,5 @@ Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\cod
 
 codex-podlasie-produkty90-s25 — 0 kopii, 0 GB, blokada czyszczenia Library na D, 77 testów GIS OK. Raport artifacts/codex-podlasie-produkty90-s25/WYNIKI.md.
 Następny krok po scaleniu: pwsh -File artifacts/codex-podlasie-produkty90-s25/audit.ps1 recheck
+
+codex-integ-gra-s25 — kontrola 37 diffów na 8a1de44f6f. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-integ-gra-s25
