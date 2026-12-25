@@ -9863,3 +9863,5 @@ codex-main-unity5-s25 — przebieg before-clear, log artifacts/codex-main-unity5
 codex-main-unity5-s25 — przebieg before-overcast, log artifacts/codex-main-unity5-s25/before-overcast.txt. Następny krok pod slotem unity: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-main-unity5-s25/before-overcast.txt
 
 codex-main-unity5-s25 — przebieg Trailer, log artifacts/codex-main-unity5-s25/Trailer.txt. Następny krok pod slotem unity: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-main-unity5-s25/Trailer.log -Tail 10
+
+codex-main-unity5-s25 — przebieg Truck, log artifacts/codex-main-unity5-s25/Truck.txt. Następny krok pod slotem unity: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-main-unity5-s25/Truck.log -Tail 10
