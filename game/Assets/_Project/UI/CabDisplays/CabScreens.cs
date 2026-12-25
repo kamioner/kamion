@@ -195,6 +195,8 @@ namespace Game.UI.CabDisplays
         float ClusterHz => clusterHz > 0f ? clusterHz : Scale <= 0.5f ? 20f : 30f;
         float NavHz => navHz > 0f ? navHz : Scale <= 0.5f ? 5f : 10f;
 
+        bool m_Dispatching;
+
         void LateUpdate()
         {
             if (m_Cluster == null) return;
@@ -203,6 +205,8 @@ namespace Game.UI.CabDisplays
             // ADR 0299: backlight night mode follows the light-sensor state (State.Night, sampled on refresh), eased.
             Game.Rendering.CabDisplayNight.Set(Game.Rendering.CabDisplayNight.Step(Game.Rendering.CabDisplayNight.Value, State.Night, dt));
             bool c = m_ClusterT >= 1f / ClusterHz, n = m_NavT >= 1f / NavHz, d = m_DinT >= 1f / dinHz;
+            bool dispatch = m_NavLayout.Live != null && m_NavLayout.Live.DispatcherLine != null;
+            if (dispatch != m_Dispatching) { m_Dispatching = dispatch; n = true; }
             if (!c && !n && !d) return;
             float needleDt = m_ClusterT < 1f ? m_ClusterT : 0f, navDt = m_NavDt < 2f ? m_NavDt : 0f;
             if (c) m_ClusterT = 0f;

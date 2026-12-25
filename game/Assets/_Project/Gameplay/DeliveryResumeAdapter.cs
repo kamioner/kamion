@@ -30,6 +30,7 @@ namespace Game.Gameplay
         }
 
         public CompanyProfile Profile => profile;
+        internal DeliveryRecovery.Binding Terms => terms;
 
         static DriveCheckpoint.Origin Origin(WorldStreamer ws) =>
             new DriveCheckpoint.Origin(ws.AnchorX, ws.AnchorY, ws.AnchorZ);

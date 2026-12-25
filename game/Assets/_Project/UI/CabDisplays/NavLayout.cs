@@ -155,6 +155,7 @@ namespace Game.UI.CabDisplays
                 d.Text(Game.UI.Navigation.NavText.Arrived, 150f, 80f, 32f, pal.BoxText);
                 NextManeuverM = 0f; NextTurnDeg = 0f;
             }
+            else if (route && Live.DispatcherLine != null) NextManeuverM = float.NaN;
             else if (route && g.OnRoute && g.Next >= 0)
             {
                 int k = g.Next;
