@@ -9875,3 +9875,5 @@ codex-main-unity5-s25 — przebieg EditMode, log artifacts/codex-main-unity5-s25
 codex-main-unity5-s25 — przebieg PlayMode, log artifacts/codex-main-unity5-s25/PlayMode.txt. Następny krok pod slotem unity: pwsh scripts/build-windows.ps1
 
 codex-main-unity5-s25 — przebieg build, log artifacts/codex-main-unity5-s25/build.txt. Następny krok pod slotem unity: dotnet test tools/physics-runner/Tests -c Release
+
+codex-main-unity5-s25 — runnery Release zakończone, logi w artifacts/codex-main-unity5-s25. Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-main-unity5-s25
