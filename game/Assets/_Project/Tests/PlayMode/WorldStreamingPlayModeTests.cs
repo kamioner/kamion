@@ -214,7 +214,8 @@ namespace Game.Tests
             while (!bootLoad.isDone && Time.realtimeSinceStartup < deadline) yield return null;
             Assert.IsTrue(bootLoad.isDone, "Boot load completed");
             Assert.AreEqual(BootScene, SceneManager.GetActiveScene().name);
-            Assert.IsNotNull(Object.FindAnyObjectByType<Game.UI.BootMenu>());
+            Assert.IsNotNull(Object.FindAnyObjectByType<Game.UI.Skins.MainMenu.MainMenuScreen>());
+            Assert.IsNull(Object.FindAnyObjectByType<Game.UI.BootMenu>());
             Assert.IsTrue(gateOpened, "destroying the owner must open the activation gate without a synchronous scene load");
             Assert.IsTrue(queueAdvanced, "the next Unity operation completed");
             Assert.AreEqual(1, lateCallbacks, "the retired request handled exactly one scene callback");
@@ -431,7 +432,8 @@ namespace Game.Tests
                 while (SceneManager.GetActiveScene().name != BootScene && Time.realtimeSinceStartup < deadline)
                     yield return null;
                 Assert.AreEqual(BootScene, SceneManager.GetActiveScene().name);
-                Assert.IsNotNull(Object.FindAnyObjectByType<Game.UI.BootMenu>());
+                Assert.IsNotNull(Object.FindAnyObjectByType<Game.UI.Skins.MainMenu.MainMenuScreen>());
+                Assert.IsNull(Object.FindAnyObjectByType<Game.UI.BootMenu>());
                 while ((LoadedScenesNamed(tileScene) != 0 || oldSource.Held != 0) && Time.realtimeSinceStartup < deadline)
                     yield return null;
                 Debug.Log($"[STREAM-RETURN-TEST] {phase}, progress={exitProgress:F2}: Boot active, " +
