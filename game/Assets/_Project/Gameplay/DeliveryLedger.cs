@@ -121,7 +121,7 @@ namespace Game.Gameplay
 
             using var guard = LockProfile();
             DeliveryFiles.Finish(path);
-            bool exists = DeliveryFiles.Exists(path) || File.Exists(path + ".bak");
+            bool exists = DeliveryFiles.Exists(path) || DeliveryFiles.Exists(path + ".bak");
             var state = exists ? Load() : new Snapshot(openingBalanceIfNew);
             if (state.Entries.Count >= MaxEntries || Encoding.UTF8.GetByteCount(definitionId) > MaxNameBytes)
                 throw new InvalidDataException("Delivery limit exceeded.");
@@ -140,7 +140,19 @@ namespace Game.Gameplay
             if (index < 0) return Result.UnknownDelivery;
             var delivery = state.Entries[index];
             if (delivery.IsAbandoned) return Result.UnknownDelivery;
-            if (delivery.Payment.HasValue) return Result.AlreadyPaid;
+            if (delivery.Payment.HasValue)
+            {
+                // Older builds could stop with a valid primary and a pre-payment backup.
+                // Keep the original amount even if this retry supplies a different one.
+                try
+                {
+                    var previous = DeliveryReceipt.Find(ReadFile(path + ".bak"), deliveryId);
+                    if (previous.Payment == delivery.Payment) return Result.AlreadyPaid;
+                }
+                catch (Exception ex) when (ex is FileNotFoundException || ex is InvalidDataException) { }
+                DeliveryFiles.RefreshBackup(path);
+                return Result.AlreadyPaid;
+            }
 
             state.Balance += payment;
             state.Entries.RemoveAt(index);

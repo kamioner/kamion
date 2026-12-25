@@ -127,4 +127,80 @@ public sealed class DeliveryCrashTests : IDisposable
         Assert.Equal(Gate.Invalid, Session.Inspect(owner, out _, out _, out _));
         Assert.False(File.Exists(FileName));
     }
+
+    [Fact]
+    public void EarlierBuildStoppedBetweenPaymentAndBackup()
+    {
+        var id = Ledger.Accept("job", 80);
+        var unpaid = File.ReadAllBytes(Book);
+        Ledger.ConfirmUnload(id, 120);
+        File.WriteAllBytes(Book + ".bak", unpaid);
+        Assert.Equal(DeliveryLedger.Result.AlreadyPaid, Ledger.ConfirmUnload(id, 999));
+        File.Delete(Book);
+        Assert.Equal(200, Ledger.Read().Balance);
+        Assert.Equal(120, Assert.Single(Ledger.Read().Deliveries).Payment);
+    }
+
+    [Fact]
+    public void BlockedFirstBackupKeepsTheCommittedLedgerReadable()
+    {
+        var blocked = Directory.CreateDirectory(Book + ".bak");
+        Assert.Equal(Gate.Missing, Session.Inspect(owner, out _, out _, out _));
+        Assert.ThrowsAny<IOException>(() => Ledger.Accept("job", 80));
+        var entry = Assert.Single(Ledger.Read().Deliveries);
+        blocked.Delete();
+        Assert.Equal(DeliveryLedger.Result.Abandoned, Ledger.Abandon(entry.Id));
+        Assert.Equal(File.ReadAllBytes(Book), File.ReadAllBytes(Book + ".bak"));
+    }
+
+    [Fact]
+    public void VersionOneCheckpointWithoutBindingOrFingerprintLoadsWithoutRewrite()
+    {
+        var id = Ledger.Accept("job", 80);
+        var point = new DriveCheckpoint { version = 1, tripId = id.ToString(),
+            roadId = "job", regionId = "r", nextRegionId = "", lane = 3 };
+        var legacy = System.Text.Json.JsonSerializer.Serialize(new
+        {
+            version = 1, stage = "Driving", checkpoint = point.ToJson()
+        });
+        File.WriteAllText(FileName, legacy);
+        Assert.Equal(Gate.Allowed, Session.Restore(out var saved, out var trip, out var integrity));
+        Assert.Equal(SaveCohort.Integrity.LegacyWithoutFingerprint, integrity);
+        Assert.Equal(DeliveryFlow.Stage.Driving, trip.Current);
+        Assert.Equal(id, trip.DeliveryId);
+        Assert.Equal(3, saved.lane);
+        Assert.Equal(legacy, File.ReadAllText(FileName));
+    }
+
+    [Theory]
+    [InlineData(0), InlineData(1), InlineData(2), InlineData(3), InlineData(4), InlineData(5)]
+    public void FirstCheckpointAfterPreviousPayout(int cut)
+    {
+        var folder = Directory.CreateDirectory(Path.Combine(dir, owner.ToString("N"))).FullName;
+        var ledger = new DeliveryLedger(Path.Combine(folder, "deliveries.bin"));
+        var recovery = new DeliveryRecovery(folder);
+        void Start(Guid id)
+        {
+            var point = new DriveCheckpoint { version = 1, tripId = id.ToString("N"),
+                regionId = "r", roadId = "job", nextRegionId = "" };
+            var terms = new DeliveryRecovery.Binding { profile = owner.ToString("N"), tractor = "truck",
+                trailer = "box", definition = "job", preset = "Cargo24t", grosz = 12000 };
+            Assert.Equal(Gate.Allowed, recovery.AutoSave(point, new DeliveryFlow(id, "job"), terms));
+        }
+        var previous = ledger.Accept("job", 80);
+        Start(previous);
+        ledger.ConfirmUnload(previous, 120);
+        File.WriteAllText(Path.Combine(folder, "dispatch.active"), "");
+        var next = ledger.Accept("job", 0);
+        Interrupt(Path.Combine(folder, DeliveryRecovery.FileName), (Step)cut, () => Start(next));
+        bool published = cut >= (int)Step.Published;
+        for (int i = 0; i < 2; ++i)
+        {
+            Assert.Equal(Gate.Allowed, new DeliveryRecovery(folder).Inspect(owner, out _, out var current, out _));
+            Assert.Equal(published ? next : previous, current.DeliveryId);
+            Assert.Equal(published ? DeliveryFlow.Stage.AwaitingCoupling : DeliveryFlow.Stage.Unloaded, current.Current);
+            Assert.Equal(!published, ledger.Read().Deliveries[1].IsAbandoned);
+            Assert.Equal(200, ledger.Read().Balance);
+        }
+    }
 }

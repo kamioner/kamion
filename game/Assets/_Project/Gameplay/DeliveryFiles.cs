@@ -21,7 +21,7 @@ namespace Game.Gameplay
         // File.Exists also returns false for access errors. Never interpret those as a new profile.
         internal static bool Exists(string file)
         {
-            try { File.GetAttributes(file); return true; }
+            try { return (File.GetAttributes(file) & FileAttributes.Directory) == 0; }
             catch (FileNotFoundException) { return false; }
             catch (DirectoryNotFoundException) { return false; }
         }
@@ -68,16 +68,19 @@ namespace Game.Gameplay
                 (e is IOException || e is UnauthorizedAccessException)) { }
         }
 
-        internal static void Repair(string path)
+        internal static void Repair(string path) => Copy(path + ".bak", path, path + ".tmp");
+
+        internal static void RefreshBackup(string path) => Copy(path, path + ".bak", path + ".tmp");
+
+        static void Copy(string from, string to, string temp)
         {
-            string temp = path + ".tmp";
-            using (var source = File.OpenRead(path + ".bak"))
+            using (var source = File.OpenRead(from))
             using (var copy = new FileStream(temp, FileMode.Create, FileAccess.Write, FileShare.None))
             {
                 source.CopyTo(copy);
                 copy.Flush(true);
             }
-            Publish(temp, path);
+            Publish(temp, to);
         }
     }
 }
