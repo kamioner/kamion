@@ -46,3 +46,35 @@ Pomysły 1–3 tworzą jedną rzecz: prowadzenie przez pierwszy kurs.
 | Wyciąć wybór etapu z menu | Zgoda co do kierunku, decyzja należy do interfejsu. Producent i testy nadal używają wyboru odcinka. |
 | „Kwestionuję priorytet planu” | Odrzucona: plan już stawia pierwszy kurs na początku, Astra go nie czytała. |
 | Test na 10 osobach z progami | Przyjęty jako wzór odbioru, bez wykonania. Wymaga ludzi i decyzji producenta. |
+
+## Co zbudowano: prowadzenie przez pierwszy kurs
+
+- Menu nowego gracza zaczyna się od zaznaczonej pozycji „Pierwszy kurs”. Start jest na placu załadunku przy DW678, a nie na trasie, bo zwykły start z menu stoi poza placem i giełda nie ma tam ofert.
+- Po ok. 1,5 s otwiera się giełda z wybranym kursem `etap2-powrot` i fokusem na „Przyjmij zlecenie”. Po przyjęciu mapa zamyka się sama.
+- Kolejność podpowiedzi: postojowy, bieg D (tylko gdy trzeba), gaz, GPS, wcześniejsze hamowanie, szeroki łuk, „Start cofania”, zatrzymanie, wsteczny, cofanie, postojowy, potwierdzenie, wypłata.
+- Przy rampie podpowiedź zastępuje samą instrukcję w istniejącym pasku, więc godzina i odległość zostają. Dokładniejsze komunikaty rampy („Naczepa wystaje poza pole…”) mają pierwszeństwo.
+- Klawisz pochodzi z bieżących przypisań. Klawiatura lub pad: to, czego gracz użył ostatnio. Z podłączoną kierownicą: „pedał gazu lub W”.
+- Wyłączenie: Ustawienia, sekcja HUD, „Podpowiedzi pierwszego kursu”.
+- Postęp: `first_course.txt` w katalogu danych gry. Zapis z jakimkolwiek kursem i bez tego pliku nie dostaje ani pozycji menu, ani podpowiedzi.
+- Porzucony kurs: cisza do końca sesji, menu proponuje go ponownie.
+
+Pliki: `Gameplay/FirstCourseGuide.cs` (czysta logika), `Gameplay/FirstCourseCoach.cs` (warstwa Unity), testy `tools/first-course-runner`. Małe zmiany w plikach innych działów: `DispatchBoard.cs`, `FullMapView.cs`, `DeliveryReceiptView.cs`, `PcSettingsPanel.cs`.
+
+## Co obejrzeć w grze (wszystko UNVERIFIED, bez Unity)
+
+Czysty profil: ustaw `KAMION_DATA_DIR` na pusty folder. Skrót bez menu: `-scene dw678-06 -first_course 1`.
+
+1. Menu: „Pierwszy kurs” jest pierwszy i zaznaczony, reszta lewej kolumny mieści się w panelu.
+2. Start stoi na placu przy DW678. Giełda otwiera się sama, wiersz kursu jest widoczny w całości, Enter przyjmuje zlecenie, mapa się zamyka.
+3. „Zwolnij hamulec postojowy: Spacja” znika po naciśnięciu. Po zmianie klawisza i po użyciu pada tekst się zmienia.
+4. Podpowiedzi o hamowaniu i szerokim łuku przychodzą na czas. Progi to `WORKING_VALUE`: droga hamowania z 1 m/s² i 3 s reakcji, łuk od 70 m.
+5. Cofanie: jeden pasek, bez nakładania. Najdłuższy tekst mieści się przy 1280×720.
+6. „Kliknij „Potwierdź rozładunek”” stoi nad przyciskiem, a tekst o wypłacie nad pokwitowaniem i znika po 12 s.
+7. Stary zapis: menu bez nowej pozycji, żadnych podpowiedzi.
+8. Wyjście w połowie drogi: „Kontynuuj pierwszy kurs” przywraca zestaw także wtedy, gdy zapis jest w innym kaflu niż `dw678-06`.
+9. Profiler: brak alokacji w jeździe, gdy podpowiedź się nie zmienia.
+
+## Znalezione po drodze
+
+- Zwykły start z menu w `dw678-06` ustawia zestaw na trasie, poza placem odbioru. Doświadczony gracz musi więc dojechać na plac, zanim zobaczy ofertę (dla producenta i działu kariera).
+- „Potwierdź rozładunek” nie ma w kodzie obsługi pada ani klawisza jazdy (dla działu interfejs).

@@ -75,6 +75,8 @@ namespace Game.Gameplay
         float m_OfferHeading;
         TruckLimits m_OfferLimits;
         internal decimal? AgreedPln => m_Resume?.AgreedPln;
+        /// <summary>The company save was read and an unfinished delivery, if any, is back on the road.</summary>
+        public bool Settled => m_TripTried && m_Restoring == null && m_ResumeError == null;
         public string CurrentTile => nav != null ? nav.regionId : "";
 
         public static NavStreamFollower Install(GameObject host, NavigationService nav, CabScreens screens, Transform vehicle)

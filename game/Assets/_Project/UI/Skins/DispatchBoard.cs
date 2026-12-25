@@ -91,7 +91,7 @@ namespace Game.UI.Skins
         readonly Func<string> activeCargo;
         readonly PanelSettings panel;
         readonly UIDocument document;
-        bool offers, confirmingAbandon;
+        bool offers, confirmingAbandon, proposed;
 
         public DispatchBoard(DispatchModel data, Action back, Texture map = null, Navigation.NavigationService nav = null,
             Func<string, (string client, decimal? paymentPln)> terms = null,
@@ -133,6 +133,17 @@ namespace Game.UI.Skins
         }
 
         public void ShowOffers() { offers = true; Refresh(); }
+
+        /// <summary>Selects an offer and puts the focus on "Przyjmij zlecenie": one press takes the course.</summary>
+        public bool Propose(string id)
+        {
+            model.Select(id);
+            if (model.Selected != id) return false;
+            offers = proposed = true;
+            Refresh();
+            proposed = false;
+            return true;
+        }
 
         void BindStation(VisualElement view)
         {
@@ -263,6 +274,13 @@ namespace Game.UI.Skins
                 };
             }
             if (model.Ids.Length == 0) choices.Add(new Label("Brak dostępnych kursów"));
+            if (proposed && selected != null)
+            {
+                // The list has no layout yet. Without the scroll the last offer stays cut off below the edge.
+                var row = selected;
+                choices.schedule.Execute(() => choices.ScrollTo(row)).StartingIn(50);
+                if (confirm.enabledSelf) { confirm.Focus(); return; }
+            }
             (selected ?? choices.Q<Button>() ?? view.Q<Button>("back")).Focus();
         }
 

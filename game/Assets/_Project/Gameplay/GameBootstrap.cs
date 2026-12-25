@@ -154,6 +154,7 @@ namespace Game.Gameplay
             }
             // Region starts (ADR 0229): every catalog region; the ones whose scene is not in this APK are greyed out.
             m_Catalog = RegionCatalog.Load();
+            AddFirstCourse(entries, m_Catalog, options);
             var regions = BuildRegionChoices(m_Catalog, options);
             ControlSettings.Load().Log("boot");
             // Evidence runs (int-ui-s23): -ui_touch / -ui_hud / -ui_mirror / -ui_settings_tab, session only, never stored.
@@ -224,6 +225,20 @@ namespace Game.Gameplay
             string high = RegionScenes.SceneNameFor(region, RegionScenes.HighTier);
             return RegionScenes.UsesHighContent(QualityTiers.Current) && Application.CanStreamedLevelBeLoaded(high)
                 ? high : RegionScenes.SceneNameFor(region);
+        }
+
+        /// <summary>A new player sees "Pierwszy kurs" first (selected, so Enter starts it). Everyone else keeps the old menu.</summary>
+        static void AddFirstCourse(System.Collections.Generic.List<(string, System.Action)> entries, RegionCatalog catalog, StartMenuOptions options)
+        {
+            var region = catalog?.regions.FirstOrDefault(r => r.id == FirstCourseGuide.CourseRegion);
+            if (region == null || !Application.CanStreamedLevelBeLoaded(RegionScenes.SceneNameFor(region.id))) return;
+            string label = FirstCourseCoach.MenuLabel();
+            if (label == null) return;
+            entries.Insert(0, (label, () =>
+            {
+                StartRequest.SetFirstCourse(region.id, options.LightingId);
+                SceneManager.LoadScene(RegionSceneForTier(region.id));
+            }));
         }
 
         static System.Collections.Generic.List<BootRegionChoice> BuildRegionChoices(RegionCatalog catalog, StartMenuOptions options)

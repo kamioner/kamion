@@ -99,6 +99,21 @@ namespace Game.UI.Navigation
 
         public void ShowOffers() => m_Board?.ShowOffers();
 
+        string m_ProposedOffer;
+
+        /// <summary>Opens the offers with <paramref name="id"/> selected as soon as the scan finds it (first course).
+        /// Accepting it closes the map, so the player is back at the wheel.</summary>
+        public void OpenOffer(string id)
+        {
+            Open();
+            if (!m_Visible) return;
+            OpenBase();
+            ShowOffers();
+            m_ProposedOffer = id;
+            m_CloseWhenAccepted = true;
+        }
+        bool m_CloseWhenAccepted;
+
         public void OpenBase()
         {
             if (!m_Visible || m_Board != null) return;
@@ -114,6 +129,8 @@ namespace Game.UI.Navigation
 
         void ReturnToMap()
         {
+            m_ProposedOffer = null;
+            m_CloseWhenAccepted = false;
             m_Board?.Dispose();
             m_Board = null;
             GetComponent<GraphicRaycaster>().enabled = true;
@@ -357,6 +374,8 @@ namespace Game.UI.Navigation
 
         public void Close()
         {
+            m_ProposedOffer = null;
+            m_CloseWhenAccepted = false;
             if (m_Board != null) ReturnToMap();
             if (m_Visible) ReleaseFocus();
             SetVisible(false);
@@ -522,7 +541,12 @@ namespace Game.UI.Navigation
             {
                 if (SyncDispatch())
                 {
-                    if (m_Dispatch.Accepted) ReturnToMap();
+                    if (m_Dispatch.Accepted)
+                    {
+                        if (m_CloseWhenAccepted) Close();
+                        else ReturnToMap();
+                    }
+                    else if (m_ProposedOffer != null && m_Board.Propose(m_ProposedOffer)) m_ProposedOffer = null;
                     else m_Board.Refresh();
                 }
                 return;

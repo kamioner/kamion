@@ -26,6 +26,21 @@ namespace Game.Gameplay
         string lastCorrection;
         bool initialized, visible;
         CompanyProfile.Store store;
+        string guide;
+
+        /// <summary>What the player has to do at the dock now (first-course hints).</summary>
+        public FirstCourseGuide.Dock Phase { get; private set; }
+        /// <summary>Replaces the instruction of the live dock line while set. The clock bearing and distance stay.</summary>
+        public string Instruction { get; set; }
+
+        /// <summary>One hint line in the same place as the dock messages. Null hides it.</summary>
+        public void ShowGuide(string text)
+        {
+            if (guide == text) return;
+            guide = text;
+            if (view == null && text == null) return;
+            (view ??= new DeliveryReceiptView(Confirm)).SetGuide(text);
+        }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         static void Register()
@@ -107,6 +122,7 @@ namespace Game.Gameplay
 
         void LateUpdate()
         {
+            Phase = FirstCourseGuide.Dock.None;
             if (!navigation || !truck) return;
             if (!initialized || flow != navigation.Offers?.Active || (store != null && profile != store.Active))
                 Bind(store, null);
@@ -145,6 +161,7 @@ namespace Game.Gameplay
             bool ready = settlement.CanConfirm(key, dock, box, 0);
             if (ready)
             {
+                Phase = FirstCourseGuide.Dock.Ready;
                 Present(true, null);
                 return;
             }
@@ -177,7 +194,15 @@ namespace Game.Gameplay
                 }
             }
             if (positioned && result == UnloadGate.Result.OutsideEnvelope && distance > dock.Length / 2)
+            {
                 correction = NavText.BackToDock;
+                Phase = FirstCourseGuide.Dock.BackUp;
+            }
+            else Phase = setup ? FirstCourseGuide.Dock.Setup
+                : result == UnloadGate.Result.Moving ? FirstCourseGuide.Dock.Stop
+                : result == UnloadGate.Result.ParkingBrakeReleased ? FirstCourseGuide.Dock.Park
+                : FirstCourseGuide.Dock.Adjust;
+            correction = Instruction ?? correction;
             int hour = ClockHour(dx, dz, truck.Body.rotation * Vector3.forward);
             int metres = (int)Math.Round(distance);
             if (hint != null && hour == lastHour && metres == lastMetres && correction == lastCorrection) return;
