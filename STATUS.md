@@ -9853,3 +9853,5 @@ codex-podlasie-produkty90-s25 — 0 kopii, 0 GB, blokada czyszczenia Library na 
 Następny krok po scaleniu: pwsh -File artifacts/codex-podlasie-produkty90-s25/audit.ps1 recheck
 
 codex-main-unity5-s25 — git merge main bez zmian (b7e51f5295). Następny krok: Get-Content game/Assets/_Project/Tests/EditMode/WorldInstancePackTests.cs
+
+codex-main-unity5-s25 — dodano dwa przypadki macierzy i zużycia. Następny krok pod slotem unity: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
