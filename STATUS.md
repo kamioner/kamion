@@ -9979,3 +9979,6 @@ Następnie $ dotnet test tools/sky-tile-runner/Tests -c Release
 
 codex-integ-gra-s25 — fizyka 482, 170 scenariuszy bez różnic, GIS 77, zgodność kopii profilu testowego #13.
 Następnie $ pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-integ-gra-s25
+
+codex-integ-gra-s25 — raport WYNIKI.md, 35 zmian, 992 testy, Unity 198 UNVERIFIED.
+Następnie $ pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-integ-gra-s25
