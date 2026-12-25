@@ -316,3 +316,19 @@ Rozmiary logiczne, bez dowiązań i wyłączonych artefaktów. Dane w sizes.csv 
 ## Kontrola worktree
 
 rmwt.ps1 -DryRun chroni wszystkie trzy scalone i zakończone zlecenia (codex-pomiar-bez-zdjec-s25 codex-odbior-13-s25 codex-luk-wiadukt-s25). Odbior-13 zawiera zmiany .meta. Usunięto 0 worktree i 0 gałęzi. Wszystkie wykryte Library i Temp są chronione.
+
+## Pozostałości i cache
+
+- Z dwóch niezarejestrowanych katalogów tile-bialystok-dojlidy-gorne-s25 jest chroniony. codex-game-triage126-s25 (483 346 342 B, exit=0, gałąź 50264e17dd84 niescalona) pozostał. Automatyczna kontrola odrzuciła rekurencyjne usunięcie ze względu na politykę środowiska. W podkatalogu codex-game-triage126-s25 obok raportu lidera są kopie HANDOVER.md, STATUS.md i scripts/cli-jobs/start-job.ps1 różniących się od gałęzi. SHA-256 kopii zgodne z oryginałami. Lider powinien ocenić różnice przed decyzją o usunięciu.
+- git worktree prune bez zmian. uv cache prune bez zbędnych wpisów. W 24 zakończonych katalogach poza wykluczeniami i listą merge-skip brak __pycache__ i .pytest_cache. W skanowanych artefaktach brak cli-try*.log powyżej 50 MB. Nie uruchamiano Unity ani testów gry.
+- Do decyzji lidera po potwierdzeniu odbioru i kopii zapasowych pozostają publikacja-13-s26 (21,135 GB) i codex-kafle-przebudowa12-s25 (13,502 GB). Bez zmian.
+
+## Wolne miejsce po kontroli
+
+Potwierdzony odzysk 0 GB. Różnice uwzględniają równoległą pracę. Jednostka GB = 10^9 B.
+
+| Dysk | Przed | Po | Zmiana |
+|---|---:|---:|---:|
+| C | 57,172 | 57,162 | -0,010 |
+| D | 51,624 | 51,624 | 0,000 |
+| E | 57,692 | 57,692 | 0,000 |
