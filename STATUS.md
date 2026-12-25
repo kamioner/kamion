@@ -9992,3 +9992,5 @@ codex-integ-gra-s25 — generacja Truck Win64 OK. Następnie $ pwsh scripts/test
 codex-integ-gra-s25 — EditMode Win64 exit 1. Następnie $ pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
 
 codex-integ-gra-s25 — PlayMode Win64 exit 1. Następnie $ pwsh scripts/build-windows.ps1
+
+codex-integ-gra-s25 — generator odświeżył długości 5 tras, --check OK. Następnie $ pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
