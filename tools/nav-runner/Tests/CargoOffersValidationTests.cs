@@ -18,6 +18,21 @@ namespace NavRunner.Tests
 
         static string Root => Path.GetFullPath(Path.Combine(Application.dataPath, "..", ".."));
 
+        [Fact]
+        public void RouteAssetsHaveUnityGuids()
+        {
+            string folder = Path.Combine(Application.dataPath, "_Project", "UI", "Resources", "CabDisplay", "Nav");
+            var paths = Directory.GetFiles(folder, "*_route.bytes.meta");
+            Assert.NotEmpty(paths);
+            var ids = new HashSet<Guid>();
+            foreach (var path in paths)
+            {
+                string line = File.ReadLines(path).Single(l => l.StartsWith("guid: ", StringComparison.Ordinal));
+                Assert.True(Guid.TryParseExact(line.Substring(6), "N", out var guid) && guid != Guid.Empty, path);
+                Assert.True(ids.Add(guid), "Duplicate GUID in " + path);
+            }
+        }
+
         internal static NavTripsData LoadCatalog()
         {
             string path = Path.Combine(Root, "game", "Assets", "_Project", "Gameplay", "Resources", "Nav", "cargo_trips.authored.json");
