@@ -126,4 +126,4 @@ Ostatni wiersz jest najważniejszy. Jeśli nie wyjdzie, nie rozszerzamy mapy, ty
 - Samej gry w ruchu, dźwięku, płynności i przejazdu skróconym kursem.
 - Miejsca startu, prawdziwych punktów orientacyjnych i numerów ramp.
 - Czy 15 minut wystarcza nowej osobie na klawiaturze.
-- Czy druga połowa plików rozgrywki, ta do której coś się odwołuje, naprawdę działają w grze. Nie sprawdzano tego w playerze.
+- Czy druga połowa plików rozgrywki, ta do której coś się odwołuje, naprawdę działa w grze. Nie sprawdzano tego w playerze.
