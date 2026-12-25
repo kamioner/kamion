@@ -40,6 +40,7 @@ namespace Game.UI
         InputBindingsStore m_Store;
         PadKeyboardFeel m_Feel;
         Action m_Save, m_TuningChanged;
+        const string SaveError = "Uwaga! Nie zapisano zmian na dysku.";
         Transform m_Owner;
         Font m_Font;
         UiViewport m_View;
@@ -267,6 +268,7 @@ namespace Game.UI
             m_Store.Tuning.SpeedLimitScale = d.SpeedLimitScale;
             m_Status = m_GamepadPage ? "Przywrócono domyślne ustawienia pada." : "Przywrócono domyślne ustawienia klawiatury.";
             m_TuningChanged?.Invoke();   // also saves the overrides
+            if (m_Actions.LastSaveFailed) m_Status = SaveError;
             BuildContent();
         }
 
@@ -365,7 +367,8 @@ namespace Game.UI
                 m_Op = null; m_OpAction = null; m_OpIndex = -1;
                 if (changed) m_Save?.Invoke();   // saved even when the screen is closing
                 if (m_Closing) return;
-                if (changed)
+                if (changed && m_Actions.LastSaveFailed) m_Status = SaveError;
+                else if (changed)
                 {
                     string path = action.bindings[index].effectivePath;
                     string other = DrivingActions.FindConflict(action.actionMap, path, action, index);
@@ -414,6 +417,8 @@ namespace Game.UI
         {
             m_Store.Tuning.Clamp(PadUserTuning.From(m_Feel));
             m_TuningChanged?.Invoke();
+            if (m_Actions.LastSaveFailed) m_Status = SaveError;
+            else if (m_Status == SaveError) m_Status = "";
             foreach (var r in m_Refresh) r();
         }
 

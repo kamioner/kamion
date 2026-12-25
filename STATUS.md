@@ -9919,3 +9919,6 @@ Następnie $ dotnet test tools/controls-runner/Tests -c Release
 
 codex-integ-gra-s25 — pad 02-limit-przy-starcie-jazdy.
 Następnie $ dotnet test tools/controls-runner/Tests -c Release
+
+codex-integ-gra-s25 — pad 03-blad-zapisu-przypisan.
+Następnie $ dotnet test tools/controls-runner/Tests -c Release
