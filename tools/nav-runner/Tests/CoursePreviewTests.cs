@@ -112,6 +112,25 @@ namespace NavRunner.Tests
         }
 
         [Fact]
+        public void RegularJobsShareTheMeasuredRouteButTakeoversDoNot()
+        {
+            var career = JsonSerializer.Deserialize<CareerCatalog>(File.ReadAllText(Path.Combine(Nav, "career.authored.json")), Json);
+            var saved = JsonSerializer.Deserialize<CoursePreviewData>(File.ReadAllText(Path.Combine(Nav, "course_previews.json")), Json);
+            var catalog = CargoOffersValidationTests.LoadCatalog();
+            career.Extend(catalog);
+            var anchors = CargoOffersValidationTests.LoadAnchors();
+            foreach (var offer in career.regularOffers)
+            {
+                var preview = saved.Find(career.PreviewId(offer.id));
+                Assert.NotNull(preview);
+                var actual = Plan(catalog.Find(offer.id), anchors);
+                Assert.Equal(actual.Text, preview.Text);
+                Assert.Equal(actual.route, preview.route);
+            }
+            foreach (var takeover in career.takeovers) Assert.Equal(takeover.id, career.PreviewId(takeover.id));
+        }
+
+        [Fact]
         public void FirstCourseIsAnAcceptedJobWithAMeasuredStart()
         {
             using var first = JsonDocument.Parse(File.ReadAllText(Path.Combine(Nav, "first_course.authored.json")));

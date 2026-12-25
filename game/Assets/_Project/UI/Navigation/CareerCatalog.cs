@@ -78,6 +78,14 @@ namespace Game.UI.Navigation
             return null;
         }
 
+        // Regular offers keep the whole route. A takeover needs its own, shorter preview.
+        public string PreviewId(string id)
+        {
+            foreach (var offer in regularOffers ?? Array.Empty<RegularOffer>())
+                if (offer != null && offer.id == id) return offer.basedOn;
+            return id;
+        }
+
         public void Extend(NavTripsData catalog)
         {
             var added = new List<NavTripData>(catalog.trips);

@@ -183,7 +183,7 @@ namespace Game.UI.Skins
             var tiles = station?.Job(id)?.tiles;
             return CourseCard.Job(label, tiles?.Length > 0 ? Station.Place(tiles[0]) : station?.Region,
                 offer.Value.Destination, offer.Value.Freight, offer.Value.Client, offer.Value.Amount,
-                PlaceCatalog.Previews.Find(id)?.Text);
+                PlaceCatalog.Preview(id)?.Text);
         }
 
         void Detail(VisualElement view, int index)
@@ -197,7 +197,7 @@ namespace Game.UI.Skins
             view.Q<Label>("road").text = card.Road;
             view.Q<Label>("road-caption").style.display = view.Q<Label>("road").style.display =
                 card.Road.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
-            ShowRoute(view, PlaceCatalog.Previews.Find(model.Ids[index]));
+            ShowRoute(view, PlaceCatalog.Preview(model.Ids[index]));
             view.Q<Button>("confirm").text = model.ReadOffer?.Invoke(model.Ids[index]) != null ? "Jadę" : "Wyznacz trasę";
             var termsLabel = view.Q<Label>("terms");
             termsLabel.style.display = card.Client.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;

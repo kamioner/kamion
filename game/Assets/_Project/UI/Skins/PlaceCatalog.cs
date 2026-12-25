@@ -14,6 +14,9 @@ namespace Game.UI.Skins
         /// <summary>Length, time and map line of the jobs.</summary>
         public static CoursePreviewData Previews => previews ??= Read<CoursePreviewData>("Nav/course_previews") ?? new CoursePreviewData();
 
+        public static CoursePreview Preview(string id) =>
+            Previews.Find(id) ?? Previews.Find(Navigation.CareerCatalog.LoadDefault().PreviewId(id));
+
         static T Read<T>(string path) where T : class
         {
             var file = Resources.Load<TextAsset>(path);
