@@ -48,6 +48,7 @@ namespace Game.UI.Settings
             Application.platform == RuntimePlatform.LinuxPlayer;
 
         static bool s_TierFromArgument;
+        static bool s_FpsFromArgument;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetStatics()
@@ -57,6 +58,7 @@ namespace Game.UI.Settings
             s_DisplayApplied = false;
             s_LoadedFrom = PcSettingsLoadReport.Origin.Defaults;
             s_TierFromArgument = false;
+            s_FpsFromArgument = false;
         }
 
         /// <summary>Called once by GameBootstrap after its own tier / fps choice. A launch argument (<c>-tier</c>, <c>-fps</c>)
@@ -66,6 +68,7 @@ namespace Game.UI.Settings
             var s = Current;
             bool desktop = IsDesktopPlayer;
             s_TierFromArgument = tierFromArgument;
+            s_FpsFromArgument = fpsFromArgument;
             bool fromFile = s_LoadedFrom == PcSettingsLoadReport.Origin.File || s_LoadedFrom == PcSettingsLoadReport.Origin.Backup;
             // Once per process: the Boot scene is loaded again when the player returns to the menu (no window flicker).
             if (desktop && !s_DisplayApplied && StartupDisplayPolicy.ShouldApply(fromFile, System.Environment.GetCommandLineArgs())) ApplyDisplay(s.display);
@@ -82,18 +85,26 @@ namespace Game.UI.Settings
         static bool ShouldApplyTierOnCommit(bool forced, string previous, string pending) =>
             !forced || previous != pending;
 
+        static bool ShouldApplyPacingOnCommit(bool forced, PcSettingsData previous, PcSettingsData pending) =>
+            !forced || previous.vsync != pending.vsync || previous.fpsCap != pending.fpsCap;
+
         /// <summary>Saves the settings and applies options other than the display mode.</summary>
         public static void Commit(PcSettingsData s)
         {
             s = s.Clone().Sanitize();
+            bool applyPacing = ShouldApplyPacingOnCommit(s_FpsFromArgument, Current, s);
             bool applyTier = ShouldApplyTierOnCommit(s_TierFromArgument, Current.graphicsTier, s.graphicsTier);
             SaveOnly(s);
             s_Current = s;
             bool desktop = IsDesktopPlayer;
             if (desktop)
             {
-                ApplyFramePacing(s);
                 if (applyTier) ApplyTier(s.graphicsTier, startup: false);
+                if (applyPacing)
+                {
+                    s_FpsFromArgument = false;
+                    ApplyFramePacing(s);
+                }
             }
             else if (Application.isEditor)
             {
@@ -120,6 +131,7 @@ namespace Game.UI.Settings
         /// <summary>Start-menu quick buttons changed the frame cap (QualityTiers.SetTargetFrameRate switches vsync off).</summary>
         public static void NoteFrameRateChanged(int fps)
         {
+            s_FpsFromArgument = false;
             FramePacing.FromRuntime(0, fps, Current.fpsCap, out bool vsync, out int cap);
             if (Current.vsync == vsync && Current.fpsCap == cap) return;
             var s = Current.Clone(); s.vsync = vsync; s.fpsCap = cap;

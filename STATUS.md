@@ -9928,3 +9928,6 @@ Następnie $ dotnet test tools/controls-runner/Tests -c Release
 
 codex-integ-gra-s25 — pad 05-rozgladanie-klawiatura.
 Następnie $ dotnet test tools/controls-runner/Tests -c Release
+
+codex-integ-gra-s25 — pad 06-fps-po-zmianie-dzwieku.
+Następnie $ dotnet test tools/controls-runner/Tests -c Release
