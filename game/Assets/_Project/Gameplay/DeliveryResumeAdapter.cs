@@ -110,7 +110,7 @@ namespace Game.Gameplay
             if (!binding.Valid) throw new InvalidDataException("Brak danych zestawu lub stawki.");
             if (!Offers.TryConfirm(definition, truck.Trailer.GetEntityId().ToString(), preset)) return false;
             terms = binding;
-            Save(ws, region, 0, true);
+            if (!Save(ws, region, 0, true)) throw new InvalidDataException("Brak punktu startu.");
             return true;
         }
 
@@ -132,20 +132,20 @@ namespace Game.Gameplay
             return true;
         }
 
-        public void Save(WorldStreamer ws, string region, int leg, bool force)
+        public bool Save(WorldStreamer ws, string region, int leg, bool force)
         {
             var flow = Offers.Active;
-            if (flow == null) return;
+            if (flow == null) return false;
             if (!InRegion(ws, region))
             {
                 var pos = truck.transform.position;
                 int tile = ws.Graph.TileAt(ws.AnchorX + pos.x, ws.AnchorY + pos.z);
-                if (tile < 0 || ws.Policy.IsUnavailable(tile)) return;
+                if (tile < 0 || ws.Policy.IsUnavailable(tile)) return false;
                 region = ws.Graph.Tiles[tile].id;
                 leg = -1; // GPS has not switched yet.
             }
             if (!force && savedStage == flow.Current && savedRegion == region &&
-                terms.offRoute == (leg < 0) && (leg < 0 || terms.leg == leg) && Time.unscaledTime < nextSave) return;
+                terms.offRoute == (leg < 0) && (leg < 0 || terms.leg == leg) && Time.unscaledTime < nextSave) return false;
             if (truck.Trailer == null || truck.Data?.name != terms.tractor ||
                 truck.Trailer.Data?.name != terms.trailer || truck.Trailer.GetEntityId().ToString() != Offers.TrailerId)
                 throw new InvalidDataException("Nie można zapisać zestawu.");
@@ -165,6 +165,7 @@ namespace Game.Gameplay
             savedStage = flow.Current;
             savedRegion = region;
             nextSave = Time.unscaledTime + 30f; // WORKING_VALUE periodic checkpoint on the same tile.
+            return true;
         }
     }
 }

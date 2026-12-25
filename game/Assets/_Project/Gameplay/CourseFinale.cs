@@ -124,7 +124,8 @@ namespace Game.Gameplay
                         paid.FuelLitres = (paid.FuelLitres ?? 0) + bought.Litres;
                     }
                 paid.Balance = fuel.NetBalance(ledger);
-                paid.Saved = DeliveryReceipt.Find(ledger, receipt.DeliveryId).State == DeliveryReceipt.Status.Paid;
+                var saved = DeliveryReceipt.Find(ledger, receipt.DeliveryId);
+                paid.Saved = saved.State == DeliveryReceipt.Status.Paid && saved.Payment == paid.Payment;
                 var progress = navigation.Progress(ledger);
                 if (progress == null || done == null) return;
                 var better = progress.RegularOffer(done.companyId);
@@ -134,7 +135,12 @@ namespace Game.Gameplay
                 paid.ClientOffer = PayoutCard.Title(better?.label);
                 paid.ClientOfferPay = better?.AgreedPln;
             }
-            catch (Exception ex) { Debug.LogWarning("[CAREER] payout: " + ex.Message); }
+            catch (Exception ex)
+            {
+                if (!paid.Saved)
+                    navigation.SaveError("Nie odczytano rozliczenia", ex, () => Show(profile, receipt, done, paid.Course));
+                else Debug.LogWarning("[CAREER] payout: " + ex.Message);
+            }
         }
 
         // The position is not known in the first frames after loading.

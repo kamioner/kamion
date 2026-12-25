@@ -25,12 +25,29 @@ namespace Game.UI.Driving
         GameObject first;
         float timeScale;
         bool paused, audioPaused;
+        Action back;
+        bool saveChoice;
+
+        // A failed load or settlement needs an explicit decision. Escape must never discard progress.
+        void Back()
+        {
+            if (!saveChoice || back != null) Close(back);
+        }
+
+        public static void OpenSave(string title, string note, string action, Action retry, Action menu, Action later)
+        {
+            if (s_Open != null || UiFocus.HasModal) return;
+            s_Open = new GameObject("Zapis kursu").AddComponent<DockChoicePanel>();
+            s_Open.saveChoice = true;
+            s_Open.back = later;
+            s_Open.Build(retry, menu, title, action, note);
+        }
 
         /// <summary>Esc / pad Start: closes the panel. False when it is not open.</summary>
         public static bool HandleBack()
         {
             if (s_Open == null) return false;
-            s_Open.Close(null);
+            s_Open.Back();
             return true;
         }
 
@@ -42,7 +59,8 @@ namespace Game.UI.Driving
             s_Open.Build(retry, handOver);
         }
 
-        void Build(Action retry, Action handOver)
+        void Build(Action retry, Action handOver, string title = DockTexts.Title,
+            string action = DockTexts.Retry, string note = DockTexts.RetryNote)
         {
             var canvas = gameObject.AddComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
@@ -55,17 +73,20 @@ namespace Game.UI.Driving
             view = new UiViewport(canvas);
             view.Refresh();
 
-            float h = Pad + 48f + 24f + Item(retry) + Item(handOver) + ButtonH + Pad;
+            bool showBack = !saveChoice || back != null;
+            float h = Pad + 48f + 24f + Item(retry) + Item(handOver) + (showBack ? ButtonH : 0f) + Pad;
             var panel = Box("Panel", view.SafeArea, UiPalette.Panel);
             panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(0.5f, 0.5f);
             panel.sizeDelta = new Vector2(W, h);
             float y = Pad;
-            Label(panel, DockTexts.Title, UiFonts.Strong, 34, UiPalette.Ink, y, 48f, TextAnchor.MiddleLeft);
+            Label(panel, title, UiFonts.Strong, 34, UiPalette.Ink, y, 48f, TextAnchor.MiddleLeft);
             y += 48f + 24f;
             var rows = new List<Selectable[]>();
-            if (retry != null) rows.Add(new Selectable[] { Choice(panel, DockTexts.Retry, DockTexts.RetryNote, ref y, retry) });
-            if (handOver != null) rows.Add(new Selectable[] { Choice(panel, DockTexts.HandOver, DockTexts.HandOverNote, ref y, handOver) });
-            rows.Add(new Selectable[] { Choice(panel, DockTexts.Back, null, ref y, null) });
+            if (retry != null) rows.Add(new Selectable[] { Choice(panel, action, note, ref y, retry) });
+            if (handOver != null) rows.Add(new Selectable[] { Choice(panel,
+                saveChoice ? "Wróć do menu" : DockTexts.HandOver,
+                saveChoice ? "Ostatnie zmiany mogą przepaść." : DockTexts.HandOverNote, ref y, handOver) });
+            if (showBack) rows.Add(new Selectable[] { Choice(panel, saveChoice ? "Jedź dalej i ponów za chwilę" : DockTexts.Back, null, ref y, back) });
             UiFocus.EnsureEventSystem();
             UiFocus.ApplyGrid(new List<List<Selectable[]>> { rows });
             first = rows[0][0].gameObject;
@@ -120,7 +141,7 @@ namespace Game.UI.Driving
             var button = rt.gameObject.AddComponent<Button>();
             button.targetGraphic = rt.GetComponent<Image>();
             button.onClick.AddListener(() => Close(then));
-            UiFocus.Decorate(button, () => Close(null));
+            UiFocus.Decorate(button, Back);
             var label = Label(rt, text, UiFonts.Strong, 26, UiPalette.Ink, 0f, ButtonH, TextAnchor.MiddleCenter);
             label.rectTransform.offsetMin = new Vector2(0f, label.rectTransform.offsetMin.y);
             label.rectTransform.offsetMax = new Vector2(0f, label.rectTransform.offsetMax.y);

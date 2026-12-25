@@ -67,7 +67,7 @@ namespace Game.UI.Skins
         public string CompanyLine => (string.IsNullOrWhiteSpace(Company) ? "Firma" : Company) +
             (Balance.HasValue ? "   ·   Saldo " + Money(Balance.Value) : "");
 
-        public string SaveLine => Saved ? "Zapisano" : "Nie udało się potwierdzić zapisu";
+        public string SaveLine => !Saved ? "Nie potwierdzono zapisu" : JustPaid ? "Zapisano" : "Wypłata w historii";
 
         /// <summary>Why the next delivery for this client matters. "" when nothing is waiting there.</summary>
         public string Goal
