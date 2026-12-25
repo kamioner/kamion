@@ -167,11 +167,13 @@ namespace TruckSim.Audio
                 Voice v = null;
                 for (int i = 0; i < _voices.Length && v == null; i++)
                     if (_voices[i].Cell < 0) v = _voices[i];
-                if (v == null) // pool exhausted: steal the quietest voice
+                if (v == null) // Reuse only outgoing voices. New requests still have zero gain.
                 {
                     for (int i = 0; i < _voices.Length; i++)
-                        if (_voices[i] != reference && (v == null || _voices[i].Gain < v.Gain)) v = _voices[i];
-                    v.Src.Stop();
+                        if (_voices[i] != reference && _voices[i].Target == 0f &&
+                            (v == null || _voices[i].Gain < v.Gain)) v = _voices[i];
+                    // At most four requests and at least four slots. Only the last can need the reference.
+                    if (v == null) v = reference;
                 }
                 StartVoice(v, _reqCell[r], _reqWeight[r], reference);
             }
@@ -201,6 +203,13 @@ namespace TruckSim.Audio
 
         void StartVoice(Voice v, int cell, float weight, Voice reference)
         {
+            float phase = 0f;
+            if (reference != null && reference.Cell >= 0)
+            {
+                float refPos = reference.Src.timeSamples / _spc[reference.Cell];
+                phase = refPos - Mathf.Floor(refPos);
+            }
+            if (v.Cell >= 0) v.Src.Stop();
             var clip = _bank.clips[cell];
             v.Cell = cell;
             v.Gain = 0f;
@@ -208,12 +217,6 @@ namespace TruckSim.Audio
             v.Src.clip = clip;
             v.Src.volume = 0f;
             v.Src.Play();
-            float phase = 0f;
-            if (reference != null && reference.Cell >= 0)
-            {
-                float refPos = reference.Src.timeSamples / _spc[reference.Cell];
-                phase = refPos - Mathf.Floor(refPos);
-            }
             int cycles = _bank.clipCycles[cell];
             int k = (int)(NextRandom() % (uint)cycles); // random whole cycle decorrelates noise/irregularity
             int pos = (int)((k + phase) * _spc[cell]);

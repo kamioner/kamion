@@ -39,6 +39,7 @@ namespace Game.World.Streaming
         public static WorldStreamer Active { get; private set; }
 
         public Transform vehicle;
+        public Transform trailer;
         public Rigidbody vehicleBody;
         public StreamingSettings settings = new StreamingSettings();
         [Tooltip("Content tier of the tile scenes: \"Low\" (Low + Medium) or \"High\" (RegionScenes)")]
@@ -895,6 +896,14 @@ namespace Game.World.Streaming
                 if (t >= 0) { pin = t; safe = true; }
             }
             Policy.SetPinned(pin);
+            // The recovery pose follows the cab. The trailer keeps its own
+            // ground even when left on its landing gear several tiles back.
+            Policy.TrailerTile = -1;
+            if (trailer != null)
+            {
+                Vector3 p = trailer.position;
+                Policy.TrailerTile = Graph.TileAt(m_Wx + p.x, m_Wy + p.z);
+            }
             if (pin != m_LoggedPin)
             {
                 m_LoggedPin = pin;
@@ -1715,6 +1724,20 @@ namespace Game.World.Streaming
             CancelResume();
             int tile = Graph.IndexOf(point.regionId);
             if (tile < 0 || Policy.IsUnavailable(tile)) return false;
+            // An uncoupled trailer can be several tiles away. The intervening
+            // straight line is not part of the rig and does not need ground.
+            if (!Graph.Contains(tile, point.trailer.east, point.trailer.north))
+            {
+                int parked = Graph.TileAt(point.trailer.east, point.trailer.north);
+                if (parked < 0 || Policy.IsUnavailable(parked)) return false;
+                if (System.Array.IndexOf(Graph.Neighbors[tile], parked) < 0)
+                {
+                    bool both = PrepareSeparatedMember(tile, point.tractor)
+                              & PrepareSeparatedMember(parked, point.trailer);
+                    if (both) CancelResume();
+                    return both;
+                }
+            }
             Policy.ResumeTiles[tile] = true;
             bool ready = FrameOf(tile) != null;
             foreach (int i in Graph.Neighbors[tile])
@@ -1734,10 +1757,34 @@ namespace Game.World.Streaming
                 double distance = Graph.SegmentDistanceTo(i, point.tractor.east, point.tractor.north,
                     point.trailer.east, point.trailer.north);
                 if (distance > settings.marginM) continue;
+                // A remote spawn plus four corner tiles cannot fit in four slots.
+                // Keep both facing seams. The diagonal has no shared edge with this
+                // tile and can wait for normal streaming if the rig is clear of it.
+                var side = Graph.SideOf(tile, i);
+                const double rigClearanceM = 30; // WORKING_VALUE: clearance for rig overhang
+                if ((side == TileSide.NE || side == TileSide.SE || side == TileSide.SW || side == TileSide.NW) &&
+                    distance > rigClearanceM && Policy.Current >= 0 &&
+                    Graph.DistanceTo(Policy.Current, point.tractor.east, point.tractor.north) > settings.marginM &&
+                    Graph.Contains(tile, point.tractor.east, point.tractor.north) &&
+                    Graph.Contains(tile, point.trailer.east, point.trailer.north)) continue;
                 Policy.ResumeTiles[i] = true;
                 ready &= FrameOf(i) != null;
             }
             if (ready) CancelResume();
+            return ready;
+        }
+
+        bool PrepareSeparatedMember(int tile, DriveCheckpoint.Member member)
+        {
+            Policy.ResumeTiles[tile] = true;
+            bool ready = FrameOf(tile) != null;
+            foreach (int i in Graph.Neighbors[tile])
+            {
+                if (Policy.IsUnavailable(i) ||
+                    Graph.DistanceTo(i, member.east, member.north) > settings.marginM) continue;
+                Policy.ResumeTiles[i] = true;
+                ready &= FrameOf(i) != null;
+            }
             return ready;
         }
 

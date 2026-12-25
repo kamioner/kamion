@@ -18,6 +18,27 @@ namespace PhysicsRunner.Tests
                 amt.Update(0.01, inp, v, w, e, 18000, 0, m.WheelRadiusRef);
         }
 
+        // WORKING_VALUE: sampled velocities and number of 10 ms ticks.
+        [Theory]
+        [InlineData(GearSelector.Reverse, 3.0)]
+        [InlineData(GearSelector.Drive, -3.0)]
+        public void RefusedFromNeutral_DoesNotEngageWhileBrakingToRest(GearSelector target, double speed)
+        {
+            var m = NewModel();
+            var n = new DriverInput { Selector = GearSelector.Neutral, Brake = 1 };
+            var request = new DriverInput { Selector = target, Brake = 1 };
+            Step(m.Amt, m.Engine, m, n, speed);
+            Step(m.Amt, m.Engine, m, request, speed);
+            Assert.Equal(0, m.Amt.Gear);
+            for (int i = 99; i >= 0; --i)
+                Step(m.Amt, m.Engine, m, request, speed * i / 100);
+            Assert.Equal(0, m.Amt.Gear);
+
+            Step(m.Amt, m.Engine, m, n, 0);
+            Step(m.Amt, m.Engine, m, request, 0);
+            Assert.Equal(target == GearSelector.Reverse ? -1 : 1, System.Math.Sign(m.Amt.Gear));
+        }
+
         [Fact]
         public void NeutralThenDrive_WhileRollingForward_ReengagesARoadGear()
         {

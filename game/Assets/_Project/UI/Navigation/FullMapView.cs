@@ -632,7 +632,7 @@ namespace Game.UI.Navigation
                 else if (st == PlanStatus.NoPath) sub = NavText.NoPath;
                 else if (st == PlanStatus.StartOffRoad) sub = NavText.StartOffRoad;
                 else if (st == PlanStatus.AlreadyThere) sub = NavText.AlreadyThere;
-                pl = NavText.PlanRoute; m_PrimaryAction = PlanRoute;
+                if (m_Nav.Trip?.Failed != true) { pl = NavText.PlanRoute; m_PrimaryAction = PlanRoute; }
                 sl = NavText.ClearPin; m_SecondaryAction = ClearRoute;
             }
             bool activeCargoRoute = !string.IsNullOrEmpty(m_Nav.ActiveCargoId) && m_Nav.RestoreCargoRoute != null &&

@@ -263,13 +263,13 @@ public sealed class AbandonSaveReviewTests : IDisposable
     {
         var sub = Sub("trunc2");
         var first = Ledger(sub).Accept("a", 3m);
-        Ledger(sub).Accept("b", 0m); // .bak = stan sprzed tego zapisu (tylko "a")
+        var second = Ledger(sub).Accept("b", 0m);
         File.WriteAllBytes(LedgerPath(sub), File.ReadAllBytes(LedgerPath(sub))[..30]);
-        var snap = Ledger(sub).Read(); // recovery z .bak: ostatni trwały stan = tylko "a"
+        var snap = Ledger(sub).Read();
         Assert.Equal(3m, snap.Balance);
-        Assert.Equal(first, Assert.Single(snap.Deliveries).Id);
+        Assert.Collection(snap.Deliveries, a => Assert.Equal(first, a.Id), b => Assert.Equal(second, b.Id));
         Assert.Equal(2, VersionOf(LedgerPath(sub))); // primary znowu ważne po recovery
-        Assert.Equal(first, Assert.Single(Ledger(sub).Read().Deliveries).Id);
+        Assert.Collection(Ledger(sub).Read().Deliveries, a => Assert.Equal(first, a.Id), b => Assert.Equal(second, b.Id));
     }
 
     [Fact]

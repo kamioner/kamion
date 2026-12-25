@@ -88,6 +88,16 @@ namespace Game.Vehicle.Physics
         GearSelector _rejectedSelector;
         const double SelectorEngageSpeed = 1.0;
 
+        /// <summary>Filter one button edge before the cab latches a direction for the HUD, cameras and driveline.</summary>
+        public static GearSelector CabSelector(GearSelector current, GearSelector requested, double speed)
+        {
+            // The AMT can re-engage a road gear after an accidental N while rolling forward.
+            if (current == GearSelector.Neutral && requested == GearSelector.Drive
+                && speed >= -SelectorEngageSpeed && !double.IsInfinity(speed))
+                return requested;
+            return DirectionRequest.Evaluate(current, requested, true, speed, SelectorEngageSpeed).Command ?? current;
+        }
+
         public AmtController(GearboxDefinition def, double finalDrive)
         {
             def.Validate();
@@ -190,10 +200,9 @@ namespace Game.Vehicle.Physics
                         Gear = 0; State = AmtState.Idle; ClutchCommand = 0; _lastSelector = input.Selector;
                         _selectorRejectHold = false;
                     }
-                    else if ((_lastSelector == GearSelector.Drive && input.Selector == GearSelector.Reverse)
-                        || (_lastSelector == GearSelector.Reverse && input.Selector == GearSelector.Drive))
+                    else
                     {
-                        // Opposite direction at speed: keep the current gear and remember the refusal (B-512).
+                        // Keep every refused request latched out, including requests from Neutral (B-512).
                         _selectorRejectHold = true;
                         _rejectedSelector = input.Selector;
                     }

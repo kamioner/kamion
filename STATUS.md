@@ -9851,3 +9851,158 @@ Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\cod
 
 codex-podlasie-produkty90-s25 — 0 kopii, 0 GB, blokada czyszczenia Library na D, 77 testów GIS OK. Raport artifacts/codex-podlasie-produkty90-s25/WYNIKI.md.
 Następny krok po scaleniu: pwsh -File artifacts/codex-podlasie-produkty90-s25/audit.ps1 recheck
+
+codex-integ-gra-s25 — kontrola 37 diffów na 8a1de44f6f. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-integ-gra-s25
+
+codex-integ-gra-s25 — Unity 198 dwukrotnie, generacja UNVERIFIED.
+Następnie $ git apply --check C:/Users/matma/Documents/Claude/kamion/artifacts/fala-s26/g-zapis/01-migracja-wyplat.diff
+
+codex-integ-gra-s25 — zapis 01-migracja-wyplat.
+Następnie $ dotnet test tools/loop-runner/Tests -c Release
+
+codex-integ-gra-s25 — zapis 02-kopia-przyjecia.
+Następnie $ dotnet test tools/loop-runner/Tests -c Release
+
+codex-integ-gra-s25 — zapis 03-przerwany-start.
+Następnie $ dotnet test tools/loop-runner/Tests -c Release
+
+codex-integ-gra-s25 — zapis 04-ponowienie-kursu.
+Następnie $ dotnet test tools/loop-runner/Tests -c Release
+
+codex-integ-gra-s25 — kurs 01-powrot-po-wyplacie.
+Następnie $ dotnet test tools/loop-runner/Tests -c Release
+
+codex-integ-gra-s25 — kurs 02-ponowienie-gps.
+Następnie $ dotnet test tools/loop-runner/Tests -c Release
+
+codex-integ-gra-s25 — kurs 03-porzucenie-blokada.
+Następnie $ dotnet test tools/loop-runner/Tests -c Release
+
+codex-integ-gra-s25 — kurs 04-ponowienie-przyjecia.
+Następnie $ dotnet test tools/loop-runner/Tests -c Release
+
+codex-integ-gra-s25 — gps 01-wznowienie.
+Następnie $ dotnet test tools/nav-runner/Tests -c Release
+
+codex-integ-gra-s25 — gps 02-krotki-szew.
+Następnie $ dotnet test tools/nav-runner/Tests -c Release
+
+codex-integ-gra-s25 — gps 03-brak-grafu.
+Następnie $ dotnet test tools/nav-runner/Tests -c Release
+
+codex-integ-gra-s25 — gps 04-zmiana-celu.
+Następnie $ dotnet test tools/nav-runner/Tests -c Release
+
+codex-integ-gra-s25 — gps 05-komunikat-start.
+Następnie $ dotnet test tools/nav-runner/Tests -c Release
+
+codex-integ-gra-s25 — gps 06-nowa-trasa.
+Następnie $ dotnet test tools/nav-runner/Tests -c Release
+
+codex-integ-gra-s25 — gps 07-obcy-kafel.
+Następnie $ dotnet test tools/nav-runner/Tests -c Release
+
+codex-integ-gra-s25 — zapis 02 sprawdzenie obu ID po odzyskaniu.
+Następnie $ dotnet test tools/loop-runner/Tests -c Release
+
+codex-integ-gra-s25 — streaming 01-wznowienie-przy-narozniku.
+Następnie $ dotnet test tools/spawn-runner/Tests -c Release
+
+codex-integ-gra-s25 — streaming 02-wznowienie-odleglej-naczepy.
+Następnie $ dotnet test tools/spawn-runner/Tests -c Release
+
+codex-integ-gra-s25 — streaming 03-grunt-pod-naczepa.
+Następnie $ dotnet test tools/spawn-runner/Tests -c Release
+
+codex-integ-gra-s25 — pad 01-gaz-po-powrocie.
+Następnie $ dotnet test tools/controls-runner/Tests -c Release
+
+codex-integ-gra-s25 — pad 02-limit-przy-starcie-jazdy.
+Następnie $ dotnet test tools/controls-runner/Tests -c Release
+
+codex-integ-gra-s25 — pad 03-blad-zapisu-przypisan.
+Następnie $ dotnet test tools/controls-runner/Tests -c Release
+
+codex-integ-gra-s25 — pad 04-zmiana-karty-przypisan.
+Następnie $ dotnet test tools/controls-runner/Tests -c Release
+
+codex-integ-gra-s25 — pad 05-rozgladanie-klawiatura.
+Następnie $ dotnet test tools/controls-runner/Tests -c Release
+
+codex-integ-gra-s25 — pad 06-fps-po-zmianie-dzwieku.
+Następnie $ dotnet test tools/controls-runner/Tests -c Release
+
+codex-integ-gra-s25 — hud 01-powrot-minimapy.
+Następnie $ dotnet test tools/hud-runner/Tests -c Release
+
+codex-integ-gra-s25 — odrzucono hud 02-zmiana-celu jako duplikat GPS 04.
+Następnie $ git apply --check C:/Users/matma/Documents/Claude/kamion/artifacts/fala-s26/g-hud/03-klik-poza-droga.diff
+
+codex-integ-gra-s25 — hud 03 anulowanie dopiero w AcceptPin.
+Następnie $ dotnet test tools/hud-runner/Tests
+
+codex-integ-gra-s25 — hud 04-kierunek-naczepy.
+Następnie $ dotnet test tools/hud-runner/Tests -c Release
+
+codex-integ-gra-s25 — kurs 02 wspólne ponowienie GPS 01 chroni błędy konstrukcji.
+Następnie $ dotnet test tools/nav-runner/Tests
+
+codex-integ-gra-s25 — fizyka 01-luz.
+Następnie $ dotnet test tools/physics-runner/Tests -c Release
+
+codex-integ-gra-s25 — fizyka 02-kierunek.
+Następnie $ dotnet test tools/physics-runner/Tests -c Release
+
+codex-integ-gra-s25 — fizyka 03-hamowanie.
+Następnie $ dotnet test tools/physics-runner/Tests -c Release
+
+codex-integ-gra-s25 — fizyka 04-odpinanie.
+Następnie $ dotnet test tools/physics-runner/Tests -c Release
+
+codex-integ-gra-s25 — odrzucono fizyka 03, regresja ciśnień golden 35,7% i 35,0%.
+Następnie $ dotnet test tools/physics-runner/Tests -c Release
+
+codex-integ-gra-s25 — dzwiek 01-warstwy-silnika.
+Następnie $ dotnet test tools/loop-runner/Tests -c Release
+
+codex-integ-gra-s25 — dzwiek 02-pauza-mapy.
+Następnie $ dotnet test tools/loop-runner/Tests -c Release
+
+codex-integ-gra-s25 — dzwiek 03-gwizd-turbo.
+Następnie $ dotnet test tools/loop-runner/Tests -c Release
+
+codex-integ-gra-s25 — rozmiar 01-bufory-instancji.
+Następnie $ dotnet test tools/sky-tile-runner/Tests -c Release
+
+codex-integ-gra-s25 — rozmiar 02-materialy-ultra.
+Następnie $ dotnet test tools/sky-tile-runner/Tests -c Release
+
+codex-integ-gra-s25 — fizyka 482, 170 scenariuszy bez różnic, GIS 77, zgodność kopii profilu testowego #13.
+Następnie $ pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-integ-gra-s25
+
+codex-integ-gra-s25 — raport WYNIKI.md, 35 zmian, 992 testy, Unity 198 UNVERIFIED.
+Następnie $ pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-integ-gra-s25
+
+codex-integ-gra-s25 — scalono main bez konfliktów na polecenie lidera. Następnie $ pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-integ-gra-s25
+
+codex-integ-gra-s25 — generacja Trailer Win64 OK. Następnie $ Unity.exe -executeMethod Game.Editor.Setup.TruckAssetBuilder.BuildBatch
+
+codex-integ-gra-s25 — generacja Truck Win64 OK. Następnie $ pwsh scripts/test.ps1 -BuildTarget Win64
+
+codex-integ-gra-s25 — EditMode Win64 exit 1. Następnie $ pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+codex-integ-gra-s25 — PlayMode Win64 exit 1. Następnie $ pwsh scripts/build-windows.ps1
+
+codex-integ-gra-s25 — generator odświeżył długości 5 tras, --check OK. Następnie $ pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+codex-integ-gra-s25 — DrivingLab High before clear i overcast. Następnie $ pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Pc -BuildTarget Win64
+
+codex-integ-gra-s25 — DrivingLab High after clear i overcast. Następnie $ pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+codex-integ-gra-s25 — EditMode po synchronizacji exit 0. Następnie $ pwsh scripts/build-windows.ps1
+
+codex-integ-gra-s25 — player Win64 exit 0. Następnie $ pwsh scripts/build-windows.ps1 -SkipBuild -Run -Scene DrivingLab -Autopilot straight080
+
+codex-integ-gra-s25 — DrivingLab straight080 exit 0. Następnie $ Get-Content artifacts/Check.cs
+
+codex-integ-gra-s25 — zakończono Win64, QA i test kopii #13, GIS 77/77. PlayMode 4 znane KTL, recenzje 429. Następnie $ Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-integ-gra-s25/WYNIKI.md'

@@ -45,6 +45,43 @@ namespace Game.Tests
             return id;
         }
 
+        [TestCase(false)]
+        [TestCase(true)]
+        public void SecondTripSurvivesPrimaryLedgerLoss(bool missing)
+        {
+            var store = Restart();
+            var company = store.Create("Firma");
+            var first = company.Ledger.Accept("job", 100m);
+            Assert.AreEqual(DeliveryLedger.Result.Paid, company.Ledger.ConfirmUnload(first, 12m));
+            var offers = new OfferAcceptance(store, 0m);
+            offers.Begin("T");
+            Assert.IsTrue(offers.TryConfirm("job", "T", "Cargo24t"));
+            var id = offers.Active.DeliveryId;
+            var point = new DriveCheckpoint
+            {
+                version = DriveCheckpoint.CurrentVersion, regionId = "r", roadId = "job",
+                tripId = id.ToString("N"), nextRegionId = ""
+            };
+            var binding = new DeliveryRecovery.Binding
+            {
+                profile = company.Id.ToString("N"), tractor = "a", trailer = "b",
+                definition = "job", preset = "Cargo24t", grosz = 123
+            };
+            Assert.AreEqual(Result.Allowed, company.Recovery.AutoSave(point, offers.Active, binding));
+            string path = Path.Combine(company.DirectoryPath, "deliveries.bin");
+            if (missing) File.Delete(path);
+            else File.WriteAllBytes(path, new byte[1]);
+            var reopened = Restart().Active;
+            Assert.AreEqual(Result.Allowed,
+                reopened.Recovery.Inspect(reopened.Id, out _, out var flow, out var saved));
+            Assert.AreEqual(id, flow.DeliveryId);
+            Assert.AreEqual(123, saved.grosz);
+            Assert.AreEqual(112m, reopened.Balance);
+            Assert.AreEqual(DeliveryLedger.Result.Paid, reopened.Ledger.ConfirmUnload(id, 1.23m));
+            Assert.AreEqual(DeliveryLedger.Result.AlreadyPaid, Restart().Active.Ledger.ConfirmUnload(id, 1.23m));
+            Assert.AreEqual(113.23m, Restart().Active.Balance);
+        }
+
         static void Verify(CompanyProfile company, Guid trip, decimal balance)
         {
             Assert.AreEqual(balance, company.Balance);

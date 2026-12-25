@@ -140,6 +140,13 @@ namespace Game.Gameplay
             Save();
         }
 
+        // Drop the pre-switch ramps even if there were no samples while the window was inactive.
+        void OnApplicationFocus(bool focus)
+        {
+            Keys?.SampleBlocked(0f, default);
+            Pad?.SampleBlocked(0f, default);
+        }
+
         void OnDestroy()
         {
             if (ControlSettingsPanel.OpenInputBindings == (System.Action<Transform>)OpenBindings) ControlSettingsPanel.OpenInputBindings = null;

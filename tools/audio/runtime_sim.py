@@ -111,14 +111,15 @@ class LayerGrid:
                 v.target = cells.pop(v.cell, 0.0)
         for c, w in cells.items():  # cells that need a new voice
             free = next((v for v in self.voices if not v.active), None)
-            if free is None:  # steal the quietest voice (never the phase reference)
-                free = min((v for v in self.voices if v is not ref), key=lambda v: v.gain)
-            clip = self.clips[c]
-            free.clip, free.cell, free.gain, free.target = clip, c, 0.0, w
-            k = self._rand(clip.cycles)
+            if free is None:  # Reserve all requested cells even before their gain rises.
+                outgoing = (v for v in self.voices if v is not ref and v.target == 0.0)
+                free = min(outgoing, key=lambda v: v.gain, default=ref)
             phase = 0.0
             if ref is not None and ref.clip is not None:
                 phase = (ref.pos / ref.clip.spc) % 1.0
+            clip = self.clips[c]
+            free.clip, free.cell, free.gain, free.target = clip, c, 0.0, w
+            k = self._rand(clip.cycles)
             free.pos = (k + phase) * clip.spc
         for v in self.voices:
             if v.active:

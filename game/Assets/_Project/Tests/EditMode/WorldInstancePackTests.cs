@@ -8,6 +8,54 @@ namespace Game.Tests
     public class WorldInstancePackTests
     {
         [Test]
+        public void MatrixBatches_UseLocalRunsAndKeepSparseDrawsUntilFinalFlush()
+        {
+            var go = new GameObject("tile batches");
+            go.SetActive(false);
+            var set = ScriptableObject.CreateInstance<WorldInstanceSet>();
+            try
+            {
+                var renderer = go.AddComponent<WorldInstances>();
+                renderer.set = set;
+                // The prototype library can be shared. Only the runs belong to this tile.
+                set.prototypes = new[]
+                {
+                    new WorldInstanceSet.Prototype { name = "plate_A-4", count = 5000,
+                        lods = new Mesh[2], lodEndM = new float[2] },
+                    new WorldInstanceSet.Prototype { name = "sign_post", count = 1,
+                        lods = new Mesh[1], lodEndM = new float[1] }
+                };
+                set.runs = new[]
+                {
+                    new WorldInstanceSet.Run { prototype = 0, count = 1 },
+                    new WorldInstanceSet.Run { prototype = 1, start = 1, count = 1024 },
+                    new WorldInstanceSet.Run { prototype = 0, start = 1025, count = 2 }
+                };
+                const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.NonPublic |
+                    System.Reflection.BindingFlags.Instance;
+                var type = typeof(WorldInstances);
+                type.GetMethod("Allocate", flags).Invoke(renderer, null);
+                var batches = (Matrix4x4[][])type.GetField("m_Batch", flags).GetValue(renderer);
+                Assert.AreEqual(4, batches[0].Length);
+                Assert.AreEqual(4, batches[1].Length);
+                Assert.AreEqual(1023, batches[2].Length);
+                var append = type.GetMethod("Append", flags);
+                var matrices = new Matrix4x4[3];
+                for (int lod = 0; lod < 2; lod++)
+                    append.Invoke(renderer, new object[] { 0, lod, matrices, 0, 3, new Bounds() });
+                var pending = (int[])type.GetField("m_BatchCount", flags).GetValue(renderer);
+                Assert.AreEqual(3, pending[0]);
+                Assert.AreEqual(3, pending[1]);
+            }
+            finally
+            {
+                Object.DestroyImmediate(go);
+                Object.DestroyImmediate(set);
+            }
+        }
+
+
+        [Test]
         public void PrepareMatrices_SlicesAndFinishesBeforeFirstRenderAfterRebase()
         {
             var go = new GameObject("streamed instances");

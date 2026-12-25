@@ -201,6 +201,57 @@ namespace Game.Tests
             }
         }
 
+        [TestCase(true)]
+        [TestCase(false)]
+        public void MapPause_FreezesEngineAndAmbientDuckAndClipGap(bool moreClips)
+        {
+            bool paused = AudioListener.pause, gps = AudioMixLevels.GpsVoice;
+            float master = AudioMixLevels.Master, ui = AudioMixLevels.Ui, duck = AudioMixLevels.VoiceDuck01;
+            var bank = ScriptableObject.CreateInstance<NavVoiceBank>();
+            var clip = AudioClip.Create("map-gap", 4410, 1, 44100, false);
+            bank.blocks = new byte[] { 4 }; bank.indices = new byte[] { 1 }; bank.clips = new[] { clip };
+            var go = new GameObject("map-pause");
+            try
+            {
+                AudioListener.pause = false;
+                AudioMixLevels.Set(1f, AudioMixLevels.Engine, AudioMixLevels.Ambient, 1f);
+                AudioMixLevels.SetGpsVoice(true);
+                var p = NavVoicePlayer.Install(go, new NavVoiceAnnouncer(), bank);
+                var key = new VoiceClip(4, 1);
+                p.Enqueue(new[] { key, key }, moreClips ? 2 : 1);
+                p.Step(moreClips ? 0.02f : NavVoicePlayer.DuckAttackS);
+                p.Source.Stop(); // end of the first clip
+                p.Step(0.02f);
+                if (moreClips) Assert.AreSame(clip, p.Pending);
+                float before = AudioMixLevels.DuckGain;
+                AudioListener.pause = true;
+                for (int i = 0; i < 10; i++) p.Step(0.02f);
+                TestContext.WriteLine($"before={before} paused={AudioMixLevels.DuckGain} played={p.Played}");
+                Assert.AreEqual(before, AudioMixLevels.DuckGain);
+                Assert.AreEqual(1, p.Played);
+                if (moreClips) Assert.AreSame(clip, p.Pending);
+                AudioListener.pause = false;
+                p.Step(0.02f);
+                Assert.AreEqual(1, p.Played);
+                if (moreClips)
+                {
+                    p.Step(0.05f);
+                    Assert.AreEqual(2, p.Played);
+                }
+                else Assert.Greater(AudioMixLevels.DuckGain, before);
+            }
+            finally
+            {
+                Object.DestroyImmediate(go);
+                Object.DestroyImmediate(bank);
+                Object.DestroyImmediate(clip);
+                AudioListener.pause = paused;
+                AudioMixLevels.Set(master, AudioMixLevels.Engine, AudioMixLevels.Ambient, ui);
+                AudioMixLevels.SetGpsVoice(gps);
+                AudioMixLevels.SetVoiceDuck(duck);
+            }
+        }
+
         [Test]
         public void Duck_Rises_In_150ms_Falls_In_400ms_And_Is_Published_To_The_Mix()
         {

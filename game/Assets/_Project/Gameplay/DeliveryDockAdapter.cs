@@ -209,14 +209,16 @@ namespace Game.Gameplay
             }
             if (positioned && result == UnloadGate.Result.OutsideEnvelope && distance > dock.Length / 2)
             {
-                correction = NavText.BackToDock;
+                correction = ReverseCorrection(box.Yaw, dock.Yaw);
                 Phase = FirstCourseGuide.Dock.BackUp;
             }
             else Phase = setup ? FirstCourseGuide.Dock.Setup
                 : result == UnloadGate.Result.Moving ? FirstCourseGuide.Dock.Stop
                 : result == UnloadGate.Result.ParkingBrakeReleased ? FirstCourseGuide.Dock.Park
                 : FirstCourseGuide.Dock.Adjust;
-            correction = Instruction ?? correction;
+            // A stale coaching line must not ask the driver to back up facing the wrong way.
+            if (correction == NavText.ReverseTrailer) Phase = FirstCourseGuide.Dock.Adjust;
+            else correction = Instruction ?? correction;
             // No bearing or second distance while backing up. Keep the line until a displayed value changes.
             int metres = setup || correction == null ? (int)Math.Round(distance) : 0;
             if (hint != null && setup == lastSetup && metres == lastMetres && correction == lastCorrection) return;
@@ -225,6 +227,11 @@ namespace Game.Gameplay
             lastCorrection = correction;
             Present(false, NavText.DockHint(gateId, 0, metres, correction, setup));
         }
+
+        // A previous visit to the setup point does not guarantee the current trailer heading.
+        public static string ReverseCorrection(double trailerYaw, double dockYaw) =>
+            Math.Abs(Math.IEEERemainder(trailerYaw - dockYaw, 2 * Math.PI)) < Math.PI / 2
+                ? NavText.BackToDock : NavText.ReverseTrailer;
 
         // WORKING_VALUE: guidance only. The unload gate always uses the actual trailer envelope.
         public static bool AtReverseStart(Vector2 delta, float heading, float target) =>
