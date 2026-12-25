@@ -57,7 +57,7 @@ Zaraz po nich nr 4: jest tani i zamienia skalę 1:1 w umiejętność.
 Wszystkie czasy, odległości i kwoty to **WORKING_VALUE** do sprawdzenia w grze.
 
 ### Założenie: krótszy pierwszy kurs
-`etap2-powrot` ma 10,13 km. Na zrzutach czas jazdy przy wypłacie wynosi około 19 minut (przejazd sterownikiem testowym), czyli wypłata wypada po 15. minucie. Dlatego pierwszy kurs to **ostatnie ok. 4–5 km tej samej trasy**, z tą samą rampą. Start wypada w okolicy kafla `dw678-03`. Ta odległość jest oszacowana z punktów łączenia kafli, nie z przebiegu drogi.
+`etap2-powrot` ma 10,13 km. Na zrzutach czas jazdy przy wypłacie wynosi około 18 minut (słabo czytelny kadr, prawdopodobnie przejazd sterownikiem testowym), czyli wypłata wypada po 15. minucie. Dlatego pierwszy kurs to **ostatnie ok. 4–5 km tej samej trasy**, z tą samą rampą. Start wypada w okolicy kafla `dw678-03`. Ta odległość jest oszacowana z punktów łączenia kafli, nie z przebiegu drogi.
 
 Powód w świecie gry: zmiennik skończył swój czas pracy, a Ty przejmujesz załadowany zestaw. To także uczciwie tłumaczy, czemu naczepa jest już podpięta.
 
@@ -126,4 +126,4 @@ Ostatni wiersz jest najważniejszy. Jeśli nie wyjdzie, nie rozszerzamy mapy, ty
 - Samej gry w ruchu, dźwięku, płynności i przejazdu skróconym kursem.
 - Miejsca startu, prawdziwych punktów orientacyjnych i numerów ramp.
 - Czy 15 minut wystarcza nowej osobie na klawiaturze.
-- Czy pozostałe pliki rozgrywki, te 98 „używanych”, naprawdę działają w grze. Sprawdzono tylko, że coś się do nich odwołuje.
+- Czy druga połowa plików rozgrywki, ta do której coś się odwołuje, naprawdę działają w grze. Nie sprawdzano tego w playerze.
