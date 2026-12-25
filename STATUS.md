@@ -9864,3 +9864,5 @@ Dry-run 8312 SHA, 4215 zmian, 339 EXTRA, 30 BLOCK. Stop Unity PID 21312. Budżet
 Następnie: uv run --no-project python -B tests/scripts/test_publikuj_kafle.py
 12/12 syntetycznych. Kontrola integralności planu i archiwizacja przerwanego pliku tymczasowego. Zła kopia i cel zatrzymują zapis.
 Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-publikuj-bezpiecznie-s25/testy.txt
+Raport gotowy w artifacts/codex-publikuj-bezpiecznie-s25/WYNIKI.md w katalogu lidera. Wstrzymać publikację, 30 BLOCK i stop na Unity.
+Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-publikuj-bezpiecznie-s25/WYNIKI.md
