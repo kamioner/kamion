@@ -658,9 +658,9 @@ namespace Game.UI.Navigation
         void FinishReroute(NavTrip.Leg leg)
         {
             LastPlanMs = m_Work.WorkMs;
-            LastRerouteTime = Time.unscaledTime;
             RerouteCount++;
             LastStatus = m_Work.Status;
+            LastRerouteTime = LastStatus == PlanStatus.Ok ? Time.unscaledTime : -100f;
             if (leg != null)
             {
                 if (LastStatus == PlanStatus.AlreadyThere)

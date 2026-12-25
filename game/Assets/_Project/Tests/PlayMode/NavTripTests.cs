@@ -897,6 +897,44 @@ namespace Game.Tests
                 "access also applies when the truck starts on the delivery edge");
         }
 
+        [Test]
+        public void FailedLocalRerouteDoesNotAdvertiseANewRoute()
+        {
+            // WORKING_VALUE: synthetic tile coordinates in metres and heading in degrees.
+            var nav = New("FailedReroute").AddComponent<NavigationService>();
+            nav.regionId = A;
+            var first = Road(Vector2.zero, new Vector2(50, 0), new Vector2(100, 0));
+            first.NodeFlags = new byte[3];
+            first.BuildAdjacency();
+            nav.SetGraphForTest(first);
+            nav.SetPoseForTest(new Vector2(25, 0), 90, 0);
+            Assert.IsTrue(nav.SetPin(new Vector2(90, 0)));
+            var planner = new RoutePlanner(first);
+            Assert.AreEqual(PlanStatus.Ok, planner.Plan(nav.Position, 90, nav.PinOnRoad, nav.Path));
+            nav.SendMessage("Update");
+            int version = nav.Path.Version;
+            float lastSuccess = nav.LastRerouteTime;
+            var off = new Vector2(35, 90);
+            nav.SetPoseForTest(off, 90, 0);
+            nav.StepForTest(off, 90, 0, RouteTracker.RerouteHoldS);
+            nav.SendMessage("Update"); // enqueue the reroute
+            nav.SendMessage("Update"); // complete the small search
+            Assert.AreEqual(1, nav.RerouteCount);
+            Assert.AreEqual(PlanStatus.StartOffRoad, nav.LastStatus);
+            Assert.AreEqual(version, nav.Path.Version);
+            // Next retry would put the "New route" banner on screen despite an unchanged path.
+            nav.StepForTest(off, 90, 0, RouteTracker.RerouteHoldS);
+            Assert.IsFalse(nav.Guidance.OnRoute);
+            Assert.AreEqual(lastSuccess, nav.LastRerouteTime);
+            nav.SendMessage("Update");
+            nav.SendMessage("Update");
+            Assert.AreEqual(2, nav.RerouteCount);
+            Assert.IsFalse(nav.Guidance.OnRoute);
+            nav.SetPoseForTest(new Vector2(40, 0), 90, 0);
+            nav.SendMessage("Update");
+            Assert.IsTrue(nav.Guidance.OnRoute);
+        }
+
         [TestCase(true)]
         [TestCase(false)]
         public void CargoCannotUseDeliveryOnlyRoadOnEitherSideOfTheSeam(bool outgoing)

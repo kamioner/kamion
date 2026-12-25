@@ -9895,3 +9895,6 @@ Następnie $ dotnet test tools/nav-runner/Tests -c Release
 
 codex-integ-gra-s25 — gps 05-komunikat-start.
 Następnie $ dotnet test tools/nav-runner/Tests -c Release
+
+codex-integ-gra-s25 — gps 06-nowa-trasa.
+Następnie $ dotnet test tools/nav-runner/Tests -c Release
