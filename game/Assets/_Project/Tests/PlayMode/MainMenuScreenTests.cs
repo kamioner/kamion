@@ -5,6 +5,7 @@ using Game.UI.Skins;
 using Game.UI.Skins.MainMenu;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
@@ -56,6 +57,9 @@ namespace Game.Tests
                 yield return null; yield return null;
                 var root = Root();
                 Assert.AreEqual("action-continue", Focused(root).name);
+                var selection = EventSystem.current.currentSelectedGameObject;
+                Assert.IsNotNull(selection, "Enter must reach the focused button after Boot");
+                Assert.AreSame(root.panel, selection.GetComponent<PanelEventHandler>().panel);
                 foreach (var button in root.Q("page-home").Query<Button>().ToList())
                     if (button.resolvedStyle.display == DisplayStyle.Flex)
                         Assert.LessOrEqual(button.worldBound.yMax, root.Q(className: "foot").worldBound.yMin, id + " " + button.name);
