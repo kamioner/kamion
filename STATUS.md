@@ -9955,3 +9955,6 @@ Następnie $ dotnet test tools/physics-runner/Tests -c Release
 
 codex-integ-gra-s25 — fizyka 03-hamowanie.
 Następnie $ dotnet test tools/physics-runner/Tests -c Release
+
+codex-integ-gra-s25 — fizyka 04-odpinanie.
+Następnie $ dotnet test tools/physics-runner/Tests -c Release

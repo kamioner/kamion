@@ -1063,7 +1063,7 @@ namespace Game.Gameplay
             if (c.Coupled)
             {
                 if (c.Uncouple()) { Flash("Siodło otwarte, naczepa odpięta (hamulec naczepy zaciągnięty)"); m_Rig.SetCombination(false); }
-                else Flash("Najpierw opuść podpory naczepy.");
+                else Flash(c.CanReleaseAtSpeed ? "Najpierw opuść podpory naczepy." : "Zatrzymaj zestaw przed odpięciem naczepy.");
                 return;
             }
             c.CouplingArmed = !c.CouplingArmed;
