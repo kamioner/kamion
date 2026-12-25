@@ -9,7 +9,6 @@ using Game.UI;
 using Game.UI.Skins.MainMenu;
 using Game.World;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace Game.Gameplay
 {
@@ -162,8 +161,9 @@ namespace Game.Gameplay
             m_Options = options;
             m_Entries = entries;
             m_Regions = regions;
-            m_Session = new MainMenuSession(regions, options, id => LoadAfterFrame(RegionSceneForTier(id)),
-                () => LoadAfterFrame(DrivingLabLayout.SceneName));
+            m_Session = new MainMenuSession(regions, options,
+                id => GameLoader.Load(RegionSceneForTier(id), Game.UI.Skins.PlaceCatalog.Current.Place(id), id),
+                () => GameLoader.Load(DrivingLabLayout.SceneName, "Plac manewrowy"));
             // ADR 0277: a region start that found no free place for the combination came back here; say why, once.
             m_Notice = StartRequest.ConsumeStartFailure();
             if (!string.IsNullOrEmpty(m_Notice)) Debug.LogWarning("[START] start menu notice: start failed, no free place (ADR 0277)");
@@ -324,18 +324,6 @@ namespace Game.Gameplay
 #else
             Application.Quit();
 #endif
-        }
-
-        // Loading blocks the game for a while. Two frames let the menu show "Wczytywanie…" first.
-        void LoadAfterFrame(string scene)
-        {
-            StartCoroutine(Load());
-            System.Collections.IEnumerator Load()
-            {
-                yield return null;
-                yield return null;
-                SceneManager.LoadScene(scene);
-            }
         }
 
         void OpenControlSettings()

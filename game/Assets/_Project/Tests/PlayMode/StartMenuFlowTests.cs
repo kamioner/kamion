@@ -281,18 +281,19 @@ namespace Game.Tests
             SceneManager.LoadScene("Boot", LoadSceneMode.Single);
             yield return null;
             LogAssert.Expect(LogType.Error, new Regex(@"^\[STARTUP\] failed stage=read"));
-            GameLoader.Load("World_no_such_place", "Test");
+            var model = UnityEngine.Object.FindAnyObjectByType<GameBootstrap>().MainMenu.Model;
+            model.Drive("no_such_place");
+            Assert.IsTrue(GameLoader.Loading, "the main menu uses the same loader as the creator menu");
             float limit = Time.realtimeSinceStartup + 30f;
             while (GameLoader.Loading && Time.realtimeSinceStartup < limit) yield return null;
             Assert.IsFalse(GameLoader.Loading);
             Assert.IsNull(UnityEngine.Object.FindAnyObjectByType<LoadingScreen>());
             Assert.IsFalse(Game.Core.StartupGate.Active);
             Assert.IsFalse(AudioListener.pause);
-            var menu = UnityEngine.Object.FindAnyObjectByType<GameBootstrap>()?.Menu;
+            var menu = UnityEngine.Object.FindAnyObjectByType<GameBootstrap>()?.MainMenu;
             Assert.IsNotNull(menu, "menu is back");
-            Text notice = null;
-            foreach (var t in menu.GetComponentsInChildren<Text>(true)) if (t.name == BootMenu.NoticeName) notice = t;
-            Assert.IsNotNull(notice);
+            var root = menu.GetComponent<UnityEngine.UIElements.UIDocument>().rootVisualElement;
+            var notice = UnityEngine.UIElements.UQueryExtensions.Q<UnityEngine.UIElements.Label>(root, "notice");
             Assert.AreEqual(LoadingTexts.NotInBuild, notice.text);
         }
 
