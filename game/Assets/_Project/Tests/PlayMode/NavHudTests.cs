@@ -21,6 +21,14 @@ namespace Game.Tests
     /// </summary>
     public class NavHudTests
     {
+        SimulationMode previousSimulation;
+
+        [SetUp]
+        public void RememberSimulation() => previousSimulation = Physics.simulationMode;
+
+        [TearDown]
+        public void RestoreSimulation() => Physics.simulationMode = previousSimulation;
+
         const string Region = "bialystok-industrial-c";
         static readonly Vector2 k_Kombatantow = new Vector2(-1.7f, -897.8f);
         static readonly Vector2 k_AndersaSE = new Vector2(-172f, -298f);

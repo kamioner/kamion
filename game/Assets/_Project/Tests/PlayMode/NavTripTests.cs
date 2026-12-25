@@ -75,6 +75,8 @@ namespace Game.Tests
         {
             const string path = "Assets/_Generated/World/dw678-06/World_dw678-06_High.unity";
             if (!System.IO.File.Exists(path)) Assert.Ignore("Requires imported DW678-06 High");
+            Assert.AreEqual(SimulationMode.FixedUpdate, Physics.simulationMode,
+                "Pickup uses VehicleBody.FixedUpdate. A preceding test left physics under manual control.");
             var scene = UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(path,
                 new UnityEngine.SceneManagement.LoadSceneParameters(UnityEngine.SceneManagement.LoadSceneMode.Additive));
             yield return scene;
