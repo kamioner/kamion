@@ -639,8 +639,14 @@ namespace Game.Tests
             // Removing an offer does not cancel the active trip. Clear it before cycling.
             Assert.AreEqual(offerId, nav.Trip.Id);
             var balance = profile.Ledger.Read().Balance;
-            nav.AbandonCargo();
+            // A reader may prohibit deletion of the marker after the journal has committed.
+            var marker = System.IO.Path.Combine(profile.DirectoryPath, "dispatch.active");
+            using (var reader = System.IO.File.OpenRead(marker))
+                nav.AbandonCargo();
             Assert.AreEqual(DeliveryFlow.Stage.Abandoned, ReadStage());
+            Assert.AreEqual(DeliveryFlow.Stage.Abandoned, flow.Current);
+            Assert.IsNull(follower.Offers.TrailerId);
+            Assert.IsNull(nav.ActiveCargoId);
             Assert.AreEqual(balance, profile.Ledger.Read().Balance);
             Assert.AreEqual(DeliveryFlow.Stage.Abandoned, follower.Offers.Active.Current);
             Assert.IsNull(nav.Trip);

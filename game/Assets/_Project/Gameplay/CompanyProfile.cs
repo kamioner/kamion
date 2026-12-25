@@ -149,8 +149,15 @@ namespace Game.Gameplay
                     return false;
                 result = profile.Ledger.Abandon(deliveryId);
                 if (result != DeliveryLedger.Result.Abandoned) return false;
+                // Abandon is durable. A stale marker is rechecked by EnsureCanChange
+                // and overwritten by TryDispatch. Cleanup must not strand the live manifest.
                 var marker = DispatchMarker(profile);
-                if (File.Exists(marker) && !HasPending(profile)) File.Delete(marker);
+                try
+                {
+                    if (File.Exists(marker) && !HasPending(profile)) File.Delete(marker);
+                }
+                catch (IOException) { }
+                catch (UnauthorizedAccessException) { }
                 return true;
             }
 

@@ -9874,3 +9874,6 @@ Następnie $ dotnet test tools/loop-runner/Tests -c Release
 
 codex-integ-gra-s25 — kurs 02-ponowienie-gps.
 Następnie $ dotnet test tools/loop-runner/Tests -c Release
+
+codex-integ-gra-s25 — kurs 03-porzucenie-blokada.
+Następnie $ dotnet test tools/loop-runner/Tests -c Release
