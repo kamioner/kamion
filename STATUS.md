@@ -9976,3 +9976,6 @@ Następnie $ dotnet test tools/sky-tile-runner/Tests -c Release
 
 codex-integ-gra-s25 — rozmiar 02-materialy-ultra.
 Następnie $ dotnet test tools/sky-tile-runner/Tests -c Release
+
+codex-integ-gra-s25 — fizyka 482, 170 scenariuszy bez różnic, GIS 77, zgodność kopii profilu testowego #13.
+Następnie $ pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-integ-gra-s25
