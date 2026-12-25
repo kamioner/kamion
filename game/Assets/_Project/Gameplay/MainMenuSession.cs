@@ -78,6 +78,7 @@ namespace Game.Gameplay
             {
                 Places = places,
                 FirstCourse = hasCourse ? Describe(course.label) : "",
+                RetryRead = changed,
                 Continue = () => Start(continueRegion),
                 Drive = Start,
                 StartNew = StartNew,
@@ -124,7 +125,11 @@ namespace Game.Gameplay
         {
             var save = new SavedGame { Company = company.DisplayName, Balance = company.Balance };
             string saved = null;
-            if (company.Recovery.Restore(out var point, out var flow) == Gate.Allowed)
+            var result = company.Recovery.Restore(out var point, out var flow);
+            if (result != Gate.Allowed && (result != Gate.Missing ||
+                DeliveryFiles.Exists(System.IO.Path.Combine(company.DirectoryPath, DeliveryRecovery.FileName))))
+                throw new System.IO.InvalidDataException("Stan kursu: " + result);
+            if (result == Gate.Allowed)
             {
                 saved = point.regionId;
                 save.Place = PlaceCatalog.Current.Place(saved);
