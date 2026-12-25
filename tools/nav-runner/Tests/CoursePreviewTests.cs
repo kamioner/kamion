@@ -56,7 +56,24 @@ namespace NavRunner.Tests
             return new CoursePreview
             {
                 id = job.id, lengthM = (int)Math.Round(path.Length), seconds = (int)Math.Round(NavEta.RemainingSeconds(path, 0f)),
-                route = Flat(Simplify(line, RouteToleranceM)), roads = roads.ToArray()
+                features = Features(path), route = Flat(Simplify(line, RouteToleranceM)), roads = roads.ToArray()
+            };
+        }
+
+        // GPS junctions before map simplification. An unmatched route needs a new, checked description.
+        static string Features(RoutePath path)
+        {
+            var turns = Enumerable.Range(0, path.ManCount);
+            var exits = turns.Where(i => path.ManType[i] == Maneuver.Roundabout).Select(i => path.ManExit[i]).ToArray();
+            return exits switch
+            {
+                [2] when turns.Count(i => path.ManType[i] == Maneuver.Left && path.ManTurn[i] <= -75 &&
+                    path.S[path.ManPoint[i]] < 600) == 2 => "Dwa skręty w lewo · rondo, 2. zjazd",
+                [1, 1] => "Dwa ronda · zawsze 1. zjazd",
+                [3, 3] => "Dwa ronda · zawsze 3. zjazd",
+                [3, 2, 2, 2, 2, 2, 1] => "7 rond · na ostatnim 1. zjazd",
+                [3, 2, 2, 2, 2, 2] => "6 rond · na pierwszym 3. zjazd",
+                _ => throw new InvalidDataException("Sprawdź manewry na trasie. Zjazdy: " + string.Join(", ", exits))
             };
         }
 
@@ -102,6 +119,9 @@ namespace NavRunner.Tests
             {
                 var actual = saved.Find(expected.id);
                 Assert.True(actual != null, expected.id + " missing: run with KAMION_WRITE_PREVIEWS=1");
+                Assert.Equal(expected.features, actual.features);
+                Assert.Equal(2, actual.features.Split(" · ").Length);
+                Assert.Contains(actual.features, actual.CardRoad);
                 Assert.InRange(actual.lengthM, expected.lengthM - 20, expected.lengthM + 20);
                 Assert.InRange(actual.seconds, expected.seconds - 10, expected.seconds + 10);
                 if (actual.id == "etap2-powrot") Assert.Equal("10,1 km, ok. 18 min", actual.Text);
@@ -125,6 +145,7 @@ namespace NavRunner.Tests
                 Assert.NotNull(preview);
                 var actual = Plan(catalog.Find(offer.id), anchors);
                 Assert.Equal(actual.Text, preview.Text);
+                Assert.Equal(actual.features, preview.features);
                 Assert.Equal(actual.route, preview.route);
             }
             foreach (var takeover in career.takeovers) Assert.Equal(takeover.id, career.PreviewId(takeover.id));

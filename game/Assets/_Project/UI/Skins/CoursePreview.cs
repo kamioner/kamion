@@ -27,6 +27,8 @@ namespace Game.UI.Skins
         public sealed class Line { public int[] xy = Array.Empty<int>(); }
 
         public string id;
+        public string features;
+        public string CardRoad => string.IsNullOrEmpty(features) ? Text : Text + "\n" + features;
         public int lengthM, seconds;
         public int[] route = Array.Empty<int>();
         /// <summary>Main roads around the route, only as a background.</summary>

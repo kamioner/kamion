@@ -183,7 +183,7 @@ namespace Game.UI.Skins
             var tiles = station?.Job(id)?.tiles;
             return CourseCard.Job(label, tiles?.Length > 0 ? Station.Place(tiles[0]) : station?.Region,
                 offer.Value.Destination, offer.Value.Freight, offer.Value.Client, offer.Value.Amount,
-                PlaceCatalog.Preview(id)?.Text);
+                PlaceCatalog.Preview(id)?.CardRoad);
         }
 
         void Detail(VisualElement view, int index)
