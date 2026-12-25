@@ -1,19 +1,29 @@
 # PLAN — jedna kolejka zadań
 
-Kolejność ustala producent. Stan: czeka / w toku / do odbioru / gotowe.
+Kolejność ustala producent. Stan: czeka / w toku / do odbioru / gotowe. Opis sceny po scenie: `docs/studio/rezyser.md` („Idealne pierwsze 15 minut”). Uzasadnienia i miary: `docs/studio/kolejka-propozycje.md`.
 
-## Teraz: pierwsza minuta i pierwszy kurs
+**Zasada:** najpierw nowy gracz dochodzi do wypłaty, potem chce wziąć drugi kurs, potem wraca następnego dnia. Dopiero wtedy powiększamy świat.
+
 | # | Zadanie | Dział | Stan |
 |---|---|---|---|
-| 1 | Prawdziwe menu główne zamiast ekranu „Jazda testowa” | interfejs | w toku, wzór ETS2 |
-| 2 | Zlecenie bez surowych nazw („ETAP2-POWROT”, „Dw678 06”, „Klient: brak danych”) | interfejs, kariera | w toku |
-| 3 | Nowa gra od razu wie, co robić: pierwszy kurs prowadzi za rękę | pierwsza-godzina | w toku |
-| 4 | Ok. 35 poprawek błędów gry (codex-integ-gra-s25) | silnik | do odbioru, testy Unity w toku |
-| 5 | Ruch uliczny na trasach kursów (D103) | swiat | w toku |
-| 6 | Po wypłacie widać firmę, pieniądze i powód do następnego kursu | kariera | w toku |
+| 1 | Ok. 35 poprawek błędów gry i automatyczna próba dwóch kursów | silnik | testy Unity w kolejce (codex-integ-gra-s25) |
+| 2 | Zlecenie bez nazw technicznych, mapa całej trasy z A i B | interfejs, kariera | w toku |
+| 3 | Menu główne: „Pierwszy kurs” albo „Kontynuuj” (wzór ETS2) | interfejs | w toku, potem zgoda właściciela |
+| 4 | Pierwszy kurs „Przejmij zestaw”: ostatnie 4–5 km `etap2-powrot`, 10–15 minut | kariera, swiat | czeka: miejsce startu |
+| 5 | Jedna podpowiedź naraz, klawisz zgodny z urządzeniem | pierwsza-godzina | w toku |
+| 6 | Czysty ekran jazdy: bez „Klaksonu”, GPS zwinięty na placu | interfejs | czeka |
+| 7 | Cofanie, którego można się nauczyć: obrys, „Spróbuj od nowa”, „Oddaj placowemu” | jazda, pierwsza-godzina | w toku |
+| 8 | Finał i wypłata na jednym ekranie z następnym kursem | kariera, interfejs | w toku |
+| 9 | Próba z pięcioma nowymi osobami | gracze, rezyser | czeka na 1–8 i właściciela |
+| 10 | Żywy kilometr: auta z naprzeciwka, najpierw na prostej | swiat, silnik | w toku |
+| 11 | Zakład i trzy punkty orientacyjne ze wskazówkami dyspozytora | swiat | czeka |
+| 12 | Ślad naczepy z góry po cofaniu | jazda | czeka |
+| 13 | Kurs z pamięci bez GPS za premię | kariera | czeka |
+| 14 | Palety, Jeżewo i stały klient | kariera, swiat | drogi w toku (codex-integ-kursy-s25) |
+| 15 | Inny dzień w pracy: deszcz, zmierzch, godzina | swiat, jazda | czeka |
 
-## W toku
-- Trzy następne kursy (codex-integ-kursy-s25), za wąskie miejsca (codex-integ-szerokosci-s25), generator (codex-integ-generator-s25, codex-szybszy-generator-s25), brama magazynu (codex-brama-magazynu-s25).
+## W tle
+Generator dróg i jego przyspieszenie, za wąskie miejsca dla TIR-a, brama magazynu. Mogą się dokończyć, ale nie wyprzedzają punktów 1–8.
 
-## Później
-Skarpy i urwane pasy w 27 kaflach, uproszczone Podlasie, kolejne kierunki.
+## Nie robimy, dopóki 1–9 nie są gotowe
+Etapy 3–6, uproszczone Podlasie, kolejne kierunki, nowe klasy reguł bez miejsca na ekranie, mandaty, głód, zatrudnianie kierowców.
