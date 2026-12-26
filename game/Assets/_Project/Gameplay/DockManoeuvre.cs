@@ -39,7 +39,7 @@ namespace Game.Gameplay
                 AngleDeg = r.AngleDeg;
                 Tries = tries;
                 HandedOver = handedOver;
-                Perfect = r.Perfect && !handedOver;
+                Perfect = tries > 0 && r.Perfect && !handedOver;
             }
         }
 
@@ -274,7 +274,9 @@ namespace Game.Gameplay
         {
             if (parked && !wasParked)
             {
-                Last = new Outcome(reading, tries.Current, tries.HandedOver);
+                // The checkpoint contains poses only. Zero means the previous attempts are unknown.
+                bool complete = delivery != null && navigation.AcceptedId == delivery.DeliveryId;
+                Last = new Outcome(reading, complete ? tries.Current : 0, tries.HandedOver);
                 var outcome = Last.Value;
                 result = outcome.HandedOver ? DockTexts.PlacedResult
                     : DockTexts.Result(outcome.OffsetM, outcome.AngleDeg, outcome.Tries, outcome.Perfect);

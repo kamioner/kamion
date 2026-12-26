@@ -28,6 +28,20 @@ namespace Game.Tests
             Assert.AreEqual("Naczepa w polu. 41 cm od osi, kąt 2°, próba 3.", DockTexts.Result(0.41, -2.1, 3, false));
         }
 
+        [Test]
+        public void RestoredPoseDoesNotProveAFirstTry()
+        {
+            var reading = DockReading.Measure(new DockEnvelope.Footprint(0, 0, 0, 4, 17),
+                new DockEnvelope.Footprint(0, 0, 0, 2.55, 13.6));
+            Assert.IsTrue(reading.Perfect);
+            var unknown = new DockManoeuvre.Outcome(reading, 0, false);
+            Assert.IsFalse(unknown.Perfect);
+            Assert.AreEqual("Naczepa w polu. 0 cm od osi, kąt 0°.",
+                DockTexts.Result(unknown.OffsetM, unknown.AngleDeg, unknown.Tries, unknown.Perfect));
+            Assert.IsTrue(new DockManoeuvre.Outcome(reading, 1, false).Perfect);
+            Assert.IsFalse(new DockManoeuvre.Outcome(reading, 1, true).Perfect);
+        }
+
         [TestCase(-1, DockAssistLevel.Full)]
         [TestCase(0, DockAssistLevel.Off)]
         [TestCase(1, DockAssistLevel.Outline)]
