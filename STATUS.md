@@ -9907,3 +9907,7 @@ Po sesji sprawdzić cache ponownie. Po scaleniu: pwsh -File artifacts/codex-podl
 ## codex-podlasie-produkty105-s25 — audyt
 11 kafli exit=0, wszystkie poza main. Dwa projekty z cache na D.
 Dalej: Get-Process Unity -ErrorAction SilentlyContinue
+
+### Runda 105 — wynik
+0 B zwolnionych. Pozostały chronione .meta i aktywny odbiór. Raport w artifacts/codex-podlasie-produkty105-s25/WYNIKI.md.
+Po scaleniu: pwsh -File C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-produkty105-s25\audit.ps1 recheck
