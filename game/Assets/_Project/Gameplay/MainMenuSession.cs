@@ -156,7 +156,7 @@ namespace Game.Gameplay
         {
             var save = new SavedGame { Company = company.DisplayName, Balance = company.Balance };
             string saved = null;
-            var result = company.Recovery.Restore(out var point, out var flow);
+            var result = company.Recovery.Restore(out var point, out var flow, out _, out var terms);
             if (result != Gate.Allowed && (result != Gate.Missing ||
                 DeliveryFiles.Exists(System.IO.Path.Combine(company.DirectoryPath, DeliveryRecovery.FileName))))
                 throw new System.IO.InvalidDataException("Stan kursu: " + result);
@@ -168,6 +168,10 @@ namespace Game.Gameplay
                 {
                     var job = DescribeDelivery(save, flow.DefinitionId);
                     continueRegion = StartPlace.Resume(saved, job?.tiles, InBuild, Startable);
+                    // On a detour the installed transit tile need not occur on the cargo route.
+                    // Load a start scene from the route. PrepareResume still uses the saved poses.
+                    if (continueRegion == null && terms?.offRoute == true && InBuild(saved) && job?.tiles != null)
+                        continueRegion = StartPlace.First(job.tiles, Startable);
                     if (continueRegion == null) save.Problem = NoPlace;
                     return save;
                 }

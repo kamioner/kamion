@@ -103,6 +103,34 @@ public sealed class CompanyMenuTests : IDisposable
         Assert.Equal(24600, saved.grosz);
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void DetourCanResumeFromAnInstalledTransitTile(bool installed)
+    {
+        const string detour = "bialystok-wygoda";
+        var id = CompanyFiles.Create(Root, "Pierwsza");
+        var profile = new CompanyProfile.Store().Active;
+        var job = profile.Ledger.Accept("etap2-powrot", 0);
+        var flow = new DeliveryFlow(job, "etap2-powrot");
+        flow.TryApply(job, 0, DeliveryFlow.Event.Coupled);
+        var terms = new DeliveryRecovery.Binding { profile = id.ToString("N"), tractor = "truck",
+            trailer = "box", definition = flow.DefinitionId, preset = "Cargo24t", grosz = 24600, offRoute = true };
+        Assert.Equal(SaveVersionGate.Result.Allowed, profile.Recovery.AutoSave(
+            new DriveCheckpoint { version = 1, regionId = detour, roadId = flow.DefinitionId,
+                tripId = job.ToString("N"), nextRegionId = "" }, flow, terms));
+        string scene = null;
+        var menu = new MainMenuSession(new[] {
+            new BootRegionChoice { Id = "dw678-06", Available = true },
+            new BootRegionChoice { Id = detour, NoStart = installed }
+        }, new StartMenuOptions(), region => scene = region, () => { }).Build(null, null, null, () => { });
+        Assert.Equal(installed, menu.Enabled(MenuCommand.Continue));
+        menu.Run(MenuCommand.Continue);
+        Assert.Equal(installed ? "dw678-06" : null, scene);
+        Assert.Equal(SaveVersionGate.Result.Allowed, profile.Recovery.Inspect(id, out var saved, out _, out _));
+        Assert.Equal(detour, saved.regionId);
+    }
+
     [Fact]
     public void BrokenActiveBalanceStillRequiresRetry()
     {
