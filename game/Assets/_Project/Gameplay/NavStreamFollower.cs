@@ -428,7 +428,7 @@ namespace Game.Gameplay
 
         void LateUpdate()
         {
-            if (Game.Core.StartupGate.Active) return;
+            if (Game.Core.StartupGate.Active || MainMenuScreen.Paused) return;
             float now = Time.unscaledTime;
             m_Save.Tick(now);
             string notice = m_Save.Notice(now);

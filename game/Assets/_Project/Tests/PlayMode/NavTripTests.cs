@@ -25,6 +25,37 @@ namespace Game.Tests
     public class NavTripTests
     {
         [Test]
+        public void PauseDefersAutomaticSaveRetryUntilResume()
+        {
+            var host = new GameObject("Deferred save");
+            var state = new Game.UI.Skins.MainMenu.PauseState(true, null, null, null, null);
+            var menu = Game.UI.Skins.MainMenu.MainMenuScreen.Create(
+                new Game.UI.Skins.MainMenu.MainMenuModel(pause: state));
+            try
+            {
+                var follower = host.AddComponent<NavStreamFollower>();
+                const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+                var status = typeof(NavStreamFollower).GetField("m_Save", flags).GetValue(follower);
+                int writes = 0;
+                System.Action retry = () => writes++;
+                status.GetType().GetMethod("Fail").Invoke(status,
+                    new object[] { "Kurs", new System.IO.IOException(), retry, true, null });
+                status.GetType().GetMethod("Later").Invoke(status, new object[] { Time.unscaledTime - 12f });
+                var tick = typeof(NavStreamFollower).GetMethod("LateUpdate", flags);
+                tick.Invoke(follower, null);
+                Assert.Zero(writes);
+                menu.ClosePause();
+                tick.Invoke(follower, null);
+                Assert.AreEqual(1, writes);
+            }
+            finally
+            {
+                menu.ClosePause();
+                Object.DestroyImmediate(host);
+            }
+        }
+
+        [Test]
         public void BothDisplaysYieldTheTurnToTheActiveInstruction()
         {
             var nav = New("Guidance").AddComponent<NavigationService>();
