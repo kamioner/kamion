@@ -9897,3 +9897,9 @@ Dalej sprawdzić cache SSD i ponowić audyt: pwsh -File artifacts/codex-podlasie
 ### codex-podlasie-produkty100-s25 — wynik
 0 B odzyskanych. Na D tylko .meta lub czynny odbiór PID 16488. Raport artifacts/codex-podlasie-produkty100-s25/WYNIKI.md w obu katalogach dowodów.
 Po sesji sprawdzić cache ponownie. Po scaleniu: pwsh -File artifacts/codex-podlasie-produkty100-s25/audit.ps1 recheck
+
+### codex-podlasie-produkty102-s25 — audyt
+11 zakończonych kafli, 0 scalonych. Kolejny krok «Import-Csv C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-produkty102-s25\cache.csv» i kontrola procesów.
+
+### codex-podlasie-produkty102-s25 — wynik
+0 B, tylko .meta lub czynna sesja studio-integ4. Raport artifacts/codex-podlasie-produkty102-s25/WYNIKI.md. Po scaleniu uruchom pwsh -File C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-produkty102-s25\audit.ps1 recheck
