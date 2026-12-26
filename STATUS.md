@@ -9866,3 +9866,6 @@ Audyt przed sprzątaniem. 11 kafli exit=0, 0 scalonych. Bez przenosin.
 Następny krok: Get-CimInstance Win32_Process -Filter "Name='Unity.exe'" | Select-Object ProcessId
 Runda 93 zakończona. 77 testów GIS OK. 0 B zwolnionych, PID 8468 nadal używa projektu odbioru. Raport artifacts/codex-podlasie-produkty93-s25/WYNIKI.md.
 Po scaleniu: pwsh -File artifacts/codex-podlasie-produkty93-s25/audit.ps1 recheck
+
+## codex-podlasie-produkty95-s25 — audyt
+11 kafli exit=0, wszystkie niescalone względem 19fefcff60739293d8a2a566c121fb6435037c3f. Bez archiwizacji. Następnie sprawdź sesje i cache poleceniem `Get-CimInstance Win32_Process`.
