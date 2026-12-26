@@ -19,7 +19,7 @@ namespace Game.Controls
         public float MirrorSize, MirrorDrop, MirrorInset;
         /// <summary>ADR 0340 addendum: the class IV (wide-angle) glass of the mirror head has a picture (both sides).</summary>
         public bool MirrorWide;
-        public bool ReverseView;
+        public bool ReverseView, PinnedCamera;
         /// <summary>The "Panel" button (developer / lab page) is on screen (extended detail or developer diagnostics).</summary>
         public bool DevToggle;
         public bool DevPanelOpen, Telemetry, DevText;
@@ -39,7 +39,7 @@ namespace Game.Controls
             && MirrorRight == o.MirrorRight && MirrorAspect == o.MirrorAspect && MirrorSize == o.MirrorSize && MirrorDrop == o.MirrorDrop
             && MirrorInset == o.MirrorInset && ReverseView == o.ReverseView && DevToggle == o.DevToggle && DevPanelOpen == o.DevPanelOpen
             && Telemetry == o.Telemetry && DevText == o.DevText && Compact == o.Compact && ScreenWidth == o.ScreenWidth
-            && MirrorWide == o.MirrorWide && MirrorOuterLimits == o.MirrorOuterLimits;
+            && MirrorWide == o.MirrorWide && MirrorOuterLimits == o.MirrorOuterLimits && PinnedCamera == o.PinnedCamera;
     }
 
     /// <summary>Monitor HUD zones, content canvas units, origin bottom-left, y up.</summary>
@@ -171,8 +171,14 @@ namespace Game.Controls
             r.DevPanel = new Rect(dpx, dpy + 8f, DevPanelSize.x, DevPanelSize.y);
 
             // ---- top centre: reversing view
-            r.ShowReverseView = s.ReverseView;
-            r.ReverseView = new Rect(cx - ReverseSize.x * 0.5f, top - ReverseSize.y, ReverseSize.x, ReverseSize.y);
+            r.ShowReverseView = s.ReverseView || s.PinnedCamera;
+            // ScreenWidth includes the side bands on ultrawide monitors. Keep the 16:9
+            // picture inside its five-unit frame, with room for both lines below it.
+            float screen = Mathf.Max(s.ScreenWidth, w);
+            float room = (top - r.Telltales.yMax - 106f) * 16f / 9f;
+            float image = Mathf.Clamp(room, 0.30f * screen, 0.32f * screen);
+            Vector2 size = s.ReverseView ? new Vector2(image + 10f, image * 9f / 16f + 10f) : ReverseSize;
+            r.ReverseView = new Rect(cx - size.x * 0.5f, top - size.y, size.x, size.y);
 
             // ---- clear road view between the mirrors
             float clearW = Mathf.Max(Mathf.Max(ClearViewFraction * w, DevTextWidth), Mathf.Max(r.Telltales.width, r.ReverseView.width));
@@ -188,7 +194,7 @@ namespace Game.Controls
             if (s.Telemetry)
             {
                 float x0 = r.ShowMirrorLeft ? Mathf.Max(Margin, r.MirrorLeft.xMax + Gap) : Margin;
-                float limit = cx - ReverseSize.x * 0.5f - Gap;
+                float limit = r.ReverseView.xMin - Gap;
                 if (r.ShowMirrorLeft && limit - x0 < TelemetryWideEnough)
                 {
                     r.ShowMirrorLeft = false;
@@ -233,7 +239,8 @@ namespace Game.Controls
         static void SolveNav(in DesktopHudInput s, ref DesktopHudResult r)
         {
             r.ShowNav = false;
-            if (s.Telemetry) return;
+            // MiniMapView also hides the trip clocks when the GPS zone is absent.
+            if (s.Telemetry || s.ReverseView) return;
             float top = s.Height - Margin;
             float x1 = Mathf.Min(r.ClearView.xMin, r.Telltales.xMin) - Gap;
             if (r.ShowStrip) x1 = Mathf.Min(x1, r.Strip.xMin - Gap);
@@ -242,7 +249,7 @@ namespace Game.Controls
             float yTop = r.ShowMirrorLeft ? r.MirrorLeft.yMin - Gap : top;
             // While reversing, reserve the lower glass and its housing before sizing the map.
             // Keep the map stable while the camera textures become available.
-            if (s.ReverseView && r.ShowMirrorLeft && r.ShowMirrorRight)
+            if (s.PinnedCamera && r.ShowMirrorLeft && r.ShowMirrorRight)
             {
                 float belowHead = r.MirrorLeft.yMin - MirrorWideGap - r.MirrorLeft.width / MirrorWideAspect
                     - MirrorHeadClear - Gap;
@@ -270,7 +277,7 @@ namespace Game.Controls
             float band = s.ScreenWidth > w ? Mathf.Min((s.ScreenWidth - w) * 0.5f, MirrorOutboardMaxFraction * w) : 0f;
             r.MirrorOutboard = band;
             float outer = Margin - band;
-            float room = r.ClearView.xMin - Gap - outer;   // outer edge .. clear view, per side
+            float room = r.ClearView.xMin - (s.ReverseView ? MirrorHeadClear : Gap) - outer;
             Vector2 limits = s.MirrorOuterLimits ?? new Vector2(outer, outer);
             float outerLeft = Mathf.Max(outer, limits.x), outerRight = Mathf.Max(outer, limits.y);
             float roomLeft = room - (outerLeft - outer), roomRight = room - (outerRight - outer);
@@ -282,6 +289,10 @@ namespace Game.Controls
             bottom = AboveIfUnderColumn(bottom, r.ShowDevToggle, r.DevToggle, outer, room, w);
 
             float mh = Mathf.Min(size * h, top - bottom);
+            // Reserve the entire head even before the lower textures arrive, including
+            // at maximum drop. The glass must not jump as the camera warms up.
+            if (s.ReverseView)
+                mh = Mathf.Min(mh, (top - bottom - MirrorWideGap - MirrorHeadClear) / (1f + aspect / MirrorWideAspect));
             float mw = mh * aspect;
             float mirrorRoom = Mathf.Min(roomLeft, roomRight);
             if (mw > mirrorRoom) { mw = Mathf.Max(0f, mirrorRoom); mh = mw / aspect; }
@@ -289,6 +300,7 @@ namespace Game.Controls
 
             float xLeft = outerLeft + inset * Mathf.Max(0f, roomLeft - mw);
             float xRight = outerRight + inset * Mathf.Max(0f, roomRight - mw);
+            if (s.ReverseView) bottom += MirrorWideGap + mw / MirrorWideAspect + MirrorHeadClear;
             float yTop = top - drop * Mathf.Max(0f, top - bottom - mh);
             r.MirrorLeft = new Rect(xLeft, yTop - mh, mw, mh);
             r.MirrorRight = new Rect(w - xRight - mw, yTop - mh, mw, mh);

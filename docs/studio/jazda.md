@@ -122,3 +122,38 @@ Kompilator C# z bibliotekami Unity 6000.3.28f1 przyjął kod gry i zestaw PlayMo
 3. Obejrzeć całość, potem pominąć każde ujęcie osobno przez Enter, Esc, przyciski pada, Start i spust. Sprawdzić też drugi klawisz przy trzymanym pierwszym. Nie powinno się otworzyć menu ani przyjąć kolejnego kursu. Po zamknięciu karty sprawdzić kabinę, kamerę za zestawem, obrót, lusterka, HUD i dalszą jazdę.
 4. Zamknąć grę podczas każdego ujęcia. Po wznowieniu sprawdzić jeden wpis wypłaty, saldo z paliwem, pustą naczepę i możliwość przyjęcia następnego kursu. Wczytać też starszy zapis w połowie cofania.
 5. W Profilerze sprawdzić alokacje i koszt pomiaru na placu. Unity i generatora świata nie uruchamiano.
+
+## Fala 7 — instruktor cofania i ekran na wstecznym
+
+Na wstecznym pod kamerą pojawia się jedno polecenie. „Skręć w prawo” oznacza kierunek kierownicy. „Tył w polu, cofaj prosto” dotyczy tylnej części naczepy. Kiedy w polu mieszczą się wszystkie narożniki, głos przejmuje dotychczasowy komunikat o zatrzymaniu, postojowym i rozładunku. Podjazd do przodu dowolnej długości jest korektą. Licznik rośnie tylko po skutecznym „Spróbuj od nowa” po co najmniej 2 m cofania.
+
+- Instruktor czyta położenie obu członów, kąt kół i prędkość. Model toru z kamery przewiduje położenie środkowej osi naczepy po odkręceniu kierownicy. Na prostym dojeździe celem jest oś pola. Pod Wiaduktem tor omija zabudowę według własnego przejazdu próbnego z S25, próbkowanego co 2 m względem stanowiska. Ten sam tor obowiązuje na skróconym kursie do tej rampy.
+- Zmiana kierunku ma dwa progi i co najmniej 0,65 s na przeczytanie. Utrata wiarygodnego toru, przekroczenie 9 km/h, zbyt duże złamanie zestawu i trafienie w pole przerywają zwykłą wskazówkę od razu. Po utracie toru skręt wraca po 0,3 s stabilnych danych. Przy złamaniu od 54° instruktor proponuje podjazd, a po rozprostowaniu sprawdza tor przed powrotem do R. Progi to WORKING_VALUE.
+- Na monitorze obraz w R zajmuje 30–32% szerokości ekranu, także na monitorach panoramicznych. Znikają minimapa i zegary kursu. Po wyłączeniu R wracają, również przy kamerze włączonej na stałe. Obie pary lusterek mają własne miejsce. Ustawienia → Lusterka → Pomoc przy cofaniu → „+ liczby” włącza odległość, odchylenie i kąt. Dotychczasowe wartości 0, 1, 2 zachowane. Dawna pełna pomoc to teraz „instruktor”. Bez zmian w fizyce i formacie zapisu.
+
+### Próba kierowcy wykonującego wyłącznie polecenia
+
+`dotnet test tools/dock-runner/Tests -c Release`, test `ReverseCoachTests.FollowOnlyCues`. Starty ciągnika z katalogu obu kursów. W każdej serii 5 przesunięć w bok × 5 kierunków ciągnika × 3 kąty złamania × 2 prędkości. Wartości rozłożone równomiernie od minus do plus podanej granicy. Seria szersza ponownie obejmuje pozycję centralną.
+
+| Seria | Wiadukt, etap2-powrot | Prosty dojazd, etap2-tam | Razem |
+|---|---:|---:|---:|
+| Do 1 m, 5° ciągnika, 5° złamania | 150/150 | 150/150 | 300/300 (100%) |
+| Do 3 m, 15° ciągnika, 10° złamania | 105/150 | 91/150 | 196/300 (65,3%) |
+| Łącznie | 255/300 | 241/300 | **496/600 (82,7%)** |
+
+Kierowca reaguje po 0,3 s. Trzyma wskazany skręt do 40° albo prostuje koła z szybkością 30°/s. Jedzie 0,8 lub 1,2 m/s, krok 0,05 s, limit 180 s. „Podjedź” oznacza jazdę do przodu z prostowaniem kół. Po „Stop” z opóźnieniem reakcji wszystkie narożniki muszą przejść rzeczywisty warunek rozładunku `DockEnvelope.Fits` z zerową tolerancją. Każda cisza kończy przejazd bez zaliczenia. Tak zakończyły się 102 próby w szerszej serii, a 2 inne nie dały trafienia. W 37 przejazdach kierowca podjeżdżał do przodu.
+
+To symulacja kinematyczna `ReversePath` dla ciągnika 4×2 z naczepą 13,6 m. Pomija poślizg, kolizje, czas przełączenia biegu i drogę hamowania po reakcji. Na rzeczywistym placu trzeba sprawdzić odstęp od ścian i ogrodzenia. Instruktor nie wykrywa przeszkód.
+
+### Sprawdzone poza Unity
+
+- Kompilator C# z bibliotekami Unity 6000.3.28f1 przyjął kod gry i PlayMode. Test pętli instruktora po rozgrzaniu wykazał 0 B przy 10 000 odczytów.
+- Testy Release przeszły w zestawach dock 56, HUD 67, pierwszego kursu 41, pętli gry 160, sterowania 36 i ustawień 3. Obejmują stare księgi i zapisy bez paliwa. W nawigacji 280/281 w kopii ze wskaźnikami LFS. Test podpisów WAV przeszedł osobno z tej samej biblioteki testowej na lokalnych nagraniach projektu z identycznym manifestem. Raporty TRX są w `artifacts/studio/fala7/jazda/tests`, wyniki przejazdów w `drive.log`.
+- Test układu objął m.in. 1280×720, 1920×1080, 21:9 i 32:9, trzy skale HUD oraz skrajne ustawienia położenia lusterek. Kamera zachowuje proporcje 16:9.
+
+### Co obejrzeć w grze — UNVERIFIED
+
+1. Na „Przejmij zestaw” od wyznaczonego startu cofać powoli według napisów. Obejrzeć łuki przy bramie i budynku, zgodność kierunku kierownicy z napisem, brak drugiej instrukcji z rampy i przejście do zatrzymania. Powtórzyć na prostym dojeździe.
+2. Złamać zestaw, podjechać ponad 12 m, wrócić na R. Sprawdzić tę samą próbę, potem dwa świadome powroty do startu i dostępność placowego. Wczytać stary zapis w trakcie manewru.
+3. Na 720p, 1080p i ekranie panoramicznym sprawdzić czytelność najdłuższej wskazówki, wszystkie cztery szkła, tryb „+ liczby”, zniknięcie i powrót GPS oraz zegarów po zmianie biegu. Sprawdzić też kamerę włączoną na stałe.
+4. Uruchomić PlayMode, w tym `DockHelpTests`. W Profilerze sprawdzić alokacje całej klatki przy zmianach wskazówek. Próba z początkującymi i wygląd w ruchu czekają na odbiór producenta.

@@ -8,8 +8,8 @@ namespace Game.Gameplay
     /// </summary>
     public sealed class DockTries
     {
-        // WORKING_VALUE. A short pull forward is a normal correction. A long one starts the manoeuvre again.
-        public const double StartedM = 2, PullOutM = 12;
+        // WORKING_VALUE. Only an explicit return after backing up counts as a failed try.
+        public const double StartedM = 2;
         public const int HandOverAfter = 2;
         // Backing up by less than this keeps the return point fresh (rolling back, a short nudge).
         public const double KeepM = 0.3;
@@ -54,8 +54,7 @@ namespace Game.Gameplay
             else
             {
                 forward += metres;
-                if (Trying && forward >= PullOutM) EndTry();
-                else if (!Trying && forward >= KeepM) back = 0;
+                if (!Trying && forward >= KeepM) back = 0;
             }
             if (Frozen || !atStart || back > 0) return false;
             return taken = true;
@@ -71,7 +70,7 @@ namespace Game.Gameplay
         public void Returned()
         {
             if (!CanRetry) throw new InvalidOperationException();
-            if (Trying) EndTry();
+            if (Trying) Failed++;
             back = forward = 0;
         }
 
@@ -80,12 +79,6 @@ namespace Game.Gameplay
         {
             if (!CanHandOver) throw new InvalidOperationException();
             HandedOver = true;
-        }
-
-        void EndTry()
-        {
-            Failed++;
-            back = forward = 0;
         }
     }
 }

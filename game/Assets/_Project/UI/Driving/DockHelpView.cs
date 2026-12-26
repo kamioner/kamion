@@ -11,8 +11,6 @@ namespace Game.UI.Driving
     public static class DockTexts
     {
         public const string ToGo = "Jeszcze", Offset = "Od osi", Angle = "Kąt";
-        public const string InPlace = "W polu", TooDeep = "Za głęboko",
-            WrongWay = "Naczepa stoi przodem do rampy";
         public const string Title = "Cofanie do rampy", Retry = "Spróbuj od nowa", HandOver = "Oddaj placowemu", Back = "Wróć do jazdy";
         public const string RetryNote = "Zestaw wraca tam, gdzie zaczęło się cofanie. Kurs trwa dalej.";
         public const string HandOverNote = "Placowy ustawi naczepę. Dostawa się liczy, manewr nie dostaje oceny.";
@@ -41,13 +39,14 @@ namespace Game.UI.Driving
     public sealed class DockHelpView
     {
         public const float RowH = 40f, MessageH = 40f, Gap = 6f;
+        const float InstructionH = 56f;
         const int MaxTenths = 400;   // 40.0 m, further away the camera shows nothing useful
         const string FarText = "> 40 m";
 
         static string[] s_Metres, s_Left, s_Right, s_Degrees;
 
-        readonly RectTransform camera, row, message;
-        readonly Text[] captions = new Text[3], values = new Text[3];
+        readonly RectTransform camera, row, instruction, message;
+        readonly Text[] values = new Text[3];
         readonly Text state, line;
         readonly Image messageBack;
         readonly Vector3[] corners = new Vector3[4];
@@ -63,10 +62,16 @@ namespace Game.UI.Driving
             string[] names = { DockTexts.ToGo, DockTexts.Offset, DockTexts.Angle };
             for (int i = 0; i < 3; i++)
             {
-                captions[i] = Label(row, names[i], UiFonts.Default, 18, UiPalette.InkMuted, i / 3f, (i + 0.42f) / 3f, TextAnchor.MiddleRight);
+                Label(row, names[i], UiFonts.Default, 18, UiPalette.InkMuted, i / 3f, (i + 0.42f) / 3f, TextAnchor.MiddleRight);
                 values[i] = Label(row, "", UiFonts.Strong, 24, UiPalette.Ink, (i + 0.48f) / 3f, (i + 1f) / 3f, TextAnchor.MiddleLeft);
             }
-            state = Label(row, "", UiFonts.Strong, 22, UiPalette.Ink, 0f, 1f, TextAnchor.MiddleCenter);
+            instruction = Panel("DockInstruction", parent, out _);
+            state = Label(instruction, "", UiFonts.Strong, 32, UiPalette.Ink, 0f, 1f, TextAnchor.MiddleCenter);
+            state.horizontalOverflow = HorizontalWrapMode.Wrap;
+            state.verticalOverflow = VerticalWrapMode.Truncate;
+            state.resizeTextForBestFit = true;
+            state.resizeTextMinSize = 18;
+            state.resizeTextMaxSize = 32;
             message = Panel("DockMessage", parent, out messageBack);
             line = Label(message, "", UiFonts.Default, 20, UiPalette.Ink, 0f, 1f, TextAnchor.MiddleCenter);
             messageBack.raycastTarget = true;
@@ -97,6 +102,7 @@ namespace Game.UI.Driving
 
         public void Hide()
         {
+            Set(instruction, false);
             Set(row, false);
             Set(message, false);
         }
@@ -107,9 +113,12 @@ namespace Game.UI.Driving
             var r = camera.rect;
             var at = camera.anchoredPosition;   // bottom left corner, HUD layout convention
             float x = at.x;
-            Fit(row, new Vector2(x, at.y - RowH), new Vector2(r.width, RowH));
-            float below = camera.gameObject.activeInHierarchy ? at.y - (row.gameObject.activeSelf ? RowH + Gap : Gap) : at.y + r.height - Gap;
-            Fit(message, new Vector2(x, below - MessageH), new Vector2(r.width, MessageH));
+            float below = camera.gameObject.activeInHierarchy ? at.y : at.y + r.height;
+            Fit(instruction, new Vector2(x, below - InstructionH), new Vector2(r.width, InstructionH));
+            if (instruction.gameObject.activeSelf) below -= InstructionH;
+            Fit(row, new Vector2(x, below - RowH), new Vector2(r.width, RowH));
+            if (row.gameObject.activeSelf) below -= RowH;
+            Fit(message, new Vector2(x, below - Gap - MessageH), new Vector2(r.width, MessageH));
         }
 
         static void Fit(RectTransform rt, Vector2 bottomLeft, Vector2 size)
@@ -124,8 +133,6 @@ namespace Game.UI.Driving
         public void ShowReading(double toGoM, double rearOffsetM, double angleDeg)
         {
             Set(row, true);
-            Write(state, "");
-            Caption(true);
             int go = Tenths(toGoM), off = Tenths(System.Math.Abs(rearOffsetM));
             Write(values[0], toGoM * 10 > MaxTenths ? FarText : s_Metres[go]);
             // The camera looks back at the dock: its +X is on the left of the picture.
@@ -133,12 +140,11 @@ namespace Game.UI.Driving
             Write(values[2], s_Degrees[Mathf.Clamp((int)System.Math.Round(System.Math.Abs(angleDeg)), 0, 180)]);
         }
 
-        /// <summary>One sentence instead of the numbers. Pass constants.</summary>
-        public void ShowState(string text, bool good)
+        /// <summary>Only one instruction, even when the optional readings are enabled.</summary>
+        public void ShowInstruction(string text, bool good)
         {
-            Set(row, true);
-            Caption(false);
-            for (int i = 0; i < 3; i++) Write(values[i], "");
+            Set(instruction, text != null);
+            if (text == null) return;
             Write(state, text);
             var c = good ? UiPalette.TellGreen : UiPalette.Accent;
             if (state.color != c) state.color = c;
@@ -157,6 +163,7 @@ namespace Game.UI.Driving
         public float BottomFraction()
         {
             var last = message.gameObject.activeInHierarchy ? message : row.gameObject.activeInHierarchy ? row
+                : instruction.gameObject.activeInHierarchy ? instruction
                 : camera.gameObject.activeInHierarchy ? camera : null;
             if (last == null) return 0f;
             last.GetWorldCorners(corners);
@@ -167,11 +174,6 @@ namespace Game.UI.Driving
         }
 
         static int Tenths(double metres) => Mathf.Clamp((int)System.Math.Round(metres * 10), 0, MaxTenths);
-
-        void Caption(bool on)
-        {
-            for (int i = 0; i < 3; i++) if (captions[i].enabled != on) captions[i].enabled = on;
-        }
 
         static void Write(Text t, string value) { if (!ReferenceEquals(t.text, value)) t.text = value; }
         static void Set(RectTransform rt, bool on) { if (rt != null && rt.gameObject.activeSelf != on) rt.gameObject.SetActive(on); }

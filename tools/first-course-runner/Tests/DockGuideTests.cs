@@ -25,7 +25,9 @@ namespace FirstCourseRunner.Tests
             Assert.Equal(G.Step.None, guide.Tick(o, 0.1f));
             Assert.False(t.CanHandOver);
             t.Tick(-5, false, false);
-            t.Tick(DockTries.PullOutM, false, false);
+            t.Tick(15, false, false);
+            Assert.False(t.CanHandOver);
+            t.Returned();
             Assert.True(t.CanHandOver);
             t.GivenAway();
             o.Reverse = false;
@@ -60,7 +62,7 @@ namespace FirstCourseRunner.Tests
             for (int i = 0; i < 5; i++)
             {
                 t.Tick(-6, false, false);
-                t.Tick(DockTries.PullOutM - 1, false, false);
+                t.Tick(20, false, false);
             }
             Assert.Equal(0, t.Failed);
             for (int i = 0; i < 5; i++) t.Returned();
@@ -69,12 +71,15 @@ namespace FirstCourseRunner.Tests
         }
 
         [Fact]
-        public void LongPullOutCountsOnceAndLoadingDoesNotCarryTriesAcross()
+        public void LongPullOutIsACorrectionAndLoadingDoesNotCarryTriesAcross()
         {
             var t = new DockTries();
             t.UseGivenPlace();
             t.Tick(-5, false, false);
             for (int i = 0; i < 100; i++) t.Tick(1, false, false);
+            Assert.Equal(0, t.Failed);
+            Assert.True(t.CanRetry);
+            t.Returned();
             Assert.Equal(1, t.Failed);
             t.Reset();
             Assert.Equal(0, t.Failed);

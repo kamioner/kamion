@@ -143,7 +143,7 @@ namespace DockRunner.Tests
         }
 
         [Fact]
-        public void ShortPullForwardIsACorrectionLongOneEndsTheTry()
+        public void PullForwardNeverEndsTheTry()
         {
             var t = new DockTries();
             Drive(t, 1, true);
@@ -152,6 +152,9 @@ namespace DockRunner.Tests
             Drive(t, -4);
             Assert.Equal(0, t.Failed);
             Drive(t, 13);
+            Assert.Equal(0, t.Failed);
+            Assert.True(t.CanRetry);
+            t.Returned();
             Assert.Equal(1, t.Failed);
             Assert.True(t.Frozen);
         }
