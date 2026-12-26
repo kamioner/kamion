@@ -9886,3 +9886,5 @@ Następny krok — Get-CimInstance Win32_Process | Where-Object Name -Match 'Uni
 
 Runda 98 zakończona. 0 GB odzyskanych, tylko .meta lub aktywne Unity. Raport w artifacts/codex-podlasie-produkty98-s25/WYNIKI.md.
 Po scaleniu — pwsh -File artifacts/codex-podlasie-produkty98-s25/audit.ps1 recheck
+
+codex-podlasie-produkty99-s25 — 11 kafli exit=0, wszystkie niescalone. Następnie Get-Content artifacts/codex-podlasie-produkty99-s25/cache.txt i kontrola procesów na D:.
