@@ -47,6 +47,63 @@ namespace Game.UI.Navigation
     /// </summary>
     public static class NavDraw
     {
+        public const float TurnHeight = 108f, LanesHeight = 48f;
+        static readonly Color32 Quiet = new Color32(24, 31, 39, 255);
+        static readonly Color32 Light = new Color32(247, 248, 249, 255);
+
+        public static void RequestTurnGlyphs(DisplayCanvas d, float scale)
+        {
+            d.RequestGlyphs(NavText.Charset, 20f * scale);
+            d.RequestGlyphs(NavText.Charset, 20f * scale * 0.85f);
+            const string symbols = "0123456789,. kmzjad";
+            d.RequestGlyphs(symbols, 28f * scale);
+            d.RequestGlyphs(symbols, 34f * scale);
+            d.RequestGlyphs(symbols, 40f * scale);
+            d.RequestGlyphs(symbols, 48f * scale);
+        }
+
+        /// <summary>Shared by the minimap and dashboard. At least 300 design units wide before scaling.</summary>
+        public static void TurnBanner(DisplayCanvas d, TextBuffer b, NavigationService nav, in NavGuidance g,
+            float width, float scale, float lanes, in DisplayPalette.Nav pal)
+        {
+            var path = nav.Path;
+            int k = g.Next;
+            var type = path.ManType[k];
+            bool preview = g.Stage == TurnStage.Preview, execute = g.Stage == TurnStage.Execute;
+            bool exit = type == Maneuver.Roundabout && g.NextExit > 0;
+            var bg = preview ? Quiet : pal.Box;
+            var ink = preview ? Light : pal.BoxText;
+            float h = TurnHeight * scale, x = (preview ? 86f : 116f) * scale;
+            d.Rect(0f, 0f, width, h, bg);
+            if (execute) d.Rect(0f, 0f, h, h, ink);
+            ManeuverIcon(d, (preview ? 43f : 54f) * scale, h * 0.5f, (preview ? 64f : execute ? 94f : 86f) * scale,
+                type, path.ManTurn[k], execute ? bg : ink, execute ? ink : bg);
+
+            bool bigExit = execute && exit;
+            b.Clear();
+            if (bigExit) b.Append(g.NextExit).Append(". zjazd");
+            else AppendDistance(b, g.NextM);
+            float size = (preview ? 34f : execute && !exit ? 48f : 40f) * scale;
+            float room = width - x - 8f * scale;
+            if (d.Measure(b, size) > room) size = 28f * scale;
+            float used = d.Text(b, x, 51f * scale, size, ink);
+            if (!execute && g.Then >= 0 && room - used >= 50f * scale)
+                ManeuverIcon(d, width - 30f * scale, 34f * scale, 38f * scale,
+                    path.ManType[g.Then], path.ManTurn[g.Then], ink, bg);
+            if (exit)
+            {
+                b.Clear();
+                if (bigExit) AppendDistance(b, g.NextM);
+                else b.Append(g.NextExit).Append(". zjazd");
+                d.Text(b, x, 91f * scale, 28f * scale, ink);
+            }
+            else
+                FitText(d, b, nav.NameOf(path.ManName[k]), x, 89f * scale, 20f * scale, room, ink);
+            if (lanes > 0f)
+                LaneBar(d, nav.Graph, g.NextLaneSrc, g.NextLaneCount, g.NextLaneCls, g.NextLanesAllowed, g.NextLanesRec,
+                    0f, h, width, lanes, pal);
+        }
+
         /// <summary>Route ahead from (segment, distance) to the end: casing + fill, joints as discs, culled to the canvas.</summary>
         public static void Route(DisplayCanvas d, RoutePath p, int fromSeg, Vector2 fromPoint, in MapXf xf, float w, Color32 casing, Color32 fill,
             float viewW, float viewH)
@@ -279,8 +336,7 @@ namespace Game.UI.Navigation
 
         /// <summary>
         /// Lane bar under the manoeuvre banner: one cell per lane of the incoming edge (OSM order, leftmost first),
-        /// an arrow per lane in its turn direction; recommended lanes in the bright banner text colour, other
-        /// allowed lanes subdued, lanes that do not lead in the manoeuvre's direction dark. Flat OEM style.
+        /// one arrow per lane. A filled cell marks the recommendation. Other allowed arrows stay bright.
         /// </summary>
         public static void LaneBar(DisplayCanvas d, RouteGraph g, int laneSrc, int count, byte cls, uint allowed, uint rec,
             float x, float y, float w, float h, in DisplayPalette.Nav pal)
@@ -288,16 +344,17 @@ namespace Game.UI.Navigation
             if (count <= 0 || laneSrc < 0 || g == null) return;
             int e = laneSrc >> 1;
             if (g.EdgeLaneStart == null || (uint)e >= (uint)g.EdgeCount || e + 1 >= g.EdgeLaneStart.Length) return;
-            d.Rect(x, y, w, h, pal.Box);
+            d.Rect(x, y, w, h, Quiet);
             float cw = w / count;
             bool rev = RouteGraph.Reversed(laneSrc);
-            Color32 dim = DisplayPalette.Scale(pal.BoxText, 0.3f);
+            Color32 dim = DisplayPalette.Scale(Light, 0.43f);
             for (int i = 0; i < count; i++)
             {
                 float cx = x + cw * (i + 0.5f);
-                if (i > 0) d.Line(x + cw * i, y + 3f, x + cw * i, y + h - 3f, 1.5f, DisplayPalette.Scale(pal.BoxText, 0.35f), false);
+                if (i > 0) d.Line(x + cw * i, y + 3f, x + cw * i, y + h - 3f, 1.5f, dim, false);
                 bool isRec = (rec >> i & 1) != 0, isAllowed = (allowed >> i & 1) != 0;
-                Color32 c = isRec ? pal.BoxText : isAllowed ? pal.BoxSub : dim;
+                if (isRec) d.Rect(x + cw * i + 2f, y + 3f, cw - 4f, h - 6f, pal.Box);
+                Color32 c = isRec ? pal.BoxText : isAllowed ? Light : dim;
                 byte mask = g.LaneMask(e, rev, i);
                 LaneArrow(d, cx, y + h * 0.5f, Mathf.Min(cw * 0.6f, h * 0.62f), LaneAngle(mask, cls), c);
             }

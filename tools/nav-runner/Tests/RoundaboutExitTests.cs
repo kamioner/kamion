@@ -11,6 +11,47 @@ namespace NavRunner.Tests
     {
         const string Region = "bialystok-industrial-c";
 
+        [Fact]
+        public void Banner_FollowsSpeedJunctionAndBrakingThroughTheExit()
+        {
+            var p = new RoutePath(4, 3);
+            foreach (int y in new[] { 0, 1300, 1450, 1900 }) p.Add(new Vector2(0, y), 0, 50);
+            p.AddManeuver(1, Maneuver.Roundabout, 0, 3, 0, 0);
+            p.ManEndPoint[0] = 2;
+            p.ManLaneCount[0] = 2;
+            p.ManLanesAllowed[0] = 1;
+            p.AddManeuver(3, Maneuver.Arrive, 0, 0, 0);
+            var tracker = new RouteTracker();
+            NavGuidance g = default;
+            TurnStage At(float metres, float speed)
+            {
+                tracker.Update(p, new Vector2(0, 1300 - metres), 0, speed, 0.02f, ref g);
+                return g.Stage;
+            }
+            Assert.Equal(TurnStage.Preview, At(1200, 22));
+            Assert.False(g.ShowLanes);
+            Assert.Equal(TurnStage.Preview, At(280, 5));
+            Assert.Equal(TurnStage.Prepare, At(280, 14));
+            Assert.True(g.ShowLanes);
+            Assert.Equal(TurnStage.Prepare, At(250, 1));
+            Assert.Equal(TurnStage.Execute, At(60, 10));
+            Assert.Equal(TurnStage.Execute, At(55, 0));
+            Assert.Equal(TurnStage.Execute, At(-5, 5));
+            Assert.Equal(145f, g.NextM);
+            Assert.Equal(3, g.NextExit);
+            Assert.False(g.ShowLanes);
+            Assert.Equal(TurnStage.Preview, At(-160, 5));
+            p.ManType[0] = Maneuver.Right;
+            tracker.Reset();
+            Assert.Equal(TurnStage.Preview, At(280, 14));
+            Assert.Equal(TurnStage.Prepare, At(60, 10));
+            Assert.Equal(TurnStage.Execute, At(45, 10));
+            Assert.Equal(TurnStage.Preview, At(400, 10));
+            p.ManIn[0] = -1;
+            Assert.Equal(TurnStage.Prepare, At(100, 8));
+            Assert.False(g.ShowLanes);
+        }
+
         // Anchors (region metres): Andersa near Rondo Putry, Kombatantów, Andersa NW carriageway, Rondo Putry ring.
         static readonly Vector2 k_Andersa = new Vector2(-225.64f, -239.35f);
         static readonly Vector2 k_Kombatantow = new Vector2(-1.7f, -897.8f);
