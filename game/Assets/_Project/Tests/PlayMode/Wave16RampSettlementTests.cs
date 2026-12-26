@@ -127,14 +127,19 @@ namespace Game.Tests
         {
             var box = Box;
             Assert.IsTrue(settlement.CanConfirm("A", dock, box, 0));
-            Assert.That(() => { settlement.CanConfirm("A", dock, box, 0); },
-                UnityEngine.TestTools.Constraints.Is.Not.AllocatingGCMemory());
+            // Warm the actual delegates before counting. First use of a new delegate
+            // body in Mono can allocate even when CanConfirm has already run.
+            TestDelegate once = () => { settlement.CanConfirm("A", dock, box, 0); };
+            once();
+            Assert.That(once, UnityEngine.TestTools.Constraints.Is.Not.AllocatingGCMemory());
             int ready = 0;
-            GcAllocCounter.AssertZero(() =>
+            void WaitAtDock()
             {
+                ready = 0;
                 for (int frame = 0; frame < 256; frame++)
                     if (settlement.CanConfirm("A", dock, box, 0)) ready++;
-            });
+            }
+            GcAllocCounter.AssertZero(WaitAtDock, warmup: WaitAtDock);
             Assert.AreEqual(256, ready);
             Assert.AreEqual(DeliveryReceipt.Status.Pending, DeliveryReceipt.Find(ledger.Read(), id).State);
         }
