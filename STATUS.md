@@ -9863,3 +9863,6 @@ Po scaleniu: pwsh -File artifacts/codex-podlasie-produkty91-s25/audit.ps1 rechec
 
 ### codex-podlasie-produkty94-s25 — audyt
 11 gałęzi exit=0, wszystkie niescalone. W odbior-13 działa Codex uruchomiony po wpisie exit=0. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+### codex-podlasie-produkty94-s25 — wynik
+77 testów GIS OK. Bez usuwania. Raport w artifacts/codex-podlasie-produkty94-s25/WYNIKI.md. Ponowna kontrola po scaleniu przez git branch --merged main --list "tile-podlaskie-*-s25".

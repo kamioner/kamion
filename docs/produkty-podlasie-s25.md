@@ -306,3 +306,5 @@ Przy odbiorze filtruj after.csv po branch zgodnym z tile-podlaskie-*-s25 przed s
 Gdy worktree audytu już nie istnieje, odczytaj branch i sha z kopii after.csv w centralnym katalogu artifacts danej rundy. Przed importem sprawdź git merge-base --is-ancestor <sha> main i wymagaj kodu 0. Przez junction kafla na F wybierz manifest z commit równym temu sha i zweryfikuj paczkę według punktu 2.
 
 Przy odbiorze z magazynu na F pomiń kolumny Library i Temp. Mogą mieć wartość True nawet po wyczyszczeniu cache, gdy pozostały pliki .meta. Kompletność importu sprawdzaj według wykazu produktów w manifeście wybranej rewizji.
+
+Przed importem z junctionu na F sprawdź, czy projekt odbiorowy jest wolny. Porównaj czas zakończenia w cli.status z czasem startu procesów Codex i Unity wskazujących ten katalog lub jego alias. Jeśli po exit=0 ruszyła kolejna sesja, odłóż import i czyszczenie Library oraz Temp do jej zakończenia. Zachowaj pliki .meta.
