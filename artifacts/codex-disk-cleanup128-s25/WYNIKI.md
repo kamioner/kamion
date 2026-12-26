@@ -87,3 +87,4 @@ Rozmiary logiczne bez punktów ponownej analizy. Aliasy rozliczone na dysku doce
 | `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-odbior-13-s25` | 0.2409 |
 
 D:/kamion-archive i D:/kamion-backup nie znaleziono.
+Usunięto przez rmwt.ps1 i wykonano git worktree prune. C:/kamion-wt/codex-integ-gra-s25, 6 652 746 187 B, exit=0, merge-base --is-ancestor main potwierdzone. Gałąź została. 77 nieśledzonych plików Assets wraz z .meta skopiowano do centralnego artifacts/codex-disk-cleanup128-s25/kopia-codex-integ-gra-s25 i sprawdzono SHA-256.
