@@ -127,3 +127,7 @@ Rozmiary logiczne w GiB bez dowiązań wewnętrznych. C obejmuje .claude/worktre
 - 2.681 GiB • C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a492e5af856a32ed3
 - 0.541 GiB • C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a1e9a7a0a869fb425
 - 0.006 GiB • D:\kamion-wt\codex-kafle-poprawki-s25
+
+## Scalenia
+
+Usunięto 0 zarejestrowanych worktree i 0 gałęzi. Po ponownej kontroli git branch --merged main pozostały chronione agent-a1e9a7a0a869fb425, agent-a492e5af856a32ed3, codex-fala-s26 oraz studio-pierwsza-godzina, studio-rezyser, studio-interfejs bez potwierdzenia exit= dla katalogu lub gałęzi. Brak kandydatów do rmwt.ps1. git worktree prune -n -v nic nie wskazał.
