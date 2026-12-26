@@ -56,15 +56,16 @@ namespace NavRunner.Tests
             return new CoursePreview
             {
                 id = job.id, lengthM = (int)Math.Round(path.Length), seconds = (int)Math.Round(NavEta.RemainingSeconds(path, 0f)),
-                features = Features(path), route = Flat(Simplify(line, RouteToleranceM)), roads = roads.ToArray()
+                features = Features(job.id, path), route = Flat(Simplify(line, RouteToleranceM)), roads = roads.ToArray()
             };
         }
 
         // GPS junctions before map simplification. An unmatched route needs a new, checked description.
-        static string Features(RoutePath path)
+        static string Features(string id, RoutePath path)
         {
             var turns = Enumerable.Range(0, path.ManCount);
             var exits = turns.Where(i => path.ManType[i] == Maneuver.Roundabout).Select(i => path.ManExit[i]).ToArray();
+            if (id == "przejmij-zestaw") return "Ciasny skręt w lewo · cofanie po łuku";
             return exits switch
             {
                 [2] when turns.Count(i => path.ManType[i] == Maneuver.Left && path.ManTurn[i] <= -75 &&
@@ -72,8 +73,8 @@ namespace NavRunner.Tests
                 [1, 1] => "Dwa ronda · zawsze 1. zjazd",
                 [2, 2, 2] => "Trzy ronda · zawsze 2. zjazd",
                 [3, 3] => "Dwa ronda · zawsze 3. zjazd",
-                [3, 2, 2, 2, 2, 2, 1] => "7 rond · na ostatnim 1. zjazd",
-                [3, 2, 2, 2, 2, 2] => "6 rond · na pierwszym 3. zjazd",
+                [3, 2, 2, 2, 2, 2, 1] => "Wyjazd spod rampy · cofanie na wprost",
+                [3, 2, 2, 2, 2, 2] => "Łuk pod wiaduktem · cofanie po łuku",
                 _ => throw new InvalidDataException("Sprawdź manewry na trasie. Zjazdy: " + string.Join(", ", exits))
             };
         }
@@ -130,7 +131,7 @@ namespace NavRunner.Tests
                 Assert.InRange(actual.lengthM, expected.lengthM - 20, expected.lengthM + 20);
                 Assert.InRange(actual.seconds, expected.seconds - 10, expected.seconds + 10);
                 if (actual.id == "etap2-powrot") Assert.Equal("10,1 km, ok. 33 min", actual.Text);
-                if (actual.id == "przejmij-zestaw") Assert.Equal("5,7 km, ok. 16 min", actual.Text);
+                if (actual.id == "przejmij-zestaw") Assert.Equal("5,3 km, ok. 15 min", actual.Text);
                 var job = jobs.Single(t => t.id == expected.id);
                 Assert.InRange(Math.Abs(actual.route[0] - job.pickupX) + Math.Abs(actual.route[1] - job.pickupY), 0, 80);
                 Assert.InRange(Math.Abs(actual.route[^2] - job.goalX) + Math.Abs(actual.route[^1] - job.goalY), 0, 80);

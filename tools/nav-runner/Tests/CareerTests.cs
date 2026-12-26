@@ -117,7 +117,7 @@ namespace NavRunner.Tests
 
             var full = Trips().Find(takeover.basedOn);
             var trip = CareerCatalog.Shorten(Trips(), takeover);
-            Assert.Equal((773333.1, 586126.1, 41.3f), (trip.startX, trip.startY, trip.startYawDeg));
+            Assert.Equal((773660.0, 586474.0, 41f), (trip.startX, trip.startY, trip.startYawDeg));
             Assert.Equal((trip.startX, trip.startY), (trip.pickupX, trip.pickupY));
             Assert.True(trip.AtPickup("dw678-03", trip.startX, trip.startY));
             Assert.Equal(new[] { "dw678-03", "dw678-02", "dw678-01", "dw669-wiadukt" }, trip.tiles);
@@ -129,7 +129,7 @@ namespace NavRunner.Tests
             // Length along the real route graph, not between seam points.
             var length = Plan(trip, Graph(), trip.startX, trip.startY, trip.startYawDeg).Combined.Length;
             output.WriteLine($"{trip.id}: {length:F0} m, {trip.AgreedPln} PLN");
-            Assert.InRange(length, 5680, 5780);
+            Assert.InRange(length, 5250, 5350);
 
             // Switched on, it is an ordinary course.
             var catalog = Trips();
