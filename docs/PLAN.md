@@ -33,8 +33,8 @@ Zgodne głosy, więc na początek kolejki. Oceny: menu 8/10, jazda 6/10, cofanie
 
 | # | Zadanie | Dział | Stan |
 |---|---|---|---|
-| 16 | Instruktor cofania: jedna trafna instrukcja naraz, duża kamera, mniej liczb | jazda | w toku (studio-g-jazda) |
-| 17 | Prędkość, bieg i ograniczenie czytelne jednym spojrzeniem; GPS w trzech stanach; wypłata pokazuje zysk | interfejs | w toku (studio-g-interfejs) |
+| 16 | Instruktor cofania: jedna trafna instrukcja naraz, duża kamera, mniej liczb | jazda | w main, 17/30 na prawdziwej rampie; poprawa w toku (instruktor2) |
+| 17 | Prędkość, bieg i ograniczenie czytelne jednym spojrzeniem; GPS w trzech stanach; wypłata pokazuje zysk | interfejs | gotowe w grze (26.12) |
 | 18 | Czynny zakład, trzy zapamiętywane miejsca, wzór pobocza, dopracowane światło dnia | swiat | w toku (codex-zywy-zaklad-s25) |
 | 19 | Kabina z charakterem: dokument z nazwą odbiorcy, ślady użytkowania, rzecz po zmienniku | swiat, jazda | czeka |
 | 20 | „Ładnie, cała naczepa na asfalcie”: komentarz po prawdziwie udanym łuku | jazda | czeka |

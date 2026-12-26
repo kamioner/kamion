@@ -13,6 +13,21 @@ namespace Game.Rendering
     [DefaultExecutionOrder(-500)]
     public sealed class QualityProfileApplier : MonoBehaviour
     {
+        // A temporary camera used for the job board has no tier of its own.
+        // Share the driver's colour grading without copying the cab's overlay cameras.
+        public static void MatchPhoto(Camera photo, Camera view)
+        {
+            if (!view || !view.TryGetComponent<UniversalAdditionalCameraData>(out var source)) return;
+            photo.allowHDR = view.allowHDR;
+            var data = photo.GetUniversalAdditionalCameraData();
+            data.volumeLayerMask = source.volumeLayerMask;
+            data.volumeTrigger = source.volumeTrigger ? source.volumeTrigger : view.transform;
+            data.renderPostProcessing = source.renderPostProcessing;
+            data.antialiasing = source.antialiasing;
+            data.antialiasingQuality = source.antialiasingQuality;
+            data.dithering = source.dithering;
+        }
+
         public static bool UseNearTreeCrowns { get; private set; }
         static Texture2D s_NearPlotCrowns;
         const string NearPlotCrownKeyword = "_KAMION_NEAR_PLOT_CROWNS";

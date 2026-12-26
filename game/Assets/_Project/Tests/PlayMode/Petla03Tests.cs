@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Game.UI.Navigation;
 using Game.UI.Skins;
 using NUnit.Framework;
 using UnityEngine;
@@ -27,8 +28,46 @@ namespace Game.Tests.PlayMode
                 Assert.IsEmpty(root.Q<ScrollView>("choices").contentContainer.Query<Button>().ToList());
                 Assert.AreEqual(DisplayStyle.None, root.Q(className: "document").style.display.value);
                 Assert.IsTrue(root.Q<Button>("back").enabledSelf);
+                Assert.AreEqual("Plan pracy", root.Q<Button>("back").text);
+                Assert.AreEqual(NavText.CargoOutside, root.Q<Label>("status").text);
             }
             finally { SkinCatalog.Select(original, false); }
+        }
+
+        [TestCase("dysp")]
+        [TestCase("list")]
+        public void NearbyPickupReplacesTheEmptyBoardAndGuidesToThatJob(string skin)
+        {
+            var original = SkinCatalog.Current.Info.id;
+            var host = new GameObject("Pickup");
+            try
+            {
+                SkinCatalog.Select(skin, false);
+                var nav = host.AddComponent<NavigationService>();
+                var job = CareerCatalog.LoadTrips().Find("etap2-tam");
+                nav.CargoOfferStatus = NavText.CargoOutside;
+                nav.NearbyPickup = () => (job, 120d);
+                NavTripData target = null;
+                nav.GuideToPickup = selected => target = selected;
+                var model = new DispatchModel();
+                model.Sync(null, null, null, nav.CargoOfferStatus, _ => Assert.Fail());
+                using var board = new DispatchBoard(model, () => Assert.Fail(), nav: nav);
+                board.ShowOffers();
+                var root = GameObject.Find("Dispatch").GetComponent<UIDocument>().rootVisualElement;
+                var table = root.Q(className: "table");
+                Assert.AreEqual(DisplayStyle.None, table.style.display.value);
+                Assert.NotNull(table.Q<Label>("status"));
+                Assert.NotNull(table.Q<Button>("back"));
+                var confirm = root.Q(className: "document").Q<Button>("confirm");
+                Assert.AreEqual("Prowadź", confirm.text);
+                Submit(confirm);
+                Assert.AreSame(job, target);
+            }
+            finally
+            {
+                Object.DestroyImmediate(host);
+                SkinCatalog.Select(original, false);
+            }
         }
 
         [UnityTest]

@@ -26,6 +26,9 @@ namespace Game.UI.Driving
     public sealed partial class DrivingHud
     {
         RectTransform m_DStrip, m_DTell, m_DExtRow, m_DMain;
+        CabManeuverStrip m_CabStrip;
+        UnityEngine.UI.Image m_CabPanel;
+        UnityEngine.UI.Text m_CabSpeed, m_CabGear, m_CabPark, m_CabUnit;
         Image m_DTellBg, m_DSlotBgL, m_DSlotBgR;
         GameObject m_DTellRule;
         bool m_DBlockKnown, m_DBlockStrip, m_DBlockCompact;
@@ -76,6 +79,9 @@ namespace Game.UI.Driving
             }
             if (m_DSpeed != null) m_DSpeed.fontSize = skin.Data.speed;
             if (m_DGear != null) m_DGear.fontSize = skin.Data.gear;
+            m_CabPanel.color = skin.Panel;
+            m_CabSpeed.color = m_CabGear.color = m_CabUnit.color = skin.Ink;
+            m_CabPark.color = skin.Accent;
             m_DLastRet = int.MinValue;
         }
 
@@ -143,6 +149,15 @@ namespace Game.UI.Driving
                 m_DTile[i] = t;
                 t.gameObject.SetActive(false);
             }
+            var cab = Rect("CabManeuver", m_DTell);
+            Place(cab, Vector2.zero, Vector2.zero, new Vector2(400f, 52f));
+            m_CabPanel = cab.gameObject.AddComponent<UnityEngine.UI.Image>();
+            m_CabPanel.raycastTarget = false;
+            m_CabSpeed = DLabel(cab, "Speed", "0", strong, 32, TextAnchor.MiddleRight, P.Ink, Vector2.zero, new Vector2(78f, 52f));
+            m_CabUnit = DLabel(cab, "Unit", "km/h  ·", m_Font, 24, TextAnchor.MiddleLeft, P.Ink, new Vector2(85f, 0), new Vector2(90f, 52f));
+            m_CabGear = DLabel(cab, "Gear", "N", strong, 30, TextAnchor.MiddleCenter, P.Ink, new Vector2(164f, 0), new Vector2(76f, 52f));
+            m_CabPark = DLabel(cab, "Brake", "·  Postojowy", strong, 24, TextAnchor.MiddleLeft, P.Ink, new Vector2(244f, 0), new Vector2(156f, 52f));
+            cab.gameObject.SetActive(false);
             ApplyStripSkin();
             Skins.SkinCatalog.Changed -= ApplyStripSkin;
             Skins.SkinCatalog.Changed += ApplyStripSkin;
@@ -226,7 +241,9 @@ namespace Game.UI.Driving
             d.MirrorSize = prefs.MirrorSize; d.MirrorDrop = prefs.MirrorDrop; d.MirrorInset = prefs.MirrorInset;
             d.MirrorWide = prefs.MirrorWide && m_Ctx.LeftWideMirrorTexture != null && m_Ctx.RightWideMirrorTexture != null
                 && m_Ctx.LeftWideMirrorTexture() != null && m_Ctx.RightWideMirrorTexture() != null;
-            d.ReverseView = m_Ctx.ReverseCameraTexture != null && m_Ctx.ReverseCameraTexture() != null;
+            var truck = m_Ctx.Vehicle;
+            d.ReverseView = truck != null && truck.Initialized && truck.Input.Selector == Game.Vehicle.Physics.GearSelector.Reverse;
+            d.PinnedCamera = !d.ReverseView && m_Ctx.ReverseCameraTexture != null && m_Ctx.ReverseCameraTexture() != null;
             d.DevToggle = m_Vis.DevToggle;
             d.DevPanelOpen = m_DevOpen;
             d.Telemetry = TelemetryVisible;
@@ -393,7 +410,9 @@ namespace Game.UI.Driving
 
             // warnings
             HudWarningInput w;
-            w.ParkingBrake = park && live || QaParkingBrakeTile;
+            bool cab = m_CabStrip.Update(live && (!m_Vis.Strip || m_Vis.Compact) && HudPreferences.Current.Cab == CabHudMode.Auto,
+                speed, live ? (int)v.Input.Selector : 0, gear == "R", park, Time.unscaledTime);
+            w.ParkingBrake = park && live && !cab || QaParkingBrakeTile;
             w.ParkDriveAway = m_ParkWarnTracker.Alpha > 0.01f;
             w.AirLow = low;
             w.TrailerEmergency = trailerEmergency;
@@ -414,6 +433,18 @@ namespace Game.UI.Driving
                 }
             }
             int n = HudWarnings.Collect(w, m_DWarn);
+            if (m_CabPanel.gameObject.activeSelf != cab) m_CabPanel.gameObject.SetActive(cab);
+            if (cab)
+            {
+                if (m_CabSpeed.text != m_Readout.Speed) m_CabSpeed.text = m_Readout.Speed;
+                if (m_CabGear.text != gear) m_CabGear.text = gear;
+                if (m_CabPark.gameObject.activeSelf != park) m_CabPark.gameObject.SetActive(park);
+                var panel = m_CabPanel.rectTransform;
+                float width = park ? 408f : 248f;
+                var pos = new Vector2((DesktopHudLayout.TelltaleSize.x - width) * 0.5f, n > 0 ? 56f : 0f);
+                if (panel.sizeDelta.x != width) panel.sizeDelta = new Vector2(width, 52f);
+                if (panel.anchoredPosition != pos) panel.anchoredPosition = pos;
+            }
             bool same = n == m_DWarnCount && w.RoadLimitHeightCm == m_DLimitH && w.RoadLimitWeightC == m_DLimitW;
             m_DLimitH = w.RoadLimitHeightCm; m_DLimitW = w.RoadLimitWeightC;
             for (int i = 0; same && i < m_DWarn.Length; i++) same = m_DWarn[i] == m_DWarnShown[i];

@@ -89,6 +89,7 @@ namespace Game.Gameplay
         string m_Status = "";
         float m_StatusUntil;
         ReversingCamera m_TractorCam, m_TrailerCam, m_ActiveRevCam;
+        CourseFinale m_Finale;
         RenderTextureMirror m_MirrorL, m_MirrorR, m_WideL, m_WideR;
 
         /// <summary>Viewport position of a main mirror's cab mount in the view camera (z &lt;= 0 = not drawable). No allocation.</summary>
@@ -211,7 +212,8 @@ namespace Game.Gameplay
                 CouplingStatus = CouplingStatus,
                 TurnSignalLever = () => Signals.Lever,
                 TurnSignalLit = () => Signals.Lit,
-                ReverseCameraTexture = () => m_ActiveRevCam != null ? m_ActiveRevCam.Texture : null,
+                ReverseCameraTexture = () => m_ActiveRevCam != null && !(m_Finale && m_Finale.ShowingCard)
+                    ? m_ActiveRevCam.Texture : null,
                 ReverseCameraLabel = () => m_ActiveRevCam == m_TrailerCam ? "KAMERA COFANIA (naczepa)" : "KAMERA SIODŁA (za kabiną)",
                 // Mirror strategy (visual review #14): in the cab view the main mirrors are shown as insets by default
                 // (usable at any head angle); look-around still shows the real glass. Toggle in the lab menu.
@@ -275,6 +277,7 @@ namespace Game.Gameplay
             if (follower != null)
             {
                 DeliveryDockAdapter.Install(this, follower);
+                TryGetComponent(out m_Finale);
                 DockManoeuvre.Install(this, follower);
                 FirstCourseCoach.Install(this, follower);
             }

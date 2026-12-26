@@ -1,4 +1,6 @@
 using System;
+using Game.Controls;
+using Game.UI.Driving;
 using Game.UI.CabDisplays;
 using Game.Vehicle.Physics;
 using Game.Vehicle.Runtime;
@@ -311,6 +313,71 @@ namespace Game.Tests
                 r += c.r; g += c.g; b += c.b; n++;
             }
             return n == 0 ? new Color32() : new Color32((byte)(r / n), (byte)(g / n), (byte)(b / n), 255);
+        }
+
+        [Test]
+        public void SpeedLimit_HiddenWhenUnknownAndInvertedAboveLimit()
+        {
+            var screens = SpawnTruckWithScreens(false);
+            screens.RenderNow();
+            var layout = new ClusterLayout();
+            var state = screens.State;
+            state.Night = false;
+            var rt = screens.Cluster.Texture;
+            Color32 Face(int limit, int speed)
+            {
+                state.SpeedLimitKmh = limit;
+                state.SpeedKmh = speed;
+                layout.Draw(screens.Cluster, state);
+                Assert.Zero(screens.Cluster.Overflow);
+                // Sample inside the disc above the numerals.
+                return Avg(Read(rt), rt, ClusterLayout.Width, ClusterLayout.Height, 1018, 109, 1038, 120);
+            }
+            Assert.Less(Face(0, 50).r, 60);
+            Assert.Greater(Face(50, 50).g, 180);
+            var over = Face(50, 51);
+            Assert.Greater(over.r, over.g + 60);
+        }
+
+        [TestCase(1280, 720)]
+        [TestCase(3840, 2160)]
+        public void ManeuverStrip_UsesLiveCabAndHonoursWarningsOnly(int width, int height)
+        {
+            SpawnTruckWithScreens(false);
+            var saved = HudPreferences.Current;
+            var hud = DrivingHud.Create(null, new DrivingHudContext
+            {
+                Vehicle = m_Body, CameraModeOverride = () => Game.Cameras.CameraMode.Cab
+            }, overlay: true);
+            try
+            {
+                var prefs = HudPrefsData.Defaults;
+                HudPreferences.OverrideForSession(prefs);
+                hud.OverrideScreen(new Vector2(width, height), new Rect(0, 0, width, height), 96, desktop: true);
+                m_Body.Input = new DriverInput { Selector = GearSelector.Reverse, ParkingBrake = true };
+                hud.RefreshNow();
+                var strip = hud.ZoneTransform(1).Find("CabManeuver");
+                Assert.IsTrue(strip.gameObject.activeInHierarchy);
+                Assert.AreEqual("0", strip.Find("Speed").GetComponent<UnityEngine.UI.Text>().text);
+                Assert.AreEqual("R", strip.Find("Gear").GetComponent<UnityEngine.UI.Text>().text);
+                Assert.IsTrue(strip.Find("Brake").gameObject.activeInHierarchy);
+                m_Body.Input.ParkingBrake = false;
+                hud.RefreshNow();
+                Assert.IsFalse(strip.Find("Brake").gameObject.activeSelf);
+                GcAllocCounter.AssertZero(() =>
+                {
+                    for (int i = 0; i < 100; i++) hud.RefreshNow();
+                }, message: "cab strip refresh");
+                prefs.Cab = CabHudMode.WarningsOnly;
+                HudPreferences.OverrideForSession(prefs);
+                hud.RefreshNow();
+                Assert.IsFalse(strip.gameObject.activeSelf);
+            }
+            finally
+            {
+                Object.DestroyImmediate(hud.gameObject);
+                HudPreferences.OverrideForSession(saved);
+            }
         }
 
         [Test]

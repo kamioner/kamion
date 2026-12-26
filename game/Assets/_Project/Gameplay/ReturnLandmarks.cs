@@ -20,7 +20,7 @@ namespace Game.Gameplay
         public string Tick(in NavGuidance gps, double x, double y, float speedMs, bool blocked, float dt, ref int seen)
         {
             if (blocked || !gps.HasRoute || !gps.OnRoute || gps.Arrived || gps.OffRouteM > 5f ||
-                gps.Next < 0 || !(gps.NextM > TurnClearanceM) || !(speedMs > 1f) || dt <= 0f)
+                gps.Stage != TurnStage.Preview || gps.Next < 0 || !(gps.NextM > TurnClearanceM) || !(speedMs > 1f) || dt <= 0f)
                 return Clear();
 
             int bit;
@@ -31,17 +31,22 @@ namespace Game.Gameplay
             if (Approach(gps.RemainingM, x, y, 3187f, 775240, 587645, 155f, out ahead))
             {
                 bit = 1;
-                line = "Łuk pod wiaduktem.";
+                line = "Zwolnij przed łukiem pod wiaduktem.";
             }
-            else if (Approach(gps.RemainingM, x, y, 3003f, 775308, 587816, 115f, out ahead))
+            // Leave room for the GPS preparation stage even at 25 m/s (420 m before the roundabout).
+            else if (Approach(gps.RemainingM, x, y, 3003f, 775308, 587816, 165f, out ahead))
             {
+                // The surveyed entry is 324 m past the start of the barriers. A reroute can change the exit.
+                if (gps.NextExit != 2 || Math.Abs(gps.NextM - ahead - 324f) > 15f) return Clear();
                 bit = 2;
-                line = "Za ekranami rondo.";
+                line = "Za ekranami wybierz 2. zjazd z ronda.";
             }
             else if (Approach(gps.RemainingM, x, y, 2020f, 775608, 588713, 135f, out ahead))
             {
+                // The slight right is 1065 m beyond Kleosin/Pętla. Never promise a clear kilometre on a detour.
+                if (gps.NextM - ahead < 1000f) return Clear();
                 bit = 4;
-                line = "Przystanek po prawej.";
+                line = "Za przystankiem jedź 1 km prosto.";
             }
             else return Clear();
 

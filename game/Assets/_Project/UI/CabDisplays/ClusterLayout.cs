@@ -30,7 +30,10 @@ namespace Game.UI.CabDisplays
 
         public static void RequestGlyphs(DisplayCanvas d)
         {
+            d.RequestGlyphs(T.Digits, 264f);
             d.RequestGlyphs(T.Digits, 196f);
+            d.RequestGlyphs(T.Digits, 92f);
+            d.RequestGlyphs("NR0123456789", 120f);
             d.RequestGlyphs(T.Charset, 70f);
             foreach (float s in s_TextSizes) d.RequestGlyphs(T.Charset, s);
         }
@@ -90,13 +93,25 @@ namespace Game.UI.CabDisplays
 
         // ------------------------------------------------------------------ speed
 
+        static readonly Color32 Bright = new Color32(255, 254, 248, 255);
+
         void Speed(DisplayCanvas d, in CabDisplayState s)
         {
             const float cx = Width * 0.5f;
             int v = Mathf.RoundToInt(Mathf.Abs(s.SpeedKmh));
             m_B.Clear().Append(v);
-            d.Text(m_B, cx, 228f, 196f, C(P.White), DisplayCanvas.Align.Center);
-            d.Text(T.KmH, cx, 297f, 36f, C(P.Grey), DisplayCanvas.Align.Center);
+            const float speedX = 706f;
+            d.Text(m_B, speedX, 264f, v < 100 ? 264f : 196f, C(Bright), DisplayCanvas.Align.Center);
+            d.Text(T.KmH, speedX, 312f, 44f, C(P.White), DisplayCanvas.Align.Center);
+            if (s.SpeedLimitKmh > 0)
+            {
+                const float x = 1028f, y = 172f;
+                bool over = v > s.SpeedLimitKmh;
+                d.Disc(x, y, 98f, C(over ? Bright : P.TellRed));
+                d.Disc(x, y, over ? 89f : 80f, C(over ? P.TellRed : Bright));
+                m_B.Clear().Append(s.SpeedLimitKmh);
+                d.Text(m_B, x, y + 33f, 92f, C(over ? Bright : P.ClusterBg), DisplayCanvas.Align.Center);
+            }
 
             // Brake cruise (downhill speed control) on the left, endurance brake stage on the right.
             if (s.BrakeCruiseKmh > 0f)
@@ -129,7 +144,7 @@ namespace Game.UI.CabDisplays
 
         void Gear(DisplayCanvas d, in CabDisplayState s)
         {
-            const float cx = Width * 0.5f, y = 400f, h = 100f, w = 300f, r = 12f;
+            const float cx = Width * 0.5f, y = 370f, h = 156f, w = 352f, r = 12f;
             Color32 panel = C(P.Panel);
             d.Rect(cx - w * 0.5f + r, y, w - 2f * r, h, panel);
             d.Rect(cx - w * 0.5f, y + r, r, h - 2f * r, panel);
@@ -137,27 +152,21 @@ namespace Game.UI.CabDisplays
             d.Disc(cx - w * 0.5f + r, y + r, r, panel); d.Disc(cx + w * 0.5f - r, y + r, r, panel);
             d.Disc(cx - w * 0.5f + r, y + h - r, r, panel); d.Disc(cx + w * 0.5f - r, y + h - r, r, panel);
 
-            const float baseline = 478f;
-            d.Text(s.ManualMode ? T.Manual : T.Auto, cx - 128f, baseline, 70f, C(P.Grey));
+            const float baseline = 491f;
+            d.Text(s.ManualMode ? T.Manual : T.Auto, cx - 156f, 473f, 70f, C(P.White));
             int shown = s.ShiftTarget != 0 ? s.ShiftTarget : s.Gear;
-            Color32 gc = C(s.ShiftTarget != 0 ? P.Grey : P.White);
+            Color32 gc = C(s.ShiftTarget != 0 ? P.White : Bright);
             int face = T.GearFace(s.Selector, shown, out int reverseNumber);
-            if (face == T.GearNeutral) d.Text(T.Neutral, cx - 22f, baseline, 70f, gc);
-            else if (face == T.GearReverse)
-            {
-                m_B.Clear().Append(T.Reverse).Append(reverseNumber);
-                d.Text(m_B, cx - 22f, baseline, 70f, gc);
-            }
-            else
-            {
-                m_B.Clear().Append(shown);
-                d.Text(m_B, cx - 22f, baseline, 70f, gc);
-            }
+            m_B.Clear();
+            if (face == T.GearNeutral) m_B.Append(T.Neutral);
+            else if (face == T.GearReverse) m_B.Append(T.Reverse).Append(reverseNumber);
+            else m_B.Append(shown);
+            d.Text(m_B, cx + 12f, baseline, 120f, gc, DisplayCanvas.Align.Center);
             // Shift in progress: arrow up / down next to the gear (the AMT works, the driver sees why the pull stopped).
             if (s.ShiftTarget != 0 && s.Gear != 0 && s.ShiftTarget != s.Gear)
             {
                 bool up = Mathf.Abs(s.ShiftTarget) > Mathf.Abs(s.Gear);
-                float ax = cx + 110f, ay = 450f;
+                float ax = cx + 142f, ay = 450f;
                 Color32 ac = C(P.TellGreen);
                 if (up) d.Triangle(new Vector2(ax - 14f, ay + 10f), new Vector2(ax + 14f, ay + 10f), new Vector2(ax, ay - 14f), ac);
                 else d.Triangle(new Vector2(ax - 14f, ay - 10f), new Vector2(ax, ay + 14f), new Vector2(ax + 14f, ay - 10f), ac);

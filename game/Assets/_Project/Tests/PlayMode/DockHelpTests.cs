@@ -13,6 +13,35 @@ namespace Game.Tests
     public sealed class DockHelpTests
     {
         [Test]
+        public void UnloadButtonWaitsOutReboundButNeverOutlivesPermission()
+        {
+            float stable = 0;
+            Assert.IsFalse(DeliveryDockAdapter.UnloadPrompt(true, .5f, ref stable));
+            Assert.IsFalse(DeliveryDockAdapter.UnloadPrompt(false, .1f, ref stable));
+            Assert.IsFalse(DeliveryDockAdapter.UnloadPrompt(true, .5f, ref stable));
+            Assert.IsTrue(DeliveryDockAdapter.UnloadPrompt(true, .25f, ref stable));
+            Assert.IsFalse(DeliveryDockAdapter.UnloadPrompt(false, .01f, ref stable));
+        }
+
+        [Test]
+        public void ParkingHintWaitsForBothBodiesToSettle()
+        {
+            float stopped = 0;
+            const UnloadGate.Result park = UnloadGate.Result.ParkingBrakeReleased;
+            for (int i = 0; i < 6; i++)
+            {
+                Assert.IsFalse(DeliveryDockAdapter.ParkingPrompt(park, .3f, ref stopped));
+                Assert.IsFalse(DeliveryDockAdapter.ParkingPrompt(UnloadGate.Result.Moving, .05f, ref stopped));
+            }
+            Assert.IsFalse(DeliveryDockAdapter.ParkingPrompt(park, .25f, ref stopped));
+            Assert.IsTrue(DeliveryDockAdapter.ParkingPrompt(park, .25f, ref stopped));
+            Assert.IsTrue(DeliveryDockAdapter.ParkingPrompt(UnloadGate.Result.Moving, .05f, ref stopped, true));
+            Assert.IsFalse(DeliveryDockAdapter.ParkingPrompt(UnloadGate.Result.Moving, .05f, ref stopped));
+            Assert.IsFalse(DeliveryDockAdapter.ParkingPrompt(UnloadGate.Result.OutsideEnvelope, .1f, ref stopped));
+            Assert.IsFalse(DeliveryDockAdapter.ParkingPrompt(park, .1f, ref stopped));
+        }
+
+        [Test]
         public void HeldBrakeCannotMoveFromRetryToBack()
         {
             const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
@@ -90,6 +119,8 @@ namespace Game.Tests
         [TestCase(-1, DockAssistLevel.Full)]
         [TestCase(0, DockAssistLevel.Off)]
         [TestCase(1, DockAssistLevel.Outline)]
+        [TestCase(2, DockAssistLevel.Full)]
+        [TestCase(3, DockAssistLevel.Detailed)]
         [TestCase(7, DockAssistLevel.Full)]
         public void UnknownSettingMeansFullHelp(int stored, DockAssistLevel expected) => Assert.AreEqual(expected, DockAssist.Parse(stored));
 

@@ -352,10 +352,10 @@ namespace Game.UI.Driving
             m_ReverseImage = imgRt.gameObject.AddComponent<RawImage>();
             m_ReverseImage.raycastTarget = false;
             var labelBg = Rect("LabelBg", rev);
-            Place(labelBg, Vector2.zero, new Vector2(5f, HudLayout.ReverseSize.y - 5f - 30f), new Vector2(300f, 30f));
+            Place(labelBg, Vector2.up, new Vector2(5f, -35f), new Vector2(300f, 30f));
             var lbi = labelBg.gameObject.AddComponent<Image>();
             lbi.color = k_Panel; lbi.raycastTarget = false;
-            m_ReverseLabel = Label(rev, "Label", "KAMERA COFANIA", 17, TextAnchor.MiddleLeft, new Vector2(14f, HudLayout.ReverseSize.y - 5f - 30f), new Vector2(290f, 30f));
+            m_ReverseLabel = Label(labelBg, "Label", "KAMERA COFANIA", 17, TextAnchor.MiddleLeft, new Vector2(9f, 0f), new Vector2(290f, 30f));
             m_ReversePanel = rev.gameObject;
             m_ReversePanel.SetActive(false);
         }

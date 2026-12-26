@@ -20,7 +20,7 @@ namespace Game.UI.Navigation
     [DefaultExecutionOrder(110)]
     public sealed class MiniMapView : MonoBehaviour, IPointerClickHandler
     {
-        public const float BannerH = 108f, StreetH = 36f, LaneBarH = 30f;
+        public const float BannerH = NavDraw.TurnHeight, StreetH = 36f, LaneBarH = NavDraw.LanesHeight;
         /// <summary>ADR 0307: height of the restriction strip under the banner.</summary>
         public const float RestrH = 58f;
         static readonly Color k_Frame = new Color(0.06f, 0.065f, 0.07f, 0.95f);
@@ -212,10 +212,17 @@ namespace Game.UI.Navigation
         void RequestGlyphs()
         {
             m_NeedGlyphs = false;
+            NavDraw.RequestTurnGlyphs(m_Canvas, TurnScale);
             foreach (float s in s_Sizes) m_Canvas.RequestGlyphs(NavText.Charset, s);
+            m_Canvas.RequestGlyphs(NavText.Charset, 19f * 0.85f);
         }
 
-        static readonly float[] s_Sizes = { 40f, 23f, 21f, 19f, 18f, 16f, 15f };
+        // Keep the truck visible even with both the lane and restriction rows under a low mirror.
+        float TurnScale => Mathf.Min(Mathf.Min(1f, m_Canvas.DesignWidth / 300f),
+            (m_Canvas.DesignHeight - StreetH - RestrH - 54f) / (BannerH + LaneBarH));
+
+        // Largest first. DisplayCanvas can only draw glyphs requested at the exact pixel size.
+        static readonly float[] s_Sizes = { 40f, 32f, 28f, 23f, 21f, 19f, 18f, 16f, 15f };
 
         /// <summary>One refresh (public for the zero-GC test and captures).</summary>
         public void Draw(float dt)
@@ -251,11 +258,13 @@ namespace Game.UI.Navigation
             bool route = g.HasRoute;
             bool banner = route && !m_Nav.LocalInstruction;
             // Lane bar under the banner when the next manoeuvre has lane data with turn directions.
-            float laneBar = route && m_Nav.ShowTurn && g.OnRoute && !g.Arrived && g.Next >= 0 && g.NextLaneCount > 0 && g.NextLanesAllowed != 0 && g.NextLaneSrc >= 0 ? LaneBarH : 0f;
+            bool turn = m_Nav.ShowTurn && route && g.OnRoute && !g.Arrived && g.Next >= 0;
+            float scale = turn ? TurnScale : 1f;
+            float laneBar = turn && g.ShowLanes ? LaneBarH * scale : 0f;
             var restr = m_Nav.Restriction;                      // ADR 0307: limit below the combination within 500 m
             float restrH = restr.Active ? RestrH : 0f;
             bool noReturn = m_Nav.ShowNoReturnWarning;
-            float top = (banner ? BannerH + laneBar : 0f) + restrH + (noReturn ? StreetH : 0f);
+            float top = (banner ? BannerH * scale + laneBar : 0f) + restrH + (noReturn ? StreetH : 0f);
             float mapH = H - top - StreetH;
 
             float kmh = Mathf.Abs(m_Nav.SpeedMs) * 3.6f;
@@ -307,9 +316,19 @@ namespace Game.UI.Navigation
                 NavDraw.FitText(d, m_Fit, village, label.center.x, label.yMax - 11f, 19f,
                     label.width, pal.BarText, DisplayCanvas.Align.Center);
             }
-            else if (street.Length > 0) NavDraw.FitText(d, m_Fit, NavLayout.Abbreviate(street), W * 0.5f, H - 11f, 19f, W - 16f, pal.BarText, DisplayCanvas.Align.Center);
+            else if (street.Length > 0) NavDraw.FitText(d, m_Fit, street, W * 0.5f, H - 11f, 19f, W - 16f, pal.BarText, DisplayCanvas.Align.Center);
 
-            if (banner) Banner(d, g, path, W, laneBar, pal);
+            if (turn)
+            {
+                var guidance = pal;
+                if (g.Stage == TurnStage.Prepare)
+                {
+                    guidance.Box = night ? P.TellAmber : new Color32(255, 190, 73, 255);
+                    guidance.BoxText = P.ClusterBg;
+                }
+                NavDraw.TurnBanner(d, m_Fit, m_Nav, g, W, scale, laneBar, guidance);
+            }
+            else if (banner) StatusBanner(d, g, W, pal);
             if (noReturn)
             {
                 d.Rect(0f, 0f, W, StreetH, pal.Bar);
@@ -329,7 +348,7 @@ namespace Game.UI.Navigation
             return b - a > 1e-4f ? Mathf.Clamp01((s - a) / (b - a)) : 0f;
         }
 
-        void Banner(DisplayCanvas d, in NavGuidance g, RoutePath p, float W, float laneBar, in P.Nav pal)
+        void StatusBanner(DisplayCanvas d, in NavGuidance g, float W, in P.Nav pal)
         {
             d.Rect(0f, 0f, W, BannerH, pal.Box);
             if (g.Arrived)
@@ -346,53 +365,27 @@ namespace Game.UI.Navigation
             if (m_Nav.DispatcherLine is string message)
             {
                 d.Text("Dyspozytor", 12f, 20f, 19f, pal.BoxSub);
-                // Wrap at a word boundary. Reuse the glyph buffers even when the map resizes.
-                const float size = 40f;
                 float width = W - 24f;
-                int split = message.LastIndexOf(' ');
-                if (split <= 0 || d.Measure(message, size) <= width)
-                    NavDraw.FitText(d, m_Fit, message, 12f, 77f, size, width, pal.BoxText);
-                else
+                if (d.Measure(message, s_Sizes[0]) <= width)
                 {
-                    while (d.Measure(m_B.Clear().Append(message, split), size) > width)
-                    {
-                        int earlier = message.LastIndexOf(' ', split - 1);
-                        if (earlier <= 0) break;
-                        split = earlier;
-                    }
-                    m_Fit.Clear();
-                    for (int i = split + 1; i < message.Length; i++) m_Fit.Append(message[i]);
-                    float fit = Mathf.Min(size, size * width / Mathf.Max(1f, Mathf.Max(d.Measure(m_B, size), d.Measure(m_Fit, size))));
-                    d.Text(m_B, 12f, 58f, fit, pal.BoxText);
-                    d.Text(m_Fit, 12f, 99f, fit, pal.BoxText);
+                    d.Text(message, 12f, 77f, s_Sizes[0], pal.BoxText);
+                    return;
                 }
-                return;
+                // Balance the two lines at the space closest to the middle, without substrings.
+                int mid = message.Length / 2;
+                int split = message.LastIndexOf(' ', mid);
+                int after = message.IndexOf(' ', mid);
+                if (after > 0 && (split <= 0 || after - mid < mid - split)) split = after;
+                if (split <= 0) split = message.Length;
+                m_B.Clear().Append(message, split);
+                m_Fit.Clear();
+                for (int i = split + 1; i < message.Length; i++) m_Fit.Append(message[i]);
+                int index = 0;
+                while (index + 1 < s_Sizes.Length && (d.Measure(m_B, s_Sizes[index]) > width ||
+                    d.Measure(m_Fit, s_Sizes[index]) > width)) index++;
+                d.Text(m_B, 12f, 58f, s_Sizes[index], pal.BoxText);
+                d.Text(m_Fit, 12f, 99f, s_Sizes[index], pal.BoxText);
             }
-            int k = g.Next;
-            var type = p.ManType[k];
-            NavDraw.ManeuverIcon(d, 54f, BannerH * 0.5f, 84f, type, p.ManTurn[k], pal.BoxText, pal.Box);
-            m_B.Clear();
-            NavDraw.AppendDistance(m_B, g.NextM);
-            d.Text(m_B, 104f, 52f, 40f, pal.BoxText);
-            if (type == Maneuver.Roundabout && p.ManExit[k] > 0)
-            {
-                // Exit number in the ring of the pictogram.
-                m_B.Clear().Append(p.ManExit[k]);
-                d.Text(m_B, 54f, BannerH * 0.5f + 6f, 16f, pal.BoxText, DisplayCanvas.Align.Center);
-            }
-            string nm = m_Nav.NameOf(p.ManName[k]);
-            float nameW = W - 104f - 10f;
-            if (nm.Length > 0) NavDraw.FitText(d, m_Fit, NavLayout.Abbreviate(nm), 104f, 90f, 19f, nameW, pal.BoxSub);
-            if (g.Then >= 0 && W >= 300f)
-            {
-                // "then" chip: small pictogram of the following manoeuvre, top right.
-                float cx = W - 34f;
-                d.Rect(cx - 28f, 8f, 56f, 56f, pal.RouteCasing);
-                NavDraw.ManeuverIcon(d, cx, 36f, 40f, p.ManType[g.Then], p.ManTurn[g.Then], pal.BoxText, pal.RouteCasing);
-            }
-            if (laneBar > 0f)
-                NavDraw.LaneBar(d, m_Nav.Graph, g.NextLaneSrc, g.NextLaneCount, g.NextLaneCls, g.NextLanesAllowed, g.NextLanesRec,
-                    0f, BannerH, W, laneBar, pal);
         }
     }
 }

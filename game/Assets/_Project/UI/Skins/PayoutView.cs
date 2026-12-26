@@ -95,16 +95,32 @@ namespace Game.UI.Skins
             float size = skin.Data.size, gap = skin.Data.gap;
             Root.style.alignItems = Align.Center;
             Root.style.justifyContent = Justify.Center;
-            var sheet = Box(skin, 820);
+            var sheet = Box(skin, 940);
             sheet.name = "payout";
+            // Keep the dashboard digits out of the fuel and distance columns.
+            var paper = skin.Panel;
+            paper.a = 1f;
+            sheet.style.backgroundColor = paper;
             // Leave room for the parking brake below a wrapped payout at 1280 × 720.
             sheet.style.marginBottom = 4 * gap;
             Root.Add(sheet);
 
-            sheet.Add(Text("heading", card.Heading, size, skin.Muted));
-            var amount = Text("amount", card.Amount, size * 3, skin.Accent);
+            sheet.Add(Text("heading", card.Heading + "  ·  " + card.AmountLabel, size, skin.Muted));
+            var result = new VisualElement { name = "result" };
+            result.style.flexDirection = FlexDirection.Row;
+            result.style.alignItems = Align.Center;
+            result.style.justifyContent = Justify.SpaceBetween;
+            var amount = Text(card.Profit.HasValue ? "profit" : "amount", card.Amount, size * 3, skin.Accent);
             amount.style.unityFontStyleAndWeight = FontStyle.Bold;
-            sheet.Add(amount);
+            result.Add(amount);
+            if (card.FuelCost.HasValue)
+            {
+                var breakdown = Text("breakdown", card.Breakdown, size, skin.Ink);
+                breakdown.style.marginLeft = gap;
+                breakdown.style.flexShrink = 1;
+                result.Add(breakdown);
+            }
+            sheet.Add(result);
             float detail = size * 0.84f;
 
             var lines = new VisualElement { name = "lines" };
@@ -114,12 +130,9 @@ namespace Game.UI.Skins
                 var row = new VisualElement();
                 row.style.flexDirection = FlexDirection.Row;
                 row.style.justifyContent = Justify.SpaceBetween;
-                bool profit = name == "Zysk";
-                float font = profit ? size * 1.15f : detail;
-                row.Add(Text(null, name, font, skin.Muted));
-                row.Add(Text(profit ? "profit" : null, value, font, skin.Ink));
-                if (profit) sheet.Add(row);
-                else lines.Add(row);
+                row.Add(Text(null, name, detail, skin.Muted));
+                row.Add(Text(null, value, detail, skin.Ink));
+                lines.Add(row);
             }
 
 
@@ -130,10 +143,16 @@ namespace Game.UI.Skins
             company.style.paddingTop = gap;
             company.style.borderTopWidth = 1;
             company.style.borderTopColor = skin.Button;
-            company.Add(Text("company", card.CompanyLine, size, skin.Ink));
+            var balance = Text("company", card.CompanyLine, size, skin.Ink);
+            balance.style.flexShrink = 1;
+            balance.style.marginRight = gap;
+            company.Add(balance);
             company.Add(Text("saved", card.SaveLine, size, card.Saved ? skin.Muted : skin.Accent));
             sheet.Add(company);
-
+            if (!string.IsNullOrWhiteSpace(card.Freight))
+                sheet.Add(Text("freight", "Dostarczono " + card.Freight, detail, skin.Ink));
+            if (card.DockLine != null)
+                sheet.Add(Text("dock", "Cofanie  ·  " + card.DockLine, detail, skin.Ink));
 
             var buttons = new VisualElement();
             buttons.style.flexDirection = FlexDirection.Row;
@@ -166,7 +185,8 @@ namespace Game.UI.Skins
                 sheet.Add(course);
             }
             sheet.Add(lines);
-            if (card.Goal.Length > 0) sheet.Add(Text("goal", card.Goal, detail, skin.Muted));
+            string goal = card.Goal;
+            if (goal.Length > 0) sheet.Add(Text("goal", goal, detail, skin.Muted));
             first.Focus();
         }
 

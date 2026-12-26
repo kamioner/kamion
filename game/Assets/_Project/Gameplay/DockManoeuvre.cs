@@ -10,6 +10,8 @@ using Game.World.Streaming;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Footprint = Game.Gameplay.DockEnvelope.Footprint;
+using Cue = Game.Gameplay.ReverseCoach.Cue;
+using GearSelector = Game.Vehicle.Physics.GearSelector;
 
 namespace Game.Gameplay
 {
@@ -57,6 +59,7 @@ namespace Game.Gameplay
         DockPaint paint;
         DockHelpView view;
         readonly ReversePath path = new ReversePath(PathM, StepM);
+        readonly ReverseCoach coach = new ReverseCoach();
         readonly DockTries tries = new DockTries();
         readonly Transform[] own = new Transform[2];
 
@@ -135,11 +138,8 @@ namespace Game.Gameplay
             Settle(parked, reading);
             var level = DockAssist.Level;
             Paint(level, ws, trailer, reading.Now == DockReading.State.InPlace);
-            bool camera = level == DockAssistLevel.Full && reversing != null && reversing.Active;
-            if (camera) DrawPath(truck, trailer, box, reading.Now == DockReading.State.InPlace);
-            Read(camera, reading);
             Message(level, parked, speed, reading.Now == DockReading.State.InPlace);
-            dock.SetRetryPrompt(prompted);
+            Guide(truck, trailer, box, reading, speed, level);
             view.Place();
             dock.LowerView(view.BottomFraction());
             Hold(parked, speed);
@@ -148,6 +148,7 @@ namespace Game.Gameplay
         void Begin(DeliveryFlow flow)
         {
             delivery = flow;
+            coach.Reset();
             tries.Reset();
             saved = default;
             Last = null;
@@ -162,6 +163,7 @@ namespace Game.Gameplay
         {
             if (!active) return;
             active = prompted = false;
+            coach.Reset();
             looks = 0;
             held = 0f;
             paint?.Show(false, false);
@@ -237,24 +239,58 @@ namespace Game.Gameplay
             paint.Show(on, start);
         }
 
-        void DrawPath(VehicleBody truck, TrailerBody trailer, in Footprint box, bool inPlace)
+        void Guide(VehicleBody truck, TrailerBody trailer, in Footprint box, in DockReading reading,
+            float speed, DockAssistLevel level)
         {
-            if (paint == null || reversingCamera == null) return;
-            var a = truck.transform.forward;
-            var b = trailer.transform.forward;
-            double bend = Math.IEEERemainder(Math.Atan2(a.x, a.z) - Math.Atan2(b.x, b.z), 2 * Math.PI);
-            path.Solve(rig, truck.Model.Steering.Angle, bend);
-            bool good = inPlace || path.FirstFit(place, box, centreAhead) >= 0;
-            paint.DrawPath(path, trailer.transform.localToWorldMatrix, width, rear, good, reversingCamera);
+            bool full = level == DockAssistLevel.Full || level == DockAssistLevel.Detailed;
+            bool camera = full && reversing != null && reversing.Active;
+            bool reverse = truck.Input.Selector == GearSelector.Reverse;
+            bool inPlace = reading.Now == DockReading.State.InPlace;
+            bool advising = full && (reverse || coach.Pulling) && !truck.Input.ParkingBrake &&
+                !inPlace && !dock.CanUnload && dock.Phase != FirstCourseGuide.Dock.None;
+            Cue cue = Cue.None;
+            if (camera || advising)
+            {
+                // Use both physics poses from the same step as DeliveryDockAdapter.Observe.
+                var forward = truck.Body.rotation * Vector3.forward;
+                double bend = Math.IEEERemainder(Math.Atan2(forward.x, forward.z) - box.Yaw, 2 * Math.PI);
+                double wheel = truck.Model.Steering.Angle;
+                if (camera) DrawPath(trailer, box, inPlace, wheel, bend);
+                if (advising) cue = coach.Tick(rig, centreAhead, place, box, bend, wheel, speed, reverse,
+                    Time.deltaTime, truck.Input.Throttle > 0.2 && truck.Input.Brake < 0.05);
+            }
+            if (!advising) coach.Reset();
+            if (camera && level == DockAssistLevel.Detailed && reading.Now == DockReading.State.Approach)
+                view.ShowReading(reading.ToGoM, reading.RearOffsetM, reading.AngleDeg);
+            else view.HideReading();
+
+            // Same slot as the retry prompt. The normal dock line takes over for the
+            // brake and unloading. Never fall back to a canned steering tip on a miss.
+            bool covered = prompted || note != null;
+            view.ShowInstruction(covered ? null : Instruction(cue), cue == Cue.Entering);
+            dock.SetRetryPrompt(prompted || advising);
         }
 
-        void Read(bool camera, in DockReading reading)
+        static string Instruction(Cue cue) => cue switch
         {
-            if (!camera || reading.Now == DockReading.State.None) view.HideReading();
-            else if (reading.Now == DockReading.State.InPlace) view.ShowState(DockTexts.InPlace, true);
-            else if (reading.Now == DockReading.State.TooDeep) view.ShowState(DockTexts.TooDeep, false);
-            else if (reading.Now == DockReading.State.WrongWay) view.ShowState(DockTexts.WrongWay, false);
-            else view.ShowReading(reading.ToGoM, reading.RearOffsetM, reading.AngleDeg);
+            Cue.Left => "Skręć w lewo",
+            Cue.Right => "Skręć w prawo",
+            Cue.Straight => "Cofaj prosto",
+            Cue.Straighten => "Dobrze, prostuj",
+            Cue.Entering => "Tył w polu, cofaj prosto",
+            Cue.Unfold => "Za mocno się łamie, podjedź do przodu",
+            Cue.PullAhead => "Podjedź prosto do przodu",
+            Cue.Resume => "Teraz włącz wsteczny",
+            Cue.Check => "Stój. Sprawdź przejazd.",
+            _ => null
+        };
+
+        void DrawPath(TrailerBody trailer, in Footprint box, bool inPlace, double wheel, double bend)
+        {
+            if (paint == null || reversingCamera == null) return;
+            path.Solve(rig, wheel, bend);
+            bool good = inPlace || path.FirstFit(place, box, centreAhead) >= 0;
+            paint.DrawPath(path, trailer.transform.localToWorldMatrix, width, rear, good, reversingCamera);
         }
 
         /// <summary>The trailer stands in the dock with the brake on: sound, flash and the result, once per try.</summary>
@@ -266,8 +302,11 @@ namespace Game.Gameplay
                 bool complete = delivery != null && navigation.AcceptedId == delivery.DeliveryId;
                 Last = new Outcome(reading, complete ? tries.Current : 0, tries.HandedOver);
                 var outcome = Last.Value;
-                result = outcome.HandedOver ? DockTexts.PlacedResult
-                    : DockTexts.Result(outcome.OffsetM, outcome.AngleDeg, outcome.Tries, outcome.Perfect);
+                if (outcome.HandedOver) result = DockTexts.PlacedResult;
+                else if (DockAssist.Level == DockAssistLevel.Detailed)
+                    result = DockTexts.Result(outcome.OffsetM, outcome.AngleDeg, outcome.Tries, outcome.Perfect);
+                else result = !outcome.Perfect ? "Naczepa w polu."
+                    : outcome.Tries == 1 ? "Idealnie za pierwszym razem." : "Idealnie w polu.";
                 if (soundedTry != tries.Current)
                 {
                     soundedTry = tries.Current;
@@ -289,7 +328,7 @@ namespace Game.Gameplay
             prompted = false;
             stuck = tries.Trying && speed == 0f && !inPlace ? stuck + Time.deltaTime : 0f;
             if (result != null) { view.ShowMessage(level == DockAssistLevel.Off ? null : result, true); return; }
-            if (note != null && Time.unscaledTime < noteUntil) { view.ShowMessage(note, false); return; }
+            if (note != null && speed == 0f && Time.unscaledTime < noteUntil) { view.ShowMessage(note, false); return; }
             note = null;
             bool show = level != DockAssistLevel.Off && !parked && speed == 0f && tries.CanRetry && !inPlace &&
                 (tries.CanHandOver || (tries.Trying && (tries.Failed > 0 || stuck >= StuckS)));
@@ -351,6 +390,7 @@ namespace Game.Gameplay
             if (!active || !tries.CanRetry) return false;
             if (!PlaceAtReverseStart()) { Note(DockTexts.Taken); return false; }
             dock.ReturnedToStart();
+            coach.Reset();
             tries.Returned();
             result = null;
             Note(DockTexts.Returned);

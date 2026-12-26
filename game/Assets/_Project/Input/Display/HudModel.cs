@@ -2,6 +2,25 @@ using System.Globalization;
 
 namespace Game.Controls
 {
+    /// <summary>Cab only. Hysteresis prevents flicker at walking speed. Selector changes include requests
+    /// that the gearbox cannot accept yet, but the displayed gear still comes from the transmission.</summary>
+    public struct CabManeuverStrip
+    {
+        bool known, slow;
+        int previous;
+        float until;
+
+        public bool Update(bool enabled, int speed, int selector, bool reverse, bool park, float now)
+        {
+            if (!enabled) { this = default; return false; }
+            if (known && selector != previous) until = now + 2f;
+            known = true;
+            previous = selector;
+            slow = speed <= (slow ? 12 : 9);
+            return slow || reverse || park || now < until;
+        }
+    }
+
     /// <summary>Warnings of the monitor HUD telltale row, most severe first (ADR 0283). Values index <see cref="HudTexts.Warning"/>.</summary>
     public enum HudWarning : byte
     {

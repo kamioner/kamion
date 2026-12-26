@@ -153,6 +153,17 @@ namespace Game.Tests
             mini.Relayout(true);
             Assert.IsTrue(mini.Visible, "minimap shown");
             var path = nav.Path;
+            nav.StepForTest(path.Points[0], 270f, 8f, 0.033f);
+            nav.DispatcherLine = "";
+            mini.Draw(0f);
+            int baseline = mini.Canvas.VertexCount;
+            const string line = "Za ekranami wybierz 2. zjazd z ronda.";
+            nav.DispatcherLine = line;
+            mini.Draw(0f);
+            // DisplayCanvas uses one quad per non-space character. Missing atlas sizes drop whole words.
+            Assert.AreEqual(baseline + 4 * line.Replace(" ", "").Length, mini.Canvas.VertexCount);
+            GcAllocCounter.AssertZero(() => mini.Draw(0f), message: "dispatcher wrapping allocates nothing");
+            nav.DispatcherLine = null;
             for (int i = 0; i < 30; i++) { nav.StepForTest(path.Points[i % path.Count], 270f, 8f, 0.033f); mini.Draw(0.033f); }
             mini.ResetStats();
             GcAllocCounter.AssertZero(() =>

@@ -46,6 +46,7 @@ namespace Game.UI.Skins
                     TrailerPhoto = Photo(camera, box, trailer.transform, false);
                     if (vehicle.Coupled) tractor.Encapsulate(box);
                 }
+                Game.Rendering.QualityProfileApplier.MatchPhoto(camera, Camera.main);
                 Yard = Photo(camera, tractor, vehicle.transform, true);
             }
             catch { Dispose(); throw; }
@@ -110,7 +111,7 @@ namespace Game.UI.Skins
             camera.targetTexture = rt;
             try
             {
-                var direction = body.TransformDirection(new Vector3(1, .25f, wide ? .70f : .20f)).normalized;
+                var direction = body.TransformDirection(new Vector3(1, wide ? .14f : .25f, wide ? .70f : .20f)).normalized;
                 var rotation = Quaternion.LookRotation(-direction, Vector3.up);
                 float radius = Mathf.Max(1f, box.extents.magnitude);
                 var target = box.center - (wide ? rotation * Vector3.right * radius * .39f : Vector3.zero);

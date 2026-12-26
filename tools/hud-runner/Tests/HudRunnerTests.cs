@@ -62,17 +62,69 @@ namespace HudRunner.Tests
         [Theory]
         [InlineData(1440)]
         [InlineData(1920)]
-        public void ReversingLeavesRoomForBothLowerGlassesAndTheMap(int width)
+        public void ReversingHidesMapEvenWhileWaitingForLowerGlasses(int width)
         {
             var input = new DesktopHudInput { Width = width, Height = 1080, Strip = true,
                 MirrorLeft = true, MirrorRight = true, MirrorWide = true, ReverseView = true, MirrorAspect = 171f / 384f };
             DesktopHudLayout.Solve(input, out var hud);
-            Assert.True(hud.ShowMirrorWide && hud.ShowNav && hud.ShowReverseView);
-            Assert.True(hud.Nav.height >= DesktopHudLayout.NavMinimum.y);
-            Assert.True(hud.Nav.yMax + DesktopHudLayout.MirrorHeadClear <= hud.MirrorWideLeft.yMin);
+            Assert.True(hud.ShowMirrorWide && !hud.ShowNav && hud.ShowReverseView);
             input.MirrorWide = false;
             DesktopHudLayout.Solve(input, out var waiting);
-            Assert.Equal(hud.Nav, waiting.Nav);
+            Assert.False(waiting.ShowNav);
+            Assert.Equal(hud.MirrorLeft, waiting.MirrorLeft);
+            input.ReverseView = false;
+            input.PinnedCamera = true;
+            DesktopHudLayout.Solve(input, out var pinned);
+            Assert.True(pinned.ShowNav && pinned.ShowReverseView);
+            input.PinnedCamera = false;
+            DesktopHudLayout.Solve(input, out var road);
+            Assert.True(road.ShowNav && !road.ShowReverseView);
+        }
+
+        [Fact]
+        public void OpenPanelLeavesClearRoadAndCameraOnSuperUltrawide()
+        {
+            foreach (float height in new[] { 1080f, 1440f, 1800f })
+            {
+                var input = Input(new Vector2(height * 16f / 9f, height), 4 | 16,
+                    HudPreferences.MirrorSizeDefault, 0, 0);
+                input.ScreenWidth = height * 32f / 9f;
+                DesktopHudLayout.Solve(input, out var hud);
+                Assert.True(hud.ShowDevPanel && hud.ShowReverseView);
+                Assert.True(hud.DevPanel.xMin >= hud.ClearView.xMax + DesktopHudLayout.Gap - 0.01f);
+                Assert.False(DesktopHudLayout.Intersects(hud.DevPanel, hud.ReverseView));
+                Assert.InRange((hud.ReverseView.width - 10) / (hud.ReverseView.height - 10), 1.777f, 1.778f);
+            }
+        }
+
+        [Fact]
+        public void ReversePictureUsesScreenWidthAndLeavesBothMirrorHeadsClear()
+        {
+            foreach (var m in k_Monitors)
+            foreach (float scale in new[] { 0.8f, 1f, 1.4f })
+            foreach (float drop in new[] { 0f, 1f })
+            foreach (float inset in new[] { 0f, 1f })
+            {
+                if (m.w < m.h) continue;
+                HudScaleModel.Solve(new HudScaleInput { SafePx = new Rect(0, 0, m.w, m.h), Dpi = 96,
+                    Desktop = true, UserScale = scale }, out var view);
+                var input = Input(view.SizeUnits, 7, HudPreferences.MirrorSizeMax, drop, inset);
+                input.ScreenWidth = m.w / view.PixelsPerUnit;
+                input.MirrorWide = true;
+                DesktopHudLayout.Solve(input, out var hud);
+                var camera = hud.ReverseView;
+                Assert.InRange((camera.width - 10) / input.ScreenWidth, 0.2999f, 0.3201f);
+                Assert.InRange((camera.width - 10) / (camera.height - 10), 1.777f, 1.778f);
+                Assert.True(hud.ShowMirrorLeft && hud.ShowMirrorRight && hud.ShowMirrorWide);
+                Assert.False(hud.ShowNav);
+                Assert.True(camera.yMin - 96 >= hud.Telltales.yMax - 0.01f);
+                var screen = new Rect((input.Width - input.ScreenWidth) / 2, 0, input.ScreenWidth, input.Height);
+                foreach (var glass in new[] { hud.MirrorLeft, hud.MirrorRight, hud.MirrorWideLeft, hud.MirrorWideRight })
+                {
+                    Assert.True(DesktopHudLayout.Inside(glass, screen));
+                    Assert.True(glass.xMax + 17.99f <= camera.xMin || glass.xMin - 17.99f >= camera.xMax);
+                }
+            }
         }
 
         [Fact]

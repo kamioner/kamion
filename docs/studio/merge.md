@@ -73,3 +73,27 @@ W próbach .NET odliczanie 39–6 m zeszło z 3536 B do 0 B, a 240 klatek przy s
 2. Przejechać dwa kursy w obu skórkach. Zmierzyć czas do pierwszej wypłaty, sprawdzić wybór pracy po wyszukaniu i możliwość fizycznego podjazdu po powrót. Na kursie z pamięci porównać zwykłe skróty z przypisaniami N i Enter do jazdy. Sprawdzić premię po wczytaniu, głośny manewr, napis przy łuku i skrót nazwy alei Paderewskiego.
 3. Minąć bramę, po 260 m ustawić nowy cel, sprawdzić głos i oba ekrany GPS. Wrócić na plac. Dwa razy ponowić cofanie, użyć placowego, zapisać i wznowić. Obejrzeć ocenę, kamery, ślad i pomijanie pokazu. Zmienić Y na RB, odłączyć pad, potwierdzić pierwszym Enterem. Na wypłacie sprawdzić A i krzyżak, lampkę postojowego oraz kierunkowskazy.
 4. Uruchomić EditMode i PlayMode, zwłaszcza NavTripTests, Petla06ReceiptTests i RoadTrafficTests. Przejechać granicę kafli w obu kierunkach. Porównać GC.Alloc i czas klatki z ruchem i bez, obejrzeć lusterka przy spojrzeniu w tył, światła i zmianę szczegółowości, sprawdzić zwolnienie siatek oraz powrót z ustawień kierownicy.
+
+# Integracja rundy 4 · 26.12.2026
+
+Gałąź `studio-runda4` powstała z `studio-integ3` (9c0faec349). Dołączono kolejno `main` (4c32533a1b), `studio-g-interfejs` (836930db5f) i `studio-g-jazda` (fa589f40a2). Git połączył tekst bez konfliktów. Wspólne ekrany zachowują przesunięcie podkładu mapy po zmianie kafla, czas przyjazdu przy rampie i obsługę zamykania wypłaty, a także nowe zegary, trzy stany GPS, zysk, kamerę i instruktora. Start przy Mazowieckiej bez zmian. KTL pozostaje wyłączony.
+
+## Co się zmieniło po odbiorze
+
+- W obu skórkach panel pauzy i lista klawiszy mają pełne krycie. Wokół nich nadal widać przyciemnioną grę.
+- Gdy można poprowadzić do załadunku, karta z „Prowadź” zastępuje pustą listę wraz z komunikatem o placu i przyciskiem powrotu. Na pozostałych listach przycisk „Plan pracy” otwiera plan pracy. Gdy nie ma dokąd prowadzić, pozostaje informacja o przyczynie.
+- Pierwszeństwo ma cofanie. W trasie prowadzi GPS podczas zapowiedzi głosowej, przygotowania i wykonania manewru oraz ostrzeżeń. Przy odległym manewrze może odezwać się dyspozytor, potem nauka pierwszego kursu. Podczas pauzy czas wskazówki stoi. Kurs z pamięci nie zużywa wskazówek.
+- Dyspozytor podaje czynność. [Pomiary DW678](swiat.md#runda-4--dyspozytor-na-dw678) obejmują trzy warianty powrotu. Minimapę zabezpieczono przed znikaniem liter przy łamaniu dłuższego napisu na dwa wiersze.
+
+## Sprawdzone poza grą
+
+Roslyn z bibliotekami Unity 6000.3.28f1 skompilował 1365 plików C# gry, edytora i testów oraz osobno Game.Gameplay dla Windows bez UNITY_EDITOR. W 13 projektach `dotnet test -c Release` przeszło 1286/1286 bez pominięć, w tym odczyt dawnych ksiąg, profilu i kursu bez pola wskazówek. Format zapisów bez zmian. Test WAV potwierdził nagłówki RIFF/WAVE i SHA-256 dla 100 nagrań z głównego repozytorium skopiowanych do katalogu wyjściowego testu. Nowy ReverseCoach.cs ma własny plik .meta z unikalnym GUID.
+
+Przeszły też 36 tras wzorcowych, 170 scenariuszy fizyki (1057 kontroli), zegar, wycieraczki i chmury. Pomiar .NET dla 6000 kroków dyspozytora dał 0 B. Kierowca wykonujący tylko polecenia instruktora zaliczył 300/300 manewrów przy małych odchyleniach i 196/300 w szerszej serii. W 102 próbach z tej drugiej grupy instruktor zamilkł. [Model kinematyczny i zakresy startu](jazda.md) pomijają kolizje. Logi, trasy i TRX są w `artifacts/studio/fala8/` głównego repozytorium.
+
+## Odbiór w grze · UNVERIFIED
+
+1. W obu skórkach zatrzymać grę przy widocznym „450 m”. Sprawdzić panel, klawisze, powrót z ustawień i wznowienie. W PlayMode uruchomić MainMenuScreenTests.
+2. Przejechać z Mazowieckiej do Wiaduktu. Na DW678 porównać obie mapy, głos, napisy i rzeczywiste miejsca. Sprawdzić objazd, wznowienie ze starego zapisu i kurs z pamięci. Uruchomić NavTripTests i NavHudTests, zmierzyć GC.Alloc podczas zmiany napisów.
+3. Na obu rampach cofać tylko według instruktora. Sprawdzić ciszę przy dużym odchyleniu, próbę od nowa, przeszkody, lusterka, znikanie GPS i powrót do potwierdzenia rozładunku. Wczytać stary zapis przy rampie i sprawdzić jedną wypłatę.
+4. Po wypłacie sprawdzić zysk i otworzyć zlecenia poza placem. Enter i A mają wybrać „Prowadź” i ustawić dojazd do wskazanego załadunku. Sprawdzić też brak pobliskiej oferty oraz „Plan pracy”. Uruchomić Petla03Tests i Petla06ReceiptTests.

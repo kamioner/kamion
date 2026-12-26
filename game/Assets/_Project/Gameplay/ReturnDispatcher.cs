@@ -6,8 +6,8 @@ using UnityEngine;
 
 namespace Game.Gameplay
 {
-    // After FirstCourseCoach (70), before both navigation displays (100/110).
-    [DefaultExecutionOrder(80)]
+    // GPS was sampled in Update. Decide after DockManoeuvre (60), before FirstCourseCoach (70).
+    [DefaultExecutionOrder(65)]
     public sealed class ReturnDispatcher : MonoBehaviour
     {
         NavStreamFollower follower;
@@ -26,6 +26,7 @@ namespace Game.Gameplay
 
         void LateUpdate()
         {
+            if (Game.UI.Skins.MainMenu.MainMenuScreen.Paused) return;
             var nav = follower ? follower.nav : null;
             if (!nav) return;
             var terms = follower.ActiveTerms;
@@ -46,7 +47,8 @@ namespace Game.Gameplay
             }
 
             var gps = nav.Guidance;
-            bool busy = nav.VoiceBusy || dock.GuideActive || nav.DeliveryDock.HasValue || nav.Restriction.Active || nav.ShowNoReturnWarning ||
+            bool busy = nav.VoiceBusy || dock.Phase != FirstCourseGuide.Dock.None || nav.DeliveryDock.HasValue ||
+                nav.Restriction.Active || nav.ShowNoReturnWarning ||
                 HudPreferences.Current.HintsOff || FullMapView.IsOpen || UiFocus.HasModal;
             if (!busy && gps.HasRoute && gps.Segment > 0)
             {
