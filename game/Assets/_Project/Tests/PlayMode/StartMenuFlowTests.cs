@@ -39,6 +39,8 @@ namespace Game.Tests
                 PlayerPrefs.DeleteKey(fps);
                 CheckMenu("High", 60, false); // A, synthetic hardware choice
 
+                PlayerPrefs.SetInt(light, 0);
+                Assert.AreEqual("overcast", StartMenuOptions.Load().LightingId);
                 PlayerPrefs.SetInt(light, 1);
                 PlayerPrefs.SetString(tier, "Low");
                 PlayerPrefs.SetInt(fps, 30);
@@ -62,7 +64,7 @@ namespace Game.Tests
         {
             Assert.IsTrue(QualityTiers.Apply(tier));
             Application.targetFrameRate = target;
-            string lighting = migrated ? "lowsun" : "overcast";
+            string lighting = migrated ? "lowsun" : "clear";
             for (int open = 0; open < 2; open++)
             {
                 var menu = BootMenu.Create(null, StartMenuOptions.Load(), new List<(string, Action)> { ("A", () => { }) }, null);
