@@ -94,6 +94,31 @@ namespace TrafficRunner.Tests
 
         struct Result { public float Seconds, HardestBrake, LongestStop; public int MaxCars; }
 
+        [Fact]
+        public void LookingBackAfterAPassDoesNotSendACarPastTheEndOfItsRoad()
+        {
+            var lane = World.Sections.Where(s => s.Route == "etap2-tam").OrderByDescending(s => s.Length).First();
+            var sim = new RoadTrafficSim(new[] { lane }, World.Config, 21);
+            int hint = 0;
+            lane.Point(lane.Length - 200, 0, ref hint, out double x, out double y, out _, out _);
+            World.Drive.Project(x, y, out float s, out _, out _);
+            var v = new Truck(World.Drive.Length - s, 0).View;
+            float furthest = 0;
+            for (int i = 0; i < 5000; i++)
+            {
+                sim.Step(Truck.Dt, v);
+                if (sim.Released == 0) continue;
+                sim.Releasing = false;
+                var car = sim[0];
+                if (car.Phase == Phase.Free) break;
+                if (car.S > lane.Length - 8) { v.CameraDx = -v.Tractor.Dx; v.CameraDy = -v.Tractor.Dy; }
+                furthest = Math.Max(furthest, car.S + RoadTrafficSim.CarHalfLength);
+            }
+            Assert.True(furthest <= lane.Length, $"Front beyond the road section by {furthest - lane.Length:F2} m");
+            Assert.Equal(1, sim.MetOncoming);
+            Assert.Equal(0, sim.VisibleRemovals);
+        }
+
         /// <summary>Runs until the truck is past the last section; checks car against car and car against truck independently of the sim.</summary>
         static Result Run(RoadTrafficSim sim, Truck truck, Action<float, Truck, RoadTrafficSim> driver = null, float maxSeconds = 1500f)
         {

@@ -345,7 +345,10 @@ namespace Game.Gameplay.Traffic
                 car.WorldCheckS = 0.5f;
                 if (m_World != null && !m_World.Ready(car.Pose.X, car.Pose.Y)) { Remove(car, view); return; }
             }
-            if (car.S + CarHalfLength >= section.Length - 1.5f && (hidden || AheadOfPlayer(car))) Remove(car, view);
+            // Retire a passing car once it is out of sight. A late look back must not demand
+            // an emergency stop just a few metres before the end of the carriageway.
+            if (car.Met && !m_Own[car.Section] && Hidden(car.Pose.X, car.Pose.Y, view)) Remove(car, view);
+            else if (car.S + CarHalfLength >= section.Length - 1.5f && (hidden || AheadOfPlayer(car))) Remove(car, view);
             // Out of sight now but not at the end of the section any more: leave while nobody looks.
             else if (hidden && AheadOfPlayer(car) && !LeavesUnseen(car.Section, car.S, car.Factor)) Remove(car, view);
             // Nothing may stay for good: least of all something standing in front of the player.
