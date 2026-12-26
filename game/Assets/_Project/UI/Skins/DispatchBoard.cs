@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UIElements;
 
 namespace Game.UI.Skins
@@ -94,6 +95,7 @@ namespace Game.UI.Skins
         readonly Func<string> activeCargo;
         readonly PanelSettings panel;
         readonly UIDocument document;
+        readonly List<PanelEventHandler> handlers = new List<PanelEventHandler>();
         bool offers, confirmingAbandon;
 
         public DispatchBoard(DispatchModel data, Action back, Texture map = null, Navigation.NavigationService nav = null,
@@ -144,6 +146,23 @@ namespace Game.UI.Skins
             offers = true;
             if (firstJob != null) model.Select(firstJob);
             Refresh();
+        }
+
+        // The Toolkit button can have focus before uGUI has created the panel's
+        // submit target. Restore that target once it exists, as in MainMenuView.
+        public void KeepFocus()
+        {
+            var events = EventSystem.current;
+            if (!events || events.alreadySelecting || events.currentSelectedGameObject) return;
+            var target = document.rootVisualElement.panel;
+            if (target?.focusController?.focusedElement == null) return;
+            events.GetComponentsInChildren(false, handlers);
+            foreach (var handler in handlers)
+            {
+                if (handler.panel != target) continue;
+                events.SetSelectedGameObject(handler.gameObject);
+                break;
+            }
         }
 
         /// <summary>Selects an offer and puts the focus on "Jadę": one press takes the course.</summary>

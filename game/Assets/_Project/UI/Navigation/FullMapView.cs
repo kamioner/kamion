@@ -553,6 +553,7 @@ namespace Game.UI.Navigation
                     else if (m_ProposedOffer != null && m_Board.Propose(m_ProposedOffer)) m_ProposedOffer = null;
                     else m_Board.Refresh();
                 }
+                m_Board?.KeepFocus();
                 return;
             }
             int key = StateKey();
