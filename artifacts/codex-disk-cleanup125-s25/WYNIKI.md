@@ -1,207 +1,207 @@
-# Kontrola dysków 26.12.2026 • codex-disk-cleanup125-s25 
+# Kontrola dysków 26.12.2026 • codex-disk-cleanup125-s25
 
 Wolne przed pracą w GB (10⁹ B) C 37,945041, D 29,170422, E 55,894893. Rozmiary logiczne do 30 największych katalogów na grupę, bez dowiązań. Library jest częścią worktree. Pominięto chronione artefakty build11, build12, record, redo-runner i placu magazynu.
 
-## D:\kamion-wt 
+## D:\kamion-wt
 
 | GB | Katalog |
 |---:|---|
-| 70021482778.000000 | codex-odbior-13-s25 |
-| 27148010786.000000 | codex-publikacja13-s25 |
-| 11892855904.000000 | codex-kafle-poprawki-s25 |
-| 11464600980.000000 | codex-ktl-q15-ladowanie-s25 |
-| 11281089181.000000 | codex-ktl-odbior-unity-s25 |
-| 10201688213.000000 | codex-siatki-pomiar-s25 |
-| 9395793987.000000 | codex-ktl-q5-19-s25 |
-| 7373052649.000000 | tile-podlaskie-067-106-r2-s25 |
-| 7331982281.000000 | tile-podlaskie-079-085-r2-s25 |
-| 7176156930.000000 | tile-podlaskie-063-107-r2-s25 |
-| 6129625445.000000 | codex-ktl-eksport-001-s25 |
-| 6077844659.000000 | codex-g91-b6703-s25 |
-| 5815081910.000000 | codex-g56-b3201-s25 |
-| 4754037599.000000 | codex-post12-integ4-s25 |
-| 4746099735.000000 | codex-post12-integ3-s25 |
-| 2109283829.000000 | studio-pierwsza-godzina |
-| 2100448730.000000 | studio-interfejs |
-| 2074619258.000000 | studio-rezyser |
+| 70.021483 | codex-odbior-13-s25 |
+| 27.148011 | codex-publikacja13-s25 |
+| 11.892856 | codex-kafle-poprawki-s25 |
+| 11.464601 | codex-ktl-q15-ladowanie-s25 |
+| 11.281089 | codex-ktl-odbior-unity-s25 |
+| 10.201688 | codex-siatki-pomiar-s25 |
+| 9.395794 | codex-ktl-q5-19-s25 |
+| 7.373053 | tile-podlaskie-067-106-r2-s25 |
+| 7.331982 | tile-podlaskie-079-085-r2-s25 |
+| 7.176157 | tile-podlaskie-063-107-r2-s25 |
+| 6.129625 | codex-ktl-eksport-001-s25 |
+| 6.077845 | codex-g91-b6703-s25 |
+| 5.815082 | codex-g56-b3201-s25 |
+| 4.754038 | codex-post12-integ4-s25 |
+| 4.746100 | codex-post12-integ3-s25 |
+| 2.109284 | studio-pierwsza-godzina |
+| 2.100449 | studio-interfejs |
+| 2.074619 | studio-rezyser |
 
-## REPO\.claude\worktrees 
-
-| GB | Katalog |
-|---:|---|
-| 67416577007.000000 | win-build |
-| 11823904239.000000 | agent-a492e5af856a32ed3 |
-| 10313738798.000000 | mistral-runnery-net-s25 |
-| 8484099738.000000 | agent-a1e9a7a0a869fb425 |
-| 7965309538.000000 | tile-podlaskie-090-138-s25 |
-| 7385309905.000000 | tile-dk65-grajewo-22-s25 |
-| 6894482705.000000 | tile-dk65-grajewo-23-s25 |
-| 6802019936.000000 | mistral-waskie-drogi-pomiar-s25 |
-| 6765896867.000000 | mistral-domy-na-drodze-s25 |
-| 6343105924.000000 | mistral-place-odbioru-s25 |
-| 6316810319.000000 | helium-starty-ofert-s25 |
-| 6304150616.000000 | helium-ktl-droga-teren-s25 |
-| 6303297753.000000 | mistral-limity-tras-s25 |
-| 6302649931.000000 | helium-strzalki-pasow-s25 |
-| 6301088570.000000 | helium-znaki-miejsca-s25 |
-| 6300981402.000000 | mistral-zatrzymania-obrazu-s25 |
-| 6300908582.000000 | mistral-start-kursu-przeglad-s25 |
-| 6300539217.000000 | helium-ktl-092-092-s25 |
-| 6299322204.000000 | helium-znaki-naprawa-s25 |
-| 6298309006.000000 | mistral-znaki-poprawki-s25 |
-| 6298125438.000000 | mistral-znaki-oferty-s25 |
-| 6298095937.000000 | mistral-szerokosc-poprawki2-s25 |
-| 6297684124.000000 | mistral-szerokosc-poprawki-s25 |
-| 6297349173.000000 | helium-dzialki-szybkosc-s25 |
-| 6297275956.000000 | helium-budynki-na-jezdni-s25 |
-| 6297227862.000000 | opus-przeglad-dzialki-s25 |
-| 6296118847.000000 | grok-przeglad-tekstury-s25 |
-| 6284654339.000000 | mistral-backlog-stan-s25 |
-| 6243751964.000000 | codex-ktl-eksport-036-s25 |
-| 6243750642.000000 | codex-ktl-eksport-040-s25 |
-
-## C:\kamion-wt 
+## REPO\.claude\worktrees
 
 | GB | Katalog |
 |---:|---|
-| 26394291124.000000 | codex-kafle-ogon-s25 |
-| 8353264366.000000 | codex-ktl-profile-drog-s25 |
-| 8025496209.000000 | tile-podlaskie-062-099-s25 |
-| 7753422125.000000 | tile-podlaskie-088-151-s25 |
-| 7633204314.000000 | tile-podlaskie-062-099-r2-s25 |
-| 6736592310.000000 | codex-petla-fix-01-s25 |
-| 6652746187.000000 | codex-integ-gra-s25 |
-| 6319261086.000000 | codex-integ-kursy-s25 |
-| 6317332236.000000 | codex-ktl-q11-las-szwy-s25 |
-| 6309143154.000000 | codex-integ-szerokosci-s25 |
-| 6306243400.000000 | codex-integ-generator-s25 |
-| 6305044892.000000 | codex-fala-s26 |
-| 6131402321.000000 | codex-etap3-plan-s25 |
-| 6062054148.000000 | tile-podlaskie-104-151-r2-s25 |
-| 6054677370.000000 | codex-g80-b5601-s25 |
-| 6004943791.000000 | tile-podlaskie-069-118-s25 |
-| 5985638652.000000 | codex-g70-b4614-s25 |
-| 5890177921.000000 | codex-g63-b3907-s25 |
-| 5879844585.000000 | codex-g63-b3903-s25 |
-| 2156793708.000000 | studio-swiat |
-| 2093782802.000000 | studio-jazda |
-| 2089110005.000000 | studio-silnik |
+| 67.416577 | win-build |
+| 11.823904 | agent-a492e5af856a32ed3 |
+| 10.313739 | mistral-runnery-net-s25 |
+| 8.484100 | agent-a1e9a7a0a869fb425 |
+| 7.965310 | tile-podlaskie-090-138-s25 |
+| 7.385310 | tile-dk65-grajewo-22-s25 |
+| 6.894483 | tile-dk65-grajewo-23-s25 |
+| 6.802020 | mistral-waskie-drogi-pomiar-s25 |
+| 6.765897 | mistral-domy-na-drodze-s25 |
+| 6.343106 | mistral-place-odbioru-s25 |
+| 6.316810 | helium-starty-ofert-s25 |
+| 6.304151 | helium-ktl-droga-teren-s25 |
+| 6.303298 | mistral-limity-tras-s25 |
+| 6.302650 | helium-strzalki-pasow-s25 |
+| 6.301089 | helium-znaki-miejsca-s25 |
+| 6.300981 | mistral-zatrzymania-obrazu-s25 |
+| 6.300909 | mistral-start-kursu-przeglad-s25 |
+| 6.300539 | helium-ktl-092-092-s25 |
+| 6.299322 | helium-znaki-naprawa-s25 |
+| 6.298309 | mistral-znaki-poprawki-s25 |
+| 6.298125 | mistral-znaki-oferty-s25 |
+| 6.298096 | mistral-szerokosc-poprawki2-s25 |
+| 6.297684 | mistral-szerokosc-poprawki-s25 |
+| 6.297349 | helium-dzialki-szybkosc-s25 |
+| 6.297276 | helium-budynki-na-jezdni-s25 |
+| 6.297228 | opus-przeglad-dzialki-s25 |
+| 6.296119 | grok-przeglad-tekstury-s25 |
+| 6.284654 | mistral-backlog-stan-s25 |
+| 6.243752 | codex-ktl-eksport-036-s25 |
+| 6.243751 | codex-ktl-eksport-040-s25 |
 
-## E:\kamion-wt 
-
-| GB | Katalog |
-|---:|---|
-| 203835876722.000000 | build12-s25 |
-| 59079456740.000000 | codex-kafle-komplet-s25 |
-| 17610071335.000000 | codex-ktl-q13-player-s25 |
-| 15089660717.000000 | codex-szybszy-generator-s25 |
-| 13514791240.000000 | codex-grajewo-build-s25 |
-| 13182723510.000000 | codex-ktl-q16-zimny-start-s25 |
-| 11462648331.000000 | codex-ktl-q14-knyszyn-s25 |
-| 8768774499.000000 | codex-ktl-q12-obraz-s25 |
-| 7896502484.000000 | tile-podlaskie-089-153-s25 |
-| 7744861082.000000 | tile-podlaskie-091-136-s25 |
-| 6314508493.000000 | codex-siatki-wspolne-s25 |
-| 6307422712.000000 | codex-slepe-pasy-s25 |
-| 6306411105.000000 | codex-podlasie-produkty93-s25 |
-| 6306365285.000000 | codex-disk-cleanup124-s25 |
-| 6306346993.000000 | codex-disk-cleanup125-s25 |
-| 6305906552.000000 | codex-brama-magazynu-s25 |
-| 6280340205.000000 | codex-ktl-luki-naprawa-s25 |
-| 6225421178.000000 | codex-ktl-eksport-027-s25 |
-| 5991704073.000000 | codex-g71-b4703-s25 |
-| 4949317221.000000 | codex-g11-polskie-nazwy-s25 |
-| 2015779766.000000 | grok-odczyt |
-
-## REPO\artifacts 
+## C:\kamion-wt
 
 | GB | Katalog |
 |---:|---|
-| 13501689189.000000 | codex-kafle-przebudowa12-s25 |
-| 7104410529.000000 | codex-integ-gra-s25 |
-| 6032756142.000000 | fala-s26 |
-| 4934759050.000000 | codex-dw669-publikacja-s25 |
-| 4586379175.000000 | codex-main-unity-s25 |
-| 3157478954.000000 | codex-przeglad-szerokosci3-s25 |
-| 3097674652.000000 | codex-main-unity5-s25 |
-| 2880471309.000000 | codex-siatki-integracja-s25 |
-| 2761734775.000000 | codex-main-unity4-s25 |
-| 2631118653.000000 | studio |
-| 2428900286.000000 | codex-bramy-dw669-s25 |
-| 2418450573.000000 | codex-main-unity2-s25 |
-| 2392515526.000000 | build13-s26 |
-| 2224296065.000000 | codex-petla-odbior3-s25 |
-| 1825286419.000000 | codex-limity-predkosci-s25 |
-| 1257366594.000000 | codex-odbior-nowe-kafle-s25 |
-| 1074990269.000000 | codex-tekstury-wspolne-s25 |
-| 978972491.000000 | tile-podlaskie-115-077-s25 |
-| 903916986.000000 | codex-ktl-q10-odbior-s25 |
-| 756773313.000000 | codex-ktl-q5-02-s25 |
-| 755179880.000000 | codex-dojazd-do-doku-s25 |
-| 723663019.000000 | codex-siatki-pomiar-s25 |
-| 646677935.000000 | tile-podlaskie-097-122-r2-s25 |
-| 614855816.000000 | codex-pomiar-bez-zdjec-s25 |
-| 494978893.000000 | tile-podlaskie-072-101-s25 |
-| 478764540.000000 | tile-podlaskie-086-136-s25 |
-| 366550408.000000 | codex-ktl-q4-05-s25 |
-| 354391316.000000 | lead-s25 |
-| 314141204.000000 | codex-grajewo-naprawa-s25 |
-| 240927911.000000 | codex-odbior-13-s25 |
+| 26.394291 | codex-kafle-ogon-s25 |
+| 8.353264 | codex-ktl-profile-drog-s25 |
+| 8.025496 | tile-podlaskie-062-099-s25 |
+| 7.753422 | tile-podlaskie-088-151-s25 |
+| 7.633204 | tile-podlaskie-062-099-r2-s25 |
+| 6.736592 | codex-petla-fix-01-s25 |
+| 6.652746 | codex-integ-gra-s25 |
+| 6.319261 | codex-integ-kursy-s25 |
+| 6.317332 | codex-ktl-q11-las-szwy-s25 |
+| 6.309143 | codex-integ-szerokosci-s25 |
+| 6.306243 | codex-integ-generator-s25 |
+| 6.305045 | codex-fala-s26 |
+| 6.131402 | codex-etap3-plan-s25 |
+| 6.062054 | tile-podlaskie-104-151-r2-s25 |
+| 6.054677 | codex-g80-b5601-s25 |
+| 6.004944 | tile-podlaskie-069-118-s25 |
+| 5.985639 | codex-g70-b4614-s25 |
+| 5.890178 | codex-g63-b3907-s25 |
+| 5.879845 | codex-g63-b3903-s25 |
+| 2.156794 | studio-swiat |
+| 2.093783 | studio-jazda |
+| 2.089110 | studio-silnik |
 
-## Library 
+## E:\kamion-wt
 
 | GB | Katalog |
 |---:|---|
-| 48942055242.000000 | E:\kamion-wt\build12-s25\game\Library |
-| 18830890837.000000 | REPO\.claude\worktrees\win-build\game\Library |
-| 5814088938.000000 | D:\kamion-wt\codex-odbior-13-s25\game\Library |
-| 5657980240.000000 | D:\kamion-wt\codex-odbior-13-s25\artifacts\integ\preview\game\Library |
-| 3004969450.000000 | E:\kamion-wt\codex-kafle-komplet-s25\artifacts\q\game\Library |
-| 2878327423.000000 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\game\Library |
-| 580964730.000000 | REPO\.claude\worktrees\agent-a1e9a7a0a869fb425\game\Library |
-| 6882529.000000 | E:\kamion-wt\codex-ktl-q16-zimny-start-s25\artifacts\iso\game\Library |
-| 6882529.000000 | E:\kamion-wt\codex-ktl-q14-knyszyn-s25\artifacts\iso\game\Library |
-| 6882529.000000 | D:\kamion-wt\codex-publikacja13-s25\artifacts\q\game\Library |
-| 6882529.000000 | D:\kamion-wt\codex-ktl-q15-ladowanie-s25\artifacts\iso\game\Library |
-| 6882529.000000 | D:\kamion-wt\codex-kafle-poprawki-s25\game\Library |
-| 6882529.000000 | C:\kamion-wt\codex-ktl-profile-drog-s25\artifacts\iso\game\Library |
-| 6882529.000000 | C:\kamion-wt\codex-kafle-ogon-s25\artifacts\q\game\Library |
-| 6882529.000000 | C:\kamion-wt\codex-integ-gra-s25\game\Library |
+| 203.835877 | build12-s25 |
+| 59.079457 | codex-kafle-komplet-s25 |
+| 17.610071 | codex-ktl-q13-player-s25 |
+| 15.089661 | codex-szybszy-generator-s25 |
+| 13.514791 | codex-grajewo-build-s25 |
+| 13.182724 | codex-ktl-q16-zimny-start-s25 |
+| 11.462648 | codex-ktl-q14-knyszyn-s25 |
+| 8.768774 | codex-ktl-q12-obraz-s25 |
+| 7.896502 | tile-podlaskie-089-153-s25 |
+| 7.744861 | tile-podlaskie-091-136-s25 |
+| 6.314508 | codex-siatki-wspolne-s25 |
+| 6.307423 | codex-slepe-pasy-s25 |
+| 6.306411 | codex-podlasie-produkty93-s25 |
+| 6.306365 | codex-disk-cleanup124-s25 |
+| 6.306347 | codex-disk-cleanup125-s25 |
+| 6.305907 | codex-brama-magazynu-s25 |
+| 6.280340 | codex-ktl-luki-naprawa-s25 |
+| 6.225421 | codex-ktl-eksport-027-s25 |
+| 5.991704 | codex-g71-b4703-s25 |
+| 4.949317 | codex-g11-polskie-nazwy-s25 |
+| 2.015780 | grok-odczyt |
 
-## Temp, obj i cache Pythona 
+## REPO\artifacts
 
 | GB | Katalog |
 |---:|---|
-| 4067581.000000 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\matplotlib\__pycache__ |
-| 3469180.000000 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\scipy\stats\__pycache__ |
-| 2305557.000000 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\pandas\core\__pycache__ |
-| 1434279.000000 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\scipy\optimize\__pycache__ |
-| 1212241.000000 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\PIL\__pycache__ |
-| 1170716.000000 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\_pytest\__pycache__ |
-| 1159101.000000 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\scipy\signal\__pycache__ |
-| 1015257.000000 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\numpy\_core\__pycache__ |
-| 990501.000000 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\pandas\core\indexes\__pycache__ |
-| 957502.000000 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\pandas\core\arrays\__pycache__ |
-| 885083.000000 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\networkx\algorithms\__pycache__ |
-| 880620.000000 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\numpy\lib\__pycache__ |
-| 778650.000000 | C:\kamion-wt\codex-integ-generator-s25\.pytest_cache |
-| 775424.000000 | C:\kamion-wt\codex-integ-szerokosci-s25\.pytest_cache |
-| 774817.000000 | C:\kamion-wt\codex-integ-kursy-s25\.pytest_cache |
-| 773500.000000 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\pandas\io\__pycache__ |
-| 719742.000000 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\scipy\interpolate\__pycache__ |
-| 644623.000000 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\geopandas\__pycache__ |
-| 632819.000000 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\scipy\sparse\__pycache__ |
-| 613587.000000 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\matplotlib\axes\__pycache__ |
-| 527673.000000 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\scipy\integrate\__pycache__ |
-| 525682.000000 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\scipy\linalg\__pycache__ |
-| 511542.000000 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\networkx\generators\__pycache__ |
-| 503288.000000 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\pyparsing\__pycache__ |
-| 501908.000000 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\numpy\f2py\__pycache__ |
-| 473785.000000 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\pandas\core\groupby\__pycache__ |
-| 469705.000000 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\numpy\polynomial\__pycache__ |
-| 401771.000000 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\networkx\classes\__pycache__ |
-| 400255.000000 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\click\__pycache__ |
-| 400047.000000 | REPO\.claude\worktrees\win-build\tools\blender\truck\interior\__pycache__ |
+| 13.501689 | codex-kafle-przebudowa12-s25 |
+| 7.104411 | codex-integ-gra-s25 |
+| 6.032756 | fala-s26 |
+| 4.934759 | codex-dw669-publikacja-s25 |
+| 4.586379 | codex-main-unity-s25 |
+| 3.157479 | codex-przeglad-szerokosci3-s25 |
+| 3.097675 | codex-main-unity5-s25 |
+| 2.880471 | codex-siatki-integracja-s25 |
+| 2.761735 | codex-main-unity4-s25 |
+| 2.631119 | studio |
+| 2.428900 | codex-bramy-dw669-s25 |
+| 2.418451 | codex-main-unity2-s25 |
+| 2.392516 | build13-s26 |
+| 2.224296 | codex-petla-odbior3-s25 |
+| 1.825286 | codex-limity-predkosci-s25 |
+| 1.257367 | codex-odbior-nowe-kafle-s25 |
+| 1.074990 | codex-tekstury-wspolne-s25 |
+| 0.978972 | tile-podlaskie-115-077-s25 |
+| 0.903917 | codex-ktl-q10-odbior-s25 |
+| 0.756773 | codex-ktl-q5-02-s25 |
+| 0.755180 | codex-dojazd-do-doku-s25 |
+| 0.723663 | codex-siatki-pomiar-s25 |
+| 0.646678 | tile-podlaskie-097-122-r2-s25 |
+| 0.614856 | codex-pomiar-bez-zdjec-s25 |
+| 0.494979 | tile-podlaskie-072-101-s25 |
+| 0.478765 | tile-podlaskie-086-136-s25 |
+| 0.366550 | codex-ktl-q4-05-s25 |
+| 0.354391 | lead-s25 |
+| 0.314141 | codex-grajewo-naprawa-s25 |
+| 0.240928 | codex-odbior-13-s25 |
+
+## Library
+
+| GB | Katalog |
+|---:|---|
+| 48.942055 | E:\kamion-wt\build12-s25\game\Library |
+| 18.830891 | REPO\.claude\worktrees\win-build\game\Library |
+| 5.814089 | D:\kamion-wt\codex-odbior-13-s25\game\Library |
+| 5.657980 | D:\kamion-wt\codex-odbior-13-s25\artifacts\integ\preview\game\Library |
+| 3.004969 | E:\kamion-wt\codex-kafle-komplet-s25\artifacts\q\game\Library |
+| 2.878327 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\game\Library |
+| 0.580965 | REPO\.claude\worktrees\agent-a1e9a7a0a869fb425\game\Library |
+| 0.006883 | E:\kamion-wt\codex-ktl-q16-zimny-start-s25\artifacts\iso\game\Library |
+| 0.006883 | E:\kamion-wt\codex-ktl-q14-knyszyn-s25\artifacts\iso\game\Library |
+| 0.006883 | D:\kamion-wt\codex-publikacja13-s25\artifacts\q\game\Library |
+| 0.006883 | D:\kamion-wt\codex-ktl-q15-ladowanie-s25\artifacts\iso\game\Library |
+| 0.006883 | D:\kamion-wt\codex-kafle-poprawki-s25\game\Library |
+| 0.006883 | C:\kamion-wt\codex-ktl-profile-drog-s25\artifacts\iso\game\Library |
+| 0.006883 | C:\kamion-wt\codex-kafle-ogon-s25\artifacts\q\game\Library |
+| 0.006883 | C:\kamion-wt\codex-integ-gra-s25\game\Library |
+
+## Temp, obj i cache Pythona
+
+| GB | Katalog |
+|---:|---|
+| 0.004068 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\matplotlib\__pycache__ |
+| 0.003469 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\scipy\stats\__pycache__ |
+| 0.002306 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\pandas\core\__pycache__ |
+| 0.001434 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\scipy\optimize\__pycache__ |
+| 0.001212 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\PIL\__pycache__ |
+| 0.001171 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\_pytest\__pycache__ |
+| 0.001159 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\scipy\signal\__pycache__ |
+| 0.001015 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\numpy\_core\__pycache__ |
+| 0.000991 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\pandas\core\indexes\__pycache__ |
+| 0.000958 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\pandas\core\arrays\__pycache__ |
+| 0.000885 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\networkx\algorithms\__pycache__ |
+| 0.000881 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\numpy\lib\__pycache__ |
+| 0.000779 | C:\kamion-wt\codex-integ-generator-s25\.pytest_cache |
+| 0.000775 | C:\kamion-wt\codex-integ-szerokosci-s25\.pytest_cache |
+| 0.000775 | C:\kamion-wt\codex-integ-kursy-s25\.pytest_cache |
+| 0.000773 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\pandas\io\__pycache__ |
+| 0.000720 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\scipy\interpolate\__pycache__ |
+| 0.000645 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\geopandas\__pycache__ |
+| 0.000633 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\scipy\sparse\__pycache__ |
+| 0.000614 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\matplotlib\axes\__pycache__ |
+| 0.000528 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\scipy\integrate\__pycache__ |
+| 0.000526 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\scipy\linalg\__pycache__ |
+| 0.000512 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\networkx\generators\__pycache__ |
+| 0.000503 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\pyparsing\__pycache__ |
+| 0.000502 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\numpy\f2py\__pycache__ |
+| 0.000474 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\pandas\core\groupby\__pycache__ |
+| 0.000470 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\numpy\polynomial\__pycache__ |
+| 0.000402 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\networkx\classes\__pycache__ |
+| 0.000400 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\click\__pycache__ |
+| 0.000400 | REPO\.claude\worktrees\win-build\tools\blender\truck\interior\__pycache__ |
 
 ## Poza rejestrem Git
 
@@ -212,7 +212,29 @@ Wolne przed pracą w GB (10⁹ B) C 37,945041, D 29,170422, E 55,894893. Rozmiar
 
  D:/kamion-backup brak katalogu
 
-## Niescalone gałęzie lokalne z zakończonym procesem, również bez worktree
+## Wynik
+
+| Dysk | Przed GB | Po GB | Zmiana GB | Odzyskano w zadaniu GB |
+|---|---:|---:|---:|---:|
+| C | 37.945 | 37.098 | -0.847 | 0 |
+| D | 29.170 | 22.520 | -6.651 | 0 |
+| E | 55.895 | 60.900 | +5.005 | 0 |
+
+Zmiany obejmują cały wolumin podczas równoległych prac. Skan bez błędów odczytu. REPO oznacza katalog główny. Pomiary katalogów wykonano kolejno, stan Git odświeżono na końcu.
+
+Nie usunięto żadnego worktree, gałęzi ani katalogu. Po sprawdzeniu kolejek, listy merge-skip i ochrony lidera jedyny zakończony worktree ze scaloną bieżącą gałęzią, codex-integ-gra-s25, zostaje ze względu na merge-skip i nieśledzone .meta. W codex-odbior-13-s25 sprawdzono faktyczną gałąź studio-integ2, niescaloną i odrębną od nazwy katalogu. Katalog chroni też rmwt.ps1. Poza rejestrem codex-game-triage126-s25 ma niescalony wynik, a tile-bialystok-dojlidy-gorne-s25 jest chroniony. Próba git worktree prune -n -v bez wskazań.
+
+Duże Library oraz największe cache Pythona należą do chronionych katalogów. Brak kwalifikujących się bezpiecznych porządków w Library, Temp i obj. Cache uv leży poza repo w profilu użytkownika, więc nie uruchamiano prune. W skanowanych katalogach brak cli-try*.log powyżej 50 MB. Bez zmian gry, Unity, visual-qa i testów GIS.
+
+## Decyzje lidera
+
+1. D ma najmniej miejsca. Ustalić z właścicielem studio-integ2, kiedy można zabezpieczyć produkty codex-odbior-13-s25 i zwolnić obie Library (łącznie 11,472 GB logiczne). Osobno przejrzeć codex-publikacja13-s25 (27,148 GB całego katalogu).
+2. Na C rozważyć archiwizację artifacts/codex-kafle-przebudowa12-s25 (13,502 GB) i sprawdzić nieśledzone pliki poleceniem git -C C:/kamion-wt/codex-integ-gra-s25 status --short.
+3. Na E zachować build12 i produkty do odbioru. Powtórzyć Get-PSDrive C,D,E.
+
+## Niescalone lokalne gałęzie z końcowym exit, także bez worktree
+
+Razem 232 , w tym 227 z exit=0 do przeglądu. Pozostałe procesy zakończyły się błędem lub przerwaniem.
 
 - codex-b092-s25 exit=0
 - codex-b092fix-s25 exit=0
@@ -326,7 +348,6 @@ Wolne przed pracą w GB (10⁹ B) C 37,945041, D 29,170422, E 55,894893. Rozmiar
 - codex-b549-s25 exit=0
 - codex-b551-s25 exit=0
 - codex-b556-s25 exit=0
-- codex-disk-cleanup124-s25 exit=0
 - codex-etap3-plan-s25 exit=0
 - codex-g11-polskie-nazwy-s25 exit=0
 - codex-g121-b9712-s25 exit=0
@@ -390,6 +411,7 @@ Wolne przed pracą w GB (10⁹ B) C 37,945041, D 29,170422, E 55,894893. Rozmiar
 - codex-petla-fix-01-s25 exit=0
 - codex-place-odbioru-s25 exit=0
 - codex-playmode-ktl-s25 exit=0
+- codex-podlasie-produkty93-s25 exit=0
 - codex-post12-integ-s25 exit=0
 - codex-post12-integ2-s25 exit=0
 - codex-post12-integ3-s25 exit=0
