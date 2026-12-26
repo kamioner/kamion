@@ -131,3 +131,8 @@ Rozmiary logiczne w GiB bez dowiązań wewnętrznych. C obejmuje .claude/worktre
 ## Scalenia
 
 Usunięto 0 zarejestrowanych worktree i 0 gałęzi. Po ponownej kontroli git branch --merged main pozostały chronione agent-a1e9a7a0a869fb425, agent-a492e5af856a32ed3, codex-fala-s26 oraz studio-pierwsza-godzina, studio-rezyser, studio-interfejs bez potwierdzenia exit= dla katalogu lub gałęzi. Brak kandydatów do rmwt.ps1. git worktree prune -n -v nic nie wskazał.
+
+## Osierocone katalogi
+
+- E:\kamion-wt\codex-podlasie-produkty105-s25 w trakcie audytu przestał być zarejestrowany. exit=0, merge-base --is-ancestor względem main zwrócił 0. Z 1 288 114 877 B pozostałości usunięto 9645 zwykłych plików o identycznym hashu Git jak na scalonej gałęzi (623 862 722 B). Pozostało 664 252 155 B. Zachowano m.in. .meta, .asmdef, Data, ustawienia i 160 nieśledzonych plików _Generated. Katalog i alias pozostały.
+- codex-game-triage126-s25 (483 346 342 B) i zerwany alias codex-odbior-nowe-kafle-s25 pozostawiono z uwagi na niescalone wyniki. Chronione tile-bialystok-dojlidy-gorne-s25, codex-oferty-przebudowa-s25 i codex-szersze-drogi-s25 pominięto.
