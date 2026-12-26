@@ -83,3 +83,10 @@ Rozmiary logiczne w GiB bez przechodzenia przez dowiązania. Library zawiera si�
 - 0,330  lead-s25
 - 0,293  codex-grajewo-naprawa-s25
 - 0,224  codex-odbior-13-s25
+
+## Worktree z rejestru
+Nie usunięto żadnego. Brak kwalifikujących się po ochronie rmwt.ps1, kolejce i sprawdzeniu exit oraz scalenia. Gałęzie zachowane.
+
+## Usunięte osierocone katalogi
+- E:\kamion-wt\codex-disk-cleanup128-s25 — 1433891035 B, exit=0, przodek main, odpięto też alias.
+- E:\kamion-wt\codex-szybszy-generator-s25 — 3856850341 B, exit=0, przodek main, odpięto też alias.
