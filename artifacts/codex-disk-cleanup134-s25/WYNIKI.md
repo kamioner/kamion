@@ -41,20 +41,20 @@ Bajty logiczne, aliasy liczone raz, bez przechodzenia przez wewnętrzne dowiąza
 
 ## Wszystkie game/Library
 
-- agent-a1e9a7a0a869fb425 0.581 GB
-- agent-a492e5af856a32ed3 2.878 GB
-- build12-s25 48.942 GB
-- q 3.005 GB
-- q 0.007 GB
-- codex-kafle-poprawki-s25 0.007 GB
-- iso 0.007 GB
-- iso 0.007 GB
-- iso 0.007 GB
-- iso 0.007 GB
-- codex-odbior-13-s25 5.801 GB
-- q 0.007 GB
-- win-build 18.831 GB
-- odbior-bialystok-dojlidy-kolonia-s25 3.397 GB
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a1e9a7a0a869fb425\game\Library 0.581 GB
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a492e5af856a32ed3\game\Library 2.878 GB
+- E:\kamion-wt\build12-s25\game\Library 48.942 GB
+- E:\kamion-wt\codex-kafle-komplet-s25\artifacts\q\game\Library 3.005 GB
+- C:\kamion-wt\codex-kafle-ogon-s25\artifacts\q\game\Library 0.007 GB
+- D:\kamion-wt\codex-kafle-poprawki-s25\game\Library 0.007 GB
+- C:\kamion-wt\codex-ktl-profile-drog-s25\artifacts\iso\game\Library 0.007 GB
+- E:\kamion-wt\codex-ktl-q14-knyszyn-s25\artifacts\iso\game\Library 0.007 GB
+- D:\kamion-wt\codex-ktl-q15-ladowanie-s25\artifacts\iso\game\Library 0.007 GB
+- E:\kamion-wt\codex-ktl-q16-zimny-start-s25\artifacts\iso\game\Library 0.007 GB
+- D:\kamion-wt\codex-odbior-13-s25\game\Library 5.801 GB
+- D:\kamion-wt\codex-publikacja13-s25\artifacts\q\game\Library 0.007 GB
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\win-build\game\Library 18.831 GB
+- C:\Users\matma\Documents\Claude\kamion\artifacts\odbior-bialystok-dojlidy-kolonia-s25\game\Library 3.397 GB
 
 ## Niescalone gałęzie z końcowym exit (234)
 
@@ -294,3 +294,19 @@ Porównano lokalne gałęzie z main. Kod różny od zera wymaga kontroli wyniku.
 - tile-podlaskie-090-138-s25 exit=0
 - tile-podlaskie-091-136-s25 exit=0
 - tile-podlaskie-104-151-r2-s25 exit=0
+
+## Wynik i dziennik STATUS
+
+| Dysk | Wolne po (GB) | Zmiana wolnego (GB) | Odzyskane przez sprzątanie (GB) |
+|---|---:|---:|---:|
+| C | 20,055798 | -0,006267 | 0 |
+| D | 33,976066 | -0,000209 | 0 |
+| E | 56,847380 | -0,000025 | 0 |
+
+Zmiana obejmuje równoległe zapisy. D:/kamion-archive i D:/kamion-backup nie znaleziono.
+
+1. Pomiar i kontrola gałęzi zakończone. Kolejna kontrola przez git branch --merged main.
+2. Usunięte worktree i gałęzie — brak. Po odjęciu main, bieżącej gałęzi i chronionych pozostały studio-rezyser oraz studio-pierwsza-godzina bez potwierdzonego exit dla nazwy i gałęzi. Nie uruchamiano rmwt. git worktree prune --dry-run nic nie wskazał.
+3. Dwa katalogi poza rejestrem pozostawione. tile-bialystok-dojlidy-gorne-s25 (6,226 GB) chroniony, codex-game-triage126-s25 (0,483 GB) ma exit=0 i niescaloną gałąź potwierdzoną przez git merge-base --is-ancestor codex-game-triage126-s25 main (kod 1).
+4. Bez kwalifikujących się cache w korzeniach zakończonych worktree (game/Library, game/Temp, game/obj) ani cache Pythona poza ochroną. Kopie projektów w artifacts pozostawione. uv cache prune nie znalazł zbędnych wpisów. Brak cli-try*.log powyżej 50 MB.
+5. Kolejny krok lidera — git log --oneline main..codex-game-triage126-s25. Priorytet C — ustalić, które wyniki artifacts/codex-podlasie-odbior2-s25 (38,756 GB) i artifacts/studio (33,569 GB) można przenieść po odbiorze. Na D sprawdzić publikację codex-publikacja13-s25 przed decyzją. Na E zachować build12-s25. Bez zmian gry, testów GIS i Unity.
