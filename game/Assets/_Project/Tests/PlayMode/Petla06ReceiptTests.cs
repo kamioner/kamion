@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.IO;
 using Game.Core;
 using Game.Gameplay;
@@ -6,14 +7,46 @@ using Game.UI.Navigation;
 using Game.UI.Skins;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.TestTools;
 using UnityEngine.UIElements;
 
 namespace Game.Tests
 {
     public sealed class Petla06ReceiptTests
     {
-        [UnityEngine.TestTools.UnityTest]
-        public System.Collections.IEnumerator PayoutReservesHudUntilDismissed()
+        [UnityTest]
+        public IEnumerator WrappedPayoutClearsDrivingControlsAt720p()
+        {
+            var original = SkinCatalog.Current.Info.id;
+            try
+            {
+                SkinCatalog.Select("dysp", false);
+                using var view = new PayoutView(() => { }, () => { }, () => { });
+                // PanelSettings uses a 1920 x 1080 reference frame at both resolutions.
+                view.Root.style.width = 1920;
+                view.Root.style.height = 1080;
+                view.ShowCard(new PayoutCard
+                {
+                    JustPaid = true, Payment = 246m, Company = "Moja firma", Balance = 214.15m, Saved = true,
+                    Course = "Opakowania zwrotne · zakład przy DW678 → magazyn przy węźle Wiadukt",
+                    Freight = "24 t ładunku", FuelLitres = 4.9m, FuelCost = 31.85m, Km = 10.2, Seconds = 1980,
+                    Client = "Składnica Podwiadukt", ClientPaid = 1, ClientNeeded = 3,
+                    ClientOffer = "Pełny zestaw opakowań → magazyn przy węźle Wiadukt", ClientOfferPay = 295m,
+                    NextTitle = "Palety → zakład przy DW678", NextPay = 251m, NextMetres = 20, WayBack = true,
+                    NextClient = "Skrzyniarnia Zagajna", NextAbout = "Składa skrzynie i naprawia palety. Rampa od zachodu."
+                });
+                yield return null;
+                yield return null;
+                var sheet = view.Root.Q("payout").layout;
+                Assert.Greater(sheet.height, 0);
+                Assert.GreaterOrEqual(sheet.yMin, 0);
+                Assert.LessOrEqual(sheet.yMax * 720 / 1080, 660, "Horn and parking brake start in the bottom 60 px");
+            }
+            finally { SkinCatalog.Select(original, false); }
+        }
+
+        [UnityTest]
+        public IEnumerator PayoutReservesHudUntilDismissed()
         {
             string root = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
             var host = new GameObject("Payout test");
