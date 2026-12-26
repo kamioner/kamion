@@ -572,7 +572,7 @@ namespace Game.Tests
                 var offers = (OfferAcceptance)type.GetProperty("Offers").GetValue(adapter);
                 var profile = store.Active;
                 bool Confirm() => (bool)type.GetMethod("Confirm").Invoke(adapter,
-                    new object[] { streamer, "job", "Cargo24t", 123, region });
+                    new object[] { streamer, "job", "Cargo24t", 123, region, null });
                 offers.Begin(trailer.GetEntityId().ToString());
                 var blocked = System.IO.Directory.CreateDirectory(
                     System.IO.Path.Combine(profile.DirectoryPath, "deliveries.bin.bak"));
