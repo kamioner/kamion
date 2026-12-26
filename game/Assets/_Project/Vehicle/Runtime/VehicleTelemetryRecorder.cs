@@ -64,7 +64,7 @@ namespace Game.Vehicle.Runtime
             cols.AddRange(new[] { "vel_x", "vel_y", "vel_z", "route_s" });
             cols.AddRange(new[] { "hud_speed_kmh", "speed_limiter_factor", "overrun_brake_active", "engine_brake_cmd", "retarder_cmd" });
             var build = BuildInfo.Current;
-            string file = Path.Combine(TelemetryDirectory, "drive-" + DateTime.Now.ToString("yyyyMMdd-HHmmss") + ".csv");
+            string file = Path.Combine(TelemetryDirectory, "drive-" + DateTime.Now.ToString("yyyyMMdd-HHmmss-fff") + ".csv");
             string trailer = (body.Model.Def.id + "," + build.ShortLabel).Replace("\n", "");
             // Spread formatting ~190 columns per step across frames while recording at 100 Hz.
             m_Csv = new CsvRecorder(file, cols.ToArray(), "config_id,commit", trailer, rowCapacity: 4);
@@ -84,8 +84,14 @@ namespace Game.Vehicle.Runtime
         void FixedUpdate()
         {
             if (m_Csv == null || body == null || !body.Initialized) return;
-            // The column set depends on the trailer: a respawn with another trailer model ends the file.
-            if (!ReferenceEquals(body.Trailer != null ? body.Trailer.Model : null, m_RecTrailer)) { StopRecording(); return; }
+            // A retry or the next load rebuilds the trailer. Start a new series with
+            // its own wheel columns and clock, keeping the driver's recording choice.
+            if (!ReferenceEquals(body.Trailer != null ? body.Trailer.Model : null, m_RecTrailer))
+            {
+                StopRecording();
+                StartRecording();
+                if (!IsRecording) return;
+            }
             Record();
         }
 
