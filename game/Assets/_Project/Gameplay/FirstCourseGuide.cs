@@ -79,8 +79,10 @@ namespace Game.Gameplay
         }
 
         /// <summary>A save that already has deliveries but no guide progress belongs to an experienced player.</summary>
-        public void SkipIfExperienced(int deliveries)
+        public void SkipIfExperienced(int deliveries, bool firstCourseRequested = false)
         {
+            // Restart clears the guide file, but the ledger still contains abandoned attempts.
+            if (firstCourseRequested) return;
             if (State == Status.New && Done == Learnt.None && deliveries > 0) Set(Status.NotNeeded);
         }
 

@@ -143,7 +143,7 @@ namespace Game.Gameplay
             {
                 settled = true;
                 TryGetComponent(out manoeuvre);
-                if (!hadFile) guide.SkipIfExperienced(follower.ActiveProfile?.ReadDeliveries().Deliveries.Count ?? 0);
+                if (!hadFile) guide.SkipIfExperienced(follower.ActiveProfile?.ReadDeliveries().Deliveries.Count ?? 0, propose);
             }
 
             var active = follower.Offers?.Active;

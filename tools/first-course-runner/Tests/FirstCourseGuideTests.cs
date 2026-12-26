@@ -214,6 +214,18 @@ namespace FirstCourseRunner.Tests
         }
 
         [Fact]
+        public void FirstCourseAfterRestartWithAbandonedEntryStillOffersWork()
+        {
+            var again = G.Load(null); // Restart removes first_course.txt
+            again.SkipIfExperienced(1, firstCourseRequested: true);
+            Assert.True(again.Pending);
+            Assert.Equal(S.Offer, again.Tick(new G.Observation { OfferHere = true }, 0.1f));
+            var returning = G.Load(null);
+            returning.SkipIfExperienced(1);
+            Assert.False(returning.Pending);
+        }
+
+        [Fact]
         public void Abandoned_course_is_quiet_now_and_offered_again_next_time()
         {
             var g = Learning(G.Learnt.Release);
