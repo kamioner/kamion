@@ -136,3 +136,7 @@ Usunięto 0 zarejestrowanych worktree i 0 gałęzi. Po ponownej kontroli git bra
 
 - E:\kamion-wt\codex-podlasie-produkty105-s25 w trakcie audytu przestał być zarejestrowany. exit=0, merge-base --is-ancestor względem main zwrócił 0. Z 1 288 114 877 B pozostałości usunięto 9645 zwykłych plików o identycznym hashu Git jak na scalonej gałęzi (623 862 722 B). Pozostało 664 252 155 B. Zachowano m.in. .meta, .asmdef, Data, ustawienia i 160 nieśledzonych plików _Generated. Katalog i alias pozostały.
 - codex-game-triage126-s25 (483 346 342 B) i zerwany alias codex-odbior-nowe-kafle-s25 pozostawiono z uwagi na niescalone wyniki. Chronione tile-bialystok-dojlidy-gorne-s25, codex-oferty-przebudowa-s25 i codex-szersze-drogi-s25 pominięto.
+
+## Cache i logi
+
+W pomiarze nie znaleziono niepustych Library, Temp, obj w game ani __pycache__ i .pytest_cache poza zleceniami chronionymi lub started. uv cache prune nie znalazł zbędnych wpisów. Brak cli-try*.log powyżej 50 000 000 B w artifacts. Nie tworzono ZIP.
