@@ -58,6 +58,8 @@ namespace Game.Gameplay
             // The game saves no calendar yet. Add up the course times, so the entries stay in order.
             var bought = ledger.Purchase(meter.DeliveryId, meter.DeliveryId, seconds + (long)meter.Seconds,
                 capacityLitres, tankLitres, litres);
+            if (bought == null && tankLitres < capacityLitres)
+                throw new System.IO.InvalidDataException("Brak ceny paliwa.");
             if (bought != null) tankLitres = Math.Min(capacityLitres, tankLitres + (double)bought.Litres);
             return bought;
         }

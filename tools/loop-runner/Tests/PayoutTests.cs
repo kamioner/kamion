@@ -78,6 +78,34 @@ namespace LoopRunner.Tests
             Assert.Equal(1680, CourseFuel.Refill(again.Fuel, Drive(second, 1, 600), 600, ref tank).SimulationSeconds);
         }
 
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public void FailedRefillIsReportedAndCanBeRetriedOnce(bool priceMissing)
+        {
+            var company = new CompanyProfile.Store(root, settings).Create("Test");
+            var id = company.Ledger.Accept("etap2-powrot", 0);
+            company.Ledger.ConfirmUnload(id, 246m);
+            double tank = 367.8;
+            var meter = Drive(id, 4.2);
+            string price = Path.Combine(root, "EconomySettings.json");
+            var bytes = File.ReadAllBytes(price);
+            if (priceMissing) File.Delete(price);
+            using (priceMissing ? null : File.Create(Path.Combine(company.DirectoryPath, "fuel.bin.lock")))
+            {
+                var error = Record.Exception(() => CourseFuel.Refill(company.Fuel, meter, 600, ref tank));
+                Assert.True(error is IOException || error is InvalidDataException);
+            }
+            Assert.Equal(367.8, tank);
+            Assert.Equal(246m, company.Balance);
+            if (priceMissing) File.WriteAllBytes(price, bytes);
+            for (int i = 0; i < 2; i++) CourseFuel.Refill(company.Fuel, meter, 600, ref tank);
+            var reloaded = new CompanyProfile.Store(root, settings).Active;
+            Assert.Equal(218.70m, reloaded.Balance);
+            Assert.Single(reloaded.Fuel.Read().Costs);
+            Assert.Equal(372, tank, 6);
+        }
+
         [Fact]
         public void NoFuelUsedMeansNoReceipt()
         {

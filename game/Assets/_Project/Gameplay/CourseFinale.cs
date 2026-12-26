@@ -132,7 +132,13 @@ namespace Game.Gameplay
                     paid.DockResult = manoeuvre.ResultFor(receipt.DeliveryId);
                 paid.Seconds = meter.Seconds;
                 if (Cab() != null) paid.Km = meter.Km;
-                Refill(profile);
+                try { Refill(profile); }
+                catch (Exception ex)
+                {
+                    navigation.SaveError("Wypłata zapisana. Nie rozliczono paliwa.", ex,
+                        () => Show(profile, receipt, trip, label, trail, dock));
+                    return;
+                }
             }
             try { Book(paid, profile, receipt); }
             catch (Exception ex)
@@ -172,8 +178,7 @@ namespace Game.Gameplay
         {
             var source = Cab();
             if (source == null) return;
-            try { CourseFuel.Refill(profile.Fuel, meter, CabDisplaySource.FuelTankLitres, ref source.FuelLitres); }
-            catch (Exception ex) { Debug.LogWarning("[CAREER] fuel: " + ex.Message); }
+            CourseFuel.Refill(profile.Fuel, meter, CabDisplaySource.FuelTankLitres, ref source.FuelLitres);
         }
 
         // Everything about money comes from the files, read back after the writes.
@@ -183,19 +188,15 @@ namespace Game.Gameplay
             var saved = DeliveryReceipt.Find(ledger, receipt.DeliveryId);
             if (saved.State != DeliveryReceipt.Status.Paid || saved.Payment != paid.Payment)
                 throw new System.IO.InvalidDataException("Brak zgodnej wypłaty w księdze.");
+            var fuel = profile.Fuel.Read();
+            foreach (var bought in fuel.Costs)
+                if (bought.DeliveryId == receipt.DeliveryId)
+                {
+                    paid.FuelCost = (paid.FuelCost ?? 0) + bought.Cost;
+                    paid.FuelLitres = (paid.FuelLitres ?? 0) + bought.Litres;
+                }
+            paid.Balance = fuel.NetBalance(ledger);
             paid.Saved = true;
-            try
-            {
-                var fuel = profile.Fuel.Read();
-                foreach (var bought in fuel.Costs)
-                    if (bought.DeliveryId == receipt.DeliveryId)
-                    {
-                        paid.FuelCost = (paid.FuelCost ?? 0) + bought.Cost;
-                        paid.FuelLitres = (paid.FuelLitres ?? 0) + bought.Litres;
-                    }
-                paid.Balance = fuel.NetBalance(ledger);
-            }
-            catch (Exception ex) { Debug.LogWarning("[CAREER] fuel: " + ex.Message); }
             var progress = navigation.Progress(ledger);
             if (progress == null || done == null) return;
             var better = progress.RegularOffer(done.companyId);
