@@ -14,7 +14,7 @@ Kolejność ustala producent. Stan: czeka / w toku / do odbioru / gotowe. Opis s
 | 6 | Czysty ekran jazdy: bez „Klaksonu”, GPS zwinięty na placu | interfejs | „Klakson” usunięty; GPS na placu czeka |
 | 7 | Cofanie, którego można się nauczyć: obrys, „Spróbuj od nowa”, „Oddaj placowemu” | jazda, pierwsza-godzina | gotowe w grze |
 | 8 | Finał i wypłata na jednym ekranie z następnym kursem | kariera, interfejs | gotowe w grze |
-| 9 | Próba z pięcioma nowymi osobami | gracze, rezyser | czeka na 1–8 i właściciela |
+| 9 | Próba z pięcioma nowymi osobami | gracze, rezyser | właściciel znajdzie znajomych; czeka na wybór menu i build próby |
 | 10 | Żywy kilometr: auta z naprzeciwka, najpierw na prostej | swiat, silnik | gotowe na prostych, auta mają nieruchome koła |
 | 11 | Zakład i trzy punkty orientacyjne ze wskazówkami dyspozytora | swiat | wskazówki gotowe, zakład czeka |
 | 12 | Ślad naczepy z góry po cofaniu | jazda | gotowe w grze |

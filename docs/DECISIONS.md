@@ -15,6 +15,9 @@ Mają pierwszeństwo przed wszystkim. Pełna historia D1–D107: `docs/11_DECYZJ
 
 ## 26.12.2026
 - **Menu główne z nocy ODRZUCONE** („Nie, inny styl”): za pusto i nudno, za mało jak ETS2, **„zbyt AI”**. Ciemny panel z listą napisów i żółtym prostokątem nie wraca, dotyczy to też pauzy i ładowania w tym stylu. Właściciel wybiera z dwóch nowych propozycji na prawdziwej grze. Do tego czasu nie przerabiamy innych ekranów na nowy styl.
+- **Pięć placów odbioru ZATWIERDZONYCH** (etap2-powrot, etap2-tam, jezewo-materialy, jezewo-powrot, dw669-palety; gałąź codex-place-odbioru-s25). Każdy wyjazd sprawdzić w grze przed włączeniem.
+- **Kamera cofania jak w lusterku:** lewa strona naczepy po lewej stronie ekranu.
+- **Próba z pięcioma osobami:** właściciel znajdzie znajomych. Studio przygotowuje instrukcję i kartę obserwacji. Build do próby dopiero po wyborze menu, to zapowiedziany wyjątek od „bez buildów”.
 
 ## Nadal obowiązuje
 - Platforma to Windows, telefon później (D73). Zapisy polecenia studia o przeglądarce, telefonie, tablecie i żywej stronie nie mają tu zastosowania, dopóki właściciel nie zmieni D73.

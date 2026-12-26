@@ -26,7 +26,7 @@ Skala 1–5. Radość: więcej = lepiej. Praca i ryzyko: mniej = lepiej. Ocena d
 | 7 | Przytrzymanie klawisza przybliża koła naczepy w lusterku | 4 | 2 | 2 | później |
 | 8 | Odbicie dźwięku od ściany narasta przy rampie | 3 | 3 | 3 | później |
 | 9 | Ten sam wyjazd pusty i z 24 t, bez podpowiedzi o masie | 4 | 2 | 1 | później, z karierą |
-| 10 | Obraz kamery cofania odwrócony jak w lusterku | 3 | 1 | 3 | pytanie do właściciela |
+| 10 | Obraz kamery cofania odwrócony jak w lusterku | 3 | 1 | 3 | zatwierdzone 26.12, w toku |
 
 Nr 10: dziś lewa strona obrazu to prawa strona naczepy. Zmiana jest mała, ale rusza coś, co właściciel ocenił na 5, więc zostaje bez zmian. Strzałka „← 0,9 m” jest zgodna z tym, co widać na obrazie.
 
