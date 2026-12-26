@@ -1,13 +1,20 @@
 # Porządki 131 • 26.12.2026
-Pomiar przed kwalifikacją.
+**Usunięto 0 B w tej rundzie.** Bez zmian gałęzi i plików gry. Równolegle trwała runda 130.
+
+- Na D najpierw odebrać i scalić codex-publikacja13-s25 (27,148 GB) oraz codex-ktl-q15-ladowanie-s25 (11,465 GB). Obie gałęzie mają exit=0. Chronione codex-odbior-13-s25 pozostaje.
+- Na C rozważyć archiwizację artifacts/codex-kafle-przebudowa12-s25 (13,502 GB) po odbiorze. Na E zachować build12 i produkty kafli.
+- Brak bezpiecznych kandydatów do rmwt.ps1. W trakcie skanu zakończono i scalono codex-szybszy-generator-s25. Wpis merge-skip.txt, zniknął plik .git, prune -nv wykazał nieaktualną rejestrację. Nie ingerowałem w równoległe sprzątanie. Lider powinien sprawdzić pozostałości na E po rundzie 130.
+- Osierocone na C pozostają niescalony codex-game-triage126-s25 oraz chroniony tile-bialystok-dojlidy-gorne-s25. Na E codex-disk-cleanup128-s25 (1,434 GB) ma exit=0 i potwierdzone is-ancestor main, ale zawiera .meta i nie jest zarejestrowany. Do decyzji lidera po sprawdzeniu kopii z rundy 129.
+- Sprawdzono queue.txt, research-pending.txt, merge-skip.txt, p i p2 (znaleziono p w TEMP), przekazanie lidera i statusy. Wszystkie wykryte bezpośrednie Library są chronione. Brak kwalifikujących się niepustych cache Python, Temp i obj. Cache uv poza repo w profilu użytkownika pozostawiony. Brak logów cli-try*.log >50 MB.
+- Bez Unity, visual-qa i testów GIS. Zmiany dotyczą wyłącznie raportowania.
 
 Wolne GB (10⁹ B). Bilans obejmuje równoległe procesy.
 
 |Dysk|Przed|Po|Zmiana|
 |---|---:|---:|---:|
-|C|42.9515|40.8645|-2.0870|
+|C|42.9515|40.8576|-2.0939|
 |D|29.7874|29.6798|-0.1076|
-|E|38.7573|56.0708|+17.3136|
+|E|38.7573|58.3388|+19.5815|
 
 Pomiar logiczny przed porządkami, bez dowiązań. Library zawiera się w worktree. Błędy odczytu: 0. Duże logi: 0.
 
