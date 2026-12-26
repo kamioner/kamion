@@ -309,3 +309,5 @@ Przy odbiorze z magazynu na F pomiń kolumny Library i Temp. Mogą mieć wartoś
 
 Przed czyszczeniem cache po odbiorze sprawdź, czy Unity nadal używa danego worktree. Status `exit=0` dotyczy zadania CLI. Otwarty projekt może nadal zapisywać pliki w `Library` i `Temp`. Do importu wystarczą zweryfikowane produkty z katalogu manifestu na F.
 Przed importem z junctionu na F sprawdź, czy projekt odbiorowy jest wolny. Porównaj czas zakończenia w cli.status z czasem startu procesów Codex i Unity wskazujących ten katalog lub jego alias. Jeśli po exit=0 ruszyła kolejna sesja, odłóż import i czyszczenie Library oraz Temp do jej zakończenia. Zachowaj pliki .meta.
+
+Przy ponownym odbiorze sprawdź nazwę gałęzi w rejestrze Git. Katalog worktree może być ponownie użyty przez inną gałąź. W raporcie rundy 95 kolumna tile w recheck.csv wskazuje gałąź, a path służy wyłącznie do odnalezienia źródła. Do importu dobierz manifest według sha.
