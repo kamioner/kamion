@@ -9869,3 +9869,5 @@ Po scaleniu: pwsh -File artifacts/codex-podlasie-produkty93-s25/audit.ps1 rechec
 
 ## codex-podlasie-produkty95-s25 — audyt
 11 kafli exit=0, wszystkie niescalone względem 19fefcff60739293d8a2a566c121fb6435037c3f. Bez archiwizacji. Następnie sprawdź sesje i cache poleceniem `Get-CimInstance Win32_Process`.
+
+Runda 95 — dwa nieaktywne Library zawierają wyłącznie .meta, Temp brak. codex-odbior-13-s25 aktywny (PID 16488). Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
