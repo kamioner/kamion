@@ -26,3 +26,55 @@ Na pełnej trasie w 1080p jedna klatka po przejęciu sterowania przekroczyła
 | EditMode | 3145 zaliczonych, 141 pominiętych, 0 błędów. |
 | PlayMode przed ostatnią korektą odstępu | 781 zaliczonych, 50 pominiętych, 3 nierozstrzygnięte, 4 znane błędy KTL. Pominięte i nierozstrzygnięte UNVERIFIED. |
 | Testy uzupełniające | 9/9 oraz 4/4 testy wypłaty po korekcie odstępu. |
+
+## Drugi odbiór studia na Win64 High
+
+26 grudnia 2026, `studio-integ2` ze `studio-runda3` i `studio-integ`. Raport,
+42 oryginalne PNG 1920 × 1080, pomiary i skrypt `GRA.ps1` są w
+`C:/Users/matma/Documents/Claude/kamion/artifacts/studio/integ2/`.
+Player `cda60ab960`, zawartość `2101cbdddfd0`, 14 kafli etapu 2, KTL wyłączony.
+Wersja bez sond uruchomiła menu. Przejazdy wykonano w prywatnych kopiach
+playera z sondami, w tempie 1× i na oddzielnych zapisach.
+
+### Co obejrzeć w grze
+
+1. W nowej firmie obejrzeć tło ładowania, pojedynczą kartę „Opakowania
+   zwrotne” z mapą nad kartą i czasem ok. 33 min. Po „Jadę” jest pogodnie.
+   Własny wybór światła ma zachować poprzednią wartość. Sprawdzić podpowiedź
+   postojowego, brak przycisku klaksonu i komunikaty dyspozytora przed
+   wiaduktem, rondem i przystankiem.
+2. Przy bramie dojechać do żółtego pola. Podczas cofania obejrzeć tor
+   naczepy i obie pary luster nad GPS i informacją o kursie. Zahamować S
+   i otworzyć wybór klawiszem 2. Po puszczeniu S zaznaczone ma pozostać
+   „Spróbuj od nowa”. Dwukrotnie powtórzyć nieudany manewr i wybrać
+   „Oddaj placowemu”. Przy rampie ma zostać jedno polecenie rozładunku.
+3. Porównać ujęcie po pomocy z samodzielnym cofaniem. Tylko rzeczywisty
+   manewr ma zostawić ślad. Na wypłacie sprawdzić kwotę, zysk, saldo i ofertę
+   nad kosztami. Wybrać „Biorę”, dojechać po palety, zatrzymać się, wyjść
+   przez pauzę do menu i wybrać „Kontynuuj”. Osobno zamknąć wypłatę
+   i otworzyć „Zlecenia”. Zrzuty 23–34 pokazują obie ścieżki.
+
+### Wynik i ograniczenia
+
+- „Przejmij zestaw” pozostaje wyłączony. Zestaw na DW678 stał na asfalcie
+  przy dwóch wolnych pasach, ale zajmował pas zjazdowy. Od przejęcia
+  sterowania do zdjęcia wypłaty minęło 15 min 12 s z dwiema pomyłkami
+  i placowym. Próbna karta ma teraz mapę, trzy ronda i ok. 16 min.
+  Zapasowy plac pozostaje UNVERIFIED. Po wznowieniu drugiego kursu
+  zostało 85,55 zł, na kopii zapisu z rundy 1 odczytano 214,15 zł.
+- Klawiatura i pad były symulowane w Input System. Osobną próbę śladu
+  wykonał sterownik po torze cofania. Fizyczne urządzenia, trzy pełne
+  trasy z rzędu i brak wycieku w długiej sesji pozostają UNVERIFIED.
+  Po trzech końcówkach z kopii zapisu i trzech powrotach do menu pamięć
+  Unity wzrosła o 0,26 MiB względem pierwszego powrotu.
+- Na odcinku 1,1 km bez ruchu 5 klatek przekroczyło 40 ms i żadna 100 ms.
+  Z ruchem odpowiednio 8 i 1, najdłuższa 359 ms. Przyczyna UNVERIFIED.
+  W Mono usunięto alokację przy sortowaniu czasów klatek. Po poprawce
+  w dodatkowej próbie z ruchem p95 wynosi 0 B, ale 77 z 7574 klatek
+  nadal zawiera alokacje, m.in. przy wczytywaniu kafla.
+- .NET 1265/1265 i clock-runner. EditMode po poprawce luster 3148 zaliczonych,
+  141 pominiętych, 0 błędów. Po zmianie statystyk dodatkowo 9/9.
+  Pełny PlayMode dał 810 zaliczonych, 50 pominiętych, 3 nierozstrzygnięte
+  i 6 błędów. Dwa testy spoza KTL poprawiono i powtórzono w serii
+  z 47 zaliczonymi i jednym pominiętym. Cztery znane błędy KTL pozostają.
+  Pełna powtórka PlayMode po zmianach pozostaje UNVERIFIED.
