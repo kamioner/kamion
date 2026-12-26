@@ -55,7 +55,8 @@ namespace Game.Tests
                 };
                 var screen = MainMenuScreen.Create(model);
                 yield return null; yield return null;
-                var root = Root();
+                var root = screen.GetComponent<UIDocument>().rootVisualElement;
+                Assert.IsNotNull(Focused(root), id);
                 Assert.AreEqual("action-continue", Focused(root).name);
                 var selection = EventSystem.current.currentSelectedGameObject;
                 Assert.IsNotNull(selection, "Enter must reach the focused button after Boot");
@@ -146,6 +147,9 @@ namespace Game.Tests
             Object.Destroy(boot.Menu.gameObject);
             yield return null; yield return null;
             Assert.IsNotNull(boot.MainMenu, "the main menu comes back");
+            // A second menu in the next test would compete for the same EventSystem selection.
+            Object.Destroy(boot.gameObject);
+            yield return null;
         }
     }
 }
