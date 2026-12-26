@@ -44,15 +44,32 @@ namespace Game.Gameplay
         {
             SavedGame save = null;
             string error = null;
+            bool skipped = false;
             var companies = new List<CompanyChoice>();
             continueRegion = null;
             try
             {
                 var store = new CompanyProfile.Store();
                 if (store.Active == null && CompanyFiles.NeedsMigration(GameDataPath.Root)) store.ResolveForDispatch();
-                foreach (var profile in store.Profiles())
-                    if (profile.Id == store.Active?.Id || Started(profile))
-                        companies.Add(new CompanyChoice(profile.Id.ToString("N"), profile.DisplayName, profile.Balance));
+                void Unavailable(Exception ex)
+                {
+                    skipped = true;
+                    Debug.LogWarning("[MENU] inactive company: " + ex.Message);
+                }
+                foreach (var profile in store.Profiles(Unavailable))
+                {
+                    try
+                    {
+                        if (profile.Id == store.Active?.Id || Started(profile))
+                            companies.Add(new CompanyChoice(profile.Id.ToString("N"), profile.DisplayName, profile.Balance));
+                    }
+                    catch (Exception ex) when (profile.Id != store.Active?.Id &&
+                        (ex is System.IO.IOException || ex is System.IO.InvalidDataException ||
+                         ex is UnauthorizedAccessException || ex is NotSupportedException || ex is OverflowException))
+                    {
+                        Unavailable(ex);
+                    }
+                }
                 if (store.Active != null)
                 {
                     if (Started(store.Active)) save = Read(store.Active);
@@ -74,7 +91,7 @@ namespace Game.Gameplay
                 string name = PlaceCatalog.Current.Place(region.Id);
                 if (region.Available && seen.Add(name)) places.Add(new PlaceChoice(region.Id, name));
             }
-            return new MainMenuModel(save, companies, error)
+            var model = new MainMenuModel(save, companies, error)
             {
                 Places = places,
                 FirstCourse = hasCourse ? Describe(course.label) : "",
@@ -95,6 +112,9 @@ namespace Game.Gameplay
                 },
                 Settings = settings, About = about, Quit = quit
             };
+            if (skipped && error == null && save?.Problem == null)
+                model.ShowNotice("Nie udało się odczytać wszystkich firm.");
+            return model;
         }
 
         static string Describe(string label)

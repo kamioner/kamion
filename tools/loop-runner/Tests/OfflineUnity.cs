@@ -49,6 +49,8 @@ namespace UnityEngine
 
     public static class PlayerPrefs
     {
+        public static void SetString(string key, string value) { }
+        public static void Save() { }
         public static bool HasKey(string key) => false;
         public static string GetString(string key, string fallback) => fallback;
         public static int GetInt(string key, int fallback) => fallback;

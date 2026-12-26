@@ -203,12 +203,25 @@ namespace Game.Gameplay
                 return new CompanyProfile(id, name, directory, settings);
             }
 
-            public IEnumerable<CompanyProfile> Profiles()
+            public IEnumerable<CompanyProfile> Profiles() => Profiles(null);
+
+            internal IEnumerable<CompanyProfile> Profiles(Action<Exception> inactiveError)
             {
                 foreach (var directory in Directory.EnumerateDirectories(root))
-                    if (Guid.TryParseExact(Path.GetFileName(directory), "N", out var id)
-                        && File.Exists(Path.Combine(directory, NameFile)))
-                        yield return Open(id);
+                {
+                    if (!Guid.TryParseExact(Path.GetFileName(directory), "N", out var id) ||
+                        !File.Exists(Path.Combine(directory, NameFile))) continue;
+                    CompanyProfile profile;
+                    try { profile = Open(id); }
+                    catch (Exception ex) when (inactiveError != null && id != Active?.Id &&
+                        (ex is IOException || ex is InvalidDataException || ex is UnauthorizedAccessException ||
+                         ex is KeyNotFoundException))
+                    {
+                        inactiveError(ex);
+                        continue;
+                    }
+                    yield return profile;
+                }
             }
 
             public CompanyProfile Create(string displayName)
