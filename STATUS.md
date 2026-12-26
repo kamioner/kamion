@@ -9860,3 +9860,7 @@ Dalej: pwsh -File artifacts/codex-podlasie-produkty91-s25/audit.ps1 after
 
 codex-podlasie-produkty91-s25 — 77 testów GIS OK, 0/11 scalonych. Raport w artifacts/codex-podlasie-produkty91-s25/WYNIKI.md.
 Po scaleniu: pwsh -File artifacts/codex-podlasie-produkty91-s25/audit.ps1 recheck
+
+## codex-podlasie-produkty93-s25
+Audyt przed sprzątaniem. 11 kafli exit=0, 0 scalonych. Bez przenosin.
+Następny krok: Get-CimInstance Win32_Process -Filter "Name='Unity.exe'" | Select-Object ProcessId
