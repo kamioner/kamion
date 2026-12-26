@@ -78,3 +78,49 @@ playera z sondami, w tempie 1× i na oddzielnych zapisach.
   i 6 błędów. Dwa testy spoza KTL poprawiono i powtórzono w serii
   z 47 zaliczonymi i jednym pominiętym. Cztery znane błędy KTL pozostają.
   Pełna powtórka PlayMode po zmianach pozostaje UNVERIFIED.
+
+## Trzeci odbiór studia na Win64 High
+
+Wydanie `9c0faec349` z 26 grudnia 2026, 14 regionów trasy DW678, KTL wyłączony.
+Zrzuty, tabela obietnic, wyniki testów i pomiary są w
+`artifacts/studio/integ3/WYNIKI.md` w katalogu wyników studia.
+
+- Nową grę otwiera „Przejmij zestaw”. Na żwirze przy rondzie sprawdzenie
+  podłoża przenosiło zestaw na drogę. Wybrałem asfaltowy plac przy
+  Mazowieckiej (773660, 586474, 41°). Do magazynu GPS liczy 5288 m.
+- Ładowanie ma lewy panel. Pauza zostawia widok jazdy. Zlecenia pokazują
+  dostępną pracę, a poza strefą odbioru kierują do pobliskiego załadunku.
+  Karta opisuje manewry. Tekst dyspozytora mieści się w dwóch wierszach.
+  Przy rampie wskazówka kieruje w żółte pole. Ślad podaje metry.
+- Karta i GPS liczą czas z ładunkiem i zapasem na manewr. Przy gotowości
+  do rozładunku zapas znika. HUD i wypłata korzystają z jednego licznika.
+  Wznowiona dostawa oznacza czas od wczytania. Zapis z rundy 2 wczytany.
+- W Windows raport diagnostyczny zapisuje osobny wątek. Mapa przy zmianie
+  regionu ponownie wykorzystuje już narysowaną siatkę. Opcjonalny zapis
+  telemetrii używa krótszych partii i wznawia się po wymianie zestawu.
+  W trzech spokojniejszych próbach na każdym z dwóch odcinków jedna
+  z 26 467 klatek przekroczyła 40 ms (41,46 ms). W pełnej sesji EXE
+  jedna z 132 628 klatek przekroczyła 100 ms (232,45 ms). Konkretne
+  przyczyny tej klatki i dawnych 359 ms oraz 2,7 s pozostają UNVERIFIED.
+  Zero alokacji całej gry w ruchu pozostaje UNVERIFIED.
+- Kompilacja C# z Unity 6000.3.28f1, 1266/1266 testów .NET oraz clock-runner.
+  Pełny EditMode dał 3149 zaliczonych, 141 pominiętych i 0 błędów.
+  Pełny PlayMode dał 819 zaliczonych, 50 pominiętych, 3 nierozstrzygnięte
+  i tylko 4 znane błędy KTL.
+
+### Co obejrzeć w grze
+
+1. Z placu sprawdzić w lusterku zapas przy słupku bramy i wjazd na rondo.
+   Na karcie jest około 15 minut, w kabinie 13:27 i przyjazd 13:42.
+   W drodze porównać tekst dyspozytora „Przystanek po prawej” z manewrem.
+2. Przy Wiadukcie zatrzymać się w żółtym polu. Obejrzeć kamerę cofania
+   i po samodzielnym manewrze napis „Najciaśniej”. Po pomocy placowego
+   sprawdzić bieżącą godzinę przyjazdu oraz zgodność czasu z wypłatą.
+3. Wybrać „Biorę”, podjechać 20 m do załadunku, zatrzymać się i dostarczyć
+   palety. Po „Wystarczy na dziś” otworzyć zlecenia i sprawdzić „Prowadź”
+   przy opakowaniach zwrotnych. Otworzyć pauzę i wrócić do menu.
+4. Po zamknięciu i ponownym uruchomieniu porównać saldo i historię.
+   W przejeździe 1× bez sondy, z zewnętrznym sterowaniem klawiaturą
+   i pomocą placowego na obu rampach, czasy wyniosły 16 i 20 minut.
+   Gra zliczyła po 12 miniętych aut i 0 kontaktów. Po pierwszej wypłacie
+   było 86,85 zł, po drugiej i po restarcie 283,25 zł.
