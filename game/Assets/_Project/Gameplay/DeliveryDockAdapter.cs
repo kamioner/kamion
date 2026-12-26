@@ -26,7 +26,7 @@ namespace Game.Gameplay
         bool lastSetup;
         string lastCorrection;
         string instruction, fallback;
-        float stoppedFor;
+        float stoppedFor, readyFor;
         bool initialized, visible, retryPrompt;
         CompanyProfile.Store store;
         string guide;
@@ -195,7 +195,8 @@ namespace Game.Gameplay
                 nav.DeliveryDock = new Vector2((float)(dock.X - nav.AnchorX), (float)(dock.Z - nav.AnchorY));
                 nav.ReverseStart = null;
             }
-            bool ready = settlement.CanConfirm(key, dock, box, 0);
+            bool eligible = settlement.CanConfirm(key, dock, box, 0);
+            bool ready = UnloadPrompt(eligible, Time.deltaTime, ref readyFor);
             if (nav) nav.ReadyToUnload = ready;
             if (ready)
             {
@@ -205,6 +206,14 @@ namespace Game.Gameplay
                 return;
             }
             var result = settlement.Evaluate(key, dock, box, 0);
+            if (eligible || (result == UnloadGate.Result.Moving && truck.Input.ParkingBrake &&
+                NearStill(truck.Body) && NearStill(truck.Trailer.Body)))
+            {
+                stoppedFor = 0;
+                Phase = FirstCourseGuide.Dock.Stop;
+                Present(false, "Poczekaj na zatrzymanie zestawu.");
+                return;
+            }
             // The suspension can cross the standstill threshold several times
             // after braking. Filter only the prompt, never permission to unload.
             bool settling = result == UnloadGate.Result.Moving && !truck.Input.ParkingBrake &&
@@ -256,6 +265,14 @@ namespace Game.Gameplay
 
         static bool NearStill(Rigidbody body) =>
             body.linearVelocity.sqrMagnitude < .05f * .05f && body.angularVelocity.sqrMagnitude < .05f * .05f;
+
+        // A brief rebound after applying the brake must not flash an actionable
+        // button. Require continuous eligibility and withdraw it immediately on loss.
+        public static bool UnloadPrompt(bool eligible, float dt, ref float stable)
+        {
+            stable = eligible ? stable + dt : 0;
+            return stable >= .75f;
+        }
 
         public static bool ParkingPrompt(UnloadGate.Result result, float dt, ref float stopped, bool settling = false)
         {
@@ -326,7 +343,7 @@ namespace Game.Gameplay
 
         void ClearDock()
         {
-            stoppedFor = 0;
+            stoppedFor = readyFor = 0;
             fallback = null;
             approaching = positioned = false;
             if (navigation && navigation.nav)

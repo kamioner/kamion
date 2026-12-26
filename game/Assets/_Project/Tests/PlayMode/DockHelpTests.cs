@@ -13,6 +13,17 @@ namespace Game.Tests
     public sealed class DockHelpTests
     {
         [Test]
+        public void UnloadButtonWaitsOutReboundButNeverOutlivesPermission()
+        {
+            float stable = 0;
+            Assert.IsFalse(DeliveryDockAdapter.UnloadPrompt(true, .5f, ref stable));
+            Assert.IsFalse(DeliveryDockAdapter.UnloadPrompt(false, .1f, ref stable));
+            Assert.IsFalse(DeliveryDockAdapter.UnloadPrompt(true, .5f, ref stable));
+            Assert.IsTrue(DeliveryDockAdapter.UnloadPrompt(true, .25f, ref stable));
+            Assert.IsFalse(DeliveryDockAdapter.UnloadPrompt(false, .01f, ref stable));
+        }
+
+        [Test]
         public void ParkingHintWaitsForBothBodiesToSettle()
         {
             float stopped = 0;
