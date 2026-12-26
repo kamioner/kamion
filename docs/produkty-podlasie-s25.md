@@ -323,3 +323,5 @@ Przy ponownym odbiorze sprawdź nazwę gałęzi w rejestrze Git. Katalog worktre
 Przed importem z magazynu na F sprawdź, czy SHA gałęzi nadal odpowiada polu commit manifestu. Gdy main zmienił się między pomiarami, porównaj również pola sha z obu CSV. Zmiana samego main nie potwierdza scalenia kafla.
 
 Po ponownym audycie porównaj recheck.csv z after.csv po parze (tile, sha). Jeśli zmieniło się sha, sprawdź exit=0 dla nowego zadania i scalenie nowej rewizji przed wyborem manifestu z junctionu. Gdy wszystkie wiersze mają ancestor=1, lista nowych dostaw do importu jest pusta.
+
+Przy odbiorze z magazynu rozróżniaj dwa wyniki kontroli. Kolumna ancestor opisuje scalenie w Git, a „SHA OK” dotyczy porównania plików z manifestem na F. Wartość „n/d” oznacza brak weryfikacji paczki w tej rundzie. Przed importem przez junction kafla sprawdź manifest właściwej rewizji według punktu 2.
