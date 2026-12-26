@@ -27,3 +27,14 @@ Generator dróg i jego przyspieszenie, za wąskie miejsca dla TIR-a, brama magaz
 
 ## Nie robimy, dopóki 1–9 nie są gotowe
 Etapy 3–6, uproszczone Podlasie, kolejne kierunki, nowe klasy reguł bez miejsca na ekranie, mandaty, głód, zatrudnianie kierowców.
+
+## Z drugiej oceny Astry na prawdziwych zrzutach (26.12)
+Zgodne głosy, więc na początek kolejki. Oceny: menu 8/10, jazda 6/10, cofanie 4/10, rozpoznawalność miejsca 4/10, pokusa drugiego kursu 4/10.
+
+| # | Zadanie | Dział | Stan |
+|---|---|---|---|
+| 16 | Instruktor cofania: jedna trafna instrukcja naraz, duża kamera, mniej liczb | jazda | w toku (studio-g-jazda) |
+| 17 | Prędkość, bieg i ograniczenie czytelne jednym spojrzeniem; GPS w trzech stanach; wypłata pokazuje zysk | interfejs | w toku (studio-g-interfejs) |
+| 18 | Czynny zakład, trzy zapamiętywane miejsca, wzór pobocza, dopracowane światło dnia | swiat | w toku (codex-zywy-zaklad-s25) |
+| 19 | Kabina z charakterem: dokument z nazwą odbiorcy, ślady użytkowania, rzecz po zmienniku | swiat, jazda | czeka |
+| 20 | „Ładnie, cała naczepa na asfalcie”: komentarz po prawdziwie udanym łuku | jazda | czeka |
