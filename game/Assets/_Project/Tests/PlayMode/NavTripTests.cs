@@ -612,7 +612,9 @@ namespace Game.Tests
             root.anchorX = tile.anchorX;
             root.anchorY = tile.anchorY;
             var streamer = New("Streamer").AddComponent<WorldStreamer>();
-            streamer.source = new BuildTileSource(path => path.Contains(A));
+            // The start scene is open without its tile. Supply the GPS corridors
+            // exercised below, including the route remembered across a delivery.
+            streamer.source = new BuildTileSource(path => path != RegionScenes.TileScenePathFor(region, streamer.contentTier));
             streamer.Init(graph, current, root);
 
             var truck = New("Tractor").AddComponent<VehicleBody>();
@@ -1457,6 +1459,30 @@ namespace Game.Tests
             Assert.AreEqual(0, a1 - a0, "zero GC in the driving loop");
         }
 
+        [Test]
+        public void MissingCorridorsHideGpsRoutesAndPreventStartingSavedDestination()
+        {
+            const string start = "bialystok-industrial-c";
+            var graph = Graph();
+            int current = graph.IndexOf(start);
+            var root = New(start).AddComponent<WorldRegionRoot>();
+            root.regionId = start;
+            root.anchorX = graph.Tiles[current].anchorX;
+            root.anchorY = graph.Tiles[current].anchorY;
+            var streamer = New("Streamer").AddComponent<WorldStreamer>();
+            streamer.source = new BuildTileSource(_ => false);
+            streamer.Init(graph, current, root);
+            var host = New("Navigation");
+            var truck = New("Truck").transform;
+            var nav = NavigationService.Install(host, truck, null, root.transform, start);
+            Assert.IsTrue(nav.Ready);
+            PlayerPrefs.SetString(NavigationService.TripPref, "s8");
+            var follower = NavStreamFollower.Install(host, nav, null, truck);
+            follower.Step(streamer);
+            Assert.IsEmpty(nav.TripIds);
+            Assert.IsNull(nav.Trip);
+        }
+
         [UnityTest]
         public IEnumerator FullMapS8FromIndustrialCKeepsDestinationAcrossEverySeam()
         {
@@ -1469,7 +1495,7 @@ namespace Game.Tests
             root.anchorX = origin.anchorX;
             root.anchorY = origin.anchorY;
             var streamer = New("Streamer").AddComponent<WorldStreamer>();
-            streamer.source = new BuildTileSource(_ => false);
+            streamer.source = new BuildTileSource(_ => true);
             streamer.Init(graph, current, root);
 
             var host = New("Navigation");
