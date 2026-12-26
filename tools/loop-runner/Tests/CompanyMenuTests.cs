@@ -62,6 +62,48 @@ public sealed class CompanyMenuTests : IDisposable
     }
 
     [Fact]
+    public void CrashBeforeFirstCheckpointOffersFirstCourseAgain()
+    {
+        var id = CompanyFiles.Create(Root, "Pierwsza");
+        var store = new CompanyProfile.Store();
+        var offers = new OfferAcceptance(store, 0);
+        offers.Begin("box");
+        Assert.True(offers.TryConfirm("etap2-powrot", "box", "Cargo24t"));
+        // Process stops before DeliveryResumeAdapter.Save. No driving scene runs before Build.
+        var menu = Menu();
+        Assert.False(menu.ReadFailed);
+        Assert.Equal(MenuCommand.FirstCourse, menu.First);
+        Assert.True(Assert.Single(store.Active.ReadDeliveries().Deliveries).IsAbandoned);
+        Assert.Equal(0m, store.Active.Balance);
+        Assert.Equal(id, new CompanyProfile.Store().Active.Id);
+        Assert.Equal(MenuCommand.FirstCourse, Menu().First);
+    }
+
+    [Fact]
+    public void FirstCheckpointKeepsTheDeliveryAndItsPrice()
+    {
+        var id = CompanyFiles.Create(Root, "Pierwsza");
+        var profile = new CompanyProfile.Store().Active;
+        var store = new CompanyProfile.Store();
+        var offers = new OfferAcceptance(store, 0);
+        offers.Begin("box");
+        Assert.True(offers.TryConfirm("etap2-powrot", "box", "Cargo24t"));
+        var flow = offers.Active;
+        var terms = new DeliveryRecovery.Binding { profile = id.ToString("N"), tractor = "truck",
+            trailer = "box", definition = flow.DefinitionId, preset = "Cargo24t", grosz = 24600 };
+        Assert.Equal(SaveVersionGate.Result.Allowed, profile.Recovery.AutoSave(
+            new DriveCheckpoint { version = 1, regionId = "dw678-06", roadId = flow.DefinitionId, nextRegionId = "",
+                tripId = flow.DeliveryId.ToString("N") }, flow, terms));
+        var menu = Menu();
+        Assert.False(menu.ReadFailed);
+        Assert.Equal(MenuCommand.Continue, menu.First);
+        Assert.Equal("Magazyn", menu.Save.Destination);
+        Assert.Equal(SaveVersionGate.Result.Allowed, profile.Recovery.Inspect(id, out _, out var current, out var saved));
+        Assert.Equal(flow.DeliveryId, current.DeliveryId);
+        Assert.Equal(24600, saved.grosz);
+    }
+
+    [Fact]
     public void BrokenActiveBalanceStillRequiresRetry()
     {
         CompanyFiles.Create(Root, "Pierwsza");

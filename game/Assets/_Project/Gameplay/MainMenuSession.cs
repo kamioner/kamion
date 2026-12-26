@@ -72,7 +72,18 @@ namespace Game.Gameplay
                 }
                 if (store.Active != null)
                 {
-                    if (Started(store.Active)) save = Read(store.Active);
+                    // Resolve a dispatch interrupted before its first checkpoint before choosing
+                    // between Continue and First Course. Inspect rechecks under the dispatch lock.
+                    var active = store.Active;
+                    var checkpoint = System.IO.Path.Combine(active.DirectoryPath, DeliveryRecovery.FileName);
+                    if (!DeliveryFiles.Exists(checkpoint) && !DeliveryFiles.Exists(checkpoint + ".bak") &&
+                        DeliveryFiles.Exists(System.IO.Path.Combine(active.DirectoryPath, "dispatch.active")))
+                    {
+                        var gate = active.Recovery.Inspect(active.Id, out _, out _, out _);
+                        if (gate != Gate.Allowed && gate != Gate.Missing)
+                            throw new System.IO.InvalidDataException("Stan kursu: " + gate);
+                    }
+                    if (Started(active)) save = Read(active);
                     else companies.RemoveAll(c => c.Id == store.Active.Id.ToString("N"));   // a new player, see FirstCourse
                 }
             }
