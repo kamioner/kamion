@@ -124,3 +124,57 @@ Zrzuty, tabela obietnic, wyniki testów i pomiary są w
    i pomocą placowego na obu rampach, czasy wyniosły 16 i 20 minut.
    Gra zliczyła po 12 miniętych aut i 0 kontaktów. Po pierwszej wypłacie
    było 86,85 zł, po drugiej i po restarcie 283,25 zł.
+
+## Czwarty odbiór studia na Win64 High
+
+26 grudnia 2026, gałąź `studio-integ4`, wydanie `8509465b93`. Do rundy 4
+dołączyłem końcowe `studio-integ3`. Obie gałęzie działowe są w historii.
+Wyniki, zdjęcia i pomiary są w `artifacts/studio/integ4` w katalogu
+producenta. Otwórz `WYNIKI.md` i lokalną galerię `ZDJECIA.html`.
+
+- Zdjęcie placu korzysta z ustawień obrazu kamery jazdy. Obniżyłem kadr.
+  Początek kursu i ustawienie zestawu przy Mazowieckiej zostały bez zmian.
+  Na wypłacie zysk jest pierwszy. Karta zasłania zegary, a obraz kamery
+  cofania znika na czas rozliczenia. Na 32:9 otwarty panel narzędziowy
+  ma osobne miejsce obok obrazu kamery.
+- Instruktor ogranicza złożenie zestawu na wejściu w łuk przy Wiadukcie.
+  Gdy po ruszeniu przez 1,5 s nie ma postępu mimo gazu, prosi o zatrzymanie.
+  Nowa lekcja zastępuje poprzednią w tej samej klatce. Prośba o postojowy
+  czeka na uspokojenie zawieszenia, a Enter na 0,75 s ciągłej gotowości
+  do rozładunku. Warunki odbioru ładunku i format zapisu bez zmian.
+- W sondzie na prawdziwej rampie kierowca reagował na tekst z ekranu
+  i prędkość. Dwie serie po 15 ustawień dały 9 i 8 trafień, razem 17/30
+  (56,7%). Siedem razy zestaw utknął, sześć razy nie dostał wskazówki.
+  Przy 642 zmianach poleceń kierowania najkrótszy odstęp wyniósł 0,65 s.
+  Po poprawce nie było krótkich powrotów poprzedniej wskazówki.
+  To pomiar sterownika w grze. Skuteczność u początkujących UNVERIFIED.
+- Pełny kurs w niezmienionym EXE, świeży profil, sterowanie klawiaturą
+  z zewnątrz, 1600×900, 60 kl./s, ruch drogowy i telemetria. Gra pokazała
+  5,3 km, 16 min, 5,1 l, 12 miniętych aut i 0 kontaktów z ruchem.
+  Po dwóch próbach pomógł placowy. Zysk 86,85 zł utrzymał się po restarcie.
+  Od ruszenia do zdjęcia wypłaty 2 z 61 609 klatek przekroczyły 100 ms
+  (107,243 i 127,170 ms). Przyczyna skoków i zero alokacji całej gry
+  w każdej klatce pozostają UNVERIFIED.
+- Roslyn z bibliotekami Unity 6000.3.28f1, 1288/1288 testów .NET
+  po powtórkach oraz clock-runner. Test alokacji kontaktu podwozia
+  dwa razy nie przeszedł, później zaliczył trzy próby osobno i dwa pełne
+  przebiegi fizyki. Przyczyna rozbieżności UNVERIFIED. EditMode po poprawce
+  32:9 dał 3150 zaliczonych, 141 pominiętych i 0 błędów. PlayMode na
+  wydaniu dał 828 zaliczonych, 50 pominiętych, 3 nierozstrzygnięte
+  i wyłącznie 4 znane błędy KTL. Etap 3 pozostaje wyłączony.
+
+### Co obejrzeć w grze
+
+1. W Dyspozytorni i Liście przewozowym porównać 1280×720 i 1920×1080.
+   Na placu przełączyć kamerę. W trasie sprawdzić zapowiedź, przygotowanie,
+   numer zjazdu na rondzie oraz prędkość i limit 50. W skręcie ramię
+   kierownicy potrafi zasłonić część cyfr. Otworzyć pauzę na wyjeździe
+   z ronda, gdy GPS pokazuje około 420 m.
+2. Przed przystankiem sprawdzić „Za przystankiem jedź 1 km prosto”.
+   Przy Wiadukcie cofać ze środka żółtego pola. Porównać start pół metra
+   w prawo, pod kątem −5° i 4 m dalej. Przy 7–14 m za startem instruktor
+   milczał. Utknięcie wykrywa po fakcie.
+3. Na postoju poczekać na „Potwierdź rozładunek”. Wcześniejszy Enter
+   potrafi otworzyć mapę. Porównać zysk z kwotą za kurs i kosztem paliwa.
+   Po „Wystarczy na dziś” sprawdzić w zleceniach „Prowadź” i dojazd 20 m
+   do palet. Zamknąć grę i porównać saldo z historią po „Kontynuuj”.
