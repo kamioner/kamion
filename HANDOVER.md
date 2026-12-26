@@ -529,6 +529,7 @@ aw\derived\<kafel> /MIR` dla każdego przebudowanego kafla; przed reimportem spr
 - 22.11 01:2x (s24) :17 — 4 agentów wznowionych po limicie pracuje.
 - 22.11 :xx (s24) **Scalony monuments-s24 (ADR 0325)**: figura Zygmunta Augusta (2380 tris, kryza/korona/łańcuchy/płaszcz bez rąk — jak rzeźba; twarz toporna, w cieniu ciemna), bruk Placu Czarnieckiego: granit w romby z czerwonymi pasami (krata 2,255 m / 53,75° z ortofoto), tekstury +16,6 MB High; EditMode 1412/0. Kafle NIE synchronizowane (fala 6 przebudowuje bez tego kodu → knyszyn/tykocin do przebudowy po fali). Do usunięcia ręcznie: C:\artifacts\monuments-s24 (rendery Blendera poza repo, blokada zabezpieczeń). Pozostali: regen-wave-6, road-surface, banks-verges.
 - 22.11 :17 (s24) — 3 agentów w toku (fala 6/build #4, road-surface, banks-verges).
+- **26.12 07:22 (producent)** Obejrzane zrzuty rundy 3: start krótkiego kursu na placu dla ciężarówek przy Mazowieckiej (Niewodnica Korycka), 5,3 km, zysk 86,85 zł, palety dowiezione do wypłaty 251 zł, czasy na karcie i HUD spójne, ekran ładowania i zlecenia poprawione. Uwagi na rundę 4: `artifacts/studio/integ4/uwagi.md`. Runda 3 kończy raport; po nim scalić studio-integ3 do main. Rano: raport nocny i klikalne pytanie o menu.
 - **26.12 06:47 (auto-merge)** scalono 1, pominięto 0 (konflikty).
 - **26.12 05:59 (auto-merge)** scalono 2, pominięto 0 (konflikty).
 - **26.12 05:30 (auto-merge)** scalono 1, pominięto 0 (konflikty).
