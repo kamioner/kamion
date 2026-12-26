@@ -4,6 +4,7 @@ using Game.Rendering;
 using NUnit.Framework;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 namespace Game.Tests.EditMode
 {
@@ -29,6 +30,34 @@ namespace Game.Tests.EditMode
             c.depth = depth;
             c.enabled = enabled;
             return c;
+        }
+
+        [Test]
+        public void JobPhotoUsesDrivingVolumeWithoutChangingTheView()
+        {
+            var view = MakeCamera("Drive", Vector3.up, true);
+            var photo = MakeCamera("Photo", Vector3.zero, false);
+            try
+            {
+                var source = view.GetUniversalAdditionalCameraData();
+                source.volumeLayerMask = 1 << 8;
+                source.renderPostProcessing = true;
+                source.antialiasing = AntialiasingMode.SubpixelMorphologicalAntiAliasing;
+                QualityProfileApplier.MatchPhoto(photo, view);
+                var data = photo.GetUniversalAdditionalCameraData();
+                Assert.AreEqual(source.volumeLayerMask, data.volumeLayerMask);
+                Assert.AreSame(view.transform, data.volumeTrigger);
+                Assert.IsTrue(data.renderPostProcessing);
+                Assert.AreEqual(source.antialiasing, data.antialiasing);
+                Assert.IsFalse(photo.enabled);
+                Assert.IsTrue(view.enabled);
+                Assert.IsNull(source.volumeTrigger);
+            }
+            finally
+            {
+                Object.DestroyImmediate(photo.gameObject);
+                Object.DestroyImmediate(view.gameObject);
+            }
         }
 
         [Test]
