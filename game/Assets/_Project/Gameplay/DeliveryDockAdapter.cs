@@ -244,7 +244,31 @@ namespace Game.Gameplay
             lastSetup = setup;
             lastMetres = metres;
             lastCorrection = correction;
-            Present(false, NavText.DockHint(gateId, 0, metres, correction, setup));
+            Present(false, setup ? SetupHint(metres, correction) : NavText.DockHint(gateId, 0, metres, correction));
+        }
+
+        // Build once, when the adapter is installed. No interpolation per metre while driving.
+        const int SetupLimit = 200;
+        static readonly string coachSetup = FirstCourseGuide.Text(FirstCourseGuide.Step.StopAtReverseStart, default);
+        static readonly string[] setupLines = new string[SetupLimit + 2], coachLines = new string[SetupLimit + 2];
+
+        static DeliveryDockAdapter()
+        {
+            for (int i = 0; i <= SetupLimit; i++)
+            {
+                setupLines[i] = NavText.DockHint(null, 0, i, NavText.AlignTractor, true);
+                coachLines[i] = NavText.DockHint(null, 0, i, coachSetup, true);
+            }
+            setupLines[SetupLimit + 1] = $"{NavText.ReverseStart} · > {SetupLimit} m · {NavText.AlignTractor}";
+            coachLines[SetupLimit + 1] = $"{NavText.ReverseStart} · > {SetupLimit} m · {coachSetup}";
+        }
+
+        public static string SetupHint(int metres, string instruction)
+        {
+            int index = Math.Min(SetupLimit + 1, Math.Max(0, metres));
+            if (instruction == NavText.AlignTractor) return setupLines[index];
+            if (instruction == coachSetup) return coachLines[index];
+            return NavText.DockHint(null, 0, metres, instruction, true);
         }
 
         // A previous visit to the setup point does not guarantee the current trailer heading.

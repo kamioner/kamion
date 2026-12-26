@@ -22,6 +22,23 @@ namespace Game.Tests
         }
 
         [Test]
+        public void SetupDistancesReuseBothLines()
+        {
+            string coach = FirstCourseGuide.Text(FirstCourseGuide.Step.StopAtReverseStart, default);
+            foreach (string instruction in new[] { coach, NavText.AlignTractor })
+            {
+                string line = DeliveryDockAdapter.SetupHint(19, instruction);
+                Assert.AreEqual(NavText.DockHint(null, 0, 19, instruction, true), line);
+                Assert.AreSame(line, DeliveryDockAdapter.SetupHint(19, instruction));
+                StringAssert.Contains("> 200 m", DeliveryDockAdapter.SetupHint(201, instruction));
+                Assert.That(() =>
+                {
+                    for (int i = 40; i >= 0; i--) DeliveryDockAdapter.SetupHint(i, instruction);
+                }, Is.Not.AllocatingGCMemory());
+            }
+        }
+
+        [Test]
         public void ResultSaysWhatHappened()
         {
             Assert.AreEqual("Idealnie za pierwszym razem. 12 cm od osi, kąt 1°.", DockTexts.Result(-0.12, 1.2, 1, true));
