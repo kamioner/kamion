@@ -37,6 +37,22 @@ namespace FirstCourseRunner.Tests
         }
 
         [Fact]
+        public void FirstAttemptCannotAskForThrottleWithParkingBrakeOn()
+        {
+            var guide = new G(G.Status.InProgress, G.Learnt.Release | G.Learnt.DriveOff);
+            var o = new G.Observation
+            {
+                Course = true, Dock = G.Dock.BackUp, Tries = new DockTries(),
+                ParkingBrake = true, Reverse = true
+            };
+            Assert.Equal(G.Step.ReleaseBrake, guide.Tick(o, .02f));
+            o.ParkingBrake = false;
+            Assert.Equal(G.Step.ReverseSlowly, guide.Tick(o, .02f));
+            o.ParkingBrake = true;
+            Assert.Equal(G.Step.ReleaseBrake, G.Load(guide.Save()).Tick(o, .02f));
+        }
+
+        [Fact]
         public void CorrectionsAndRepeatedReturnsDoNotUnlockHandover()
         {
             var t = new DockTries();

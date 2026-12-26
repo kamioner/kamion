@@ -152,7 +152,7 @@ namespace Game.Gameplay
                     // Recovery parks the rig in drive, even if the player already learnt both controls.
                     if (o.Tries?.HandedOver == true) return Step.None;
                     bool retry = o.Tries?.Failed > 0 && !o.Tries.Trying;
-                    if (retry && o.ParkingBrake) return Step.ReleaseBrake;
+                    if (o.ParkingBrake) return Step.ReleaseBrake;
                     if (!Has(Learnt.Reverse) || (retry && !o.Reverse))
                         return o.SpeedKmh > RollingKmh ? Step.StopHere : Step.SelectReverse;
                     if (Has(Learnt.Backing) || !o.Reverse) return Step.None;
