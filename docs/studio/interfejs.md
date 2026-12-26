@@ -127,3 +127,24 @@ Kompilacja C# z bibliotekami Unity 6000.3.28f1, w tym zestawy PlayMode i EditMod
 3. Zmienić przypisanie hamulca postojowego, wrócić z ustawień, otworzyć „Klawisze”. Sprawdzić nowe przyciski i powrót zaznaczenia po zamknięciu tabeli oraz zmianie skórki.
 4. Porównać dystans z GPS, potem wskazać inny punkt mapy. Sprawdzić czas zapisu przed i po automatycznym zapisie. Wyjść w trakcie kursu, wybrać „Kontynuuj”, porównać położenie zestawu i stan zlecenia. Powtórzyć na starym zapisie.
 5. Uruchomić testy PlayMode w `MainMenuScreenTests`, `StartMenuFlowTests` i `NavTripTests`, w tym blokadę zapisu i ponowienie. W profilerze sprawdzić brak nowych alokacji podczas jazdy. Unity, odczyt prawdziwych nagrań i zrzuty pozostają do odbioru przez producenta.
+
+## Fala 7 — kabina, GPS i wypłata, 26.12.2026
+
+Gałąź `studio-g-interfejs`, baza `19fefcff60`. Wnioski z drugiej oceny Astry w `interfejs.md` i `gracz.md`.
+
+- **Kabina.** Prędkość do 99 km/h ma cyfry powiększone ze 196 do 264 jednostek, bieg z 70 do 120. Znak obok prędkości korzysta z limitu ciężarówki na bieżącym odcinku GPS. Znika przy braku danych lub utracie trasy. Gdy wyświetlana prędkość przekroczy limit, znak ma czerwone tło i jasne cyfry.
+- **Pasek manewrowy.** W ustawieniach rozgrywki „HUD w kabinie” ma nadal trzy tryby. „Auto” przy działających zegarach pokazuje mały pasek na postoju, przy cofaniu, przy zaciągniętym postojowym i przez 2 s po zmianie położenia wybieraka. Przy zwalnianiu wraca przy 9 km/h, znika powyżej 12 km/h. „Tylko ostrzeżenia” go wyłącza, „pasek” zostawia pełne odczyty. Bez zmiany formatu ustawień i zapisów.
+- **GPS.** Minimapę i ekran konsoli prowadzi ten sam stan. Przy 50 km/h na rondzie przygotowanie zaczyna się ok. 287 m przed wjazdem, manewr ok. 80 m przed nim. Dla zwykłego skrętu jest to ok. 205 i 53 m. Progi i czas paska to wartości do sprawdzenia. Hamowanie nie cofa komunikatu do zapowiedzi. Pasy pokazują się tylko przy dostępnych danych dla wjazdu. Na rondzie zostaje duży numer zjazdu, dystans dotyczy już wyjazdu. Wskazówki lokalne i dyspozytor zachowują pierwszeństwo.
+- **Wypłata.** Największa kwota to zapłata z premią pomniejszona o zaksięgowane paliwo. Obok są obie składowe, niżej saldo firmy, ładunek i cofanie przed ofertą. Gdy pomagał placowy, w wierszu cofania jest „Naczepę ustawił placowy”. Bez wpisu paliwa widnieje „Zapłata za kurs”. Po wznowieniu gry koszt ma dopisek „od wczytania gry”. Księgowanie bez zmian.
+
+### Sprawdzone poza grą
+
+Kompilator C# z bibliotekami Unity 6000.3.28f1 przyjął kod gry, edytora, EditMode i PlayMode. W `dotnet test` przeszło 637 testów (68 HUD, 3 ustawień, 281 nawigacji, 161 pętli kursu, 47 rampy, 41 pierwszego kursu i 36 sterowania). Wliczono test starego zapisu bez paliwa i pomiar alokacji logiki paska. Jedyny błąd pełnego przebiegu to `RuntimeKeysMatchManifestAndWavSignatures`. Plik `GPS_B01_01.wav` jest wskaźnikiem LFS. Powtórny przebieg nawigacji bez tego testu przeszedł 281/281.
+
+### Co obejrzeć w grze — UNVERIFIED
+
+1. Obie skórki w 1280×720, 1920×1080 i 3840×2160. W dzień i noc sprawdzić odczyt zza kierownicy, zmianę znaku przy 50/51 km/h, znikanie na odcinku bez limitu oraz bieg dwucyfrowy i wsteczny.
+2. Na postoju włączyć R z postojowym, zwolnić hamulec, zmienić kierunek i ruszyć. Sprawdzić trzy tryby HUD, kamerę zewnętrzną, widok rozszerzony i ostrzeżenia nad paskiem.
+3. Na tym samym rondzie porównać wolny i szybki dojazd, zatrzymanie przed wjazdem, numer zjazdu na łuku i kolejny skręt. Obejrzeć podświetlenie zalecanego pasa, układ z nisko opuszczonym lusterkiem, kurs z pamięci i wjazd na plac.
+4. Porównać wypłatę po własnym cofaniu i po pomocy placowego. Odczytać zysk w sekundę i porównać z przyrostem salda. Sprawdzić stary zapis, wznowienie w trasie, premię, przyciski następnego kursu i długą nazwę firmy.
+5. Uruchomić PlayMode w `CabScreensTests`, `PcHudGc0244Tests`, `NavHudTests` i `Petla06ReceiptTests`. W profilerze sprawdzić GC przy zmianach stanu paska i GPS. Zrzuty, pomiar całej pętli jazdy i rzeczywiste WAV pozostają do odbioru w Unity.
