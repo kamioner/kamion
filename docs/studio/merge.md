@@ -48,3 +48,28 @@ Roslyn z bibliotekami Unity 6000.3.28f1 skompilował 1364 pliki C# gry, edytora 
 2. Przy rampie sprawdzić powtórkę, placowego i ręczne potwierdzenie. Obejrzeć oba ujęcia i pominąć każde z osobna klawiaturą i padem. Sprawdzić pierwszą klatkę karty oraz wybór zwykłej oferty i kursu z pamięci.
 3. Na kopii profilu wczytać stary zapis w trasie i przy rampie. Przerwać grę podczas każdego ujęcia. Sprawdzić pojedynczą wypłatę, premię, paliwo, pustą naczepę i możliwość przyjęcia następnego kursu. Sprawdzić pauzę, zablokowany zapis, ponowienie i wyjście do menu.
 4. Uruchomić PlayMode, zwłaszcza `Wave16RampSettlementTests` i `NavTripTests`. Zmierzyć GC podczas jazdy i oczekiwania na potwierdzenie. Obejrzeć światła i posłuchać mijania aut. Koła aut w ruchu nadal są częścią siatki nadwozia i nie obracają się.
+
+## Fala 6 · poprawki po sześciu recenzjach · 26.12.2026
+
+Na `studio-runda3` połączono lokalny `studio-integ` do `fb6ca74b44`. Z 27 łatek po usunięciu powtórzeń zostały 22 poprawki. Cztery kolejne wynikają ze sprawdzenia hipotez w kodzie i próbach offline. Każda poprawka ma osobny commit. Tabela decyzji i logi są w `artifacts/studio/fala6/popraw/` głównego repozytorium. KTL pozostał wyłączony.
+
+### Co powstało
+
+- Menu pomija uszkodzoną nieaktywną firmę i zgłasza problem. Odczytuje każdą historię raz dla listy i salda. Przy uszkodzeniu aktywnej firmy nadal umożliwia ponowienie. Po przerwaniu pierwszego przyjęcia lub porzuceniu wraca pierwsza karta. Można wznowić objazd przez dostępny odcinek bez własnego startu. Po odświeżeniu ofert zatwierdzenie wybiera widoczną pracę.
+- Po przerwanym przyjęciu powrotu gra rozpoznaje zweryfikowaną kopię i kwit poprzedniej wypłaty. Błąd zakupu paliwa pozwala ponowić rozliczenie. W próbie z 4,2 l po 6,50 zł został jeden paragon i 218,70 zł z 246 zł. Automatyczne ponowienie zapisu czeka do wznowienia jazdy.
+- Pierwszy Enter przy rampie potwierdza rozładunek. Przypisania N i Enter do jazdy chronią premię przed włączeniem GPS lub mapy. Przyciski pada na karcie wypłaty nie wysyłają poleceń do skrzyni, postojowego ani kierunkowskazów. Po zmianie przypisania odświeża się skrót rozładunku. W ustawieniach po powrocie z jazdy jest przycisk kierownicy. Zamknięcie panelu zwalnia poprzednie menu.
+- Przy cofaniu najpierw zwalniamy postojowy. Powrót na początek manewru zachowuje pomoc. Po wyjechaniu dalej niż 150 m od rampy GPS odzyskuje pierwszeństwo (WORKING_VALUE). Po wczytaniu wynik podaje pomiar bez zgadywania liczby prób. Podpowiedź nie zakłada koloru trasy, a niewidoczna lekcja łuku czeka na kolejny skręt. Wypłata i wskazówka dojazdu do odbioru mają pierwszeństwo przed poradnikiem.
+- Auta z przeciwka po minięciu opuszczają symulację poza widokiem. Modele odświeżają się po zmianie gotowych kafli. Obsługa rampy i nauki powstaje razem z zestawem bez wyszukiwania go przy każdej dołączonej scenie. Napisy odliczania do startu cofania są przygotowane z góry.
+
+### Weryfikacja offline
+
+Roslyn z Unity 6000.3.28f1 skompilował 1364 pliki oraz osobno Game.Gameplay dla Windows bez UNITY_EDITOR. W 13 projektach `dotnet test -c Release` przeszło 1258/1258 testów. Dodatkowo przeszło 21 prób .NET z zastępnikami sceny, 170 scenariuszy fizyki (1057 kontroli), 36 tras nawigacji, zegar, wycieraczki i chmury. Test głosu użył lokalnych nagrań z głównego repozytorium wyłącznie w katalogu wyjściowym testu.
+
+W próbach .NET odliczanie 39–6 m zeszło z 3536 B do 0 B, a 240 klatek przy stałych modelach z 6528 B do 0 B. Dwie historie po 2048 wpisów z punktem wznowienia wymagały około 2,18 MB zamiast 4,26 MB. Nowy prototyp auta wciąż wymaga przygotowania zasobów.
+
+### Do obejrzenia w grze · UNVERIFIED
+
+1. Na kopii starej i nowej firmy sprawdzić wznowienie na drodze, po odpięciu naczepy, na objeździe i przy rampie. Powtórzyć przerwanie pierwszego przyjęcia i powrotu, uszkodzenie pliku głównego przy sprawnej kopii, blokadę zapisu paliwa, ponowienie oraz wyjście z pauzy. Sprawdzić jeden kwit, paragon i saldo. Format zapisów bez zmian. Sam punkt v1 bez warunków odczytuje Restore, ale wznowienie w scenie wymaga zapisanych warunków. Przerwanie między wypłatą a tankowaniem może pozostawić samą wypłatę.
+2. Przejechać dwa kursy w obu skórkach. Zmierzyć czas do pierwszej wypłaty, sprawdzić wybór pracy po wyszukaniu i możliwość fizycznego podjazdu po powrót. Na kursie z pamięci porównać zwykłe skróty z przypisaniami N i Enter do jazdy. Sprawdzić premię po wczytaniu, głośny manewr, napis przy łuku i skrót nazwy alei Paderewskiego.
+3. Minąć bramę, po 260 m ustawić nowy cel, sprawdzić głos i oba ekrany GPS. Wrócić na plac. Dwa razy ponowić cofanie, użyć placowego, zapisać i wznowić. Obejrzeć ocenę, kamery, ślad i pomijanie pokazu. Zmienić Y na RB, odłączyć pad, potwierdzić pierwszym Enterem. Na wypłacie sprawdzić A i krzyżak, lampkę postojowego oraz kierunkowskazy.
+4. Uruchomić EditMode i PlayMode, zwłaszcza NavTripTests, Petla06ReceiptTests i RoadTrafficTests. Przejechać granicę kafli w obu kierunkach. Porównać GC.Alloc i czas klatki z ruchem i bez, obejrzeć lusterka przy spojrzeniu w tył, światła i zmianę szczegółowości, sprawdzić zwolnienie siatek oraz powrót z ustawień kierownicy.
