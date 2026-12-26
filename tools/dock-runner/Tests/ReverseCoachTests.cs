@@ -58,6 +58,21 @@ namespace DockRunner.Tests
         }
 
         [Fact]
+        public void LostLineClearsNowAndMustBeStableBeforeSpeakingAgain()
+        {
+            Assert.Equal(Cue.Right, Read(1, 16));
+            for (int i = 0; i < 10; ++i)
+            {
+                Assert.Equal(Cue.None, Read(1, 16, speed: -2.51));
+                Assert.Equal(Cue.None, Read(1, 16, speed: -2.49));
+            }
+            for (int i = 0; i < 7; ++i) Read(1, 16);
+            Assert.Equal(Cue.Right, Read(1, 16));
+            Assert.Equal(Cue.Unfold, Read(1, 16, 60));
+            Assert.Equal(Cue.None, Read(10, 18, 20, reverse: false, speed: 1));
+        }
+
+        [Fact]
         public void NoDrivingAllocations()
         {
             var start = new F(776192.8, 589607.0, 153 * Deg, 2.55, 13.6);
@@ -80,7 +95,7 @@ namespace DockRunner.Tests
         [InlineData(false, true)]
         public void FollowOnlyCues(bool winding, bool wide)
         {
-            int runs = 0, success = 0;
+            int runs = 0, success = 0, silent = 0, corrections = 0;
             var dock = winding ? Long : Short;
             foreach (double offset in wide ? new[] { -3d, -1.5, 0, 1.5, 3 } : new[] { -1d, -0.5, 0, 0.5, 1 })
             foreach (double angle in wide ? new[] { -15d, -7.5, 0, 7.5, 15 } : new[] { -5d, -2.5, 0, 2.5, 5 })
@@ -92,15 +107,21 @@ namespace DockRunner.Tests
                 double z = (winding ? 589602.933 : 584267.599) - offset * Math.Sin(cab) + Rig.Jaw * Math.Cos(cab);
                 double bend = fold * Deg;
                 runs++;
-                if (Drive(dock, x, z, cab - bend, bend, speed, offset == 0 && angle == 0 && fold == 0 && speed == 0.8)) success++;
+                bool trace = offset == 0 && angle == 0 && fold == 0 && speed == 0.8;
+                bool parked = Drive(dock, x, z, cab - bend, bend, speed, trace, out bool lost, out bool pulled);
+                if (parked) success++;
                 else log.WriteLine($"Failed at {offset} {angle} {fold} {speed}");
+                if (lost) silent++;
+                if (pulled) corrections++;
             }
-            log.WriteLine($"Parked {winding} {wide} {success}/{runs}");
+            log.WriteLine($"Parked {winding} {wide} {success}/{runs}, silent {silent}, runs with pull-ups {corrections}");
             Assert.True(success >= (wide ? 0.5 : 0.9) * runs, $"{success}/{runs}");
         }
 
-        bool Drive(F dock, double x, double z, double yaw, double bend, double speed, bool trace)
+        bool Drive(F dock, double x, double z, double yaw, double bend, double speed, bool trace,
+            out bool lost, out bool pulled)
         {
+            lost = pulled = false;
             const double dt = 0.05;
             var coach = new ReverseCoach();
             var step = new ReversePath(speed * dt, speed * dt);
@@ -115,12 +136,13 @@ namespace DockRunner.Tests
                 if (trace && cue != last)
                     log.WriteLine($"{i * dt:F1} {cue} wheel {wheel / Deg:F1} bend {bend / Deg:F1} yaw {Math.IEEERemainder(yaw-dock.Yaw, 2*Math.PI)/Deg:F1} rear {DockReading.Measure(dock, box).RearOffsetM:F2}");
                 last = cue;
-                if (cue == Cue.None) return false;
+                if (cue == Cue.None) { lost = true; return false; }
                 Cue command = delay[i % delay.Length];
                 delay[i % delay.Length] = cue;
                 if (command == Cue.Stop) return DockEnvelope.Fits(dock, box, 0);
                 if (command == Cue.None) continue;
                 direction = command == Cue.Unfold || command == Cue.PullAhead ? 1 : -1;
+                if (direction > 0) pulled = true;
                 double demand = command == Cue.Left ? -40 * Deg : command == Cue.Right ? 40 * Deg : 0;
                 wheel += Math.Clamp(demand - wheel, -30 * Deg * dt, 30 * Deg * dt);
                 step.Solve(Rig, wheel, bend, direction);

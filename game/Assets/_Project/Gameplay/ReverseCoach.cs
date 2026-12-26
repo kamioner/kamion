@@ -12,14 +12,14 @@ namespace Game.Gameplay
         readonly ReversePath turn = new ReversePath(4.5, 0.1);
         readonly ReversePath preview = new ReversePath(12, 0.1);
         Cue current;
-        double held;
+        double held, regain;
 
         public bool Pulling => current == Cue.Unfold || current == Cue.PullAhead || current == Cue.Resume;
 
         public void Reset()
         {
             current = Cue.None;
-            held = 0;
+            held = regain = 0;
         }
 
         // WORKING_VALUE: don't chatter around the steering threshold. A stop, fold or loss of
@@ -28,11 +28,20 @@ namespace Game.Gameplay
             double bend, double wheel, double speed, bool reverse, double dt)
         {
             var next = Decide(rig, centreAhead, dock, box, bend, wheel, speed, reverse);
+            // Drop untrustworthy guidance immediately, but don't flash a turn on
+            // every crossing of the speed or lateral limit.
+            if (next == Cue.None) regain = 0.3;
+            else if (Steering(next) && regain > 0)
+            {
+                regain -= dt;
+                if (regain > 0) return Cue.None;
+            }
+            else regain = 0;
             held += dt;
             if (next != current)
             {
                 if (Steering(current) && Steering(next) && held < 0.65) return current;
-                if (current != Cue.Straighten || next != Cue.Straight) held = 0;
+                held = 0;
                 current = next;
             }
             return current;
@@ -57,8 +66,14 @@ namespace Game.Gameplay
             if (!reverse && !Pulling) return Cue.None;
             if (Math.Abs(bend) >= (current == Cue.Unfold ? 28 : 54) * Deg) return Cue.Unfold;
             if (edge.Rear < 0 || (current == Cue.PullAhead && z < 11)) return Cue.PullAhead;
-            if (!reverse) return Cue.Resume;
+            Cue backing = Backing(rig, centreAhead, dock, box, edge, bend, wheel, speed, x, z, yaw);
+            // After a pull-up, only ask for R if there is a known way back.
+            return !reverse && Steering(backing) ? Cue.Resume : backing;
+        }
 
+        Cue Backing(in ReversePath.Rig rig, double centreAhead, in F dock, in F box, in DockEdgeClearance edge,
+            double bend, double wheel, double speed, double x, double z, double yaw)
+        {
             // Can the driver simply let the wheel return? Check the whole box, not just its tail.
             if (z < 13)
             {
@@ -103,7 +118,8 @@ namespace Game.Gameplay
             double residual = pose.Bend - Math.Clamp(desired, -limit, limit);
             if (residual > (current == Cue.Right ? 1 : 7) * Deg) return Cue.Right;
             if (residual < -(current == Cue.Left ? 1 : 7) * Deg) return Cue.Left;
-            return Math.Abs(wheel) > 4 * Deg || (current == Cue.Straighten && held < 1.5)
+            // Both mean centred wheels. Avoid inserting a third line between successive turns.
+            return Math.Abs(wheel) > 4 * Deg || (current == Cue.Straighten && held < 3)
                 ? Cue.Straighten : Cue.Straight;
         }
 
