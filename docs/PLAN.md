@@ -8,7 +8,7 @@ Kolejność ustala producent. Stan: czeka / w toku / do odbioru / gotowe. Opis s
 |---|---|---|---|
 | 1 | Ok. 35 poprawek błędów gry i automatyczna próba dwóch kursów | silnik | gotowe, w main (26.12); próba dwóch kursów w studio-integ |
 | 2 | Zlecenie bez nazw technicznych, mapa całej trasy z A i B | interfejs, kariera | gotowe w grze (26.12) |
-| 3 | Menu główne: „Pierwszy kurs” albo „Kontynuuj” (wzór ETS2) | interfejs | działa, ale **styl odrzucony 26.12**; dwie nowe propozycje w toku (fala 9) |
+| 3 | Menu główne: „Pierwszy kurs” albo „Kontynuuj” (wzór ETS2) | interfejs | **wybrane B „Kabina”** (26.12), wdrożenie i reszta ekranów w tym stylu |
 | 4 | Pierwszy kurs „Przejmij zestaw”: ostatnie 4–5 km `etap2-powrot`, 10–15 minut | kariera, swiat | gotowe w grze, plac przy Mazowieckiej (26.12) |
 | 5 | Jedna podpowiedź naraz, klawisz zgodny z urządzeniem | pierwsza-godzina | gotowe w grze |
 | 6 | Czysty ekran jazdy: bez „Klaksonu”, GPS zwinięty na placu | interfejs | „Klakson” usunięty; GPS na placu czeka |

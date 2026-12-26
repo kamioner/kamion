@@ -19,6 +19,7 @@ Mają pierwszeństwo przed wszystkim. Pełna historia D1–D107: `docs/11_DECYZJ
 - **Kamera cofania jak w lusterku:** lewa strona naczepy po lewej stronie ekranu.
 - **Próba z pięcioma osobami:** właściciel znajdzie znajomych. Studio przygotowuje instrukcję i kartę obserwacji. Build do próby dopiero po wyborze menu, to zapowiedziany wyjątek od „bez buildów”.
 - **Codex bez oglądania się na limit** („będzie kolejny global reset”): tyle zleceń, ile uniesie procesor i pamięć.
+- **MENU GŁÓWNE WYBRANE: wariant B „Kabina przed kursem”** (podkładka z listą zleceń, papierowa mapa, zeszyt firmy, kluczyk z zawieszką; gałąź studio-menu-b-gra, zdjęcia w artifacts/studio/fala9/B). Wariant A „Plac firmy” odłożony, gałąź studio-menu-a-gra zostaje. Pozostałe ekrany (pauza, ładowanie, wypłata, karta kursu) przerabiamy teraz na ten sam język przedmiotów w kabinie.
 
 ## Nadal obowiązuje
 - Platforma to Windows, telefon później (D73). Zapisy polecenia studia o przeglądarce, telefonie, tablecie i żywej stronie nie mają tu zastosowania, dopóki właściciel nie zmieni D73.
