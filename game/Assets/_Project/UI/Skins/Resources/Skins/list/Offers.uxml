@@ -17,7 +17,7 @@
         </ui:VisualElement>
         <ui:ScrollView name="choices" />
         <ui:Label name="status" />
-        <ui:Button name="back" text="Wróć do bazy" />
+        <ui:Button name="back" text="Plan pracy" />
     </ui:VisualElement>
     <ui:VisualElement class="document panel">
         <ui:VisualElement class="line"><ui:Label class="heading grow" name="kind" text="Brak dostępnych kursów" /><ui:Label class="key" name="amount" /></ui:VisualElement>

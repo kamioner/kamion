@@ -282,6 +282,8 @@ namespace Game.UI.Skins
                 back.Focus();
                 return;
             }
+            // The pickup card replaces the empty list, its status and the return to the work plan.
+            choices.parent.style.display = DisplayStyle.None;
             CourseCard.Split(job.label, out var cargo, out var place, out _);
             panel.Clear();
             panel.style.display = DisplayStyle.Flex;
