@@ -9860,3 +9860,6 @@ Dalej: pwsh -File artifacts/codex-podlasie-produkty91-s25/audit.ps1 after
 
 codex-podlasie-produkty91-s25 — 77 testów GIS OK, 0/11 scalonych. Raport w artifacts/codex-podlasie-produkty91-s25/WYNIKI.md.
 Po scaleniu: pwsh -File artifacts/codex-podlasie-produkty91-s25/audit.ps1 recheck
+
+### codex-podlasie-produkty94-s25 — audyt
+11 gałęzi exit=0, wszystkie niescalone. W odbior-13 działa Codex uruchomiony po wpisie exit=0. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
