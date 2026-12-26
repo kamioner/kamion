@@ -111,7 +111,6 @@ namespace NavRunner.Tests
         {
             var catalog = CargoOffersValidationTests.LoadCatalog();
             var anchors = CargoOffersValidationTests.LoadAnchors();
-            // Prepare the short card even when the offer itself is still disabled for new players.
             var career = JsonSerializer.Deserialize<CareerCatalog>(File.ReadAllText(Path.Combine(Nav, "career.authored.json")), Json);
             var jobs = catalog.trips.Where(t => t.surveyAccepted)
                 .Concat(career.takeovers.Select(t => CareerCatalog.Shorten(catalog, t))).ToArray();
@@ -162,7 +161,10 @@ namespace NavRunner.Tests
         public void FirstCourseIsAnAcceptedJobWithAMeasuredStart()
         {
             using var first = JsonDocument.Parse(File.ReadAllText(Path.Combine(Nav, "first_course.authored.json")));
-            var job = CargoOffersValidationTests.LoadCatalog().Find(first.RootElement.GetProperty("courseId").GetString());
+            var catalog = CargoOffersValidationTests.LoadCatalog();
+            var career = JsonSerializer.Deserialize<CareerCatalog>(File.ReadAllText(Path.Combine(Nav, "career.authored.json")), Json);
+            career.Extend(catalog);
+            var job = catalog.Find(first.RootElement.GetProperty("courseId").GetString());
             Assert.NotNull(job);
             Assert.True(job.surveyAccepted && job.startX > 0 && job.AtPickup(job.tiles[0], job.startX, job.startY));
         }

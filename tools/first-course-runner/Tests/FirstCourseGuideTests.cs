@@ -350,14 +350,25 @@ namespace FirstCourseRunner.Tests
             string nav = Path.Combine(Root(), "game/Assets/_Project/Gameplay/Resources/Nav");
             using var start = JsonDocument.Parse(File.ReadAllText(Path.Combine(nav, "first_course.authored.json")));
             string id = start.RootElement.GetProperty("courseId").GetString();
+            using var career = JsonDocument.Parse(File.ReadAllText(Path.Combine(nav, "career.authored.json")));
+            JsonElement pickup = default;
+            foreach (var takeover in career.RootElement.GetProperty("takeovers").EnumerateArray())
+            {
+                if (takeover.GetProperty("id").GetString() != id) continue;
+                Assert.True(takeover.GetProperty("enabled").GetBoolean());
+                pickup = takeover;
+                id = takeover.GetProperty("basedOn").GetString();
+                break;
+            }
             using var doc = JsonDocument.Parse(File.ReadAllText(Path.Combine(nav, "cargo_trips.authored.json")));
             foreach (var trip in doc.RootElement.GetProperty("trips").EnumerateArray())
             {
                 if (trip.GetProperty("id").GetString() != id) continue;
                 Assert.True(trip.GetProperty("surveyAccepted").GetBoolean());
-                Assert.True(trip.GetProperty("agreedGrosz").GetInt32() > 0);
-                double x = trip.GetProperty("startX").GetDouble() - trip.GetProperty("pickupX").GetDouble();
-                double y = trip.GetProperty("startY").GetDouble() - trip.GetProperty("pickupY").GetDouble();
+                if (pickup.ValueKind == JsonValueKind.Undefined) pickup = trip;
+                Assert.True(pickup.GetProperty("agreedGrosz").GetInt32() > 0);
+                double x = pickup.GetProperty("startX").GetDouble() - pickup.GetProperty("pickupX").GetDouble();
+                double y = pickup.GetProperty("startY").GetDouble() - pickup.GetProperty("pickupY").GetDouble();
                 Assert.True(Math.Sqrt(x * x + y * y) <= trip.GetProperty("pickupRadiusM").GetDouble(), "start outside the pickup");
                 Assert.True(trip.GetProperty("reverseX").GetDouble() > 0, "no reverse start");
                 return;

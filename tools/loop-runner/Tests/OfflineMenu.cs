@@ -41,7 +41,7 @@ namespace Game.Gameplay
 {
     public static class FirstCourseCoach
     {
-        public static NavTripData StartCourse => CareerCatalog.LoadTrips().Find("etap2-powrot");
+        public static NavTripData StartCourse => CareerCatalog.LoadTrips().Find("przejmij-zestaw");
         public static void Restart() { }
     }
 

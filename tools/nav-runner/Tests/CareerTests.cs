@@ -107,13 +107,13 @@ namespace NavRunner.Tests
         }
 
         [Fact]
-        public void TakeoverIsPreparedButOff()
+        public void TakeoverStartsTheFirstCourseInTheYard()
         {
             var takeover = Assert.Single(Career().takeovers);
-            Assert.False(takeover.enabled);
-            Assert.Null(Extended().Find(takeover.id));
+            Assert.True(takeover.enabled);
+            Assert.NotNull(Extended().Find(takeover.id));
             using var first = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Nav("first_course.authored.json")));
-            Assert.Equal("etap2-powrot", first.RootElement.GetProperty("courseId").GetString());
+            Assert.Equal(takeover.id, first.RootElement.GetProperty("courseId").GetString());
 
             var full = Trips().Find(takeover.basedOn);
             var trip = CareerCatalog.Shorten(Trips(), takeover);
@@ -131,11 +131,7 @@ namespace NavRunner.Tests
             output.WriteLine($"{trip.id}: {length:F0} m, {trip.AgreedPln} PLN");
             Assert.InRange(length, 5250, 5350);
 
-            // Switched on, it is an ordinary course.
-            var catalog = Trips();
-            var career = Career();
-            career.takeovers[0].enabled = true;
-            career.Extend(catalog);
+            var catalog = Extended();
             var errors = new List<string>();
             CargoCatalogValidator.Validate(catalog, new NavTripsData(), Graph(), errors.Add, _ => { });
             Assert.Empty(errors);
