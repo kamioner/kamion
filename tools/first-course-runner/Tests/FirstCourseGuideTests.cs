@@ -223,6 +223,14 @@ namespace FirstCourseRunner.Tests
         }
 
         [Fact]
+        public void GpsHintWorksWithBothRouteColours()
+        {
+            var text = G.Text(S.FollowGps, Keys);
+            Assert.Contains("mapie", text);
+            Assert.DoesNotContain("żółt", text);
+        }
+
+        [Fact]
         public void Gps_hint_waits_for_the_route()
         {
             var g = Learning(G.Learnt.Release | G.Learnt.DriveOff);

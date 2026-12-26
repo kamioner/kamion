@@ -284,7 +284,7 @@ namespace Game.Gameplay
                 case Step.Welcome: return "Dyspozytor: Zestaw jest Twój. Jedź spokojnie, nikt Cię nie goni.";
                 case Step.SelectDrive: return "Włącz bieg do jazdy: " + Name(c.Drive);
                 case Step.DriveOff: return "Ruszaj powoli. Gaz: " + Name(c.Throttle);
-                case Step.FollowGps: return "Jedź żółtą trasą na małej mapie.";
+                case Step.FollowGps: return "Jedź trasą zaznaczoną na małej mapie.";
                 case Step.BrakeEarly: return "Zbliża się skręt. Z ładunkiem hamujesz dłużej, zwolnij już teraz: " + Name(c.Brake);
                 case Step.SwingWide: return "Wyjedź szeroko, naczepa zetnie zakręt.";
                 case Step.StopAtReverseStart: return "Podjedź do flagi na małej mapie i zatrzymaj się";
