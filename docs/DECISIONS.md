@@ -18,6 +18,7 @@ Mają pierwszeństwo przed wszystkim. Pełna historia D1–D107: `docs/11_DECYZJ
 - **Pięć placów odbioru ZATWIERDZONYCH** (etap2-powrot, etap2-tam, jezewo-materialy, jezewo-powrot, dw669-palety; gałąź codex-place-odbioru-s25). Każdy wyjazd sprawdzić w grze przed włączeniem.
 - **Kamera cofania jak w lusterku:** lewa strona naczepy po lewej stronie ekranu.
 - **Próba z pięcioma osobami:** właściciel znajdzie znajomych. Studio przygotowuje instrukcję i kartę obserwacji. Build do próby dopiero po wyborze menu, to zapowiedziany wyjątek od „bez buildów”.
+- **Codex bez oglądania się na limit** („będzie kolejny global reset”): tyle zleceń, ile uniesie procesor i pamięć.
 
 ## Nadal obowiązuje
 - Platforma to Windows, telefon później (D73). Zapisy polecenia studia o przeglądarce, telefonie, tablecie i żywej stronie nie mają tu zastosowania, dopóki właściciel nie zmieni D73.
