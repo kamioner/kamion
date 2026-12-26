@@ -9876,3 +9876,6 @@ Runda 95 zakończona. 77 testów GIS OK, ponownie 0 scalonych, odzyskano 0 B. Ra
 
 ### codex-podlasie-produkty96-s25 — audyt
 11 niescalonych kafli, dwa cache wyłącznie .meta, odbior-13 w użyciu. Dalej: pwsh -File artifacts/codex-podlasie-produkty96-s25/audit.ps1 recheck
+
+### codex-podlasie-produkty96-s25 — wynik
+0 B zwolnionych, 77 testów OK, raport artifacts/codex-podlasie-produkty96-s25/WYNIKI.md. Po scaleniu: pwsh -File artifacts/codex-podlasie-produkty96-s25/audit.ps1 ponownie
