@@ -207,9 +207,11 @@ namespace Game.Gameplay
             var result = settlement.Evaluate(key, dock, box, 0);
             // The suspension can cross the standstill threshold several times
             // after braking. Filter only the prompt, never permission to unload.
-            if (!ParkingPrompt(result, Time.deltaTime, ref stoppedFor) &&
-                result == UnloadGate.Result.ParkingBrakeReleased)
-                result = UnloadGate.Result.Moving;
+            bool settling = result == UnloadGate.Result.Moving && !truck.Input.ParkingBrake &&
+                NearStill(truck.Body) && NearStill(truck.Trailer.Body);
+            if (ParkingPrompt(result, Time.deltaTime, ref stoppedFor, settling))
+                result = UnloadGate.Result.ParkingBrakeReleased;
+            else if (result == UnloadGate.Result.ParkingBrakeReleased) result = UnloadGate.Result.Moving;
             string correction = result switch
             {
                 UnloadGate.Result.OutsideEnvelope when !close => null,
@@ -252,8 +254,12 @@ namespace Game.Gameplay
             PresentHint(setup, metres, correction);
         }
 
-        public static bool ParkingPrompt(UnloadGate.Result result, float dt, ref float stopped)
+        static bool NearStill(Rigidbody body) =>
+            body.linearVelocity.sqrMagnitude < .05f * .05f && body.angularVelocity.sqrMagnitude < .05f * .05f;
+
+        public static bool ParkingPrompt(UnloadGate.Result result, float dt, ref float stopped, bool settling = false)
         {
+            if (settling && stopped >= .45f && result == UnloadGate.Result.Moving) return true;
             stopped = result == UnloadGate.Result.ParkingBrakeReleased ? stopped + dt : 0;
             return stopped >= 0.45f;
         }

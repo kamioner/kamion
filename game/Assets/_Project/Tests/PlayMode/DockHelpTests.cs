@@ -24,6 +24,8 @@ namespace Game.Tests
             }
             Assert.IsFalse(DeliveryDockAdapter.ParkingPrompt(park, .25f, ref stopped));
             Assert.IsTrue(DeliveryDockAdapter.ParkingPrompt(park, .25f, ref stopped));
+            Assert.IsTrue(DeliveryDockAdapter.ParkingPrompt(UnloadGate.Result.Moving, .05f, ref stopped, true));
+            Assert.IsFalse(DeliveryDockAdapter.ParkingPrompt(UnloadGate.Result.Moving, .05f, ref stopped));
             Assert.IsFalse(DeliveryDockAdapter.ParkingPrompt(UnloadGate.Result.OutsideEnvelope, .1f, ref stopped));
             Assert.IsFalse(DeliveryDockAdapter.ParkingPrompt(park, .1f, ref stopped));
         }
