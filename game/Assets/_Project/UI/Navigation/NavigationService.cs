@@ -79,6 +79,7 @@ namespace Game.UI.Navigation
         public System.Action EnableGps;
         // Keep tracking for streaming, road warnings and the dock while driver guidance is off.
         public bool WithoutGps { get; set; }
+        public bool GpsKeyInUse { get; set; }
         public System.Action RestoreCargoRoute;
         public System.Action AbandonCargo;
         public string ActiveCargoId;

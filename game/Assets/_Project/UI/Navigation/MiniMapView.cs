@@ -128,7 +128,6 @@ namespace Game.UI.Navigation
             text.resizeTextMinSize = 14;
             text.resizeTextMaxSize = 21;
             text.alignment = TextAnchor.MiddleCenter;
-            text.text = "Kurs z pamięci\nN · Włącz GPS bez premii";
             text.raycastTarget = text.enabled = false;
             v.m_Nav = nav; v.m_Hud = hud; v.m_Rt = rt; v.m_HudCanvas = hud.GetComponent<UnityEngine.Canvas>();
             v.Relayout(true);
@@ -160,6 +159,9 @@ namespace Game.UI.Navigation
             bool show = m_Nav != null && m_Nav.Ready && NavHudLayout.Solve(m_Hud.Layout, size.x, size.y, m_Hud.TelemetryVisible, out Rect z);
             // Keep the host running so LateUpdate can detect that the GPS fits again.
             bool memory = show && m_Nav.WithoutGps;
+            if (memory) m_GpsButton.text = m_Nav.GpsKeyInUse
+                ? "Kurs z pamięci\nWłącz GPS bez premii"
+                : "Kurs z pamięci\nN · Włącz GPS bez premii";
             if (m_Frame.enabled != show || m_Memory != memory)
             {
                 m_Memory = memory;

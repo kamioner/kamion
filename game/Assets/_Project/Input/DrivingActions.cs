@@ -140,6 +140,8 @@ namespace Game.Controls
             }
         }
 
+        public bool UsesKey(string path) => FindConflict(Keyboard.Map, path, null, -1) != null;
+
         public void ResetToDefaults() => Asset.RemoveAllBindingOverrides();
 
         /// <summary>Overrides one binding's path (tests and scripted setups; the settings screen uses interactive rebinding).</summary>

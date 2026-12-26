@@ -18,6 +18,19 @@ namespace Game.Tests
         object first, second;
         int saves;
 
+        [TestCase("<Keyboard>/n")]
+        [TestCase("<Keyboard>/enter")]
+        [TestCase("<Keyboard>/numpadEnter")]
+        public void DrivingBindingTakesPrecedenceOverNavigationShortcut(string key)
+        {
+            using var input = new DrivingActions();
+            Assert.IsFalse(input.UsesKey(key));
+            input.SetOverride(DrivingActionCatalog.KeyboardMap, DrivingActionCatalog.Horn, 0, key);
+            Assert.IsTrue(input.UsesKey(key));
+            input.ResetToDefaults();
+            Assert.IsFalse(input.UsesKey(key));
+        }
+
         static object AddPad() => SystemApi.GetMethods().Single(m => m.Name == "AddDevice" &&
             !m.IsGenericMethod && m.GetParameters()[0].ParameterType == typeof(string))
             .Invoke(null, new object[] { "Gamepad", null, null });

@@ -132,6 +132,7 @@ namespace Game.Gameplay
             Actions = new DrivingActions();
             if (!Actions.LoadOverrides(Store.OverridesJson)) Store.OverridesJson = "";
             Actions.Enable();
+            RefreshShortcuts();
             Pad = new GamepadDriverInput(Actions.Gamepad, Feel, Store.Tuning);
             Keys = new KeyboardBindingsDriverInput(Actions.Keyboard, Feel, Store.Tuning);
             var mixer = Bootstrap.Mixer;
@@ -158,7 +159,9 @@ namespace Game.Gameplay
                 v.CycleCamera = false;
                 if (pressed) Confirm();
             }
-            else if (enter) OpenJobs?.Invoke();
+            else if (enter && ((!enterBound && kb.enterKey.wasPressedThisFrame) ||
+                               (!numpadEnterBound && kb.numpadEnterKey.wasPressedThisFrame)))
+                OpenJobs?.Invoke();
             if (m_Rig == null && Bootstrap.mainCamera != null) Bootstrap.mainCamera.TryGetComponent(out m_Rig);
             if (m_Rig != null)
             {
@@ -180,7 +183,21 @@ namespace Game.Gameplay
         }
 
         /// <summary>Copies the overrides from the actions into the store and writes the file (settings screen edits).</summary>
-        public void Save() => Actions.SaveTo(Store, m_Path);
+        public void Save()
+        {
+            RefreshShortcuts();
+            Actions.SaveTo(Store, m_Path);
+        }
+
+        bool enterBound, numpadEnterBound;
+
+        void RefreshShortcuts()
+        {
+            enterBound = Actions.UsesKey("<Keyboard>/enter");
+            numpadEnterBound = Actions.UsesKey("<Keyboard>/numpadEnter");
+            if (TryGetComponent(out NavStreamFollower follower) && follower.nav)
+                follower.nav.GpsKeyInUse = Actions.UsesKey("<Keyboard>/n");
+        }
 
         void ApplyTuning()
         {

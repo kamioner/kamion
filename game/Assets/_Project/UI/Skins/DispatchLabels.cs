@@ -42,7 +42,7 @@ namespace Game.UI.Skins
             ? "Za ostatnią dostawę zapłaciliśmy " + Amount(paid.Value) + "." : "";
 
         public static string MemoryOffer(decimal bonus) => "Z pamięci  +" + Amount(bonus);
-        public const string MemoryRule = "Bez GPS. Po włączeniu GPS (N) lub mapy stracisz tylko premię.";
+        public const string MemoryRule = "Bez GPS. Po włączeniu GPS lub mapy stracisz tylko premię.";
 
         public static string Line(System.Guid id, decimal payment, decimal balance, string course = null) =>
             "Pokwitowanie " + (string.IsNullOrWhiteSpace(course) ? id.ToString("N") : course) + "\nWypłacono " + payment.ToString("N2", Polish) +

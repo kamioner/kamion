@@ -189,7 +189,7 @@ namespace Game.Gameplay
             SyncPlan(WorldStreamer.Active, nav != null ? nav.Trip : null, nav != null && nav.TripPlanning,
                 nav != null ? nav.Guidance : default, nav != null ? nav.SpeedMs : 0);
             SyncCargoState();
-            if (nav != null && nav.WithoutGps && Time.timeScale > 0 && !Game.UI.Layout.UiFocus.HasModal &&
+            if (nav != null && nav.WithoutGps && !nav.GpsKeyInUse && Time.timeScale > 0 && !Game.UI.Layout.UiFocus.HasModal &&
                 UnityEngine.InputSystem.Keyboard.current?.nKey.wasPressedThisFrame == true) EnableGps();
             if (!m_Save.Pending) SaveDelivery(WorldStreamer.Active, false);
             m_T -= Time.unscaledDeltaTime;
