@@ -38,6 +38,9 @@ namespace Game.Tests
                 yield return null;
                 yield return null;
                 var sheet = view.Root.Q("payout").layout;
+                var details = view.Root.Q("lines").worldBound;
+                foreach (string key in new[] { "profit", "company", "next", "take" })
+                    Assert.LessOrEqual(view.Root.Q(key).worldBound.yMax, details.yMin, key);
                 Assert.Greater(sheet.height, 0);
                 Assert.GreaterOrEqual(sheet.yMin, 0);
                 Assert.LessOrEqual(sheet.yMax * 720 / 1080, 660, "Horn and parking brake start in the bottom 60 px");

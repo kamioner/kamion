@@ -95,7 +95,7 @@ namespace Game.UI.Skins
             Root.style.justifyContent = Justify.Center;
             var sheet = Box(skin, 820);
             sheet.name = "payout";
-            // Leave room for the parking brake and horn below a wrapped payout at 1280 × 720.
+            // Leave room for the parking brake below a wrapped payout at 1280 × 720.
             sheet.style.marginBottom = 4 * gap;
             Root.Add(sheet);
 
@@ -103,7 +103,7 @@ namespace Game.UI.Skins
             var amount = Text("amount", card.Amount, size * 3, skin.Accent);
             amount.style.unityFontStyleAndWeight = FontStyle.Bold;
             sheet.Add(amount);
-            if (!string.IsNullOrWhiteSpace(card.Course)) sheet.Add(Text("course", card.Course, size, skin.Ink));
+            float detail = size * 0.84f;
 
             var lines = new VisualElement { name = "lines" };
             lines.style.marginTop = gap;
@@ -112,11 +112,14 @@ namespace Game.UI.Skins
                 var row = new VisualElement();
                 row.style.flexDirection = FlexDirection.Row;
                 row.style.justifyContent = Justify.SpaceBetween;
-                row.Add(Text(null, name, size, skin.Muted));
-                row.Add(Text(null, value, size, skin.Ink));
-                lines.Add(row);
+                bool profit = name == "Zysk";
+                float font = profit ? size * 1.15f : detail;
+                row.Add(Text(null, name, font, skin.Muted));
+                row.Add(Text(profit ? "profit" : null, value, font, skin.Ink));
+                if (profit) sheet.Add(row);
+                else lines.Add(row);
             }
-            sheet.Add(lines);
+
 
             var company = new VisualElement();
             company.style.flexDirection = FlexDirection.Row;
@@ -128,7 +131,7 @@ namespace Game.UI.Skins
             company.Add(Text("company", card.CompanyLine, size, skin.Ink));
             company.Add(Text("saved", card.SaveLine, size, card.Saved ? skin.Muted : skin.Accent));
             sheet.Add(company);
-            if (card.Goal.Length > 0) sheet.Add(Text("goal", card.Goal, size, skin.Ink));
+
 
             var buttons = new VisualElement();
             buttons.style.flexDirection = FlexDirection.Row;
@@ -145,7 +148,7 @@ namespace Game.UI.Skins
                 var title = Text("next-title", card.NextLine, size * 1.25f, skin.Ink);
                 title.style.unityFontStyleAndWeight = FontStyle.Bold;
                 next.Add(title);
-                next.Add(Text("next-note", card.NextNote, size, skin.Muted));
+                next.Add(Text("next-note", card.NextNote, detail, skin.Muted));
                 sheet.Add(next);
                 bool memory = card.NextBonus > 0 && takeFromMemory != null;
                 buttons.Add(first = Action("take", memory ? "Z GPS" : "Biorę", take, true));
@@ -154,6 +157,14 @@ namespace Game.UI.Skins
             }
             else buttons.Add(first = Action("stop", "Zamknij", stop, true));
             sheet.Add(buttons);
+            if (!string.IsNullOrWhiteSpace(card.Course))
+            {
+                var course = Text("course", card.Course, detail, skin.Muted);
+                course.style.marginTop = gap;
+                sheet.Add(course);
+            }
+            sheet.Add(lines);
+            if (card.Goal.Length > 0) sheet.Add(Text("goal", card.Goal, detail, skin.Muted));
             first.Focus();
         }
 
