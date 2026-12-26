@@ -413,3 +413,21 @@ Początek pomiaru około 03:05. Wolne GB (10⁹ B) na C 38,036, D 37,221, E 68,7
 ## Stan przed porządkami
 
 D:/kamion-archive i D:/kamion-backup nie istnieją. W badanym zakresie nie znaleziono cli-try*.log powyżej 50 MB. Jedyny zakończony i scalony kandydat codex-integ-gra-s25 jest na merge-skip.txt i zawiera nieśledzone .meta. Nie można go bezpiecznie usunąć przez rmwt.ps1.
+
+## Wynik
+
+| Dysk | Przed GB | Po GB | Zmiana netto GB | Usunięto GB |
+|---|---:|---:|---:|---:|
+| C | 38,036 | 38,017 | −0,020 | 0 |
+| D | 37,221 | 32,035 | −5,186 | 0 |
+| E | 68,704 | 68,704 | −0,001 | 0 |
+
+Różnice obliczono przed zaokrągleniem. To pomiary całych woluminów przy równoległych zapisach. Usunięte worktree, gałęzie i osierocone katalogi — brak. Próba git worktree prune -n -v nie wskazała wpisów. Lista 231 gałęzi powyżej obejmuje również błędy zleceń. Kod exit=0 oznacza zakończenie procesu i wymaga przeglądu wyniku.
+
+W Library scalonego zlecenia pozostało 6 882 529 B. Kontrola podkatalogów cache nie wskazała danych do usunięcia bez naruszenia ochrony .meta. Pozostałe duże Library są chronione. Temp był pusty, a obj nie wykryto. Cache Pythona należą do chronionych lub aktywnych zleceń. Pominięto uv cache prune, ponieważ uv cache dir wskazuje katalog użytkownika poza repo. Brak zmian gry, bez Unity, visual-qa i testów GIS.
+
+## Decyzje lidera
+
+1. Najpierw sprawdzić wyniki D:/kamion-wt/codex-publikacja13-s25 (27,148 GB) i D:/kamion-wt/codex-odbior-13-s25 (64,353 GB, ochrona rmwt). Zachować produkty przed decyzją o archiwizacji. Rozmiary obejmują całe katalogi.
+2. Na C sprawdzić możliwość archiwizacji artifacts/codex-kafle-przebudowa12-s25 (13,502 GB) i artifacts/codex-integ-gra-s25 (7,104 GB). Sprawdzić nieśledzone .meta poleceniem git -C C:/kamion-wt/codex-integ-gra-s25 status --short.
+3. Na E pozostawić build12-s25 i kafle do odbioru. Powtórzyć pomiar poleceniem Get-PSDrive C,D,E.
