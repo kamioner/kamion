@@ -130,6 +130,7 @@ namespace NavRunner.Tests
                 Assert.InRange(actual.lengthM, expected.lengthM - 20, expected.lengthM + 20);
                 Assert.InRange(actual.seconds, expected.seconds - 10, expected.seconds + 10);
                 if (actual.id == "etap2-powrot") Assert.Equal("10,1 km, ok. 33 min", actual.Text);
+                if (actual.id == "przejmij-zestaw") Assert.Equal("5,7 km, ok. 16 min", actual.Text);
                 var job = jobs.Single(t => t.id == expected.id);
                 Assert.InRange(Math.Abs(actual.route[0] - job.pickupX) + Math.Abs(actual.route[1] - job.pickupY), 0, 80);
                 Assert.InRange(Math.Abs(actual.route[^2] - job.goalX) + Math.Abs(actual.route[^1] - job.goalY), 0, 80);

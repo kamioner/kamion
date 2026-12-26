@@ -34,9 +34,16 @@ namespace Game.UI.Skins
         /// <summary>Main roads around the route, only as a background.</summary>
         public Line[] roads = Array.Empty<Line>();
 
-        // WORKING_VALUE: 589 s of GPS time took 33 min including the yard at 1x on DW678.
-        // Allow for a loaded truck and a fixed time in the yard. Keep the planner's ETA intact.
-        const double LoadedTimeFactor = 3.0, YardMinutes = 3;
+        // WORKING_VALUE: allow three minutes in the yard. DW678 at 1x took 33 min
+        // from the depot (589 s GPS), 15 min 12 s from the takeover (352 s GPS).
+        // Keep the previous estimate on routes without a measured run.
+        const double YardMinutes = 3;
+        double LoadedTimeFactor => id switch
+        {
+            "etap2-powrot" or "etap2-powrot-staly" => 3.0,
+            "przejmij-zestaw" => 2.1,
+            _ => 1.5
+        };
         public string Text
         {
             get
