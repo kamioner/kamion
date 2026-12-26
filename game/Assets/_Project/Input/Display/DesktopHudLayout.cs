@@ -177,6 +177,9 @@ namespace Game.Controls
             float screen = Mathf.Max(s.ScreenWidth, w);
             float room = (top - r.Telltales.yMax - 106f) * 16f / 9f;
             float image = Mathf.Clamp(room, 0.30f * screen, 0.32f * screen);
+            // On 32:9 the camera uses the full screen width, but the open panel
+            // stays in the central 16:9 area. Reserve its column and the frame.
+            if (r.ShowDevPanel) image = Mathf.Min(image, 2f * (dpx - cx - Gap) - 10f);
             Vector2 size = s.ReverseView ? new Vector2(image + 10f, image * 9f / 16f + 10f) : ReverseSize;
             r.ReverseView = new Rect(cx - size.x * 0.5f, top - size.y, size.x, size.y);
 

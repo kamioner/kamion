@@ -82,6 +82,22 @@ namespace HudRunner.Tests
         }
 
         [Fact]
+        public void OpenPanelLeavesClearRoadAndCameraOnSuperUltrawide()
+        {
+            foreach (float height in new[] { 1080f, 1440f, 1800f })
+            {
+                var input = Input(new Vector2(height * 16f / 9f, height), 4 | 16,
+                    HudPreferences.MirrorSizeDefault, 0, 0);
+                input.ScreenWidth = height * 32f / 9f;
+                DesktopHudLayout.Solve(input, out var hud);
+                Assert.True(hud.ShowDevPanel && hud.ShowReverseView);
+                Assert.True(hud.DevPanel.xMin >= hud.ClearView.xMax + DesktopHudLayout.Gap - 0.01f);
+                Assert.False(DesktopHudLayout.Intersects(hud.DevPanel, hud.ReverseView));
+                Assert.InRange((hud.ReverseView.width - 10) / (hud.ReverseView.height - 10), 1.777f, 1.778f);
+            }
+        }
+
+        [Fact]
         public void ReversePictureUsesScreenWidthAndLeavesBothMirrorHeadsClear()
         {
             foreach (var m in k_Monitors)
