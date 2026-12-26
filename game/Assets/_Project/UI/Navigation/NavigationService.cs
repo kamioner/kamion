@@ -75,6 +75,8 @@ namespace Game.UI.Navigation
         public double OfferX, OfferY;
         public System.Action<string> RequestTrip;
         public System.Action<string> RequestMemoryTrip;
+        public System.Func<(NavTripData job, double toEdgeM)> NearbyPickup;
+        public System.Action<NavTripData> GuideToPickup;
         public System.Func<string, (decimal? lastPayment, decimal? bonus)> OfferHistory;
         public System.Action EnableGps;
         // Keep tracking for streaming, road warnings and the dock while driver guidance is off.

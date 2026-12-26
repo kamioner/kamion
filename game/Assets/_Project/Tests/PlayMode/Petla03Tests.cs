@@ -10,6 +10,27 @@ namespace Game.Tests.PlayMode
 {
     public sealed class Petla03Tests
     {
+        [TestCase("dysp")]
+        [TestCase("list")]
+        public void NoFreightDoesNotAdvertiseEmptyRoutes(string skin)
+        {
+            var original = SkinCatalog.Current.Info.id;
+            try
+            {
+                SkinCatalog.Select(skin, false);
+                var ids = new[] { "tykocin", "monki", "s8", "wasilkow" };
+                var model = new DispatchModel { ReadOffer = _ => null };
+                model.Sync(ids, ids, null, Game.UI.Navigation.NavText.CargoOutside, _ => Assert.Fail());
+                using var board = new DispatchBoard(model, () => { });
+                board.ShowOffers();
+                var root = GameObject.Find("Dispatch").GetComponent<UIDocument>().rootVisualElement;
+                Assert.IsEmpty(root.Q<ScrollView>("choices").Query<Button>().ToList());
+                Assert.AreEqual(DisplayStyle.None, root.Q(className: "document").style.display.value);
+                Assert.IsTrue(root.Q<Button>("back").enabledSelf);
+            }
+            finally { SkinCatalog.Select(original, false); }
+        }
+
         [UnityTest]
         public IEnumerator CaptureDeliveryScreens()
         {

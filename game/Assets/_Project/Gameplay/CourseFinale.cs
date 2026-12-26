@@ -36,6 +36,7 @@ namespace Game.Gameplay
         {
             navigation = follower;
             truck = vehicle;
+            if (follower && follower.nav) follower.nav.GuideToPickup = GuideOnly;
         }
 
         CabDisplaySource Cab()
@@ -75,7 +76,24 @@ namespace Game.Gameplay
         }
 
         void OnDisable() => Close();
-        void OnDestroy() => view?.Dispose();
+        void OnDestroy()
+        {
+            if (navigation && navigation.nav) navigation.nav.GuideToPickup = null;
+            view?.Dispose();
+        }
+
+        bool guideOnly;
+
+        void GuideOnly(NavTripData job)
+        {
+            if (job == null || IsOpen(navigation.Offers?.Active)) return;
+            Close();
+            EnsureView();
+            guideOnly = true;
+            next = job;
+            course.Offer(job.id);
+            Take();
+        }
 
         Game.Controls.DriverInputMixer payoutInput;
 
@@ -93,6 +111,7 @@ namespace Game.Gameplay
             if (navigation && navigation.nav) navigation.nav.ShowingFinale = false;
             card = null;
             next = null;
+            guideOnly = false;
             course.Reset();
             view?.Hide();
         }
@@ -167,8 +186,7 @@ namespace Game.Gameplay
             }
             card = paid;
             if (navigation && navigation.nav) navigation.nav.ShowingFinale = true;
-            view ??= new PayoutView(() => { if (Time.frameCount != cardFrame) Take(); },
-                () => { if (Waiting) Close(); }, Cancel, () => { if (Waiting) TakeFromMemory(); });
+            EnsureView();
             // Only a live unload supplies the trail. On recovery the money is already in the ledger.
             if (trail != null && isActiveAndEnabled && truck && truck.Trailer && WorldStreamer.Active &&
                 TryGetComponent(out DrivingLabBootstrap lab) && lab.mainCamera && lab.mainCamera.isActiveAndEnabled)
@@ -253,6 +271,9 @@ namespace Game.Gameplay
             view.ConfirmFocused();
         }
 
+        void EnsureView() => view ??= new PayoutView(() => { if (Time.frameCount != cardFrame) Take(); },
+            () => { if (Waiting) Close(); }, Cancel, () => { if (Waiting) TakeFromMemory(); });
+
         void Take() => Take(false);
         void TakeFromMemory() => Take(true);
 
@@ -287,6 +308,11 @@ namespace Game.Gameplay
                 return;
             }
             double edge = metres - next.pickupRadiusM;
+            if (guideOnly)
+            {
+                view.ShowHint(edge <= 0 ? "Jesteś na miejscu. Otwórz zlecenia." : PayoutCard.PickupHint(edge, bearing), false);
+                return;
+            }
             switch (course.Tick(edge, truck.Body.linearVelocity.magnitude, Time.deltaTime, nav.TripChoicesPlanning,
                 Array.IndexOf(nav.TripIds, next.id) >= 0, nav.ActiveCargoId))
             {

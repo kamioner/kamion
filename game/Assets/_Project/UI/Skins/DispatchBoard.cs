@@ -238,14 +238,44 @@ namespace Game.UI.Skins
             if (preview != null) around.parent.Add(new RouteMap(preview, SkinCatalog.Current));
         }
 
-        // Plain routes are not work, so they show only when there is no job. The GPS map still offers them.
+        // Plain routes belong to the GPS map. A standalone board can also supply its own list.
         List<int> Order()
         {
             var jobs = new List<int>();
-            var routes = new List<int>();
             for (int i = 0; i < model.Ids.Length; i++)
-                (model.ReadOffer?.Invoke(model.Ids[i]) != null ? jobs : routes).Add(i);
-            return jobs.Count > 0 ? jobs : routes;
+                if (model.ReadOffer == null || model.ReadOffer(model.Ids[i]) != null) jobs.Add(i);
+            return jobs;
+        }
+
+        void NoOffers(VisualElement view, Button confirm)
+        {
+            var choices = view.Q<ScrollView>("choices");
+            choices.style.display = view.Q(className: "columns").style.display = DisplayStyle.None;
+            var back = view.Q<Button>("back");
+            var panel = confirm.parent;
+            panel.style.display = DisplayStyle.None;
+            back.Focus();
+            if (!navigation || navigation.GuideToPickup == null || navigation.NearbyPickup == null ||
+                navigation.CargoOfferStatus != Navigation.NavText.CargoOutside ||
+                !string.IsNullOrEmpty(navigation.ActiveCargoId)) return;
+            var (job, edge) = navigation.NearbyPickup();
+            if (job == null || edge <= 0) return;
+            CourseCard.Split(job.label, out var cargo, out var place, out _);
+            panel.Clear();
+            panel.style.display = DisplayStyle.Flex;
+            panel.style.flexDirection = FlexDirection.Column;
+            var title = new Label(place ?? Station.Place(job.tiles[0]));
+            title.AddToClassList("heading");
+            panel.Add(title);
+            panel.Add(new Label(cargo + " · do załadunku " + PayoutCard.Metres(edge)));
+            confirm.text = "Prowadź";
+            confirm.clicked += () =>
+            {
+                Navigation.FullMapView.HandleBack();
+                navigation.GuideToPickup(job);
+            };
+            panel.Add(confirm);
+            confirm.Focus();
         }
 
         public void Refresh()
@@ -280,6 +310,12 @@ namespace Game.UI.Skins
             }
             var choices = view.Q<ScrollView>("choices");
             var confirm = view.Q<Button>("confirm");
+            var order = Order();
+            if (firstJob == null && order.Count == 0)
+            {
+                NoOffers(view, confirm);
+                return;
+            }
             // Reserve the document height even when the destination or terms wrap.
             var table = choices.parent;
             if (firstJob != null)
@@ -361,7 +397,6 @@ namespace Game.UI.Skins
                 else confirm.SetEnabled(false);
                 return;
             }
-            var order = Order();
             // One job is always marked, so a single press on "Jadę" is enough.
             if (!order.Contains(previewIndex) && order.Count > 0 && model.ReadOffer?.Invoke(model.Ids[order[0]]) != null)
             {
