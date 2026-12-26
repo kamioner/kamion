@@ -181,7 +181,7 @@ namespace Game.Gameplay
             if (nav && nav.Trip != null)
                 approaching |= ReachedDeliveryGoal(flow.DefinitionId, nav.Trip.Id,
                     nav.Trip.Current + 1 == nav.Trip.Legs.Length, nav.Guidance.Arrived);
-            if (!approaching && !close)
+            if (!close && !InDockArea(approaching, distance))
             {
                 ClearDock();
                 Present(false, null);
@@ -255,6 +255,10 @@ namespace Game.Gameplay
         // WORKING_VALUE: guidance only. The unload gate always uses the actual trailer envelope.
         public static bool AtReverseStart(Vector2 delta, float heading, float target) =>
             delta.sqrMagnitude <= 4f * 4f && Mathf.Abs(Mathf.DeltaAngle(heading, target)) <= 15f;
+
+        // WORKING_VALUE: both surveyed approaches and reverse starts fit within 70 m.
+        // Leave room for the rig and corrections, but give navigation back beyond the yard.
+        public static bool InDockArea(bool arrived, double distance) => arrived && distance <= 150;
 
         public static bool ReachedDeliveryGoal(string delivery, string route, bool finalLeg, bool arrived) =>
             arrived && finalLeg && delivery == route;

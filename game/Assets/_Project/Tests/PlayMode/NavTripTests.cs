@@ -208,6 +208,14 @@ namespace Game.Tests
         }
 
         [Test]
+        public void PassingTheYardReleasesGuidanceButRetryKeepsIt()
+        {
+            Assert.IsFalse(DeliveryDockAdapter.InDockArea(false, 65));
+            Assert.IsTrue(DeliveryDockAdapter.InDockArea(true, 65));
+            Assert.IsFalse(DeliveryDockAdapter.InDockArea(true, 260));
+        }
+
+        [Test]
         public void DockOnlyAtAcceptedDestination()
         {
             const string job = "etap2-powrot";
