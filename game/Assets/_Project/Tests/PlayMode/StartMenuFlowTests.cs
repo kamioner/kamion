@@ -283,7 +283,10 @@ namespace Game.Tests
             Assert.IsNotNull(boot.MainMenu, "start menu missing");
             Click(boot.OpenCreatorMenu().gameObject, "Plac testowy");   // menu-start log + scene load
             Assert.IsTrue(GameLoader.Loading, "loading screen from the first frame");
-            Assert.IsNotNull(UnityEngine.Object.FindAnyObjectByType<LoadingScreen>());
+            var loading = UnityEngine.Object.FindAnyObjectByType<LoadingScreen>();
+            Assert.IsNotNull(loading);
+            Assert.AreSame(Resources.Load<Texture2D>(BootMenu.BackgroundResource),
+                loading.GetComponentInChildren<RawImage>().texture);
             float shown = 0f, limit = Time.realtimeSinceStartup + 60f;
             while (GameLoader.Loading && Time.realtimeSinceStartup < limit)
             {

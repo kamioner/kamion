@@ -59,6 +59,23 @@ namespace Game.UI
             back.offsetMin = back.offsetMax = Vector2.zero;
             back.GetComponent<Image>().raycastTarget = true;   // swallows clicks meant for the menu below
 
+            var texture = Resources.Load<Texture2D>(BootMenu.BackgroundResource);
+            if (texture != null)
+            {
+                var photo = new GameObject("Photo", typeof(RectTransform), typeof(RawImage)) { layer = 5 };
+                photo.transform.SetParent(back, false);
+                var image = photo.GetComponent<RawImage>();
+                image.texture = texture;
+                image.raycastTarget = false;
+                var fit = photo.AddComponent<AspectRatioFitter>();
+                fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
+                fit.aspectRatio = texture.width / (float)texture.height;
+                panel.a = 0.72f;
+                var shade = Box("Shade", back, panel);
+                shade.anchorMin = Vector2.zero; shade.anchorMax = Vector2.one;
+                shade.offsetMin = shade.offsetMax = Vector2.zero;
+            }
+
             m_View = new UiViewport(canvas);
             m_View.Refresh();
             var safe = m_View.SafeArea;
