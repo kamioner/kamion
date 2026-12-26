@@ -9863,3 +9863,6 @@ Następny krok: ./artifacts/run.ps1 after dw678-06,dw669-wiadukt,bialystok-bojar
 
 codex-szybszy-generator-s25 — próba lokalnego cięcia odrzucona, różnice 0/270, 12/279, 14/294. Przywrócono pełną unię dla końcowego cięcia, pozostawiono lokalne próby.
 Następny krok: ./artifacts/run.ps1 exact dw678-06,dw669-wiadukt,bialystok-bojary
+
+codex-szybszy-generator-s25 — SHA identyczne dla 843/843 wyjść exact. Wiadukt 2820,3 → 1850,8 s planowania. Peak 5,33 GiB na Bojarach.
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-szybszy-generator-s25
