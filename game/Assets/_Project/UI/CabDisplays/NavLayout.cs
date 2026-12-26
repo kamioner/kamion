@@ -144,7 +144,7 @@ namespace Game.UI.CabDisplays
             var g = Live.Guidance;
             var path = Live.Path;
             EnsureLiveStatic(d, s.Night);
-            d.DrawUnderlay(MapMatrix(), m_Zoom * d.Scale);
+            d.DrawUnderlay(Live.UnderlayMatrix(MapMatrix()), m_Zoom * d.Scale);
             var xf = Game.UI.Navigation.MapXf.Make(new Vector2(m_E, m_N), s.HeadingDeg, m_Zoom, ArrowX, ArrowY);
             bool route = g.HasRoute;
             if (route)
@@ -214,7 +214,7 @@ namespace Game.UI.CabDisplays
                 // ADR 0302: the tracker's ETA (OSM limits + truck profile, NavEta) - the same number as the full map;
                 // the planner's cost share only until the first ETA sample
                 float remS = g.RemainingSeconds > 0f ? g.RemainingSeconds : path.CostSeconds * frac;
-                int eta = s.ClockMinutes + Mathf.CeilToInt(remS / 60f);
+                int eta = (s.ClockMinutes + Live.MinutesLeft(remS)) % 1440;
                 m_B.Clear().Append(T.Arrive).Append(' ').AppendClock(eta);
                 d.Text(m_B, 470f, by - 2f, 32f, pal.BarSub);
                 string dest = Live.NameOf(path.DestinationName);

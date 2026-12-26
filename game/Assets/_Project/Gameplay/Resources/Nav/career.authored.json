@@ -28,15 +28,15 @@
   ],
   "takeovers": [
     {
-      "enabled": false,
-      "_note": "UNVERIFIED. Dodatkowy prawy pas DW678, około 5,73 km przed celem. Przed włączeniem sprawdzić w grze miejsce postoju, omijanie przez ruch i czas przejazdu do wypłaty.",
+      "enabled": true,
+      "_note": "Asfaltowy plac przy ul. Mazowieckiej. Około 5,3 km do magazynu. Wyjazd przez bramę po lewej.",
       "id": "przejmij-zestaw",
       "basedOn": "etap2-powrot",
       "fromTile": "dw678-03",
-      "label": "Przejmij zestaw · DW678 → magazyn przy węźle Wiadukt",
+      "label": "Przejmij zestaw · plac przy Mazowieckiej → magazyn przy węźle Wiadukt",
       "agreedGrosz": 12000,
-      "startX": 773333.1, "startY": 586126.1, "startYawDeg": 41.3,
-      "pickupX": 773333.1, "pickupY": 586126.1
+      "startX": 773660.0, "startY": 586474.0, "startYawDeg": 41.0,
+      "pickupX": 773660.0, "pickupY": 586474.0
     }
   ]
 }

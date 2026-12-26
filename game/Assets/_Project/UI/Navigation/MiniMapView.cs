@@ -266,7 +266,7 @@ namespace Game.UI.Navigation
             var xf = MapXf.Make(m_Nav.Position, m_Nav.HeadingDeg, m_Zoom, ax, ay);
 
             d.Begin();
-            if (m_Under != null) d.DrawUnderlay(xf.Matrix(), m_Zoom * d.Scale);
+            if (m_Under != null) d.DrawUnderlay(m_Nav.UnderlayMatrix(xf.Matrix()), m_Zoom * d.Scale);
             if (m_Nav.ReverseStart is Vector2 start)
             {
                 // WORKING_VALUE: last 25 m show the desired heading, not a path across the yard.
@@ -343,10 +343,29 @@ namespace Game.UI.Navigation
                 d.Text(Time.unscaledTime - m_Nav.LastRerouteTime < 3f ? NavText.Rerouting : NavText.OffRoute, 20f, 64f, 23f, pal.BoxText);
                 return;
             }
-            if (m_Nav.DispatcherLine != null)
+            if (m_Nav.DispatcherLine is string message)
             {
-                d.Text("Dyspozytor", 16f, 35f, 19f, pal.BoxSub);
-                NavDraw.FitText(d, m_Fit, m_Nav.DispatcherLine, 16f, 77f, 21f, W - 32f, pal.BoxText);
+                d.Text("Dyspozytor", 12f, 20f, 19f, pal.BoxSub);
+                // Wrap at a word boundary. Reuse the glyph buffers even when the map resizes.
+                const float size = 40f;
+                float width = W - 24f;
+                int split = message.LastIndexOf(' ');
+                if (split <= 0 || d.Measure(message, size) <= width)
+                    NavDraw.FitText(d, m_Fit, message, 12f, 77f, size, width, pal.BoxText);
+                else
+                {
+                    while (d.Measure(m_B.Clear().Append(message, split), size) > width)
+                    {
+                        int earlier = message.LastIndexOf(' ', split - 1);
+                        if (earlier <= 0) break;
+                        split = earlier;
+                    }
+                    m_Fit.Clear();
+                    for (int i = split + 1; i < message.Length; i++) m_Fit.Append(message[i]);
+                    float fit = Mathf.Min(size, size * width / Mathf.Max(1f, Mathf.Max(d.Measure(m_B, size), d.Measure(m_Fit, size))));
+                    d.Text(m_B, 12f, 58f, fit, pal.BoxText);
+                    d.Text(m_Fit, 12f, 99f, fit, pal.BoxText);
+                }
                 return;
             }
             int k = g.Next;

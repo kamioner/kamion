@@ -81,7 +81,9 @@ namespace NavRunner.Tests
             var catalog = Trips();
             int before = catalog.trips.Length;
             Career().Extend(catalog);
-            Assert.Equal(before + 2, catalog.trips.Length);
+            Assert.Equal(before + 3, catalog.trips.Length); // two regular offers and the takeover
+            Assert.Equal(new[] { "etap2-powrot-staly", "etap2-tam-staly", "przejmij-zestaw" },
+                catalog.trips.Skip(before).Select(t => t.id).OrderBy(id => id, StringComparer.Ordinal));
             var errors = new List<string>();
             CargoCatalogValidator.Validate(catalog, new NavTripsData(), Graph(), errors.Add, _ => { });
             Assert.Empty(errors);
@@ -107,17 +109,17 @@ namespace NavRunner.Tests
         }
 
         [Fact]
-        public void TakeoverIsPreparedButOff()
+        public void TakeoverStartsTheFirstCourseInTheYard()
         {
             var takeover = Assert.Single(Career().takeovers);
-            Assert.False(takeover.enabled);
-            Assert.Null(Extended().Find(takeover.id));
+            Assert.True(takeover.enabled);
+            Assert.NotNull(Extended().Find(takeover.id));
             using var first = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Nav("first_course.authored.json")));
-            Assert.Equal("etap2-powrot", first.RootElement.GetProperty("courseId").GetString());
+            Assert.Equal(takeover.id, first.RootElement.GetProperty("courseId").GetString());
 
             var full = Trips().Find(takeover.basedOn);
             var trip = CareerCatalog.Shorten(Trips(), takeover);
-            Assert.Equal((773333.1, 586126.1, 41.3f), (trip.startX, trip.startY, trip.startYawDeg));
+            Assert.Equal((773660.0, 586474.0, 41f), (trip.startX, trip.startY, trip.startYawDeg));
             Assert.Equal((trip.startX, trip.startY), (trip.pickupX, trip.pickupY));
             Assert.True(trip.AtPickup("dw678-03", trip.startX, trip.startY));
             Assert.Equal(new[] { "dw678-03", "dw678-02", "dw678-01", "dw669-wiadukt" }, trip.tiles);
@@ -129,13 +131,9 @@ namespace NavRunner.Tests
             // Length along the real route graph, not between seam points.
             var length = Plan(trip, Graph(), trip.startX, trip.startY, trip.startYawDeg).Combined.Length;
             output.WriteLine($"{trip.id}: {length:F0} m, {trip.AgreedPln} PLN");
-            Assert.InRange(length, 5680, 5780);
+            Assert.InRange(length, 5250, 5350);
 
-            // Switched on, it is an ordinary course.
-            var catalog = Trips();
-            var career = Career();
-            career.takeovers[0].enabled = true;
-            career.Extend(catalog);
+            var catalog = Extended();
             var errors = new List<string>();
             CargoCatalogValidator.Validate(catalog, new NavTripsData(), Graph(), errors.Add, _ => { });
             Assert.Empty(errors);

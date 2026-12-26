@@ -62,12 +62,11 @@ namespace Game.Gameplay
             key.style.flexDirection = FlexDirection.Row;
             key.style.alignItems = Align.Center;
             key.style.backgroundColor = SkinCatalog.Current.Panel;
-            marked = trail.Tightest(dock, out var wheel, out var gap, out bool line);
+            marked = trail.Tightest(dock, out var wheel, out var gap, out _);
             if (marked)
             {
                 nearest = Local(wheel);
-                string edge = line ? "linii" : "przeszkody";
-                Legend($"Najbliżej {edge} · {Math.Round(gap * 100)} cm od środka koła", true);
+                Legend("Najciaśniej: " + gap.ToString("0.0", System.Globalization.CultureInfo.GetCultureInfo("pl-PL")) + " m", true);
             }
             if (corrections > 0) Legend($"Poprawki · {corrections}", false);
         }

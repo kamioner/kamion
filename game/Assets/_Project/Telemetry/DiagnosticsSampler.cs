@@ -116,6 +116,32 @@ namespace Game.Telemetry
         const int CsvChunkRows = 128;
         string m_SummaryPath;
         readonly DiagnosticsSummaryJson m_Json = new DiagnosticsSummaryJson();
+        string[] m_Tiers;
+        int m_Width, m_Height;
+        float m_Mirrors, m_MirrorCpu, m_MirrorGpu, m_Faces, m_CaptureCpu, m_CaptureGpu, m_ShadowGpu, m_MainCpu;
+        string m_Ab;
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+        // One reusable snapshot. A slow disk may skip a redundant five-second
+        // report, but must never delay driving or publish two reports out of order.
+        Thread m_Writer;
+        AutoResetEvent m_WakeWriter;
+        volatile bool m_Writing, m_StopWriter;
+
+        void SummaryLoop()
+        {
+            while (true)
+            {
+                m_WakeWriter.WaitOne();
+                if (m_Writing)
+                {
+                    try { PublishSummary(); }
+                    catch (Exception ex) { Debug.LogWarning($"[DIAG] summary failed: {ex.Message}"); }
+                    finally { m_Writing = false; }
+                }
+                if (m_StopWriter && !m_Writing) return;
+            }
+        }
+#endif
 
         public DiagnosticsSnapshot Snapshot => m_Snapshot;
         public string OutputDirectory { get; private set; }
@@ -186,6 +212,17 @@ namespace Game.Telemetry
             m_PendingAb = new int[pendingCap];
             m_SessionStart = Time.realtimeSinceStartup;
             OpenFiles();
+            m_Tiers = QualitySettings.names;
+            m_Json.build = BuildInfo.Current.ShortLabel;
+            m_Json.device = SystemInfo.deviceModel;
+            m_Json.gpu = SystemInfo.graphicsDeviceName;
+            m_Json.graphicsApi = SystemInfo.graphicsDeviceVersion;
+            m_Json.systemMemoryMb = SystemInfo.systemMemorySize;
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            m_WakeWriter = new AutoResetEvent(false);
+            m_Writer = new Thread(SummaryLoop) { IsBackground = true, Name = "KamionDiagSummary" };
+            m_Writer.Start();
+#endif
         }
 
         void OpenFiles()
@@ -307,17 +344,20 @@ namespace Game.Telemetry
 
         void WriteSummary()
         {
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            if (m_Writing) return;
+#endif
             var s = m_Snapshot;
             var j = m_Json;
-            var build = BuildInfo.Current;
-            j.build = build.ShortLabel;
-            j.device = SystemInfo.deviceModel;
-            j.gpu = SystemInfo.graphicsDeviceName;
-            j.graphicsApi = SystemInfo.graphicsDeviceVersion;
             int q = QualitySettings.GetQualityLevel();
-            j.qualityTier = q >= 0 && q < QualitySettings.names.Length ? QualitySettings.names[q] : q.ToString();
+            j.qualityTier = q >= 0 && q < m_Tiers.Length ? m_Tiers[q] : q.ToString();
             j.targetFps = Application.targetFrameRate;
-            j.resolution = Screen.width + "x" + Screen.height;
+            if (m_Width != Screen.width || m_Height != Screen.height || j.resolution == null)
+            {
+                m_Width = Screen.width;
+                m_Height = Screen.height;
+                j.resolution = m_Width + "x" + m_Height;
+            }
             j.sessionSeconds = s.SessionSeconds;
             j.frames = s.FrameIndex;
             j.windowSamples = s.Frames.Samples;
@@ -332,10 +372,28 @@ namespace Game.Telemetry
             j.pssKb = s.PssKb ?? -1;
             j.unityAllocatedBytes = s.UnityAllocatedBytes;
             j.unityReservedBytes = s.UnityReservedBytes;
-            j.systemMemoryMb = SystemInfo.systemMemorySize;
             j.renderScale = Game.Core.RenderState.RenderScale;
             j.capFallback = Game.Core.RenderState.ThermalFallback ? "thermal" : Game.Core.RenderState.PacingFallback ? "pacing" : "none";
+            m_Mirrors = ExtraViewStats.MirrorRendersPerFrame;
+            m_MirrorCpu = ExtraViewStats.MirrorCpuMs;
+            m_MirrorGpu = ExtraViewStats.MirrorGpuMs;
+            m_Faces = ExtraViewStats.CaptureFacesPerFrame;
+            m_CaptureCpu = ExtraViewStats.CaptureCpuMs;
+            m_CaptureGpu = ExtraViewStats.CaptureGpuMs;
+            m_ShadowGpu = ExtraViewStats.ShadowGpuMs;
+            m_MainCpu = ExtraViewStats.MainCpuMs;
+            m_Ab = ExtraViewStats.AbState;
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            m_Writing = true;
+            m_WakeWriter.Set();
+#else
+            PublishSummary();
+#endif
+        }
 
+        void PublishSummary()
+        {
+            var j = m_Json;
             var ci = CultureInfo.InvariantCulture;
             Debug.Log(string.Format(ci,
                 "[DIAG] t={0:F0}s tier={1} target={2} fps={3:F1} p50={4:F2} p95={5:F2} p99={6:F2} max={7:F2}ms temp={8:F1}C thermal={9} headroom={10:F2} pss={11}MB scale={12:F2} fallback={13}" +
@@ -343,10 +401,8 @@ namespace Game.Telemetry
                 j.sessionSeconds, j.qualityTier, j.targetFps, j.meanFps, j.p50Ms, j.p95Ms, j.p99Ms, j.maxMs,
                 j.batteryTempC, j.thermalStatus, j.thermalHeadroom, j.pssKb >= 0 ? j.pssKb / 1024 : -1, j.renderScale, j.capFallback,
                 // ADR 0068: fixed passes - mirror renders / capture faces per frame, main-thread ms per frame, GPU ms (development players only, else "-")
-                Game.Core.ExtraViewStats.MirrorRendersPerFrame, Game.Core.ExtraViewStats.MirrorCpuMs, Gpu(Game.Core.ExtraViewStats.MirrorGpuMs),
-                Game.Core.ExtraViewStats.CaptureFacesPerFrame, Game.Core.ExtraViewStats.CaptureCpuMs, Gpu(Game.Core.ExtraViewStats.CaptureGpuMs),
-                Gpu(Game.Core.ExtraViewStats.ShadowGpuMs), Game.Core.ExtraViewStats.MainCpuMs,
-                Game.Core.ExtraViewStats.AbState != null ? " ab=" + Game.Core.ExtraViewStats.AbState : ""));
+                m_Mirrors, m_MirrorCpu, Gpu(m_MirrorGpu), m_Faces, m_CaptureCpu, Gpu(m_CaptureGpu),
+                Gpu(m_ShadowGpu), m_MainCpu, m_Ab != null ? " ab=" + m_Ab : ""));
 
             if (m_SummaryPath == null) return;
             try { File.WriteAllText(m_SummaryPath, JsonUtility.ToJson(j, true)); }
@@ -364,6 +420,12 @@ namespace Game.Telemetry
         {
             m_PssQuit = true;
             m_PssWake?.Set();
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            m_StopWriter = true;
+            m_WakeWriter?.Set();
+            m_Writer?.Join();
+            m_WakeWriter?.Dispose();
+#endif
             FlushCsv();
             m_Csv?.Dispose();
             m_Csv = null;

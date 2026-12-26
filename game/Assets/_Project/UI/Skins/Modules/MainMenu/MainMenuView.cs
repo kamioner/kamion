@@ -57,7 +57,9 @@ namespace Game.UI.Skins.MainMenu
             view.StretchToParentSize();
             view.styleSheets.Add(Load<StyleSheet>("variables"));
             view.styleSheets.Add(Load<StyleSheet>("MainMenu/menu"));
-            if (photo) Skin.Require<VisualElement>(view, "photo").style.backgroundImage = new StyleBackground(photo);
+            if (model.Pause != null)
+                view.Q(className: "mainmenu").style.backgroundColor = new Color(0f, 0f, 0f, .26f);
+            else if (photo) Skin.Require<VisualElement>(view, "photo").style.backgroundImage = new StyleBackground(photo);
             var strong = FontDefinition.FromFont(UiFonts.Strong);
             view.Query(className: "strong").ForEach(e => e.style.unityFontDefinition = strong);
 

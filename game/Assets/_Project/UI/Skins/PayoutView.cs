@@ -76,7 +76,9 @@ namespace Game.UI.Skins
             if (!Visible) return;
             card = null;
             hint = null;
-            Draw();
+            hintLabel = null;
+            // Scene unload may disable the document before CourseFinale.OnDisable.
+            if (document) document.rootVisualElement?.Clear();
         }
 
         void Draw()

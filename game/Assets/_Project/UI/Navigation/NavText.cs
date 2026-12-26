@@ -39,7 +39,7 @@ namespace Game.UI.Navigation
         public const string PaidStop = "Zapłacono. Zatrzymaj zestaw z podłączoną naczepą.";
 
         public const string ReverseStart = "Start cofania";
-        public const string AlignTractor = "Ustaw tam ciągnik";
+        public const string AlignTractor = "Ustaw ciągnik w żółtym polu";
         public const string BackToDock = "Cofnij do rampy";
 
         // The place is drawn on the ground (DockManoeuvre), so no clock bearing. While backing up the exact distance stands

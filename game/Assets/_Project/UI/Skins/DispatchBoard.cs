@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UIElements;
 
 namespace Game.UI.Skins
@@ -94,6 +95,7 @@ namespace Game.UI.Skins
         readonly Func<string> activeCargo;
         readonly PanelSettings panel;
         readonly UIDocument document;
+        readonly List<PanelEventHandler> handlers = new List<PanelEventHandler>();
         bool offers, confirmingAbandon;
 
         public DispatchBoard(DispatchModel data, Action back, Texture map = null, Navigation.NavigationService nav = null,
@@ -144,6 +146,23 @@ namespace Game.UI.Skins
             offers = true;
             if (firstJob != null) model.Select(firstJob);
             Refresh();
+        }
+
+        // The Toolkit button can have focus before uGUI has created the panel's
+        // submit target. Restore that target once it exists, as in MainMenuView.
+        public void KeepFocus()
+        {
+            var events = EventSystem.current;
+            if (!events || events.alreadySelecting || events.currentSelectedGameObject) return;
+            var target = document.rootVisualElement.panel;
+            if (target?.focusController?.focusedElement == null) return;
+            events.GetComponentsInChildren(false, handlers);
+            foreach (var handler in handlers)
+            {
+                if (handler.panel != target) continue;
+                events.SetSelectedGameObject(handler.gameObject);
+                break;
+            }
         }
 
         /// <summary>Selects an offer and puts the focus on "Jadę": one press takes the course.</summary>
@@ -238,14 +257,48 @@ namespace Game.UI.Skins
             if (preview != null) around.parent.Add(new RouteMap(preview, SkinCatalog.Current));
         }
 
-        // Plain routes are not work, so they show only when there is no job. The GPS map still offers them.
+        // Plain routes belong to the GPS map. A standalone board can also supply its own list.
         List<int> Order()
         {
             var jobs = new List<int>();
-            var routes = new List<int>();
             for (int i = 0; i < model.Ids.Length; i++)
-                (model.ReadOffer?.Invoke(model.Ids[i]) != null ? jobs : routes).Add(i);
-            return jobs.Count > 0 ? jobs : routes;
+                if (model.ReadOffer == null || model.ReadOffer(model.Ids[i]) != null) jobs.Add(i);
+            return jobs;
+        }
+
+        void NoOffers(VisualElement view, Button confirm)
+        {
+            var choices = view.Q<ScrollView>("choices");
+            choices.style.display = view.Q(className: "columns").style.display = DisplayStyle.None;
+            var back = view.Q<Button>("back");
+            var panel = confirm.parent;
+            bool canGuide = navigation && navigation.GuideToPickup != null && navigation.NearbyPickup != null &&
+                navigation.CargoOfferStatus == Navigation.NavText.CargoOutside &&
+                string.IsNullOrEmpty(navigation.ActiveCargoId);
+            var (job, edge) = canGuide ? navigation.NearbyPickup() : default;
+            if (job == null || edge <= 0)
+            {
+                panel.style.display = DisplayStyle.None;
+                back.Focus();
+                return;
+            }
+            CourseCard.Split(job.label, out var cargo, out var place, out _);
+            panel.Clear();
+            panel.style.display = DisplayStyle.Flex;
+            panel.style.flexDirection = FlexDirection.Column;
+            var title = new Label(place ?? Station.Place(job.tiles[0]));
+            title.AddToClassList("heading");
+            panel.Add(title);
+            panel.Add(new Label(cargo + " · do załadunku " + PayoutCard.Metres(edge)));
+            confirm.text = "Prowadź";
+            confirm.clicked += () =>
+            {
+                Navigation.FullMapView.HandleBack();
+                navigation.GuideToPickup(job);
+            };
+            panel.Add(confirm);
+            // Opening the board releases the previous canvas' selection this frame.
+            confirm.schedule.Execute(confirm.Focus);
         }
 
         public void Refresh()
@@ -280,6 +333,12 @@ namespace Game.UI.Skins
             }
             var choices = view.Q<ScrollView>("choices");
             var confirm = view.Q<Button>("confirm");
+            var order = Order();
+            if (firstJob == null && order.Count == 0)
+            {
+                NoOffers(view, confirm);
+                return;
+            }
             // Reserve the document height even when the destination or terms wrap.
             var table = choices.parent;
             if (firstJob != null)
@@ -361,7 +420,6 @@ namespace Game.UI.Skins
                 else confirm.SetEnabled(false);
                 return;
             }
-            var order = Order();
             // One job is always marked, so a single press on "Jadę" is enough.
             if (!order.Contains(previewIndex) && order.Count > 0 && model.ReadOffer?.Invoke(model.Ids[order[0]]) != null)
             {

@@ -11,12 +11,13 @@ namespace Game.UI.Skins
         readonly CabScreens cab;
         readonly UIDocument document;
         readonly PanelSettings panel;
-        Label goal, eta, drive, clock;
+        Label goal, eta, drive, clock, durationLabel;
         int arrival, minutes, now;
         string tripLabel, destination; // Parsed once per trip, not every frame.
 
         public Journey(NavigationService source, Transform host)
         {
+            _ = Station.TimeText(0);
             nav = source;
             cab = nav.truck ? nav.truck.GetComponentInParent<CabScreens>() :
                 Object.FindAnyObjectByType<CabScreens>();
@@ -53,6 +54,7 @@ namespace Game.UI.Skins
             goal = root.Q<Label>("goal");
             eta = root.Q<Label>("eta");
             drive = root.Q<Label>("drive");
+            durationLabel = root.Q<Label>("duration-label");
             clock = root.Q<Label>("time");
             arrival = minutes = now = -1;
         }
@@ -75,8 +77,13 @@ namespace Game.UI.Skins
             if (!cab) return;
             var state = cab.State;
             if (now != state.ClockMinutes) clock.text = Station.TimeText(now = state.ClockMinutes);
-            if (minutes != state.DrivingMinutes) drive.text = Station.TimeText(minutes = state.DrivingMinutes);
-            int next = g.HasRoute && g.OnRoute ? (now + Mathf.CeilToInt(g.RemainingSeconds / 60f)) % 1440 : -2;
+            bool course = !string.IsNullOrEmpty(nav.ActiveCargoId);
+            string caption = !course ? "Czas jazdy" : nav.CourseFromStart ? "Czas kursu" : "Od wczytania";
+            if (durationLabel != null && durationLabel.text != caption) durationLabel.text = caption;
+            int elapsed = course ? PayoutCard.ElapsedMinutes(nav.CourseSeconds) : state.DrivingMinutes;
+            if (minutes != elapsed) drive.text = Station.TimeText(minutes = elapsed);
+            int next = (g.HasRoute && g.OnRoute || course && nav.DeliveryDock.HasValue)
+                ? (now + nav.MinutesLeft(g.RemainingSeconds)) % 1440 : -2;
             if (arrival != next) eta.text = next < 0 ? "—" : Station.TimeText(next);
             arrival = next;
         }

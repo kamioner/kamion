@@ -206,7 +206,7 @@ namespace Game.Gameplay
                 {
                     if (!(hit.collider is MeshCollider) || IsUnder(hit.transform, ignore)) continue;
                     string name = hit.collider.name;
-                    if (!name.StartsWith("col_asphalt") && !name.StartsWith("col_paving")) continue;
+                    if (!name.StartsWith("col_asphalt") && !name.StartsWith("col_paving") && name != "col_yard_asphalt") continue;
                     y = Mathf.Max(y, hit.point.y);
                 }
                 return !float.IsNegativeInfinity(y);

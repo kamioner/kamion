@@ -71,7 +71,19 @@ namespace Game.UI.Skins
 
         public NavTripData Job(string id) => jobs.Find(id);
         public NavTripData Route(string id) => Job(id) ?? routes.Find(id);
-        public static string TimeText(int minutes) => $"{minutes / 60:00}:{minutes % 60:00}";
+        // ETA and the clock can both change during a frame of driving. Build the
+        // day's labels when the HUD is created, including the midnight wrap.
+        static readonly string[] Times = BuildTimes();
+
+        static string[] BuildTimes()
+        {
+            var times = new string[24 * 60];
+            for (int i = 0; i < times.Length; i++) times[i] = $"{i / 60:00}:{i % 60:00}";
+            return times;
+        }
+
+        public static string TimeText(int minutes) => (uint)minutes < Times.Length
+            ? Times[minutes] : $"{minutes / 60:00}:{minutes % 60:00}";
         public static string Place(string tile) => PlaceCatalog.Current.Place(tile);
 
         static Bounds BodyBounds(Transform body, BodyBoxDefinition[] boxes)

@@ -553,6 +553,7 @@ namespace Game.UI.Navigation
                     else if (m_ProposedOffer != null && m_Board.Propose(m_ProposedOffer)) m_ProposedOffer = null;
                     else m_Board.Refresh();
                 }
+                m_Board?.KeepFocus();
                 return;
             }
             int key = StateKey();
@@ -705,7 +706,9 @@ namespace Game.UI.Navigation
             if (g.HasRoute && !arrived && float.IsFinite(g.RemainingM))
                 NavDraw.AppendDistance(m_B, g.RemainingM);
             int minutes = m_B.Length > 0 && float.IsFinite(g.RemainingSeconds) && g.RemainingSeconds > 0f
-                ? Mathf.Max(1, Mathf.RoundToInt(g.RemainingSeconds / 60f)) : 0;
+                ? string.IsNullOrEmpty(m_Nav.ActiveCargoId) ? Mathf.Max(1, Mathf.RoundToInt(g.RemainingSeconds / 60f))
+                    : m_Nav.MinutesLeft(g.RemainingSeconds)
+                : 0;
             bool distanceChanged = !m_B.Chars.AsSpan(0, m_B.Length).SequenceEqual(m_TripDistance.AsSpan());
             if (!force && !distanceChanged && minutes == m_TripMinutes && arrived == m_TripArrived && dock == m_ShowDock) return;
             m_ShowDock = dock;
@@ -746,7 +749,7 @@ namespace Game.UI.Navigation
             float W = m_DesignSize.x, H = m_DesignSize.y;
             var xf = Xf();
             d.Begin();
-            if (m_Under != null) d.DrawUnderlay(xf.Matrix(), m_Zoom * d.Scale);
+            if (m_Under != null) d.DrawUnderlay(m_Nav.UnderlayMatrix(xf.Matrix()), m_Zoom * d.Scale);
             Labels(d, xf, night, pal, W, H);
             var path = m_Nav.Path;
             if (path != null && path.HasRoute)

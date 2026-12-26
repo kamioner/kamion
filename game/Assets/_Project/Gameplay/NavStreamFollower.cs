@@ -508,6 +508,11 @@ namespace Game.Gameplay
         void BindChoices(WorldStreamer ws)
         {
             m_Jobs = CareerCatalog.LoadTrips();
+            nav.NearbyPickup = () =>
+            {
+                var job = FindNextCourse(out double metres);
+                return (job, metres - (job?.pickupRadiusM ?? 0));
+            };
             nav.RefreshTripChoices = () => RefreshChoices(ws);
             nav.StopTripChoiceRefresh = StopChoices;
             nav.RestoreCargoRoute = () => RestoreCargoRoute(ws);
@@ -531,7 +536,7 @@ namespace Game.Gameplay
         void AutoStartTrip(WorldStreamer ws)
         {
             string id = ChooseTrip(System.Environment.GetCommandLineArgs(), PlayerPrefs.GetString(NavigationService.TripPref, ""), ws.routeDestination, Trips());
-            if (id == null) { Debug.Log("[NAV] trip: none chosen"); return; }
+            if (id == null || !m_ChoiceIds.Contains(id)) { Debug.Log("[NAV] trip: none chosen"); return; }
             if (StartTrip(ws, id)) ws.routeDestination = id;
         }
 
@@ -539,7 +544,14 @@ namespace Game.Gameplay
         {
             m_ChoiceIds.Clear();
             m_ChoiceLabels.Clear();
-            foreach (var t in Trips().trips) { m_ChoiceIds.Add(t.id); m_ChoiceLabels.Add(t.label); }
+            var ws = WorldStreamer.Active;
+            foreach (var t in Trips().trips)
+            {
+                if (ws && ws.Graph != null && ws.Policy != null &&
+                    !System.Array.TrueForAll(t.tiles, id => IsCargoTileAvailable(ws, id))) continue;
+                m_ChoiceIds.Add(t.id);
+                m_ChoiceLabels.Add(t.label);
+            }
             PublishChoices();
         }
 
@@ -877,7 +889,9 @@ namespace Game.Gameplay
             Vector2 oldToNew = from >= 0
                 ? new Vector2((float)(g.Tiles[from].anchorX - tt.anchorX), (float)(g.Tiles[from].anchorY - tt.anchorY))
                 : Vector2.zero;
-            if (!nav.SwitchRegion(tt.id, frame, oldToNew)) return false;
+            bool drawn = from >= 0 && m_Drawn != null && m_Drawn.Length == g.Count &&
+                m_Drawn[to] && nav.Map != null && MapOf(tt.id) != null;
+            if (!nav.SwitchRegion(tt.id, frame, oldToNew, drawn)) return false;
             SwitchCount++;
             if (screens != null)
             {
@@ -885,7 +899,9 @@ namespace Game.Gameplay
                 screens.regionId = tt.id;
                 screens.NavLayout.Map = MapOf(tt.id);
             }
-            m_Drawn = null;   // rebuild the neighbour set in the new frame
+            // UpdateNeighbours still detects loads and evictions in this same frame.
+            if (drawn) { m_Drawn[from] = true; m_Drawn[to] = false; }
+            else m_Drawn = null;
             return true;
         }
 

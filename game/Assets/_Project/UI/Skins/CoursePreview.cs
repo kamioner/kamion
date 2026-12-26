@@ -37,20 +37,28 @@ namespace Game.UI.Skins
         // WORKING_VALUE: allow three minutes in the yard. DW678 at 1x took 33 min
         // from the depot (589 s GPS), 15 min 12 s from the takeover (352 s GPS).
         // Keep the previous estimate on routes without a measured run.
-        const double YardMinutes = 3;
-        double LoadedTimeFactor => id switch
+        const double YardSeconds = 180;
+        static double LoadedTimeFactor(string id) => id switch
         {
             "etap2-powrot" or "etap2-powrot-staly" => 3.0,
             "przejmij-zestaw" => 2.1,
             _ => 1.5
         };
+
+        // The card, the map and both clocks estimate completion including the manoeuvre.
+        // Once the yard takes over from navigation, spend the allowance only once.
+        public static int MinutesLeft(string cargoId, double gpsSeconds, double yardSeconds = 0)
+        {
+            double seconds = Math.Max(0, gpsSeconds) * LoadedTimeFactor(cargoId) + Math.Max(0, YardSeconds - yardSeconds);
+            return (int)Math.Ceiling(seconds / 60);
+        }
         public string Text
         {
             get
             {
                 string distance = (lengthM / 1000.0).ToString("0.0", CultureInfo.InvariantCulture).Replace('.', ',') + " km";
                 if (seconds <= 0) return distance;
-                int minutes = (int)Math.Ceiling(seconds * LoadedTimeFactor / 60.0 + YardMinutes);
+                int minutes = MinutesLeft(id, seconds);
                 return distance + ", ok. " + minutes + " min";
             }
         }

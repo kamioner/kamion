@@ -15,6 +15,18 @@ namespace Game.Tests
     public sealed class Petla06ReceiptTests
     {
         [UnityTest]
+        public IEnumerator ClosePickupHintAfterDocumentHasGone()
+        {
+            using var view = new PayoutView(() => { }, () => { }, () => { });
+            view.ShowHint("Załadunek za 20 m", false);
+            foreach (var doc in UnityEngine.Object.FindObjectsByType<UIDocument>(FindObjectsSortMode.None))
+                if (doc.rootVisualElement == view.Root) UnityEngine.Object.Destroy(doc.gameObject);
+            yield return null;
+            view.Hide();
+            Assert.IsFalse(view.Visible);
+        }
+
+        [UnityTest]
         public IEnumerator WrappedPayoutClearsDrivingControlsAt720p()
         {
             var original = SkinCatalog.Current.Info.id;

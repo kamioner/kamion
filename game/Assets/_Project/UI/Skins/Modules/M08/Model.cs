@@ -29,7 +29,7 @@ namespace Game.UI.Skins.M08
                 if (text == null || last != value)
                 {
                     last = value;
-                    text = unit == null ? $"{value / 60:00}:{value % 60:00}" : value + unit;
+                    text = unit == null ? Station.TimeText(value) : value + unit;
                 }
                 return text;
             }
@@ -102,7 +102,7 @@ namespace Game.UI.Skins.M08
             }
             Route[2] = map ? map.ActiveVillage(nav.Path, g, true) : null;
             if (minutes.HasValue && g.OnRoute)
-                Route[3] = eta.Get((minutes.Value + Mathf.CeilToInt(g.RemainingSeconds / 60f)) % 1440);
+                Route[3] = eta.Get((minutes.Value + nav.MinutesLeft(g.RemainingSeconds)) % 1440);
             Route[4] = g.NeedsReroute ? "Przeliczanie" : g.OnRoute ? "Na trasie" : "Poza trasą";
             Cab[3] = Route[0] ?? Route[4];
         }

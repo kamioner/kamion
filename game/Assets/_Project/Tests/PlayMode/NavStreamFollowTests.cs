@@ -49,6 +49,24 @@ namespace Game.Tests
 
         static TileGraph Graph() { var g = TileGraph.LoadDefault(); Assert.NotNull(g, "Resources/WorldStreaming/tile_graph"); return g; }
 
+        [Test]
+        public void ArrivalDropsYardAllowanceWhenUnloadBecomesAvailable()
+        {
+            m_Host = new GameObject("nav");
+            m_Truck = new GameObject("truck");
+            m_RootA = new GameObject("frame");
+            var nav = NavigationService.Install(m_Host, m_Truck.transform, null, m_RootA.transform, From);
+            nav.ActiveCargoId = "przejmij-zestaw";
+            Assert.AreEqual(15, nav.MinutesLeft(334));
+            nav.DeliveryDock = Vector2.zero;
+            nav.YardSeconds = 35;
+            Assert.AreEqual(3, nav.MinutesLeft(12));
+            nav.ReadyToUnload = true;
+            Assert.AreEqual(0, nav.MinutesLeft(12));
+            nav.ReadyToUnload = false;
+            Assert.AreEqual(3, nav.MinutesLeft(12));
+        }
+
         // Replay a synthetic stationary GPS trace (WORKING_VALUE), with a northbound road.
         // Substitute only the job factory so this test needs no streamed scene or tractor prefab.
         [TestCase("stationary")]
@@ -217,6 +235,20 @@ namespace Game.Tests
             Assert.Greater(nav.MapVersion, v1);
             Assert.AreEqual(1, nav.NeighbourCount);
             Assert.Greater(nav.StaticMap(false).vertexCount, vtx);
+
+            var both = nav.StaticMap(false);
+            Assert.IsTrue(nav.SwitchRegion(From, m_RootA.transform, -oldToNew, alreadyDrawn: true));
+            Assert.AreSame(both, nav.StaticMap(false));
+            var view = Matrix4x4.TRS(new Vector3(30, 50, 0), Quaternion.Euler(0, 0, 53), new Vector3(2, -2, 1));
+            Vector3 marker = k_KnyStart;
+            var road = nav.UnderlayMatrix(view).MultiplyPoint3x4(marker);
+            Assert.Less(Vector3.Distance(road, view.MultiplyPoint3x4(marker - (Vector3)oldToNew)), 0.01f);
+            Assert.AreEqual(both.vertexCount, nav.StaticMap(true).vertexCount);
+            Assert.IsTrue(nav.SwitchRegion(To, m_RootB.transform, oldToNew, alreadyDrawn: true));
+            Assert.AreSame(both, nav.StaticMap(false));
+            Assert.AreEqual(view, nav.UnderlayMatrix(view));
+            nav.SetNeighbourMaps(null);
+            Assert.AreEqual(vtx, nav.StaticMap(false).vertexCount);
         }
 
         [Test]
