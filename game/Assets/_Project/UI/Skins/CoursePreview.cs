@@ -34,9 +34,9 @@ namespace Game.UI.Skins
         /// <summary>Main roads around the route, only as a background.</summary>
         public Line[] roads = Array.Empty<Line>();
 
-        // WORKING_VALUE: 589 s of GPS time took about 18 min to delivery on DW678.
+        // WORKING_VALUE: 589 s of GPS time took 33 min including the yard at 1x on DW678.
         // Allow for a loaded truck and a fixed time in the yard. Keep the planner's ETA intact.
-        const double LoadedTimeFactor = 1.5, YardMinutes = 3;
+        const double LoadedTimeFactor = 3.0, YardMinutes = 3;
         public string Text
         {
             get
