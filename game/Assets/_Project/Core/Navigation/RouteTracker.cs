@@ -2,6 +2,8 @@ using UnityEngine;
 
 namespace Game.Core.Navigation
 {
+    public enum TurnStage : byte { Preview, Prepare, Execute }
+
     /// <summary>Guidance state of one update (what the banner, the minimap and the cab navigation show).</summary>
     public struct NavGuidance
     {
@@ -15,6 +17,10 @@ namespace Game.Core.Navigation
         public float NextM;
         /// <summary>Exit number of the next manoeuvre when it is a roundabout (1-based, in the driving direction; 0 otherwise).</summary>
         public byte NextExit;
+        public TurnStage Stage;
+        public bool OnRoundabout;
+        public bool ShowLanes => HasRoute && OnRoute && !Arrived && Next >= 0 && !OnRoundabout &&
+            Stage != TurnStage.Preview && NextLaneCount > 0 && NextLanesAllowed != 0 && NextLaneSrc >= 0;
         /// <summary>The manoeuvre after the next when it follows closely ("then ..."), -1 otherwise.</summary>
         public int Then;
         public ushort CurrentName;
@@ -57,6 +63,30 @@ namespace Game.Core.Navigation
         float m_EtaT, m_Eta;
         bool m_EtaValid;
         bool m_ConfirmedOffRoute;
+        int m_Turn = -1;
+        TurnStage m_Stage;
+        float m_Closest;
+
+        // WORKING_VALUE: a long vehicle needs more time to choose a lane and slow down at a complex junction.
+        // Keep the stage while braking. Reassess after backing away, changing turns or getting a new plan.
+        TurnStage Approach(int k, Maneuver type, float distance, float speedMs, bool onRing)
+        {
+            bool complex = type == Maneuver.Roundabout || type == Maneuver.UTurn ||
+                           type == Maneuver.SharpLeft || type == Maneuver.SharpRight;
+            float speed = Mathf.Abs(speedMs);
+            float prepare = complex ? 120f + 12f * speed : 80f + 9f * speed;
+            float execute = complex ? 45f + 2.5f * speed : 25f + 2f * speed;
+            if (m_Turn != k || distance > m_Closest + 25f)
+            {
+                m_Turn = k;
+                m_Closest = distance;
+                m_Stage = TurnStage.Preview;
+            }
+            m_Closest = Mathf.Min(distance, m_Closest);
+            if (onRing || distance <= execute) m_Stage = TurnStage.Execute;
+            else if (distance <= prepare && m_Stage == TurnStage.Preview) m_Stage = TurnStage.Prepare;
+            return m_Stage;
+        }
 
         /// <summary>Number of full ETA computations since construction (diagnostics / throttling test).</summary>
         public int EtaComputations { get; private set; }
@@ -77,11 +107,12 @@ namespace Game.Core.Navigation
             bool ordered, bool atDestinationVisit)
         {
             g.Next = -1; g.Then = -1; g.NeedsReroute = false; g.NextExit = 0; g.RemainingSeconds = 0f;
+            g.Stage = TurnStage.Preview; g.OnRoundabout = false;
             g.NextLaneCount = 0; g.NextLaneCls = 0; g.NextLanesAllowed = 0; g.NextLanesRec = 0; g.NextLaneSrc = -1;
             g.HasRoute = p != null && p.HasRoute;
-            if (!g.HasRoute) { g.OnRoute = false; g.Arrived = false; g.RemainingM = 0f; g.NextM = float.NaN; m_Seg = -1; m_EtaValid = false; return; }
+            if (!g.HasRoute) { g.OnRoute = false; g.Arrived = false; g.RemainingM = 0f; g.NextM = float.NaN; m_Seg = m_Turn = -1; m_EtaValid = false; return; }
             if (p.Version != m_Version || !ReferenceEquals(p, m_Path))
-            { m_Version = p.Version; m_Path = p; m_Seg = -1; m_OffT = 0f; m_ConfirmedOffRoute = false; m_EtaValid = false; }
+            { m_Version = p.Version; m_Path = p; m_Seg = m_Turn = -1; m_OffT = 0f; m_ConfirmedOffRoute = false; m_EtaValid = false; }
 
             int n = p.Count;
             int a = 1, b = n - 1;
@@ -126,6 +157,9 @@ namespace Game.Core.Navigation
                 {
                     float target = onRoundabout ? p.S[p.ManEndPoint[k]] : ms;
                     g.Next = k; g.NextM = Mathf.Max(0f, target - s); g.NextExit = p.ManExit[k];
+                    g.OnRoundabout = onRoundabout;
+                    if (g.OnRoute && !g.Arrived) g.Stage = Approach(k, p.ManType[k], g.NextM, speedMs, onRoundabout);
+                    else m_Turn = -1;
                     g.NextLaneCount = p.ManLaneCount[k]; g.NextLaneCls = p.ManLaneCls[k];
                     g.NextLanesAllowed = p.ManLanesAllowed[k]; g.NextLanesRec = p.ManLanesRec[k];
                     g.NextLaneSrc = p.ManIn[k];

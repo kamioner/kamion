@@ -267,6 +267,9 @@ namespace Game.UI.CabDisplays
             Source.Sample(model, trailer, vehicle != null && vehicle.Coupled, lights, vehicle != null ? vehicle.transform : transform,
                 regionFrame, time, ref State);
             CabDisplaySource.SampleInput(input, ref State);
+            var nav = m_NavLayout.Live;
+            State.SpeedLimitKmh = nav != null && nav.Ready && nav.Guidance.HasRoute && nav.Guidance.OnRoute
+                ? nav.Guidance.CurrentLimit : 0;
             if (model == m_Probe) State.ParkingBrake = true;
             if (model != null) EcoBand(model.Engine.Def, ref State);
             // Needle damping (a real stepper needle follows with ~0.1 s lag; the 100 Hz solver rpm is noisy at shifts).

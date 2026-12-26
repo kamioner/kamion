@@ -1,6 +1,7 @@
 using System;
 using System.Globalization;
 using Game.UI.CabDisplays;
+using Game.Controls;
 using Game.UI.Skins;
 using Xunit;
 
@@ -8,6 +9,27 @@ namespace HudRunner.Tests
 {
     public class HudMenuCabS25Tests
     {
+        [Fact]
+        public void ManeuverStrip_HoldsDirectionChangesAndDoesNotFlicker()
+        {
+            var strip = new CabManeuverStrip();
+            Assert.True(strip.Update(true, 0, 0, false, true, 0));
+            Assert.True(strip.Update(true, 12, 0, false, false, 1));
+            Assert.False(strip.Update(true, 13, 0, false, false, 2));
+            Assert.False(strip.Update(true, 10, 0, false, false, 3));
+            Assert.True(strip.Update(true, 9, 0, false, false, 4));
+            Assert.True(strip.Update(true, 15, 2, false, false, 5));
+            Assert.True(strip.Update(true, 15, 2, false, false, 6));
+            Assert.False(strip.Update(true, 15, 2, false, false, 7));
+            Assert.True(strip.Update(true, 15, 2, true, false, 8));
+            Assert.False(strip.Update(false, 0, 2, true, true, 9));
+            Assert.False(strip.Update(true, 50, 1, false, false, 10));
+            Assert.True(strip.Update(true, 50, 1, false, true, 11));
+            long before = GC.GetAllocatedBytesForCurrentThread();
+            for (int i = 0; i < 10000; i++) strip.Update(true, i % 60, i % 3, false, false, i);
+            Assert.Equal(0L, GC.GetAllocatedBytesForCurrentThread() - before);
+        }
+
         [Theory]
         [InlineData('D', 4, CabDisplayText.GearForward, 0)]
         [InlineData('D', 0, CabDisplayText.GearNeutral, 0)]
@@ -28,6 +50,7 @@ namespace HudRunner.Tests
         [InlineData('R', 0, true)]
         [InlineData('R', 4, false)]
         [InlineData('D', 4, false)]
+        [InlineData('D', -1, true)]
         [InlineData('N', 0, false)]
         public void Hud_ReverseFace_WaitsUntilGearboxIsInReverse(char selector, int gear, bool reverse)
         {

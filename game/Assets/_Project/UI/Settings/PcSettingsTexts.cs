@@ -66,7 +66,7 @@ namespace Game.UI.Settings
         public const string HudDetailNote = "Domyślnie tryb HUD przełącza klawisz I.";
         public const string CabHud = "HUD w kabinie";
         public static readonly string[] CabHudLabels = { "auto", "pasek", "tylko ostrzeżenia" };
-        public const string CabHudNote = "W trybie auto działające zegary kabiny zastępują pasek HUD.";
+        public const string CabHudNote = "Auto pokazuje mały pasek na postoju i przy manewrach. Wyłącz go opcją „tylko ostrzeżenia”.";
         public const string TouchControls = "Sterowanie dotykowe";
         public static readonly string[] TouchControlsLabels = { "auto", "zawsze", "nigdy" };
 

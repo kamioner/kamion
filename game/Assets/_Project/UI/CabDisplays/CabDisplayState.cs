@@ -11,6 +11,7 @@ namespace Game.UI.CabDisplays
         // ---- motion / powertrain
         /// <summary>Road speed [km/h], signed (negative when rolling backwards).</summary>
         public float SpeedKmh;
+        public int SpeedLimitKmh;
         public float EngineRpm;
         public bool EngineRunning;
         /// <summary>Engaged gear: &gt; 0 forward, &lt; 0 reverse, 0 = neutral.</summary>

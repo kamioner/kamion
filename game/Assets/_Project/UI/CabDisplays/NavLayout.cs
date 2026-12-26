@@ -54,9 +54,12 @@ namespace Game.UI.CabDisplays
 
         public static void RequestGlyphs(DisplayCanvas d)
         {
+            Game.UI.Navigation.NavDraw.RequestTurnGlyphs(d, TurnScale);
+            d.RequestGlyphs(T.Charset, 30f * 0.85f);
             foreach (float s in s_Sizes) d.RequestGlyphs(T.Charset, s);
         }
 
+        const float TurnScale = 1.6f;
         static readonly float[] s_Sizes = { 46f, 44f, 32f, 30f, 26f };
         /// <summary>Width of the restriction strip (ADR 0307) [design units].</summary>
         public const float RestrW = 430f;
@@ -170,15 +173,11 @@ namespace Game.UI.CabDisplays
             else if (route && g.OnRoute && g.Next >= 0)
             {
                 int k = g.Next;
-                string nm = Live.NameOf(path.ManName[k]);
-                string sub = nm.Length > 0 ? Abbreviate(nm) : T.Straight;
-                float bw = Mathf.Clamp(150f + d.Measure(sub, 26f) + 36f, 420f, Width * 0.6f);
-                d.Rect(0f, 0f, bw, bh, pal.Box);
-                Game.UI.Navigation.NavDraw.ManeuverIcon(d, 75f, 65f, 110f, path.ManType[k], path.ManTurn[k], pal.BoxText, pal.Box);
-                m_B.Clear();
-                AppendDistance(m_B, g.NextM);
-                d.Text(m_B, 150f, 72f, 46f, pal.BoxText);
-                d.Text(sub, 150f, 112f, 26f, pal.BoxSub);
+                var banner = pal;
+                banner.Box = s.Night ? P.TellAmber : new Color32(255, 202, 70, 255);
+                banner.BoxText = P.ClusterBg;
+                Game.UI.Navigation.NavDraw.TurnBanner(d, m_B, Live, g, 580f, TurnScale,
+                    g.ShowLanes ? Game.UI.Navigation.NavDraw.LanesHeight * TurnScale : 0f, banner);
                 NextManeuverM = g.NextM; NextTurnDeg = path.ManTurn[k];
             }
             else if (route)
@@ -218,12 +217,12 @@ namespace Game.UI.CabDisplays
                 m_B.Clear().Append(T.Arrive).Append(' ').AppendClock(eta);
                 d.Text(m_B, 470f, by - 2f, 32f, pal.BarSub);
                 string dest = Live.NameOf(path.DestinationName);
-                if (dest.Length > 0) d.Text(Abbreviate(dest), Width - 30f, by - 2f, 30f, pal.BarSub, DisplayCanvas.Align.Right);
+                Game.UI.Navigation.NavDraw.FitText(d, m_B, dest, Width - 30f, by - 2f, 30f, 560f, pal.BarSub, DisplayCanvas.Align.Right);
             }
             else
             {
                 string street = Live.NameOf(Live.CurrentStreet);
-                if (street.Length > 0) d.Text(Abbreviate(street), Width - 30f, by - 2f, 30f, pal.BarSub, DisplayCanvas.Align.Right);
+                Game.UI.Navigation.NavDraw.FitText(d, m_B, street, Width - 30f, by - 2f, 30f, 960f, pal.BarSub, DisplayCanvas.Align.Right);
             }
             Game.Rendering.CabDisplayNight.NavMeanEmission = MapMean(s.Night, pal);
             d.End(pal.Bg);

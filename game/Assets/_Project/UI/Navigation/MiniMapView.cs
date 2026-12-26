@@ -20,7 +20,7 @@ namespace Game.UI.Navigation
     [DefaultExecutionOrder(110)]
     public sealed class MiniMapView : MonoBehaviour, IPointerClickHandler
     {
-        public const float BannerH = 108f, StreetH = 36f, LaneBarH = 30f;
+        public const float BannerH = NavDraw.TurnHeight, StreetH = 36f, LaneBarH = NavDraw.LanesHeight;
         /// <summary>ADR 0307: height of the restriction strip under the banner.</summary>
         public const float RestrH = 58f;
         static readonly Color k_Frame = new Color(0.06f, 0.065f, 0.07f, 0.95f);
@@ -212,8 +212,14 @@ namespace Game.UI.Navigation
         void RequestGlyphs()
         {
             m_NeedGlyphs = false;
+            NavDraw.RequestTurnGlyphs(m_Canvas, TurnScale);
             foreach (float s in s_Sizes) m_Canvas.RequestGlyphs(NavText.Charset, s);
+            m_Canvas.RequestGlyphs(NavText.Charset, 19f * 0.85f);
         }
+
+        // Keep the truck visible even with both the lane and restriction rows under a low mirror.
+        float TurnScale => Mathf.Min(Mathf.Min(1f, m_Canvas.DesignWidth / 300f),
+            (m_Canvas.DesignHeight - StreetH - RestrH - 54f) / (BannerH + LaneBarH));
 
         static readonly float[] s_Sizes = { 40f, 23f, 21f, 19f, 18f, 16f, 15f };
 
@@ -251,11 +257,13 @@ namespace Game.UI.Navigation
             bool route = g.HasRoute;
             bool banner = route && !m_Nav.LocalInstruction;
             // Lane bar under the banner when the next manoeuvre has lane data with turn directions.
-            float laneBar = route && m_Nav.ShowTurn && g.OnRoute && !g.Arrived && g.Next >= 0 && g.NextLaneCount > 0 && g.NextLanesAllowed != 0 && g.NextLaneSrc >= 0 ? LaneBarH : 0f;
+            bool turn = m_Nav.ShowTurn && route && g.OnRoute && !g.Arrived && g.Next >= 0;
+            float scale = turn ? TurnScale : 1f;
+            float laneBar = turn && g.ShowLanes ? LaneBarH * scale : 0f;
             var restr = m_Nav.Restriction;                      // ADR 0307: limit below the combination within 500 m
             float restrH = restr.Active ? RestrH : 0f;
             bool noReturn = m_Nav.ShowNoReturnWarning;
-            float top = (banner ? BannerH + laneBar : 0f) + restrH + (noReturn ? StreetH : 0f);
+            float top = (banner ? BannerH * scale + laneBar : 0f) + restrH + (noReturn ? StreetH : 0f);
             float mapH = H - top - StreetH;
 
             float kmh = Mathf.Abs(m_Nav.SpeedMs) * 3.6f;
@@ -307,9 +315,19 @@ namespace Game.UI.Navigation
                 NavDraw.FitText(d, m_Fit, village, label.center.x, label.yMax - 11f, 19f,
                     label.width, pal.BarText, DisplayCanvas.Align.Center);
             }
-            else if (street.Length > 0) NavDraw.FitText(d, m_Fit, NavLayout.Abbreviate(street), W * 0.5f, H - 11f, 19f, W - 16f, pal.BarText, DisplayCanvas.Align.Center);
+            else if (street.Length > 0) NavDraw.FitText(d, m_Fit, street, W * 0.5f, H - 11f, 19f, W - 16f, pal.BarText, DisplayCanvas.Align.Center);
 
-            if (banner) Banner(d, g, path, W, laneBar, pal);
+            if (turn)
+            {
+                var guidance = pal;
+                if (g.Stage == TurnStage.Prepare)
+                {
+                    guidance.Box = night ? P.TellAmber : new Color32(255, 190, 73, 255);
+                    guidance.BoxText = P.ClusterBg;
+                }
+                NavDraw.TurnBanner(d, m_Fit, m_Nav, g, W, scale, laneBar, guidance);
+            }
+            else if (banner) StatusBanner(d, g, W, pal);
             if (noReturn)
             {
                 d.Rect(0f, 0f, W, StreetH, pal.Bar);
@@ -329,7 +347,7 @@ namespace Game.UI.Navigation
             return b - a > 1e-4f ? Mathf.Clamp01((s - a) / (b - a)) : 0f;
         }
 
-        void Banner(DisplayCanvas d, in NavGuidance g, RoutePath p, float W, float laneBar, in P.Nav pal)
+        void StatusBanner(DisplayCanvas d, in NavGuidance g, float W, in P.Nav pal)
         {
             d.Rect(0f, 0f, W, BannerH, pal.Box);
             if (g.Arrived)
@@ -368,31 +386,6 @@ namespace Game.UI.Navigation
                 }
                 return;
             }
-            int k = g.Next;
-            var type = p.ManType[k];
-            NavDraw.ManeuverIcon(d, 54f, BannerH * 0.5f, 84f, type, p.ManTurn[k], pal.BoxText, pal.Box);
-            m_B.Clear();
-            NavDraw.AppendDistance(m_B, g.NextM);
-            d.Text(m_B, 104f, 52f, 40f, pal.BoxText);
-            if (type == Maneuver.Roundabout && p.ManExit[k] > 0)
-            {
-                // Exit number in the ring of the pictogram.
-                m_B.Clear().Append(p.ManExit[k]);
-                d.Text(m_B, 54f, BannerH * 0.5f + 6f, 16f, pal.BoxText, DisplayCanvas.Align.Center);
-            }
-            string nm = m_Nav.NameOf(p.ManName[k]);
-            float nameW = W - 104f - 10f;
-            if (nm.Length > 0) NavDraw.FitText(d, m_Fit, NavLayout.Abbreviate(nm), 104f, 90f, 19f, nameW, pal.BoxSub);
-            if (g.Then >= 0 && W >= 300f)
-            {
-                // "then" chip: small pictogram of the following manoeuvre, top right.
-                float cx = W - 34f;
-                d.Rect(cx - 28f, 8f, 56f, 56f, pal.RouteCasing);
-                NavDraw.ManeuverIcon(d, cx, 36f, 40f, p.ManType[g.Then], p.ManTurn[g.Then], pal.BoxText, pal.RouteCasing);
-            }
-            if (laneBar > 0f)
-                NavDraw.LaneBar(d, m_Nav.Graph, g.NextLaneSrc, g.NextLaneCount, g.NextLaneCls, g.NextLanesAllowed, g.NextLanesRec,
-                    0f, BannerH, W, laneBar, pal);
         }
     }
 }
