@@ -66,7 +66,8 @@ namespace Game.Vehicle.Runtime
             var build = BuildInfo.Current;
             string file = Path.Combine(TelemetryDirectory, "drive-" + DateTime.Now.ToString("yyyyMMdd-HHmmss") + ".csv");
             string trailer = (body.Model.Def.id + "," + build.ShortLabel).Replace("\n", "");
-            m_Csv = new CsvRecorder(file, cols.ToArray(), "config_id,commit", trailer, null, 128);
+            // Spread formatting ~190 columns per step across frames while recording at 100 Hz.
+            m_Csv = new CsvRecorder(file, cols.ToArray(), "config_id,commit", trailer, rowCapacity: 4);
             Debug.Log($"[TELEMETRY] recording → {file}");
         }
 
