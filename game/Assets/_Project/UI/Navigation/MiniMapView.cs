@@ -221,7 +221,8 @@ namespace Game.UI.Navigation
         float TurnScale => Mathf.Min(Mathf.Min(1f, m_Canvas.DesignWidth / 300f),
             (m_Canvas.DesignHeight - StreetH - RestrH - 54f) / (BannerH + LaneBarH));
 
-        static readonly float[] s_Sizes = { 40f, 23f, 21f, 19f, 18f, 16f, 15f };
+        // Largest first. DisplayCanvas can only draw glyphs requested at the exact pixel size.
+        static readonly float[] s_Sizes = { 40f, 32f, 28f, 23f, 21f, 19f, 18f, 16f, 15f };
 
         /// <summary>One refresh (public for the zero-GC test and captures).</summary>
         public void Draw(float dt)
@@ -364,27 +365,26 @@ namespace Game.UI.Navigation
             if (m_Nav.DispatcherLine is string message)
             {
                 d.Text("Dyspozytor", 12f, 20f, 19f, pal.BoxSub);
-                // Wrap at a word boundary. Reuse the glyph buffers even when the map resizes.
-                const float size = 40f;
                 float width = W - 24f;
-                int split = message.LastIndexOf(' ');
-                if (split <= 0 || d.Measure(message, size) <= width)
-                    NavDraw.FitText(d, m_Fit, message, 12f, 77f, size, width, pal.BoxText);
-                else
+                if (d.Measure(message, s_Sizes[0]) <= width)
                 {
-                    while (d.Measure(m_B.Clear().Append(message, split), size) > width)
-                    {
-                        int earlier = message.LastIndexOf(' ', split - 1);
-                        if (earlier <= 0) break;
-                        split = earlier;
-                    }
-                    m_Fit.Clear();
-                    for (int i = split + 1; i < message.Length; i++) m_Fit.Append(message[i]);
-                    float fit = Mathf.Min(size, size * width / Mathf.Max(1f, Mathf.Max(d.Measure(m_B, size), d.Measure(m_Fit, size))));
-                    d.Text(m_B, 12f, 58f, fit, pal.BoxText);
-                    d.Text(m_Fit, 12f, 99f, fit, pal.BoxText);
+                    d.Text(message, 12f, 77f, s_Sizes[0], pal.BoxText);
+                    return;
                 }
-                return;
+                // Balance the two lines at the space closest to the middle, without substrings.
+                int mid = message.Length / 2;
+                int split = message.LastIndexOf(' ', mid);
+                int after = message.IndexOf(' ', mid);
+                if (after > 0 && (split <= 0 || after - mid < mid - split)) split = after;
+                if (split <= 0) split = message.Length;
+                m_B.Clear().Append(message, split);
+                m_Fit.Clear();
+                for (int i = split + 1; i < message.Length; i++) m_Fit.Append(message[i]);
+                int index = 0;
+                while (index + 1 < s_Sizes.Length && (d.Measure(m_B, s_Sizes[index]) > width ||
+                    d.Measure(m_Fit, s_Sizes[index]) > width)) index++;
+                d.Text(m_B, 12f, 58f, s_Sizes[index], pal.BoxText);
+                d.Text(m_Fit, 12f, 99f, s_Sizes[index], pal.BoxText);
             }
         }
     }
