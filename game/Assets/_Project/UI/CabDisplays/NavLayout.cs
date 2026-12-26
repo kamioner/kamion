@@ -461,7 +461,8 @@ namespace Game.UI.CabDisplays
         {
             // Allocates only when an abbreviation applies; names repeat, so cache the result.
             if (s_AbbrevCache.TryGetValue(name, out var r)) return r;
-            r = name.Replace("Aleja ", "al. ").Replace("Generała ", "gen. ").Replace("Rondo Pamięci ", "Rondo ");
+            r = name.Replace("Aleja ", "al. ").Replace("Generała ", "gen. ").Replace("Rondo Pamięci ", "Rondo ")
+                .Replace("Ignacego Jana ", "I.J. ");
             s_AbbrevCache[name] = r;
             return r;
         }

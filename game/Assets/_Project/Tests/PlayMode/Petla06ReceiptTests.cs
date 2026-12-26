@@ -1,12 +1,53 @@
 using System;
+using System.IO;
+using Game.Core;
+using Game.Gameplay;
+using Game.UI.Navigation;
 using Game.UI.Skins;
 using NUnit.Framework;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace Game.Tests
 {
     public sealed class Petla06ReceiptTests
     {
+        [UnityEngine.TestTools.UnityTest]
+        public System.Collections.IEnumerator PayoutReservesHudUntilDismissed()
+        {
+            string root = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
+            var host = new GameObject("Payout test");
+            try
+            {
+                var store = new CompanyProfile.Store(root, EconomySettings.Load(Path.Combine(root, "economy.json")));
+                var company = store.Create("Test");
+                var id = company.Ledger.Accept("job", 0m);
+                Assert.AreEqual(DeliveryLedger.Result.Paid, company.Ledger.ConfirmUnload(id, 246m));
+                var nav = host.AddComponent<NavigationService>();
+                var follower = host.AddComponent<NavStreamFollower>();
+                follower.nav = nav;
+                follower.enabled = nav.enabled = false;
+                var finale = host.AddComponent<CourseFinale>();
+                finale.Initialize(follower, null);
+                var receipt = DeliveryReceipt.Find(company.Ledger.Read(), id);
+                finale.Show(company, receipt, null, "Opakowania zwrotne");
+                Assert.IsTrue(nav.ShowingFinale);
+                finale.Confirm();
+                Assert.IsTrue(nav.ShowingFinale);
+                yield return null;
+                finale.Confirm();
+                Assert.IsFalse(nav.ShowingFinale);
+                finale.Show(company, receipt, null, "Opakowania zwrotne");
+                finale.enabled = false;
+                Assert.IsFalse(nav.ShowingFinale);
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(host);
+                if (Directory.Exists(root)) Directory.Delete(root, true);
+            }
+        }
+
         [TestCase("dysp")]
         [TestCase("list")]
         public void ConfirmLeavesReceiptUntilSeparateDismissal(string skin)

@@ -80,6 +80,7 @@ namespace Game.Gameplay
         void Close()
         {
             StopReplay();
+            if (navigation && navigation.nav) navigation.nav.ShowingFinale = false;
             card = null;
             next = null;
             course.Reset();
@@ -144,6 +145,7 @@ namespace Game.Gameplay
                 Debug.LogWarning("[CAREER] payout: " + ex.Message);
             }
             card = paid;
+            if (navigation && navigation.nav) navigation.nav.ShowingFinale = true;
             view ??= new PayoutView(() => { if (Time.frameCount != cardFrame) Take(); },
                 () => { if (Waiting) Close(); }, Cancel, () => { if (Waiting) TakeFromMemory(); });
             // Only a live unload supplies the trail. On recovery the money is already in the ledger.
