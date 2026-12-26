@@ -36,15 +36,26 @@ namespace Game.Gameplay
         /// <summary>Enter while driving with nothing to confirm: the map with the jobs.</summary>
         public static System.Action OpenJobs;
 
+        string lastConfirmPath, lastConfirmLabel;
+
         /// <summary>Controls of <see cref="Confirm"/> as they are bound now, for the button text.</summary>
         public string ConfirmLabel
         {
             get
             {
                 if (UnityEngine.InputSystem.Gamepad.current == null || Actions == null) return "Enter";
-                foreach (var binding in Actions.Gamepad.CycleCamera.bindings)
-                    if (!string.IsNullOrEmpty(binding.effectivePath))
-                        return "Enter lub " + DrivingActionCatalog.GamepadControlLabel(binding.effectivePath);
+                var bindings = Actions.Gamepad.CycleCamera.bindings;
+                for (int i = 0; i < bindings.Count; i++)
+                {
+                    string path = bindings[i].effectivePath;
+                    if (string.IsNullOrEmpty(path)) continue;
+                    if (path != lastConfirmPath)
+                    {
+                        lastConfirmPath = path;
+                        lastConfirmLabel = "Enter lub " + DrivingActionCatalog.GamepadControlLabel(path);
+                    }
+                    return lastConfirmLabel;
+                }
                 return "Enter";
             }
         }

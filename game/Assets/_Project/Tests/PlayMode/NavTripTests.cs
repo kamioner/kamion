@@ -193,11 +193,11 @@ namespace Game.Tests
             {
                 PcInputBridge.Confirm = null;
                 type.GetMethod("OpenJobs", flags).Invoke(adapter, null);
-                present.Invoke(adapter, new object[] { true, null });
+                present.Invoke(adapter, new object[] { true, null, "Enter" });
                 Assert.AreSame(adapter, PcInputBridge.Confirm?.Target);
                 Assert.AreEqual("Confirm", PcInputBridge.Confirm.Method.Name);
                 Assert.AreEqual(-1, type.GetField("openFrame", flags).GetValue(adapter));
-                present.Invoke(adapter, new object[] { false, NavText.ApplyBrake });
+                present.Invoke(adapter, new object[] { false, NavText.ApplyBrake, null });
                 Assert.IsNull(PcInputBridge.Confirm);
             }
             finally

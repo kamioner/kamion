@@ -84,6 +84,28 @@ namespace Game.Tests
             }
         }
 
+        [Test]
+        public void RebindingWhilePausedAtTheDockRefreshesTheUnloadButton()
+        {
+            var host = new GameObject("Dock shortcut");
+            try
+            {
+                var dock = host.AddComponent<DeliveryDockAdapter>();
+                const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.Instance |
+                    System.Reflection.BindingFlags.NonPublic;
+                var present = typeof(DeliveryDockAdapter).GetMethod("Present", flags);
+                present.Invoke(dock, new object[] { true, null, "Enter lub Y" });
+                var view = (DeliveryReceiptView)typeof(DeliveryDockAdapter).GetField("view", flags).GetValue(dock);
+                var button = view.Root.Q<Button>("unload");
+                StringAssert.Contains("Enter lub Y", button.text);
+                present.Invoke(dock, new object[] { true, null, "Enter lub RB" });
+                StringAssert.Contains("Enter lub RB", button.text);
+                present.Invoke(dock, new object[] { true, null, "Enter" });
+                StringAssert.DoesNotContain("RB", button.text);
+            }
+            finally { Object.DestroyImmediate(host); }
+        }
+
         [UnityTest]
         public IEnumerator PauseSharesBothSkinsAndKeepsKeysInThePanel()
         {

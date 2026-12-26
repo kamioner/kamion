@@ -197,7 +197,7 @@ namespace Game.Gameplay
             if (ready)
             {
                 Phase = FirstCourseGuide.Dock.Ready;
-                Present(true, null);
+                Present(true, null, Key);
                 return;
             }
             var result = settlement.Evaluate(key, dock, box, 0);
@@ -329,16 +329,19 @@ namespace Game.Gameplay
             else view.ShowReason(hint);
         }
 
-        void Present(bool ready, string reason)
+        string displayedKey;
+
+        void Present(bool ready, string reason, string shortcut = null)
         {
-            if (ready == visible && hint == reason) return;
+            if (ready == visible && hint == reason && shortcut == displayedKey) return;
+            displayedKey = shortcut;
             // PcInputBridge samples the next frame before our Update. Publish the action with the button.
             if (ready) openFrame = -1;
             if (ready != visible)
                 PcInputBridge.Confirm = ready ? (confirm ??= Confirm) : null;
             visible = ready;
             hint = reason;
-            if (ready) (view ??= new DeliveryReceiptView(Confirm)).ShowReady(Key);
+            if (ready) (view ??= new DeliveryReceiptView(Confirm)).ShowReady(shortcut);
             else if (reason != null && !retryPrompt) (view ??= new DeliveryReceiptView(Confirm)).ShowReason(reason);
             else view?.Hide();
         }
