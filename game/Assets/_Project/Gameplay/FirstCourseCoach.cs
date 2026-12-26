@@ -162,6 +162,8 @@ namespace Game.Gameplay
                 TurnAhead = gps.Next >= 0,
                 GpsSpeedMs = nav.SpeedMs,
                 VoiceBusy = nav.VoiceBusy,
+                RoadBusy = nav.DispatcherLine != null || nav.Restriction.Active || nav.ShowNoReturnWarning ||
+                    (gps.HasRoute && (!gps.OnRoute || gps.Arrived || gps.Stage != TurnStage.Preview)),
                 HintsHidden = HudPreferences.Current.HintsOff || nav.ShowingFinale || FullMapView.IsOpen || UiFocus.HasModal,
                 Dock = dock.Phase,
                 Tries = manoeuvre != null ? manoeuvre.Tries : null

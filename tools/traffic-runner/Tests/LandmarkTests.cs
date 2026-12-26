@@ -21,10 +21,13 @@ namespace TrafficRunner.Tests
         public void DispatcherRecognizesTheSameFinalRoad(string id, bool expected) =>
             Assert.Equal(expected, ReturnLandmarks.Supports(id));
 
-        static NavTrip Plan()
+        static NavTrip Plan(string course = ReturnLandmarks.Trip)
         {
-            var job = JsonUtility.FromJson<NavTripsData>(File.ReadAllText(Application.dataPath +
-                "/_Project/Gameplay/Resources/Nav/cargo_trips.authored.json")).Find(ReturnLandmarks.Trip);
+            var jobs = JsonUtility.FromJson<NavTripsData>(File.ReadAllText(Application.dataPath +
+                "/_Project/Gameplay/Resources/Nav/cargo_trips.authored.json"));
+            JsonUtility.FromJson<CareerCatalog>(File.ReadAllText(Application.dataPath +
+                "/_Project/Gameplay/Resources/Nav/career.authored.json")).Extend(jobs);
+            var job = jobs.Find(course);
             var trip = new NavTrip(job, id =>
             {
                 var t = World.Tiles.Tiles[World.Tiles.IndexOf(id)];
@@ -92,12 +95,16 @@ namespace TrafficRunner.Tests
         }
 
         [Theory]
-        [InlineData(12)]
-        [InlineData(19)]
-        [InlineData(25)]
-        public void ThreeHintsOnceOnActualApproach(float speed)
+        [InlineData(12, "przejmij-zestaw")]
+        [InlineData(19, "przejmij-zestaw")]
+        [InlineData(25, "przejmij-zestaw")]
+        [InlineData(12, "etap2-powrot")]
+        [InlineData(19, "etap2-powrot")]
+        [InlineData(25, "etap2-powrot")]
+        [InlineData(19, "etap2-powrot-staly")]
+        public void ThreeHintsOnceOnActualApproach(float speed, string course)
         {
-            var trip = Plan();
+            var trip = Plan(course);
             var path = trip.Combined;
             var voice = new NavVoiceDriver();
             var queue = new NavVoiceQueue();
@@ -118,12 +125,12 @@ namespace TrafficRunner.Tests
                 if (voice.Update(trip.NamesGraph, path, ref gps, speed, queue) > 0) busySeconds = 5;
                 while (queue.TryDequeue(out _)) { }
                 var line = hints.Tick(gps, 775000d + pos.x, 588000d + pos.y, speed, busySeconds > 0, 0.1f, ref seen);
-                if (busySeconds > 0) Assert.Null(line);
+                if (busySeconds > 0 || gps.Stage != TurnStage.Preview) Assert.Null(line);
                 busySeconds -= 0.1f;
                 if (line != null && line != last)
                 {
                     Assert.True(gps.NextM > 310);
-                    Assert.InRange(gps.RemainingM - new[] { 3187, 3003, 2020 }[count++], 35, 156);
+                    Assert.InRange(gps.RemainingM - new[] { 3187, 3003, 2020 }[count++], 35, 166);
                 }
                 last = line;
             }
@@ -139,6 +146,11 @@ namespace TrafficRunner.Tests
             var hints = new ReturnLandmarks();
             string Step(bool busy = false) => hints.Tick(gps, 775175, 587555, 18, busy, 0.02f, ref seen);
             Assert.Null(Step(true));
+            gps.Stage = TurnStage.Prepare;
+            Assert.Null(Step());
+            gps.Stage = TurnStage.Execute;
+            Assert.Null(Step());
+            gps.Stage = TurnStage.Preview;
             gps.NextM = 280;
             Assert.Null(Step());
             gps.NextM = 600;

@@ -20,7 +20,7 @@ namespace Game.Gameplay
         public string Tick(in NavGuidance gps, double x, double y, float speedMs, bool blocked, float dt, ref int seen)
         {
             if (blocked || !gps.HasRoute || !gps.OnRoute || gps.Arrived || gps.OffRouteM > 5f ||
-                gps.Next < 0 || !(gps.NextM > TurnClearanceM) || !(speedMs > 1f) || dt <= 0f)
+                gps.Stage != TurnStage.Preview || gps.Next < 0 || !(gps.NextM > TurnClearanceM) || !(speedMs > 1f) || dt <= 0f)
                 return Clear();
 
             int bit;
@@ -33,7 +33,8 @@ namespace Game.Gameplay
                 bit = 1;
                 line = "Łuk pod wiaduktem.";
             }
-            else if (Approach(gps.RemainingM, x, y, 3003f, 775308, 587816, 115f, out ahead))
+            // Leave room for the GPS preparation stage even at 25 m/s (420 m before the roundabout).
+            else if (Approach(gps.RemainingM, x, y, 3003f, 775308, 587816, 165f, out ahead))
             {
                 bit = 2;
                 line = "Za ekranami rondo.";

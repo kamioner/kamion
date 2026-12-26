@@ -46,6 +46,21 @@ namespace FirstCourseRunner.Tests
         }
 
         [Fact]
+        public void RoadMessagePreemptsTheLessonButNeverTheDock()
+        {
+            var g = Learning(G.Learnt.Release | G.Learnt.DriveOff);
+            var o = Turn(18f, 180f);
+            o.RoadBusy = true;
+            Assert.Equal(S.None, g.Tick(o, 0.1f));
+            o.TurnM = 5f;
+            Assert.Equal(S.None, g.Tick(o, 0.1f));
+            Assert.Equal(S.SwingWide, g.Tick(Turn(18f, 180f), 0.1f));
+            o = At(G.Dock.BackUp);
+            o.RoadBusy = o.VoiceBusy = true;
+            Assert.Equal(S.SelectReverse, g.Tick(o, 0.1f));
+        }
+
+        [Fact]
         public void LateBrakingDoesNotTeachAnInvisibleWideTurn()
         {
             var g = Learning(G.Learnt.Release | G.Learnt.DriveOff | G.Learnt.Gps);

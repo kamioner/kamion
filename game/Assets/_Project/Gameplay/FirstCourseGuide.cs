@@ -36,7 +36,7 @@ namespace Game.Gameplay
             public bool ParkingBrake, Drive, Reverse;
             /// <summary>Signed, forward positive.</summary>
             public float SpeedKmh;
-            public bool OnRoute, TurnAhead, VoiceBusy, HintsHidden;
+            public bool OnRoute, TurnAhead, VoiceBusy, RoadBusy, HintsHidden;
             public float GpsSpeedMs;
             /// <summary>The next manoeuvre needs a low speed / makes the trailer cut the corner.</summary>
             public bool SlowTurn, SharpTurn;
@@ -97,10 +97,11 @@ namespace Game.Gameplay
         public Step Tick(in Observation o, float dt)
         {
             var candidate = Next(o, dt);
-            Current = o.HintsHidden ? Step.None : VisibleStep(candidate, o.Dock != Dock.None, o.VoiceBusy,
+            Current = o.HintsHidden ? Step.None : VisibleStep(candidate, o.Dock != Dock.None, o.VoiceBusy || o.RoadBusy,
                 o.OnRoute && (o.TurnAhead || o.SlowTurn || o.SharpTurn), o.TurnM, o.GpsSpeedMs);
             // A suppressed instruction cannot count as a lesson on passing the turn.
             if (Current == Step.SwingWide) m_WideShown = true;
+            if (Current == Step.BrakeEarly) m_BrakeShown = true;
             return Current;
         }
 
@@ -220,7 +221,6 @@ namespace Game.Gameplay
                 if (m_BrakeShown && o.SpeedKmh <= SlowKmh) Learn(Learnt.Brake);
                 else if (m_BrakeShown || (o.SpeedKmh > FastKmh && metres <= BrakeDistanceM(o.SpeedKmh)))
                 {
-                    m_BrakeShown = true;
                     return Step.BrakeEarly;
                 }
                 // Already slow at the turn: nothing to teach.
