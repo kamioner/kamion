@@ -90,8 +90,17 @@ namespace Game.Gameplay
                 owner != profile.Value)) return Result.Invalid;
             var snapshot = ledger.Read();
             var entry = Resolve(snapshot, saved, ref savedStage);
-            if (entry == null || entry != snapshot.Entries[snapshot.Entries.Count - 1] ||
-                (binding != null && binding.definition != entry.DefinitionId)) return Result.Invalid;
+            if (entry == null || (binding != null && binding.definition != entry.DefinitionId))
+                return Result.Invalid;
+            // Inspect may have rolled back a dispatch which never published a checkpoint.
+            // Only a settled checkpoint can precede those abandoned rows. Never skip a live or paid job.
+            int latest = snapshot.Entries.Count - 1;
+            if (snapshot.Entries[latest] != entry && binding != null &&
+                (entry.Payment.HasValue || entry.IsAbandoned) &&
+                DeliveryFiles.Exists(Path.Combine(Path.GetDirectoryName(path), "dispatch.active")))
+                while (latest >= 0 && snapshot.Entries[latest] != entry && snapshot.Entries[latest].IsAbandoned)
+                    latest--;
+            if (latest < 0 || snapshot.Entries[latest] != entry) return Result.Invalid;
 
             DeliveryFiles.Repair(path);
             point = saved;

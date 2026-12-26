@@ -128,6 +128,44 @@ public sealed class DeliveryCrashTests : IDisposable
         Assert.False(File.Exists(FileName));
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void BackupSurvivesRollbackOfAnInterruptedReturnJob(bool missing)
+    {
+        var folder = Directory.CreateDirectory(Path.Combine(dir, owner.ToString("N"))).FullName;
+        var ledger = new DeliveryLedger(Path.Combine(folder, "deliveries.bin"));
+        var recovery = new DeliveryRecovery(folder);
+        var paid = ledger.Accept("etap2-powrot", 0);
+        var point = new DriveCheckpoint { version = 1, regionId = "dw669-wiadukt",
+            roadId = "etap2-powrot", nextRegionId = "", tripId = paid.ToString("N") };
+        var terms = new DeliveryRecovery.Binding { profile = owner.ToString("N"), tractor = "truck",
+            trailer = "box", definition = point.roadId, preset = "Cargo24t", grosz = 24600 };
+        Assert.Equal(Gate.Allowed, recovery.AutoSave(point, new DeliveryFlow(paid, point.roadId), terms));
+        ledger.ConfirmUnload(paid, 246m);
+        File.WriteAllText(Path.Combine(folder, "dispatch.active"), "");
+        var next = ledger.Accept("etap2-tam", 0);
+        Assert.Equal(Gate.Allowed, recovery.Inspect(owner, out _, out var restored, out _));
+        Assert.Equal(paid, restored.DeliveryId);
+        Assert.Equal(DeliveryReceipt.Status.Abandoned, DeliveryReceipt.Find(ledger.Read(), next).State);
+        var primary = Path.Combine(folder, DeliveryRecovery.FileName);
+        var backup = File.ReadAllBytes(primary + ".bak");
+        if (missing) File.Delete(primary);
+        else File.WriteAllText(primary, "{");
+        // Without evidence of the interrupted dispatch, fail closed on an earlier backup.
+        var marker = Path.Combine(folder, "dispatch.active");
+        File.Delete(marker);
+        Assert.Equal(Gate.Invalid, recovery.Inspect(owner, out _, out _, out _));
+        Assert.Equal(missing, !File.Exists(primary));
+        File.WriteAllText(marker, "");
+        Assert.Equal(Gate.Allowed, new DeliveryRecovery(folder).Inspect(owner, out _, out restored, out _));
+        Assert.Equal(paid, restored.DeliveryId);
+        Assert.Equal(DeliveryFlow.Stage.Unloaded, restored.Current);
+        Assert.Equal(backup, File.ReadAllBytes(primary));
+        Assert.Equal(DeliveryLedger.Result.AlreadyPaid, ledger.ConfirmUnload(paid, 999));
+        Assert.Equal(246m, ledger.Read().Balance);
+    }
+
     [Fact]
     public void EarlierBuildStoppedBetweenPaymentAndBackup()
     {
