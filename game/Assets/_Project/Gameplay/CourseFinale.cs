@@ -57,9 +57,19 @@ namespace Game.Gameplay
             {
                 var source = Cab();
                 double km = source?.TripKm ?? 0, litres = source?.TripFuelLitres ?? 0;
+                var nav = navigation.nav;
                 if (meter.DeliveryId != flow.DeliveryId)
+                {
                     meter.Begin(flow.DeliveryId, navigation.AcceptedId == flow.DeliveryId, km, litres);
+                    if (nav) nav.YardSeconds = 0;
+                }
                 meter.Tick(Time.deltaTime, km, litres);
+                if (nav)
+                {
+                    nav.CourseSeconds = meter.Seconds;
+                    nav.CourseFromStart = meter.FromStart;
+                    if (nav.DeliveryDock.HasValue) nav.YardSeconds += Time.deltaTime;
+                }
                 if (course.Current != NextCourse.Step.None) navigation.nav.StopTripChoiceRefresh?.Invoke();
                 Close();
                 return;

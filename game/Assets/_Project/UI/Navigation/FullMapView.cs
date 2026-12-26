@@ -705,7 +705,9 @@ namespace Game.UI.Navigation
             if (g.HasRoute && !arrived && float.IsFinite(g.RemainingM))
                 NavDraw.AppendDistance(m_B, g.RemainingM);
             int minutes = m_B.Length > 0 && float.IsFinite(g.RemainingSeconds) && g.RemainingSeconds > 0f
-                ? Mathf.Max(1, Mathf.RoundToInt(g.RemainingSeconds / 60f)) : 0;
+                ? string.IsNullOrEmpty(m_Nav.ActiveCargoId) ? Mathf.Max(1, Mathf.RoundToInt(g.RemainingSeconds / 60f))
+                    : m_Nav.MinutesLeft(g.RemainingSeconds)
+                : 0;
             bool distanceChanged = !m_B.Chars.AsSpan(0, m_B.Length).SequenceEqual(m_TripDistance.AsSpan());
             if (!force && !distanceChanged && minutes == m_TripMinutes && arrived == m_TripArrived && dock == m_ShowDock) return;
             m_ShowDock = dock;

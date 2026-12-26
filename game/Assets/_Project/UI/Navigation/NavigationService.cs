@@ -85,6 +85,11 @@ namespace Game.UI.Navigation
         public System.Action RestoreCargoRoute;
         public System.Action AbandonCargo;
         public string ActiveCargoId;
+        public double CourseSeconds, YardSeconds;
+        public bool CourseFromStart;
+        public int MinutesLeft(float gpsSeconds) => string.IsNullOrEmpty(ActiveCargoId)
+            ? Mathf.CeilToInt(gpsSeconds / 60f)
+            : Skins.CoursePreview.MinutesLeft(ActiveCargoId, DeliveryDock.HasValue ? 0 : gpsSeconds, YardSeconds);
         /// <summary>Short landmark line taking the place of a distant turn until the next announcement.</summary>
         public string DispatcherLine { get; set; }
         public bool GuideVisible { get; set; }

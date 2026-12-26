@@ -136,10 +136,13 @@ namespace Game.UI.Skins
             return ((int)(Math.Max(1, Math.Ceiling(metres / step)) * step)).ToString(Polish) + " m";
         }
 
+        public static int ElapsedMinutes(double seconds) =>
+            seconds < 60 ? 0 : (int)Math.Min(int.MaxValue, Math.Round(seconds / 60));
+
         public static string Duration(double seconds)
         {
             if (seconds < 60) return "poniżej minuty";
-            int minutes = (int)Math.Min(int.MaxValue, Math.Round(seconds / 60));
+            int minutes = ElapsedMinutes(seconds);
             return minutes < 60 ? minutes + " min" : minutes / 60 + " h " + (minutes % 60).ToString("00") + " min";
         }
 

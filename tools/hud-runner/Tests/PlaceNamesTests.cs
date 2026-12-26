@@ -118,6 +118,18 @@ namespace HudRunner.Tests
         }
 
         [Fact]
+        public void CourseEstimateIncludesOnlyRemainingYardTime()
+        {
+            const string job = "przejmij-zestaw";
+            Assert.Equal(15, CoursePreview.MinutesLeft(job, 334));
+            Assert.Equal(3, CoursePreview.MinutesLeft(job, 0));
+            Assert.Equal(1, CoursePreview.MinutesLeft(job, 0, 121));
+            Assert.Equal(0, CoursePreview.MinutesLeft(job, 0, 300));
+            Assert.Equal(CoursePreview.MinutesLeft("etap2-powrot", 589),
+                CoursePreview.MinutesLeft("etap2-powrot-staly", 589));
+        }
+
+        [Fact]
         public void RouteMapFitsAndKeepsNorthUp()
         {
             var preview = new CoursePreview { id = "etap2-powrot", lengthM = 10135, seconds = 590, route = new[] { 769698, 584231, 775698, 587231 } };
