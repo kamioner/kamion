@@ -24,7 +24,7 @@ namespace Game.Tests.PlayMode
                 using var board = new DispatchBoard(model, () => { });
                 board.ShowOffers();
                 var root = GameObject.Find("Dispatch").GetComponent<UIDocument>().rootVisualElement;
-                Assert.IsEmpty(root.Q<ScrollView>("choices").Query<Button>().ToList());
+                Assert.IsEmpty(root.Q<ScrollView>("choices").contentContainer.Query<Button>().ToList());
                 Assert.AreEqual(DisplayStyle.None, root.Q(className: "document").style.display.value);
                 Assert.IsTrue(root.Q<Button>("back").enabledSelf);
             }
