@@ -81,7 +81,9 @@ namespace NavRunner.Tests
             var catalog = Trips();
             int before = catalog.trips.Length;
             Career().Extend(catalog);
-            Assert.Equal(before + 2, catalog.trips.Length);
+            Assert.Equal(before + 3, catalog.trips.Length); // two regular offers and the takeover
+            Assert.Equal(new[] { "etap2-powrot-staly", "etap2-tam-staly", "przejmij-zestaw" },
+                catalog.trips.Skip(before).Select(t => t.id).OrderBy(id => id, StringComparer.Ordinal));
             var errors = new List<string>();
             CargoCatalogValidator.Validate(catalog, new NavTripsData(), Graph(), errors.Add, _ => { });
             Assert.Empty(errors);
