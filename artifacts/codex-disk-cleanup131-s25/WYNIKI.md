@@ -1,0 +1,439 @@
+# Porządki 131 • 26.12.2026
+**Usunięto 0 B w tej rundzie.** Bez zmian gałęzi i plików gry. Równolegle trwała runda 130.
+
+- Na D najpierw odebrać i scalić codex-publikacja13-s25 (27,148 GB) oraz codex-ktl-q15-ladowanie-s25 (11,465 GB). Obie gałęzie mają exit=0. Chronione codex-odbior-13-s25 pozostaje.
+- Na C rozważyć archiwizację artifacts/codex-kafle-przebudowa12-s25 (13,502 GB) po odbiorze. Na E zachować build12 i produkty kafli.
+- Brak bezpiecznych kandydatów do rmwt.ps1. W trakcie skanu zakończono i scalono codex-szybszy-generator-s25. Wpis merge-skip.txt, zniknął plik .git, prune -nv wykazał nieaktualną rejestrację. Nie ingerowałem w równoległe sprzątanie. Lider powinien sprawdzić pozostałości na E po rundzie 130.
+- Osierocone na C pozostają niescalony codex-game-triage126-s25 oraz chroniony tile-bialystok-dojlidy-gorne-s25. Na E codex-disk-cleanup128-s25 (1,434 GB) ma exit=0 i potwierdzone is-ancestor main, ale zawiera .meta i nie jest zarejestrowany. Do decyzji lidera po sprawdzeniu kopii z rundy 129.
+- Sprawdzono queue.txt, research-pending.txt, merge-skip.txt, p i p2 (znaleziono p w TEMP), przekazanie lidera i statusy. Wszystkie wykryte bezpośrednie Library są chronione. Brak kwalifikujących się niepustych cache Python, Temp i obj. Cache uv poza repo w profilu użytkownika pozostawiony. Brak logów cli-try*.log >50 MB.
+- Bez Unity, visual-qa i testów GIS. Zmiany dotyczą wyłącznie raportowania.
+
+Wolne GB (10⁹ B). Bilans obejmuje równoległe procesy.
+
+|Dysk|Przed|Po|Zmiana|
+|---|---:|---:|---:|
+|C|42.9515|40.8576|-2.0939|
+|D|29.7874|29.6798|-0.1076|
+|E|38.7573|58.3388|+19.5815|
+
+Pomiar logiczny przed porządkami, bez dowiązań. Library zawiera się w worktree. Błędy odczytu: 0. Duże logi: 0.
+
+D:/kamion-archive — brak katalogu
+
+D:/kamion-backup — brak katalogu
+
+## Worktree • do 30 największych (GB)
+
+- 203.8359  E:/kamion-wt/build12-s25
+- 69.3239  D:/kamion-wt/codex-odbior-13-s25
+- 67.4166  REPO/.claude/worktrees/win-build
+- 59.0795  E:/kamion-wt/codex-kafle-komplet-s25
+- 27.1480  D:/kamion-wt/codex-publikacja13-s25
+- 26.3943  C:/kamion-wt/codex-kafle-ogon-s25
+- 25.9132  E:/kamion-wt/codex-szybszy-generator-s25
+- 17.6101  E:/kamion-wt/codex-ktl-q13-player-s25
+- 13.5148  E:/kamion-wt/codex-grajewo-build-s25
+- 13.1827  E:/kamion-wt/codex-ktl-q16-zimny-start-s25
+- 11.8929  D:/kamion-wt/codex-kafle-poprawki-s25
+- 11.8239  REPO/.claude/worktrees/agent-a492e5af856a32ed3
+- 11.4646  D:/kamion-wt/codex-ktl-q15-ladowanie-s25
+- 11.4626  E:/kamion-wt/codex-ktl-q14-knyszyn-s25
+- 11.2811  D:/kamion-wt/codex-ktl-odbior-unity-s25
+- 10.3137  REPO/.claude/worktrees/mistral-runnery-net-s25
+- 10.2017  D:/kamion-wt/codex-siatki-pomiar-s25
+- 9.3958  D:/kamion-wt/codex-ktl-q5-19-s25
+- 8.7688  E:/kamion-wt/codex-ktl-q12-obraz-s25
+- 8.4841  REPO/.claude/worktrees/agent-a1e9a7a0a869fb425
+- 8.3533  C:/kamion-wt/codex-ktl-profile-drog-s25
+- 8.0255  C:/kamion-wt/tile-podlaskie-062-099-s25
+- 7.9653  REPO/.claude/worktrees/tile-podlaskie-090-138-s25
+- 7.8965  E:/kamion-wt/tile-podlaskie-089-153-s25
+- 7.7534  C:/kamion-wt/tile-podlaskie-088-151-s25
+- 7.7449  E:/kamion-wt/tile-podlaskie-091-136-s25
+- 7.6332  C:/kamion-wt/tile-podlaskie-062-099-r2-s25
+- 7.3853  REPO/.claude/worktrees/tile-dk65-grajewo-22-s25
+- 7.3731  D:/kamion-wt/tile-podlaskie-067-106-r2-s25
+- 7.3320  D:/kamion-wt/tile-podlaskie-079-085-r2-s25
+
+## D:\kamion-wt • do 30 największych (GB)
+
+- 69.3239  D:/kamion-wt/codex-odbior-13-s25
+- 27.1480  D:/kamion-wt/codex-publikacja13-s25
+- 11.8929  D:/kamion-wt/codex-kafle-poprawki-s25
+- 11.4646  D:/kamion-wt/codex-ktl-q15-ladowanie-s25
+- 11.2811  D:/kamion-wt/codex-ktl-odbior-unity-s25
+- 10.2017  D:/kamion-wt/codex-siatki-pomiar-s25
+- 9.3958  D:/kamion-wt/codex-ktl-q5-19-s25
+- 7.3731  D:/kamion-wt/tile-podlaskie-067-106-r2-s25
+- 7.3320  D:/kamion-wt/tile-podlaskie-079-085-r2-s25
+- 7.1762  D:/kamion-wt/tile-podlaskie-063-107-r2-s25
+- 6.1296  D:/kamion-wt/codex-ktl-eksport-001-s25
+- 6.0778  D:/kamion-wt/codex-g91-b6703-s25
+- 5.8151  D:/kamion-wt/codex-g56-b3201-s25
+- 4.7540  D:/kamion-wt/codex-post12-integ4-s25
+- 4.7461  D:/kamion-wt/codex-post12-integ3-s25
+- 2.1093  D:/kamion-wt/studio-pierwsza-godzina
+- 2.1022  D:/kamion-wt/studio-interfejs
+- 2.0746  D:/kamion-wt/studio-rezyser
+
+## E:\kamion-wt • do 30 największych (GB)
+
+- 203.8359  E:/kamion-wt/build12-s25
+- 59.0795  E:/kamion-wt/codex-kafle-komplet-s25
+- 25.9132  E:/kamion-wt/codex-szybszy-generator-s25
+- 17.6101  E:/kamion-wt/codex-ktl-q13-player-s25
+- 13.5148  E:/kamion-wt/codex-grajewo-build-s25
+- 13.1827  E:/kamion-wt/codex-ktl-q16-zimny-start-s25
+- 11.4626  E:/kamion-wt/codex-ktl-q14-knyszyn-s25
+- 8.7688  E:/kamion-wt/codex-ktl-q12-obraz-s25
+- 7.8965  E:/kamion-wt/tile-podlaskie-089-153-s25
+- 7.7449  E:/kamion-wt/tile-podlaskie-091-136-s25
+- 6.3145  E:/kamion-wt/codex-siatki-wspolne-s25
+- 6.3080  E:/kamion-wt/codex-disk-cleanup130-s25
+- 6.3080  E:/kamion-wt/codex-podlasie-produkty99-s25
+- 6.3080  E:/kamion-wt/codex-disk-cleanup131-s25
+- 6.3079  E:/kamion-wt/codex-zywy-zaklad-s25
+- 6.3074  E:/kamion-wt/codex-slepe-pasy-s25
+- 6.3059  E:/kamion-wt/codex-brama-magazynu-s25
+- 6.2803  E:/kamion-wt/codex-ktl-luki-naprawa-s25
+- 6.2254  E:/kamion-wt/codex-ktl-eksport-027-s25
+- 5.9917  E:/kamion-wt/codex-g71-b4703-s25
+- 4.9493  E:/kamion-wt/codex-g11-polskie-nazwy-s25
+- 2.0158  E:/kamion-wt/grok-odczyt
+- 1.4339  E:/kamion-wt/codex-disk-cleanup128-s25
+
+## C:\Users\matma\Documents\Claude\kamion\.claude\worktrees • do 30 największych (GB)
+
+- 67.4166  REPO/.claude/worktrees/win-build
+- 11.8239  REPO/.claude/worktrees/agent-a492e5af856a32ed3
+- 10.3137  REPO/.claude/worktrees/mistral-runnery-net-s25
+- 8.4841  REPO/.claude/worktrees/agent-a1e9a7a0a869fb425
+- 7.9653  REPO/.claude/worktrees/tile-podlaskie-090-138-s25
+- 7.3853  REPO/.claude/worktrees/tile-dk65-grajewo-22-s25
+- 6.8945  REPO/.claude/worktrees/tile-dk65-grajewo-23-s25
+- 6.8020  REPO/.claude/worktrees/mistral-waskie-drogi-pomiar-s25
+- 6.7659  REPO/.claude/worktrees/mistral-domy-na-drodze-s25
+- 6.3431  REPO/.claude/worktrees/mistral-place-odbioru-s25
+- 6.3168  REPO/.claude/worktrees/helium-starty-ofert-s25
+- 6.3042  REPO/.claude/worktrees/helium-ktl-droga-teren-s25
+- 6.3033  REPO/.claude/worktrees/mistral-limity-tras-s25
+- 6.3026  REPO/.claude/worktrees/helium-strzalki-pasow-s25
+- 6.3011  REPO/.claude/worktrees/helium-znaki-miejsca-s25
+- 6.3010  REPO/.claude/worktrees/mistral-zatrzymania-obrazu-s25
+- 6.3009  REPO/.claude/worktrees/mistral-start-kursu-przeglad-s25
+- 6.3005  REPO/.claude/worktrees/helium-ktl-092-092-s25
+- 6.2993  REPO/.claude/worktrees/helium-znaki-naprawa-s25
+- 6.2983  REPO/.claude/worktrees/mistral-znaki-poprawki-s25
+- 6.2981  REPO/.claude/worktrees/mistral-znaki-oferty-s25
+- 6.2981  REPO/.claude/worktrees/mistral-szerokosc-poprawki2-s25
+- 6.2977  REPO/.claude/worktrees/mistral-szerokosc-poprawki-s25
+- 6.2973  REPO/.claude/worktrees/helium-dzialki-szybkosc-s25
+- 6.2973  REPO/.claude/worktrees/helium-budynki-na-jezdni-s25
+- 6.2972  REPO/.claude/worktrees/opus-przeglad-dzialki-s25
+- 6.2961  REPO/.claude/worktrees/grok-przeglad-tekstury-s25
+- 6.2847  REPO/.claude/worktrees/mistral-backlog-stan-s25
+- 6.2438  REPO/.claude/worktrees/codex-ktl-eksport-036-s25
+- 6.2438  REPO/.claude/worktrees/codex-ktl-eksport-040-s25
+
+## C:\kamion-wt • do 30 największych (GB)
+
+- 26.3943  C:/kamion-wt/codex-kafle-ogon-s25
+- 8.3533  C:/kamion-wt/codex-ktl-profile-drog-s25
+- 8.0255  C:/kamion-wt/tile-podlaskie-062-099-s25
+- 7.7534  C:/kamion-wt/tile-podlaskie-088-151-s25
+- 7.6332  C:/kamion-wt/tile-podlaskie-062-099-r2-s25
+- 6.7366  C:/kamion-wt/codex-petla-fix-01-s25
+- 6.3193  C:/kamion-wt/codex-integ-kursy-s25
+- 6.3173  C:/kamion-wt/codex-ktl-q11-las-szwy-s25
+- 6.3144  C:/kamion-wt/codex-integ-szerokosci-s25
+- 6.3062  C:/kamion-wt/codex-integ-generator-s25
+- 6.3050  C:/kamion-wt/codex-fala-s26
+- 6.1314  C:/kamion-wt/codex-etap3-plan-s25
+- 6.0621  C:/kamion-wt/tile-podlaskie-104-151-r2-s25
+- 6.0547  C:/kamion-wt/codex-g80-b5601-s25
+- 6.0049  C:/kamion-wt/tile-podlaskie-069-118-s25
+- 5.9856  C:/kamion-wt/codex-g70-b4614-s25
+- 5.8902  C:/kamion-wt/codex-g63-b3907-s25
+- 5.8798  C:/kamion-wt/codex-g63-b3903-s25
+- 2.1583  C:/kamion-wt/studio-swiat
+- 2.1022  C:/kamion-wt/studio-jazda
+- 2.0891  C:/kamion-wt/studio-silnik
+
+## C:\Users\matma\Documents\Claude\kamion\artifacts • do 30 największych (GB)
+
+- 13.5017  REPO/artifacts/codex-kafle-przebudowa12-s25
+- 7.1044  REPO/artifacts/codex-integ-gra-s25
+- 6.0412  REPO/artifacts/fala-s26
+- 4.9348  REPO/artifacts/codex-dw669-publikacja-s25
+- 4.8688  REPO/artifacts/studio
+- 4.5864  REPO/artifacts/codex-main-unity-s25
+- 3.1575  REPO/artifacts/codex-przeglad-szerokosci3-s25
+- 3.0977  REPO/artifacts/codex-main-unity5-s25
+- 2.8805  REPO/artifacts/codex-siatki-integracja-s25
+- 2.7617  REPO/artifacts/codex-main-unity4-s25
+- 2.4289  REPO/artifacts/codex-bramy-dw669-s25
+- 2.4185  REPO/artifacts/codex-main-unity2-s25
+- 2.3925  REPO/artifacts/build13-s26
+- 2.2243  REPO/artifacts/codex-petla-odbior3-s25
+- 1.8253  REPO/artifacts/codex-limity-predkosci-s25
+- 1.2574  REPO/artifacts/codex-odbior-nowe-kafle-s25
+- 1.0750  REPO/artifacts/codex-tekstury-wspolne-s25
+- 0.9790  REPO/artifacts/tile-podlaskie-115-077-s25
+- 0.9039  REPO/artifacts/codex-ktl-q10-odbior-s25
+- 0.7568  REPO/artifacts/codex-ktl-q5-02-s25
+- 0.7552  REPO/artifacts/codex-dojazd-do-doku-s25
+- 0.7237  REPO/artifacts/codex-siatki-pomiar-s25
+- 0.6467  REPO/artifacts/tile-podlaskie-097-122-r2-s25
+- 0.6149  REPO/artifacts/codex-pomiar-bez-zdjec-s25
+- 0.4950  REPO/artifacts/tile-podlaskie-072-101-s25
+- 0.4788  REPO/artifacts/tile-podlaskie-086-136-s25
+- 0.3666  REPO/artifacts/codex-ktl-q4-05-s25
+- 0.3544  REPO/artifacts/lead-s25
+- 0.3141  REPO/artifacts/codex-grajewo-naprawa-s25
+- 0.2409  REPO/artifacts/codex-odbior-13-s25
+
+## game/Library • do 30 największych (GB)
+
+- 48.9421  E:/kamion-wt/build12-s25/game/Library
+- 18.8309  REPO/.claude/worktrees/win-build/game/Library
+- 5.9550  D:/kamion-wt/codex-odbior-13-s25/game/Library
+- 2.8783  REPO/.claude/worktrees/agent-a492e5af856a32ed3/game/Library
+- 0.5810  REPO/.claude/worktrees/agent-a1e9a7a0a869fb425/game/Library
+- 0.0069  D:/kamion-wt/codex-kafle-poprawki-s25/game/Library
+
+## Niescalone gałęzie z końcowym exit (232)
+
+Dopasowanie po nazwie gałęzi, również bez worktree. Kod różny od zera wymaga sprawdzenia.
+
+- codex-b092-s25 exit=0
+- codex-b092fix-s25 exit=0
+- codex-b103-s25 exit=0
+- codex-b106-s25 exit=0
+- codex-b113-s25 exit=0
+- codex-b113fix-s25 exit=0
+- codex-b116-s25 exit=0
+- codex-b116fix-s25 exit=0
+- codex-b131-s25 exit=0
+- codex-b134-s25 exit=0
+- codex-b135-s25 exit=0
+- codex-b135fix-s25 exit=0
+- codex-b136-s25 exit=0
+- codex-b136fix-s25 exit=0
+- codex-b137-s25 exit=0
+- codex-b137fix-s25 exit=0
+- codex-b138-s25 exit=0
+- codex-b139-s25 exit=0
+- codex-b141-s25 exit=0
+- codex-b142-s25 exit=0
+- codex-b144-s25 exit=0
+- codex-b146-s25 exit=0
+- codex-b147-s25 exit=0
+- codex-b152-s25 exit=0
+- codex-b153-s25 exit=0
+- codex-b154-s25 exit=0
+- codex-b155-s25 exit=0
+- codex-b155fix-s25 exit=0
+- codex-b156-s25 exit=0
+- codex-b156fix-s25 exit=0
+- codex-b157-s25 exit=0
+- codex-b157fix-s25 exit=0
+- codex-b158-s25 exit=0
+- codex-b158fix-s25 exit=0
+- codex-b162-s25 exit=0
+- codex-b163-s25 exit=0
+- codex-b165-s25 exit=0
+- codex-b165fix-s25 exit=0
+- codex-b167-s25 exit=0
+- codex-b168-s25 exit=0
+- codex-b169-s25 exit=0
+- codex-b169fix-s25 exit=0
+- codex-b170-s25 exit=0
+- codex-b171-s25 exit=0
+- codex-b171fix-s25 exit=0
+- codex-b172-s25 exit=0
+- codex-b173-s25 exit=0
+- codex-b174-s25 exit=0
+- codex-b175-s25 exit=0
+- codex-b176-s25 exit=0
+- codex-b177-s25 exit=0
+- codex-b181-s25 exit=0
+- codex-b186-s25 exit=0
+- codex-b188-s25 exit=0
+- codex-b189-s25 exit=0
+- codex-b189fix-s25 exit=0
+- codex-b190-s25 exit=0
+- codex-b191-s25 exit=0
+- codex-b192-s25 exit=0
+- codex-b193-s25 exit=0
+- codex-b194-s25 exit=0
+- codex-b195-s25 exit=0
+- codex-b195fix-s25 exit=0
+- codex-b196-s25 exit=0
+- codex-b197-s25 exit=0
+- codex-b198-s25 exit=0
+- codex-b199-s25 exit=0
+- codex-b199fix-s25 exit=0
+- codex-b200-s25 exit=0
+- codex-b201-s25 exit=0
+- codex-b206-s25 exit=0
+- codex-b207-s25 exit=0
+- codex-b208-s25 exit=0
+- codex-b209-s25 exit=0
+- codex-b210-s25 exit=0
+- codex-b211-s25 exit=0
+- codex-b212-s25 exit=0
+- codex-b213-s25 exit=0
+- codex-b229-s25 exit=0
+- codex-b231-s25 exit=0
+- codex-b234-s25 exit=0
+- codex-b239-s25 exit=0
+- codex-b240-s25 exit=0
+- codex-b241-s25 exit=0
+- codex-b243-s25 exit=0
+- codex-b246-s25 exit=0
+- codex-b247-s25 exit=0
+- codex-b249-s25 exit=0
+- codex-b250-s25 exit=0
+- codex-b252-s25 exit=0
+- codex-b254-s25 exit=0
+- codex-b255-s25 exit=0
+- codex-b256-s25 exit=0
+- codex-b257-s25 exit=0
+- codex-b258-s25 exit=0
+- codex-b259-s25 exit=0
+- codex-b260-s25 exit=0
+- codex-b261-s25 exit=0
+- codex-b262-s25 exit=0
+- codex-b263-s25 exit=0
+- codex-b264-s25 exit=0
+- codex-b266-s25 exit=0
+- codex-b267-s25 exit=0
+- codex-b268-s25 exit=0
+- codex-b269-s25 exit=0
+- codex-b270-s25 exit=0
+- codex-b271-s25 exit=0
+- codex-b272-s25 exit=0
+- codex-b455-s25 exit=0
+- codex-b549-s25 exit=0
+- codex-b551-s25 exit=0
+- codex-b556-s25 exit=0
+- codex-etap3-plan-s25 exit=0
+- codex-g11-polskie-nazwy-s25 exit=0
+- codex-g121-b9712-s25 exit=0
+- codex-g50-b2609-s25 exit=0
+- codex-g51-b2701-s25 exit=0
+- codex-g51-b2702-s25 exit=0
+- codex-g51-b2715-s25 exit=0
+- codex-g54-b3001-s25 exit=0
+- codex-g56-b3201-s25 exit=0
+- codex-g56-b3207-s25 exit=0
+- codex-g56-b3210-s25 exit=0
+- codex-g56-b3214-s25 exit=0
+- codex-g63-b3903-s25 exit=0
+- codex-g63-b3907-s25 exit=0
+- codex-g70-b4614-s25 exit=0
+- codex-g71-b4703-s25 exit=0
+- codex-g80-b5601-s25 exit=0
+- codex-g91-b6703-s25 exit=0
+- codex-game-triage126-s25 exit=0
+- codex-grajewo-build-s25 exit=0
+- codex-kafle-komplet-s25 exit=130
+- codex-kafle-ogon-s25 exit=0
+- codex-kafle-poprawki-s25 exit=0
+- codex-ktl-eksport-001-s25 exit=0
+- codex-ktl-eksport-002-s25 exit=0
+- codex-ktl-eksport-004-s25 exit=0
+- codex-ktl-eksport-007-s25 exit=0
+- codex-ktl-eksport-008-s25 exit=0
+- codex-ktl-eksport-010-s25 exit=0
+- codex-ktl-eksport-012-s25 exit=0
+- codex-ktl-eksport-014-s25 exit=0
+- codex-ktl-eksport-016-s25 exit=0
+- codex-ktl-eksport-018-s25 exit=0
+- codex-ktl-eksport-020-s25 exit=0
+- codex-ktl-eksport-027-s25 exit=0
+- codex-ktl-eksport-030-s25 exit=0
+- codex-ktl-eksport-031-s25 exit=0
+- codex-ktl-eksport-032-s25 exit=0
+- codex-ktl-eksport-033-s25 exit=0
+- codex-ktl-eksport-034-s25 exit=0
+- codex-ktl-eksport-035-s25 exit=0
+- codex-ktl-eksport-036-s25 exit=0
+- codex-ktl-eksport-037-s25 exit=0
+- codex-ktl-eksport-038-s25 exit=0
+- codex-ktl-eksport-039-s25 exit=0
+- codex-ktl-eksport-040-s25 exit=0
+- codex-ktl-eksport-042-s25 exit=0
+- codex-ktl-luki-naprawa-s25 exit=1
+- codex-ktl-odbior-unity-s25 exit=0
+- codex-ktl-profile-drog-s25 exit=0
+- codex-ktl-q11-las-szwy-s25 exit=0
+- codex-ktl-q12-obraz-s25 exit=0
+- codex-ktl-q13-player-s25 exit=0
+- codex-ktl-q14-knyszyn-s25 exit=0
+- codex-ktl-q15-ladowanie-s25 exit=0
+- codex-ktl-q16-zimny-start-s25 exit=0
+- codex-ktl-q5-19-s25 exit=0
+- codex-odbior-kursow-s25 exit=0
+- codex-odbior-nowe-kafle-s25 exit=0
+- codex-oferty-przebudowa-s25 exit=0
+- codex-petla-fix-01-s25 exit=0
+- codex-place-odbioru-s25 exit=0
+- codex-playmode-ktl-s25 exit=0
+- codex-podlasie-produkty99-s25 exit=0
+- codex-post12-integ-s25 exit=0
+- codex-post12-integ2-s25 exit=0
+- codex-post12-integ3-s25 exit=0
+- codex-post12-integ4-s25 exit=0
+- codex-przeglad-galezi-s25 exit=0
+- codex-publikacja13-s25 exit=0
+- codex-rozwidlenia-znak-s25 exit=0
+- codex-siatki-pomiar-s25 exit=0
+- codex-siatki-wspolne-s25 exit=0
+- codex-slepe-pasy-s25 exit=0
+- codex-szerokosci-reszta-s25 exit=0
+- codex-tykocin-obrys-s25 exit=0
+- grok-przeglad-tekstury-s25 exit=0
+- helium-budynki-na-jezdni-s25 exit=0
+- helium-dzialki-szybkosc-s25 exit=0
+- helium-kafle-obrazy-s25 exit=0
+- helium-ktl-092-092-s25 exit=0
+- helium-ktl-droga-teren-s25 exit=0
+- helium-przyciecia-kod-s25 exit=0
+- helium-publikacja-przeglad-s25 exit=0
+- helium-starty-ofert-s25 exit=0
+- helium-strzalki-pasow-s25 exit=0
+- helium-tor-naczepy-s25 exit=0
+- helium-znaki-miejsca-s25 exit=0
+- helium-znaki-naprawa-s25 exit=0
+- mistral-backlog-stan-s25 exit=0
+- mistral-domy-na-drodze-s25 exit=0
+- mistral-limity-tras-s25 exit=0
+- mistral-place-odbioru-s25 exit=0
+- mistral-review-integration2-s25 exit=0
+- mistral-review-w20-vqa-s25 exit=0
+- mistral-runnery-net-s25 exit=0
+- mistral-start-kursu-przeglad-s25 exit=0
+- mistral-szerokosc-poprawki-s25 exit=0
+- mistral-szerokosc-poprawki2-s25 exit=0
+- mistral-waskie-drogi-pomiar-s25 exit=0
+- mistral-zatrzymania-obrazu-s25 exit=0
+- mistral-zdjecia-kafli-a-s25 exit=0
+- mistral-zdjecia-kafli-b-s25 exit=0
+- mistral-zdjecia-kafli-c-s25 exit=0
+- mistral-znaki-oferty-s25 exit=3
+- mistral-znaki-poprawki-s25 exit=0
+- opus-przeglad-dzialki-s25 exit=3
+- tile-dk65-grajewo-22-s25 exit=0
+- tile-dk65-grajewo-23-s25 exit=3
+- tile-podlaskie-062-099-r2-s25 exit=0
+- tile-podlaskie-062-099-s25 exit=0
+- tile-podlaskie-063-107-r2-s25 exit=0
+- tile-podlaskie-067-106-r2-s25 exit=0
+- tile-podlaskie-069-118-s25 exit=0
+- tile-podlaskie-079-085-r2-s25 exit=0
+- tile-podlaskie-088-151-s25 exit=0
+- tile-podlaskie-089-153-s25 exit=0
+- tile-podlaskie-090-138-s25 exit=0
+- tile-podlaskie-091-136-s25 exit=0
+- tile-podlaskie-104-151-r2-s25 exit=0
