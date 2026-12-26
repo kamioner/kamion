@@ -123,6 +123,7 @@ namespace HudRunner.Tests
             var preview = new CoursePreview { lengthM = 10135, seconds = 590, route = new[] { 769698, 584231, 775698, 587231 } };
             Assert.Equal("10,1 km, ok. 33 min", preview.Text);
             Assert.Equal(590, preview.seconds);
+            Assert.Equal("1,0 km, ok. 6 min", new CoursePreview { lengthM = 1000, seconds = 60 }.Text);
             Assert.Equal("5,7 km, ok. 20 min", new CoursePreview { lengthM = 5730, seconds = 350 }.Text);
             Assert.Equal("5,7 km", new CoursePreview { lengthM = 5730 }.Text);
             var (scale, dx, dy) = preview.Fit(700, 400, 50);

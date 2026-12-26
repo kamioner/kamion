@@ -43,7 +43,7 @@ namespace Game.UI.Skins
             {
                 string distance = (lengthM / 1000.0).ToString("0.0", CultureInfo.InvariantCulture).Replace('.', ',') + " km";
                 if (seconds <= 0) return distance;
-                int minutes = (int)Math.Round(seconds * LoadedTimeFactor / 60.0 + YardMinutes);
+                int minutes = (int)Math.Ceiling(seconds * LoadedTimeFactor / 60.0 + YardMinutes);
                 return distance + ", ok. " + minutes + " min";
             }
         }
