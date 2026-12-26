@@ -196,6 +196,23 @@ namespace Game.Tests
         }
 
         [Test]
+        public void RetryKeepsTheManoeuvreActiveOutsideCloseRangeUntilDockIsCleared()
+        {
+            var trips = JsonUtility.FromJson<NavTripsData>(Resources.Load<TextAsset>("Nav/cargo_trips.authored").text);
+            var job = trips.Find("etap2-powrot");
+            Assert.Greater(System.Math.Abs(job.reverseY - job.dockY) - 13.6, job.dockLengthM + 13.6);
+            var adapter = New("Retry").AddComponent<DeliveryDockAdapter>();
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+            var type = typeof(DeliveryDockAdapter);
+            foreach (var name in new[] { "ReturnedToStart", "ClearDock" })
+            {
+                type.GetMethod(name, flags).Invoke(adapter, null);
+                foreach (var field in new[] { "approaching", "positioned" })
+                    Assert.AreEqual(name == "ReturnedToStart", type.GetField(field, flags).GetValue(adapter));
+            }
+        }
+
+        [Test]
         public void DockTargets()
         {
             var trips = JsonUtility.FromJson<NavTripsData>(Resources.Load<TextAsset>("Nav/cargo_trips.authored").text);

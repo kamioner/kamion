@@ -360,6 +360,7 @@ namespace Game.Gameplay
         {
             if (!active || !tries.CanRetry) return false;
             if (!PlaceAtReverseStart()) { Note(DockTexts.Taken); return false; }
+            dock.ReturnedToStart();
             tries.Returned();
             result = null;
             Note(DockTexts.Returned);

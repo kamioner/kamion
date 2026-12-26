@@ -267,6 +267,10 @@ namespace Game.Gameplay
             return ((int)Math.Round(angle * 6 / Math.PI) + 23) % 12 + 1;
         }
 
+        // A successful retry is proof of arrival even after loading without a GPS arrival event.
+        // On the return course the surveyed start lies outside the close manoeuvre range.
+        internal void ReturnedToStart() => approaching = positioned = true;
+
         void ClearDock()
         {
             approaching = positioned = false;
