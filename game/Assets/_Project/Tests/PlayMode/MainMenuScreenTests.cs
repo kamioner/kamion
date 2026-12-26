@@ -160,7 +160,9 @@ namespace Game.Tests
             var settings = Object.FindAnyObjectByType<PcSettingsPanel>();
             Assert.IsNotNull(settings);
             Assert.AreEqual(Visibility.Hidden, Root().Q("rail").resolvedStyle.visibility);
+            Assert.AreSame(boot, PcSettingsPanel.OpenControlSettings?.Target);
             settings.Cancel();
+            Assert.IsNull(PcSettingsPanel.OpenControlSettings, "The closed settings must release Boot.");
             yield return null; yield return null; yield return null;
             Assert.AreEqual("action-settings", Focused(Root()).name);
             Assert.IsNotNull(boot.OpenCreatorMenu());

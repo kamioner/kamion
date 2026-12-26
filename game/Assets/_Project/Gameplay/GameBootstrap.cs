@@ -342,9 +342,21 @@ namespace Game.Gameplay
             if (m_PcSettings != null) return;
             // Create builds the last tab immediately, including its wheel settings button.
             Game.UI.Settings.PcSettingsPanel.OpenControlSettings = OpenControlSettings;
-            m_PcSettings = Game.UI.Settings.PcSettingsPanel.Create(null, () => { if (m_Menu != null) m_Menu.RefreshNow(); });
+            m_PcSettings = Game.UI.Settings.PcSettingsPanel.Create(null, () =>
+            {
+                ReleaseSettings();
+                if (m_Menu != null) m_Menu.RefreshNow();
+            });
             m_PcSettings.transform.SetParent(transform, false);
         }
+
+        void ReleaseSettings()
+        {
+            if (ReferenceEquals(Game.UI.Settings.PcSettingsPanel.OpenControlSettings?.Target, this))
+                Game.UI.Settings.PcSettingsPanel.OpenControlSettings = null;
+        }
+
+        void OnDestroy() => ReleaseSettings();
 
         /// <summary>"Informacje": attributions and licence texts (Resources/About/attributions.txt; LICENSES-AUDIT-S20 R-P0-1).</summary>
         void OpenAbout()
