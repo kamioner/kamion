@@ -9866,3 +9866,23 @@ Audyt przed sprzątaniem. 11 kafli exit=0, 0 scalonych. Bez przenosin.
 Następny krok: Get-CimInstance Win32_Process -Filter "Name='Unity.exe'" | Select-Object ProcessId
 Runda 93 zakończona. 77 testów GIS OK. 0 B zwolnionych, PID 8468 nadal używa projektu odbioru. Raport artifacts/codex-podlasie-produkty93-s25/WYNIKI.md.
 Po scaleniu: pwsh -File artifacts/codex-podlasie-produkty93-s25/audit.ps1 recheck
+
+## codex-podlasie-produkty95-s25 — audyt
+11 kafli exit=0, wszystkie niescalone względem 19fefcff60739293d8a2a566c121fb6435037c3f. Bez archiwizacji. Następnie sprawdź sesje i cache poleceniem `Get-CimInstance Win32_Process`.
+
+Runda 95 — dwa nieaktywne Library zawierają wyłącznie .meta, Temp brak. codex-odbior-13-s25 aktywny (PID 16488). Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+Runda 95 zakończona. 77 testów GIS OK, ponownie 0 scalonych, odzyskano 0 B. Raport: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-produkty95-s25\WYNIKI.md. Po scaleniu: git branch --merged main --list 'tile-podlaskie-*-s25'
+
+### codex-podlasie-produkty96-s25 — audyt
+11 niescalonych kafli, dwa cache wyłącznie .meta, odbior-13 w użyciu. Dalej: pwsh -File artifacts/codex-podlasie-produkty96-s25/audit.ps1 recheck
+
+### codex-podlasie-produkty96-s25 — wynik
+0 B zwolnionych, 77 testów OK, raport artifacts/codex-podlasie-produkty96-s25/WYNIKI.md. Po scaleniu: pwsh -File artifacts/codex-podlasie-produkty96-s25/audit.ps1 ponownie
+
+### codex-podlasie-produkty98-s25
+11 kafli exit=0, 0 scalonych. Dwa worktree z cache na D.
+Następny krok — Get-CimInstance Win32_Process | Where-Object Name -Match 'Unity|Codex' | Select-Object Name,ProcessId,CreationDate
+
+Runda 98 zakończona. 0 GB odzyskanych, tylko .meta lub aktywne Unity. Raport w artifacts/codex-podlasie-produkty98-s25/WYNIKI.md.
+Po scaleniu — pwsh -File artifacts/codex-podlasie-produkty98-s25/audit.ps1 recheck
