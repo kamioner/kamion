@@ -226,7 +226,9 @@ namespace Game.UI.Driving
             d.MirrorSize = prefs.MirrorSize; d.MirrorDrop = prefs.MirrorDrop; d.MirrorInset = prefs.MirrorInset;
             d.MirrorWide = prefs.MirrorWide && m_Ctx.LeftWideMirrorTexture != null && m_Ctx.RightWideMirrorTexture != null
                 && m_Ctx.LeftWideMirrorTexture() != null && m_Ctx.RightWideMirrorTexture() != null;
-            d.ReverseView = m_Ctx.ReverseCameraTexture != null && m_Ctx.ReverseCameraTexture() != null;
+            var truck = m_Ctx.Vehicle;
+            d.ReverseView = truck != null && truck.Initialized && truck.Input.Selector == Game.Vehicle.Physics.GearSelector.Reverse;
+            d.PinnedCamera = !d.ReverseView && m_Ctx.ReverseCameraTexture != null && m_Ctx.ReverseCameraTexture() != null;
             d.DevToggle = m_Vis.DevToggle;
             d.DevPanelOpen = m_DevOpen;
             d.Telemetry = TelemetryVisible;
