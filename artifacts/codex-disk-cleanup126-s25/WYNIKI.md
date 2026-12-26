@@ -168,3 +168,9 @@ Wolne przed pomiarem w bajtach — C 37081309184, D 18002952192, E 48080949248. 
 | 0.006883 | C:\kamion-wt\codex-integ-gra-s25\game\Library |
 | 0.006883 | C:\kamion-wt\codex-kafle-ogon-s25\artifacts\q\game\Library |
 | 0.006883 | C:\kamion-wt\codex-ktl-profile-drog-s25\artifacts\iso\game\Library |
+
+## Selekcja i porządki
+
+Usunięto 0 worktree i 0 gałęzi. Jedyny scalony z potwierdzonym zakończeniem codex-integ-gra-s25 jest na merge-skip i ma nieśledzone .meta. Fala s26 jest chroniona. Prune w trybie próbnym bez wskazań. Poza rejestrem pozostają tile-bialystok-dojlidy-gorne-s25 (ochrona) i codex-game-triage126-s25 (exit=0, niescalony). Sprawdzono queue, research-pending, /tmp/p, merge-skip i dokument lidera. /tmp/p2 nie znaleziono.
+
+Library, Temp, obj i __pycache__ bez kwalifikujących się katalogów poza ochroną. Automatyczna kontrola odrzuciła komendę usunięcia dwóch .pytest_cache w codex-podlasie-produkty93-s25 i 94-s25 na E (po 7158 B) z powodu polityki wykonania. Pozostawiono oba. Cache uv poza repo w profilu użytkownika, więc nie uruchomiono prune. W skanowanych katalogach brak cli-try*.log powyżej 50 MB. Bez zmian gry, Unity, visual-qa i testów GIS.
