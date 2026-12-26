@@ -6,28 +6,37 @@ namespace Game.Gameplay
     /// <summary>Steering advice only. All positions below are in the frame of the unloading rectangle.</summary>
     public sealed class ReverseCoach
     {
-        public enum Cue { None, Left, Right, Straight, Straighten, Entering, Unfold, PullAhead, Resume, Stop }
+        public enum Cue { None, Left, Right, Straight, Straighten, Entering, Unfold, PullAhead, Resume, Stop, Check }
 
         const double Deg = Math.PI / 180;
         readonly ReversePath turn = new ReversePath(4.5, 0.1);
         readonly ReversePath preview = new ReversePath(12, 0.1);
         Cue current;
-        double held, regain;
+        double held, regain, stalled;
+        bool rolling;
 
         public bool Pulling => current == Cue.Unfold || current == Cue.PullAhead || current == Cue.Resume;
 
         public void Reset()
         {
             current = Cue.None;
-            held = regain = 0;
+            held = regain = stalled = 0;
+            rolling = false;
         }
 
         // WORKING_VALUE: don't chatter around the steering threshold. A stop, fold or loss of
         // the reference takes priority over the minimum reading time.
         public Cue Tick(in ReversePath.Rig rig, double centreAhead, in F dock, in F box,
-            double bend, double wheel, double speed, bool reverse, double dt)
+            double bend, double wheel, double speed, bool reverse, double dt, bool accelerating = false)
         {
             var next = Decide(rig, centreAhead, dock, box, bend, wheel, speed, reverse);
+            // A wheel caught on a kerb can rock back and forth while every projected
+            // pose still looks clear. Ignore take-off, braking and deliberate stops.
+            if (!reverse) rolling = false;
+            else if (speed < -0.4) rolling = true;
+            stalled = rolling && accelerating && speed > -0.25 && Steering(next) ? stalled + dt : 0;
+            if (Steering(next) && (stalled >= 1.5 || current == Cue.Check && speed > -0.25))
+                next = Cue.Check;
             // Drop untrustworthy guidance immediately, but don't flash a turn on
             // every crossing of the speed or lateral limit.
             if (next == Cue.None) regain = 0.3;
@@ -114,6 +123,9 @@ namespace Game.Gameplay
             // First point the reversing trailer towards the track, then match the tangent.
             // A positive lateral error requires a positive yaw, hence a smaller bend.
             double desired = target + 2.3 * (heading - Math.Atan(error / 8));
+            // At the Wiadukt gate chasing the lateral error immediately swings the cab
+            // into the fence. Ease into the measured bend before correcting across it.
+            if (curved && az > 47) desired = Math.Max(desired, -28 * Deg);
             double limit = (curved ? 43 : 32) * Deg;
             double residual = pose.Bend - Math.Clamp(desired, -limit, limit);
             if (residual > (current == Cue.Right ? 1 : 7) * Deg) return Cue.Right;

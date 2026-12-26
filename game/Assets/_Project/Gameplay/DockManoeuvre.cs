@@ -256,7 +256,8 @@ namespace Game.Gameplay
                 double bend = Math.IEEERemainder(Math.Atan2(forward.x, forward.z) - box.Yaw, 2 * Math.PI);
                 double wheel = truck.Model.Steering.Angle;
                 if (camera) DrawPath(trailer, box, inPlace, wheel, bend);
-                if (advising) cue = coach.Tick(rig, centreAhead, place, box, bend, wheel, speed, reverse, Time.deltaTime);
+                if (advising) cue = coach.Tick(rig, centreAhead, place, box, bend, wheel, speed, reverse,
+                    Time.deltaTime, truck.Input.Throttle > 0.2 && truck.Input.Brake < 0.05);
             }
             if (!advising) coach.Reset();
             if (camera && level == DockAssistLevel.Detailed && reading.Now == DockReading.State.Approach)
@@ -280,6 +281,7 @@ namespace Game.Gameplay
             Cue.Unfold => "Za mocno się łamie, podjedź do przodu",
             Cue.PullAhead => "Podjedź prosto do przodu",
             Cue.Resume => "Teraz włącz wsteczny",
+            Cue.Check => "Stój. Sprawdź przejazd.",
             _ => null
         };
 

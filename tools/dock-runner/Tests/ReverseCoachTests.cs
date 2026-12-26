@@ -73,6 +73,21 @@ namespace DockRunner.Tests
         }
 
         [Fact]
+        public void StopPushingAfterGettingStuckButAllowTakeOffAndPlannedStops()
+        {
+            Cue Stopped(bool gas) => instructor.Tick(Rig, Centre, Dock, new F(1, 16, 0, 2.55, 13.6),
+                0, 0, 0, true, 0.05, gas);
+            for (int i = 0; i < 50; i++) Assert.Equal(Cue.Right, Stopped(true));
+            Assert.Equal(Cue.Right, Read(1, 16));
+            for (int i = 0; i < 50; i++) Assert.Equal(Cue.Right, Stopped(false));
+            for (int i = 0; i < 32; i++) Stopped(true);
+            Assert.Equal(Cue.Check, Stopped(false));
+            Assert.Equal(Cue.Right, Read(1, 16));
+            instructor.Reset();
+            for (int i = 0; i < 50; i++) Assert.Equal(Cue.Right, Stopped(true));
+        }
+
+        [Fact]
         public void NoDrivingAllocations()
         {
             var start = new F(776192.8, 589607.0, 153 * Deg, 2.55, 13.6);
