@@ -9906,3 +9906,6 @@ Po sesji sprawdzić cache ponownie. Po scaleniu: pwsh -File artifacts/codex-podl
 
 ### codex-podlasie-produkty104-s25 — audyt
 11 zakończonych kafli, wszystkie niescalone. Ponowna kontrola: pwsh -File artifacts/codex-podlasie-produkty104-s25/audit.ps1 after
+
+### codex-podlasie-produkty104-s25 — wynik
+0 B, tylko .meta lub aktywna sesja odbioru. Raport artifacts/codex-podlasie-produkty104-s25/WYNIKI.md. Po scaleniu uruchom pwsh -File C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-produkty104-s25\audit.ps1 recheck
