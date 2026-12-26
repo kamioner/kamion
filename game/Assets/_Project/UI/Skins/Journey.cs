@@ -17,6 +17,7 @@ namespace Game.UI.Skins
 
         public Journey(NavigationService source, Transform host)
         {
+            _ = Station.TimeText(0);
             nav = source;
             cab = nav.truck ? nav.truck.GetComponentInParent<CabScreens>() :
                 Object.FindAnyObjectByType<CabScreens>();

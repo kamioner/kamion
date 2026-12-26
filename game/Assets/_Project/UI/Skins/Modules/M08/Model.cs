@@ -29,7 +29,7 @@ namespace Game.UI.Skins.M08
                 if (text == null || last != value)
                 {
                     last = value;
-                    text = unit == null ? $"{value / 60:00}:{value % 60:00}" : value + unit;
+                    text = unit == null ? Station.TimeText(value) : value + unit;
                 }
                 return text;
             }
