@@ -60,7 +60,23 @@ namespace Game.UI.Skins
         public bool NextRegular, WayBack;
 
         public string Heading => JustPaid ? "Kurs zakończony" : "Ostatni kurs";
-        public string Amount => "+" + Money(Payment);
+        // The ledger payment already includes any memory bonus. Older receipts can lack a fuel entry.
+        public decimal? Profit => Payment - FuelCost;
+        public string AmountLabel => !Profit.HasValue ? "Zapłata za kurs" : Profit < 0 ? "Strata" : "Zysk";
+        public string Amount
+        {
+            get
+            {
+                decimal value = decimal.Round(Profit ?? Payment, 2, MidpointRounding.AwayFromZero);
+                return (value > 0 ? "+" : value < 0 ? "−" : "") + Money(Math.Abs(value));
+            }
+        }
+
+        public string Breakdown => !FuelCost.HasValue ? "" :
+            ReceiptMoney.Amount(Payment) + " za kurs\n" + ReceiptMoney.Amount(FuelCost.Value) +
+            (Whole ? " za paliwo" : " za paliwo od wczytania gry");
+
+        public string DockLine => JustPaid && !string.IsNullOrWhiteSpace(DockResult) ? DockResult : null;
 
         public IReadOnlyList<(string Name, string Value)> Lines
         {
@@ -69,18 +85,12 @@ namespace Game.UI.Skins
                 var lines = new List<(string, string)>();
                 if (MemoryBonus > 0) lines.Add(("W tym premia za kurs z pamięci", Money(MemoryBonus.Value)));
                 else if (MemoryBonus == 0) lines.Add(("Kurs z pamięci", "GPS włączony · bez premii"));
-                if (!string.IsNullOrWhiteSpace(Freight)) lines.Add(("Dostarczono", Freight));
-                if (FuelCost.HasValue)
-                {
-                    string litres = FuelLitres.HasValue ? FuelLitres.Value.ToString("0.0", Polish) + " l, " : "";
-                    lines.Add((Whole ? "Paliwo" : "Paliwo od wczytania gry", litres + "-" + Money(FuelCost.Value)));
-                    lines.Add(("Zysk", Money(Payment - FuelCost.Value)));
-                }
+                if (FuelCost.HasValue && FuelLitres.HasValue)
+                    lines.Add((Whole ? "Paliwo" : "Paliwo od wczytania gry", FuelLitres.Value.ToString("0.0", Polish) + " l"));
                 if (Km.HasValue && Km.Value >= 0.05)
                     lines.Add((Whole ? "Droga" : "Droga od wczytania gry", Km.Value.ToString("0.0", Polish) + " km"));
                 if (Seconds.HasValue && Seconds.Value >= 1)
                     lines.Add((Whole ? "Czas" : "Czas od wczytania gry", Duration(Seconds.Value)));
-                if (JustPaid && !string.IsNullOrWhiteSpace(DockResult)) lines.Add(("Cofanie", DockResult));
                 return lines;
             }
         }
@@ -107,7 +117,7 @@ namespace Game.UI.Skins
         }
 
         public bool HasNext => !string.IsNullOrWhiteSpace(NextTitle) && NextPay.HasValue;
-        public string NextLine => HasNext ? NextTitle + ", " + Money(NextPay.Value) : "";
+        public string NextLine => HasNext ? NextTitle + " · " + ReceiptMoney.Amount(NextPay.Value) + " za kurs" : "";
 
         public string NextNote
         {

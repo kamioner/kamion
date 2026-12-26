@@ -195,31 +195,34 @@ namespace LoopRunner.Tests
             card.MemoryBonus = 30m;
             card.NextLastPayment = 251m;
             card.NextBonus = 30m;
-            Assert.Equal("+276,00 zł", card.Amount);
+            Assert.Equal("+248,70 zł", card.Amount);
+            Assert.Equal("276 zł za kurs\n27,30 zł za paliwo", card.Breakdown);
             Assert.Contains(("W tym premia za kurs z pamięci", "30,00 zł"), card.Lines);
-            Assert.Contains(("Zysk", "248,70 zł"), card.Lines);
             Assert.Contains("zapłaciliśmy 251 zł", card.NextNote);
             Assert.Contains("stracisz tylko premię", card.NextNote);
             card.MemoryBonus = 0;
             card.Payment = 246m;
             Assert.Contains(("Kurs z pamięci", "GPS włączony · bez premii"), card.Lines);
-            Assert.Contains(("Zysk", "218,70 zł"), card.Lines);
+            Assert.Equal("+218,70 zł", card.Amount);
         }
 
         [Fact]
         public void CardShowsTheWholeCourse()
         {
             var card = Card();
-            Assert.Equal("+246,00 zł", card.Amount);
+            Assert.Equal("+218,70 zł", card.Amount);
+            Assert.Equal("Zysk", card.AmountLabel);
+            Assert.Equal("246 zł za kurs\n27,30 zł za paliwo", card.Breakdown);
+            Assert.Equal("24 t ładunku", card.Freight);
             Assert.Equal(new[]
             {
-                "Dostarczono: 24 t ładunku", "Paliwo: 4,2 l, -27,30 zł", "Zysk: 218,70 zł", "Droga: 10,1 km", "Czas: 18 min"
+                "Paliwo: 4,2 l", "Droga: 10,1 km", "Czas: 18 min"
             }, card.Lines.Select(line => line.Name + ": " + line.Value));
             Assert.Equal("Moja firma   ·   Saldo 218,70 zł", card.CompanyLine);
             Assert.Equal("Zapisano", card.SaveLine);
             Assert.Equal("Składnica Podwiadukt: 1 z 3 dostaw. Jeszcze 2 i dostaniesz zlecenie: " +
                 "pełny zestaw opakowań → magazyn przy węźle Wiadukt za 295,00 zł.", card.Goal);
-            Assert.Equal("Palety → zakład przy DW678, 251,00 zł", card.NextLine);
+            Assert.Equal("Palety → zakład przy DW678 · 251 zł za kurs", card.NextLine);
             Assert.Equal("Klient: Skrzyniarnia Zagajna. Składa skrzynie i naprawia palety. " +
                 "Załadunek 15 m dalej. Wracasz drogą, którą już znasz.", card.NextNote);
         }
@@ -231,19 +234,36 @@ namespace LoopRunner.Tests
             foreach (string result in new[] { "12 cm od osi, kąt 1°.", "Naczepę ustawił placowy." })
             {
                 card.DockResult = result;
-                Assert.Contains(("Cofanie", result), card.Lines);
-                Assert.Equal("+246,00 zł", card.Amount);
-                Assert.Contains(("Zysk", "218,70 zł"), card.Lines);
+                Assert.Equal(result, card.DockLine);
+                Assert.Equal("+218,70 zł", card.Amount);
+                Assert.DoesNotContain(card.Lines, line => line.Name == "Cofanie");
             }
             card.JustPaid = false;
             Assert.NotEqual("Zapisano", card.SaveLine);
-            Assert.DoesNotContain(card.Lines, line => line.Name == "Cofanie");
+            Assert.Null(card.DockLine);
+        }
+
+        [Fact]
+        public void NetAmountIsIndependentOfTheCompanyBalanceAndCanBeNegative()
+        {
+            var card = new PayoutCard { Payment = 120m, FuelCost = 34.45m, Balance = 2085.55m };
+            Assert.Equal("+85,55 zł", card.Amount);
+            Assert.Equal("120 zł za kurs\n34,45 zł za paliwo", card.Breakdown);
+            card.FuelCost = 120m;
+            Assert.Equal("0,00 zł", card.Amount);
+            card.FuelCost = 121.10m;
+            Assert.Equal("−1,10 zł", card.Amount);
+            Assert.Equal("Strata", card.AmountLabel);
         }
 
         [Fact]
         public void UnknownValuesAreLeftOut()
         {
             var card = new PayoutCard { Payment = 120m };
+            Assert.Null(card.Profit);
+            Assert.Equal("Zapłata za kurs", card.AmountLabel);
+            Assert.Equal("+120,00 zł", card.Amount);
+            Assert.Empty(card.Breakdown);
             Assert.Empty(card.Lines);
             Assert.Equal("", card.Goal);
             Assert.False(card.HasNext);
@@ -252,6 +272,7 @@ namespace LoopRunner.Tests
             Assert.NotEqual("Zapisano", card.SaveLine);
             card = Card();
             card.Whole = false;
+            Assert.Equal("246 zł za kurs\n27,30 zł za paliwo od wczytania gry", card.Breakdown);
             Assert.Contains(card.Lines, line => line.Name == "Paliwo od wczytania gry");
         }
 

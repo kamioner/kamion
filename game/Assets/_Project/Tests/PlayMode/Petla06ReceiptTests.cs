@@ -20,7 +20,6 @@ namespace Game.Tests
             var original = SkinCatalog.Current.Info.id;
             try
             {
-                SkinCatalog.Select("dysp", false);
                 using var view = new PayoutView(() => { }, () => { }, () => { });
                 // PanelSettings uses a 1920 x 1080 reference frame at both resolutions.
                 view.Root.style.width = 1920;
@@ -30,20 +29,31 @@ namespace Game.Tests
                     JustPaid = true, Payment = 246m, Company = "Moja firma", Balance = 214.15m, Saved = true,
                     Course = "Opakowania zwrotne · zakład przy DW678 → magazyn przy węźle Wiadukt",
                     Freight = "24 t ładunku", FuelLitres = 4.9m, FuelCost = 31.85m, Km = 10.2, Seconds = 1980,
+                    DockResult = "Naczepę ustawił placowy.",
                     Client = "Składnica Podwiadukt", ClientPaid = 1, ClientNeeded = 3,
                     ClientOffer = "Pełny zestaw opakowań → magazyn przy węźle Wiadukt", ClientOfferPay = 295m,
                     NextTitle = "Palety → zakład przy DW678", NextPay = 251m, NextMetres = 20, WayBack = true,
                     NextClient = "Skrzyniarnia Zagajna", NextAbout = "Składa skrzynie i naprawia palety. Rampa od zachodu."
                 });
-                yield return null;
-                yield return null;
-                var sheet = view.Root.Q("payout").layout;
-                var details = view.Root.Q("lines").worldBound;
-                foreach (string key in new[] { "profit", "company", "next", "take" })
-                    Assert.LessOrEqual(view.Root.Q(key).worldBound.yMax, details.yMin, key);
-                Assert.Greater(sheet.height, 0);
-                Assert.GreaterOrEqual(sheet.yMin, 0);
-                Assert.LessOrEqual(sheet.yMax * 720 / 1080, 660, "Horn and parking brake start in the bottom 60 px");
+                foreach (string skin in new[] { "dysp", "list" })
+                {
+                    SkinCatalog.Select(skin, false);
+                    yield return null;
+                    yield return null;
+                    var sheet = view.Root.Q("payout").layout;
+                    var details = view.Root.Q("lines").worldBound;
+                    var profit = view.Root.Q<Label>("profit");
+                    Assert.AreEqual("+214,15 zł", profit.text);
+                    Assert.Greater(profit.resolvedStyle.fontSize, view.Root.Q("next-title").resolvedStyle.fontSize);
+                    Assert.LessOrEqual(profit.worldBound.xMax, view.Root.Q("breakdown").worldBound.xMin);
+                    Assert.AreEqual("Cofanie  ·  Naczepę ustawił placowy.", view.Root.Q<Label>("dock").text);
+                    Assert.LessOrEqual(view.Root.Q("dock").worldBound.yMax, view.Root.Q("next").worldBound.yMin);
+                    foreach (string key in new[] { "profit", "company", "next", "take" })
+                        Assert.LessOrEqual(view.Root.Q(key).worldBound.yMax, details.yMin, key);
+                    Assert.Greater(sheet.height, 0);
+                    Assert.GreaterOrEqual(sheet.yMin, 0);
+                    Assert.LessOrEqual(sheet.yMax * 720 / 1080, 660, "Keep the bottom 60 px for driving controls");
+                }
             }
             finally { SkinCatalog.Select(original, false); }
         }
