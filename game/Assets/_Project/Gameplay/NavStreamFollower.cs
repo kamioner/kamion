@@ -889,7 +889,9 @@ namespace Game.Gameplay
             Vector2 oldToNew = from >= 0
                 ? new Vector2((float)(g.Tiles[from].anchorX - tt.anchorX), (float)(g.Tiles[from].anchorY - tt.anchorY))
                 : Vector2.zero;
-            if (!nav.SwitchRegion(tt.id, frame, oldToNew)) return false;
+            bool drawn = from >= 0 && m_Drawn != null && m_Drawn.Length == g.Count &&
+                m_Drawn[to] && nav.Map != null && MapOf(tt.id) != null;
+            if (!nav.SwitchRegion(tt.id, frame, oldToNew, drawn)) return false;
             SwitchCount++;
             if (screens != null)
             {
@@ -897,7 +899,9 @@ namespace Game.Gameplay
                 screens.regionId = tt.id;
                 screens.NavLayout.Map = MapOf(tt.id);
             }
-            m_Drawn = null;   // rebuild the neighbour set in the new frame
+            // UpdateNeighbours still detects loads and evictions in this same frame.
+            if (drawn) { m_Drawn[from] = true; m_Drawn[to] = false; }
+            else m_Drawn = null;
             return true;
         }
 

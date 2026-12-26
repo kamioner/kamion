@@ -144,7 +144,7 @@ namespace Game.UI.CabDisplays
             var g = Live.Guidance;
             var path = Live.Path;
             EnsureLiveStatic(d, s.Night);
-            d.DrawUnderlay(MapMatrix(), m_Zoom * d.Scale);
+            d.DrawUnderlay(Live.UnderlayMatrix(MapMatrix()), m_Zoom * d.Scale);
             var xf = Game.UI.Navigation.MapXf.Make(new Vector2(m_E, m_N), s.HeadingDeg, m_Zoom, ArrowX, ArrowY);
             bool route = g.HasRoute;
             if (route)

@@ -748,7 +748,7 @@ namespace Game.UI.Navigation
             float W = m_DesignSize.x, H = m_DesignSize.y;
             var xf = Xf();
             d.Begin();
-            if (m_Under != null) d.DrawUnderlay(xf.Matrix(), m_Zoom * d.Scale);
+            if (m_Under != null) d.DrawUnderlay(m_Nav.UnderlayMatrix(xf.Matrix()), m_Zoom * d.Scale);
             Labels(d, xf, night, pal, W, H);
             var path = m_Nav.Path;
             if (path != null && path.HasRoute)

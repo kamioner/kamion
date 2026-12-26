@@ -43,6 +43,17 @@ namespace Game.UI.Navigation
         readonly System.Collections.Generic.List<NavMapData> m_Drawn = new System.Collections.Generic.List<NavMapData>();
         NavMapData[] m_Neighbours = System.Array.Empty<NavMapData>();
         Mesh m_StaticDay, m_StaticNight;
+        // The resident tiles share one road mesh. Its coordinate frame may differ
+        // from the live GPS frame after crossing into an already drawn neighbour.
+        NavMapData m_StaticBase;
+        Vector2 m_StaticOffset;
+
+        public Matrix4x4 UnderlayMatrix(Matrix4x4 view)
+        {
+            view.m03 += view.m00 * m_StaticOffset.x + view.m01 * m_StaticOffset.y;
+            view.m13 += view.m10 * m_StaticOffset.x + view.m11 * m_StaticOffset.y;
+            return view;
+        }
         float m_StreetT;
         ushort m_Street;
         NoReturnWarning m_NoReturn;
@@ -126,10 +137,10 @@ namespace Game.UI.Navigation
         public bool ShowNoReturnWarning => HasPosition && !HasDrivingDestination && m_NoReturn.Visible(Time.unscaledTime);
         public bool Ready => m_Graph != null && m_Map != null;
         public bool Night => NightSource != null && NightSource();
-        /// <summary>ADR 0300: bumped whenever the static map changes (tile switch, neighbour set); map views re-fetch
+        /// <summary>ADR 0300: bumped whenever the static mesh changes (different resident tiles); map views re-fetch
         /// <see cref="StaticMap"/> when it differs from the version they baked.</summary>
         public int MapVersion { get; private set; }
-        /// <summary>Neighbour maps drawn around the current region (already in its frame).</summary>
+        /// <summary>Number of neighbours included in the resident map.</summary>
         public int NeighbourCount => m_Neighbours.Length;
 
         public bool HasPin { get; private set; }
@@ -207,7 +218,7 @@ namespace Game.UI.Navigation
             if (m == null)
             {
                 m_Drawn.Clear();
-                m_Drawn.Add(m_Map);
+                m_Drawn.Add(m_StaticBase ?? m_Map);
                 m_Drawn.AddRange(m_Neighbours);
                 m = NavLayout.BuildStatic(m_Drawn, night ? DisplayPalette.NavNight : DisplayPalette.NavDay, 1.6f);
             }
@@ -221,7 +232,7 @@ namespace Game.UI.Navigation
         /// of the new tile: <paramref name="oldToNew"/> = old region origin - new region origin (EPSG:2180 metres) moves
         /// the pin into the new frame. False (nothing changed) when the tile has no routing graph. Allocates (tile event).
         /// </summary>
-        public bool SwitchRegion(string newRegionId, Transform frame, Vector2 oldToNew)
+        public bool SwitchRegion(string newRegionId, Transform frame, Vector2 oldToNew, bool alreadyDrawn = false)
         {
             var g = RouteGraph.Load(newRegionId);
             if (g == null) return false;
@@ -233,6 +244,16 @@ namespace Game.UI.Navigation
             m_Work.Cancel();
             m_Graph = g;
             m_StreetT = 0f;
+            if (alreadyDrawn)
+            {
+                m_StaticBase ??= m_Map;
+                m_StaticOffset += oldToNew;
+            }
+            else
+            {
+                m_Neighbours = System.Array.Empty<NavMapData>();
+                InvalidateStatic();
+            }
             m_Map = NavMapData.Load(newRegionId);
             m_Planner = new RoutePlanner(g);
             m_Path = RoutePath.For(g);
@@ -243,8 +264,6 @@ namespace Game.UI.Navigation
             m_RestoreAt = -1f;
             regionId = newRegionId;
             regionFrame = frame;
-            m_Neighbours = System.Array.Empty<NavMapData>();
-            InvalidateStatic();
             Sample(0f);
             // ZC02-C: the no-return warning must not repeat when the tile changes inside the zone -
             // re-evaluate the state against the edge snapped in the new tile instead of resetting it.
@@ -292,6 +311,8 @@ namespace Game.UI.Navigation
 
         void InvalidateStatic()
         {
+            m_StaticBase = null;
+            m_StaticOffset = Vector2.zero;
             DestroyMesh(ref m_StaticDay); DestroyMesh(ref m_StaticNight);
             MapVersion++;
         }

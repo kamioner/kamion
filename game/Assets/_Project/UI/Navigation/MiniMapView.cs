@@ -266,7 +266,7 @@ namespace Game.UI.Navigation
             var xf = MapXf.Make(m_Nav.Position, m_Nav.HeadingDeg, m_Zoom, ax, ay);
 
             d.Begin();
-            if (m_Under != null) d.DrawUnderlay(xf.Matrix(), m_Zoom * d.Scale);
+            if (m_Under != null) d.DrawUnderlay(m_Nav.UnderlayMatrix(xf.Matrix()), m_Zoom * d.Scale);
             if (m_Nav.ReverseStart is Vector2 start)
             {
                 // WORKING_VALUE: last 25 m show the desired heading, not a path across the yard.
