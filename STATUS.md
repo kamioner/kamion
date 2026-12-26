@@ -9893,3 +9893,7 @@ codex-podlasie-produkty99-s25 — powtórny audyt 0/11 scalonych, cache aktywny 
 ### codex-podlasie-produkty100-s25 — audyt
 11/11 exit=0, 0 scalonych. Bez transferu i usuwania.
 Dalej sprawdzić cache SSD i ponowić audyt: pwsh -File artifacts/codex-podlasie-produkty100-s25/audit.ps1 after
+
+### codex-podlasie-produkty100-s25 — wynik
+0 B odzyskanych. Na D tylko .meta lub czynny odbiór PID 16488. Raport artifacts/codex-podlasie-produkty100-s25/WYNIKI.md w obu katalogach dowodów.
+Po sesji sprawdzić cache ponownie. Po scaleniu: pwsh -File artifacts/codex-podlasie-produkty100-s25/audit.ps1 recheck

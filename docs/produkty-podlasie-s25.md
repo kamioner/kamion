@@ -313,3 +313,5 @@ Przed importem z junctionu na F sprawdź, czy projekt odbiorowy jest wolny. Por�
 Przy ponownym odbiorze sprawdź nazwę gałęzi w rejestrze Git. Katalog worktree może być ponownie użyty przez inną gałąź. W raporcie rundy 95 kolumna tile w recheck.csv wskazuje gałąź, a path służy wyłącznie do odnalezienia źródła. Do importu dobierz manifest według sha.
 
 Przed importem z magazynu na F sprawdź, czy SHA gałęzi nadal odpowiada polu commit manifestu. Gdy main zmienił się między pomiarami, porównaj również pola sha z obu CSV. Zmiana samego main nie potwierdza scalenia kafla.
+
+Po ponownym audycie porównaj recheck.csv z after.csv po parze (tile, sha). Jeśli zmieniło się sha, sprawdź exit=0 dla nowego zadania i scalenie nowej rewizji przed wyborem manifestu z junctionu. Gdy wszystkie wiersze mają ancestor=1, lista nowych dostaw do importu jest pusta.
