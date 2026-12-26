@@ -129,6 +129,13 @@ namespace Game.Tests
             Assert.IsTrue(settlement.CanConfirm("A", dock, box, 0));
             Assert.That(() => { settlement.CanConfirm("A", dock, box, 0); },
                 UnityEngine.TestTools.Constraints.Is.Not.AllocatingGCMemory());
+            int ready = 0;
+            GcAllocCounter.AssertZero(() =>
+            {
+                for (int frame = 0; frame < 256; frame++)
+                    if (settlement.CanConfirm("A", dock, box, 0)) ready++;
+            });
+            Assert.AreEqual(256, ready);
             Assert.AreEqual(DeliveryReceipt.Status.Pending, DeliveryReceipt.Find(ledger.Read(), id).State);
         }
 
