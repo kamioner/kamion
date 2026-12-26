@@ -80,6 +80,20 @@ namespace Game.Gameplay
                 : Payment.HasValue ? Status.Paid : Status.Pending;
         }
 
+        // A rolled-back return job can follow the paid checkpoint. Only bypass those
+        // abandoned rows when the restored delivery itself is already settled.
+        internal static DeliveryLedger.Delivery ForDock(DeliveryLedger.Snapshot snapshot, DeliveryFlow flow)
+        {
+            var entries = snapshot.Entries;
+            int index = entries.Count - 1;
+            if (flow?.Current == DeliveryFlow.Stage.Unloaded)
+                while (index >= 0 && entries[index].IsAbandoned) index--;
+            if (index < 0) return null;
+            var latest = entries[index];
+            if (flow == null) return latest;
+            return latest.Id == flow.DeliveryId && latest.DefinitionId == flow.DefinitionId ? latest : null;
+        }
+
         public static DeliveryReceipt Find(DeliveryLedger.Snapshot snapshot, Guid deliveryId)
         {
             if (snapshot == null) throw new ArgumentNullException(nameof(snapshot));

@@ -106,10 +106,8 @@ namespace Game.Gameplay
             profile = Active;
             if (profile == null) return;
             var snapshot = profile.ReadDeliveries();
-            var entries = snapshot.Deliveries;
-            if (entries.Count == 0) return;
-            var last = entries[entries.Count - 1];
-            if (flow != null && (last.Id != flow.DeliveryId || last.DefinitionId != flow.DefinitionId)) return;
+            var last = DeliveryReceipt.ForDock(snapshot, flow);
+            if (last == null) return;
             var receipt = DeliveryReceipt.Find(snapshot, last.Id);
             if (accepted == null || (receipt.State == DeliveryReceipt.Status.Paid && accepted.id != last.DefinitionId))
             {

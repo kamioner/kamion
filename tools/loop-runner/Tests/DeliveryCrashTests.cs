@@ -167,6 +167,24 @@ public sealed class DeliveryCrashTests : IDisposable
     }
 
     [Fact]
+    public void DockShowsRecoveredPaymentOnlyUntilTheNextLiveJob()
+    {
+        var id = Ledger.Accept("job", 0);
+        Save(id, 1);
+        Ledger.ConfirmUnload(id, 246m);
+        var next = Ledger.Accept("return", 0);
+        Ledger.Abandon(next);
+        Assert.Equal(Gate.Allowed, Session.Inspect(owner, out _, out var current, out _));
+        Assert.Equal(DeliveryFlow.Stage.Unloaded, current.Current);
+        var receipt = DeliveryReceipt.ForDock(Ledger.Read(), current);
+        Assert.Equal(id, receipt.Id);
+        Assert.Equal(246m, receipt.Payment);
+        Ledger.Accept("return", 0);
+        Assert.Null(DeliveryReceipt.ForDock(Ledger.Read(), current));
+        Assert.Equal(246m, Ledger.Read().Balance);
+    }
+
+    [Fact]
     public void EarlierBuildStoppedBetweenPaymentAndBackup()
     {
         var id = Ledger.Accept("job", 80);
