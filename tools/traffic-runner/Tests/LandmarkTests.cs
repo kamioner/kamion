@@ -130,12 +130,46 @@ namespace TrafficRunner.Tests
                 if (line != null && line != last)
                 {
                     Assert.True(gps.NextM > 310);
+                    if (count == 0) Assert.Equal("Zwolnij przed łukiem pod wiaduktem.", line);
+                    if (count == 1)
+                    {
+                        Assert.Equal(Maneuver.Roundabout, path.ManType[gps.Next]);
+                        Assert.Equal(2, gps.NextExit);
+                        Assert.InRange(gps.RemainingM - gps.NextM, 2676, 2682);
+                        Assert.Equal("Za ekranami wybierz 2. zjazd z ronda.", line);
+                    }
+                    if (count == 2)
+                    {
+                        Assert.Equal(Maneuver.SlightRight, path.ManType[gps.Next]);
+                        Assert.InRange(gps.RemainingM - gps.NextM, 952, 958);
+                        Assert.Equal("Za przystankiem jedź 1 km prosto.", line);
+                    }
                     Assert.InRange(gps.RemainingM - new[] { 3187, 3003, 2020 }[count++], 35, 166);
                 }
                 last = line;
             }
             Assert.Equal(3, count);
             Assert.Equal(7, seen);
+        }
+
+        [Fact]
+        public void ChangedExitOrEarlierTurnCancelsTheAdvice()
+        {
+            var hints = new ReturnLandmarks();
+            int seen = 0;
+            var gps = new NavGuidance { HasRoute = true, OnRoute = true, NextM = 424, NextExit = 1, RemainingM = 3103 };
+            string Barrier() => hints.Tick(gps, 775277, 587720, 15, false, 0.02f, ref seen);
+            Assert.Null(Barrier());
+            Assert.Equal(0, seen);
+            gps.NextExit = 2;
+            Assert.NotNull(Barrier());
+            gps.NextExit = 3;
+            Assert.Null(Barrier());
+            gps.RemainingM = 2120;
+            gps.NextExit = 0;
+            gps.NextM = 1050;
+            Assert.Null(hints.Tick(gps, 775540, 588640, 15, false, 0.02f, ref seen));
+            Assert.Equal(2, seen);
         }
 
         [Fact]

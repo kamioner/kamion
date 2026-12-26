@@ -64,7 +64,7 @@ namespace Game.Tests
             Assert.IsTrue(nav.LocalInstruction);
             Assert.IsFalse(nav.ShowTurn);
             nav.GuideVisible = false;
-            nav.DispatcherLine = "Łuk pod wiaduktem.";
+            nav.DispatcherLine = "Zwolnij przed łukiem pod wiaduktem.";
             Assert.IsFalse(nav.LocalInstruction);
             Assert.IsFalse(nav.ShowTurn);
             nav.DispatcherLine = null;
