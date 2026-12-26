@@ -123,10 +123,12 @@ namespace Game.Tests
                 yield return null; yield return null;
                 var root = screen.GetComponent<UIDocument>().rootVisualElement;
                 Assert.AreEqual("action-resume", Focused(root).name);
+                Assert.AreEqual(1f, root.Q("rail").resolvedStyle.backgroundColor.a);
                 Assert.AreEqual("Zostało 5,2 km", root.Q<Label>("remaining").text);
                 Send<NavigationSubmitEvent>(root.Q<Button>("action-keys"));
                 yield return null; yield return null;
                 var keys = root.Q("keys");
+                Assert.AreEqual(1f, keys.resolvedStyle.backgroundColor.a);
                 Assert.AreEqual(28, keys.childCount);
                 Assert.LessOrEqual(keys[27].worldBound.yMax, root.worldBound.yMax);
                 Assert.Less(root.Q("action-exit").worldBound.yMax, root.Q(className: "foot").worldBound.yMin);

@@ -1,3 +1,4 @@
+.mainmenu.paused { --panel: #f2f1e5; background-color: rgba(0, 0, 0, 0.26); }
 .mainmenu { flex-grow: 1; flex-direction: row; background-color: var(--row); color: var(--ink); font-size: 24px; }
 .mainmenu .rail { width: 580px; flex-shrink: 0; padding: 48px 44px 32px 44px; background-color: var(--panel); }
 .mainmenu .photo { flex-grow: 1; -unity-background-scale-mode: scale-and-crop; }
