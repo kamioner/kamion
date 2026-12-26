@@ -36,7 +36,8 @@ namespace Game.Gameplay
             public bool ParkingBrake, Drive, Reverse;
             /// <summary>Signed, forward positive.</summary>
             public float SpeedKmh;
-            public bool OnRoute;
+            public bool OnRoute, TurnAhead, VoiceBusy, HintsHidden;
+            public float GpsSpeedMs;
             /// <summary>The next manoeuvre needs a low speed / makes the trailer cut the corner.</summary>
             public bool SlowTurn, SharpTurn;
             public float TurnM;
@@ -95,7 +96,11 @@ namespace Game.Gameplay
         /// <summary>One frame of simulated time. No allocation.</summary>
         public Step Tick(in Observation o, float dt)
         {
-            Current = Next(o, dt);
+            var candidate = Next(o, dt);
+            Current = o.HintsHidden ? Step.None : VisibleStep(candidate, o.Dock != Dock.None, o.VoiceBusy,
+                o.OnRoute && (o.TurnAhead || o.SlowTurn || o.SharpTurn), o.TurnM, o.GpsSpeedMs);
+            // A suppressed instruction cannot count as a lesson on passing the turn.
+            if (Current == Step.SwingWide) m_WideShown = true;
             return Current;
         }
 
@@ -224,7 +229,6 @@ namespace Game.Gameplay
             // Too fast: the braking hint is about to come, two texts in a row would only flicker.
             if (!Has(Learnt.Brake) && !m_WideShown && o.SpeedKmh > FastKmh) return Step.None;
             if (Has(Learnt.Wide) || !o.SharpTurn || (!m_WideShown && metres > WideM)) return Step.None;
-            m_WideShown = true;
             return Step.SwingWide;
         }
 

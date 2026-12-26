@@ -171,15 +171,16 @@ namespace Game.Gameplay
                 SlowTurn = sharp || turn == Maneuver.Roundabout,
                 SharpTurn = sharp,
                 TurnM = gps.NextM,
+                TurnAhead = gps.Next >= 0,
+                GpsSpeedMs = nav.SpeedMs,
+                VoiceBusy = nav.VoiceBusy,
+                HintsHidden = HudPreferences.Current.HintsOff || nav.ShowingFinale || FullMapView.IsOpen || UiFocus.HasModal,
                 Dock = dock.Phase,
                 Tries = manoeuvre != null ? manoeuvre.Tries : null
             }, Time.deltaTime);
             Save();
             bool labels = ReadControls();
-            step = FirstCourseGuide.VisibleStep(step, dock.Phase != FirstCourseGuide.Dock.None, nav.VoiceBusy,
-                gps.HasRoute && gps.OnRoute && gps.Next >= 0, gps.NextM, nav.SpeedMs);
-            // Still record completion, but leave the payout and the following pickup line unobstructed.
-            Show(HudPreferences.Current.HintsOff || nav.ShowingFinale ? FirstCourseGuide.Step.None : step, labels);
+            Show(step, labels);
             if (!guide.Pending && step == FirstCourseGuide.Step.None) enabled = false;   // nothing more to teach
         }
 

@@ -28,6 +28,39 @@ namespace FirstCourseRunner.Tests
         static G Learning(G.Learnt done) => new G(G.Status.InProgress, done);
 
         [Theory]
+        [InlineData(true, false)]
+        [InlineData(false, true)]
+        public void HiddenSwingRemainsAvailableUntilShown(bool hidden, bool speaking)
+        {
+            var g = Learning(G.Learnt.All & ~G.Learnt.Wide);
+            foreach (float metres in new[] { 180f, 45f, 20f, 5f })
+            {
+                var o = Turn(18f, metres);
+                o.HintsHidden = hidden;
+                o.VoiceBusy = speaking;
+                Assert.Equal(S.None, g.Tick(o, 0.1f));
+            }
+            Assert.Equal(S.SwingWide, g.Tick(Turn(18f, 180f), 0.1f));
+            g.Tick(Turn(18f, 20f), 0.1f);
+            Assert.Equal(S.None, g.Tick(Turn(18f, 180f), 0.1f));
+        }
+
+        [Fact]
+        public void LateBrakingDoesNotTeachAnInvisibleWideTurn()
+        {
+            var g = Learning(G.Learnt.Release | G.Learnt.DriveOff | G.Learnt.Gps);
+            S Show(G.Observation o) => g.Tick(o, 0.1f);
+            Assert.Equal(S.BrakeEarly, Show(Turn(45, 100)));
+            for (int m = 99; m >= 0; m--)
+            {
+                var step = Show(Turn(Math.Max(20, 45 - (100 - m) * 0.33f), m));
+                Assert.NotEqual(S.SwingWide, step);
+            }
+            Show(Driving(20));
+            Assert.Equal(S.SwingWide, Show(Turn(20, 180)));
+        }
+
+        [Theory]
         [InlineData(S.SwingWide, false, false, 101, S.SwingWide)]
         [InlineData(S.SwingWide, false, false, 100, S.None)]
         [InlineData(S.BrakeEarly, false, true, 250, S.None)]
