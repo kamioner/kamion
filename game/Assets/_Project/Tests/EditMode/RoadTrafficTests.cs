@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Game.Core.Settings;
 using Game.Gameplay.Traffic;
+using Game.World;
 using Game.World.Streaming;
 using NUnit.Framework;
 using UnityEngine;
@@ -10,6 +11,66 @@ namespace Game.Tests.EditMode
     /// <summary>D103: the packed data gives traffic sections in Unity too (the behaviour is tested in tools/traffic-runner).</summary>
     public class RoadTrafficTests
     {
+        [Test]
+        public void ResidentCarSurvivesActivationOfAnotherTile()
+        {
+            const System.Reflection.BindingFlags Hidden = System.Reflection.BindingFlags.NonPublic |
+                System.Reflection.BindingFlags.Instance;
+            var host = new GameObject("traffic test");
+            var neighbour = new GameObject("neighbour");
+            var mesh = new Mesh { subMeshCount = 1 };
+            WorldInstanceSet Cars(string name)
+            {
+                var set = ScriptableObject.CreateInstance<WorldInstanceSet>();
+                set.materials = new Material[1];
+                set.prototypes = new[] { new WorldInstanceSet.Prototype
+                    { name = name, lods = new[] { mesh }, materialStart = new[] { 0 } } };
+                return set;
+            }
+            var a = Cars("car_alpha");
+            var b = Cars("car_beta");
+            try
+            {
+                var root = host.AddComponent<WorldRegionRoot>();
+                root.regionId = "start";
+                host.AddComponent<WorldInstances>().set = a;
+                var stream = host.AddComponent<WorldStreamer>();
+                stream.source = new BuildTileSource(_ => false);
+                stream.Init(new TileGraph(new TileGraphData
+                {
+                    schema = TileGraph.Schema,
+                    tiles = new[]
+                    {
+                        new TileData { id = "start", xmin = 0, xmax = 2048, ymin = 0, ymax = 2048 },
+                        new TileData { id = "other", xmin = 2048, xmax = 4096, ymin = 0, ymax = 2048 }
+                    }
+                }), 0, root);
+                var cars = host.AddComponent<RoadTraffic>();
+                var views = typeof(RoadTraffic).GetField("m_Views", Hidden);
+                views.SetValue(cars, System.Array.CreateInstance(views.FieldType.GetElementType(), 0));
+                var refresh = typeof(RoadTraffic).GetMethod("RefreshModels", Hidden);
+                var find = typeof(RoadTraffic).GetMethod("Find", Hidden);
+                refresh.Invoke(cars, new object[] { stream });
+                var first = find.Invoke(cars, new object[] { "car_alpha" });
+                Assert.NotNull(first);
+                var other = neighbour.AddComponent<WorldRegionRoot>();
+                other.regionId = "other";
+                neighbour.AddComponent<WorldInstances>().set = b;
+                stream.AdoptVisualQaTile(other);
+                refresh.Invoke(cars, new object[] { stream });
+                Assert.NotNull(find.Invoke(cars, new object[] { "car_beta" }));
+                Assert.AreSame(first, find.Invoke(cars, new object[] { "car_alpha" }));
+            }
+            finally
+            {
+                Object.DestroyImmediate(host);
+                Object.DestroyImmediate(neighbour);
+                Object.DestroyImmediate(a);
+                Object.DestroyImmediate(b);
+                Object.DestroyImmediate(mesh);
+            }
+        }
+
         [Test]
         public void ResourcesGiveStraightsInBothDirections()
         {

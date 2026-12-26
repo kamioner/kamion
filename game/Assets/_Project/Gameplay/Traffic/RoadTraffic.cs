@@ -31,6 +31,7 @@ namespace Game.Gameplay.Traffic
         sealed class Model
         {
             public string Name;
+            public WorldInstanceSet.Prototype Source;
             public Mesh[] Lods;
             public Material[][] Materials;
             public readonly TrafficLamps.Slots[] Lamps = new TrafficLamps.Slots[3];
@@ -63,7 +64,8 @@ namespace Game.Gameplay.Traffic
         double m_PlanMs;
         View[] m_Views;
         readonly List<Model> m_Models = new List<Model>();
-        int m_ModelVersion = -1, m_ModelTries, m_Mask;
+        readonly List<Model> m_Previous = new List<Model>();
+        int m_ModelVersion = -1, m_Mask;
         Camera m_Camera;
         bool m_Forced, m_Log, m_Failed;
         Vector3 m_TractorCentre, m_TractorHalf, m_TrailerCentre, m_TrailerHalf;
@@ -256,23 +258,25 @@ namespace Game.Gameplay.Traffic
 
         // ------------------------------------------------------------------ models: parked cars of the resident tiles
 
-        // Runs only when a tile came or went (a loading event, so allocation is fine here).
+        // Only rebuild when a tile actually becomes available or leaves the resident set.
         void RefreshModels(WorldStreamer streamer)
         {
-            int version = streamer.LoadCount * 4096 + streamer.UnloadCount;
-            if (version != m_ModelVersion) { m_ModelVersion = version; m_ModelTries = 3; m_CheckS = 0f; }
-            // A new tile switches its instances on a little later: look again twice, then wait for the next tile.
-            if (m_ModelTries == 0 || (m_CheckS -= Time.deltaTime) > 0f) return;
-            m_CheckS = 1.5f; m_ModelTries--;
+            if (m_ModelVersion == streamer.InstancesRevision) return;
+            m_ModelVersion = streamer.InstancesRevision;
+            m_Previous.AddRange(m_Models);
             m_Models.Clear();
-            foreach (var instances in FindObjectsByType<WorldInstances>(FindObjectsSortMode.None))
+            for (int tile = 0; tile < streamer.Graph.Count; tile++)
             {
-                var set = instances.set;
+                var set = streamer.InstancesAt(tile);
                 if (set == null) continue;
                 foreach (var p in set.prototypes)
                 {
                     if (!p.name.StartsWith(ModelPrefix, System.StringComparison.Ordinal) || p.lods.Length == 0 || Find(p.name) != null) continue;
-                    var model = new Model { Name = p.name, Lods = new Mesh[3], Materials = new Material[3][] };
+                    Model existing = null;
+                    foreach (var old in m_Previous)
+                        if (ReferenceEquals(old.Source, p)) { existing = old; break; }
+                    if (existing != null) { m_Models.Add(existing); continue; }
+                    var model = new Model { Name = p.name, Source = p, Lods = new Mesh[3], Materials = new Material[3][] };
                     bool complete = true;
                     for (int l = 0; l < 3 && complete; l++)
                     {
@@ -287,7 +291,13 @@ namespace Game.Gameplay.Traffic
                     if (complete) m_Models.Add(model);
                 }
             }
-            for (int i = 0; i < m_Views.Length; i++) if (m_Views[i].Shown) Dress(m_Views[i], Find(m_Views[i].Model?.Name) ?? Pick(i));
+            m_Previous.Clear();
+            for (int i = 0; i < m_Views.Length; i++)
+            {
+                var view = m_Views[i];
+                if (view.Shown) Dress(view, Find(view.Model?.Name) ?? Pick(i));
+                else if (view.Model != null && !m_Models.Contains(view.Model)) Undress(view);
+            }
         }
 
         Model Find(string name)
@@ -300,9 +310,19 @@ namespace Game.Gameplay.Traffic
 
         static void Dress(View view, Model model)
         {
-            if (model == null) return;
+            if (model == null || view.Model == model) return;
             view.Model = model;
             for (int l = 0; l < 3; l++) { view.Filters[l].sharedMesh = model.Lods[l]; view.Renderers[l].sharedMaterials = model.Materials[l]; }
+        }
+
+        static void Undress(View view)
+        {
+            view.Model = null;
+            for (int l = 0; l < 3; l++)
+            {
+                view.Filters[l].sharedMesh = null;
+                view.Renderers[l].sharedMaterials = System.Array.Empty<Material>();
+            }
         }
 
         float SelectLod(View view)
@@ -402,7 +422,7 @@ namespace Game.Gameplay.Traffic
             SelectLod(view);
         }
 
-        static void Hide(View view)
+        void Hide(View view)
         {
             if (view.Loose)
             {
@@ -412,6 +432,7 @@ namespace Game.Gameplay.Traffic
             StopSound(view);
             view.Root.SetActive(false);
             view.Shown = false;
+            if (view.Model != null && !m_Models.Contains(view.Model)) Undress(view);
             view.Effects = default;
         }
 
