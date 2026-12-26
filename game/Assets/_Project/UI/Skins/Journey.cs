@@ -59,6 +59,7 @@ namespace Game.UI.Skins
 
         public void Tick(bool visible)
         {
+            visible &= !nav.ShowingFinale;
             var root = document.rootVisualElement;
             if (root == null) return;
             if (goal?.panel == null) Bind();

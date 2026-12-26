@@ -69,6 +69,7 @@ namespace Game.Gameplay
 
         void Close()
         {
+            if (navigation && navigation.nav) navigation.nav.ShowingFinale = false;
             card = null;
             next = null;
             course.Reset();
@@ -96,6 +97,7 @@ namespace Game.Gameplay
             Book(paid, profile, receipt);
             card = paid;
             (view ??= new PayoutView(Take, Close, Cancel)).ShowCard(card);
+            if (navigation && navigation.nav) navigation.nav.ShowingFinale = true;
             searchIn = 0;
         }
 

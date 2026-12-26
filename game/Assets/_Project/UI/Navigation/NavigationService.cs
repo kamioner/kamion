@@ -53,6 +53,8 @@ namespace Game.UI.Navigation
         /// <see cref="StartTrip"/>, moved by every <see cref="SwitchRegion"/> (old origin - oldToNew).</summary>
         public double AnchorX, AnchorY;
         public Vector2? DeliveryDock { get; set; }
+        /// <summary>The settlement or its pickup instructions own the HUD until dismissed or accepted.</summary>
+        public bool ShowingFinale { get; set; }
         public Vector2? ReverseStart { get; set; }
         public float ReverseHeadingDeg { get; set; }
         /// <summary>ADR 0302: multi-tile trip (route over several streamed tiles) or null.</summary>

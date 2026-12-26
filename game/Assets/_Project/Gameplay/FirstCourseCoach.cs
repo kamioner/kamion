@@ -172,7 +172,8 @@ namespace Game.Gameplay
             }, Time.deltaTime);
             Save();
             bool labels = ReadControls();
-            Show(HudPreferences.Current.HintsOff ? FirstCourseGuide.Step.None : step, labels);
+            // Still record completion, but leave the payout and the following pickup line unobstructed.
+            Show(HudPreferences.Current.HintsOff || nav.ShowingFinale ? FirstCourseGuide.Step.None : step, labels);
             if (!guide.Pending && step == FirstCourseGuide.Step.None) enabled = false;   // nothing more to teach
         }
 
