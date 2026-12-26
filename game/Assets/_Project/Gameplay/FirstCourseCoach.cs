@@ -168,7 +168,7 @@ namespace Game.Gameplay
             }, Time.deltaTime);
             Save();
             bool labels = ReadControls();
-            Show(step, labels);
+            Show(step, labels, active?.DefinitionId == "przejmij-zestaw");
             if (!guide.Pending && step == FirstCourseGuide.Step.None) enabled = false;   // nothing more to teach
         }
 
@@ -184,13 +184,15 @@ namespace Game.Gameplay
             if (map != null) map.OpenOffer(StartCourse?.id, firstCourse: true);
         }
 
-        void Show(FirstCourseGuide.Step step, bool labelsChanged)
+        void Show(FirstCourseGuide.Step step, bool labelsChanged, bool takeover = false)
         {
             if (dock == null) return;
             if (step != shownStep || labelsChanged)
             {
                 shownStep = step;
-                text = FirstCourseGuide.Text(step, controls);
+                text = takeover && step == FirstCourseGuide.Step.Welcome
+                    ? "Zestaw jest Twój. Wyjedź przez bramę po lewej."
+                    : FirstCourseGuide.Text(step, controls);
             }
             bool line = FirstCourseGuide.InDockLine(step, dock.Phase);
             dock.Instruction = line ? text : null;
