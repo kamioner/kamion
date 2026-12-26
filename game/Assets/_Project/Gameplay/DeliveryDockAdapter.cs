@@ -330,6 +330,10 @@ namespace Game.Gameplay
         void Present(bool ready, string reason)
         {
             if (ready == visible && hint == reason) return;
+            // PcInputBridge samples the next frame before our Update. Publish the action with the button.
+            if (ready) openFrame = -1;
+            if (ready != visible)
+                PcInputBridge.Confirm = ready ? (confirm ??= Confirm) : null;
             visible = ready;
             hint = reason;
             if (ready) (view ??= new DeliveryReceiptView(Confirm)).ShowReady(Key);

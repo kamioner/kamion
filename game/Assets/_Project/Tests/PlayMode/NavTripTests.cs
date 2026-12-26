@@ -151,6 +151,32 @@ namespace Game.Tests
         }
 
         [Test]
+        public void UnloadKeyFollowsButtonBeforeTheNextInputSample()
+        {
+            var adapter = New("Unload").AddComponent<DeliveryDockAdapter>();
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+            var type = typeof(DeliveryDockAdapter);
+            var present = type.GetMethod("Present", flags);
+            var old = PcInputBridge.Confirm;
+            try
+            {
+                PcInputBridge.Confirm = null;
+                type.GetMethod("OpenJobs", flags).Invoke(adapter, null);
+                present.Invoke(adapter, new object[] { true, null });
+                Assert.AreSame(adapter, PcInputBridge.Confirm?.Target);
+                Assert.AreEqual("Confirm", PcInputBridge.Confirm.Method.Name);
+                Assert.AreEqual(-1, type.GetField("openFrame", flags).GetValue(adapter));
+                present.Invoke(adapter, new object[] { false, NavText.ApplyBrake });
+                Assert.IsNull(PcInputBridge.Confirm);
+            }
+            finally
+            {
+                adapter.enabled = false;
+                PcInputBridge.Confirm = old;
+            }
+        }
+
+        [Test]
         public void DockOnlyAtAcceptedDestination()
         {
             const string job = "etap2-powrot";
