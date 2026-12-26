@@ -292,8 +292,25 @@ namespace Game.UI.Skins
             }
             choices.style.flexShrink = 1;
             choices.style.minHeight = 0;
-            confirm.parent.RegisterCallback<GeometryChangedEvent>(e =>
-                table.style.bottom = table.parent.layout.height - e.newRect.yMin + 12);
+            // The first offer has the entire list column to itself. Keep the cab in the photograph clear.
+            var cardPanel = confirm.parent;
+            var chart = preview.parent;
+            cardPanel.RegisterCallback<GeometryChangedEvent>(e =>
+            {
+                if (firstJob == null)
+                {
+                    table.style.bottom = table.parent.layout.height - e.newRect.yMin + 12;
+                    return;
+                }
+                if (chart.Q<RouteMap>() == null) return;
+                const float top = 108, gap = 16, minChart = 360;
+                if (e.newRect.yMin < top + gap + minChart) return;
+                chart.style.left = e.newRect.xMin;
+                chart.style.right = StyleKeyword.Auto;
+                chart.style.width = e.newRect.width;
+                chart.style.top = top;
+                chart.style.bottom = chart.parent.layout.height - e.newRect.yMin + gap;
+            });
             bool CanAccept() => model.CanConfirm && string.IsNullOrEmpty(activeCargo?.Invoke());
             var termsLabel = new Label { name = "terms" };
             termsLabel.style.width = Length.Percent(99);

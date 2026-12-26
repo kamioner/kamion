@@ -136,6 +136,25 @@ namespace Game.Tests.PlayMode
             finally { SkinCatalog.Select(original, false); }
         }
 
+        [UnityTest]
+        public IEnumerator FirstRouteFitsAboveTheOffer()
+        {
+            var model = new DispatchModel();
+            var ids = new[] { "etap2-powrot" };
+            model.Sync(ids, new[] { "Opakowania zwrotne" }, null, null, _ => { });
+            model.ReadOffer = _ => new DispatchModel.Offer("Firma", "Cel", "Palety", 246m);
+            using var board = new DispatchBoard(model, () => { });
+            board.ShowOffers(ids[0]);
+            var root = GameObject.Find("Dispatch").GetComponent<UIDocument>().rootVisualElement;
+            yield return null;
+            yield return null;
+            var card = root.Q(className: "document").layout;
+            var chart = root.Q(className: "chart").layout;
+            Assert.Greater(chart.height, 0);
+            Assert.AreEqual(card.xMin, chart.xMin, 1);
+            Assert.Less(chart.yMax, card.yMin);
+        }
+
         [TestCase("dysp")]
         [TestCase("list")]
         public void FirstJobShowsOnlyItsCard(string skin)
