@@ -97,6 +97,10 @@ namespace Game.UI.Skins
             Root.style.justifyContent = Justify.Center;
             var sheet = Box(skin, 940);
             sheet.name = "payout";
+            // Keep the dashboard digits out of the fuel and distance columns.
+            var paper = skin.Panel;
+            paper.a = 1f;
+            sheet.style.backgroundColor = paper;
             // Leave room for the parking brake below a wrapped payout at 1280 × 720.
             sheet.style.marginBottom = 4 * gap;
             Root.Add(sheet);

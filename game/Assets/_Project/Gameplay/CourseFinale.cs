@@ -272,7 +272,8 @@ namespace Game.Gameplay
         }
 
         /// <summary>The payout screen waits for an answer.</summary>
-        public bool Waiting => card != null && !PlayingReplay && Time.frameCount != cardFrame;
+        internal bool ShowingCard => card != null && !PlayingReplay;
+        public bool Waiting => ShowingCard && Time.frameCount != cardFrame;
 
         /// <summary>The main button of the payout screen, for a driving key or a pad button.</summary>
         public void Confirm()
