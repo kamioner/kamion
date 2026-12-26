@@ -77,8 +77,18 @@ namespace Game.Gameplay
         void OnDisable() => Close();
         void OnDestroy() => view?.Dispose();
 
+        Game.Controls.DriverInputMixer payoutInput;
+
+        void ReleasePad()
+        {
+            if (payoutInput == null) return;
+            payoutInput.NavigationButtons = null;
+            payoutInput = null;
+        }
+
         void Close()
         {
+            ReleasePad();
             StopReplay();
             if (navigation && navigation.nav) navigation.nav.ShowingFinale = false;
             card = null;
@@ -110,6 +120,11 @@ namespace Game.Gameplay
             // A late Submit from unloading or skipping must not also answer the new card.
             cardFrame = Time.frameCount;
             Search();
+            if (TryGetComponent(out PcInputBridge input) && input.Bootstrap)
+            {
+                payoutInput = input.Bootstrap.Mixer;
+                payoutInput.NavigationButtons = input.Pad;
+            }
             view.ShowCard(card);
         }
 
@@ -244,6 +259,7 @@ namespace Game.Gameplay
         void Take(bool fromMemory)
         {
             if (!course.Take(fromMemory)) return;
+            ReleasePad();
             card = null;
             navigation.GuideToPickup(next);
             Lead();
