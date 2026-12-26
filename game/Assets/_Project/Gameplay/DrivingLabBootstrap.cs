@@ -270,6 +270,14 @@ namespace Game.Gameplay
             m_StartPlatform = platform;
             m_StartAutopilot = ap;
             m_StartPickup = pickupStart ? pickupPoint : (Vector3?)null;
+            // TryPickupStart must see the first-course request before the coach consumes it.
+            // These belong to the truck, never to the additive tile scenes.
+            if (follower != null)
+            {
+                DeliveryDockAdapter.Install(this, follower);
+                DockManoeuvre.Install(this, follower);
+                FirstCourseCoach.Install(this, follower);
+            }
             Placed = true;
             // Behind the loading screen the rest runs in the next frames (GameLoader calls StepStart). A direct scene load and a
             // measured run (autopilot, telemetry from the first physics step) do all of it now.
@@ -681,6 +689,7 @@ namespace Game.Gameplay
             if (trailer != null) trailer.gameObject.SetActive(false);
             StartRequest.ConsumeRegion();
             StartRequest.ConsumeLighting();
+            StartRequest.ConsumeFirstCourse();
             StartRequest.SetStartFailure(StartSafetyTexts.NoSpaceMessage);
             enabled = false;
             if (Application.CanStreamedLevelBeLoaded(StartSafetyTexts.MenuScene)) SceneManager.LoadScene(StartSafetyTexts.MenuScene);

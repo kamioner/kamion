@@ -4,7 +4,6 @@ using Game.UI.Skins;
 using Game.Vehicle.Runtime;
 using Game.World.Streaming;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using Footprint = Game.Gameplay.DockEnvelope.Footprint;
 
 namespace Game.Gameplay
@@ -46,24 +45,13 @@ namespace Game.Gameplay
             (view ??= new DeliveryReceiptView(Confirm)).SetGuide(text);
         }
 
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-        static void Register()
+        internal static void Install(DrivingLabBootstrap bootstrap, NavStreamFollower follower)
         {
-            SceneManager.sceneLoaded -= Install;
-            SceneManager.sceneLoaded += Install;
-        }
-
-        static void Install(Scene scene, LoadSceneMode mode)
-        {
-            foreach (var lab in FindObjectsByType<DrivingLabBootstrap>(FindObjectsSortMode.None))
-                if (lab.gameObject.scene == scene && lab.TryGetComponent(out NavStreamFollower follower)
-                    && !lab.TryGetComponent<DeliveryDockAdapter>(out _))
-                {
-                    var adapter = lab.gameObject.AddComponent<DeliveryDockAdapter>();
-                    adapter.navigation = follower;
-                    adapter.truck = lab.vehicle;
-                    _ = adapter.Finale;
-                }
+            if (bootstrap.TryGetComponent<DeliveryDockAdapter>(out _)) return;
+            var adapter = bootstrap.gameObject.AddComponent<DeliveryDockAdapter>();
+            adapter.navigation = follower;
+            adapter.truck = bootstrap.vehicle;
+            _ = adapter.Finale;
         }
 
         CourseFinale finale;

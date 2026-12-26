@@ -9,7 +9,6 @@ using Game.World;
 using Game.World.Streaming;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 using Footprint = Game.Gameplay.DockEnvelope.Footprint;
 
 namespace Game.Gameplay
@@ -85,23 +84,12 @@ namespace Game.Gameplay
         /// <summary>Set when the trailer stands in the dock, null before that. For the summary of the course.</summary>
         public Outcome? Last { get; private set; }
 
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-        static void Register()
+        internal static void Install(DrivingLabBootstrap bootstrap, NavStreamFollower follower)
         {
-            SceneManager.sceneLoaded -= Install;
-            SceneManager.sceneLoaded += Install;
-        }
-
-        static void Install(Scene scene, LoadSceneMode mode)
-        {
-            foreach (var bootstrap in FindObjectsByType<DrivingLabBootstrap>(FindObjectsSortMode.None))
-                if (bootstrap.gameObject.scene == scene && bootstrap.TryGetComponent(out NavStreamFollower follower) &&
-                    !bootstrap.TryGetComponent<DockManoeuvre>(out _))
-                {
-                    var added = bootstrap.gameObject.AddComponent<DockManoeuvre>();
-                    added.lab = bootstrap;
-                    added.navigation = follower;
-                }
+            if (bootstrap.TryGetComponent<DockManoeuvre>(out _)) return;
+            var added = bootstrap.gameObject.AddComponent<DockManoeuvre>();
+            added.lab = bootstrap;
+            added.navigation = follower;
         }
 
         void OnDisable()

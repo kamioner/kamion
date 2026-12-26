@@ -136,6 +136,10 @@ namespace Game.Tests
             yield return scene;
             var world = UnityEngine.SceneManagement.SceneManager.GetSceneByPath(path);
             var lab = world.GetRootGameObjects().SelectMany(o => o.GetComponentsInChildren<DrivingLabBootstrap>()).Single();
+            Assert.AreEqual(1, lab.GetComponents<DeliveryDockAdapter>().Length);
+            Assert.AreEqual(1, lab.GetComponents<DockManoeuvre>().Length);
+            Assert.AreEqual(1, lab.GetComponents<CourseFinale>().Length);
+            Assert.LessOrEqual(lab.GetComponents<FirstCourseCoach>().Length, 1);
             var truck = lab.vehicle;
             lab.enabled = false;
             var start = truck.transform.position;

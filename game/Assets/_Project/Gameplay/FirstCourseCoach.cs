@@ -9,7 +9,6 @@ using Game.UI.Navigation;
 using Game.Vehicle.Physics;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 
 namespace Game.Gameplay
 {
@@ -69,31 +68,20 @@ namespace Game.Gameplay
 
         static string FilePath => Path.Combine(GameDataPath.Root, FileName);
 
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-        static void Register()
+        internal static void Install(DrivingLabBootstrap bootstrap, NavStreamFollower follower)
         {
-            SceneManager.sceneLoaded -= Install;
-            SceneManager.sceneLoaded += Install;
-        }
-
-        static void Install(Scene scene, LoadSceneMode mode)
-        {
-            foreach (var bootstrap in FindObjectsByType<DrivingLabBootstrap>(FindObjectsSortMode.None))
-            {
-                if (bootstrap.gameObject.scene != scene || !bootstrap.TryGetComponent(out NavStreamFollower nav) ||
-                    bootstrap.TryGetComponent<FirstCourseCoach>(out _)) continue;
-                bool proposed = Requested;
-                StartRequest.ConsumeFirstCourse();
-                var loaded = Read(out bool exists);
-                if (!loaded.Pending) continue;
-                var coach = bootstrap.gameObject.AddComponent<FirstCourseCoach>();
-                coach.lab = bootstrap;
-                coach.follower = nav;
-                coach.guide = loaded;
-                coach.hadFile = exists;
-                coach.savedVersion = loaded.Version;
-                coach.propose = coach.offerHere = proposed;
-            }
+            if (bootstrap.TryGetComponent<FirstCourseCoach>(out _)) return;
+            bool proposed = Requested;
+            StartRequest.ConsumeFirstCourse();
+            var loaded = Read(out bool exists);
+            if (!loaded.Pending) return;
+            var coach = bootstrap.gameObject.AddComponent<FirstCourseCoach>();
+            coach.lab = bootstrap;
+            coach.follower = follower;
+            coach.guide = loaded;
+            coach.hadFile = exists;
+            coach.savedVersion = loaded.Version;
+            coach.propose = coach.offerHere = proposed;
         }
 
         /// <summary>A new game teaches from the beginning again.</summary>
