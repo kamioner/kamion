@@ -9889,3 +9889,5 @@ Po scaleniu — pwsh -File artifacts/codex-podlasie-produkty98-s25/audit.ps1 rec
 
 codex-podlasie-produkty99-s25 — 11 kafli exit=0, wszystkie niescalone. Następnie Get-Content artifacts/codex-podlasie-produkty99-s25/cache.txt i kontrola procesów na D:.
 codex-podlasie-produkty99-s25 — powtórny audyt 0/11 scalonych, cache aktywny lub chroniony, odzyskano 0 GB. Raport artifacts/codex-podlasie-produkty99-s25/WYNIKI.md. Po scaleniu pwsh -File artifacts/codex-podlasie-produkty99-s25/audit.ps1 recheck
+
+codex-podlasie-produkty101-s25 — 11 kafli exit=0, 0 scalonych, audyt w before.csv. Następnie Get-ChildItem D:/kamion-wt/codex-kafle-poprawki-s25/game/Library -File -Force -Recurse | Group-Object Extension
