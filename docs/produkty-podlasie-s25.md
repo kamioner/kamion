@@ -325,3 +325,4 @@ Przed importem z magazynu na F sprawdź, czy SHA gałęzi nadal odpowiada polu c
 Po ponownym audycie porównaj recheck.csv z after.csv po parze (tile, sha). Jeśli zmieniło się sha, sprawdź exit=0 dla nowego zadania i scalenie nowej rewizji przed wyborem manifestu z junctionu. Gdy wszystkie wiersze mają ancestor=1, lista nowych dostaw do importu jest pusta.
 
 Przy odbiorze z magazynu rozróżniaj dwa wyniki kontroli. Kolumna ancestor opisuje scalenie w Git, a „SHA OK” dotyczy porównania plików z manifestem na F. Wartość „n/d” oznacza brak weryfikacji paczki w tej rundzie. Przed importem przez junction kafla sprawdź manifest właściwej rewizji według punktu 2.
+Przy odbiorze odróżniaj bajty skopiowane w danej rundzie od rozmiaru dostawy w manifeście. Wiersz z 0 B i SHA OK = n/d pomiń przy aktualizacji importu. Zachowaj ostatnią zweryfikowaną wersję kafla.
