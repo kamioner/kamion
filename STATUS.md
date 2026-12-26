@@ -9913,3 +9913,5 @@ Po sesji sprawdzić cache ponownie. Po scaleniu: pwsh -File artifacts/codex-podl
 ### codex-podlasie-produkty106-s25
 11 kafli z exit=0, żaden nie jest przodkiem main. Zachowano wszystkie worktree.
 Następny krok: git worktree list --porcelain
+Runda 106 – ponownie 0/11 scalonych. Na D tylko .meta lub aktywna sesja Unity. Zwolniono 0 B. Raport w artifacts/codex-podlasie-produkty106-s25/WYNIKI.md.
+Po scaleniu: pwsh -File artifacts/codex-podlasie-produkty106-s25/audit.ps1 recheck
