@@ -9860,3 +9860,6 @@ Następny krok: git diff --no-index tools/worldgen/streetscape/plots.py artifact
 
 codex-szybszy-generator-s25 — indeksy działek, garaży i dróg, cache ogrodzeń i buforów zjazdów. 88 PASS, test_asset_matches_spec FAIL, weryfikacja bazy w artifacts/bridge.txt.
 Następny krok: ./artifacts/run.ps1 after dw678-06,dw669-wiadukt,bialystok-bojary
+
+codex-szybszy-generator-s25 — próba lokalnego cięcia odrzucona, różnice 0/270, 12/279, 14/294. Przywrócono pełną unię dla końcowego cięcia, pozostawiono lokalne próby.
+Następny krok: ./artifacts/run.ps1 exact dw678-06,dw669-wiadukt,bialystok-bojary

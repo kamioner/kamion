@@ -340,6 +340,7 @@ def plan(houses, roads_poly, obstacles, barriers=(), seed=""):
     road_clear = roads_poly.buffer(ROAD_CLEAR_M)
     bar_u = shapely.unary_union([b.buffer(0.5) for b in barriers]) if barriers else None
     static = [o.buffer(1.0) for o in obstacles]
+    full_static = [road_clear] + static + ([bar_u] if bar_u is not None else [])
     if bar_u is not None:
         static.extend(shapely.get_parts(bar_u))
     static_tree = shapely.STRtree(static)
@@ -384,22 +385,25 @@ def plan(houses, roads_poly, obstacles, barriers=(), seed=""):
             mg = [mb if du > 0 else mf, mf if du > 0 else mb, ms[0], ms[1]]
         else:
             mg = [ms[0], ms[1], mb if dv > 0 else mf, mf if dv > 0 else mb]
+
         def rect(m):
             cs = [(bb[0] - m[0], bb[2] - m[2]), (bb[1] + m[1], bb[2] - m[2]), (bb[1] + m[1], bb[3] + m[3]),
                   (bb[0] - m[0], bb[3] + m[3])]
             return Polygon([c + eu * u + ev * v for u, v in cs])
         poly = rect(mg)
-        # Trials only shrink the initial rectangle. Leave room for the final 1 cm buffer.
+        # Trial rectangles only shrink. Keep the window boundary outside all of them.
         window = poly.envelope.buffer(1.0).envelope
         local = [road_clear.intersection(window)]
         local.extend(static[i] for i in sorted(static_tree.query(window)))
+        others = []
         own = {h["id"] for h in g}
         for i in sorted(house_tree.query(foot.envelope.buffer(40.0))):
             p = house_tree.geometries[i]
             if ids[i] not in own and p.distance(foot) < 40.0:
                 if i not in buffered:
                     buffered[i] = p.buffer(0.8)
-                local.append(buffered[i])
+                others.append(buffered[i])
+        local.extend(others)
         previous = {i for cell in _cells(window) for i in grid.get(cell, ())}
         local.extend(laid[i] for i in sorted(previous) if window.intersects(laid[i]))
         obs = shapely.unary_union(local)
@@ -421,6 +425,10 @@ def plan(houses, roads_poly, obstacles, barriers=(), seed=""):
             mg[k] -= 1.0
             poly = rect(mg)
         if poly.intersection(obs).area >= 0.3:              # still on something: cut it off, keep the house's part
+            # GEOS can start buffered rings at different vertices after a local
+            # union. Preserve the original overlay order for the actual cut:
+            # simplify() and downstream triangulation depend on those vertices.
+            obs = shapely.unary_union(full_static + others + laid)
             cutp = poly.difference(obs.buffer(0.01))     # ADR 0281 K3a: once (the getattr default computed it again)
             parts = [q for q in getattr(cutp, "geoms", [cutp]) if q.geom_type == "Polygon" and q.area > 1.0]
             parts = [q for q in parts if q.intersects(foot)]
