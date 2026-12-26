@@ -36,7 +36,7 @@ namespace Game.UI.Skins.MainMenu
             document.panelSettings = panel;
             go.SetActive(true);
             // Loading a scene releases the photo, the menu holds the only reference.
-            var photo = Resources.Load<Texture2D>(BootMenu.BackgroundResource);
+            var photo = model.Pause == null ? Resources.Load<Texture2D>(BootMenu.BackgroundResource) : null;
             var events = EventSystem.current;
             if (model.Pause != null && events != null)
             {

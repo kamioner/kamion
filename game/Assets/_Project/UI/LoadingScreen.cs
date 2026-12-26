@@ -18,7 +18,7 @@ namespace Game.UI
     {
         /// <summary>Above all game canvases (highest: 1300, key bindings).</summary>
         public const int SortingOrder = 30000;
-        const float BarW = 1000f, BarH = 10f;
+        const float BarW = 492f, BarH = 10f;
 
         UiViewport m_View;
         Text m_Stage, m_Percent;
@@ -70,23 +70,25 @@ namespace Game.UI
                 var fit = photo.AddComponent<AspectRatioFitter>();
                 fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
                 fit.aspectRatio = texture.width / (float)texture.height;
-                panel.a = 0.72f;
-                var shade = Box("Shade", back, panel);
-                shade.anchorMin = Vector2.zero; shade.anchorMax = Vector2.one;
-                shade.offsetMin = shade.offsetMax = Vector2.zero;
             }
 
             m_View = new UiViewport(canvas);
             m_View.Refresh();
-            var safe = m_View.SafeArea;
-            Label("Place", safe, place, 44, UiFonts.Strong, ink, TextAnchor.LowerLeft, 34f, 64f, BarW);
-            var track = Box("Track", safe, row);
+            var rail = Box("Rail", m_View.SafeArea, panel);
+            rail.anchorMin = Vector2.zero;
+            rail.anchorMax = Vector2.up;
+            rail.pivot = new Vector2(0f, .5f);
+            rail.sizeDelta = new Vector2(BarW + 88f, 0f);
+            rail.anchoredPosition = Vector2.zero;
+            Label("Place", rail, place, 40, UiFonts.Strong, ink, TextAnchor.LowerLeft, 34f, 120f, BarW);
+            var track = Box("Track", rail, row);
             track.sizeDelta = new Vector2(BarW, BarH);
             m_Fill = Box("Fill", track, accent);
             m_Fill.anchorMin = Vector2.zero; m_Fill.anchorMax = new Vector2(0f, 1f);
             m_Fill.offsetMin = m_Fill.offsetMax = Vector2.zero;
-            m_Stage = Label("Stage", safe, "", 24, UiFonts.Default, muted, TextAnchor.UpperLeft, -34f, 40f, BarW);
-            m_Percent = Label("Percent", safe, "", 24, UiFonts.Default, muted, TextAnchor.UpperRight, -34f, 40f, BarW);
+            m_Stage = Label("Stage", rail, "", 24, UiFonts.Default, muted, TextAnchor.UpperLeft, -34f, 72f, BarW - 88f);
+            m_Stage.rectTransform.anchoredPosition += Vector2.left * 44f;
+            m_Percent = Label("Percent", rail, "", 24, UiFonts.Default, muted, TextAnchor.UpperRight, -34f, 40f, BarW);
 
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);   // Enter must not press the menu button again
             UiFocus.Push(this, null, false);
