@@ -9909,3 +9909,7 @@ Po sesji sprawdzić cache ponownie. Po scaleniu: pwsh -File artifacts/codex-podl
 
 ### codex-podlasie-produkty104-s25 — wynik
 0 B, tylko .meta lub aktywna sesja odbioru. Raport artifacts/codex-podlasie-produkty104-s25/WYNIKI.md. Po scaleniu uruchom pwsh -File C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-produkty104-s25\audit.ps1 recheck
+
+### codex-podlasie-produkty106-s25
+11 kafli z exit=0, żaden nie jest przodkiem main. Zachowano wszystkie worktree.
+Następny krok: git worktree list --porcelain
