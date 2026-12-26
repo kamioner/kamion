@@ -9912,3 +9912,6 @@ Po sesji sprawdzić cache ponownie. Po scaleniu: pwsh -File artifacts/codex-podl
 
 ## codex-podlasie-produkty107-s25 — audyt
 11/11 kafli exit=0, żaden nie jest przodkiem main. Następnie sprawdzić procesy przed czyszczeniem D poleceniem `Get-CimInstance Win32_Process | Where-Object CommandLine -Match 'codex-odbior-13-s25' | Select-Object Name,ProcessId`.
+
+## codex-podlasie-produkty107-s25 — wynik
+Powtórny audyt bez zmian. 0 B zwolnionych, na D chronione .meta i aktywny odbiór. Raport artifacts/codex-podlasie-produkty107-s25/WYNIKI.md. Po scaleniu uruchomić pwsh -File artifacts/codex-podlasie-produkty107-s25/audit.ps1 recheck.
