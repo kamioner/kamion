@@ -25,6 +25,8 @@ namespace Game.Gameplay
         int lastMetres;
         bool lastSetup;
         string lastCorrection;
+        string instruction, fallback;
+        float stoppedFor;
         bool initialized, visible, retryPrompt;
         CompanyProfile.Store store;
         string guide;
@@ -32,7 +34,19 @@ namespace Game.Gameplay
         /// <summary>What the player has to do at the dock now (first-course hints).</summary>
         public FirstCourseGuide.Dock Phase { get; private set; }
         /// <summary>Replaces the instruction of the live dock line while set.</summary>
-        public string Instruction { get; set; }
+        public string Instruction
+        {
+            get => instruction;
+            set
+            {
+                if (instruction == value) return;
+                instruction = value;
+                // FirstCourseCoach runs after this adapter. Replace the previous lesson
+                // in the same frame, before the player sees a stale key or direction.
+                if (fallback != null && Phase != FirstCourseGuide.Dock.None && !visible)
+                    PresentHint(lastSetup, lastMetres, fallback);
+            }
+        }
 
         /// <summary>One hint line in the same place as the dock messages. Null hides it.</summary>
         public void ShowGuide(string text)
@@ -136,6 +150,7 @@ namespace Game.Gameplay
         {
             if (Game.UI.Skins.MainMenu.MainMenuScreen.Paused) return;
             Phase = FirstCourseGuide.Dock.None;
+            fallback = null;
             if (!navigation || !truck || navigation.SavePending) return;
             if (!initialized || flow != navigation.Offers?.Active || (store != null && profile != store.Active))
             {
@@ -184,11 +199,17 @@ namespace Game.Gameplay
             if (nav) nav.ReadyToUnload = ready;
             if (ready)
             {
+                stoppedFor = 0;
                 Phase = FirstCourseGuide.Dock.Ready;
                 Present(true, null, Key);
                 return;
             }
             var result = settlement.Evaluate(key, dock, box, 0);
+            // The suspension can cross the standstill threshold several times
+            // after braking. Filter only the prompt, never permission to unload.
+            if (!ParkingPrompt(result, Time.deltaTime, ref stoppedFor) &&
+                result == UnloadGate.Result.ParkingBrakeReleased)
+                result = UnloadGate.Result.Moving;
             string correction = result switch
             {
                 UnloadGate.Result.OutsideEnvelope when !close => null,
@@ -225,9 +246,21 @@ namespace Game.Gameplay
                 : FirstCourseGuide.Dock.Adjust;
             // A stale coaching line must not ask the driver to back up facing the wrong way.
             if (correction == NavText.ReverseTrailer) Phase = FirstCourseGuide.Dock.Adjust;
-            else correction = Instruction ?? correction;
             // No bearing or second distance while backing up. Keep the line until a displayed value changes.
             int metres = setup || correction == null ? (int)Math.Round(distance) : 0;
+            fallback = correction;
+            PresentHint(setup, metres, correction);
+        }
+
+        public static bool ParkingPrompt(UnloadGate.Result result, float dt, ref float stopped)
+        {
+            stopped = result == UnloadGate.Result.ParkingBrakeReleased ? stopped + dt : 0;
+            return stopped >= 0.45f;
+        }
+
+        void PresentHint(bool setup, int metres, string correction)
+        {
+            if (correction != NavText.ReverseTrailer) correction = Instruction ?? correction;
             if (hint != null && setup == lastSetup && metres == lastMetres && correction == lastCorrection) return;
             lastSetup = setup;
             lastMetres = metres;
@@ -287,6 +320,8 @@ namespace Game.Gameplay
 
         void ClearDock()
         {
+            stoppedFor = 0;
+            fallback = null;
             approaching = positioned = false;
             if (navigation && navigation.nav)
             {
