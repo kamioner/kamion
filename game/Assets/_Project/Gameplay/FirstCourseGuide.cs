@@ -287,7 +287,7 @@ namespace Game.Gameplay
                 case Step.FollowGps: return "Jedź trasą zaznaczoną na małej mapie.";
                 case Step.BrakeEarly: return "Zbliża się skręt. Z ładunkiem hamujesz dłużej, zwolnij już teraz: " + Name(c.Brake);
                 case Step.SwingWide: return "Wyjedź szeroko, naczepa zetnie zakręt.";
-                case Step.StopAtReverseStart: return "Podjedź do flagi na małej mapie i zatrzymaj się";
+                case Step.StopAtReverseStart: return "Stań w żółtym polu przed Tobą";
                 case Step.StopHere: return "Zatrzymaj się: " + Name(c.Brake);
                 case Step.SelectReverse: return "Włącz wsteczny: " + Name(c.Reverse);
                 case Step.ReverseSlowly: return "Cofaj powoli: " + Name(c.Throttle) + ". Kierownica w lewo, naczepa idzie w prawo";
