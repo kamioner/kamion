@@ -9879,3 +9879,10 @@ Runda 95 zakończona. 77 testów GIS OK, ponownie 0 scalonych, odzyskano 0 B. Ra
 
 ### codex-podlasie-produkty96-s25 — wynik
 0 B zwolnionych, 77 testów OK, raport artifacts/codex-podlasie-produkty96-s25/WYNIKI.md. Po scaleniu: pwsh -File artifacts/codex-podlasie-produkty96-s25/audit.ps1 ponownie
+
+### codex-podlasie-produkty98-s25
+11 kafli exit=0, 0 scalonych. Dwa worktree z cache na D.
+Następny krok — Get-CimInstance Win32_Process | Where-Object Name -Match 'Unity|Codex' | Select-Object Name,ProcessId,CreationDate
+
+Runda 98 zakończona. 0 GB odzyskanych, tylko .meta lub aktywne Unity. Raport w artifacts/codex-podlasie-produkty98-s25/WYNIKI.md.
+Po scaleniu — pwsh -File artifacts/codex-podlasie-produkty98-s25/audit.ps1 recheck
