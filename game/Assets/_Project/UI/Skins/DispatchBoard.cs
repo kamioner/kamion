@@ -253,13 +253,16 @@ namespace Game.UI.Skins
             choices.style.display = view.Q(className: "columns").style.display = DisplayStyle.None;
             var back = view.Q<Button>("back");
             var panel = confirm.parent;
-            panel.style.display = DisplayStyle.None;
-            back.Focus();
-            if (!navigation || navigation.GuideToPickup == null || navigation.NearbyPickup == null ||
-                navigation.CargoOfferStatus != Navigation.NavText.CargoOutside ||
-                !string.IsNullOrEmpty(navigation.ActiveCargoId)) return;
-            var (job, edge) = navigation.NearbyPickup();
-            if (job == null || edge <= 0) return;
+            bool canGuide = navigation && navigation.GuideToPickup != null && navigation.NearbyPickup != null &&
+                navigation.CargoOfferStatus == Navigation.NavText.CargoOutside &&
+                string.IsNullOrEmpty(navigation.ActiveCargoId);
+            var (job, edge) = canGuide ? navigation.NearbyPickup() : default;
+            if (job == null || edge <= 0)
+            {
+                panel.style.display = DisplayStyle.None;
+                back.Focus();
+                return;
+            }
             CourseCard.Split(job.label, out var cargo, out var place, out _);
             panel.Clear();
             panel.style.display = DisplayStyle.Flex;
@@ -275,7 +278,8 @@ namespace Game.UI.Skins
                 navigation.GuideToPickup(job);
             };
             panel.Add(confirm);
-            confirm.Focus();
+            // Opening the board releases the previous canvas' selection this frame.
+            confirm.schedule.Execute(confirm.Focus);
         }
 
         public void Refresh()
