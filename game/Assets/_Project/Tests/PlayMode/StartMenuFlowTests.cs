@@ -222,6 +222,34 @@ namespace Game.Tests
         }
 
         [UnityTest]
+        public IEnumerator BootRestoresWheelButtonWhenPauseLastUsedControls()
+        {
+            SceneManager.LoadScene("Boot", LoadSceneMode.Single);
+            yield return null;
+            var boot = UnityEngine.Object.FindAnyObjectByType<GameBootstrap>();
+            var prior = Game.UI.Settings.PcSettingsPanel.Create(null);
+            int oldTab = prior.Tab;
+            prior.ShowTab(Game.UI.Settings.PcSettingsTexts.TabControls);
+            prior.Cancel();
+            yield return null;
+            // Closing the pause settings clears its scene-specific callback.
+            Game.UI.Settings.PcSettingsPanel.OpenControlSettings = null;
+            boot.MainMenu.Model.Settings();
+            var panel = UnityEngine.Object.FindAnyObjectByType<Game.UI.Settings.PcSettingsPanel>();
+            try
+            {
+                Assert.AreEqual(Game.UI.Settings.PcSettingsTexts.TabControls, panel.Tab);
+                Assert.IsNotNull(Find(panel.gameObject, Game.UI.Settings.PcSettingsTexts.ControlsWheel));
+            }
+            finally
+            {
+                panel.ShowTab(oldTab);
+                panel.Cancel();
+            }
+            yield return null;
+        }
+
+        [UnityTest]
         public IEnumerator SettingsPanel_CameraRows_EditSaveAndLog()
         {
             var s = ControlSettings.Load();

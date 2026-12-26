@@ -340,8 +340,9 @@ namespace Game.Gameplay
         void OpenPcSettings()
         {
             if (m_PcSettings != null) return;
-            m_PcSettings = Game.UI.Settings.PcSettingsPanel.Create(null, () => { if (m_Menu != null) m_Menu.RefreshNow(); });
+            // Create builds the last tab immediately, including its wheel settings button.
             Game.UI.Settings.PcSettingsPanel.OpenControlSettings = OpenControlSettings;
+            m_PcSettings = Game.UI.Settings.PcSettingsPanel.Create(null, () => { if (m_Menu != null) m_Menu.RefreshNow(); });
             m_PcSettings.transform.SetParent(transform, false);
         }
 
