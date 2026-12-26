@@ -35,7 +35,7 @@ namespace Game.Gameplay
                 hints = default;
             }
 
-            if (course == null || course.definition != ReturnLandmarks.Trip || !follower.Settled ||
+            if (course == null || !ReturnLandmarks.Supports(course.definition) || !follower.Settled ||
                 follower.Offers?.Active?.Current != DeliveryFlow.Stage.Driving ||
                 nav.WithoutGps || !nav.Ready || !nav.HasPosition || nav.Trip?.Id != course.definition || nav.TripPlanning ||
                 nav.regionId != "dw678-01" || !truck || !map || !map.CanShowDispatcher ||

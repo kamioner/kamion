@@ -8,6 +8,11 @@ namespace Game.Gameplay
     internal struct ReturnLandmarks
     {
         public const string Trip = "etap2-powrot";
+        // All three end at the same dock. The position and remaining distance gates below
+        // still exclude detours, including a return to the same tile from the opposite side.
+        public static bool Supports(string id) =>
+            id == Trip || id == "etap2-powrot-staly" || id == "przejmij-zestaw";
+
         const float Duration = 4f, TurnClearanceM = 310f; // WORKING_VALUE
         int current;
         float seconds;

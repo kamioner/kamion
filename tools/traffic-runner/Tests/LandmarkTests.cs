@@ -12,6 +12,15 @@ namespace TrafficRunner.Tests
 {
     public class LandmarkTests
     {
+        [Theory]
+        [InlineData("przejmij-zestaw", true)]
+        [InlineData("etap2-powrot", true)]
+        [InlineData("etap2-powrot-staly", true)]
+        [InlineData("etap2-tam", false)]
+        [InlineData(null, false)]
+        public void DispatcherRecognizesTheSameFinalRoad(string id, bool expected) =>
+            Assert.Equal(expected, ReturnLandmarks.Supports(id));
+
         static NavTrip Plan()
         {
             var job = JsonUtility.FromJson<NavTripsData>(File.ReadAllText(Application.dataPath +
