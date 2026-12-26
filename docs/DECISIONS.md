@@ -13,6 +13,9 @@ Mają pierwszeństwo przed wszystkim. Pełna historia D1–D107: `docs/11_DECYZJ
 - Zespół: pełne 7 działów Opus i Codex.
 - Licencja Unity Personal zaakceptowana przez właściciela i włączona.
 
+## 26.12.2026
+- **Menu główne z nocy ODRZUCONE** („Nie, inny styl”): za pusto i nudno, za mało jak ETS2, **„zbyt AI”**. Ciemny panel z listą napisów i żółtym prostokątem nie wraca, dotyczy to też pauzy i ładowania w tym stylu. Właściciel wybiera z dwóch nowych propozycji na prawdziwej grze. Do tego czasu nie przerabiamy innych ekranów na nowy styl.
+
 ## Nadal obowiązuje
 - Platforma to Windows, telefon później (D73). Zapisy polecenia studia o przeglądarce, telefonie, tablecie i żywej stronie nie mają tu zastosowania, dopóki właściciel nie zmieni D73.
 - Ekonomia: proste zasady w złotówkach (D102). Ruch uliczny: zacząć (D103). Interfejs jako skórki (D105).
