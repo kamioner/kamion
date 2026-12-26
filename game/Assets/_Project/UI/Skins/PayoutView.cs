@@ -84,6 +84,8 @@ namespace Game.UI.Skins
             Root.style.justifyContent = Justify.Center;
             var sheet = Box(skin, 820);
             sheet.name = "payout";
+            // Leave room for the parking brake and horn below a wrapped payout at 1280 × 720.
+            sheet.style.marginBottom = 4 * gap;
             Root.Add(sheet);
 
             sheet.Add(Text("heading", card.Heading, size, skin.Muted));
