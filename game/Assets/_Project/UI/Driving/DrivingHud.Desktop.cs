@@ -25,12 +25,10 @@ namespace Game.UI.Driving
     /// </summary>
     public sealed partial class DrivingHud
     {
-        RectTransform m_DStrip, m_DTell, m_DExtRow, m_DMain, m_DHornRt;
-        Image m_DTellBg, m_DSlotBgL, m_DSlotBgR, m_DHornBg;
-        UnityEngine.UI.Image m_DHornFace;
-        RectTransform m_DHornLabel;
+        RectTransform m_DStrip, m_DTell, m_DExtRow, m_DMain;
+        Image m_DTellBg, m_DSlotBgL, m_DSlotBgR;
         GameObject m_DTellRule;
-        bool m_DBlockKnown, m_DBlockStrip, m_DBlockCompact, m_DLastHorn;
+        bool m_DBlockKnown, m_DBlockStrip, m_DBlockCompact;
         Text m_DSpeed, m_DGear, m_DAir1, m_DAir2, m_DRpm, m_DRet, m_DCruise;
         Image m_DAir1Bar, m_DAir2Bar, m_DRpmBar, m_DTurnL, m_DTurnR;
         GameObject m_DSlotL, m_DSlotR;
@@ -150,31 +148,6 @@ namespace Game.UI.Driving
             Skins.SkinCatalog.Changed += ApplyStripSkin;
             m_DStrip.gameObject.SetActive(false);
             m_DTell.gameObject.SetActive(false);
-
-            // ---- horn button on the left of the bottom HUD block (pointer-only, press & hold)
-            m_DHornRt = Zone("DesktopHorn", DesktopHudLayout.HornSize);
-            m_DHornBg = m_DHornRt.gameObject.AddComponent<Image>();
-            var face = Rect("Face", m_DHornRt);
-            face.anchorMin = Vector2.zero;
-            face.anchorMax = Vector2.one;
-            m_DHornFace = face.gameObject.AddComponent<UnityEngine.UI.Image>();
-            m_DHornFace.raycastTarget = false;
-            var hornBtn = m_DHornRt.gameObject.AddComponent<HornButtonWidget>();
-            hornBtn.onHeldChanged = held => Game.Core.AudioCues.HornHudHeld = held;
-            m_DHornLabel = DLabel(m_DHornRt, "Label", HudTexts.Horn, strong, 28, TextAnchor.MiddleCenter, P.Ink,
-                Vector2.zero, DesktopHudLayout.HornSize).rectTransform;
-            SetHornFace(false);
-            m_DHornRt.gameObject.SetActive(false);
-        }
-
-        void SetHornFace(bool pressed)
-        {
-            m_DHornBg.color = pressed ? P.Accent : P.GaugeTrack;
-            m_DHornFace.color = pressed ? P.ButtonPressed : P.Button;
-            var face = m_DHornFace.rectTransform;
-            face.offsetMin = new Vector2(2f, pressed ? 1f : 3f);
-            face.offsetMax = new Vector2(-2f, pressed ? -3f : -2f);
-            m_DHornLabel.anchoredPosition = new Vector2(0f, pressed ? -1f : 0f);
         }
 
         Text AirRow(int circuit, float y, out Image bar)
@@ -295,13 +268,11 @@ namespace Game.UI.Driving
             LayoutMirrorHead(m_HeadR, m_D.MirrorRight, m_D.MirrorWideRight, m_D.ShowMirrorWide, d.MirrorOuterLimits.HasValue);
             SetRect(m_ReverseRt, m_D.ReverseView);
             SetRect(m_DevToggleRt, m_D.DevToggle);
-            SetRect(m_DHornRt, m_D.Horn);
             SetRect(m_DevPanelRt, m_D.DevPanel);
             SetRect(m_LabRt, m_D.DevPanel);
             if (d.Telemetry) SetRect(m_TelemetryRt, m_D.Telemetry);
             SetRect(m_DevTextRt, m_D.DevText);
             if (m_DevToggleRt.gameObject.activeSelf != m_D.ShowDevToggle) m_DevToggleRt.gameObject.SetActive(m_D.ShowDevToggle);
-            if (m_DHornRt.gameObject.activeSelf != m_D.ShowHorn) m_DHornRt.gameObject.SetActive(m_D.ShowHorn);
 
             // Keep the shared result meaningful for tests / captures written against HudLayoutResult.
             m_L = default;
@@ -355,8 +326,6 @@ namespace Game.UI.Driving
             }
             if (m_DStrip != null) m_DStrip.gameObject.SetActive(desktop && m_D.ShowStrip);
             if (m_DTell != null) m_DTell.gameObject.SetActive(desktop);
-            if (m_DHornRt != null) m_DHornRt.gameObject.SetActive(desktop && m_D.ShowHorn);
-            if (!desktop) Game.Core.AudioCues.HornHudHeld = false;
             if (!desktop && !m_DevToggleRt.gameObject.activeSelf) m_DevToggleRt.gameObject.SetActive(true);
             MirrorHousingStyle(m_HeadL, desktop);
             MirrorHousingStyle(m_HeadR, desktop);
@@ -386,12 +355,6 @@ namespace Game.UI.Driving
         /// <summary>Monitor strip values. Prebuilt strings, change detection, no allocation.</summary>
         void RefreshDesktop(VehicleBody v, int speed, string gear, float rpm, float rpmMax, bool park)
         {
-            bool hornActive = Game.Core.AudioCues.AnyHornHeld;
-            if (hornActive != m_DLastHorn)
-            {
-                m_DLastHorn = hornActive;
-                SetHornFace(hornActive);
-            }
             if (m_Readout.SetSpeed(speed)) m_DSpeed.text = m_Readout.Speed;
             if (m_Readout.SetGear(gear)) m_DGear.text = m_Readout.Gear;
 

@@ -13,6 +13,7 @@ namespace Game.UI.Skins
         readonly PanelSettings panel;
         Label goal, eta, drive, clock;
         int arrival, minutes, now;
+        string tripLabel, destination; // Parsed once per trip, not every frame.
 
         public Journey(NavigationService source, Transform host)
         {
@@ -58,13 +59,16 @@ namespace Game.UI.Skins
 
         public void Tick(bool visible)
         {
+            visible &= !nav.ShowingFinale;
             var root = document.rootVisualElement;
             if (root == null) return;
             if (goal?.panel == null) Bind();
             if (root.visible != visible) root.visible = visible;
             if (!visible) return;
             var g = nav.Guidance;
-            var name = nav.Trip?.Label ?? (nav.HasPin ? nav.NameOf(nav.PinName) : null);
+            var trip = nav.Trip?.Label;
+            if (!ReferenceEquals(trip, tripLabel)) destination = CourseCard.Destination(tripLabel = trip);
+            var name = destination ?? (nav.HasPin ? nav.NameOf(nav.PinName) : null);
             if (string.IsNullOrEmpty(name))
                 name = nav.DeliveryDock.HasValue ? "Dojazd do rampy" : nav.HasPin ? "Punkt na mapie" : "Jazda swobodna";
             if (goal.text != name) goal.text = name;

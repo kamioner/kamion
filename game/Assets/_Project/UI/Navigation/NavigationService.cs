@@ -36,6 +36,9 @@ namespace Game.UI.Navigation
         NavGuidance m_Guide;
         /// <summary>GPS voice announcements + the NAVVOICE evidence log (on with launch argument <c>-nav_log &lt;s&gt;</c>).</summary>
         public readonly NavVoiceAnnouncer Voice = new NavVoiceAnnouncer();
+        public NavVoicePlayer VoicePlayer { get; set; }
+        public bool VoiceBusy => VoicePlayer && (VoicePlayer.Speaking || VoicePlayer.Pending ||
+            VoicePlayer.Queue.Count > 0 || VoicePlayer.Duck01 > 0f);
         NavMapData m_Map;
         readonly System.Collections.Generic.List<NavMapData> m_Drawn = new System.Collections.Generic.List<NavMapData>();
         NavMapData[] m_Neighbours = System.Array.Empty<NavMapData>();
@@ -53,6 +56,8 @@ namespace Game.UI.Navigation
         /// <see cref="StartTrip"/>, moved by every <see cref="SwitchRegion"/> (old origin - oldToNew).</summary>
         public double AnchorX, AnchorY;
         public Vector2? DeliveryDock { get; set; }
+        /// <summary>The settlement or its pickup instructions own the HUD until dismissed or accepted.</summary>
+        public bool ShowingFinale { get; set; }
         public Vector2? ReverseStart { get; set; }
         public float ReverseHeadingDeg { get; set; }
         /// <summary>ADR 0302: multi-tile trip (route over several streamed tiles) or null.</summary>
@@ -69,9 +74,20 @@ namespace Game.UI.Navigation
         // EPSG:2180 point used to qualify the current batch, independent of an active trip.
         public double OfferX, OfferY;
         public System.Action<string> RequestTrip;
+        public System.Action<string> RequestMemoryTrip;
+        public System.Func<string, (decimal? lastPayment, decimal? bonus)> OfferHistory;
+        public System.Action EnableGps;
+        // Keep tracking for streaming, road warnings and the dock while driver guidance is off.
+        public bool WithoutGps { get; set; }
+        public bool GpsKeyInUse { get; set; }
         public System.Action RestoreCargoRoute;
         public System.Action AbandonCargo;
         public string ActiveCargoId;
+        /// <summary>Short landmark line taking the place of a distant turn until the next announcement.</summary>
+        public string DispatcherLine { get; set; }
+        public bool GuideVisible { get; set; }
+        public bool LocalInstruction => DeliveryDock.HasValue || GuideVisible;
+        public bool ShowTurn => !WithoutGps && !LocalInstruction && DispatcherLine == null;
 
         /// <summary>ADR 0307 (D91): the combination the road limits are compared with. The weight follows
         /// <see cref="WeightKgSource"/> (mass of the vehicle model) when set; height / length / axle load = constants.</summary>
@@ -275,6 +291,7 @@ namespace Game.UI.Navigation
 
         void Update()
         {
+            if (Game.UI.Skins.MainMenu.MainMenuScreen.Paused) return;
             if (m_Graph == null) return;
             float dt = Time.deltaTime;
             Sample(dt);
@@ -291,7 +308,8 @@ namespace Game.UI.Navigation
                 if (!m_Work.Pending) BeginReroute();
                 m_Tracker.ClearOffRoute();
             }
-            if (Voice.Active && m_Guide.HasRoute && m_Guide.OnRoute) Voice.Update(m_Trip != null && m_Trip.Combined != null ? m_Trip.NamesGraph : m_Graph, Path, ref m_Guide, SpeedMs, Time.unscaledTime);
+            if (!WithoutGps && !DeliveryDock.HasValue && Voice.Active && m_Guide.HasRoute && m_Guide.OnRoute)
+                Voice.Update(m_Trip != null && m_Trip.Combined != null ? m_Trip.NamesGraph : m_Graph, Path, ref m_Guide, SpeedMs, Time.unscaledTime);
             UpdateRestriction(Time.unscaledDeltaTime);
             m_StreetT -= Time.unscaledDeltaTime;
             int e = -1;

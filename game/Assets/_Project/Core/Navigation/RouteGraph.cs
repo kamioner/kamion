@@ -230,6 +230,7 @@ namespace Game.Core.Navigation
         public static RouteGraph Load(string regionId)
         {
             if (string.IsNullOrEmpty(regionId)) return null;
+            if (StartupPrepared.TryGet(ResourceFolder + regionId + ResourceSuffix, out RouteGraph ready)) return ready;
             var ta = Resources.Load<TextAsset>(ResourceFolder + regionId + ResourceSuffix);
             if (ta == null) return null;
             try { return Parse(ta.bytes); }

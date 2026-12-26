@@ -8,6 +8,7 @@
   -->
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
+    <DefineConstants>$(DefineConstants);DELIVERY_FAULT_TESTS</DefineConstants>
     <RootNamespace>LoopRunner.Tests</RootNamespace>
     <!-- Unity 6 compiles C# 9; keep the shared sources within that language version. -->
     <LangVersion>9.0</LangVersion>
@@ -19,6 +20,8 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Include="../../../game/Assets/_Project/Gameplay/DeliveryFiles.cs" />
+    <Compile Include="../../../game/Assets/_Project/Gameplay/DeliverySaveStatus.cs" />
     <Compile Include="../../../game/Assets/_Project/Telemetry/FrameCsvFormat.cs" LinkBase="Telemetry" />
     <Compile Include="../../../game/Assets/_Project/Core/DriveCheckpoint.cs" />
     <Compile Include="../../../game/Assets/_Project/Core/RouteBookmark.cs" />
@@ -29,6 +32,7 @@
     <Compile Include="../../../game/Assets/_Project/Core/Settings/PcSettingsStore.cs" />
     <Compile Include="../../../game/Assets/_Project/Gameplay/DeliveryFlow.cs;../../../game/Assets/_Project/Gameplay/TrailerMatch.cs" />
     <Compile Include="../../../game/Assets/_Project/Gameplay/DeliveryLedger.cs" />
+    <Compile Include="../../../game/Assets/_Project/Gameplay/OfferAcceptance.cs" />
     <Compile Include="../../../game/Assets/_Project/Gameplay/DeliveryRecovery.cs" />
     <Compile Include="../../../game/Assets/_Project/Gameplay/DeliveryReceipt.cs" />
     <Compile Include="../../../game/Assets/_Project/Gameplay/CompanyDirectory.cs" />
@@ -36,6 +40,18 @@
     <Compile Include="../../../game/Assets/_Project/Gameplay/BackhaulIndex.cs" />
     <Compile Include="../../../game/Assets/_Project/Gameplay/FuelQuote.cs" />
     <Compile Include="../../../game/Assets/_Project/Gameplay/RefuelVolume.cs" />
+    <Compile Include="../../../game/Assets/_Project/Gameplay/CompanyFiles.cs;../../../game/Assets/_Project/Gameplay/StartPlace.cs" />
+    <Compile Include="../../../game/Assets/_Project/Core/GameDataPath.cs" />
+    <Compile Include="../../../game/Assets/_Project/Gameplay/CompanyProfile.cs" />
+    <Compile Include="../../../game/Assets/_Project/Gameplay/FuelLedger.cs" />
+    <Compile Include="../../../game/Assets/_Project/Gameplay/CourseMeter.cs" />
+    <Compile Include="../../../game/Assets/_Project/UI/Skins/PayoutCard.cs" />
+    <Compile Include="../../../game/Assets/_Project/UI/Skins/DispatchLabels.cs" />
+    <Compile Include="../../../game/Assets/_Project/Gameplay/MainMenuSession.cs" />
+    <Compile Include="../../../game/Assets/_Project/UI/Skins/Modules/MainMenu/MainMenuModel.cs" />
+    <Compile Include="../../../game/Assets/_Project/UI/Skins/Modules/MainMenu/PauseState.cs" />
+    <Compile Include="../../../game/Assets/_Project/UI/Skins/CourseCard.cs" />
+    <Compile Include="../../../game/Assets/_Project/UI/Skins/PlaceNames.cs" />
     <Compile Include="*.cs" />
   </ItemGroup>
 

@@ -58,7 +58,10 @@ namespace Game.UI.Settings
         public const string GpsVoiceNote = "Nawigacja zapowiada manewry. W tym czasie dźwięki silnika i otoczenia cichną.";
 
         // ---- gameplay / HUD
+        public const string SectionTraffic = "RUCH NA DROGACH";
+        public const string Traffic = "Inne samochody";
         public const string HudDetail = "Tryb HUD";
+        public const string FirstCourseHints = "Podpowiedzi pierwszego kursu";
         public static readonly string[] HudDetailLabels = { "podstawowy", "rozszerzony" };
         public const string HudDetailNote = "Domyślnie tryb HUD przełącza klawisz I.";
         public const string CabHud = "HUD w kabinie";
@@ -83,6 +86,9 @@ namespace Game.UI.Settings
         public const string MirrorYaw = "Na zewnątrz / do środka";
         public const string MirrorPitch = "W dół / w górę";
         public const string MirrorNote = "Domyślnie okienka lusterek przełącza klawisz L. Regulacja zmienia kąt obu lusterek głównych.";
+        public const string SectionDocking = "COFANIE DO RAMPY", DockHelp = "Pomoc przy cofaniu";
+        public static readonly string[] DockHelpLabels = { "wyłączona", "samo pole", "pełna" };
+        public const string DockHelpNote = "Pełna: pole na asfalcie, przewidywany tor naczepy i odczyty przy kamerze cofania.";
         public const string Preview = "Podgląd układu (monitor 16:9)";
 
         public const string Defaults = "Przywróć domyślne";

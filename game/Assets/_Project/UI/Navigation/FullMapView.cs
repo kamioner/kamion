@@ -92,12 +92,27 @@ namespace Game.UI.Navigation
         Skins.DispatchBoard m_Board;
         readonly Skins.DispatchModel m_Dispatch = new Skins.DispatchModel();
 
-        public Func<string, (string client, decimal? paymentPln)> OfferTerms { get; set; }
+        public Func<string, (string client, decimal? paymentPln)> OfferTerms { get; set; } = CareerCatalog.Terms;
 
         bool SyncDispatch() => m_Dispatch.Sync(m_Nav.TripIds, m_Nav.TripLabels, m_Nav.Trip?.Id,
             m_Nav.CargoOfferStatus ?? m_Nav.Trip?.Label ?? NavText.TripNone, m_Nav.RequestTrip);
 
         public void ShowOffers() => m_Board?.ShowOffers();
+
+        string m_ProposedOffer;
+
+        /// <summary>Opens the offers with <paramref name="id"/> selected as soon as the scan finds it (first course).
+        /// Accepting it closes the map, so the player is back at the wheel.</summary>
+        public void OpenOffer(string id, bool firstCourse = false)
+        {
+            Open();
+            if (!m_Visible) return;
+            OpenBase();
+            m_Board?.ShowOffers(firstCourse ? id : null);
+            m_ProposedOffer = id;
+            m_CloseWhenAccepted = true;
+        }
+        bool m_CloseWhenAccepted;
 
         public void OpenBase()
         {
@@ -114,6 +129,8 @@ namespace Game.UI.Navigation
 
         void ReturnToMap()
         {
+            m_ProposedOffer = null;
+            m_CloseWhenAccepted = false;
             m_Board?.Dispose();
             m_Board = null;
             GetComponent<GraphicRaycaster>().enabled = true;
@@ -159,7 +176,8 @@ namespace Game.UI.Navigation
             int index = -1;
             if (leg >= 0 && !string.IsNullOrEmpty(ids[leg]))
                 foreach (var _ in TownPassage.Visits(new ArraySegment<string>(ids, 0, leg + 1))) index++;
-            SetVisits(ids, index);
+            SetVisits(ids, index, id => !string.IsNullOrEmpty(id) && char.IsUpper(id[0])
+                ? Skins.PlaceNames.Safe(id, Skins.PlaceNames.Unknown) : Skins.PlaceCatalog.Current.Place(id));
         }
 
         void CentreVisits()
@@ -332,6 +350,7 @@ namespace Game.UI.Navigation
         public void Open()
         {
             if (m_Visible || m_Nav == null || !m_Nav.Ready) return;
+            if (m_Nav.WithoutGps) m_Nav.EnableGps?.Invoke();
             m_Previous = EventSystem.current?.currentSelectedGameObject;
             m_First = EventSystem.current?.firstSelectedGameObject;
             s_Open = this;
@@ -357,6 +376,8 @@ namespace Game.UI.Navigation
 
         public void Close()
         {
+            m_ProposedOffer = null;
+            m_CloseWhenAccepted = false;
             if (m_Board != null) ReturnToMap();
             if (m_Visible) ReleaseFocus();
             SetVisible(false);
@@ -518,11 +539,18 @@ namespace Game.UI.Navigation
         void LateUpdate()
         {
             if (!m_Visible) return;
+            // Accepting on the board ends the pre-trip preview before the route can be shown.
+            if (m_Nav.WithoutGps) { Close(); return; }
             if (m_Board != null)
             {
                 if (SyncDispatch())
                 {
-                    if (m_Dispatch.Accepted) ReturnToMap();
+                    if (m_Dispatch.Accepted)
+                    {
+                        if (m_CloseWhenAccepted) Close();
+                        else ReturnToMap();
+                    }
+                    else if (m_ProposedOffer != null && m_Board.Propose(m_ProposedOffer)) m_ProposedOffer = null;
                     else m_Board.Refresh();
                 }
                 return;

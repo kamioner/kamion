@@ -110,6 +110,74 @@ namespace Game.Tests.PlayMode
             button.SendEvent(submit);
         }
 
+        [TestCase("dysp")]
+        [TestCase("list")]
+        public void NewJobReplacesAnOrdinaryRouteHiddenAfterTheScan(string skin)
+        {
+            var original = SkinCatalog.Current.Info.id;
+            try
+            {
+                SkinCatalog.Select(skin, false);
+                var model = new DispatchModel();
+                model.ReadOffer = id => id == "job"
+                    ? new DispatchModel.Offer("Firma", "Cel", "Palety", 150m) : null;
+                string sent = null;
+                var ids = new[] { "tykocin" };
+                model.Sync(ids, ids, null, null, id => sent = id);
+                using var board = new DispatchBoard(model, () => { });
+                board.ShowOffers();
+                model.Select("tykocin");
+                ids = new[] { "tykocin", "job" };
+                model.Sync(ids, new[] { "Tykocin", "Palety" }, null, null, id => sent = id);
+                board.Refresh();
+                Assert.IsTrue(model.Confirm());
+                Assert.AreEqual("job", sent);
+            }
+            finally { SkinCatalog.Select(original, false); }
+        }
+
+        [UnityTest]
+        public IEnumerator FirstRouteFitsAboveTheOffer()
+        {
+            var model = new DispatchModel();
+            var ids = new[] { "etap2-powrot" };
+            model.Sync(ids, new[] { "Opakowania zwrotne" }, null, null, _ => { });
+            model.ReadOffer = _ => new DispatchModel.Offer("Firma", "Cel", "Palety", 246m);
+            using var board = new DispatchBoard(model, () => { });
+            board.ShowOffers(ids[0]);
+            var root = GameObject.Find("Dispatch").GetComponent<UIDocument>().rootVisualElement;
+            yield return null;
+            yield return null;
+            var card = root.Q(className: "document").layout;
+            var chart = root.Q(className: "chart").layout;
+            Assert.Greater(chart.height, 0);
+            Assert.AreEqual(card.xMin, chart.xMin, 1);
+            Assert.Less(chart.yMax, card.yMin);
+        }
+
+        [TestCase("dysp")]
+        [TestCase("list")]
+        public void FirstJobShowsOnlyItsCard(string skin)
+        {
+            var original = SkinCatalog.Current.Info.id;
+            try
+            {
+                SkinCatalog.Select(skin, false);
+                var model = new DispatchModel();
+                var ids = new[] { "other", "job" };
+                model.Sync(ids, ids, null, null, _ => { });
+                using var board = new DispatchBoard(model, () => { });
+                var root = GameObject.Find("Dispatch").GetComponent<UIDocument>().rootVisualElement;
+                board.ShowOffers("job");
+                Assert.AreEqual("job", model.Selected);
+                Assert.AreEqual(DisplayStyle.None, root.Q<Button>("back").parent.style.display.value);
+                Assert.IsTrue(root.Q<Button>("confirm").enabledSelf);
+                board.ShowOffers();
+                Assert.AreEqual("Zlecenia", root.Q(className: "table").Q<Label>().text);
+            }
+            finally { SkinCatalog.Select(original, false); }
+        }
+
         [UnityTest]
         public IEnumerator SkinChangePreservesTermsAndRejectedSelection()
         {
@@ -128,16 +196,19 @@ namespace Game.Tests.PlayMode
                 board.ShowOffers();
                 yield return null;
                 var root = GameObject.Find("Dispatch").GetComponent<UIDocument>().rootVisualElement;
-                Submit(root.Q<ScrollView>("choices").Query<Button>().ToList()[1]);
+                Submit(root.Q<ScrollView>("choices").Query<Button>().ToList()[0]);
                 foreach (var skin in new[] { "dysp", "list" })
                 {
                     SkinCatalog.Select(skin, false);
                     yield return null;
                     Assert.AreEqual("job", model.Selected);
-                    Assert.AreEqual("Cel", root.Q<Label>("end").text);
+                    var column = root.Q(className: "columns").Q<Label>(className: "service");
+                    Assert.AreEqual("Oferta", column.text, "This column contains a fare or a route type");
+                    Assert.AreEqual("12,34 zł", root.Q<ScrollView>("choices").Q<Label>("service").text);
+                    StringAssert.Contains("Cel", root.Q<Label>("to").text);
                     Assert.AreEqual("Palety", root.Q<Label>("freight").text);
                     StringAssert.Contains("Test", root.Q<Label>("terms").text);
-                    StringAssert.Contains("12,34 zł", root.Q<Label>("terms").text);
+                    Assert.AreEqual("12,34 zł", root.Q<Label>("amount").text);
                 }
                 Assert.IsEmpty(requests);
                 Submit(root.Q<Button>("confirm"));

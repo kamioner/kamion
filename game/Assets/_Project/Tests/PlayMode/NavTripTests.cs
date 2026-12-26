@@ -24,6 +24,60 @@ namespace Game.Tests
     /// </summary>
     public class NavTripTests
     {
+        [Test]
+        public void PauseDefersAutomaticSaveRetryUntilResume()
+        {
+            var host = new GameObject("Deferred save");
+            var state = new Game.UI.Skins.MainMenu.PauseState(true, null, null, null, null);
+            var menu = Game.UI.Skins.MainMenu.MainMenuScreen.Create(
+                new Game.UI.Skins.MainMenu.MainMenuModel(pause: state));
+            try
+            {
+                var follower = host.AddComponent<NavStreamFollower>();
+                const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+                var status = typeof(NavStreamFollower).GetField("m_Save", flags).GetValue(follower);
+                int writes = 0;
+                System.Action retry = () => writes++;
+                status.GetType().GetMethod("Fail").Invoke(status,
+                    new object[] { "Kurs", new System.IO.IOException(), retry, true, null });
+                status.GetType().GetMethod("Later").Invoke(status, new object[] { Time.unscaledTime - 12f });
+                var tick = typeof(NavStreamFollower).GetMethod("LateUpdate", flags);
+                tick.Invoke(follower, null);
+                Assert.Zero(writes);
+                menu.ClosePause();
+                tick.Invoke(follower, null);
+                Assert.AreEqual(1, writes);
+            }
+            finally
+            {
+                menu.ClosePause();
+                Object.DestroyImmediate(host);
+            }
+        }
+
+        [Test]
+        public void BothDisplaysYieldTheTurnToTheActiveInstruction()
+        {
+            var nav = New("Guidance").AddComponent<NavigationService>();
+            Assert.IsTrue(nav.ShowTurn);
+            nav.GuideVisible = true;
+            Assert.IsTrue(nav.LocalInstruction);
+            Assert.IsFalse(nav.ShowTurn);
+            nav.GuideVisible = false;
+            nav.DispatcherLine = "Łuk pod wiaduktem.";
+            Assert.IsFalse(nav.LocalInstruction);
+            Assert.IsFalse(nav.ShowTurn);
+            nav.DispatcherLine = null;
+            nav.DeliveryDock = Vector2.zero;
+            Assert.IsTrue(nav.LocalInstruction);
+            Assert.IsFalse(nav.ShowTurn);
+            nav.DeliveryDock = null;
+            nav.WithoutGps = true;
+            Assert.IsFalse(nav.ShowTurn);
+            nav.WithoutGps = false;
+            Assert.IsTrue(nav.ShowTurn);
+        }
+
         [TestCase("dw669-palety")]
         [TestCase("jezewo-materialy")]
         [TestCase("jezewo-powrot")]
@@ -75,11 +129,17 @@ namespace Game.Tests
         {
             const string path = "Assets/_Generated/World/dw678-06/World_dw678-06_High.unity";
             if (!System.IO.File.Exists(path)) Assert.Ignore("Requires imported DW678-06 High");
+            Assert.AreEqual(SimulationMode.FixedUpdate, Physics.simulationMode,
+                "Pickup uses VehicleBody.FixedUpdate. A preceding test left physics under manual control.");
             var scene = UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(path,
                 new UnityEngine.SceneManagement.LoadSceneParameters(UnityEngine.SceneManagement.LoadSceneMode.Additive));
             yield return scene;
             var world = UnityEngine.SceneManagement.SceneManager.GetSceneByPath(path);
             var lab = world.GetRootGameObjects().SelectMany(o => o.GetComponentsInChildren<DrivingLabBootstrap>()).Single();
+            Assert.AreEqual(1, lab.GetComponents<DeliveryDockAdapter>().Length);
+            Assert.AreEqual(1, lab.GetComponents<DockManoeuvre>().Length);
+            Assert.AreEqual(1, lab.GetComponents<CourseFinale>().Length);
+            Assert.LessOrEqual(lab.GetComponents<FirstCourseCoach>().Length, 1);
             var truck = lab.vehicle;
             lab.enabled = false;
             var start = truck.transform.position;
@@ -126,6 +186,40 @@ namespace Game.Tests
         }
 
         [Test]
+        public void UnloadKeyFollowsButtonBeforeTheNextInputSample()
+        {
+            var adapter = New("Unload").AddComponent<DeliveryDockAdapter>();
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+            var type = typeof(DeliveryDockAdapter);
+            var present = type.GetMethod("Present", flags);
+            var old = PcInputBridge.Confirm;
+            try
+            {
+                PcInputBridge.Confirm = null;
+                type.GetMethod("OpenJobs", flags).Invoke(adapter, null);
+                present.Invoke(adapter, new object[] { true, null, "Enter" });
+                Assert.AreSame(adapter, PcInputBridge.Confirm?.Target);
+                Assert.AreEqual("Confirm", PcInputBridge.Confirm.Method.Name);
+                Assert.AreEqual(-1, type.GetField("openFrame", flags).GetValue(adapter));
+                present.Invoke(adapter, new object[] { false, NavText.ApplyBrake, null });
+                Assert.IsNull(PcInputBridge.Confirm);
+            }
+            finally
+            {
+                adapter.enabled = false;
+                PcInputBridge.Confirm = old;
+            }
+        }
+
+        [Test]
+        public void PassingTheYardReleasesGuidanceButRetryKeepsIt()
+        {
+            Assert.IsFalse(DeliveryDockAdapter.InDockArea(false, 65));
+            Assert.IsTrue(DeliveryDockAdapter.InDockArea(true, 65));
+            Assert.IsFalse(DeliveryDockAdapter.InDockArea(true, 260));
+        }
+
+        [Test]
         public void DockOnlyAtAcceptedDestination()
         {
             const string job = "etap2-powrot";
@@ -142,6 +236,23 @@ namespace Game.Tests
             Assert.AreEqual(NavText.ReverseTrailer, DeliveryDockAdapter.ReverseCorrection(yaw + System.Math.PI, yaw));
             Assert.AreEqual(NavText.BackToDock, DeliveryDockAdapter.ReverseCorrection(yaw, yaw));
             Assert.AreEqual(NavText.BackToDock, DeliveryDockAdapter.ReverseCorrection(yaw + 2 * System.Math.PI, yaw));
+        }
+
+        [Test]
+        public void RetryKeepsTheManoeuvreActiveOutsideCloseRangeUntilDockIsCleared()
+        {
+            var trips = JsonUtility.FromJson<NavTripsData>(Resources.Load<TextAsset>("Nav/cargo_trips.authored").text);
+            var job = trips.Find("etap2-powrot");
+            Assert.Greater(System.Math.Abs(job.reverseY - job.dockY) - 13.6, job.dockLengthM + 13.6);
+            var adapter = New("Retry").AddComponent<DeliveryDockAdapter>();
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+            var type = typeof(DeliveryDockAdapter);
+            foreach (var name in new[] { "ReturnedToStart", "ClearDock" })
+            {
+                type.GetMethod(name, flags).Invoke(adapter, null);
+                foreach (var field in new[] { "approaching", "positioned" })
+                    Assert.AreEqual(name == "ReturnedToStart", type.GetField(field, flags).GetValue(adapter));
+            }
         }
 
         [Test]
@@ -461,7 +572,7 @@ namespace Game.Tests
                 var offers = (OfferAcceptance)type.GetProperty("Offers").GetValue(adapter);
                 var profile = store.Active;
                 bool Confirm() => (bool)type.GetMethod("Confirm").Invoke(adapter,
-                    new object[] { streamer, "job", "Cargo24t", 123, region });
+                    new object[] { streamer, "job", "Cargo24t", 123, region, null });
                 offers.Begin(trailer.GetEntityId().ToString());
                 var blocked = System.IO.Directory.CreateDirectory(
                     System.IO.Path.Combine(profile.DirectoryPath, "deliveries.bin.bak"));
@@ -608,7 +719,7 @@ namespace Game.Tests
                 Assert.IsTrue(flow.TryApply(flow.DeliveryId, 1, DeliveryFlow.Event.Coupled));
             if (stage == DeliveryFlow.Stage.AtDock)
                 Assert.IsTrue(flow.TryApply(flow.DeliveryId, 2, DeliveryFlow.Event.DockReached));
-            follower.SaveNow();
+            Assert.IsTrue(follower.SaveNow());
             var profile = follower.Companies.Active;
             DeliveryFlow.Stage ReadStage()
             {
@@ -619,13 +730,20 @@ namespace Game.Tests
             }
             Assert.AreEqual(stage, ReadStage());
 
+            // A busy writer must block menu exit without poisoning the next attempt.
+            var saveLock = System.IO.Path.Combine(profile.DirectoryPath, DeliveryRecovery.FileName + ".lock");
+            using (System.IO.File.Open(saveLock, System.IO.FileMode.OpenOrCreate, System.IO.FileAccess.Write, System.IO.FileShare.None))
+                Assert.IsFalse(follower.SaveNow());
+            Assert.AreEqual(stage, ReadStage());
+            Assert.IsTrue(follower.SaveNow());
+
             // SaveNow can run between the physics crossing and the next GPS update.
             job.agreedGrosz = 20000; // WORKING_VALUE repriced catalog
             var position = truck.transform.position;
             var other = graph.Tiles[graph.IndexOf(A)];
             truck.transform.position = new Vector3((float)(other.anchorX - streamer.AnchorX), 0,
                 (float)(other.anchorY - streamer.AnchorY));
-            follower.SaveNow();
+            Assert.IsTrue(follower.SaveNow());
             truck.transform.position = position;
             Assert.AreEqual(Game.Core.SaveVersionGate.Result.Allowed,
                 profile.Recovery.Inspect(profile.Id, out var detour, out _, out var terms));
@@ -633,7 +751,7 @@ namespace Game.Tests
             Assert.IsTrue(terms.offRoute);
             Assert.AreEqual(0, terms.leg);
             Assert.AreEqual(10000, terms.grosz);
-            follower.SaveNow();
+            Assert.IsTrue(follower.SaveNow());
 
             var replacement = New("Loaded trailer").AddComponent<TrailerBody>();
             replacement.Initialize(vehicleData, CargoPreset.Cargo24t, truck.Model.MassProps.Mass);

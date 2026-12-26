@@ -24,6 +24,7 @@ namespace Game.Gameplay
         public Guid DeliveryId { get; }
         public Status State { get; }
         public decimal? Payment { get; }
+        public decimal? MemoryBonus { get; }
 
         public readonly struct Visit
         {
@@ -62,6 +63,7 @@ namespace Game.Gameplay
             DeliveryId = receipt.DeliveryId;
             State = receipt.State;
             Payment = receipt.Payment;
+            MemoryBonus = receipt.MemoryBonus;
             ProfileId = profileId;
             visits = traversal.AsReadOnly();
         }
@@ -72,9 +74,24 @@ namespace Game.Gameplay
             visits = null;
             DeliveryId = id;
             Payment = delivery?.Payment;
+            MemoryBonus = Payment.HasValue ? delivery.BonusGrosz / 100m : null;
             State = delivery == null ? Status.UnknownDelivery
                 : delivery.IsAbandoned ? Status.Abandoned
                 : Payment.HasValue ? Status.Paid : Status.Pending;
+        }
+
+        // A rolled-back return job can follow the paid checkpoint. Only bypass those
+        // abandoned rows when the restored delivery itself is already settled.
+        internal static DeliveryLedger.Delivery ForDock(DeliveryLedger.Snapshot snapshot, DeliveryFlow flow)
+        {
+            var entries = snapshot.Entries;
+            int index = entries.Count - 1;
+            if (flow?.Current == DeliveryFlow.Stage.Unloaded)
+                while (index >= 0 && entries[index].IsAbandoned) index--;
+            if (index < 0) return null;
+            var latest = entries[index];
+            if (flow == null) return latest;
+            return latest.Id == flow.DeliveryId && latest.DefinitionId == flow.DefinitionId ? latest : null;
         }
 
         public static DeliveryReceipt Find(DeliveryLedger.Snapshot snapshot, Guid deliveryId)

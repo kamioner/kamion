@@ -1,0 +1,42 @@
+{
+  "schema": "truck-sim-pl/career/1",
+  "_note": "Klienci są zmyśleni. Klient = odbiorca kursu (companyId z cargo_trips.authored.json). Kwoty: D102, WORKING_VALUE. regularOffers otwierają się po paidDeliveriesForNewOffers dostawach dla klienta (EconomySettings.json).",
+  "clients": [
+    {"id": "magazyn-wiadukt", "name": "Składnica Podwiadukt", "about": "Zbiera puste opakowania i odsyła je z nowymi paletami."},
+    {"id": "zaklad-dw678", "name": "Skrzyniarnia Zagajna", "about": "Składa skrzynie i naprawia palety. Rampa od zachodu."},
+    {"id": "zaklad-wiadukt", "name": "Tłocznia Łoskot", "about": "Tłoczy blachę na zmiany. Palety schodzą im każdego dnia."},
+    {"id": "plac-tykocin", "name": "Materiały Nadnarewka", "about": "Skład budowlany za Narwią. Najdłuższa trasa w okolicy."},
+    {"id": "baza-bialystok", "name": "Przeładownia Narożna", "about": "Przyjmuje palety zwrotne z całego Podlasia."}
+  ],
+  "regularOffers": [
+    {
+      "id": "etap2-tam-staly",
+      "basedOn": "etap2-tam",
+      "label": "Pełny zestaw palet · magazyn przy węźle Wiadukt → zakład przy DW678",
+      "cargoPreset": "Gross40t",
+      "grossKg": 40000,
+      "agreedGrosz": 30000
+    },
+    {
+      "id": "etap2-powrot-staly",
+      "basedOn": "etap2-powrot",
+      "label": "Pełny zestaw opakowań · zakład przy DW678 → magazyn przy węźle Wiadukt",
+      "cargoPreset": "Gross40t",
+      "grossKg": 40000,
+      "agreedGrosz": 29500
+    }
+  ],
+  "takeovers": [
+    {
+      "enabled": false,
+      "_note": "UNVERIFIED. Dodatkowy prawy pas DW678, około 5,73 km przed celem. Przed włączeniem sprawdzić w grze miejsce postoju, omijanie przez ruch i czas przejazdu do wypłaty.",
+      "id": "przejmij-zestaw",
+      "basedOn": "etap2-powrot",
+      "fromTile": "dw678-03",
+      "label": "Przejmij zestaw · DW678 → magazyn przy węźle Wiadukt",
+      "agreedGrosz": 12000,
+      "startX": 773333.1, "startY": 586126.1, "startYawDeg": 41.3,
+      "pickupX": 773333.1, "pickupY": 586126.1
+    }
+  ]
+}

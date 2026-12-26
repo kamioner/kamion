@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -14,16 +15,15 @@ namespace Game.UI.Skins
             public readonly string Client, Destination, Freight, Amount;
             public Offer(string client, string destination, string freight, decimal? paymentPln)
             {
-                Client = string.IsNullOrWhiteSpace(client) ? "brak danych" : client;
+                Client = string.IsNullOrWhiteSpace(client) ? "" : client;
                 Destination = destination;
                 Freight = freight;
-                Amount = paymentPln.HasValue
-                    ? paymentPln.Value.ToString("N2", System.Globalization.CultureInfo.GetCultureInfo("pl-PL")) + " zł"
-                    : "brak danych";
+                Amount = paymentPln.HasValue ? ReceiptMoney.Amount(paymentPln.Value) : "";
             }
         }
 
         public Func<string, Offer?> ReadOffer { get; set; }
+        public bool Rejected => rejection != null;
         public bool Accepted { get; private set; }
         string pending, notice, rejection;
         public string Status => pending != null ? "Trwa potwierdzanie…" :
@@ -71,11 +71,13 @@ namespace Game.UI.Skins
 
         // RequestTrip returns void. Sync observes the actual trip after the synchronous request.
 
-        public bool Confirm()
+        public bool Confirm() => ConfirmWith(request);
+
+        internal bool ConfirmWith(Action<string> choose)
         {
-            if (!CanConfirm) return false;
+            if (!CanConfirm || choose == null) return false;
             pending = Selected;
-            request(pending);
+            choose(pending);
             return true;
         }
     }
@@ -86,6 +88,7 @@ namespace Game.UI.Skins
         readonly Action close;
         readonly Texture map;
         readonly Station station;
+        readonly Navigation.NavigationService navigation;
         readonly Func<string, (string client, decimal? paymentPln)> terms;
         readonly Action abandon;
         readonly Func<string> activeCargo;
@@ -104,6 +107,7 @@ namespace Game.UI.Skins
             this.activeCargo = activeCargo;
             if (nav)
             {
+                navigation = nav;
                 station = new Station(nav);
                 model.ReadOffer = ReadOffer;
             }
@@ -132,7 +136,25 @@ namespace Game.UI.Skins
             UnityEngine.Object.Destroy(panel);
         }
 
-        public void ShowOffers() { offers = true; Refresh(); }
+        string firstJob;
+
+        public void ShowOffers(string firstCourse = null)
+        {
+            firstJob = firstCourse;
+            offers = true;
+            if (firstJob != null) model.Select(firstJob);
+            Refresh();
+        }
+
+        /// <summary>Selects an offer and puts the focus on "Jadę": one press takes the course.</summary>
+        public bool Propose(string id)
+        {
+            model.Select(id);
+            if (model.Selected != id) return false;
+            offers = true;
+            Refresh();
+            return true;
+        }
 
         void BindStation(VisualElement view)
         {
@@ -157,28 +179,73 @@ namespace Game.UI.Skins
             var job = station.Job(id);
             if (job == null) return null;
             var quote = terms?.Invoke(id);
-            var client = DispatchClient.Label(quote?.client, job.companyId);
+            var client = DispatchClient.Label(quote?.client ?? PlaceCatalog.Current.Client(job.companyId), job.companyId);
             var payment = quote?.paymentPln ?? (job.agreedGrosz > 0 ? (decimal?)job.AgreedPln : null);
             var freight = Enum.TryParse<Game.Vehicle.Runtime.CargoPreset>(job.cargoPreset, out var preset)
-                ? Game.Vehicle.Runtime.CargoPresets.DisplayNamePl(preset) : job.cargoPreset;
+                ? Game.Vehicle.Runtime.CargoPresets.DisplayNamePl(preset) : "Ładunek";
             return new DispatchModel.Offer(client, Station.Place(job.goalTile), freight, payment);
+        }
+
+        CourseCard Card(int index)
+        {
+            var id = model.Ids[index];
+            var label = index < model.Labels.Length ? model.Labels[index] : null;
+            var offer = model.ReadOffer?.Invoke(id);
+            if (!offer.HasValue)
+                return CourseCard.Route(label, station?.Region, Station.Place(station?.Route(id)?.goalTile));
+            var tiles = station?.Job(id)?.tiles;
+            return CourseCard.Job(label, tiles?.Length > 0 ? Station.Place(tiles[0]) : station?.Region,
+                offer.Value.Destination, offer.Value.Freight, offer.Value.Client, offer.Value.Amount,
+                PlaceCatalog.Preview(id)?.CardRoad);
         }
 
         void Detail(VisualElement view, int index)
         {
+            var card = Card(index);
+            view.Q<Label>("amount").text = card.Amount;
+            view.Q<Label>("kind").text = card.Heading;
+            view.Q<Label>("from").text = card.From;
+            view.Q<Label>("to").text = card.To;
+            view.Q<Label>("freight").text = card.Freight;
+            view.Q<Label>("road").text = card.Road;
+            view.Q<Label>("road-caption").style.display = view.Q<Label>("road").style.display =
+                card.Road.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+            ShowRoute(view, PlaceCatalog.Preview(model.Ids[index]));
             var id = model.Ids[index];
-            var offer = model.ReadOffer?.Invoke(id);
-            var cargo = station?.Job(id);
-            view.Q<Label>("number").text = id.ToUpperInvariant();
-            view.Q<Label>("kind").text = offer.HasValue ? "Zlecenie przewozu" : "Karta trasy";
-            view.Q<Label>("from").text = cargo?.tiles?.Length > 0 ? Station.Place(cargo.tiles[0]) : station?.Region;
-            view.Q<Label>("to").text = index < model.Labels.Length ? model.Labels[index] : id;
-            view.Q<Label>("freight").text = offer?.Freight ?? "Przejazd bez zlecenia";
-            view.Q<Label>("end").text = offer?.Destination ?? Station.Place(station?.Route(id)?.goalTile);
-            view.Q<Button>("confirm").text = offer.HasValue ? "Przyjmij zlecenie" : "Wyznacz trasę";
+            bool job = model.ReadOffer?.Invoke(id) != null;
+            var history = navigation?.OfferHistory?.Invoke(id) ?? default;
+            bool offer = job && history.bonus > 0 && navigation?.RequestMemoryTrip != null &&
+                string.IsNullOrEmpty(activeCargo?.Invoke());
+            var confirm = view.Q<Button>("confirm");
+            confirm.text = !job ? "Wyznacz trasę" : offer ? "Jadę z GPS" : "Jadę";
+            confirm.style.width = Length.Percent(offer ? 47 : 99);
+            var memory = view.Q<Button>("memory");
+            memory.style.display = view.Q<Label>("memory-rule").style.display = offer ? DisplayStyle.Flex : DisplayStyle.None;
+            if (offer) memory.text = ReceiptMoney.MemoryOffer(history.bonus.Value);
             var termsLabel = view.Q<Label>("terms");
-            termsLabel.style.display = offer.HasValue ? DisplayStyle.Flex : DisplayStyle.None;
-            if (offer.HasValue) termsLabel.text = $"Klient: {offer.Value.Client}   ·   Kwota: {offer.Value.Amount}";
+            termsLabel.style.display = card.Client.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+            termsLabel.text = "Klient: " + card.Client;
+            if (history.lastPayment.HasValue) termsLabel.text += "\n" + ReceiptMoney.LastDelivery(history.lastPayment);
+        }
+
+        // The whole route from A to B replaces the map of the surroundings when it is known.
+        void ShowRoute(VisualElement view, CoursePreview preview)
+        {
+            var around = view.Q<Image>("map");
+            around.parent.Q<RouteMap>()?.RemoveFromHierarchy();
+            around.style.display = preview == null && map ? DisplayStyle.Flex : DisplayStyle.None;
+            view.Q<Label>("map-title").text = preview == null ? "Mapa okolicy" : "Trasa kursu";
+            if (preview != null) around.parent.Add(new RouteMap(preview, SkinCatalog.Current));
+        }
+
+        // Plain routes are not work, so they show only when there is no job. The GPS map still offers them.
+        List<int> Order()
+        {
+            var jobs = new List<int>();
+            var routes = new List<int>();
+            for (int i = 0; i < model.Ids.Length; i++)
+                (model.ReadOffer?.Invoke(model.Ids[i]) != null ? jobs : routes).Add(i);
+            return jobs.Count > 0 ? jobs : routes;
         }
 
         public void Refresh()
@@ -199,7 +266,7 @@ namespace Game.UI.Skins
             if (!offers)
             {
                 var open = view.Q<Button>("offers");
-                open.clicked += ShowOffers;
+                open.clicked += () => ShowOffers();
                 open.Focus();
                 return;
             }
@@ -215,39 +282,107 @@ namespace Game.UI.Skins
             var confirm = view.Q<Button>("confirm");
             // Reserve the document height even when the destination or terms wrap.
             var table = choices.parent;
+            if (firstJob != null)
+            {
+                table.style.display = DisplayStyle.None;
+                var status = view.Q<Label>("status");
+                confirm.parent.Insert(confirm.parent.IndexOf(confirm), status);
+                status.style.width = Length.Percent(99);
+                status.style.display = model.Rejected ? DisplayStyle.Flex : DisplayStyle.None;
+            }
             choices.style.flexShrink = 1;
             choices.style.minHeight = 0;
-            confirm.parent.RegisterCallback<GeometryChangedEvent>(e =>
-                table.style.bottom = table.parent.layout.height - e.newRect.yMin + 12);
+            // The first offer has the entire list column to itself. Keep the cab in the photograph clear.
+            var cardPanel = confirm.parent;
+            var chart = preview.parent;
+            cardPanel.RegisterCallback<GeometryChangedEvent>(e =>
+            {
+                if (firstJob == null)
+                {
+                    table.style.bottom = table.parent.layout.height - e.newRect.yMin + 12;
+                    return;
+                }
+                if (chart.Q<RouteMap>() == null) return;
+                const float top = 108, gap = 16, minChart = 360;
+                if (e.newRect.yMin < top + gap + minChart) return;
+                chart.style.left = e.newRect.xMin;
+                chart.style.right = StyleKeyword.Auto;
+                chart.style.width = e.newRect.width;
+                chart.style.top = top;
+                chart.style.bottom = chart.parent.layout.height - e.newRect.yMin + gap;
+            });
             bool CanAccept() => model.CanConfirm && string.IsNullOrEmpty(activeCargo?.Invoke());
             var termsLabel = new Label { name = "terms" };
             termsLabel.style.width = Length.Percent(99);
             confirm.parent.Insert(confirm.parent.IndexOf(confirm), termsLabel);
+            var rule = new Label(ReceiptMoney.MemoryRule) { name = "memory-rule" };
+            rule.style.width = Length.Percent(99);
+            rule.style.fontSize = 19;
+            rule.style.display = DisplayStyle.None;
+            var documentPanel = confirm.parent;
+            documentPanel.Add(rule);
+            var actions = new VisualElement();
+            actions.style.flexDirection = FlexDirection.Row;
+            actions.style.width = Length.Percent(99);
+            documentPanel.Add(actions);
+            actions.Add(confirm);
+            var memory = new Button { name = "memory" };
+            memory.style.display = DisplayStyle.None;
+            memory.style.marginTop = 18;
+            memory.style.flexGrow = 1;
+            memory.style.fontSize = 24;
+            memory.style.unityTextAlign = TextAnchor.MiddleCenter;
+            actions.Add(memory);
             // A rejection can arrive between the two presses of a double click.
-            confirm.RegisterCallback<PointerDownEvent>(e =>
+            actions.RegisterCallback<PointerDownEvent>(e =>
             {
                 if (e.clickCount > 1) e.StopImmediatePropagation();
             }, TrickleDown.TrickleDown);
-            confirm.clicked += () =>
+            void Accept(bool fromMemory)
             {
-                if (!CanAccept() || !model.Confirm()) return;
+                if (!CanAccept() || !(fromMemory ? model.ConfirmWith(navigation?.RequestMemoryTrip) : model.Confirm())) return;
                 confirm.SetEnabled(false);
+                memory.SetEnabled(false);
                 choices.SetEnabled(false);
                 view.Q<Label>("status").text = model.Status;
-            };
+            }
+            confirm.clicked += () => Accept(false);
+            memory.clicked += () => Accept(true);
             confirm.SetEnabled(CanAccept());
+            memory.SetEnabled(CanAccept());
             int previewIndex = Array.IndexOf(model.Ids, model.Selected);
-            if (model.Ids.Length > 0) Detail(view, Math.Max(0, previewIndex));
-            Button selected = null;
-            for (int i = 0; i < model.Ids.Length; i++)
+            if (firstJob != null)
             {
-                string id = model.Ids[i];
-                int index = i;
+                if (previewIndex >= 0 && model.Selected == firstJob)
+                {
+                    Detail(view, previewIndex);
+                    confirm.Focus();
+                }
+                else confirm.SetEnabled(false);
+                return;
+            }
+            var order = Order();
+            // One job is always marked, so a single press on "Jadę" is enough.
+            if (!order.Contains(previewIndex) && order.Count > 0 && model.ReadOffer?.Invoke(model.Ids[order[0]]) != null)
+            {
+                model.Select(model.Ids[order[0]]);
+                previewIndex = Array.IndexOf(model.Ids, model.Selected);
+                view.Q<Label>("status").text = model.Status;
+                confirm.SetEnabled(CanAccept());
+                memory.SetEnabled(CanAccept());
+            }
+            if (order.Count > 0) Detail(view, previewIndex >= 0 ? previewIndex : order[0]);
+            Button selected = null;
+            for (int i = 0; i < order.Count; i++)
+            {
+                int index = order[i];
+                string id = model.Ids[index];
+                var card = Card(index);
                 var b = new Button();
                 var row = SkinCatalog.Current.Fragment("Departure");
                 row.Q<Label>("order").text = (i + 1).ToString("00");
-                row.Q<Label>("direction").text = i < model.Labels.Length ? model.Labels[i] : id;
-                row.Q<Label>("service").text = model.ReadOffer?.Invoke(id) != null ? "Przewóz" : "Trasa";
+                row.Q<Label>("direction").text = card.Row;
+                row.Q<Label>("service").text = card.RowNote;
                 b.Add(row);
                 choices.Add(b);
                 if (id == model.Selected) { selected = b; b.AddToClassList("selected"); }
@@ -260,10 +395,17 @@ namespace Game.UI.Skins
                     Detail(view, index);
                     view.Q<Label>("status").text = model.Status;
                     confirm.SetEnabled(CanAccept());
+                    memory.SetEnabled(CanAccept());
                 };
             }
             if (model.Ids.Length == 0) choices.Add(new Label("Brak dostępnych kursów"));
-            (selected ?? choices.Q<Button>() ?? view.Q<Button>("back")).Focus();
+            (selected != null && confirm.enabledSelf ? confirm : selected ?? choices.Q<Button>() ?? view.Q<Button>("back")).Focus();
+            if (selected != null)
+            {
+                // Show the whole selected row once the list has its size.
+                var target = selected;
+                choices.schedule.Execute(() => { if (target.panel != null) choices.ScrollTo(target); }).StartingIn(50);
+            }
         }
 
         void BindAbandon(VisualElement view)

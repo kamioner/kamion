@@ -74,7 +74,7 @@ namespace Game.Gameplay
                  (attached.Preset == CargoPreset.Gross40t && offers.CargoPreset == nameof(CargoPreset.Gross40t))) &&
                 (flow.Current == DeliveryFlow.Stage.Driving || flow.Current == DeliveryFlow.Stage.AtDock) &&
                 Evaluate(observedDock, dock, trailer, tolerance) == UnloadGate.Result.Ready &&
-                offers.TrailerId == attached.GetEntityId().ToString();
+                pickup.IsObserved(attached, offers.TrailerId);
         }
 
         // Supply fresh footprints in the same frame. A null result means the cargo was not released.
@@ -96,11 +96,13 @@ namespace Game.Gameplay
 
             if (!PaidReceipt.HasValue)
             {
-                var result = ledger.ConfirmUnload(id, paymentPln);
+                navigation.SaveAtDock();
+                var result = ledger.ConfirmUnload(id, paymentPln, flow.BonusGrosz == 0);
                 if (result == DeliveryLedger.Result.UnknownDelivery) return null;
                 var entry = DeliveryReceipt.Find(ledger.Read(), id);
                 if (entry.State != DeliveryReceipt.Status.Paid) return null;
                 PaidReceipt = new Receipt(entry, clientId, simulationSeconds);
+                navigation.PaymentRecorded();
                 if (result == DeliveryLedger.Result.Paid) afterPayment?.Invoke(PaidReceipt.Value);
             }
 

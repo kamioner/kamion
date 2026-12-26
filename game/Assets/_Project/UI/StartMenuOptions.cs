@@ -13,9 +13,9 @@ namespace Game.UI
     public sealed class StartMenuOptions
     {
         public const string PrefLighting = "menu.lighting";
-        /// <summary>Preset ids understood by <c>EnvironmentLighting.SetPreset</c> (LP_Overcast, LP_LowSun, LP_Dusk).</summary>
-        public static readonly string[] LightingIds = { "overcast", "lowsun", "dusk" };
-        public static readonly string[] LightingLabels = { "Pochmurno", "Niskie słońce", "Zmierzch" };
+        /// <summary>Preset ids understood by <c>EnvironmentLighting.SetPreset</c> (LP_Overcast, LP_LowSun, LP_Dusk, LP_Clear).</summary>
+        public static readonly string[] LightingIds = { "overcast", "lowsun", "dusk", "clear" };
+        public static readonly string[] LightingLabels = { "Pochmurno", "Niskie słońce", "Zmierzch", "Pogodnie" };
 
         public int Lighting { get; private set; }
         public string LightingId => LightingIds[Lighting];
@@ -26,8 +26,10 @@ namespace Game.UI
         public static StartMenuOptions Load()
         {
             var o = new StartMenuOptions();
-            int saved = PlayerPrefs.GetInt(PrefLighting, 0);
-            o.Lighting = saved >= 0 && saved < LightingIds.Length ? saved : 0;
+            // Keep the indices already stored by older versions.
+            const int clear = 3;
+            int saved = PlayerPrefs.GetInt(PrefLighting, clear);
+            o.Lighting = saved >= 0 && saved < LightingIds.Length ? saved : clear;
             return o;
         }
 

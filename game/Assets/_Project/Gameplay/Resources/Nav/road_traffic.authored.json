@@ -1,0 +1,20 @@
+{
+  "schema": "truck-sim-pl/road-traffic/1",
+  "routes": [
+    { "trip": "etap2-powrot", "lastM": 5800 },
+    { "trip": "etap2-tam", "firstM": 7000 }
+  ],
+  "maxCars": 8,
+  "junctionMarginM": 40,
+  "minSectionM": 350,
+  "laneWidthM": 3.5,
+  "defaultLimitKmh": 50,
+  "hideM": 350,
+  "hideBehindM": 150,
+  "oncomingMinS": 10,
+  "oncomingMaxS": 24,
+  "aheadMinS": 20,
+  "aheadMaxS": 45,
+  "overtakeMinS": 15,
+  "overtakeMaxS": 35
+}

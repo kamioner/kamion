@@ -1,11 +1,16 @@
 using System;
 using Footprint = Game.Gameplay.DockEnvelope.Footprint;
 using System.IO;
+using Game.Cameras;
 using Game.Gameplay;
+using Game.UI.Layout;
 using Game.Vehicle.Physics;
 using Game.Vehicle.Runtime;
+using Game.World.Streaming;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.TestTools.Constraints;
+using Is = NUnit.Framework.Is;
 
 namespace Game.Tests
 {
@@ -115,6 +120,111 @@ namespace Game.Tests
             Assert.AreEqual(100m, ledger.Read().Balance);
             Assert.AreEqual(id, adapter.LoadedId);
             Assert.AreEqual(DeliveryReceipt.Status.Pending, DeliveryReceipt.Find(ledger.Read(), id).State);
+        }
+
+        [Test]
+        public void WaitingForConfirmationDoesNotAllocateOrPay()
+        {
+            var box = Box;
+            Assert.IsTrue(settlement.CanConfirm("A", dock, box, 0));
+            // Warm the actual delegates before counting. First use of a new delegate
+            // body in Mono can allocate even when CanConfirm has already run.
+            TestDelegate once = () => { settlement.CanConfirm("A", dock, box, 0); };
+            once();
+            Assert.That(once, UnityEngine.TestTools.Constraints.Is.Not.AllocatingGCMemory());
+            int ready = 0;
+            void WaitAtDock()
+            {
+                ready = 0;
+                for (int frame = 0; frame < 256; frame++)
+                    if (settlement.CanConfirm("A", dock, box, 0)) ready++;
+            }
+            GcAllocCounter.AssertZero(WaitAtDock, warmup: WaitAtDock);
+            Assert.AreEqual(256, ready);
+            Assert.AreEqual(DeliveryReceipt.Status.Pending, DeliveryReceipt.Find(ledger.Read(), id).State);
+        }
+
+        [Test]
+        public void RecorderReadsRearContactsAndIgnoresOwnBodiesWithoutGarbage()
+        {
+            Spawn<WorldStreamer>();
+            var recorder = new DockTrailRecorder();
+            var fence = Spawn<BoxCollider>();
+            fence.transform.position = new Vector3(3, -499.5f, (float)dock.Z);
+            fence.size = new Vector3(1, 1, 8);
+            Physics.SyncTransforms();
+            double rear = 0;
+            foreach (var wheel in trailer.Model.Wheels) rear = Math.Min(rear, wheel.Axle.positionZ);
+            void At(double z)
+            {
+                foreach (var wheel in trailer.Model.Wheels)
+                {
+                    wheel.Contact = true;
+                    wheel.ContactPoint = new Vec3(wheel.Side, -500, z + (wheel.Axle.positionZ == rear ? 0 : 1));
+                }
+                recorder.Observe(truck, dock);
+            }
+            At(dock.Z + 1);
+            Assert.That(() => At(dock.Z), UnityEngine.TestTools.Constraints.Is.Not.AllocatingGCMemory());
+            Assert.AreEqual(2, recorder.Trail.Count);
+            var last = recorder.Trail[1];
+            Assert.AreEqual(dock.Z, last.Wheels.Right.Z, .001);
+            Assert.AreEqual(1, last.Side);
+            Assert.AreEqual(1.5, last.Gap, .001);
+        }
+
+        [TestCase(0.01, 16f / 9)]
+        [TestCase(4, 4f / 3)]
+        [TestCase(7, 21f / 9)]
+        public void InterruptEitherShotWithPaymentAlreadyOnDisk(double at, float aspect)
+        {
+            var stream = Spawn<WorldStreamer>();
+            var owner = yard.AddComponent<CourseFinale>();
+            var camera = Spawn<Camera>();
+            camera.aspect = aspect;
+            camera.fieldOfView = 68;
+            var rig = camera.gameObject.AddComponent<CameraRig>();
+            rig.cam = camera;
+            rig.SetMode(CameraMode.Orbit);
+            var before = camera.transform.position;
+            float scale = Time.timeScale;
+            var root = new UnityEngine.UIElements.VisualElement();
+            var trail = new DockTrail();
+            for (int i = 50; i >= 0; i--)
+                trail.Record(new DockTrail.Axle(new DockTrail.Point(-1, -500, dock.Z + i),
+                    new DockTrail.Point(1, -500, dock.Z + i)));
+            Assert.IsTrue(settlement.Confirm("A", dock, Box, 0, 20).HasValue);
+            using (var replay = new DockReplay(owner, camera, truck, trail, dock, stream))
+            {
+                replay.Start(root);
+                Assert.IsTrue(replay.Continue(at, false));
+                Assert.AreEqual(0, Time.timeScale);
+                Assert.IsTrue(UiFocus.IsTop(owner));
+                Assert.IsFalse(rig.enabled);
+                if (at >= DockSequence.RampSeconds)
+                {
+                    Assert.Greater(Vector3.Dot(camera.transform.forward, Vector3.down), .999f);
+                    for (int i = 0; i < trail.Count; i++)
+                    {
+                        var p = trail[i].Wheels.Right;
+                        var uv = camera.WorldToViewportPoint(new Vector3((float)p.X, (float)p.Y, (float)p.Z));
+                        Assert.That(uv.x, Is.InRange(.05f, .95f));
+                        Assert.That(uv.y, Is.InRange(.12f, .88f));
+                    }
+                }
+                Assert.AreEqual(142.75m, new DeliveryLedger(path).Read().Balance);
+                Assert.IsFalse(replay.Continue(at, true));
+            }
+            Assert.AreEqual(0, root.childCount);
+            Assert.IsFalse(UiFocus.IsTop(owner));
+            Assert.AreEqual(scale, Time.timeScale);
+            Assert.IsTrue(rig.enabled);
+            Assert.AreEqual(CameraMode.Orbit, rig.mode);
+            Assert.AreEqual(before, camera.transform.position);
+            Assert.AreEqual(Quaternion.identity, camera.transform.rotation);
+            Assert.AreEqual(68, camera.fieldOfView);
+            Assert.AreEqual(DeliveryLedger.Result.AlreadyPaid, new DeliveryLedger(path).ConfirmUnload(id, 42.75m));
+            Assert.AreEqual(142.75m, ledger.Read().Balance);
         }
 
         [Test]

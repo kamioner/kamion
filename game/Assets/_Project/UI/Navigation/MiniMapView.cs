@@ -70,6 +70,8 @@ namespace Game.UI.Navigation
         RectTransform m_Rt;
         Image m_Frame;
         RawImage m_Image;
+        Text m_GpsButton;
+        bool m_Memory;
         DisplayCanvas m_Canvas;
         Vector2 m_Size;
         float m_Ppu;
@@ -78,6 +80,10 @@ namespace Game.UI.Navigation
         Mesh m_Under;
         int m_UnderVer = -1;
         readonly TextBuffer m_B = new TextBuffer(48), m_Fit = new TextBuffer(96);
+        string m_LastDispatcher;
+        bool m_LastLocalInstruction;
+        public bool CanShowDispatcher => isActiveAndEnabled && Visible && m_HudCanvas != null && m_HudCanvas.isActiveAndEnabled;
+
         int m_Refreshes;
         double m_CpuSum;
 
@@ -110,6 +116,19 @@ namespace Game.UI.Navigation
             v.m_Frame = frame;
             v.m_Image = img.AddComponent<RawImage>();
             v.m_Image.raycastTarget = false;   // the frame (parent) takes the tap
+            var button = new GameObject("EnableGps", typeof(RectTransform)) { layer = 5 };
+            var br = (RectTransform)button.transform;
+            br.SetParent(rt, false);
+            br.anchorMin = Vector2.zero; br.anchorMax = Vector2.one;
+            br.offsetMin = br.offsetMax = Vector2.zero;
+            var text = v.m_GpsButton = button.AddComponent<Text>();
+            text.font = UiFonts.Default;
+            text.fontSize = 21;
+            text.resizeTextForBestFit = true;
+            text.resizeTextMinSize = 14;
+            text.resizeTextMaxSize = 21;
+            text.alignment = TextAnchor.MiddleCenter;
+            text.raycastTarget = text.enabled = false;
             v.m_Nav = nav; v.m_Hud = hud; v.m_Rt = rt; v.m_HudCanvas = hud.GetComponent<UnityEngine.Canvas>();
             v.Relayout(true);
             return v;
@@ -123,7 +142,12 @@ namespace Game.UI.Navigation
         bool m_NeedGlyphs = true;
         void OnFontRebuilt(Font f) { if (m_Canvas != null && f == m_Canvas.Font) { m_NeedGlyphs = true; m_T = float.MaxValue; } }
 
-        public void OnPointerClick(PointerEventData e) => OnOpenMap?.Invoke();
+        public void OnPointerClick(PointerEventData e)
+        {
+            if (e.button != PointerEventData.InputButton.Left || Game.UI.Skins.MainMenu.MainMenuScreen.Paused) return;
+            if (m_Nav.WithoutGps) m_Nav.EnableGps?.Invoke();
+            else OnOpenMap?.Invoke();
+        }
 
         float Hz => hz > 0f ? hz : QualitySettings.GetQualityLevel() <= 0 ? 15f : 30f;
 
@@ -134,11 +158,19 @@ namespace Game.UI.Navigation
             var size = m_Hud.SafeSizeUnits;
             bool show = m_Nav != null && m_Nav.Ready && NavHudLayout.Solve(m_Hud.Layout, size.x, size.y, m_Hud.TelemetryVisible, out Rect z);
             // Keep the host running so LateUpdate can detect that the GPS fits again.
-            if (m_Frame.enabled != show)
+            bool memory = show && m_Nav.WithoutGps;
+            if (memory) m_GpsButton.text = m_Nav.GpsKeyInUse
+                ? "Kurs z pamięci\nWłącz GPS bez premii"
+                : "Kurs z pamięci\nN · Włącz GPS bez premii";
+            if (m_Frame.enabled != show || m_Memory != memory)
             {
-                m_Frame.enabled = m_Image.enabled = show;
-                if (!show) journey?.Tick(false);
+                m_Memory = memory;
+                m_Frame.enabled = show;
+                m_Image.enabled = show && !memory;
+                m_GpsButton.enabled = memory;
+                if (!show || memory) journey?.Tick(false);
                 else m_T = float.MaxValue;
+                force = true;
             }
             if (!show) return;
             NavHudLayout.Solve(m_Hud.Layout, size.x, size.y, m_Hud.TelemetryVisible, out z);
@@ -146,6 +178,7 @@ namespace Game.UI.Navigation
             if (!force && z == Zone && Mathf.Approximately(ppu, m_Ppu) && m_Canvas != null) return;
             Zone = z;
             m_Rt.anchoredPosition = z.position; m_Rt.sizeDelta = z.size;
+            if (memory) { m_Rt.sizeDelta = new Vector2(z.width, 72f); return; }
             Vector2 inner = z.size - new Vector2(6f, 6f);
             if (m_Canvas == null || inner != m_Size || !Mathf.Approximately(ppu, m_Ppu))
             {
@@ -163,12 +196,14 @@ namespace Game.UI.Navigation
         {
             if (m_Hud == null || m_Nav == null) return;
             Relayout();
-            if (!Visible || m_Canvas == null) return;
+            if (!Visible || m_Memory || m_Canvas == null) return;
             if (m_Hud.Layout.Desktop && journey == null) journey = new Skins.Journey(m_Nav, transform);
             journey?.Tick(m_Hud.Layout.Desktop && m_HudCanvas.enabled);
             float dt = Time.unscaledDeltaTime;
             m_T += dt;
-            if (m_T < 1f / Hz) return;
+            if (m_T < 1f / Hz && m_LastDispatcher == m_Nav.DispatcherLine && m_LastLocalInstruction == m_Nav.LocalInstruction) return;
+            m_LastDispatcher = m_Nav.DispatcherLine;
+            m_LastLocalInstruction = m_Nav.LocalInstruction;
             float step = m_T < 1f ? m_T : 0f;
             m_T = 0f;
             Draw(step);
@@ -185,7 +220,7 @@ namespace Game.UI.Navigation
         /// <summary>One refresh (public for the zero-GC test and captures).</summary>
         public void Draw(float dt)
         {
-            if (m_Canvas == null) return;
+            if (m_Canvas == null || m_Nav.WithoutGps) return;
             long t0 = Stopwatch.GetTimestamp();
             if (m_NeedGlyphs) RequestGlyphs();
             bool night = m_Nav.Night;
@@ -214,12 +249,13 @@ namespace Game.UI.Navigation
             var g = m_Nav.Guidance;
             var path = m_Nav.Path;
             bool route = g.HasRoute;
+            bool banner = route && !m_Nav.LocalInstruction;
             // Lane bar under the banner when the next manoeuvre has lane data with turn directions.
-            float laneBar = route && g.OnRoute && !g.Arrived && g.Next >= 0 && g.NextLaneCount > 0 && g.NextLanesAllowed != 0 && g.NextLaneSrc >= 0 ? LaneBarH : 0f;
+            float laneBar = route && m_Nav.ShowTurn && g.OnRoute && !g.Arrived && g.Next >= 0 && g.NextLaneCount > 0 && g.NextLanesAllowed != 0 && g.NextLaneSrc >= 0 ? LaneBarH : 0f;
             var restr = m_Nav.Restriction;                      // ADR 0307: limit below the combination within 500 m
             float restrH = restr.Active ? RestrH : 0f;
             bool noReturn = m_Nav.ShowNoReturnWarning;
-            float top = (route ? BannerH + laneBar : 0f) + restrH + (noReturn ? StreetH : 0f);
+            float top = (banner ? BannerH + laneBar : 0f) + restrH + (noReturn ? StreetH : 0f);
             float mapH = H - top - StreetH;
 
             float kmh = Mathf.Abs(m_Nav.SpeedMs) * 3.6f;
@@ -273,7 +309,7 @@ namespace Game.UI.Navigation
             }
             else if (street.Length > 0) NavDraw.FitText(d, m_Fit, NavLayout.Abbreviate(street), W * 0.5f, H - 11f, 19f, W - 16f, pal.BarText, DisplayCanvas.Align.Center);
 
-            if (route) Banner(d, g, path, W, laneBar, pal);
+            if (banner) Banner(d, g, path, W, laneBar, pal);
             if (noReturn)
             {
                 d.Rect(0f, 0f, W, StreetH, pal.Bar);
@@ -296,15 +332,21 @@ namespace Game.UI.Navigation
         void Banner(DisplayCanvas d, in NavGuidance g, RoutePath p, float W, float laneBar, in P.Nav pal)
         {
             d.Rect(0f, 0f, W, BannerH, pal.Box);
-            if (m_Nav.DeliveryDock.HasValue || g.Arrived)
+            if (g.Arrived)
             {
                 NavDraw.ManeuverIcon(d, 54f, BannerH * 0.5f, 84f, Maneuver.Arrive, 0f, pal.BoxText, pal.Box);
-                d.Text(m_Nav.ReverseStart.HasValue ? NavText.ReverseStart : m_Nav.DeliveryDock.HasValue ? NavText.DockTarget : NavText.Arrived, 104f, 62f, 23f, pal.BoxText);
+                d.Text(NavText.Arrived, 104f, 62f, 23f, pal.BoxText);
                 return;
             }
             if (!g.OnRoute || g.Next < 0)
             {
                 d.Text(Time.unscaledTime - m_Nav.LastRerouteTime < 3f ? NavText.Rerouting : NavText.OffRoute, 20f, 64f, 23f, pal.BoxText);
+                return;
+            }
+            if (m_Nav.DispatcherLine != null)
+            {
+                d.Text("Dyspozytor", 16f, 35f, 19f, pal.BoxSub);
+                NavDraw.FitText(d, m_Fit, m_Nav.DispatcherLine, 16f, 77f, 21f, W - 32f, pal.BoxText);
                 return;
             }
             int k = g.Next;

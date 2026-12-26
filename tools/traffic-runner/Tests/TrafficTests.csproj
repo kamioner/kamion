@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Street traffic (docs/studio/swiat.md): the game's own sources, the committed route graphs, no Unity. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RollForward>Major</RollForward>
+    <TieredCompilation>false</TieredCompilation>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../nav-runner/Sim/Sim.csproj" />
+    <Compile Include="../../../game/Assets/_Project/Gameplay/ReturnLandmarks.cs" Link="ReturnLandmarks.cs" />
+    <Compile Include="../../../game/Assets/_Project/Gameplay/Traffic/RoadTraffic*.cs" Exclude="../../../game/Assets/_Project/Gameplay/Traffic/RoadTraffic.cs" LinkBase="Traffic" />
+    <Compile Include="../../../game/Assets/_Project/World/Runtime/Streaming/TileGraph.cs" Link="Traffic/TileGraph.cs" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,124 @@
+# Dział: jazda
+
+Podstawa: zrzuty `menu.jpg`, `card.jpg`, `hud.jpg`, `kurs.jpg` (25.12.2026, build #13), kod, decyzje D84, D90, D92, D94 i uwagi Astry. Dział nie uruchamiał gry i nie słyszał dźwięku. Wszystko o odczuciu jazdy, brzmieniu i wyglądzie nowych elementów jest **UNVERIFIED**.
+
+## Diagnoza
+
+| Obszar | Co wiemy | Wniosek |
+|---|---|---|
+| Prowadzenie | Właściciel ocenił jazdę na placu 5/5 (D84), na klawiaturze. Pad i kierownica nieocenione. | Nie ruszać fizyki. Zadanie to pokazać graczowi to, co ona już liczy. |
+| Kamery | Kabina 70° (D90), duże lusterka z osobną regulacją dla cofania. | Dobra baza. W lusterku widać długi bok naczepy, a nie miejsce, w które ma wjechać, bo na asfalcie nic nie było. |
+| Cofanie | Gracz czytał „godz. 12 · 8 m · Ustaw ciągnik na linii przodem do flagi”. Kamera cofania pokazywała obraz bez żadnej podpowiedzi. | **Najsłabsze miejsce.** Najtrudniejszy manewr w grze był jedynym bez pomocy wzrokowej i bez drogi wyjścia. |
+| Cofanie, błąd | Pasek z tekstem stoi na wysokości ok. 21% ekranu, a obraz kamery cofania zajmuje górne ok. 30%. Z kodu wynika, że napis zasłaniał obraz (zrzutu z biegiem R nie mamy). | Naprawione: napis schodzi pod kamerę. |
+| Dźwięk | Silnik, opony, powietrze, brzęczyk cofania, stuk zawieszenia i sprzęgu są w grze. Trafienie w rampę nie miało własnego dźwięku. | Dodane z istniejącego nagrania. |
+
+## 10 pomysłów
+Skala 1–5. Radość: więcej = lepiej. Praca i ryzyko: mniej = lepiej. Ocena działu, nie pomiar.
+
+| # | Pomysł | Radość | Praca | Ryzyko | Wybór |
+|---|---|---|---|---|---|
+| 1 | Pole dla naczepy na asfalcie, przewidywany tor i trzy liczby przy kamerze cofania | 5 | 3 | 2 | **tak** |
+| 2 | „Spróbuj od nowa” i „Oddaj placowemu” | 5 | 3 | 3 | **tak** |
+| 3 | Chwila trafienia: pole zielenieje, stuk, wynik w centymetrach | 4 | 1 | 1 | **tak** |
+| 4 | Ślad kół naczepy z góry po udanym cofaniu (plan, nr 12) | 5 | 3 | 2 | następny |
+| 5 | Kamera przez 3–4 s pokazuje zestaw przy rampie | 4 | 2 | 2 | z finałem (plan, nr 8) |
+| 6 | Studzienka stuka kolejno pod osiami ciągnika i naczepy | 4 | 3 | 3 | później |
+| 7 | Przytrzymanie klawisza przybliża koła naczepy w lusterku | 4 | 2 | 2 | później |
+| 8 | Odbicie dźwięku od ściany narasta przy rampie | 3 | 3 | 3 | później |
+| 9 | Ten sam wyjazd pusty i z 24 t, bez podpowiedzi o masie | 4 | 2 | 1 | później, z karierą |
+| 10 | Obraz kamery cofania odwrócony jak w lusterku | 3 | 1 | 3 | pytanie do właściciela |
+
+Nr 10: dziś lewa strona obrazu to prawa strona naczepy. Zmiana jest mała, ale rusza coś, co właściciel ocenił na 5, więc zostaje bez zmian. Strzałka „← 0,9 m” jest zgodna z tym, co widać na obrazie.
+
+## Co zbudowano: cofanie, którego można się nauczyć
+
+**Na asfalcie** (widać w lusterkach i w każdej kamerze)
+- Żółte pole 4 × 17 m, dokładnie to, które sprawdza bramka rozładunku. Otwarte od strony placu, z grubą linią przy rampie i osią wychodzącą 12 m na plac.
+- Osobne pole startu cofania dla ciągnika, ze strzałką. Znika, gdy gracz się ustawi.
+- Pole zielenieje, gdy cała naczepa stoi w środku.
+
+**Kamera cofania** (bieg R)
+- Dwie linie pokazują, którędy pójdzie naczepa przy obecnym skręcie, na 12 m, z poprzeczkami po 2, 5 i 10 m. Są białe. **Zielone znaczy: z tym skrętem naczepa zmieści się w polu.**
+- Pod obrazem: „Jeszcze 9,3 m”, „Od osi ← 0,9 m”, „Kąt 8°”.
+
+**Wyjście z kłopotów**
+- Gra zapamiętuje miejsce i ustawienie zestawu tuż przed cofaniem. Gdy gracz go nie zapisał (np. wczytana gra), używa zmierzonego startu z danych kursu.
+- Przytrzymanie klawisza luzu (domyślnie 2, na padzie B) przez 0,7 s albo kliknięcie paska otwiera wybór. Gra stoi w pauzie, działa mysz, klawiatura i pad.
+- „Spróbuj od nowa”: zestaw wraca do tego miejsca, kurs i ładunek zostają.
+- „Oddaj placowemu”: po dwóch nieudanych próbach. Placowy ustawia naczepę, rozładunek potwierdza gracz. Opis: „Dostawa się liczy, manewr nie dostaje oceny”.
+- Pasek z podpowiedzią pokazuje się dopiero, gdy gracz stoi 4 s w połowie manewru albo ma już nieudaną próbę.
+
+**Trafienie:** ciężki stuk (istniejące nagranie zawieszenia), błysk zielonego pola i wynik: „Idealnie za pierwszym razem. 12 cm od osi, kąt 1°.” „Idealnie” = do 30 cm i 3°.
+
+**Ustawienia → Lusterka → Cofanie do rampy:** wyłączona / samo pole / pełna (domyślnie). Powrót przytrzymaniem luzu działa przy każdym ustawieniu.
+
+Progi 0,7 s, 4 s, 2 m, 12 m, 30 cm i 3° to `WORKING_VALUE`.
+
+### Uczciwie o pieniądzach
+Gra nie ma dziś żadnej premii za manewr, więc placowy niczego nie odejmuje i ekran tego nie obiecuje. Jeśli `kariera` doda premię, dane są gotowe: `DockManoeuvre.Last` (`OffsetM`, `AngleDeg`, `Tries`, `Perfect`, `HandedOver`). Nie są zapisywane na dysku.
+
+### Pliki
+Czyste klasy: `ReversePath` (tor), `DockReading` (odczyt), `DockTries` (próby i punkt powrotu). Warstwa Unity: `DockManoeuvre`, `DockPaint`, `DockHelpView`, `DockChoicePanel`, `DockAssist`, shader `DockGuide`. Małe zmiany: `DeliveryDockAdapter` (3 nowe metody), `NavText`, `AudioCues`, `TruckAudioController`, `DrivingHud`, `DrivingLabBootstrap` (Esc zamyka wybór), ustawienia. Wszystko własne, bez nowych zasobów do `LICENSES.md`.
+
+## Sprawdzone bez Unity
+- `dotnet test tools/dock-runner/Tests/DockTests.csproj -c Release`: 35/35. Prosta, znane okręgi (15, 12,5 i 40 m, przód i tył), wzór na tractrix, jazda tam i z powrotem, zgodność zielonego pola z bramką w 20 000 losowych ustawień, brak alokacji.
+- `tools/physics-runner`: 476/476, w tym złote przebiegi. Kod fizyki nie ma żadnej zmiany względem main. Pierwszy przebieg miał 1 błąd w złotej telemetrii, drugi na tych samych plikach był czysty. Test pisze do wspólnego pliku w katalogu tymczasowym, więc najpewniej wszedł w drogę przebieg innego działu. To przypuszczenie.
+- `hud-runner` 31/31, `controls-runner` 35/35, `loop-runner` 75/75, `settings-runner` 3/3.
+- Cały kod gry kompiluje się kompilatorem Unity 6000.3.28f1, także po próbnym złączeniu z `studio-pierwsza-godzina`. Złączenie z nią i z `codex-integ-gra-s25` nie daje konfliktów w git.
+- Układ linii obejrzany na szkicu policzonym z geometrii kamery. Po nim zmieniono kolor toru z żółtego na biały, bo zlewał się z polem.
+
+## Co obejrzeć w grze (wszystko UNVERIFIED)
+1. **Najpierw:** testy Unity, w tym nowy `DockHelpTests` (PlayMode). Czy shader `Kamion/Dock Guide` działa w buildzie i nie jest różowy.
+2. `etap2-powrot`, dojazd na plac: żółte pole i pole startu leżą na asfalcie, nie migoczą, nie wiszą. Pełne słońce, pochmurno, zmierzch i noc.
+3. Czy pole widać w obu lusterkach z fotela i czy nie wygląda jak naklejka.
+4. Bieg R: linie zgadzają się z tym, gdzie naczepa naprawdę jedzie. Prosto, ze skrętem i ze złamanym zestawem.
+5. Napis „Rampa · Cofnij do rampy” stoi pod kamerą i odczytami. 1280×720, 1920×1080 i 21:9.
+6. Cofnij 5 m krzywo, stań na 4 s, przytrzymaj 2. „Spróbuj od nowa”: zestaw stoi jak przed cofaniem, nie podskakuje, ładunek i kurs bez zmian, da się dokończyć i dostać wypłatę.
+7. To samo dwa razy, potem „Oddaj placowemu”: naczepa w polu, pojawia się „Potwierdź rozładunek”, wypłata przechodzi. Szczególnie na `magazyn-wiadukt`: czy ciągnik przed polem nie stoi w płocie. Gdy coś przeszkadza, gra ma powiedzieć „Miejsce jest zajęte”.
+8. Wybór obsłużony samym padem i samą klawiaturą. Esc wraca do jazdy, a nie do menu.
+9. Stuk przy rampie: czy jest słyszalny i czy pasuje.
+10. Wczytanie gry w połowie manewru i powrót do startu z danych kursu.
+11. Profiler: zero alokacji podczas cofania, koszt pola i linii na wszystkich poziomach grafiki.
+
+## Po scaleniu z innymi działami
+`pierwsza-godzina` ma własny licznik prób `DockAttempts` i puste gniazda `PlaceAtReverseStart` / `PlaceInDock`. Oba rozwiązania działają obok siebie: ich przyciski pozostają nieaktywne, dopóki gniazda są puste. **Nie podpinać obu naraz**, bo gracz dostanie dwa liczniki. Do ustalenia przez producenta, propozycja: zostaje `DockTries` razem z panelem, a kod czytający `Attempts.HandedOver` przechodzi na `DockManoeuvre.Last`. Ich podpowiedzi krok po kroku zostają bez zmian. Teksty tego działu są w jednym miejscu: `DockTexts`.
+
+## Uwagi Astry
+Astra widziała zrzuty i starszą wersję kodu.
+
+| Uwaga | Decyzja | Powód |
+|---|---|---|
+| Lusterka słabo pokazują geometrię, przybliżanie na przytrzymanie | przyjęta częściowo | Regulacja kąta dla cofania już jest. Brakowało punktu odniesienia na asfalcie i to dodano. Przybliżanie: pomysł 7. |
+| GPS konkuruje z manewrem, zwinąć go na placu | przyjęta, oddana `interfejs` | Zadanie 6 z planu. Tutaj usunięto zegar i metry z paska oraz przesunięto go z obrazu. |
+| Martwe zegary i czarny ekran w kabinie | odłożona | Na `hud.jpg` zegary działają, ale są ciemne, a telefon obok kierownicy jest czarny. To praca przy materiałach. |
+| Skokowy obraz w lusterkach, 15 Hz przy 30 kl./s | potwierdzona w kodzie, bez zmiany | Na High główne lusterko odświeża się co drugą klatkę (30 Hz przy 60 kl./s). Zmiana kosztuje wydajność, najpierw pomiar. |
+| Losowość rozmywa dźwięk naczepy | częściowo nieaktualna | Zmianę kierunku siły na siodle kod rozpoznaje wprost. Reszta wymaga odsłuchu. |
+| Ta sama dziura pod kolejnymi osiami | przyjęta na później | Pomysł 6. |
+| Ostatnie pół metra na słuch | przyjęta na później | Pomysł 8. |
+| Egzamin z pamięci mięśniowej, pusto i 24 t | przyjęta na później | Pomysł 9. |
+| Wyciąć „Klakson” z ekranu | przyjęta, oddana `interfejs` | Zadanie 6 z planu. |
+| Walidacja przez odczucie kierowcy, próba z pięcioma osobami | przyjęta | Pasuje do zadania 9. Progi 3° i 30 cm użyto w ocenie „Idealnie”. |
+| Najpierw dwa dni tylko na cofanie pod jedną rampę | przyjęta | To jest ta praca. |
+
+## Fala 5 — finał cofania (PLAN 8 i 12)
+
+Po potwierdzeniu rozładunku gra księguje wypłatę, wywołuje zapis kursu i rozlicza paliwo przed pierwszym ujęciem. Kamera pokazuje zestaw przy rampie przez 3,5 s, a potem plac z góry przez 5 s. Kolejne naciśnięcie klawisza, przycisku pada lub myszy od razu prowadzi do istniejącej karty wypłaty. W tej samej klatce nie można jeszcze odpowiedzieć na ofertę. Po wczytaniu zakończonego kursu od razu widać kartę.
+
+### Co pokazuje ślad
+
+- Dwie białe linie prowadzą po punktach styku lewego i prawego koła ostatniej osi naczepy. Zielony obrys pokazuje stanowisko. Z propozycji Astry wybrałem ślad samej naczepy na rzeczywistym widoku placu, żeby obie linie można było odczytać bez dodatkowej legendy dla ciągnika.
+- Żółty romb wskazuje najmniejszą zmierzoną odległość w bok od środka śladu koła do przeszkody. Pomiar sięga 4 m na wysokości 0,5 m i pomija własny zestaw. Obejmuje tylko obiekty z kolizją przy tylnej osi. Jeśli niczego nie wykryto, gra opisuje odstęp do bocznej linii stanowiska, gdy oba koła były w polu.
+- Niebieskie kółka wskazują początek podjazdów do przodu po cofaniu. Próg w obu kierunkach wynosi 37,5 cm. Krótkie drgania na postoju nie powinny dawać poprawek.
+- Bufor ma 402 miejsca. Rejestrator pobiera próbki po kroku fizyki co najmniej co 12,5 cm, przycina początek do ostatnich 50 m i dopisuje końcówkę po rozładunku. Współrzędne są względem mapy. Nowa próba, przestawienie przez placowego i wczytanie gry rozpoczynają nowy ślad. Przy mniej niż 0,5 m danych gra pomija widok z góry. Format zapisu bez zmian. Czasy i progi to `WORKING_VALUE`.
+
+### Sprawdzone poza Unity
+
+Kompilator C# z bibliotekami Unity 6000.3.28f1 przyjął kod gry i zestaw PlayMode. `dotnet test` w Release dał 269/269. Z tego `dock-runner` 47, `loop-runner` 98, `controls-runner` 35, `hud-runner` 60 i `first-course-runner` 29. Test 100 tys. odczytów bufora wykazał 0 B alokacji. Próby zapisu obejmują starsze wersje księgi i wznowienie po wypłacie sprzed zapisu stanu kursu. Raporty TRX są w `artifacts/studio/fala5/jazda/tests`.
+
+### Do obejrzenia w grze — UNVERIFIED
+
+1. Uruchomić `Wave16RampSettlementTests` w PlayMode. Nowe próby sprawdzają odczyt kół, płot, alokacje rejestratora, kadr, powrót kamery i ponowny odczyt wypłaty.
+2. Na obu rampach cofnąć po łuku z dwoma podjazdami. Sprawdzić widoczność zestawu mimo hali i ogrodzenia, położenie śladów, rombu i kółek przy 1280×720 i 21:9, w słońcu i po zmroku. Powtórzyć po „Spróbuj od nowa” i po oddaniu placowemu.
+3. Obejrzeć całość, potem pominąć każde ujęcie osobno przez Enter, Esc, przyciski pada, Start i spust. Sprawdzić też drugi klawisz przy trzymanym pierwszym. Nie powinno się otworzyć menu ani przyjąć kolejnego kursu. Po zamknięciu karty sprawdzić kabinę, kamerę za zestawem, obrót, lusterka, HUD i dalszą jazdę.
+4. Zamknąć grę podczas każdego ujęcia. Po wznowieniu sprawdzić jeden wpis wypłaty, saldo z paliwem, pustą naczepę i możliwość przyjęcia następnego kursu. Wczytać też starszy zapis w połowie cofania.
+5. W Profilerze sprawdzić alokacje i koszt pomiaru na placu. Unity i generatora świata nie uruchamiano.

@@ -11,7 +11,6 @@ using Game.Vehicle.Physics;
 using NUnit.Framework;
 using TruckSim.Audio;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using Object = UnityEngine.Object;
@@ -31,7 +30,7 @@ namespace Game.Tests
         }
 
         [UnityTest]
-        public IEnumerator DrivingLab_ProceduralHorn_ShortPressVsHold_HudButton_ZeroGc()
+        public IEnumerator DrivingLab_ProceduralHorn_ShortPressVsHold_NoHudButton_ZeroGc()
         {
             int savedSrc = AudioPreferences.EngineSource;
             bool savedHeld = AudioCues.HornHeld, savedHud = AudioCues.HornHudHeld;
@@ -83,43 +82,25 @@ namespace Game.Tests
                 for (int i = 0; i < 30; i++) audio.AudioStep(0.01f);
                 Assert.Less(audio.HornLevel, 0.05f, "hold releases after key up");
 
-                // 3) PC HUD button press & release
+                // 3) No pointer target on PC. The bound input still drives the horn.
                 hud.OverrideScreen(new Vector2(1920f, 1080f), new Rect(0f, 0f, 1920f, 1080f), 96f, desktop: true);
                 hud.RefreshNow();
-                var hornTf = hud.transform.Find("SafeArea/DesktopHorn");
-                Assert.IsNotNull(hornTf, "DesktopHorn HUD button missing");
-                Assert.IsTrue(hornTf.gameObject.activeInHierarchy, "DesktopHorn active in desktop HUD");
-                var widget = hornTf.GetComponent<HornButtonWidget>();
-                Assert.IsNotNull(widget);
-                var edge = hornTf.GetComponent<UnityEngine.UI.Image>();
-                var face = hornTf.Find("Face").GetComponent<UnityEngine.UI.Image>();
-                var label = hornTf.Find("Label").GetComponent<RectTransform>();
-                var restingFace = face.color;
-                Assert.IsTrue(edge.raycastTarget);
-                Assert.IsFalse(face.raycastTarget);
-                Assert.AreNotEqual(edge.color, restingFace, "resting button has a visible edge");
-                var ev = new PointerEventData(EventSystem.current) { pointerId = 1 };
-                widget.OnPointerDown(ev);
-                Assert.IsTrue(AudioCues.HornHudHeld);
+                Assert.IsNull(hud.transform.Find("SafeArea/DesktopHorn"));
+                AudioCues.HornHeld = true;
                 for (int i = 0; i < 10; i++) { audio.AudioStep(0.01f); hud.RefreshNow(); }
-                float hudHoldLevel = audio.HornLevel;
-                Assert.Greater(hudHoldLevel, 0.7f * audio.hornVolume, "PC HUD horn button drives horn");
-                Assert.AreNotEqual(restingFace, face.color, "pressed state changes the button face");
-                Assert.Less(label.anchoredPosition.y, 0f, "pressed label moves down");
-                widget.OnPointerUp(ev);
-                Assert.IsFalse(AudioCues.HornHudHeld);
+                float inputHoldLevel = audio.HornLevel;
+                Assert.Greater(inputHoldLevel, 0.7f * audio.hornVolume);
+                AudioCues.HornHeld = false;
                 for (int i = 0; i < 40; i++) { audio.AudioStep(0.01f); hud.RefreshNow(); }
                 Assert.Less(audio.HornLevel, 0.05f);
-                Assert.AreEqual(restingFace, face.color, "release restores the idle face");
-                Assert.AreEqual(0f, label.anchoredPosition.y);
 
                 // 4) Zero GC allocations across 300 audio + HUD updates
                 for (int i = 0; i < 10; i++) { audio.AudioStep(0.01f); hud.RefreshNow(); }
                 long gcBefore = GC.GetAllocatedBytesForCurrentThread();
                 for (int i = 0; i < 300; i++)
                 {
-                    if (i == 20) widget.OnPointerDown(ev);
-                    if (i == 80) widget.OnPointerUp(ev);
+                    if (i == 20) AudioCues.HornHeld = true;
+                    if (i == 80) AudioCues.HornHeld = false;
                     audio.AudioStep(0.01f);
                     hud.RefreshNow();
                 }
@@ -127,8 +108,8 @@ namespace Game.Tests
                 Assert.AreEqual(0L, gcBytes, "horn + PC HUD loop must allocate 0 bytes");
 
                 sb.AppendLine(string.Format(ci,
-                    "[HORN] proc_ext={0} proc_cab={1} short_peak={2:F3} short_ext_vol={3:F3} hold_level={4:F3} hold_cab_vol={5:F3} hud_hold={6:F3} gc_bytes={7}/300",
-                    lib.hornAir.ext.name, lib.hornAir.cab.name, shortPeak, shortExtVol, holdLevel, holdCabVol, hudHoldLevel, gcBytes));
+                    "[HORN] proc_ext={0} proc_cab={1} short_peak={2:F3} short_ext_vol={3:F3} hold_level={4:F3} hold_cab_vol={5:F3} input_hold={6:F3} gc_bytes={7}/300",
+                    lib.hornAir.ext.name, lib.hornAir.cab.name, shortPeak, shortExtVol, holdLevel, holdCabVol, inputHoldLevel, gcBytes));
                 File.WriteAllText(PrepareEventLogPath(), sb.ToString());
                 Debug.Log(sb.ToString().TrimEnd());
                 audio.enabled = true;

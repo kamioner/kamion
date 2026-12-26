@@ -668,6 +668,14 @@ namespace Game.Gameplay
             if (p.IsValid) Play(p.ext, p.cab, m_Interior > 0.5f, doorVolume);
         }
 
+        /// <summary>The trailer settles against the dock (the heavy suspension thump, or the coupling when it is not imported).</summary>
+        public void OnDockBump()
+        {
+            if (m_Lib == null) return;
+            var p = m_Lib.elSuspBump.IsValid ? m_Lib.elSuspBump : m_Lib.trailerRattleKingpin;
+            if (p.IsValid) Play(p.ext, p.cab, m_Interior > 0.5f, bumpVolume);
+        }
+
         /// <summary>
         /// ADR 0142 cues: horn (hold flag / tap / settings preview), door preview, and in the ElevenLabs set: fifth-wheel
         /// coupling (FifthWheel.CouplingEvents), cab switch clicks (changes
@@ -682,6 +690,7 @@ namespace Game.Gameplay
                 if (cue == AudioCue.HornTap) HornTap();
                 else if (cue == AudioCue.DoorOpen) OnDoor(true);
                 else if (cue == AudioCue.DoorClose) OnDoor(false);
+                else if (cue == AudioCue.DockBump) OnDockBump();
             }
             bool hornHeld = AudioCues.AnyHornHeld;
             if (hornHeld && !m_PrevHornHeld) m_HornMinHold = HornMinBlastSeconds;

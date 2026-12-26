@@ -219,6 +219,14 @@ namespace Game.UI.Driving
 
         // ------------------------------------------------------------------ build
 
+        Text m_SaveText;
+
+        public void ShowSaveStatus(string text)
+        {
+            m_SaveText.text = text ?? "";
+            m_SaveText.transform.parent.gameObject.SetActive(text != null);
+        }
+
         void Build(Camera cam)
         {
             var canvas = gameObject.AddComponent<Canvas>();
@@ -240,6 +248,11 @@ namespace Game.UI.Driving
 
             m_View = new UiViewport(canvas);   // scale by the shorter side / DPI + safe area (ADR 0079)
             m_SafeArea = m_View.SafeArea;
+
+            var size = new Vector2(260f, 44f);
+            var notice = Panel("Save", m_SafeArea, new Vector2(0.5f, 1f), new Vector2(0, -12f), size);
+            m_SaveText = Label(notice, "Text", "", 23, TextAnchor.MiddleCenter, Vector2.zero, size);
+            notice.gameObject.SetActive(false);
 
             BuildCluster();
             BuildCentreColumn();
@@ -314,6 +327,9 @@ namespace Game.UI.Driving
             m_Air1Bar = Bar(p, "Air1Bar", new Vector2(252f, 9f));
             m_Air2Bar = Bar(p, "Air2Bar", new Vector2(346f, 9f));
         }
+
+        /// <summary>Reversing camera picture, the docking help stands under it.</summary>
+        public RectTransform ReverseViewRect => m_ReverseRt;
 
         /// <summary>Under the cluster: parking-brake drive-away warning, reversing view; beside it: the mirror insets.</summary>
         void BuildCentreColumn()
@@ -478,7 +494,7 @@ namespace Game.UI.Driving
             var sz = new Vector2(bw, bh);
             m_CamLabel = Button(grid, "Camera", Vector2.zero, P(0, 0), sz, 24, () => { m_Ctx.Rig?.NextMode(); RefreshLabels(); }, out _);
             m_SteerLabel = Button(grid, "SteerMode", Vector2.zero, P(1, 0), sz, 24, () => { m_Ctx.ToggleSteeringMode?.Invoke(); RefreshLabels(); }, out _);
-            Button(grid, "Menu", Vector2.zero, P(0, 1), sz, 24, () => m_Ctx.OpenMenu?.Invoke(), out _).text = "Menu";
+            Button(grid, "Menu", Vector2.zero, P(0, 1), sz, 24, () => { SetDevPanelOpen(false); m_Ctx.OpenMenu?.Invoke(); }, out _).text = "Pauza";
             Button(grid, "Settings", Vector2.zero, P(1, 1), sz, 24, () => { SetDevPanelOpen(false); m_Ctx.OpenSettings?.Invoke(); }, out _).text = "Ustawienia";
             m_TelLabel = Button(grid, "Telemetry", Vector2.zero, P(0, 2), sz, 24, () => SetTelemetryVisible(!TelemetryVisible), out _);
             m_RecLabel = Button(grid, "Record", Vector2.zero, P(1, 2), sz, 24, () => { m_Ctx.Recorder?.Toggle(); RefreshLabels(); }, out m_RecImage);
@@ -976,7 +992,6 @@ namespace Game.UI.Driving
         void OnDestroy()
         {
             Skins.SkinCatalog.Changed -= ApplyStripSkin;
-            if (m_DesktopApplied) Game.Core.AudioCues.HornHudHeld = false;
         }
 
         public void RefreshNow()

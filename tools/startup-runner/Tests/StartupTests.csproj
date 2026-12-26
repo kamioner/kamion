@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Start queue of the loading screen without Unity (docs/studio/silnik.md). Sources and tests are compiled straight from
+    the Unity project (same pattern as tools/spawn-runner).
+    Run: dotnet test tools/startup-runner/Tests/StartupTests.csproj -c Release
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>StartupRunner.Tests</RootNamespace>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RollForward>Major</RollForward>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="../../../game/Assets/_Project/Core/StartupQueue.cs" LinkBase="Core" />
+    <Compile Include="../../../game/Assets/_Project/Core/StartupPrepared.cs" LinkBase="Core" />
+    <Compile Include="../../../game/Assets/_Project/Tests/EditMode/StartupQueueTests.cs" LinkBase="Game" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="NUnit" Version="3.14.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
+  </ItemGroup>
+
+</Project>

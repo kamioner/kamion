@@ -23,14 +23,18 @@ namespace PhysicsRunner.Tests
         [MemberData(nameof(GoldenIds))]
         public void GoldenTelemetry_Matches(string id)
         {
-            string csv = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "physics-golden-" + id.Replace('@', '_') + ".csv");
-            ScenarioRunner.Run(Suites.Find(id), new RunOptions { CsvPath = csv });
-            var res = Golden.Compare(id, csv, out var coverage);
-            _out.WriteLine(coverage.ToString());
-            Assert.False(coverage.HasExtraSample, coverage.ToString());
-            foreach (var c in res) _out.WriteLine(c.ToString());
-            Assert.NotEmpty(res);
-            Assert.All(res, c => Assert.True(c.Passed, c.ToString()));
+            string csv = Path.GetTempFileName();
+            try
+            {
+                ScenarioRunner.Run(Suites.Find(id), new RunOptions { CsvPath = csv });
+                var res = Golden.Compare(id, csv, out var coverage);
+                _out.WriteLine(coverage.ToString());
+                Assert.False(coverage.HasExtraSample, coverage.ToString());
+                foreach (var c in res) _out.WriteLine(c.ToString());
+                Assert.NotEmpty(res);
+                Assert.All(res, c => Assert.True(c.Passed, c.ToString()));
+            }
+            finally { File.Delete(csv); }
         }
 
         [Theory]

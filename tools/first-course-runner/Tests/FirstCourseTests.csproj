@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Plain .NET 8 check of the first-course guide (docs/studio/pierwsza-godzina.md). The source is compiled straight from
+    the Unity project (pattern of tools/hud-runner). No Unity types are used.
+    Run: dotnet test tools/first-course-runner/Tests/FirstCourseTests.csproj
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>FirstCourseRunner.Tests</RootNamespace>
+    <!-- Unity 6 compiles C# 9; keep the shared sources within that language version. -->
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RollForward>Major</RollForward>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="../../../game/Assets/_Project/Gameplay/FirstCourseGuide.cs" LinkBase="Gameplay" />
+    <Compile Include="../../../game/Assets/_Project/Gameplay/DockTries.cs" LinkBase="Gameplay" />
+    <Compile Include="../../../game/Assets/_Project/Input/DrivingActionCatalog.cs" LinkBase="Input" />
+    <Compile Include="*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+</Project>

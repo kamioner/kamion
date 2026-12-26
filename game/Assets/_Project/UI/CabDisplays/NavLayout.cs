@@ -79,6 +79,17 @@ namespace Game.UI.CabDisplays
         {
             var pal = s.Night ? P.NavNight : P.NavDay;
             d.Begin();
+            if (Live != null && Live.WithoutGps)
+            {
+                RouteIndex = -1;
+                RouteDistance = float.MaxValue;
+                NextManeuverM = float.NaN;
+                pal = P.NavNight;
+                d.Text("Kurs z pamięci", Width * 0.5f, Height * 0.5f, 44f, pal.BarText, DisplayCanvas.Align.Center);
+                Game.Rendering.CabDisplayNight.NavMeanEmission = Lum(pal.Bar);
+                d.End(pal.Bar);
+                return;
+            }
             bool live = Live != null && Live.Ready;    // ADR 0300: the GPS follows the streamed tile, the start map may be gone
             if ((m_Map == null && !live) || !s.HasPosition)
             {
@@ -148,7 +159,8 @@ namespace Game.UI.CabDisplays
             TruckArrow(d, pal);
             RouteIndex = -1; RouteDistance = g.OffRouteM;
             const float bh = 130f;
-            if (route && g.Arrived)
+            if (!Live.ShowTurn) NextManeuverM = float.NaN;
+            else if (route && g.Arrived)
             {
                 d.Rect(0f, 0f, 460f, bh, pal.Box);
                 Game.UI.Navigation.NavDraw.ManeuverIcon(d, 75f, 65f, 110f, Game.Core.Navigation.Maneuver.Arrive, 0f, pal.BoxText, pal.Box);
@@ -449,7 +461,8 @@ namespace Game.UI.CabDisplays
         {
             // Allocates only when an abbreviation applies; names repeat, so cache the result.
             if (s_AbbrevCache.TryGetValue(name, out var r)) return r;
-            r = name.Replace("Aleja ", "al. ").Replace("Generała ", "gen. ").Replace("Rondo Pamięci ", "Rondo ");
+            r = name.Replace("Aleja ", "al. ").Replace("Generała ", "gen. ").Replace("Rondo Pamięci ", "Rondo ")
+                .Replace("Ignacego Jana ", "I.J. ");
             s_AbbrevCache[name] = r;
             return r;
         }

@@ -7,6 +7,8 @@ using Game.Controls;
 using Game.Gameplay;
 using Game.Rendering;
 using Game.UI;
+using Game.UI.Skins.MainMenu;
+using PauseCommand = Game.UI.Skins.MainMenu.MenuCommand;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -37,6 +39,8 @@ namespace Game.Tests
                 PlayerPrefs.DeleteKey(fps);
                 CheckMenu("High", 60, false); // A, synthetic hardware choice
 
+                PlayerPrefs.SetInt(light, 0);
+                Assert.AreEqual("overcast", StartMenuOptions.Load().LightingId);
                 PlayerPrefs.SetInt(light, 1);
                 PlayerPrefs.SetString(tier, "Low");
                 PlayerPrefs.SetInt(fps, 30);
@@ -60,7 +64,7 @@ namespace Game.Tests
         {
             Assert.IsTrue(QualityTiers.Apply(tier));
             Application.targetFrameRate = target;
-            string lighting = migrated ? "lowsun" : "overcast";
+            string lighting = migrated ? "lowsun" : "clear";
             for (int open = 0; open < 2; open++)
             {
                 var menu = BootMenu.Create(null, StartMenuOptions.Load(), new List<(string, Action)> { ("A", () => { }) }, null);
@@ -220,6 +224,34 @@ namespace Game.Tests
         }
 
         [UnityTest]
+        public IEnumerator BootRestoresWheelButtonWhenPauseLastUsedControls()
+        {
+            SceneManager.LoadScene("Boot", LoadSceneMode.Single);
+            yield return null;
+            var boot = UnityEngine.Object.FindAnyObjectByType<GameBootstrap>();
+            var prior = Game.UI.Settings.PcSettingsPanel.Create(null);
+            int oldTab = prior.Tab;
+            prior.ShowTab(Game.UI.Settings.PcSettingsTexts.TabControls);
+            prior.Cancel();
+            yield return null;
+            // Closing the pause settings clears its scene-specific callback.
+            Game.UI.Settings.PcSettingsPanel.OpenControlSettings = null;
+            boot.MainMenu.Model.Settings();
+            var panel = UnityEngine.Object.FindAnyObjectByType<Game.UI.Settings.PcSettingsPanel>();
+            try
+            {
+                Assert.AreEqual(Game.UI.Settings.PcSettingsTexts.TabControls, panel.Tab);
+                Assert.IsNotNull(Find(panel.gameObject, Game.UI.Settings.PcSettingsTexts.ControlsWheel));
+            }
+            finally
+            {
+                panel.ShowTab(oldTab);
+                panel.Cancel();
+            }
+            yield return null;
+        }
+
+        [UnityTest]
         public IEnumerator SettingsPanel_CameraRows_EditSaveAndLog()
         {
             var s = ControlSettings.Load();
@@ -248,17 +280,82 @@ namespace Game.Tests
             yield return null;
             var boot = UnityEngine.Object.FindAnyObjectByType<GameBootstrap>();
             Assert.IsNotNull(boot);
-            Assert.IsNotNull(boot.Menu, "start menu missing");
-            Click(boot.Menu.gameObject, "Plac testowy");   // menu-start log + scene load
-            yield return null; yield return null;
+            Assert.IsNotNull(boot.MainMenu, "start menu missing");
+            Click(boot.OpenCreatorMenu().gameObject, "Plac testowy");   // menu-start log + scene load
+            Assert.IsTrue(GameLoader.Loading, "loading screen from the first frame");
+            var loading = UnityEngine.Object.FindAnyObjectByType<LoadingScreen>();
+            Assert.IsNotNull(loading);
+            Assert.AreSame(Resources.Load<Texture2D>(BootMenu.BackgroundResource),
+                loading.GetComponentInChildren<RawImage>().texture);
+            float shown = 0f, limit = Time.realtimeSinceStartup + 60f;
+            while (GameLoader.Loading && Time.realtimeSinceStartup < limit)
+            {
+                var screen = UnityEngine.Object.FindAnyObjectByType<LoadingScreen>();
+                if (screen != null) { Assert.GreaterOrEqual(screen.Shown, shown, "the bar never goes back"); shown = screen.Shown; }
+                yield return null;
+            }
+            Assert.IsFalse(GameLoader.Loading, "start finished");
+            yield return null;
+            Assert.IsNull(UnityEngine.Object.FindAnyObjectByType<LoadingScreen>(), "screen removed");
+            Assert.IsFalse(AudioListener.pause);
             var lab = UnityEngine.Object.FindAnyObjectByType<DrivingLabBootstrap>();
             Assert.IsNotNull(lab, "DrivingLab did not start");
-            lab.ReturnToMenu();
+            Assert.IsTrue(lab.StepStart(), "the start was completed");
+            var hud = UnityEngine.Object.FindAnyObjectByType<Game.UI.Driving.DrivingHud>();
+            Click(hud.gameObject, "Menu");
+            yield return null;
+            var pause = UnityEngine.Object.FindAnyObjectByType<MainMenuScreen>();
+            Assert.IsNotNull(pause.Model.Pause);
+            Assert.Zero(Time.timeScale);
+            Assert.IsTrue(AudioListener.pause);
+            var input = lab.GetComponent<PcInputBridge>();
+            input.Actions.SetOverride(DrivingActionCatalog.KeyboardMap, DrivingActionCatalog.ParkingBrake, 0, "<Keyboard>/leftShift");
+            input.Actions.SetOverride(DrivingActionCatalog.GamepadMap, DrivingActionCatalog.ParkingBrake, 0, "<Gamepad>/buttonNorth");
+            var parking = pause.Model.Pause.Bindings().Single(row => row.action == "Hamulec postojowy");
+            Assert.AreEqual("Lewy Shift", parking.keyboard);
+            Assert.AreEqual("Y", parking.pad);
+            pause.Model.Run(PauseCommand.Settings);
+            yield return null;
+            UnityEngine.Object.FindAnyObjectByType<Game.UI.Settings.PcSettingsPanel>().Cancel();
             yield return null; yield return null;
+            Assert.Zero(Time.timeScale);
+            pause.Back();
+            yield return null;
+            Assert.Greater(Time.timeScale, 0f);
+            Assert.IsFalse(AudioListener.pause);
+            Click(hud.gameObject, "Menu");
+            yield return null;
+            UnityEngine.Object.FindAnyObjectByType<MainMenuScreen>().Model.Run(PauseCommand.Exit);
+            yield return null; yield return null;
+            Assert.Greater(Time.timeScale, 0f);
+            Assert.IsFalse(AudioListener.pause);
             boot = UnityEngine.Object.FindAnyObjectByType<GameBootstrap>();
             Assert.IsNotNull(boot, "Boot scene not reloaded");
-            Assert.IsNotNull(boot.Menu, "start menu missing after returning");
+            Assert.IsNotNull(boot.MainMenu, "start menu missing after returning");
             Assert.IsNull(UnityEngine.Object.FindAnyObjectByType<DrivingLabBootstrap>());
+        }
+
+        /// <summary>A place that cannot be loaded ends in the menu with a sentence for the player, not on a black screen.</summary>
+        [UnityTest]
+        public IEnumerator FailedLoad_ReturnsToMenuWithNotice()
+        {
+            SceneManager.LoadScene("Boot", LoadSceneMode.Single);
+            yield return null;
+            LogAssert.Expect(LogType.Error, new Regex(@"^\[STARTUP\] failed stage=read"));
+            var model = UnityEngine.Object.FindAnyObjectByType<GameBootstrap>().MainMenu.Model;
+            model.Drive("no_such_place");
+            Assert.IsTrue(GameLoader.Loading, "the main menu uses the same loader as the creator menu");
+            float limit = Time.realtimeSinceStartup + 30f;
+            while (GameLoader.Loading && Time.realtimeSinceStartup < limit) yield return null;
+            Assert.IsFalse(GameLoader.Loading);
+            Assert.IsNull(UnityEngine.Object.FindAnyObjectByType<LoadingScreen>());
+            Assert.IsFalse(Game.Core.StartupGate.Active);
+            Assert.IsFalse(AudioListener.pause);
+            var menu = UnityEngine.Object.FindAnyObjectByType<GameBootstrap>()?.MainMenu;
+            Assert.IsNotNull(menu, "menu is back");
+            var root = menu.GetComponent<UnityEngine.UIElements.UIDocument>().rootVisualElement;
+            var notice = UnityEngine.UIElements.UQueryExtensions.Q<UnityEngine.UIElements.Label>(root, "notice");
+            Assert.AreEqual(LoadingTexts.NotInBuild, notice.text);
         }
 
         /// <summary>ADR 0229: the region picker starts on the first region in the APK, greys out a missing one (start

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace Game.Core
 {
@@ -9,7 +10,10 @@ namespace Game.Core
     public sealed class FrameTimeStats
     {
         readonly float[] m_Ring;
-        readonly float[] m_Scratch;
+        // Mono allocates a comparison delegate per ranged Array.Sort call.
+        // List.Sort accepts a cached comparison and uses only the occupied prefix.
+        static readonly Comparison<float> CompareMs = (a, b) => a.CompareTo(b);
+        readonly List<float> m_Scratch;
         int m_Next;
         int m_Count;
 
@@ -17,7 +21,7 @@ namespace Game.Core
         {
             if (capacity < 1) throw new ArgumentOutOfRangeException(nameof(capacity));
             m_Ring = new float[capacity];
-            m_Scratch = new float[capacity];
+            m_Scratch = new List<float>(capacity);
         }
 
         public int Capacity => m_Ring.Length;
@@ -40,8 +44,9 @@ namespace Game.Core
         public FrameTimeSummary Compute()
         {
             if (m_Count == 0) return default;
-            Array.Copy(m_Ring, m_Scratch, m_Count);
-            Array.Sort(m_Scratch, 0, m_Count);
+            m_Scratch.Clear();
+            for (int i = 0; i < m_Count; i++) m_Scratch.Add(m_Ring[i]);
+            m_Scratch.Sort(CompareMs);
             double sum = 0;
             for (int i = 0; i < m_Count; i++) sum += m_Scratch[i];
             float mean = (float)(sum / m_Count);

@@ -90,11 +90,12 @@ namespace Game.UI.Skins.M08
         void ReadRoute(NavigationService nav, MiniMapView map, int? minutes)
         {
             Array.Clear(Route, 0, Route.Length);
+            if (nav && nav.WithoutGps) { Cab[3] = "Z pamięci"; return; }
             Cab[3] = nav && nav.Ready ? "Bez trasy" : null;
             if (!nav || !nav.Ready || !nav.Guidance.HasRoute || nav.Path == null) return;
             var g = nav.Guidance;
-            if (g.Arrived) Route[0] = "Cel osiągnięty";
-            else if (g.OnRoute && g.Next >= 0 && g.Next < nav.Path.ManCount)
+            if (nav.ShowTurn && g.Arrived) Route[0] = "Cel osiągnięty";
+            else if (nav.ShowTurn && g.OnRoute && g.Next >= 0 && g.Next < nav.Path.ManCount)
             {
                 Route[0] = Turns[(int)nav.Path.ManType[g.Next]];
                 Route[1] = distance.Get(Mathf.RoundToInt(g.NextM), " m");

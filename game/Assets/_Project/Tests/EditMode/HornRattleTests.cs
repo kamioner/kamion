@@ -184,7 +184,7 @@ namespace Game.Tests
         }
 
         [Test]
-        public void DesktopHud_HornButton_SitsCleanlyLeftOfBottomBlock()
+        public void DesktopHud_NoHornZoneReserved()
         {
             foreach (var px in new[] { new Vector2(1920, 1080), new Vector2(2560, 1080), new Vector2(5120, 1440), new Vector2(1080, 1920) })
             {
@@ -195,13 +195,9 @@ namespace Game.Tests
                     MirrorLeft = true, MirrorRight = true, MirrorAspect = 0.55f,
                 };
                 DesktopHudLayout.Solve(s, out var r);
-                Assert.IsTrue(r.ShowHorn, px.ToString());
-                Assert.AreEqual(DesktopHudLayout.HornSize, r.Horn.size);
-                Assert.AreEqual(r.Strip.xMin - DesktopHudLayout.ToggleGap, r.Horn.xMax, 0.01f);
-                Assert.IsFalse(DesktopHudLayout.Intersects(r.Horn, r.ClearView));
-                Assert.IsFalse(DesktopHudLayout.Intersects(r.Horn, r.Strip));
-                Assert.IsFalse(DesktopHudLayout.Intersects(r.Horn, r.Telltales));
-                if (r.ShowNav) Assert.IsFalse(DesktopHudLayout.Intersects(r.Horn, r.Nav));
+                Assert.IsTrue(r.ShowStrip, px.ToString());
+                for (int i = 0; i < DesktopHudResult.ZoneCount; i++)
+                    Assert.AreNotEqual("Horn", DesktopHudResult.ZoneName(i));
             }
         }
     }

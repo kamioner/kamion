@@ -8,6 +8,9 @@ using Game.Rendering;
 using Game.Telemetry;
 using Game.UI;
 using Game.UI.Driving;
+using Game.UI.Layout;
+using Game.UI.Settings;
+using Game.UI.Skins.MainMenu;
 using Game.Vehicle.Physics;
 using Game.Vehicle.Runtime;
 using UnityEngine;
@@ -123,6 +126,7 @@ namespace Game.Gameplay
             ResolveSceneVehicles();
             if (mainCamera == null) mainCamera = Camera.main;
             if (!vehicle.Initialized) vehicle.Initialize(vehicle.Data);
+            Game.Core.StartupGate.Mark("vehicle");
             m_LeverMax = 1 + Mathf.Max(0, vehicle.Model.Retarder.Def.present ? vehicle.Model.Retarder.Def.stages : 0);
 
             var platform = PlatformServices.Create();
@@ -185,6 +189,7 @@ namespace Game.Gameplay
             // Live 12.3" cluster, navigation and DIN screens from the solver (art truck only; review r4 C-N1).
             CabScreensInstaller.Install(vehicle);
 
+            Game.Core.StartupGate.Mark("cab");
             m_Hud = DrivingHud.Create(mainCamera, new DrivingHudContext
             {
                 Vehicle = vehicle, Wheel = Wheel, Touch = Touch, Gyro = Gyro, Rig = m_Rig, Recorder = m_Recorder,
@@ -194,7 +199,7 @@ namespace Game.Gameplay
                 ToggleSteeringMode = () => SetSteerMode((SteerMode)(((int)m_SteerMode + 1) % 3)),
                 OpenSettings = OpenControlSettings,
                 ResetVehicle = () => Spawn(ActiveManifestSpawn()),
-                OpenMenu = ReturnToMenu,
+                OpenMenu = OpenPause,
                 StatusLine = () => Time.unscaledTime < m_StatusUntil ? m_Status : (Autopilot.Enabled || RouteDriver.Enabled || StraightRunActive ? "AUTOPILOT (pomiar)" : ""),
                 Spawn = i => Spawn((LabSpawn)i, persist: true),
                 CurrentSpawn = () => (int)m_Spawn,
@@ -222,7 +227,9 @@ namespace Game.Gameplay
                 ToggleMirrorInsets = ToggleMirrorInsets,
             }, overlay: true);
             m_Hud.transform.SetParent(transform, false);
+            Game.Core.StartupGate.Mark("hud");
             NavigationInstaller.Install(m_Hud, vehicle, gameObject);   // GPS: minimap, full map, cab route (ADR 0150)
+            Game.Core.StartupGate.Mark("navigation");
             if (TryGetComponent(out NavStreamFollower follower))
             {
                 if (!TryGetComponent(out TrailerPickup pickup)) pickup = gameObject.AddComponent<TrailerPickup>();
@@ -259,6 +266,50 @@ namespace Game.Gameplay
             if (pickupStart) SpawnAt(m_Spawn, pickupPoint, pickupHeading);
             else Spawn(m_Spawn);
             if (gameObject.scene.name == DrivingLabLayout.SceneName) AttachLabVehicleCameras();
+            Game.Core.StartupGate.Mark("placement");
+            m_StartPlatform = platform;
+            m_StartAutopilot = ap;
+            m_StartPickup = pickupStart ? pickupPoint : (Vector3?)null;
+            // TryPickupStart must see the first-course request before the coach consumes it.
+            // These belong to the truck, never to the additive tile scenes.
+            if (follower != null)
+            {
+                DeliveryDockAdapter.Install(this, follower);
+                DockManoeuvre.Install(this, follower);
+                FirstCourseCoach.Install(this, follower);
+            }
+            Placed = true;
+            // Behind the loading screen the rest runs in the next frames (GameLoader calls StepStart). A direct scene load and a
+            // measured run (autopilot, telemetry from the first physics step) do all of it now.
+            if (Game.Core.StartupGate.Active && string.IsNullOrEmpty(ap) && platform.GetLaunchArgument("telemetry") != "1") return;
+            while (!StepStart()) { }
+        }
+
+        IPlatformServices m_StartPlatform;
+        string m_StartAutopilot;
+        Vector3? m_StartPickup;
+        int m_StartStep;
+
+        /// <summary>Awake got to its end: vehicle, cab, HUD and navigation exist and the combination stands at its start.</summary>
+        public bool Placed { get; private set; }
+
+        /// <summary>Tractor and trailer roots (ignored by ground probes).</summary>
+        public IList<Transform> OwnRoots => m_IgnoreRoots;
+
+        /// <summary>One part of the start that may run in a frame of its own; true when the drive is complete.</summary>
+        public bool StepStart()
+        {
+            if (!Placed || StartFailed) return false;
+            if (m_StartStep == 0) { m_StartStep = 1; InstallWorldSession(); Game.Core.StartupGate.Mark("streaming"); }
+            else if (m_StartStep == 1) { m_StartStep = 2; CompleteStart(); Game.Core.StartupGate.Mark("session"); }
+            return m_StartStep == 2;
+        }
+
+        Game.World.WorldRegionRoot m_StartRegion;
+
+        void InstallWorldSession()
+        {
+            var platform = m_StartPlatform;
             // World scenes: edge-of-region warning and recovery when the vehicle leaves the world (ADR 0082).
             var regionRoot = FindAnyObjectByType<Game.World.WorldRegionRoot>();
             if (regionRoot != null)
@@ -271,10 +322,19 @@ namespace Game.Gameplay
                 // ADR 0235/0273 §10: the ONLY streaming hook here - additive tile streaming, opt-in with launch argument stream=1.
                 var streamer = Game.World.Streaming.WorldStreamer.TryInstallFromLaunch(gameObject, regionRoot, vehicle.transform, vehicle.Body, platform.GetLaunchArgument("stream"), SafetyNet.SafePoses, SafetyNet.safeMinAge, RouteDriver.Offset);
                 if (streamer != null && trailer != null) streamer.trailer = trailer.transform;
+                Traffic.RoadTraffic.Install(gameObject, vehicle, platform.GetLaunchArgument("traffic"), platform.GetLaunchArgument("traffic_log"));   // D103
             }
+            m_StartRegion = regionRoot;
+        }
+
+        void CompleteStart()
+        {
+            var platform = m_StartPlatform;
+            var regionRoot = m_StartRegion;
+            string ap = m_StartAutopilot;
             // Region start (menu or adb scene=...): one log line with region, route distance, local point and road (ADR 0229).
             string menuRegion = StartRequest.ConsumeRegion();
-            if (regionRoot != null && route != null && route.points.Length > 1) LogRegionStart(regionRoot.regionId, menuRegion, pickupStart ? pickupPoint : (Vector3?)null);
+            if (regionRoot != null && route != null && route.points.Length > 1) LogRegionStart(regionRoot.regionId, menuRegion, m_StartPickup);
             // lighting=<preset> (clear | overcast | lowsun | dusk): device frames of the control set under the same light (A7).
             string menuLighting = StartRequest.ConsumeLighting();   // start menu choice; a launch argument wins
             string lighting = platform.GetLaunchArgument("lighting");
@@ -368,9 +428,13 @@ namespace Game.Gameplay
             heading = Quaternion.identity;
             var root = FindAnyObjectByType<Game.World.WorldRegionRoot>();
             if (root == null || root.gameObject.scene != gameObject.scene) return false;
-            var catalog = Resources.Load<TextAsset>("Nav/cargo_trips.authored");
+            var catalog = Game.UI.Navigation.CareerCatalog.LoadTrips();
             if (catalog == null) return false;
-            foreach (var job in JsonUtility.FromJson<Game.UI.Navigation.NavTripsData>(catalog.text).trips)
+            var jobs = catalog.trips;
+            // Several courses may start in one region. The first course has its own place.
+            string first = FirstCourseCoach.Requested ? FirstCourseCoach.StartCourse?.id : null;
+            if (first != null) System.Array.Sort(System.Array.ConvertAll(jobs, j => j.id == first ? 0 : 1), jobs);
+            foreach (var job in jobs)
             {
                 if (!job.surveyAccepted || job.startX <= 0 || job.startY <= 0 ||
                     job.tiles == null || job.tiles.Length == 0 ||
@@ -432,10 +496,83 @@ namespace Game.Gameplay
             return m_Spawn;
         }
 
-        /// <summary>HUD "Menu" and the Android back key: back to the start menu (Boot scene) without restarting the app.</summary>
+        MainMenuScreen m_Pause;
+        PcSettingsPanel m_PcSettings;
+
+        void OpenPause()
+        {
+            if (Game.Core.StartupGate.Active || UiFocus.HasModal || MainMenuScreen.Paused) return;
+            var state = TryGetComponent(out NavStreamFollower follower)
+                ? follower.PauseSnapshot() : new PauseState(false, null, null, null, null);
+            state.Resume = ResumeDrive;
+            state.Save = SaveBeforeExit;
+            state.Exit = LeaveForMenu;
+            if (TryGetComponent(out PcInputBridge input)) state.Bindings = input.PauseBindings;
+            else state.Bindings = () => new[] { ("Pauza", "Esc", "Start") };
+            m_Pause = MainMenuScreen.Create(new MainMenuModel(pause: state) { Settings = OpenPauseSettings });
+            m_Pause.transform.SetParent(transform, false);
+        }
+
+        void ResumeDrive()
+        {
+            m_Pause.ClosePause();
+            m_Pause = null;
+        }
+
+        void OpenPauseSettings()
+        {
+            m_Pause.SetCovered(true);
+            PcSettingsPanel.OpenControlSettings = OpenControlSettings;
+            m_PcSettings = PcSettingsPanel.Create(null, () =>
+            {
+                Controls.mirrorInsets = ControlSettings.Load().mirrorInsets;
+                PcSettingsPanel.OpenControlSettings = null;
+            });
+            m_PcSettings.transform.SetParent(transform, false);
+        }
+
+        void Back(bool start)
+        {
+            if (TryGetComponent(out CourseFinale finale) && finale.PlayingReplay) return; // Skip in LateUpdate.
+            if (Game.UI.Navigation.FullMapView.HandleBack() || DockChoicePanel.HandleBack()) return;
+            if (m_PcSettings != null)
+            {
+                // Esc / B belong to the settings panel, including its display confirmation.
+                if (start && UiFocus.IsTop(m_PcSettings)) m_PcSettings.Cancel();
+                return;
+            }
+            if (m_SettingsPanel != null)
+            {
+                if (UiFocus.IsTop(m_SettingsPanel)) m_SettingsPanel.Close();
+                return;
+            }
+            if (m_Pause != null) m_Pause.Back();
+            else OpenPause();
+        }
+
         public void ReturnToMenu()
         {
-            if (TryGetComponent(out NavStreamFollower follower)) follower.SaveNow();
+            if (SaveBeforeExit()) LeaveForMenu();
+            else ShowStatus("Nie udało się zapisać. Spróbuj ponownie.");
+        }
+
+        bool SaveBeforeExit()
+        {
+            if (TryGetComponent(out NavStreamFollower follower) && !follower.SaveNow()) return false;
+            try
+            {
+                PlayerPrefs.Save();
+                return true;
+            }
+            catch (System.Exception ex)
+            {
+                Debug.LogWarning("[MENU] save: " + ex.Message);
+                return false;
+            }
+        }
+
+        internal void LeaveForMenu()
+        {
             m_InputLog.Event(Time.unscaledTime, "menu-return");
             m_InputLog.Flush(Time.unscaledTime);
             SceneManager.LoadScene("Boot");
@@ -552,6 +689,7 @@ namespace Game.Gameplay
             if (trailer != null) trailer.gameObject.SetActive(false);
             StartRequest.ConsumeRegion();
             StartRequest.ConsumeLighting();
+            StartRequest.ConsumeFirstCourse();
             StartRequest.SetStartFailure(StartSafetyTexts.NoSpaceMessage);
             enabled = false;
             if (Application.CanStreamedLevelBeLoaded(StartSafetyTexts.MenuScene)) SceneManager.LoadScene(StartSafetyTexts.MenuScene);
@@ -924,6 +1062,15 @@ namespace Game.Gameplay
         void Update()
         {
             if (!vehicle.Initialized) return;
+            var kb = UnityEngine.InputSystem.Keyboard.current;
+            var pad = UnityEngine.InputSystem.Gamepad.current;
+            var mouse = UnityEngine.InputSystem.Mouse.current;
+            bool start = pad != null && pad.startButton.wasPressedThisFrame && !InputBindingsPanel.ConsumedPadStart;
+            bool rightClick = mouse != null && mouse.rightButton.wasPressedThisFrame &&
+                !Game.UI.Navigation.FullMapView.IsOpen && !DockChoicePanel.IsOpen;
+            if (m_Pause != null) m_Pause.SetCovered(m_PcSettings != null || m_SettingsPanel != null);
+            if (!Game.Core.StartupGate.Active && (start || rightClick || (kb != null && kb.escapeKey.wasPressedThisFrame)))
+                Back(start);
             if (m_AutoRecord) { m_AutoRecord = false; m_Recorder.StartRecording(); }
             if (!m_RouteDoneLogged && RouteDriver.Enabled && RouteDriver.Finished)
             {
@@ -944,6 +1091,11 @@ namespace Game.Gameplay
             // those sources give an empty intent - also in the frame the panel closes (the mixer holds one more sample).
             m_Mixer.MenuOpen = m_SettingsPanel != null || Game.UI.Layout.UiFocus.HasModal;
             var intent = m_Mixer.Sample(Time.deltaTime, fb);
+            if (MainMenuScreen.Paused)
+            {
+                Game.Core.AudioCues.HornHeld = false;
+                return;
+            }
             bool menuGate = m_Mixer.MenuGateActive;
             m_SteerBypass = Autopilot.Enabled || RouteDriver.Enabled || StraightRunActive;
             m_SteerHasTarget = intent.SteerActive;
@@ -953,14 +1105,6 @@ namespace Game.Gameplay
             if (!m_SteerBypass) m_InputLog.Observe(Time.unscaledTime, intent, vehicle.SpeedKmh, Column.AngleDeg);
             if (m_Rig.mode != m_LoggedCamMode) { m_LoggedCamMode = m_Rig.mode; m_InputLog.Event(Time.unscaledTime, k_CamModeEvents[(int)m_LoggedCamMode]); }
             m_InputLog.TryFlush(Time.unscaledTime, intent.Throttle < 0.01f && intent.Brake < 0.01f && !intent.SteerActive);   // batched; allocates only on that frame
-            var kb = UnityEngine.InputSystem.Keyboard.current;   // Android back key arrives as Escape
-            var pad = UnityEngine.InputSystem.Gamepad.current;   // ADR 0261: Start = menu / back (not a rebindable driving action)
-            if ((kb != null && kb.escapeKey.wasPressedThisFrame) ||
-                (pad != null && pad.startButton.wasPressedThisFrame && !Game.UI.InputBindingsPanel.ConsumedPadStart))
-            {
-                if (Game.UI.Navigation.FullMapView.HandleBack()) { }   // back closes the map first (ADR 0150)
-                else if (m_SettingsPanel != null) m_SettingsPanel.Close(); else ReturnToMenu();
-            }
             // Camera (C / top face button), pad look-around and pad horn come from the rebindable actions of PcInputBridge
             // (ADR 0264, one source). It disables the fixed-key Keyboard source; until it is installed C still works here.
             if (!menuGate && Keyboard.Enabled && kb != null && kb.cKey.wasPressedThisFrame) m_Rig.NextMode();   // C: cab → chase → orbit

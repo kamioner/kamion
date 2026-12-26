@@ -14,6 +14,32 @@ namespace ControlsRunner.Tests
 {
     public class Controls0243RunnerTests
     {
+        sealed class PayoutPad : IDriverInput
+        {
+            public string Name => "pad";
+            public bool Enabled { get; set; } = true;
+            public void Sample(float dt, in VehicleFeedback feedback, ref DriverIntent intent)
+            {
+                intent.ToggleParkingBrake = true;
+                intent.TurnSignal = TurnSignalRequest.Right;
+                intent.Brake = 1;
+            }
+        }
+
+        [Fact]
+        public void PayoutUsesPadButtonsWithoutReleasingBrakeOrSignalling()
+        {
+            var pad = new PayoutPad();
+            var mixer = new DriverInputMixer { NavigationButtons = pad };
+            mixer.Add(pad);
+            var choice = mixer.Sample(.02f, default);
+            Assert.False(choice.ToggleParkingBrake);
+            Assert.Equal(TurnSignalRequest.None, choice.TurnSignal);
+            Assert.Equal(1f, choice.Brake);
+            mixer.NavigationButtons = null;
+            Assert.True(mixer.Sample(.02f, default).ToggleParkingBrake);
+        }
+
         /// <summary>Touch layout of the one mirror-window layout (Game.Cameras.MirrorWindowLayout.SolveTouch).</summary>
         static bool Place(float w, Rect cl, float top, float gap, float margin, float bottom, out Rect l, out Rect r)
         {

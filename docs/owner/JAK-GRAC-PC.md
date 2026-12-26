@@ -212,7 +212,8 @@ W menu wybierz **Plac testowy**. Do ćwiczenia użyj zestawu ze sprzęgniętą n
 | Okienka lusterek (włączanie i wyłączanie) | L | — (do przypisania) | — |
 | HUD: tryb rozszerzony (przełącza tryb podstawowy i rozszerzony) | I | — (do przypisania) | — |
 | Kamera cofania (włącz ręcznie) | V | — (do przypisania) | — |
-| Pełna mapa | — | — | kliknięcie minimapy (dokładny gest **UNVERIFIED**), kółko myszy zmienia przybliżenie |
+| Potwierdzenie rozładunku, potem następne zlecenie | Enter | przycisk kamery (domyślnie Y); poza tą chwilą zmienia kamerę | przycisk na ekranie |
+| Pełna mapa, a bez kursu lista zleceń | Enter | — | kliknięcie minimapy (dokładny gest **UNVERIFIED**), kółko myszy zmienia przybliżenie |
 
 Kamera cofania włącza się też sama na biegu R.
 

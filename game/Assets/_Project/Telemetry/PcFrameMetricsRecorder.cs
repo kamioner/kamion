@@ -176,8 +176,10 @@ namespace Game.Telemetry
 
             // First Update of the new scene: its delta time carries the synchronous load hitch -> not part of the window
             // (the load is reported in run.json "loads"). Second Update: the first frame of the scene has been presented.
+            // Behind the loading screen (StartupGate) the load is still going on: it ends when the player sees the drive.
             if (m_PendingLoad >= 0)
             {
+                if (Game.Core.StartupGate.Active) return;
                 if (++m_PendingFrames < 2) return;
                 var r = m_Loads[m_PendingLoad];
                 r.firstFrameEnd_s = now;

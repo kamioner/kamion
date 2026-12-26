@@ -123,6 +123,15 @@ namespace Game.World.Streaming
         public float LastRebaseMs { get; private set; }
         public int LoadCount { get; private set; }
         public int UnloadCount { get; private set; }
+        // A load request may precede the usable meshes by many frames.
+        public int InstancesRevision { get; private set; }
+        public WorldInstanceSet InstancesAt(int tile)
+        {
+            if (m_Tiles == null || tile < 0 || tile >= m_Tiles.Length || Policy.StateOf(tile) != TileState.Ready)
+                return null;
+            var instances = m_Tiles[tile].instances;
+            return instances != null && instances.isActiveAndEnabled ? instances.set : null;
+        }
         public int RebaseCount { get; private set; }
         /// <summary>Index of the tile of the start scene (the scene spawn lives there).</summary>
         public int StartTile { get; private set; } = -1;
@@ -531,6 +540,7 @@ namespace Game.World.Streaming
             Register(t, start, FindStartRoute(start.gameObject.scene));
             t.nextChunk = t.chunks.Length;   // already active
             Policy.InitResident(startTile);
+            InstancesRevision++;
             for (int i = 0; i < m_Tiles.Length; i++)
                 if (i != startTile && createRegion == null && !source.IsAvailable(graph.Tiles[i].id, contentTier) && !KtlTileAvailable(graph.Tiles[i].id)) Policy.SetUnavailable(i);
             Policy.SetPinned(startTile);
@@ -573,6 +583,7 @@ namespace Game.World.Streaming
             Physics.SyncTransforms();
             Policy.SetUnavailable(i, false);
             Policy.SetState(i, TileState.Ready);
+            InstancesRevision++;
             RefreshEdgesAround(i);
             if (t.edgeRoot != null) t.edgeRoot.SetActive(true);
         }
@@ -1171,6 +1182,7 @@ namespace Game.World.Streaming
                 if (t.instances != null) t.instances.enabled = true;
                 using (ReadySync.Auto()) Physics.SyncTransforms();
                 Policy.SetState(i, TileState.Ready);
+                InstancesRevision++;
                 if (t.ktl)
                 {
                     t.ktlTransientAttempts = 0;
@@ -1203,6 +1215,7 @@ namespace Game.World.Streaming
             var nb = Graph.Neighbors[i];
             for (int k = 0; k < nb.Length; k++) RefreshEdges(nb[k], i);
             UnloadCount++;
+            InstancesRevision++;
             if (t.fromStartScene)
             {
                 // The start scene also holds the truck, camera and lighting: only its region root (and route) go.

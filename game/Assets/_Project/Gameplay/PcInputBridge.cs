@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using UnityEngine.InputSystem;
 using Game.Cameras;
 using Game.Controls;
 using Game.UI;
@@ -22,7 +24,88 @@ namespace Game.Gameplay
         public static System.Action ToggleMirrorInsets;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void ResetStatics() => ToggleMirrorInsets = null;
+        static void ResetStatics()
+        {
+            ToggleMirrorInsets = null;
+            Confirm = OpenJobs = null;
+        }
+
+        /// <summary>What the player can confirm now (unload, next job); null = nothing. Enter, or the camera button of the pad,
+        /// which changes the camera only while there is nothing to confirm. The parking brake button stays a brake.</summary>
+        public static System.Action Confirm;
+        /// <summary>Enter while driving with nothing to confirm: the map with the jobs.</summary>
+        public static System.Action OpenJobs;
+
+        string lastConfirmPath, lastConfirmLabel;
+
+        /// <summary>Controls of <see cref="Confirm"/> as they are bound now, for the button text.</summary>
+        public string ConfirmLabel
+        {
+            get
+            {
+                if (UnityEngine.InputSystem.Gamepad.current == null || Actions == null) return "Enter";
+                var bindings = Actions.Gamepad.CycleCamera.bindings;
+                for (int i = 0; i < bindings.Count; i++)
+                {
+                    string path = bindings[i].effectivePath;
+                    if (string.IsNullOrEmpty(path)) continue;
+                    if (path != lastConfirmPath)
+                    {
+                        lastConfirmPath = path;
+                        lastConfirmLabel = "Enter lub " + DrivingActionCatalog.GamepadControlLabel(path);
+                    }
+                    return lastConfirmLabel;
+                }
+                return "Enter";
+            }
+        }
+
+        // Read effective paths on demand, including both keyboard pairs and player overrides.
+        public IEnumerable<(string action, string keyboard, string pad)> PauseBindings()
+        {
+            yield return ("Pauza", "Esc lub prawy przycisk myszy", "Start");
+            if (OpenJobs != null) yield return ("Mapa i zlecenia", "Enter", "—");
+            if (Actions == null) yield break;
+            if (OpenJobs != null || Confirm != null)
+                yield return ("Potwierdzenie dostawy", "Enter", BindingNames(Actions.Gamepad.CycleCamera, true));
+            foreach (var def in DrivingActionCatalog.All)
+            {
+                if (!def.Visible) continue;
+                string keyboard = def.VisibleOn(false) ? BindingNames(Actions.Keyboard.Map.FindAction(def.Name), false) : "—";
+                string pad = BindingNames(Actions.Gamepad.Map.FindAction(def.Name), true);
+                string name = def.Name == DrivingActionCatalog.HudDetail ? "Więcej wskazań" : def.LabelPl;
+                yield return (name, keyboard, pad);
+            }
+        }
+
+        static string BindingNames(InputAction action, bool pad)
+        {
+            var labels = new List<string>();
+            var bindings = action.bindings;
+            for (int i = 0; i < bindings.Count; i++)
+            {
+                var binding = bindings[i];
+                if (binding.isComposite) continue;
+                string path = binding.effectivePath;
+                if (string.IsNullOrEmpty(path) && !binding.isPartOfComposite) continue;
+                string label;
+                if (pad)
+                {
+                    label = DrivingActionCatalog.GamepadControlLabel(path);
+                    if (path.EndsWith("/" + label, System.StringComparison.Ordinal)) label = "—";
+                }
+                else
+                {
+                    label = DrivingActionCatalog.KeyboardControlLabel(path) ??
+                        action.GetBindingDisplayString(i, InputBinding.DisplayStringOptions.DontIncludeInteractions);
+                    if (string.IsNullOrWhiteSpace(label) || label.Contains("<")) label = "—";
+                }
+                if (binding.isPartOfComposite && binding.name == "positive" && labels.Count > 0)
+                    labels[labels.Count - 1] += " / " + label;
+                else labels.Add(label);
+            }
+            return labels.Count == 0 ? "—" : string.Join("  ·  ", labels);
+        }
 
         public DrivingLabBootstrap Bootstrap { get; private set; }
         public DrivingActions Actions { get; private set; }
@@ -60,6 +143,7 @@ namespace Game.Gameplay
             Actions = new DrivingActions();
             if (!Actions.LoadOverrides(Store.OverridesJson)) Store.OverridesJson = "";
             Actions.Enable();
+            RefreshShortcuts();
             Pad = new GamepadDriverInput(Actions.Gamepad, Feel, Store.Tuning);
             Keys = new KeyboardBindingsDriverInput(Actions.Keyboard, Feel, Store.Tuning);
             var mixer = Bootstrap.Mixer;
@@ -73,9 +157,22 @@ namespace Game.Gameplay
 
         void Update()
         {
-            if (!m_Installed) return;
+            if (!m_Installed || Game.UI.Skins.MainMenu.MainMenuScreen.Paused) return;
             // View commands of the frame just sampled by the bootstrap's Update (it runs first, order -200).
             var v = Pad.View; var k = Keys.View;
+            var kb = UnityEngine.InputSystem.Keyboard.current;
+            bool enter = kb != null && !Bootstrap.Mixer.MenuGateActive && !Game.UI.Layout.UiFocus.HasModal &&
+                !kb.altKey.isPressed &&   // Alt+Enter switches the full screen
+                (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame);
+            if (Confirm != null)
+            {
+                bool pressed = enter || v.CycleCamera;
+                v.CycleCamera = false;
+                if (pressed) Confirm();
+            }
+            else if (enter && ((!enterBound && kb.enterKey.wasPressedThisFrame) ||
+                               (!numpadEnterBound && kb.numpadEnterKey.wasPressedThisFrame)))
+                OpenJobs?.Invoke();
             if (m_Rig == null && Bootstrap.mainCamera != null) Bootstrap.mainCamera.TryGetComponent(out m_Rig);
             if (m_Rig != null)
             {
@@ -97,7 +194,21 @@ namespace Game.Gameplay
         }
 
         /// <summary>Copies the overrides from the actions into the store and writes the file (settings screen edits).</summary>
-        public void Save() => Actions.SaveTo(Store, m_Path);
+        public void Save()
+        {
+            RefreshShortcuts();
+            Actions.SaveTo(Store, m_Path);
+        }
+
+        bool enterBound, numpadEnterBound;
+
+        void RefreshShortcuts()
+        {
+            enterBound = Actions.UsesKey("<Keyboard>/enter");
+            numpadEnterBound = Actions.UsesKey("<Keyboard>/numpadEnter");
+            if (TryGetComponent(out NavStreamFollower follower) && follower.nav)
+                follower.nav.GpsKeyInUse = Actions.UsesKey("<Keyboard>/n");
+        }
 
         void ApplyTuning()
         {

@@ -48,6 +48,9 @@ namespace Game.Controls
         /// </summary>
         public bool MenuOpen { get; set; }
 
+        /// <summary>A non-modal choice uses this device's buttons. Pedals, steering and view stay live.</summary>
+        public IDriverInput NavigationButtons { get; set; }
+
         /// <summary>
         /// The gate state used by the last <see cref="Sample"/>: <see cref="MenuOpen"/> now or in the sample before it.
         /// The extra sample covers the frame in which the panel closes, whatever the order of the UI event and this
@@ -78,6 +81,7 @@ namespace Game.Controls
                     continue;
                 }
                 s.Sample(dt, fb, ref it);
+                if (s == NavigationButtons) it.ClearCommands();
                 if (!steered && it.SteerActive)
                 {
                     result.Steer = it.Steer;

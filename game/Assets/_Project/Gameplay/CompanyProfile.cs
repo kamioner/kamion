@@ -128,7 +128,8 @@ namespace Game.Gameplay
                 return result;
             }
 
-            internal bool TryDispatch(CompanyProfile scanned, string definitionId, decimal opening, out Guid id)
+            internal bool TryDispatch(CompanyProfile scanned, string definitionId, decimal opening, out Guid id,
+                Func<string, string> memoryRoute = null)
             {
                 id = Guid.Empty;
                 if (scanned == null || scanned != Active ||
@@ -137,7 +138,7 @@ namespace Game.Gameplay
 
                 // Persist the guard first. After a crash the ledger decides whether it still applies.
                 File.WriteAllText(DispatchMarker(scanned), string.Empty);
-                id = Accept(definitionId, opening).DeliveryId;
+                id = scanned.Ledger.Accept(definitionId, opening, memoryRoute);
                 return true;
             }
 
@@ -202,12 +203,44 @@ namespace Game.Gameplay
                 return new CompanyProfile(id, name, directory, settings);
             }
 
-            public IEnumerable<CompanyProfile> Profiles()
+            IEnumerable<Guid> ProfileIds()
             {
                 foreach (var directory in Directory.EnumerateDirectories(root))
                     if (Guid.TryParseExact(Path.GetFileName(directory), "N", out var id)
                         && File.Exists(Path.Combine(directory, NameFile)))
-                        yield return Open(id);
+                        yield return id;
+            }
+
+            public IEnumerable<CompanyProfile> Profiles()
+            {
+                foreach (var id in ProfileIds()) yield return Open(id);
+            }
+
+            // The list and the active company's heading share one snapshot per menu visit.
+            internal IEnumerable<(CompanyProfile Profile, decimal Balance)> StartedCompanies(Action<Exception> inactiveError = null)
+            {
+                foreach (var id in ProfileIds())
+                {
+                    CompanyProfile profile;
+                    decimal balance;
+                    try
+                    {
+                        profile = Open(id);
+                        var history = profile.ReadDeliveries();
+                        bool started = history.Entries.Exists(d => !d.IsAbandoned);
+                        if (!started && id != Active?.Id) continue;
+                        balance = profile.Fuel.Read().NetBalance(history);
+                        if (!started) continue;
+                    }
+                    catch (Exception ex) when (inactiveError != null && id != Active?.Id &&
+                        (ex is IOException || ex is InvalidDataException || ex is UnauthorizedAccessException ||
+                         ex is KeyNotFoundException || ex is NotSupportedException || ex is OverflowException))
+                    {
+                        inactiveError(ex);
+                        continue;
+                    }
+                    yield return (profile, balance);
+                }
             }
 
             public CompanyProfile Create(string displayName)
@@ -227,16 +260,9 @@ namespace Game.Gameplay
                 if (Active?.Id == id) return Active;
                 var next = Open(id);
                 EnsureCanChange();
-                var temp = Selection + "." + Guid.NewGuid().ToString("N");
-                try
-                {
-                    File.WriteAllText(temp, id.ToString("N"));
-                    if (File.Exists(Selection)) File.Replace(temp, Selection, null);
-                    else File.Move(temp, Selection);
-                    Active = next;
-                    return next;
-                }
-                finally { File.Delete(temp); }
+                CompanyFiles.Publish(root, id);
+                Active = next;
+                return next;
             }
         }
     }

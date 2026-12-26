@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using Game.Core.Navigation;
 using Game.UI.CabDisplays;
+using Game.UI.Driving;
 using Game.UI.Navigation;
+using Game.UI.Skins.MainMenu;
 using Game.Vehicle.Runtime;
 using Game.World.Streaming;
 using UnityEngine;
@@ -43,9 +45,16 @@ namespace Game.Gameplay
         /// <summary>ADR 0302: start the multi-tile trip automatically (tests switch it off).</summary>
         public bool autoTrip = true;
         bool m_TripTried;
+        /// <summary>Loading screen (GameLoader): the saved course was looked for / the truck still waits to be put at its saved place.</summary>
+        public bool CourseChecked => m_TripTried || !autoTrip;
+        public bool RestoringCourse => m_Restoring != null;
         DeliveryResumeAdapter m_Resume;
+        internal DeliveryRecovery.Binding ActiveTerms => m_Resume?.Terms;
         NavTrip m_CargoTrip;
         string m_ResumeError;
+        readonly DeliverySaveStatus m_Save = new DeliverySaveStatus();
+        DrivingHud m_SaveHud;
+        string m_LastNotice;
         Game.Core.DriveCheckpoint m_Point;
         DeliveryFlow m_Restoring;
         DeliveryRecovery.Binding m_Binding;
@@ -75,6 +84,8 @@ namespace Game.Gameplay
         float m_OfferHeading;
         TruckLimits m_OfferLimits;
         internal decimal? AgreedPln => m_Resume?.AgreedPln;
+        /// <summary>The company save was read and an unfinished delivery, if any, is back on the road.</summary>
+        public bool Settled => m_TripTried && m_Restoring == null && m_ResumeError == null;
         public string CurrentTile => nav != null ? nav.regionId : "";
 
         public static NavStreamFollower Install(GameObject host, NavigationService nav, CabScreens screens, Transform vehicle)
@@ -106,6 +117,9 @@ namespace Game.Gameplay
 
         void OnDisable()
         {
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            Application.wantsToQuit -= SaveBeforeLeaving;
+#endif
             if (m_ResumeStream != null) m_ResumeStream.CancelResume();
             ClearPlan();
             m_Selected = null;
@@ -170,11 +184,14 @@ namespace Game.Gameplay
 
         void Update()
         {
+            if (Game.UI.Skins.MainMenu.MainMenuScreen.Paused) return;
             StepChoices();
             SyncPlan(WorldStreamer.Active, nav != null ? nav.Trip : null, nav != null && nav.TripPlanning,
                 nav != null ? nav.Guidance : default, nav != null ? nav.SpeedMs : 0);
             SyncCargoState();
-            SaveDelivery(WorldStreamer.Active, false);
+            if (nav != null && nav.WithoutGps && !nav.GpsKeyInUse && Time.timeScale > 0 && !Game.UI.Layout.UiFocus.HasModal &&
+                UnityEngine.InputSystem.Keyboard.current?.nKey.wasPressedThisFrame == true) EnableGps();
+            if (!m_Save.Pending) SaveDelivery(WorldStreamer.Active, false);
             m_T -= Time.unscaledDeltaTime;
             if (m_T > 0f) return;
             m_T = intervalS;
@@ -232,6 +249,24 @@ namespace Game.Gameplay
             bool ongoing = active != null && active.Current != DeliveryFlow.Stage.Unloaded &&
                 active.Current != DeliveryFlow.Stage.Abandoned;
             nav.ActiveCargoId = ongoing ? active.DefinitionId : null;
+            bool memory = ongoing && active.WithoutGps;
+            if (nav.WithoutGps == memory) return;
+            nav.WithoutGps = memory;
+            if (memory && TryGetComponent(out NavVoicePlayer player)) player.Stop();
+        }
+
+        void EnableGps()
+        {
+            var flow = Offers?.Active;
+            if (flow == null || !flow.WithoutGps) return;
+            try { flow.EnableGps(m_Resume.Profile.Ledger); }
+            catch (System.Exception ex)
+            {
+                // Retry at the next save. Settlement also checks the live flow.
+                Debug.LogWarning("[CAREER] GPS: " + ex.Message);
+            }
+            SyncCargoState();
+            if (nav.Trip == null) RestoreCargoRoute(WorldStreamer.Active);
         }
 
         void ResumeError(System.Exception error, string hint = null)
@@ -243,7 +278,16 @@ namespace Game.Gameplay
                 ? "Nie można kontynuować kursu. Sprawdź zapis firmy i zestaw."
                 : hint;
             nav.CargoOfferStatus = m_ResumeError;
-            Debug.LogWarning("[NAV] " + error.Message);
+            SaveError("Nie udało się wznowić kursu", error, RetryResume, note:
+                hint ?? "Sprawdź zapis firmy i dostępność trasy.");
+        }
+
+        void RetryResume()
+        {
+            m_ResumeError = null;
+            nav.CargoOfferStatus = null;
+            m_CargoTrip = null;
+            ResumeCompany(WorldStreamer.Active);
         }
 
         void EnsureDispatch()
@@ -303,7 +347,7 @@ namespace Game.Gameplay
                     if (Time.unscaledTime < m_WaitUntil) return;
                     if (!paid && ws.FrameOf(tile) == null && !string.IsNullOrEmpty(m_Point.regionId))
                     {
-                        string hint = $"Zapisany kurs znajduje się w regionie „{m_Point.regionId}”. Uruchom ten region.";
+                        const string hint = "Nie udało się wczytać miejsca postoju.";
                         ResumeError(new System.IO.InvalidDataException("Brak regionu " + m_Point.regionId), hint);
                         return;
                     }
@@ -313,6 +357,7 @@ namespace Game.Gameplay
                     throw new System.IO.InvalidDataException("Nie można przełączyć GPS.");
                 m_ResumeStream = null;
                 m_Resume.Restore(ws, m_Point, m_Restoring, m_Binding);
+                SyncCargoState();
                 // Replay consumes sequence 0 (Coupled) and 1 (DockReached).
                 // Observe resets TrailerPickup's counter for this newly bound flow.
                 if (!paid && TryGetComponent(out TrailerPickup pickup))
@@ -324,29 +369,136 @@ namespace Game.Gameplay
                 if (paid) return;
                 m_CargoTrip.Truck = nav.CurrentTruckLimits();
                 nav.StartTrip(m_CargoTrip, ws.Graph.Tiles[tile].anchorX, ws.Graph.Tiles[tile].anchorY, remember: false);
+                if (FullMapView.IsOpen) EnableGps();
                 ClearPlan();
             }
             catch (System.Exception ex) { ResumeError(ex); }
         }
 
-        public void SaveNow() => SaveDelivery(WorldStreamer.Active, true);
-
-        void OnApplicationQuit() => SaveDelivery(WorldStreamer.Active, true);
-
-        void SaveDelivery(WorldStreamer ws, bool force)
+        internal PauseState PauseSnapshot()
         {
-            if (ws == null || nav == null || m_ResumeError != null || m_Restoring != null || m_CargoTrip == null ||
-                Offers?.Active == null) return;
+            var flow = Offers?.Active;
+            bool delivery = flow != null && flow.Current != DeliveryFlow.Stage.Unloaded && flow.Current != DeliveryFlow.Stage.Abandoned;
+            var trip = nav != null ? nav.Trip : null;
+            var job = delivery ? m_Jobs?.Find(flow.DefinitionId) : null;
+            string label = delivery ? job?.label ?? m_CargoTrip?.Label
+                : trip?.Label ?? (nav != null && nav.HasPin ? "Punkt na mapie" : null);
+            if (label == flow?.DefinitionId || label == trip?.Id) label = null;
+            double? road = null, direct = null;
+            if (nav != null && !nav.TripPlanning && nav.Guidance.HasRoute && nav.Guidance.OnRoute &&
+                (!delivery || (trip != null && trip == m_CargoTrip && trip.Current >= 0 && !trip.Failed && trip.PlanDone)))
+                road = nav.Guidance.RemainingM;
+            // A detour or a manually chosen pin can replace the cargo route. Keep the actual delivery destination.
+            var world = WorldStreamer.Active;
+            if (job != null && world != null && vehicle != null)
+            {
+                var pos = vehicle.position;
+                double dx = job.goalX - (world.AnchorX + pos.x), dy = job.goalY - (world.AnchorY + pos.z);
+                direct = System.Math.Sqrt(dx * dx + dy * dy);
+            }
+            System.DateTime? saved = null;
+            if (delivery)
+            {
+                try { saved = m_Resume?.LastCheckpoint(); }
+                catch (System.Exception ex) { Debug.LogWarning("[NAV] checkpoint time: " + ex.Message); }
+            }
+            return new PauseState(delivery, label, road, direct, saved);
+        }
+
+        internal bool SavePending => m_Save.Pending && !m_Save.Deferred;
+
+        // Persist the dock before paying. Once paid, Resolve promotes this checkpoint to Unloaded
+        // even if the player exits before the physical release. No second checkpoint is needed.
+        internal void SaveAtDock()
+        {
+            if (m_CargoTrip == null) return; // Standalone dock without a streamed route.
+            if (!m_Resume.Save(WorldStreamer.Active, nav.regionId, m_CargoTrip.Current, true))
+                throw new System.IO.InvalidDataException("Brak punktu przy rampie.");
+            m_Save.Reset();
+        }
+
+        internal void PaymentRecorded() => m_CargoTrip = null;
+
+        internal void SaveError(string title, System.Exception error, System.Action retry,
+            bool canDefer = false, string note = null)
+        {
+            Debug.LogWarning("[SAVE] " + error.Message);
+            m_Save.Fail(title, error, retry, canDefer, note);
+        }
+
+        void LateUpdate()
+        {
+            if (Game.Core.StartupGate.Active || MainMenuScreen.Paused) return;
+            float now = Time.unscaledTime;
+            m_Save.Tick(now);
+            string notice = m_Save.Notice(now);
+            if (notice != m_LastNotice)
+            {
+                m_LastNotice = notice;
+                if (m_SaveHud == null) m_SaveHud = GetComponentInChildren<DrivingHud>(true);
+                if (m_SaveHud != null) m_SaveHud.ShowSaveStatus(notice);
+            }
+            if (!m_Save.Pending || m_Save.Deferred || DockChoicePanel.IsOpen) return;
+            if (FullMapView.IsOpen) FullMapView.HandleBack();
+            if (Game.UI.Layout.UiFocus.HasModal) return;
+            DockChoicePanel.OpenSave(m_Save.Title, m_Save.Note, "Spróbuj ponownie",
+                m_Save.Retry, LeaveWithoutSave, m_Save.CanDefer ? DeferSave : (System.Action)null);
+        }
+
+        void DeferSave() => m_Save.Later(Time.unscaledTime);
+
+        void LeaveWithoutSave()
+        {
+            if (TryGetComponent(out DrivingLabBootstrap lab)) lab.LeaveForMenu();
+        }
+
+        public bool SaveNow() => m_Restoring == null && SaveBeforeLeaving();
+
+        internal bool SaveBeforeLeaving()
+        {
+            if (m_Save.Pending && !m_Save.CanDefer) return false;
+            if (m_CargoTrip == null || m_Restoring != null || Offers?.Active == null) return !m_Save.Pending;
+            return SaveDelivery(WorldStreamer.Active, true);
+        }
+
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+        void OnEnable() => Application.wantsToQuit += SaveBeforeLeaving;
+#else
+        void OnApplicationQuit() => SaveBeforeLeaving();
+#endif
+
+        void RetrySave() => SaveDelivery(WorldStreamer.Active, true);
+
+        bool SaveDelivery(WorldStreamer ws, bool force)
+        {
+            if (m_ResumeError != null || m_Restoring != null || m_CargoTrip == null ||
+                Offers?.Active == null) return false;
             try
             {
+                if (ws == null || nav == null) throw new System.IO.InvalidDataException("Brak trasy.");
                 if (m_CargoTrip.Current < 0 || m_CargoTrip.Legs[m_CargoTrip.Current].RegionId != nav.regionId)
                     m_CargoTrip.SetCurrent(nav.regionId);
                 // Preserve the last known leg while recording the actual tile on a detour.
-                m_Resume.Save(ws, nav.regionId, m_CargoTrip.Current, force);
+                if (!m_Resume.Save(ws, nav.regionId, m_CargoTrip.Current, force))
+                {
+                    if (!force) return false;
+                    throw new System.IO.InvalidDataException("Brak miejsca postoju.");
+                }
                 var stage = Offers.Active.Current;
-                if (stage == DeliveryFlow.Stage.Unloaded || stage == DeliveryFlow.Stage.Abandoned) m_CargoTrip = null;
+                if (stage == DeliveryFlow.Stage.Unloaded || stage == DeliveryFlow.Stage.Abandoned)
+                {
+                    m_CargoTrip = null;
+                    m_Save.Reset();
+                }
+                else m_Save.Written(Time.unscaledTime);
+                return true;
             }
-            catch (System.Exception ex) { ResumeError(ex); }
+            catch (System.Exception ex)
+            {
+                SaveError("Nie zapisano kursu", ex, RetrySave, true,
+                    ex is System.IO.InvalidDataException ? "Sprawdź położenie zestawu i zapis firmy." : null);
+                return false;
+            }
         }
 
         // ------------------------------------------------------------------ multi-tile trip (ADR 0302)
@@ -355,12 +507,18 @@ namespace Game.Gameplay
 
         void BindChoices(WorldStreamer ws)
         {
-            var jobs = Resources.Load<TextAsset>("Nav/cargo_trips.authored");
-            if (jobs != null) m_Jobs = JsonUtility.FromJson<NavTripsData>(jobs.text);
+            m_Jobs = CareerCatalog.LoadTrips();
             nav.RefreshTripChoices = () => RefreshChoices(ws);
             nav.StopTripChoiceRefresh = StopChoices;
             nav.RestoreCargoRoute = () => RestoreCargoRoute(ws);
             nav.AbandonCargo = () => AbandonActiveCargo(ws);
+            nav.EnableGps = EnableGps;
+            nav.OfferHistory = id => m_OfferHistory?.OfferHistory(m_Jobs.Find(id), CareerCatalog.LoadDefault()) ?? default;
+            nav.RequestMemoryTrip = id =>
+            {
+                var w = WorldStreamer.Active;
+                if (w != null && StartTrip(w, id, true)) w.routeDestination = id;
+            };
             SetOrdinaryChoices();
             nav.RequestTrip = id =>
             {
@@ -431,11 +589,78 @@ namespace Game.Gameplay
             nav.CargoOfferStatus = m_Jobs?.QualifyOffers(built,
                 nav.HasPosition, m_OfferRegion, nav.OfferX, nav.OfferY,
                 m_OfferPreset, eligible, m_OfferCandidates) ?? NavText.CargoAbsent;
+            RemoveClosed(eligible);
             m_OfferStart = nav.Position;
             m_OfferHeading = nav.HeadingDeg;
             m_OfferLimits = nav.CurrentTruckLimits();
             m_OfferSearch = NavTrip.PlanOffers(eligible, create, m_OfferStart, m_OfferHeading).GetEnumerator();
             nav.TripChoicesPlanning = eligible.Count != 0;
+        }
+
+        /// <summary>Delivery accepted in this session. A resumed one is not here.</summary>
+        public System.Guid AcceptedId { get; private set; }
+
+        /// <summary>Client history over the same catalogue as the offers, null before the catalogue is loaded.</summary>
+        internal CareerProgress Progress(DeliveryLedger.Snapshot ledger) => m_Jobs == null ? null
+            : new CareerProgress(ledger, m_Jobs.trips, EconomySettings.Load().PaidDeliveriesForNewOffers);
+
+        CareerProgress m_OfferHistory;
+        // One history per scan for both D102 and the optional memory offer.
+        void RemoveClosed(List<NavTripData> offers)
+        {
+            m_OfferHistory = null;
+            if (offers.Count == 0) return;
+            try
+            {
+                m_OfferHistory = Progress(Companies.Active.ReadDeliveries());
+                offers.RemoveAll(job => !m_OfferHistory.IsOpen(job));
+            }
+            catch (System.Exception ex)
+            {
+                Debug.LogWarning($"[CAREER] client history: {ex.Message}");
+                offers.RemoveAll(job => job.regular);
+            }
+        }
+
+        /// <summary>The course that starts next to the truck, by the rules of the offer scan except the exact spot.</summary>
+        internal NavTripData FindNextCourse(out double metres)
+        {
+            metres = 0;
+            var ws = WorldStreamer.Active;
+            if (ws == null || ws.Graph == null || m_Jobs == null || nav == null || !nav.HasPosition ||
+                m_ResumeError != null || m_Restoring != null) return null;
+            int tile = ws.Graph.IndexOf(nav.regionId);
+            if (tile < 0) return null;
+            var open = new List<NavTripData>();
+            m_Jobs.OffersFrom(nav.regionId, CoupledPreset(), id => IsCargoTileAvailable(ws, id), open);
+            RemoveClosed(open);
+            return NextCourse.Pick(open, ws.Graph.Tiles[tile].anchorX + nav.Position.x,
+                ws.Graph.Tiles[tile].anchorY + nav.Position.y, out metres);
+        }
+
+        /// <summary>Straight line to the pickup and its bearing from the nose of the truck, clockwise.</summary>
+        internal bool ToPickup(NavTripData job, out double metres, out double bearing)
+        {
+            metres = bearing = 0;
+            var ws = WorldStreamer.Active;
+            int tile = ws != null && ws.Graph != null && nav.HasPosition ? ws.Graph.IndexOf(nav.regionId) : -1;
+            if (tile < 0) return false;
+            double dx = job.pickupX - ws.Graph.Tiles[tile].anchorX - nav.Position.x;
+            double dy = job.pickupY - ws.Graph.Tiles[tile].anchorY - nav.Position.y;
+            metres = System.Math.Sqrt(dx * dx + dy * dy);
+            bearing = System.Math.Atan2(dx, dy) * 180 / System.Math.PI - nav.HeadingDeg;
+            return true;
+        }
+
+        /// <summary>Ends the finished route. A pickup that is not in sight also gets a GPS route.</summary>
+        internal void GuideToPickup(NavTripData job)
+        {
+            if (nav.Trip != null) nav.EndTrip(false);
+            ClearPlan();
+            if (!ToPickup(job, out double metres, out _) || metres < 100) return; // WORKING_VALUE
+            var tile = WorldStreamer.Active.Graph.Tiles[WorldStreamer.Active.Graph.IndexOf(nav.regionId)];
+            if (nav.SetPin(new Vector2((float)(job.pickupX - tile.anchorX), (float)(job.pickupY - tile.anchorY))))
+                nav.PlanToPin();
         }
 
         // Session identity of the physical trailer, independent of its model and cargo.
@@ -492,6 +717,7 @@ namespace Game.Gameplay
 
         void StopChoices()
         {
+            m_OfferHistory = null;
             Offers?.Cancel();
             m_OfferSearch?.Dispose();
             m_OfferSearch = null;
@@ -527,12 +753,16 @@ namespace Game.Gameplay
                 if (TryGetComponent(out ManifestLoad manifest)) manifest.ClearAbandoned(abandonedId);
                 m_CargoTrip = null;
                 m_ResumeError = null;
-                nav.ActiveCargoId = null;
+                m_Save.Written(Time.unscaledTime);
+                SyncCargoState();
                 nav.EndTrip(false);
                 ClearPlan();
                 nav.CargoOfferStatus = NavText.CargoAbandoned;
             }
-            catch (System.Exception ex) { ResumeError(ex); }
+            catch (System.Exception ex)
+            {
+                SaveError("Nie potwierdzono rezygnacji", ex, () => AbandonActiveCargo(ws));
+            }
         }
 
         bool CanStartJob(WorldStreamer ws, NavTripData job)
@@ -574,9 +804,12 @@ namespace Game.Gameplay
         }
 
         /// <summary>Starts trip <paramref name="id"/> from the GPS's current tile (allocates: a planning event).</summary>
-        public bool StartTrip(WorldStreamer ws, string id)
+        public bool StartTrip(WorldStreamer ws, string id) => StartTrip(ws, id, false);
+
+        bool StartTrip(WorldStreamer ws, string id, bool memory)
         {
             var job = m_Jobs?.Find(id);
+            if (memory && job == null) return false;
             var data = job ?? Trips().Find(id);
             var g = ws.Graph;
             int cur = g.IndexOf(nav.regionId);
@@ -594,23 +827,27 @@ namespace Game.Gameplay
                         nav.CargoOfferStatus = m_ResumeError ?? "Wybierz firmę przed przyjęciem kursu.";
                         return false;
                     }
-                    if (!m_Resume.Confirm(ws, job.id, job.cargoPreset, job.agreedGrosz, nav.regionId)) return false;
-                    m_CargoTrip = trip;
+                    if (!m_Resume.Confirm(ws, job.id, job.cargoPreset, job.agreedGrosz, nav.regionId,
+                        memory ? CareerCatalog.LoadDefault().RouteId : null)) return false;
+                    m_Save.Written(Time.unscaledTime);
                 }
                 catch (System.Exception ex)
                 {
                     var active = Offers?.Active;
-                    if ((active == null || active.Current == DeliveryFlow.Stage.Abandoned ||
-                         active.Current == DeliveryFlow.Stage.Unloaded) &&
-                        (ex is System.IO.IOException || ex is System.UnauthorizedAccessException))
+                    if (active == null || active.Current == DeliveryFlow.Stage.Abandoned ||
+                        active.Current == DeliveryFlow.Stage.Unloaded)
                     {
-                        nav.CargoOfferStatus = "Nie udało się zapisać kursu. Spróbuj ponownie.";
-                        Debug.LogWarning($"[NAV] dispatch: {ex.Message}");
+                        nav.CargoOfferStatus = "Nie przyjęto kursu. Spróbuj ponownie.";
+                        SaveError("Nie przyjęto kursu", ex, () => GetComponentInChildren<FullMapView>(true)?.OpenOffer(id),
+                            note: "Wybierz zlecenie ponownie na karcie.");
                         return false;
                     }
-                    ResumeError(ex);
-                    return false;
+                    // Acceptance already owns a ledger ID. Retry only its first checkpoint.
+                    SaveError("Nie zapisano początku kursu", ex, RetrySave);
                 }
+                m_CargoTrip = trip;
+                AcceptedId = Offers.Active.DeliveryId;
+                SyncCargoState();
                 m_OfferPlans.Remove(job.id);
             }
             nav.StartTrip(trip, g.Tiles[cur].anchorX, g.Tiles[cur].anchorY, remember: job == null);
