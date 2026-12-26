@@ -59,6 +59,22 @@ namespace HudRunner.Tests
             MirrorLeft = true, MirrorRight = true, MirrorAspect = 0.55f, MirrorSize = mSize, MirrorDrop = drop, MirrorInset = inset,
         };
 
+        [Theory]
+        [InlineData(1440)]
+        [InlineData(1920)]
+        public void ReversingLeavesRoomForBothLowerGlassesAndTheMap(int width)
+        {
+            var input = new DesktopHudInput { Width = width, Height = 1080, Strip = true,
+                MirrorLeft = true, MirrorRight = true, MirrorWide = true, ReverseView = true, MirrorAspect = 171f / 384f };
+            DesktopHudLayout.Solve(input, out var hud);
+            Assert.True(hud.ShowMirrorWide && hud.ShowNav && hud.ShowReverseView);
+            Assert.True(hud.Nav.height >= DesktopHudLayout.NavMinimum.y);
+            Assert.True(hud.Nav.yMax + DesktopHudLayout.MirrorHeadClear <= hud.MirrorWideLeft.yMin);
+            input.MirrorWide = false;
+            DesktopHudLayout.Solve(input, out var waiting);
+            Assert.Equal(hud.Nav, waiting.Nav);
+        }
+
         [Fact]
         public void Layout_EveryMonitorStateAndPreference()
         {

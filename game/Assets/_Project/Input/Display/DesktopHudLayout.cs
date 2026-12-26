@@ -240,6 +240,14 @@ namespace Game.Controls
             if (r.ShowDevToggle) x1 = Mathf.Min(x1, r.DevToggle.xMin - Gap);
             // under the mirror (full column)
             float yTop = r.ShowMirrorLeft ? r.MirrorLeft.yMin - Gap : top;
+            // While reversing, reserve the lower glass and its housing before sizing the map.
+            // Keep the map stable while the camera textures become available.
+            if (s.ReverseView && r.ShowMirrorLeft && r.ShowMirrorRight)
+            {
+                float belowHead = r.MirrorLeft.yMin - MirrorWideGap - r.MirrorLeft.width / MirrorWideAspect
+                    - MirrorHeadClear - Gap;
+                if (belowHead >= Margin + NavMinimum.y) yTop = Mathf.Min(yTop, belowHead);
+            }
             float w = Mathf.Min(NavPreferred.x, x1 - Margin), h = Mathf.Min(NavPreferred.y, yTop - Margin);
             if (w >= NavMinimum.x && h >= NavMinimum.y) { r.Nav = new Rect(Margin, Margin, w, h); r.ShowNav = true; return; }
             if (!r.ShowMirrorLeft) return;
