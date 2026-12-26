@@ -319,7 +319,7 @@ namespace Game.UI.Skins
             int previewIndex = Array.IndexOf(model.Ids, model.Selected);
             var order = Order();
             // One job is always marked, so a single press on "Jadę" is enough.
-            if (previewIndex < 0 && order.Count > 0 && model.ReadOffer?.Invoke(model.Ids[order[0]]) != null)
+            if (!order.Contains(previewIndex) && order.Count > 0 && model.ReadOffer?.Invoke(model.Ids[order[0]]) != null)
             {
                 model.Select(model.Ids[order[0]]);
                 previewIndex = Array.IndexOf(model.Ids, model.Selected);

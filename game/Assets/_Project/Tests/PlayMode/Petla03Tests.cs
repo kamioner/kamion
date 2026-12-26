@@ -110,6 +110,32 @@ namespace Game.Tests.PlayMode
             button.SendEvent(submit);
         }
 
+        [TestCase("dysp")]
+        [TestCase("list")]
+        public void NewJobReplacesAnOrdinaryRouteHiddenAfterTheScan(string skin)
+        {
+            var original = SkinCatalog.Current.Info.id;
+            try
+            {
+                SkinCatalog.Select(skin, false);
+                var model = new DispatchModel();
+                model.ReadOffer = id => id == "job"
+                    ? new DispatchModel.Offer("Firma", "Cel", "Palety", 150m) : null;
+                string sent = null;
+                var ids = new[] { "tykocin" };
+                model.Sync(ids, ids, null, null, id => sent = id);
+                using var board = new DispatchBoard(model, () => { });
+                board.ShowOffers();
+                model.Select("tykocin");
+                ids = new[] { "tykocin", "job" };
+                model.Sync(ids, new[] { "Tykocin", "Palety" }, null, null, id => sent = id);
+                board.Refresh();
+                Assert.IsTrue(model.Confirm());
+                Assert.AreEqual("job", sent);
+            }
+            finally { SkinCatalog.Select(original, false); }
+        }
+
         [UnityTest]
         public IEnumerator SkinChangePreservesTermsAndRejectedSelection()
         {
