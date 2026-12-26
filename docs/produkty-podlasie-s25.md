@@ -9,6 +9,9 @@ Po zmianie main odśwież audyt w worktree odpowiedniej rundy, np. `pwsh -File a
 Po zmianie main odśwież audyt w worktree rundy, np. poleceniem `pwsh -File artifacts/codex-podlasie-produkty103-s25/audit.ps1 recheck`. W recheck.csv nazwa gałęzi jest w kolumnie tile lub branch, a pełna rewizja w sha. Skrypt sprawdza zarejestrowane worktree. Porównaj wynik z listą scalonych gałęzi z poprzedniego akapitu. Pliki Library i Temp nie wchodzą w skład dostawy.
 Po zmianie main uruchom w worktree rundy 104 `pwsh -File artifacts/codex-podlasie-produkty104-s25/audit.ps1 recheck`. W `recheck.csv` wybierz do archiwizacji tylko pary `tile` (w starszych audytach także `branch`) i `sha` z `ancestor=0` i `status=exit=0`. Po archiwizacji otwórz manifest przez junction na F i porównaj pole `commit` z tym samym SHA. Dla wariantów podstawowego i r2 sprawdź każdy SHA osobno przed importem.
 Library i Temp nie wchodzą w skład dostawy. Przed czyszczeniem sprawdź procesy Unity także przy exit=0. Jeżeli w Library zostały wyłącznie pliki .meta, zachowaj je.
+Po zmianie main uruchom w worktree rundy z dołączonym skryptem np. `pwsh -File artifacts/codex-podlasie-produkty105-s25/audit.ps1 recheck`. Porównaj zarejestrowane worktree z listą scalonych gałęzi. W `recheck.csv` wybierz tylko pary `tile` (w starszych raportach również `branch`) i `sha` z `ancestor=0` oraz `status=exit=0`. Dla wariantu podstawowego i r2 osobno sprawdź zgodność SHA z polem `commit` manifestu przez junction na F.
+
+Pomiń `game/Library` i `game/Temp` przy imporcie. Przed czyszczeniem sprawdź aktywne procesy projektu nawet przy `exit=0`. Zachowaj pliki `.meta`.
 
 Jeśli ponowny audyt nie wykazuje żadnej scalonej rewizji, pozostaw dotychczasowe przypisanie manifestów do importu. Pusty wykaz nowych dostaw nie unieważnia zweryfikowanych paczek na F.
 
