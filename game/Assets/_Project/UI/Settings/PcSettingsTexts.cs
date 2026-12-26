@@ -87,8 +87,8 @@ namespace Game.UI.Settings
         public const string MirrorPitch = "W dół / w górę";
         public const string MirrorNote = "Domyślnie okienka lusterek przełącza klawisz L. Regulacja zmienia kąt obu lusterek głównych.";
         public const string SectionDocking = "COFANIE DO RAMPY", DockHelp = "Pomoc przy cofaniu";
-        public static readonly string[] DockHelpLabels = { "wyłączona", "samo pole", "pełna" };
-        public const string DockHelpNote = "Pełna: pole na asfalcie, przewidywany tor naczepy i odczyty przy kamerze cofania.";
+        public static readonly string[] DockHelpLabels = { "wyłączona", "samo pole", "instruktor", "+ liczby" };
+        public const string DockHelpNote = "Instruktor pokazuje tor i podpowiada skręt. Liczby dodają odległość, odchylenie i kąt.";
         public const string Preview = "Podgląd układu (monitor 16:9)";
 
         public const string Defaults = "Przywróć domyślne";

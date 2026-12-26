@@ -90,6 +90,8 @@ namespace Game.Tests
         [TestCase(-1, DockAssistLevel.Full)]
         [TestCase(0, DockAssistLevel.Off)]
         [TestCase(1, DockAssistLevel.Outline)]
+        [TestCase(2, DockAssistLevel.Full)]
+        [TestCase(3, DockAssistLevel.Detailed)]
         [TestCase(7, DockAssistLevel.Full)]
         public void UnknownSettingMeansFullHelp(int stored, DockAssistLevel expected) => Assert.AreEqual(expected, DockAssist.Parse(stored));
 
