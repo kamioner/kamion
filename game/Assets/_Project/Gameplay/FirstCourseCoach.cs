@@ -181,7 +181,7 @@ namespace Game.Gameplay
             if (readyS < ProposeAfterS) return;
             propose = false;
             var map = GetComponentInChildren<FullMapView>(true);
-            if (map != null) map.OpenOffer(StartCourse?.id);
+            if (map != null) map.OpenOffer(StartCourse?.id, firstCourse: true);
         }
 
         void Show(FirstCourseGuide.Step step, bool labelsChanged)

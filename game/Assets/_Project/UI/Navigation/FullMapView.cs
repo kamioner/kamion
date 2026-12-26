@@ -103,12 +103,12 @@ namespace Game.UI.Navigation
 
         /// <summary>Opens the offers with <paramref name="id"/> selected as soon as the scan finds it (first course).
         /// Accepting it closes the map, so the player is back at the wheel.</summary>
-        public void OpenOffer(string id)
+        public void OpenOffer(string id, bool firstCourse = false)
         {
             Open();
             if (!m_Visible) return;
             OpenBase();
-            ShowOffers();
+            m_Board?.ShowOffers(firstCourse ? id : null);
             m_ProposedOffer = id;
             m_CloseWhenAccepted = true;
         }

@@ -136,6 +136,29 @@ namespace Game.Tests.PlayMode
             finally { SkinCatalog.Select(original, false); }
         }
 
+        [TestCase("dysp")]
+        [TestCase("list")]
+        public void FirstJobShowsOnlyItsCard(string skin)
+        {
+            var original = SkinCatalog.Current.Info.id;
+            try
+            {
+                SkinCatalog.Select(skin, false);
+                var model = new DispatchModel();
+                var ids = new[] { "other", "job" };
+                model.Sync(ids, ids, null, null, _ => { });
+                using var board = new DispatchBoard(model, () => { });
+                var root = GameObject.Find("Dispatch").GetComponent<UIDocument>().rootVisualElement;
+                board.ShowOffers("job");
+                Assert.AreEqual("job", model.Selected);
+                Assert.AreEqual(DisplayStyle.None, root.Q<Button>("back").parent.style.display.value);
+                Assert.IsTrue(root.Q<Button>("confirm").enabledSelf);
+                board.ShowOffers();
+                Assert.AreEqual("Zlecenia", root.Q(className: "table").Q<Label>().text);
+            }
+            finally { SkinCatalog.Select(original, false); }
+        }
+
         [UnityTest]
         public IEnumerator SkinChangePreservesTermsAndRejectedSelection()
         {

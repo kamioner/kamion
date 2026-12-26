@@ -7,7 +7,7 @@
         <ui:Label text="Zegar" class="caption" /><ui:Label name="clock" />
     </ui:VisualElement>
     <ui:VisualElement class="table panel">
-        <ui:Label class="heading" text="Odjazdy z bazy" />
+        <ui:Label class="heading" text="Zlecenia" />
         <ui:VisualElement class="columns">
             <ui:Label class="order" text="Lp." /><ui:Label class="grow" text="Kierunek" /><ui:Label class="service" text="Oferta" />
         </ui:VisualElement>

@@ -23,6 +23,7 @@ namespace Game.UI.Skins
         }
 
         public Func<string, Offer?> ReadOffer { get; set; }
+        public bool Rejected => rejection != null;
         public bool Accepted { get; private set; }
         string pending, notice, rejection;
         public string Status => pending != null ? "Trwa potwierdzanie…" :
@@ -135,7 +136,15 @@ namespace Game.UI.Skins
             UnityEngine.Object.Destroy(panel);
         }
 
-        public void ShowOffers() { offers = true; Refresh(); }
+        string firstJob;
+
+        public void ShowOffers(string firstCourse = null)
+        {
+            firstJob = firstCourse;
+            offers = true;
+            if (firstJob != null) model.Select(firstJob);
+            Refresh();
+        }
 
         /// <summary>Selects an offer and puts the focus on "Jadę": one press takes the course.</summary>
         public bool Propose(string id)
@@ -257,7 +266,7 @@ namespace Game.UI.Skins
             if (!offers)
             {
                 var open = view.Q<Button>("offers");
-                open.clicked += ShowOffers;
+                open.clicked += () => ShowOffers();
                 open.Focus();
                 return;
             }
@@ -273,6 +282,14 @@ namespace Game.UI.Skins
             var confirm = view.Q<Button>("confirm");
             // Reserve the document height even when the destination or terms wrap.
             var table = choices.parent;
+            if (firstJob != null)
+            {
+                table.style.display = DisplayStyle.None;
+                var status = view.Q<Label>("status");
+                confirm.parent.Insert(confirm.parent.IndexOf(confirm), status);
+                status.style.width = Length.Percent(99);
+                status.style.display = model.Rejected ? DisplayStyle.Flex : DisplayStyle.None;
+            }
             choices.style.flexShrink = 1;
             choices.style.minHeight = 0;
             confirm.parent.RegisterCallback<GeometryChangedEvent>(e =>
@@ -317,6 +334,16 @@ namespace Game.UI.Skins
             confirm.SetEnabled(CanAccept());
             memory.SetEnabled(CanAccept());
             int previewIndex = Array.IndexOf(model.Ids, model.Selected);
+            if (firstJob != null)
+            {
+                if (previewIndex >= 0 && model.Selected == firstJob)
+                {
+                    Detail(view, previewIndex);
+                    confirm.Focus();
+                }
+                else confirm.SetEnabled(false);
+                return;
+            }
             var order = Order();
             // One job is always marked, so a single press on "Jadę" is enough.
             if (!order.Contains(previewIndex) && order.Count > 0 && model.ReadOffer?.Invoke(model.Ids[order[0]]) != null)
