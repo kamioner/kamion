@@ -97,9 +97,10 @@ namespace Game.UI.Navigation
         public System.Action AbandonCargo;
         public string ActiveCargoId;
         public double CourseSeconds, YardSeconds;
-        public bool CourseFromStart;
+        public bool CourseFromStart, ReadyToUnload;
         public int MinutesLeft(float gpsSeconds) => string.IsNullOrEmpty(ActiveCargoId)
             ? Mathf.CeilToInt(gpsSeconds / 60f)
+            : DeliveryDock.HasValue && ReadyToUnload ? 0
             : Skins.CoursePreview.MinutesLeft(ActiveCargoId, DeliveryDock.HasValue ? 0 : gpsSeconds, YardSeconds);
         /// <summary>Short landmark line taking the place of a distant turn until the next announcement.</summary>
         public string DispatcherLine { get; set; }

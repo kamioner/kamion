@@ -49,6 +49,24 @@ namespace Game.Tests
 
         static TileGraph Graph() { var g = TileGraph.LoadDefault(); Assert.NotNull(g, "Resources/WorldStreaming/tile_graph"); return g; }
 
+        [Test]
+        public void ArrivalDropsYardAllowanceWhenUnloadBecomesAvailable()
+        {
+            m_Host = new GameObject("nav");
+            m_Truck = new GameObject("truck");
+            m_RootA = new GameObject("frame");
+            var nav = NavigationService.Install(m_Host, m_Truck.transform, null, m_RootA.transform, From);
+            nav.ActiveCargoId = "przejmij-zestaw";
+            Assert.AreEqual(15, nav.MinutesLeft(334));
+            nav.DeliveryDock = Vector2.zero;
+            nav.YardSeconds = 35;
+            Assert.AreEqual(3, nav.MinutesLeft(12));
+            nav.ReadyToUnload = true;
+            Assert.AreEqual(0, nav.MinutesLeft(12));
+            nav.ReadyToUnload = false;
+            Assert.AreEqual(3, nav.MinutesLeft(12));
+        }
+
         // Replay a synthetic stationary GPS trace (WORKING_VALUE), with a northbound road.
         // Substitute only the job factory so this test needs no streamed scene or tractor prefab.
         [TestCase("stationary")]

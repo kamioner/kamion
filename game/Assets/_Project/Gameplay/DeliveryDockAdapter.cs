@@ -182,6 +182,7 @@ namespace Game.Gameplay
                 nav.ReverseStart = null;
             }
             bool ready = settlement.CanConfirm(key, dock, box, 0);
+            if (nav) nav.ReadyToUnload = ready;
             if (ready)
             {
                 Phase = FirstCourseGuide.Dock.Ready;
@@ -291,6 +292,7 @@ namespace Game.Gameplay
             if (navigation && navigation.nav)
             {
                 navigation.nav.DeliveryDock = null;
+                navigation.nav.ReadyToUnload = false;
                 navigation.nav.ReverseStart = null;
             }
         }
