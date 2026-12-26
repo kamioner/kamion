@@ -9901,3 +9901,7 @@ Po sesji sprawdzić cache ponownie. Po scaleniu: pwsh -File artifacts/codex-podl
 ### codex-podlasie-produkty103-s25 — audyt
 11 gałęzi z exit=0, wszystkie niescalone. Bez przenosin. Unity PID 46748 używa odbior-13.
 Następny krok — Get-ChildItem D:/kamion-wt/codex-kafle-poprawki-s25/game/Library -Recurse -File -Force | Group-Object Extension
+
+### codex-podlasie-produkty103-s25 — wynik
+Odzyskano 0 B. Pozostały chronione katalogi, 13 031 plików .meta i aktywna sesja studio-integ4. Dowody w artifacts/codex-podlasie-produkty103-s25/WYNIKI.md.
+Po scaleniu uruchomić pwsh -File artifacts/codex-podlasie-produkty103-s25/audit.ps1 recheck
