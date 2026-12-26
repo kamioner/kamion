@@ -135,3 +135,17 @@ C# 9, Roslyn i biblioteki Unity 6000.3.28f1, 12 modułów bez błędów. W spraw
 2. Porównać dzień, zmierzch i opad. Sprawdzić światła z obu kierunków, stop przy zwalnianiu za zestawem, zmianę szczegółowości przy 28 i 110 m oraz brak białych świateł z tyłu.
 3. Posłuchać mijania w kabinie i z zewnątrz, także przy zmianie kafla, wyciszeniu otoczenia i wyłączeniu ruchu. Sprawdzić, czy po stłuczce nie zostaje szum.
 4. Porównać czas klatki GPU i GC w pętli jazdy przy `-traffic 0` i `-traffic 1` bez logowania. Sprawdzić wznowienie prawdziwego starszego zapisu.
+
+## Runda 4 · Dyspozytor na DW678
+
+Poniższe teksty i kolejność zastępują wcześniejszy opis wskazówek. Planer potwierdził wspólną końcówkę z Mazowieckiej, z zakładu i z ładunkiem stałego klienta.
+
+| Miejsce | Wskazówka | Co potwierdza trasa |
+|---|---|---|
+| Wiadukt | Zwolnij przed łukiem pod wiaduktem. | Około 3187 m do celu. Jezdnia wygina się w lewo pod przeprawą. |
+| Ekrany | Za ekranami wybierz 2. zjazd z ronda. | Początek ekranów 3003 m przed celem, wjazd na rondo 2679 m. Inny zjazd lub inna odległość do ronda wycisza poradę. |
+| Kleosin/Pętla | Za przystankiem jedź 1 km prosto. | Od przystanku do lekkiego skrętu w prawo jest około 1065 m. Wcześniejszy manewr w ciągu kilometra wycisza poradę. |
+
+W próbach z głosem GPS symulowanym przez 5 s każda wskazówka pojawiła się raz. Na pierwszym kursie i zwykłym powrocie sprawdzono 12, 19 i 25 m/s, na stałym powrocie 19 m/s. GPS i cofanie mają pierwszeństwo przed dyspozytorem, a dyspozytor przed nauką. Okno przy ekranach zaczyna się do 165 m przed nimi, żeby zostawić czas na przygotowanie do ronda. To wartość robocza.
+
+**UNVERIFIED** · W kabinie od 3,4 do 1,9 km przed celem sprawdzić czas na przeczytanie obu wierszy, zgodność z widokiem, numer zjazdu oraz ciszę po zmianie trasy. Powtórzyć po wczytaniu. [Pełna lista odbioru rundy 4](merge.md).
