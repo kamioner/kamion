@@ -203,24 +203,43 @@ namespace Game.Gameplay
                 return new CompanyProfile(id, name, directory, settings);
             }
 
-            public IEnumerable<CompanyProfile> Profiles() => Profiles(null);
-
-            internal IEnumerable<CompanyProfile> Profiles(Action<Exception> inactiveError)
+            IEnumerable<Guid> ProfileIds()
             {
                 foreach (var directory in Directory.EnumerateDirectories(root))
+                    if (Guid.TryParseExact(Path.GetFileName(directory), "N", out var id)
+                        && File.Exists(Path.Combine(directory, NameFile)))
+                        yield return id;
+            }
+
+            public IEnumerable<CompanyProfile> Profiles()
+            {
+                foreach (var id in ProfileIds()) yield return Open(id);
+            }
+
+            // The list and the active company's heading share one snapshot per menu visit.
+            internal IEnumerable<(CompanyProfile Profile, decimal Balance)> StartedCompanies(Action<Exception> inactiveError = null)
+            {
+                foreach (var id in ProfileIds())
                 {
-                    if (!Guid.TryParseExact(Path.GetFileName(directory), "N", out var id) ||
-                        !File.Exists(Path.Combine(directory, NameFile))) continue;
                     CompanyProfile profile;
-                    try { profile = Open(id); }
+                    decimal balance;
+                    try
+                    {
+                        profile = Open(id);
+                        var history = profile.ReadDeliveries();
+                        bool started = history.Entries.Exists(d => !d.IsAbandoned);
+                        if (!started && id != Active?.Id) continue;
+                        balance = profile.Fuel.Read().NetBalance(history);
+                        if (!started) continue;
+                    }
                     catch (Exception ex) when (inactiveError != null && id != Active?.Id &&
                         (ex is IOException || ex is InvalidDataException || ex is UnauthorizedAccessException ||
-                         ex is KeyNotFoundException))
+                         ex is KeyNotFoundException || ex is NotSupportedException || ex is OverflowException))
                     {
                         inactiveError(ex);
                         continue;
                     }
-                    yield return profile;
+                    yield return (profile, balance);
                 }
             }
 

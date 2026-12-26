@@ -56,20 +56,6 @@ namespace Game.Gameplay
                     skipped = true;
                     Debug.LogWarning("[MENU] inactive company: " + ex.Message);
                 }
-                foreach (var profile in store.Profiles(Unavailable))
-                {
-                    try
-                    {
-                        if (profile.Id == store.Active?.Id || Started(profile))
-                            companies.Add(new CompanyChoice(profile.Id.ToString("N"), profile.DisplayName, profile.Balance));
-                    }
-                    catch (Exception ex) when (profile.Id != store.Active?.Id &&
-                        (ex is System.IO.IOException || ex is System.IO.InvalidDataException ||
-                         ex is UnauthorizedAccessException || ex is NotSupportedException || ex is OverflowException))
-                    {
-                        Unavailable(ex);
-                    }
-                }
                 if (store.Active != null)
                 {
                     // Resolve a dispatch interrupted before its first checkpoint before choosing
@@ -83,9 +69,14 @@ namespace Game.Gameplay
                         if (gate != Gate.Allowed && gate != Gate.Missing)
                             throw new System.IO.InvalidDataException("Stan kursu: " + gate);
                     }
-                    if (Started(active)) save = Read(active);
-                    else companies.RemoveAll(c => c.Id == store.Active.Id.ToString("N"));   // a new player, see FirstCourse
                 }
+                decimal? activeBalance = null;
+                foreach (var (profile, balance) in store.StartedCompanies(Unavailable))
+                {
+                    companies.Add(new CompanyChoice(profile.Id.ToString("N"), profile.DisplayName, balance));
+                    if (profile.Id == store.Active?.Id) activeBalance = balance;
+                }
+                if (activeBalance.HasValue) save = Read(store.Active, activeBalance.Value);
             }
             catch (Exception e)
             {
@@ -152,9 +143,9 @@ namespace Game.Gameplay
             return job;
         }
 
-        SavedGame Read(CompanyProfile company)
+        SavedGame Read(CompanyProfile company, decimal balance)
         {
-            var save = new SavedGame { Company = company.DisplayName, Balance = company.Balance };
+            var save = new SavedGame { Company = company.DisplayName, Balance = balance };
             string saved = null;
             var result = company.Recovery.Restore(out var point, out var flow, out _, out var terms);
             if (result != Gate.Allowed && (result != Gate.Missing ||

@@ -14,6 +14,41 @@ namespace LoopRunner.Tests
         string Selected => File.ReadAllText(Path.Combine(CompanyFiles.Root(root), CompanyFiles.SelectionFile));
 
         [Fact]
+        public void MenuReadsEachLegacyHistoryOnceAndRefreshesOnReturn()
+        {
+            var settingsPath = Path.Combine(root, "EconomySettings.json");
+            File.WriteAllText(settingsPath, @"{""currency"":""PLN"",""fuelPricePerLitre"":""6.50"",
+                ""paidDeliveriesForNewOffers"":3,""companiesPerProfile"":1,""reportSimulationHour"":0}");
+            var store = new CompanyProfile.Store(root, EconomySettings.Load(settingsPath));
+            store.Create("Nowa");
+            var active = store.Create("Trasy");
+            const int count = 2048;
+            using (var file = new BinaryWriter(File.Create(Path.Combine(active.DirectoryPath, "deliveries.bin"))))
+            {
+                file.Write(1); file.Write(10m); file.Write(count);
+                for (int i = 0; i < count; i++)
+                {
+                    file.Write(Guid.NewGuid().ToByteArray()); file.Write("etap2-tam");
+                    file.Write((byte)1); file.Write(150m);
+                }
+            }
+            Assert.Single(store.StartedCompanies());
+            long start = GC.GetAllocatedBytesForCurrentThread();
+            decimal balance = active.Balance;
+            long single = GC.GetAllocatedBytesForCurrentThread() - start;
+            start = GC.GetAllocatedBytesForCurrentThread();
+            var row = Assert.Single(store.StartedCompanies());
+            long menu = GC.GetAllocatedBytesForCurrentThread() - start;
+            Assert.Equal(active.Id, row.Profile.Id);
+            Assert.Equal(10m + count * 150m, row.Balance);
+            Assert.Equal(balance, row.Balance);
+            Assert.True(menu < single * 1.5, $"Menu {menu}, single read {single}");
+            var trip = active.Ledger.Accept("etap2-powrot", 0m);
+            active.Ledger.ConfirmUnload(trip, 120m);
+            Assert.Equal(balance + 120m, Assert.Single(store.StartedCompanies()).Balance);
+        }
+
+        [Fact]
         public void NewCompanyIsSelectedAndTheOldOneStays()
         {
             var first = CompanyFiles.Create(root, " Trans Biebrza ");
