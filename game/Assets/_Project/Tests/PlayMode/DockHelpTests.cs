@@ -13,6 +13,34 @@ namespace Game.Tests
     public sealed class DockHelpTests
     {
         [Test]
+        public void HeldBrakeCannotMoveFromRetryToBack()
+        {
+            const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+            var host = new GameObject("Dock choices");
+            try
+            {
+                var panel = host.AddComponent<DockChoicePanel>();
+                var rows = new System.Collections.Generic.List<UnityEngine.UI.Selectable[]>();
+                foreach (string text in new[] { "Spróbuj od nowa", "Wróć do jazdy" })
+                {
+                    var item = new GameObject(text, typeof(RectTransform), typeof(UnityEngine.UI.Button));
+                    item.transform.SetParent(host.transform);
+                    var button = item.GetComponent<UnityEngine.UI.Button>();
+                    Game.UI.Layout.UiFocus.Decorate(button, () => { });
+                    rows.Add(new UnityEngine.UI.Selectable[] { button });
+                }
+                typeof(DockChoicePanel).GetField("pendingRows", flags).SetValue(panel, rows);
+                var enable = typeof(DockChoicePanel).GetMethod("EnableNavigation", flags);
+                enable.Invoke(panel, new object[] { true });
+                Assert.AreEqual(UnityEngine.UI.Navigation.Mode.Explicit, rows[0][0].navigation.mode);
+                Assert.IsNull(rows[0][0].FindSelectableOnDown());
+                enable.Invoke(panel, new object[] { false });
+                Assert.AreSame(rows[1][0], rows[0][0].FindSelectableOnDown());
+            }
+            finally { Object.DestroyImmediate(host); }
+        }
+
+        [Test]
         public void DockLineHasNoClockBearing()
         {
             StringAssert.DoesNotContain("godz", NavText.DockHint("plac-polnoc", 12, 8, NavText.AlignTractor, true));

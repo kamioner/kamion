@@ -4,6 +4,7 @@ using Game.Controls;
 using Game.UI.Layout;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
 
 namespace Game.UI.Driving
 {
@@ -23,6 +24,7 @@ namespace Game.UI.Driving
 
         UiViewport view;
         GameObject first;
+        List<Selectable[]> pendingRows;
         float timeScale;
         bool paused, audioPaused;
         Action back;
@@ -88,7 +90,8 @@ namespace Game.UI.Driving
                 saveChoice ? "Ostatnie zmiany mogą przepaść." : DockTexts.HandOverNote, ref y, handOver) });
             if (showBack) rows.Add(new Selectable[] { Choice(panel, saveChoice ? "Jedź dalej i ponów za chwilę" : DockTexts.Back, null, ref y, back) });
             UiFocus.EnsureEventSystem();
-            UiFocus.ApplyGrid(new List<List<Selectable[]>> { rows });
+            pendingRows = rows;
+            EnableNavigation(BrakeKeyHeld());
             first = rows[0][0].gameObject;
             UiFocus.Push(this, first, true);
 
@@ -101,8 +104,28 @@ namespace Game.UI.Driving
 
         static float Item(Action action) => action == null ? 0f : ButtonH + NoteH + 22f;
 
+        // The default UI action also treats the held brake (S or down) as menu navigation.
+        // Confirm and cancel still work while the driver lifts their foot.
+        static bool BrakeKeyHeld()
+        {
+            var keys = Keyboard.current;
+            return keys != null && (keys.sKey.isPressed || keys.downArrowKey.isPressed);
+        }
+
+        void EnableNavigation(bool held)
+        {
+            if (held)
+            {
+                pendingRows[0][0].navigation = new UnityEngine.UI.Navigation { mode = UnityEngine.UI.Navigation.Mode.Explicit };
+                return;
+            }
+            UiFocus.ApplyGrid(new List<List<Selectable[]>> { pendingRows });
+            pendingRows = null;
+        }
+
         void Update()
         {
+            if (pendingRows != null && !BrakeKeyHeld()) EnableNavigation(false);
             view.Refresh();
             UiFocus.RestoreIfLost(this, first);
         }
