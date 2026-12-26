@@ -28,6 +28,24 @@ namespace Game.Tests
         }
 
         [Test]
+        public void RepeatedSnapshotsAllocateNothingWithFullOrPartialWindow()
+        {
+            var stats = new FrameTimeStats(600);
+            FrameTimeSummary snapshot = default;
+            void Read() => snapshot = stats.Compute();
+            for (int i = 600; i > 0; i--) stats.Add(i);
+            GcAllocCounter.AssertZero(Read, warmup: Read);
+            Assert.AreEqual(594, snapshot.P99Ms);
+            stats.Clear();
+            stats.Add(18);
+            stats.Add(12);
+            GcAllocCounter.AssertZero(Read);
+            Assert.AreEqual(2, snapshot.Samples);
+            Assert.AreEqual(12, snapshot.P50Ms);
+            Assert.AreEqual(18, snapshot.MaxMs);
+        }
+
+        [Test]
         public void RollingWindow_DropsOldestSamples()
         {
             var stats = new FrameTimeStats(4);
