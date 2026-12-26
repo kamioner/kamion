@@ -9866,3 +9866,6 @@ Następny krok: ./artifacts/run.ps1 exact dw678-06,dw669-wiadukt,bialystok-bojar
 
 codex-szybszy-generator-s25 — SHA identyczne dla 843/843 wyjść exact. Wiadukt 2820,3 → 1850,8 s planowania. Peak 5,33 GiB na Bojarach.
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-szybszy-generator-s25
+
+codex-szybszy-generator-s25 — QA High Wiadukt 8 PNG obejrzane, 88 PASS / 1 FAIL już w bazie. Raport i dowody w artifacts/codex-szybszy-generator-s25 w repo głównym.
+Następny krok dla lidera na wolnej maszynie w tym worktree: ./artifacts/run.ps1 repeat dw678-06,dw669-wiadukt,bialystok-bojary
